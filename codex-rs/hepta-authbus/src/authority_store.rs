@@ -25,6 +25,7 @@ pub struct AuthBusAuthorityStore {
 }
 
 impl AuthBusAuthorityStore {
+    #[cfg(any(test, feature = "qualification-issuer-retirement"))]
     pub async fn open(path: &Path) -> Result<Self, AuthBusAuthorityError> {
         Self::open_with_algorithm(path, AuthBusAlgorithm::Ed25519V1).await
     }
@@ -100,6 +101,7 @@ impl AuthBusAuthorityStore {
         crate::authority_store::commit_with_time(tx, &time).await
     }
 
+    #[cfg(test)]
     pub async fn last_trusted_time(
         &self,
     ) -> Result<Option<TrustedTimeSample>, AuthBusAuthorityError> {

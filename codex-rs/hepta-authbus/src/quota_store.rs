@@ -295,7 +295,7 @@ impl AuthBusAuthorityStore {
         &self,
         operation_id: &StableId,
     ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
-        // Hold a single read snapshot while compaction may move a terminal row.
+        // Keep one read snapshot while compaction may move a terminal row.
         let mut tx = self.pool.begin().await.map_err(storage)?;
         let reservation = load_reservation_by_operation(&mut tx, operation_id).await?;
         tx.commit().await.map_err(storage)?;

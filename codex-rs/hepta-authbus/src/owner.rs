@@ -1,12 +1,15 @@
 use std::fs::File;
 #[cfg(unix)]
 use std::fs::OpenOptions;
-#[cfg(unix)]
-use std::io::Read;
+use std::future::Future;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+use std::pin::Pin;
+use std::sync::Arc;
 
+#[cfg(unix)]
+use std::os::unix::fs::FileExt;
 #[cfg(unix)]
 use std::os::unix::fs::MetadataExt;
 #[cfg(unix)]
@@ -16,7 +19,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Serialize;
-use tokio::sync::Semaphore;
+use tokio::sync::mpsc;
+use tokio::sync::oneshot;
 
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityHost;
@@ -44,32 +48,30 @@ const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 const WRITER_LEASE_SCHEMA_VERSION: u32 = 1;
 const MAX_CONTROL_FILE_BYTES: u64 = 4096;
 
-macro_rules! serialized_mutation {
-    ($port:expr, $call:expr) => {{
-        let _permit = $port
-            .owner
-            .writer
-            .acquire()
-            .await
-            .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
-        $port.owner.lease.assert_current()?;
-        let result = $call.await;
-        $port.owner.lease.assert_current()?;
-        result
-    }};
+const MAX_QUEUED_MUTATIONS: usize = 64;
+
+type AuthorityCommand = Box<dyn FnOnce() -> Pin<Box<dyn Future<Output = ()> + Send>> + Send>;
+
+struct AuthorityState {
+    host: Arc<AuthBusAuthorityHost>,
+    lease: AuthorityWriterLease,
 }
 
 /// The only public constructor for the durable AuthBus authority owner.
 ///
 /// The lower-level SQLite store and checkpoint host stay crate-private. Every
 /// mutation is serialized through this owner, holds a process-external writer
-/// lease, and completes checkpoint publication before returning.
+/// lease, and completes checkpoint publication before returning. Once accepted
+/// into the bounded writer queue, a mutation continues even if its caller stops
+/// waiting for the result. Dropping a caller does not roll back accepted work.
+/// If the writer task fails or its runtime shuts down, an accepted request can
+/// have an unknown outcome. A lost acknowledgement is not proof of rollback;
+/// reopening still requires the durable checkpoint recovery checks.
 pub struct AuthBusAuthorityOwner {
-    pub(crate) host: AuthBusAuthorityHost,
-    // One operation slot, held through mutation and checkpoint publication.
-    // It carries no data; no code changes its capacity or detaches a permit.
-    writer: Semaphore,
-    lease: AuthorityWriterLease,
+    state: Arc<AuthorityState>,
+    writer: mpsc::Sender<AuthorityCommand>,
+    #[cfg(test)]
+    pub(crate) host: Arc<AuthBusAuthorityHost>,
 }
 
 impl AuthBusAuthorityOwner {
@@ -80,24 +82,103 @@ impl AuthBusAuthorityOwner {
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
         let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
-        let host = match AuthBusAuthorityHost::open(database_path, checkpoint_path, owner_id).await
-        {
-            Ok(host) => host,
-            Err(error) => {
-                drop(lease);
-                return Err(error);
+        Self::open_with_lease(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            lease,
+            crate::AuthBusAlgorithm::Ed25519V1,
+        )
+        .await
+    }
+
+    async fn open_with_lease(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+        lease: AuthorityWriterLease,
+        algorithm: crate::AuthBusAlgorithm,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        lease.assert_current()?;
+        validate_existing_database_files(database_path)?;
+        let host = match algorithm {
+            crate::AuthBusAlgorithm::Ed25519V1 => {
+                AuthBusAuthorityHost::open(database_path, checkpoint_path, owner_id).await?
+            }
+            crate::AuthBusAlgorithm::MlDsa65V2 => {
+                AuthBusAuthorityHost::open_pq(database_path, checkpoint_path, owner_id).await?
             }
         };
-        if let Err(error) = validate_database_files(database_path) {
-            drop(host);
-            drop(lease);
+        if let Err(error) =
+            validate_database_files(database_path).and_then(|()| lease.assert_current())
+        {
+            host.close().await;
             return Err(error);
         }
-        Ok(Self {
-            host,
-            writer: Semaphore::new(/*permits*/ 1),
+        let host = Arc::new(host);
+        let state = Arc::new(AuthorityState {
+            host: Arc::clone(&host),
             lease,
+        });
+        let (writer, mut commands) = mpsc::channel::<AuthorityCommand>(MAX_QUEUED_MUTATIONS);
+        // The idle worker owns no authority state. Accepted commands retain the
+        // host and both leases until their mutation and checkpoint finish.
+        let writer_task = tokio::spawn(async move {
+            while let Some(command) = commands.recv().await {
+                command().await;
+            }
+        });
+        // Closing every sender drains accepted commands before the worker exits.
+        drop(writer_task);
+        Ok(Self {
+            state,
+            writer,
+            #[cfg(test)]
+            host,
         })
+    }
+
+    async fn mutate<T, Factory, Operation, OperationFuture>(
+        &self,
+        make_operation: Factory,
+    ) -> Result<T, AuthBusAuthorityError>
+    where
+        T: Send + 'static,
+        Factory: FnOnce() -> Operation,
+        Operation: FnOnce(Arc<AuthBusAuthorityHost>) -> OperationFuture + Send + 'static,
+        OperationFuture: Future<Output = Result<T, AuthBusAuthorityError>> + Send + 'static,
+    {
+        // Reserve capacity before copying borrowed input into an owned request.
+        // Cancellation while waiting for capacity has not accepted any work.
+        let permit = self.writer.reserve().await.map_err(|_| {
+            AuthBusAuthorityError::Storage("authority writer is unavailable".to_owned())
+        })?;
+        let operation = make_operation();
+        let state = Arc::clone(&self.state);
+        let (reply, response) = oneshot::channel();
+        let command: AuthorityCommand = Box::new(move || {
+            Box::pin(async move {
+                let result = async {
+                    state.lease.assert_current()?;
+                    let result = operation(Arc::clone(&state.host)).await;
+                    state.lease.assert_current()?;
+                    result
+                }
+                .await;
+                // Release this request's lease references before waking its
+                // caller. The response itself never owns authority state.
+                drop(state);
+                let _ = reply.send(result);
+            })
+        });
+        // This synchronous insertion is the acceptance point. The worker never
+        // cancels an accepted command when its response receiver is dropped.
+        permit.send(command);
+        response.await.map_err(|_| {
+            AuthBusAuthorityError::Storage(
+                "authority writer stopped before acknowledging accepted work".to_owned(),
+            )
+        })?
     }
 
     /// Bootstrap a brand-new database and its independently retained checkpoint.
@@ -110,32 +191,13 @@ impl AuthBusAuthorityOwner {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
-        validate_owner_id(owner_id)?;
-        validate_separate_private_parents(database_path, &checkpoint_path)?;
-        #[cfg(windows)]
-        let _parent_anchors =
-            crate::private_windows::separate_parents(database_path, &checkpoint_path)?;
-        if database_path.exists() || checkpoint_path.exists() {
-            return Err(AuthBusAuthorityError::AlreadyExists);
-        }
-
-        prepare_new_database_file(database_path)?;
-        let store = AuthBusAuthorityStore::open_for_owner(
+        Self::bootstrap_new_with_algorithm(
             database_path,
+            checkpoint_path,
+            owner_id,
             crate::AuthBusAlgorithm::Ed25519V1,
         )
-        .await?;
-        let frontier = store.authority_frontier_digest().await?;
-        drop(store);
-        write_initial_checkpoint(
-            &checkpoint_path,
-            owner_id,
-            crate::AuthorityCheckpoint {
-                generation: 1,
-                digest: frontier,
-            },
-        )?;
-        Self::open(database_path, checkpoint_path, owner_id).await
+        .await
     }
 
     /// Open an already-bootstrapped ML-DSA-65 authority owner.
@@ -146,24 +208,14 @@ impl AuthBusAuthorityOwner {
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
         let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
-        let host =
-            match AuthBusAuthorityHost::open_pq(database_path, checkpoint_path, owner_id).await {
-                Ok(host) => host,
-                Err(error) => {
-                    drop(lease);
-                    return Err(error);
-                }
-            };
-        if let Err(error) = validate_database_files(database_path) {
-            drop(host);
-            drop(lease);
-            return Err(error);
-        }
-        Ok(Self {
-            host,
-            writer: Semaphore::new(/*permits*/ 1),
+        Self::open_with_lease(
+            database_path,
+            checkpoint_path,
+            owner_id,
             lease,
-        })
+            crate::AuthBusAlgorithm::MlDsa65V2,
+        )
+        .await
     }
 
     /// Bootstrap a new ML-DSA-65 owner with the same private-file and witness rules.
@@ -173,23 +225,41 @@ impl AuthBusAuthorityOwner {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
-        validate_owner_id(owner_id)?;
-        validate_separate_private_parents(database_path, &checkpoint_path)?;
-        #[cfg(windows)]
-        let _parent_anchors =
-            crate::private_windows::separate_parents(database_path, &checkpoint_path)?;
-        if database_path.exists() || checkpoint_path.exists() {
-            return Err(AuthBusAuthorityError::AlreadyExists);
+        Self::bootstrap_new_with_algorithm(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            crate::AuthBusAlgorithm::MlDsa65V2,
+        )
+        .await
+    }
+
+    async fn bootstrap_new_with_algorithm(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+        algorithm: crate::AuthBusAlgorithm,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
+        for path in [
+            database_path.to_path_buf(),
+            database_companion_path(database_path, "-wal"),
+            database_companion_path(database_path, "-shm"),
+            checkpoint_path.clone(),
+        ] {
+            if control_entry_exists(&path)? {
+                return Err(AuthBusAuthorityError::AlreadyExists);
+            }
         }
 
         prepare_new_database_file(database_path)?;
-        let store = AuthBusAuthorityStore::open_for_owner(
-            database_path,
-            crate::AuthBusAlgorithm::MlDsa65V2,
-        )
-        .await?;
-        let frontier = store.authority_frontier_digest().await?;
-        drop(store);
+        validate_existing_database_files(database_path)?;
+        lease.assert_current()?;
+        let store = AuthBusAuthorityStore::open_for_owner(database_path, algorithm).await?;
+        let frontier = store.authority_frontier_digest().await;
+        store.pool.close().await;
+        let frontier = frontier?;
+        lease.assert_current()?;
         write_initial_checkpoint(
             &checkpoint_path,
             owner_id,
@@ -198,7 +268,7 @@ impl AuthBusAuthorityOwner {
                 digest: frontier,
             },
         )?;
-        Self::open_pq(database_path, checkpoint_path, owner_id).await
+        Self::open_with_lease(database_path, checkpoint_path, owner_id, lease, algorithm).await
     }
 
     #[must_use]
@@ -228,7 +298,9 @@ impl AuthBusAdminPort<'_> {
         purpose: IssuerPurpose,
         spec: IssuerSpec,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.enroll_issuer(purpose, spec))
+        self.owner
+            .mutate(|| move |host| async move { host.enroll_issuer(purpose, spec).await })
+            .await
     }
 
     pub async fn rotate_issuer(
@@ -238,12 +310,14 @@ impl AuthBusAdminPort<'_> {
         expected_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .rotate_issuer(purpose, spec, expected_epoch, expected_revision)
-        )
+        self.owner
+            .mutate(|| {
+                move |host| async move {
+                    host.rotate_issuer(purpose, spec, expected_epoch, expected_revision)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn revoke_issuer(
@@ -253,12 +327,15 @@ impl AuthBusAdminPort<'_> {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .revoke_issuer(purpose, issuer_id, key_epoch, expected_revision)
-        )
+        self.owner
+            .mutate(|| {
+                let issuer_id = issuer_id.clone();
+                move |host| async move {
+                    host.revoke_issuer(purpose, &issuer_id, key_epoch, expected_revision)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn retire_issuer_epoch(
@@ -268,12 +345,15 @@ impl AuthBusAdminPort<'_> {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRetirement, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .retire_issuer_epoch(purpose, issuer_id, key_epoch, expected_revision)
-        )
+        self.owner
+            .mutate(|| {
+                let issuer_id = issuer_id.clone();
+                move |host| async move {
+                    host.retire_issuer_epoch(purpose, &issuer_id, key_epoch, expected_revision)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn create_policy(
@@ -281,7 +361,9 @@ impl AuthBusAdminPort<'_> {
         spec: PolicySpec,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.create_policy(spec, time))
+        self.owner
+            .mutate(|| move |host| async move { host.create_policy(spec, time).await })
+            .await
     }
 
     pub async fn replace_policy(
@@ -290,12 +372,11 @@ impl AuthBusAdminPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .replace_policy(spec, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                move |host| async move { host.replace_policy(spec, expected_revision, time).await }
+            })
+            .await
     }
 
     pub async fn revoke_policy(
@@ -304,12 +385,15 @@ impl AuthBusAdminPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .revoke_policy(policy_id, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                let policy_id = policy_id.clone();
+                move |host| async move {
+                    host.revoke_policy(&policy_id, expected_revision, time)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn retire_policy(
@@ -318,12 +402,15 @@ impl AuthBusAdminPort<'_> {
         expected_revision: u64,
         retired_at_ms: u64,
     ) -> Result<(), AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .retire_policy(policy_id, expected_revision, retired_at_ms)
-        )
+        self.owner
+            .mutate(|| {
+                let policy_id = policy_id.clone();
+                move |host| async move {
+                    host.retire_policy(&policy_id, expected_revision, retired_at_ms)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn create_quota(
@@ -331,7 +418,9 @@ impl AuthBusAdminPort<'_> {
         spec: QuotaSpec,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.create_quota(spec, time))
+        self.owner
+            .mutate(|| move |host| async move { host.create_quota(spec, time).await })
+            .await
     }
 
     pub async fn replace_quota(
@@ -340,10 +429,11 @@ impl AuthBusAdminPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner.host.replace_quota(spec, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                move |host| async move { host.replace_quota(spec, expected_revision, time).await }
+            })
+            .await
     }
 
     pub async fn compact_terminal_reservations(
@@ -351,16 +441,20 @@ impl AuthBusAdminPort<'_> {
         older_than_ms: u64,
         limit: u32,
     ) -> Result<u32, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .compact_terminal_reservations(older_than_ms, limit)
-        )
+        self.owner
+            .mutate(|| {
+                move |host| async move {
+                    host.compact_terminal_reservations(older_than_ms, limit)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.sync_checkpoint())
+        self.owner
+            .mutate(|| move |host| async move { host.sync_checkpoint().await })
+            .await
     }
 }
 
@@ -373,19 +467,24 @@ impl AuthBusEffectPort<'_> {
     pub async fn trusted_time_challenge(
         &self,
     ) -> Result<Option<crate::TrustedTimeChallenge>, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.trusted_time_challenge())
+        self.owner
+            .mutate(|| move |host| async move { host.trusted_time_challenge().await })
+            .await
     }
 
     pub async fn observe_trusted_time_attestation(
         &self,
         attestation: &SignedTrustedTimeAttestation,
     ) -> Result<TrustedTimeSample, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .observe_trusted_time_attestation(attestation)
-        )
+        self.owner
+            .mutate(|| {
+                let attestation = SignedTrustedTimeAttestation {
+                    claims: attestation.claims.clone(),
+                    signature: attestation.signature.clone(),
+                };
+                move |host| async move { host.observe_trusted_time_attestation(&attestation).await }
+            })
+            .await
     }
 
     pub async fn authorize(
@@ -396,12 +495,16 @@ impl AuthBusEffectPort<'_> {
         policy_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<PolicyDecision, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .authorize(principal, action, scope_digest, policy_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                let principal = principal.clone();
+                let action = action.clone();
+                move |host| async move {
+                    host.authorize(&principal, &action, scope_digest, policy_revision, time)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn reserve(
@@ -410,7 +513,12 @@ impl AuthBusEffectPort<'_> {
         request: ReservationRequest,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.reserve(decision, request, time))
+        self.owner
+            .mutate(|| {
+                let decision = decision.clone();
+                move |host| async move { host.reserve(&decision, request, time).await }
+            })
+            .await
     }
 
     pub async fn mark_dispatch_attempted(
@@ -420,18 +528,23 @@ impl AuthBusEffectPort<'_> {
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner.host.mark_dispatch_attempted(
-                reservation_id,
-                expected_revision,
-                dispatch_digest,
-                time
-            )
-        )
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.mark_dispatch_attempted(
+                        &reservation_id,
+                        expected_revision,
+                        dispatch_digest,
+                        time,
+                    )
+                    .await
+                }
+            })
+            .await
     }
 
-    /// Claim only the first durable dispatch under the current owner lease.
+    /// Claim an operation's first dispatch through the current owner guard.
     pub async fn claim_dispatch_attempt(
         &self,
         reservation_id: &StableId,
@@ -439,15 +552,20 @@ impl AuthBusEffectPort<'_> {
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner.host.claim_dispatch_attempt(
-                reservation_id,
-                expected_revision,
-                dispatch_digest,
-                time
-            )
-        )
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.claim_dispatch_attempt(
+                        &reservation_id,
+                        expected_revision,
+                        dispatch_digest,
+                        time,
+                    )
+                    .await
+                }
+            })
+            .await
     }
 
     pub async fn mark_indeterminate(
@@ -456,12 +574,15 @@ impl AuthBusEffectPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .mark_indeterminate(reservation_id, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.mark_indeterminate(&reservation_id, expected_revision, time)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn cancel_reservation(
@@ -470,12 +591,15 @@ impl AuthBusEffectPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .cancel_reservation(reservation_id, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.cancel_reservation(&reservation_id, expected_revision, time)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn reconcile_expired_reservation(
@@ -484,12 +608,15 @@ impl AuthBusEffectPort<'_> {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        serialized_mutation!(
-            self,
-            self.owner
-                .host
-                .reconcile_expired_reservation(reservation_id, expected_revision, time)
-        )
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.reconcile_expired_reservation(&reservation_id, expected_revision, time)
+                        .await
+                }
+            })
+            .await
     }
 
     pub async fn settle(
@@ -497,7 +624,15 @@ impl AuthBusEffectPort<'_> {
         evidence: &SignedSettlementEvidence,
         time: TrustedTimeSample,
     ) -> Result<Settlement, AuthBusAuthorityError> {
-        serialized_mutation!(self, self.owner.host.settle(evidence, time))
+        self.owner
+            .mutate(|| {
+                let evidence = SignedSettlementEvidence {
+                    claims: evidence.claims.clone(),
+                    signature: evidence.signature.clone(),
+                };
+                move |host| async move { host.settle(&evidence, time).await }
+            })
+            .await
     }
 }
 
@@ -507,26 +642,31 @@ pub struct AuthBusReadPort<'a> {
 }
 
 impl AuthBusReadPort<'_> {
-    /// Inspect one committed local snapshot without reconciling or publishing it.
-    /// The cutoff only classifies the backlog; it is not a trusted-time sample.
-    pub async fn operational_snapshot(
-        &self,
-        expiry_cutoff_ms: u64,
-    ) -> Result<AuthorityOperationalSnapshot, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
-        self.owner.host.operational_snapshot(expiry_cutoff_ms).await
-    }
-
     pub async fn issuer_record(
         &self,
         purpose: IssuerPurpose,
         issuer_id: &StableId,
         key_epoch: Generation,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
+        self.owner.state.lease.assert_current()?;
         self.owner
+            .state
             .host
             .issuer_record(purpose, issuer_id, key_epoch)
+            .await
+    }
+
+    /// Inspect the checkpoint and backlog without reconciling storage.
+    /// This cutoff is diagnostic and does not establish trusted time.
+    pub async fn operational_snapshot(
+        &self,
+        expiry_cutoff_ms: u64,
+    ) -> Result<AuthorityOperationalSnapshot, AuthBusAuthorityError> {
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .operational_snapshot(expiry_cutoff_ms)
             .await
     }
 
@@ -535,33 +675,41 @@ impl AuthBusReadPort<'_> {
         issuer_id: &StableId,
         key_epoch: Generation,
     ) -> Result<IssuerRegistration, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
-        self.owner.host.message_issuer(issuer_id, key_epoch).await
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .message_issuer(issuer_id, key_epoch)
+            .await
     }
 
     pub async fn quota_snapshot(
         &self,
         quota_key: &StableId,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
-        self.owner.host.quota_snapshot(quota_key).await
+        self.owner.state.lease.assert_current()?;
+        self.owner.state.host.quota_snapshot(quota_key).await
+    }
+
+    /// Read the original operation identity without reserving or dispatching.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .reservation_by_operation(operation_id)
+            .await
     }
 
     pub async fn reservation(
         &self,
         reservation_id: &StableId,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
-        self.owner.host.reservation(reservation_id).await
-    }
-
-    /// Read existing live or archived reservation evidence without renewing it.
-    pub async fn reservation_by_operation(
-        &self,
-        operation_id: &StableId,
-    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
-        self.owner.lease.assert_current()?;
-        self.owner.host.reservation_by_operation(operation_id).await
+        self.owner.state.lease.assert_current()?;
+        self.owner.state.host.reservation(reservation_id).await
     }
 }
 
@@ -584,14 +732,8 @@ struct WriterLeaseDocument<'a> {
 }
 
 struct AuthorityWriterLease {
-    #[cfg(not(windows))]
-    file: File,
-    #[cfg(windows)]
-    file: Option<File>,
-    path: PathBuf,
-    payload: Vec<u8>,
-    #[cfg(windows)]
-    parents: [File; 2],
+    database: WriterLeaseFile,
+    checkpoint: WriterLeaseFile,
 }
 
 impl AuthorityWriterLease {
@@ -603,16 +745,16 @@ impl AuthorityWriterLease {
         validate_owner_id(owner_id)?;
         validate_separate_private_parents(database_path, checkpoint_path)?;
         #[cfg(windows)]
-        let parents = crate::private_windows::separate_parents(database_path, checkpoint_path)?;
-        let path = writer_lock_path(checkpoint_path)?;
+        let [database_parent, checkpoint_parent] =
+            crate::private_windows::separate_parents(database_path, checkpoint_path)?;
         let document = WriterLeaseDocument {
             schema_version: WRITER_LEASE_SCHEMA_VERSION,
             owner_id,
             process_id: std::process::id(),
-            database_path_digest: Digest32::of_bytes(database_path.to_string_lossy().as_bytes())
+            database_path_digest: Digest32::of_bytes(database_path.as_os_str().as_encoded_bytes())
                 .to_string(),
             checkpoint_path_digest: Digest32::of_bytes(
-                checkpoint_path.to_string_lossy().as_bytes(),
+                checkpoint_path.as_os_str().as_encoded_bytes(),
             )
             .to_string(),
         };
@@ -622,12 +764,97 @@ impl AuthorityWriterLease {
             return Err(AuthBusAuthorityError::UnsafeCheckpoint);
         }
 
-        let mut file = create_writer_lock(&path)?;
+        // Every constructor takes the database lease first. A second checkpoint
+        // name cannot create a second publisher for the same database.
+        let database = WriterLeaseFile::acquire(
+            writer_lock_path(database_path)?,
+            payload.clone(),
+            #[cfg(windows)]
+            database_parent,
+        )?;
+        let checkpoint = WriterLeaseFile::acquire(
+            writer_lock_path(checkpoint_path)?,
+            payload,
+            #[cfg(windows)]
+            checkpoint_parent,
+        )?;
+        let lease = Self {
+            database,
+            checkpoint,
+        };
+        lease.assert_current()?;
+        Ok(lease)
+    }
 
+    fn assert_current(&self) -> Result<(), AuthBusAuthorityError> {
+        self.database.assert_current()?;
+        self.checkpoint.assert_current()
+    }
+}
+
+#[cfg(unix)]
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct LeaseFileIdentity {
+    device: u64,
+    inode: u64,
+    uid: u32,
+    links: u64,
+    mode: u32,
+    length: u64,
+    modified_seconds: i64,
+    modified_nanoseconds: i64,
+    changed_seconds: i64,
+    changed_nanoseconds: i64,
+}
+
+#[cfg(unix)]
+impl From<&std::fs::Metadata> for LeaseFileIdentity {
+    fn from(metadata: &std::fs::Metadata) -> Self {
+        Self {
+            device: metadata.dev(),
+            inode: metadata.ino(),
+            uid: metadata.uid(),
+            links: metadata.nlink(),
+            mode: metadata.mode(),
+            length: metadata.len(),
+            modified_seconds: metadata.mtime(),
+            modified_nanoseconds: metadata.mtime_nsec(),
+            changed_seconds: metadata.ctime(),
+            changed_nanoseconds: metadata.ctime_nsec(),
+        }
+    }
+}
+
+struct WriterLeaseFile {
+    #[cfg(not(windows))]
+    file: File,
+    #[cfg(windows)]
+    file: Option<File>,
+    path: PathBuf,
+    payload: Vec<u8>,
+    #[cfg(unix)]
+    identity: LeaseFileIdentity,
+    #[cfg(windows)]
+    parent: File,
+}
+
+impl WriterLeaseFile {
+    fn acquire(
+        path: PathBuf,
+        payload: Vec<u8>,
+        #[cfg(windows)] parent: File,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        let mut file = create_writer_lock(&path)?;
         file.write_all(&payload)
             .and_then(|()| file.sync_all())
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         sync_parent(&path)?;
+        #[cfg(unix)]
+        let identity = LeaseFileIdentity::from(
+            &file
+                .metadata()
+                .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?,
+        );
         let lease = Self {
             #[cfg(not(windows))]
             file,
@@ -635,57 +862,43 @@ impl AuthorityWriterLease {
             file: Some(file),
             path,
             payload,
+            #[cfg(unix)]
+            identity,
             #[cfg(windows)]
-            parents,
+            parent,
         };
-        #[cfg(windows)]
+        // A failed identity check retains the witness for explicit recovery.
+        // Never unlink a pathname after observing lost ownership.
         lease.assert_current()?;
-        #[cfg(not(windows))]
-        if let Err(error) = lease.assert_current() {
-            let _ = std::fs::remove_file(&lease.path);
-            return Err(error);
-        }
         Ok(lease)
     }
 
     #[cfg(unix)]
     fn assert_current(&self) -> Result<(), AuthBusAuthorityError> {
-        let path_metadata = std::fs::symlink_metadata(&self.path)
-            .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
-        let file_metadata = self
-            .file
-            .metadata()
-            .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
-        let identity = |metadata: &std::fs::Metadata| {
-            (
-                metadata.dev(),
-                metadata.ino(),
-                metadata.uid(),
-                metadata.nlink(),
-                metadata.mode(),
-            )
+        let metadata_matches = || -> Result<(), AuthBusAuthorityError> {
+            validate_private_regular_file(&self.path)
+                .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
+            let path_metadata = std::fs::symlink_metadata(&self.path)
+                .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
+            let file_metadata = self
+                .file
+                .metadata()
+                .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
+            if LeaseFileIdentity::from(&path_metadata) != self.identity
+                || LeaseFileIdentity::from(&file_metadata) != self.identity
+                || path_metadata.len() != self.payload.len() as u64
+                || path_metadata.len() > MAX_CONTROL_FILE_BYTES
+            {
+                return Err(AuthBusAuthorityError::WriterLeaseLost);
+            }
+            Ok(())
         };
-        if !path_metadata.is_file()
-            || path_metadata.nlink() != 1
-            || path_metadata.mode() & 0o077 != 0
-            || identity(&path_metadata) != identity(&file_metadata)
-            || path_metadata.len() > MAX_CONTROL_FILE_BYTES
-            || self
-                .path
-                .canonicalize()
-                .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?
-                != self.path
-        {
-            return Err(AuthBusAuthorityError::WriterLeaseLost);
-        }
-        let mut bytes = Vec::new();
-        File::open(&self.path)
-            .and_then(|mut file| {
-                std::io::Read::by_ref(&mut file)
-                    .take(MAX_CONTROL_FILE_BYTES + 1)
-                    .read_to_end(&mut bytes)
-            })
+        metadata_matches()?;
+        let mut bytes = vec![0; self.payload.len()];
+        self.file
+            .read_exact_at(&mut bytes, 0)
             .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
+        metadata_matches()?;
         if bytes != self.payload {
             return Err(AuthBusAuthorityError::WriterLeaseLost);
         }
@@ -700,7 +913,7 @@ impl AuthorityWriterLease {
                 .ok_or(AuthBusAuthorityError::WriterLeaseLost)?,
             &self.path,
             &self.payload,
-            &self.parents,
+            &self.parent,
         )
     }
 
@@ -710,7 +923,7 @@ impl AuthorityWriterLease {
     }
 }
 
-impl Drop for AuthorityWriterLease {
+impl Drop for WriterLeaseFile {
     fn drop(&mut self) {
         if self.assert_current().is_ok() {
             #[cfg(not(windows))]
@@ -848,10 +1061,9 @@ fn prepare_new_database_file(_path: &Path) -> Result<(), AuthBusAuthorityError> 
 #[cfg(unix)]
 fn validate_database_files(database_path: &Path) -> Result<(), AuthBusAuthorityError> {
     validate_private_regular_file(database_path)?;
-    let raw = database_path.to_string_lossy();
     for suffix in ["-wal", "-shm"] {
-        let path = PathBuf::from(format!("{raw}{suffix}"));
-        if path.exists() {
+        let path = database_companion_path(database_path, suffix);
+        if control_entry_exists(&path)? {
             validate_private_regular_file(&path)?;
         }
     }
@@ -887,6 +1099,20 @@ fn validate_private_regular_file(path: &Path) -> Result<(), AuthBusAuthorityErro
         return Err(AuthBusAuthorityError::UnsafeCheckpoint);
     }
     Ok(())
+}
+
+fn database_companion_path(database_path: &Path, suffix: &str) -> PathBuf {
+    let mut path = database_path.as_os_str().to_os_string();
+    path.push(suffix);
+    PathBuf::from(path)
+}
+
+fn control_entry_exists(path: &Path) -> Result<bool, AuthBusAuthorityError> {
+    match std::fs::symlink_metadata(path) {
+        Ok(_) => Ok(true),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(AuthBusAuthorityError::Storage(error.to_string())),
+    }
 }
 
 fn writer_lock_path(checkpoint_path: &Path) -> Result<PathBuf, AuthBusAuthorityError> {
@@ -933,14 +1159,10 @@ fn write_initial_checkpoint(
                 AuthBusAuthorityError::Storage(error.to_string())
             }
         })?;
-    let result = file
-        .write_all(&payload)
+    // Keep an incomplete witness on I/O failure; bootstrap must not adopt it.
+    file.write_all(&payload)
         .and_then(|()| file.sync_all())
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()));
-    if result.is_err() {
-        let _ = std::fs::remove_file(path);
-        return result;
-    }
+        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
     sync_parent(path)
 }
 
@@ -976,15 +1198,25 @@ fn sync_parent(path: &Path) -> Result<(), AuthBusAuthorityError> {
 #[path = "owner_tests.rs"]
 mod tests;
 
-#[cfg(all(test, unix))]
-#[path = "owner_pq_tests.rs"]
-mod pq_tests;
-
 #[cfg(windows)]
 fn sync_parent(path: &Path) -> Result<(), AuthBusAuthorityError> {
     crate::private_windows::sync_parent(path)
 }
 
+#[cfg(all(test, unix))]
+#[path = "owner_pq_tests.rs"]
+mod pq_tests;
+
 #[cfg(all(test, windows))]
 #[path = "owner_windows_tests.rs"]
 mod windows_tests;
+
+#[cfg(not(windows))]
+fn validate_existing_database_files(path: &Path) -> Result<(), AuthBusAuthorityError> {
+    validate_database_files(path)
+}
+
+#[cfg(windows)]
+fn validate_existing_database_files(path: &Path) -> Result<(), AuthBusAuthorityError> {
+    crate::private_windows::validate_existing_database(path)
+}

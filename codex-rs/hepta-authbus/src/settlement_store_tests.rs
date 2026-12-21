@@ -490,16 +490,24 @@ async fn settlement_rejects_a_signature_not_registered_in_the_owner_transaction(
             &reservation.reservation_id,
             reservation.revision,
             reservation.effect_digest,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("mark dispatch");
     let registered = SigningKey::from_bytes(&[44; 32]);
     enroll_settlement(&store, &registered).await;
     let forged = SigningKey::from_bytes(&[45; 32]);
-    let signed = evidence(&forged, &dispatched, SettlementStatus::Completed, 5, 1_600);
+    let signed = evidence(
+        &forged,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
     assert!(matches!(
-        store.settle(&signed, sample(6, 1_600)).await,
+        store
+            .settle(&signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+            .await,
         Err(AuthBusAuthorityError::InvalidSettlementSignature)
     ));
 }
@@ -512,7 +520,7 @@ async fn settlement_reloads_and_enforces_current_issuer_revocation() {
             &reservation.reservation_id,
             reservation.revision,
             reservation.effect_digest,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("mark dispatch");
@@ -527,9 +535,17 @@ async fn settlement_reloads_and_enforces_current_issuer_revocation() {
         )
         .await
         .expect("revoke issuer");
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, 5, 1_600);
+    let signed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
     assert!(matches!(
-        store.settle(&signed, sample(6, 1_600)).await,
+        store
+            .settle(&signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+            .await,
         Err(AuthBusAuthorityError::SettlementIssuerRevoked)
     ));
 }
@@ -555,15 +571,23 @@ async fn settlement_rereads_registration_and_revocation_inside_the_commit_transa
             &reservation.reservation_id,
             1,
             reservation.effect_digest,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .unwrap();
     let key = SigningKey::from_bytes(&[42; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, 5, 1_600);
+    let signed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
     let quota = store.quota_snapshot(&dispatched.quota_key).await.unwrap();
     assert!(matches!(
-        store.settle(&signed, sample(6, 1_600)).await,
+        store
+            .settle(&signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+            .await,
         Err(AuthBusAuthorityError::IssuerMissing)
     ));
     enroll_settlement(&store, &key).await;

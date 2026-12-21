@@ -111,6 +111,10 @@ impl AuthBusAuthorityHost {
         Ok(host)
     }
 
+    pub(crate) async fn close(&self) {
+        self.store.pool.close().await;
+    }
+
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
         let external = self.checkpoint.read()?;
         if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
@@ -351,8 +355,8 @@ impl AuthBusAuthorityHost {
         self.finish(result).await
     }
 
-    /// Claim the first dispatch atomically. Unlike recording an existing
-    /// attempt, a repeated call never permits the external effect again.
+    /// Claim the first dispatch atomically. Repeated calls may reconcile
+    /// existing evidence but cannot claim the external effect again.
     pub async fn claim_dispatch_attempt(
         &self,
         reservation_id: &StableId,
@@ -434,20 +438,20 @@ impl AuthBusAuthorityHost {
         self.store.quota_snapshot(quota_key).await
     }
 
-    pub async fn reservation(
-        &self,
-        reservation_id: &StableId,
-    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        self.store.reservation(reservation_id).await
-    }
-
-    /// Recover existing reservation evidence by operation ID without reserving
-    /// quota or granting permission to dispatch.
+    /// Recover existing reservation evidence without renewing quota or
+    /// granting permission to dispatch.
     pub async fn reservation_by_operation(
         &self,
         operation_id: &StableId,
     ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
         self.store.reservation_by_operation(operation_id).await
+    }
+
+    pub async fn reservation(
+        &self,
+        reservation_id: &StableId,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.store.reservation(reservation_id).await
     }
 }
 
