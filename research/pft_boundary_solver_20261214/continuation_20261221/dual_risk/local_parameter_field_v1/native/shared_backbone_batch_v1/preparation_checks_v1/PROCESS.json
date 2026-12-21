@@ -1,0 +1,67 @@
+{
+  "schema": "pft.shared-backbone-batch.preparation-checks.v1",
+  "source_manifest_sha256": "2ca70bc3a88f8fc2b4aed6ebd4924066bc1a71c993ace1dd55c9fa822ad6586c",
+  "job_id": "1a299eda078-d253-5293",
+  "idempotency_key": "pft-shared-backbone-preparation-checks-95e8-v1",
+  "request_digest": "cffc9d91f6878e3387887cf1470e11390232b4a19e03d8d8239b1ce17e6dbe08",
+  "reused": false,
+  "limits": {
+    "timeout_seconds": 30,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 200,
+    "nice": 15
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "tests_passed": 5,
+  "unittest_reported_seconds": 0.003,
+  "model_calls": 0,
+  "torch_imported": false,
+  "resources": {
+    "memory_max_bytes": 1073741824,
+    "cpu_quota": 200000,
+    "cpu_period": 100000,
+    "affinity_cpu_count": 32,
+    "loadavg": [
+      0.40380859375,
+      0.7763671875,
+      0.9599609375
+    ]
+  },
+  "existing_input_identity": {
+    "bytes": 13991,
+    "sha256": "29497774028ab7e7ec2d42878fd4c4af6c79037d31ef53dedfd38985a63f5309",
+    "arrays": {
+      "contexts": {
+        "shape": [
+          64,
+          128
+        ],
+        "dtype": "int64",
+        "raw_sha256": "3f07b4ac3bd39073e4df5256abcd127b87b440589f99685b223199ff5ac254ce"
+      },
+      "labels": {
+        "shape": [
+          64
+        ],
+        "dtype": "int64",
+        "raw_sha256": "8f0e770d8ab65820bb5c941718c26126f8107f892f313414818afa17ca7f8577"
+      },
+      "token_starts": {
+        "shape": [
+          64
+        ],
+        "dtype": "int64",
+        "raw_sha256": "61c8f44c8bf062ab1b030a2d345857e71c77b0c511a77378aef3af192a34e040"
+      }
+    }
+  },
+  "scientific_source_execution_authorized": false,
+  "actual_model_launches": 0,
+  "source_read_preparation_note": "A first multi-file read with dot-dot path components was rejected before reading; canonical absolute paths succeeded. No model or scientific execution occurred."
+}
