@@ -80,3 +80,11 @@ LP 的 2 个负根和 51 个负状态仍位于原 IID 层；原 OOD 层有 1 个
 归档大小和完整 SHA 见 [ARCHIVE_RECEIPT.json](ARCHIVE_RECEIPT.json)。解包时读取 BUNDLE_MANIFEST.json；对每项验证 objects/<sha256> 的字节数与哈希，再恢复其逻辑路径。INPUT_MANIFEST.json 保留每个历史数据项的完整源包路径、成员名、字节数和哈希。复制路径的重定位不授权修改输入或把本次数字环境冒充另一台机器的原环境。
 
 原始运行脚本是 [run.py](run.py)，启动前准备脚本是 [prepare.py](prepare.py)。重放结束后未再执行 Actor 或动态规划；后续仅进行保存字节审计、归档、传输和研究文件发布。新的归档保存回执单独记录，不能用本地临时路径冒充已经保存成功。
+
+### 持久化交付已完成
+
+完整新归档已保存：[Hepta_Fixed241_Same_Epoch_Replay_20261221_0b80.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-8a4fc94ce5d48191aeaa0b795bcf106b_8da960a3c0b48191a74898256d846263&account_id=personal)。保存回执与完整 SHA 见 [LIBRARY_RECEIPT.json](LIBRARY_RECEIPT.json)。
+
+回收时固定同一远端文件版本，逐块验证 729 个块，再验证 47,719,112 字节整包 SHA 和全部 2,673 个唯一对象。包内 5,316 个逻辑文件及全部 241 世界的两臂完整 forward，共 10,540,000 个新 F64 字，都已在本地复核。详见 [DOWNLOAD_VERIFICATION.json](DOWNLOAD_VERIFICATION.json) 和 [CHUNK_TRANSFER_LEDGER.json](CHUNK_TRANSFER_LEDGER.json)。最初五次远端读取失败的客户端错误记录保留，同版本缺块后来全部恢复；不将传输重试计为新的科学试验。
+
+正式单次运行与只读审计的作业身份、资源上限和实际成本另见 [RUN_LEDGER.json](RUN_LEDGER.json)。
