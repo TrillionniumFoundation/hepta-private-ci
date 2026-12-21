@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming：实际权重、共享修复与 HIA 闭环
 
-本版：V66。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
+本版：V67。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
 
 ## 一、目前最有用的结论
 
@@ -14,7 +14,9 @@
 
 V65 已实际求出一份共享 Q147 候选，但 F32 存储后 8 条新动作比较失败，原 46,686 项后验中另有 517 条失败；候选已拒绝。最新表格方法的三臂留下了完整模型和测试输出，直接程序构造的准确率为 77.58%，两条 Adam200 对照为 72.28% 和 70.40%，同时保留原执行收尾资格失败。固定 BP 目标的闭式候选也已精确检查：22,545 个保护行中 1,130 个违反，证明只沿目标特征方向缩放不能满足本次目标和保护。[Q147ACT]；[POSTACT]；[RANKACT]
 
-V66 已把旧保护与新目标放入同一个 **18,251 行、148 变量**的 robust LP。一次 HiGHS 求解以 status 2、855 次迭代结束，没有返回候选；完整数值原件已保全。这个结果尚未给出原 F32 接受域的精确不可行证明，三层精确障碍诊断正在具体化。[JOINT]
+共同 **18,251 行、148 变量**的 robust LP 已以 status 2、855 次迭代结束，没有返回候选。随后三层精确诊断完整扫描了含盒的 18,545 行，在原约束 O、精确 reserve 层 E、向上 F64 层 D 中均没有常量或相反法向冲突；它排除了这些一行／二行障碍，整体可行性仍未决。当前没有原 F32 接受域的精确不可行证明。[JOINT]；[OPPOSED]
+
+新增两个与实际权重绑定的结构结果：Pocket4 第一层父、当前 LoRA 的 B 列空间无非零交集，固定当前 B 无法表达整个父更新；正常 Colab 实验则证明 River 的 32×19 训练矩阵满列秩，保持全部预激活的权重代表只能是原 D。另从原训练标签证明，固定负方向的单 ReLU 编辑最多达到 31/32，既有 D 已达这个上界。这些结果明确指出哪些重复优化无法继续推进目标；它们不等于全面否定更宽的权重编辑。[P4ALTER]；[ROWACT]；[MONOTONE]
 
 HIA 的 **319 状态、957 条读出行**、40 例原生功能验证均已通过；本轮进一步完成真实 **9,093 条 cut 与 95 个聚合族**，包括 30,305 组局部区间和完整输出字节。固定来源下的真实范围组合已得到实际验证，完整模型候选、全局 NDU 和生产采用仍需独立结果。[H319]；[H40]；[HREAL]
 
@@ -22,7 +24,7 @@ HIA 的 **319 状态、957 条读出行**、40 例原生功能验证均已通过
 
 ### 2.1 最新只读观察
 
-V65 再次只读取得 control、evaluation 和完整 adapter，**不是原子快照**。控制文件的来源时间是设备记录的 2026-12-21 15:33:57.728 America/New_York，保留来源时钟，不将其改写成用户日历时间。读取结果仍为 114 completed、2 failed、0 running、0 admitted，设备处于 **HOLD_NEW_TRAINING_FORWARD_WINDOW**。[P4]
+V67 再次只读取得 control、evaluation 和完整 adapter，**不是原子快照**。控制文件的来源时间是设备记录的 2026-12-21 16:54:48.981 America/New_York，保留来源时钟，不将其改写成用户日历时间。读取结果仍为 114 completed、2 failed、0 running、0 admitted，设备处于 **HOLD_NEW_TRAINING_FORWARD_WINDOW**。这次检查时没有正在运行的训练或预测 worker。[P4]
 
 当前候选 ID 为 8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a。完整 adapter.safetensors 为 9,988 B，SHA256 为 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0，与前次 V60 相同。
 
@@ -42,9 +44,21 @@ V65 再次只读取得 control、evaluation 和完整 adapter，**不是原子�
 
 实际配置为每个 job 从指定父模型开始，job 间重置优化器；episode 内连续保留优化器状态。价格阶段最多 32 条唯一记录、4 epochs、64 次优化步，固定取末次预算点。辅助 ACT 阶段为独立 AdamW，最多 20 对、40 条唯一记录、80 次优化步，encoder 与 price 参数不更新。重复 presentation 不增加独立样本，114 completed 也不代表 114 次累积模型升级。[P4]
 
-当前候选仍注册为 **NO_FORWARD_TRIAL**，future_observations=0，trial_allocated=false。V65 的两个 blocker 是 HOST_FULL_MEMORY_PSI_PRESSURE 和 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；可用内存为 14,135,660,544 B，full-memory PSI avg10=1.47、avg60=0.32。工作负载归因标记为 NOT_ESTABLISHED，不能把压力直接归因到某个应用。评估累计 observed=1,005、censored=3,431、REJECTED=71，active_prediction_workers=0；这些累计统计不能充当当前无 forward 候选的收益。automatic_trading=false、broker_orders_sent=0、promotion_performed=false。[P4]
+当前候选仍注册为 **NO_FORWARD_TRIAL**，future_observations=0，trial_allocated=false。V67 的内存压力 blocker 已不再出现：可用内存为 13,506,158,592 B，full-memory PSI avg10/avg60 均为 0，资源 blocker 列表为空；剩余 blocker 为 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT。状态读取没有重新核源数据，且明确不赋予 worker 启动权限。评估累计 observed=1,005、censored=3,431、REJECTED=71，active_prediction_workers=0；这些累计统计不能充当当前无 forward 候选的收益。automatic_trading=false、broker_orders_sent=0、promotion_performed=false。没有修改服务、准入、模型或交易入口。[P4]
 
 离线解析修复可以减少权重搜索成本，但不能生成尚未出现的市场观察，也不能用训练损失代替部署后的收益。
+
+### 2.3 ALTER 适配的实际输入与父锚点
+
+固定 HeptaTrader 源 ffec655e 与保存参数共同确认：scorer.1 是完整 768→768 层的输出行 0–3 适配，实际输入是 LayerNorm(m)；scorer.3 是 768→1，其输入是前一层 GELU 输出；act_head.2 是完整 256→2 层的输入列 0–63 适配，输出含义为 ACT／ESCALATE。六张量 shape 不能替代完整层的输入／输出语义。[P4ALTER]
+
+现有持久 parent-action-cache 只有两维父 ACT logits；已读源码中的缓存分别位于 LayerNorm 前及完整 772 维 ACT 输入处，不是目标层实际输入矩。已查原件没有所需的逐层二阶矩，也不能用另一 CoreWSP 实验的 moments 替代。修改 scorer.1 会改变 scorer.3 和 ACT 的输入；detach 只断梯度，不断函数值依赖。[P4ALTER]
+
+对固定父／子 adapter 的唯一整数诊断处理 4,692 个 F32 字、5 个 minor、112 次整数乘。scorer.1 的父 B、当前 B 各秩 2，拼接秩 4；父 A 也秩 2。故两个输出列空间交集为零，整个父更新无法由固定当前 B 的 A 修改表达。父子 CPU 共 0.089819601 秒，0 模型前向、0 统计、0 权重写入。有限 guard 的硬保护仍取决于实际输入：在同行、同底座、同输入合同下，必要充分条件是 A_parent K=0；当前没有 K 的观测。父子底座一致性依赖既有 metadata／descriptor／三块 tensor 记录，本次没有重读 live 完整底座。[P4ALTER]；[PARENT]
+
+真实父锚点的推导已给出。设 Dc=BcAc，Dp 为对齐后的父响应，PB 为当前 Bc 的列空间投影，固定 μ>0，M=Cn+sCg+μI。以预先选定的有效矩阵 R 作 ridge 锚点时，唯一有效更新为 PB(DcCn+sDpCg+μR)M⁻¹。保护真实父不等于向零更新收缩；选列场景还必须保留 DpCgPᵀ 交叉项。联合 rank-4 基可去除本例输出列空间障碍，却增加容量，且不能消除输入方向上的目标冲突。[PARENT]
+
+正确 tap 捕获、布局与离线映射草案已经发布，但保持 UNBOUND／未执行。三模块双 role 的完整 second＋mean＋count 是 18,965,552 B；ACT-only 是 66,576 B。统计来源、采集 forward、下游输入变化和存储后质量都还必须实测。当前没有实际 Pocket4 ALTER 候选或其 NDU 收益。[P4ALTER]
 
 
 ## 三、最新 Weight-Space Programming：方法与复现
@@ -151,7 +165,9 @@ River 模型第二隐藏层的单元 7，其 18 个输入权重、一个偏置�
 
 对固定训练特征 Z=[H,1] 与原单元输入 u_D，行空间投影 u_E=P_row(Z)u_D 是满足 Zu_E=Zu_D 的唯一最小 L2 代表，范数减少量恰为被移除的零空间分量平方。这个结论保持训练预激活，未见点的变化取决于它在训练零空间上的分量；它本身不保证测试质量改善。[ROWSPACE]
 
-本轮已写出固定原 H、32×19 精确整数消元、一次直接有理数到 F32 舍入与完整训练门的 Colab 实验源码，尚无这项云实验的实际结果。实际 gate 要求保持原 30 个正确训练点、目标点正确，并且 E 与 D 的全部 32 个预测相同；通过后才评价固定五臂，已曝光测试继续作为开发集报告。
+该实验已经经正常 HeptaRuntime plan／execute／collect 在 Colab 实际完成，资源按同一身份释放。精确整数消元得到 rank(Z)=19，按预定分支正常早停：0 新候选、0 RN32、0 前向、0 梯度步。4,332 次 Bareiss 更新、8,664 次整数乘，实际最大位长 1,997；整数阶段 CPU 0.04531855 秒，云源程序 CPU 2.484081408 秒、wall 4.383690302 秒，后两项含来源检查等，不能相加或当作全部云流程耗时。真实 Python 3.13.18／NumPy 2.4.6 的来源与终态已核。[ROWACT]
+
+因此本例没有可删去的训练零空间分量，任何正定度量下保持全部这些预激活的代表仍是 D；预定的 E 与五臂新测试均未发生。只保护最终分类、允许有界误差或改变表示仍是更宽问题。另一项原标签核对发现原错误恰为 index21 的 class0 与 index24 的 class1；固定负方向单 ReLU 不能修复后者，故该族实数训练上界是 31/32，D 已达界。已推导仅动作保护的不等式与严格凸最小范数问题，尚未执行新的读出候选。[MONOTONE]
 
 进一步推导表明，最小欧氏权重范数依赖表示尺度。若预先固定正定函数度量 S，独立约束基 B 下的唯一代表是 S⁻¹Bᵀ(BS⁻¹Bᵀ)⁻¹Bu_D；把特征、权重和 S 一起作相应坐标变换，目标才保持一致。同一受保护训练行产生的半正定二阶矩在整个训练等价类上的能量恒定，不能独自决定训练支持之外应如何改变。[METRIC]
 
@@ -250,7 +266,9 @@ V1 在模型绑定前缺列 charset_normalizer 来源，0 LP；随后一次正�
 
 进程、来源和保全合同均完成，scientific_completed=true，错误与拒绝事件为 0；科学结果状态为 NO_FINITE_COMPLETE_SOLE_LP_ENDPOINT。完整保存 LP 数组 21,758,744 B，实际 raw work 30,114,470 B，完整归档 40,794,089 B。父层加 wait4 CPU 为 **18.535465177 秒**，归档后父层 wall 为 18.588814582 秒。原 PID maps 收尾问题已在这次实际执行中闭合。[JOINT]
 
-该求解器状态没有提供精确 Farkas 乘子。下一项无 solver 的有限诊断分别检查：原未加 reserve 的 strict/weak 合同 O；精确加 reserve、τ=0 的闭投影 E；实际向上 F64 RHS 的闭投影 D。常量或相反法向的精确矛盾可以明确其所属层；仅 E/D 冲突不能证明整个原 F32 域无解，没有找到简单支撑也不能证明可行。
+该求解器状态没有提供精确 Farkas 乘子。后续无 solver 的有限诊断已实际完成：检查原未加 reserve 的 strict/weak 合同 O、精确加 reserve 且 τ=0 的闭投影 E，以及向上 F64 RHS 的闭投影 D，共 18,545 行。17,209 个非零法向全部通过精确 unit∞=1 门，形成 10,354 组；1,336 个常量行 RHS 在三层均严格为负。三层均为 0 常量冲突、0 相反比例法向冲突，结论 NARROW_DIAGNOSTIC_UNRESOLVED。[OPPOSED]
+
+这排除了本次固定行集的一行／二行障碍，不证明共同可行；至少三行的非负组合仍待研究。实际运行 scientific_completed=true、0 error/denial、0 求解器／候选／Actor／DP／训练；父＋wait4 CPU 为 6.554211266 秒。完整原档 40,597,313 B、419 成员保全，原 LP 无解报告未改写。下一项拟用归一化对偶提出小支撑，再用原字精确代数区分 O/E/D；近似 dual 或 solver status 不能单独给出精确结论。[OPPOSED]
 
 ## 六、直接编辑与传统训练：已经完成的质量比较
 
@@ -430,13 +448,13 @@ V_{\pi'}-V_\pi=(I-K_{\pi'})^{-1}A_\pi^{\pi'}.
 
 ## 九、资源与剩余 blocker
 
-V65 再次通过 HeptaRuntime 正常接口检查 Colab/Kaggle：Colab 当前 authenticated=true、resource_eligible=true、ready=true，活动 runtime=0，已没有先前 EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING；Kaggle 仍为 HTTP_ERROR、ready=false，不能据此断言凭据失效。已读取正常 plan／execute／collect 及私有输入协议，下一项适合的实际实验优先使用 Colab。此次刷新本身没有分配云资源或提交科学任务；ready 不保证后续成功分配。来源观察时间按设备原样保存。[CLOUD]
+V65 的正常接口检查确认 Colab 可用，Kaggle 返回 HTTP_ERROR／ready=false，后者不等于凭据失效。V67 已进一步完成一次真实 Colab 科学请求：冻结私有源码和输入，经正常计划、一次执行、完整 collect 与 release，状态 COLLECTED。原科学过程为上述精确 rank19 诊断，0 新训练／前向。8 件 artifact 与两份日志全字节核对，三个原分片重组 1,147,247 B 归档；首次并发读取发生的 6 个 SSH 连接关闭错误保留，降到三路只读后收取成功，没有科学重跑。[CLOUD]；[ROWACT]
 
 | 原目标 | 当前状态 | 关闭所需的实质结果 |
 | --- | --- | --- |
-| Pocket4 权重与训练谱系 | 原件及当前只读状态已核 | 新 forward 窗口、成熟观察、同候选端到端收益 |
-| 最新方法复现 | SCAN 九臂、Post-Cutoff 三臂和零单元单次编辑已完成；训练与测试结果分列 | 修复保护覆盖、强基线及独立未见检验 |
-| 六世界根修复 | 抽象严格改善已证明；首次候选拒绝；加入旧门与 reserve 的共同 LP 无末点 | 区分原约束冲突与充分子域过紧，取得可行存储候选及实际 Actor／价值结果 |
+| Pocket4 权重与训练谱系 | 最新只读状态与原字已核；父子 B 表达类障碍精确定位 | 正确层输入统计、新 forward 窗口、成熟观察及同候选收益 |
+| 最新方法复现 | SCAN 九臂、Post-Cutoff 三臂、零单元编辑与正常 Colab 满秩诊断已完成 | 双方向修复、保护覆盖、强基线及独立未见检验 |
+| 六世界根修复 | 抽象严格改善已证明；首次候选拒绝；共同 LP 无末点；无一行／二行精确障碍 | 识别多行结构或过紧子域，取得可行存储候选及实际 Actor／价值结果 |
 | 全状态价值保护 | 三处一步包络冲突实际确认，当前根不可达 | 新全域构造或明确可行域，保留原失败 |
 | 状态／首达／Reset 编辑 | 语义与部分表示上界建立 | 动态候选及闭环质量，不能用 head 资格替代 |
 | HIA 原生规划 | 行、逆像、投影、40 例功能与真实 9,093 cut＋95 聚合均实测通过 | 完整规划编排、候选来源链与 owner 事务接合 |
@@ -462,7 +480,7 @@ V65 再次通过 HeptaRuntime 正常接口检查 Colab/Kaggle：Colab 当前 aut
 [HAR]: https://arxiv.org/abs/2612.29121v1
 [TOOLS]: https://arxiv.org/abs/2612.27474v1
 [ASPIRE]: https://arxiv.org/abs/2612.29914v1
-[P4]: https://chatgpt.com/library?file_id=libfile_fde3_f-4a2eb96e3f308191a2bfcd3bcb51749e_8da960a3c0b48191a74898256d846263&account_id=personal
+[P4]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a508e1c493884c2e84ad03e6f317bb3a88ce843/qualification/wsp_research_continuation_20261220_v67_6016/representation_diagnostics/Pocket4_Readonly_Refresh_V67_Public_Summary.json
 [P4G]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11ce5c38852a9186db80ffa31c2b8f8c23655600/research/wsp_pocket4_effective_geometry_20261221_0b80/README_ZH.md
 [C3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_research_continuation_20261220_v62_6016/three_conflict_all_legal_actual/REPORT_ZH.md
 [H319]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/e96704e0de51df0eaaba0cda6de7935071136dc8/experiments/weight/hia_fixed_rows_real319_byte_composition_source_20261221_v1/actual_v3/ACTUAL_REPORT_ZH.md
@@ -486,3 +504,8 @@ V65 再次通过 HeptaRuntime 正常接口检查 Colab/Kaggle：Colab 当前 aut
 [MONTH]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/27d58661d48647f51869d001218004a905011f75/qualification/wsp_research_continuation_20261220_v66_6016/representation_theory/WSP_Representation_Claims_And_Month_Domain_ZH.md
 [METRIC]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1a8fcc54112bd962736c868de2bef55ff4390476/qualification/wsp_research_continuation_20261220_v66_6016/representation_theory/Representation_Gauge_And_Functional_Metric_ZH.md
 [ALTER]: https://arxiv.org/html/2612.16706v1
+[OPPOSED]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a508e1c493884c2e84ad03e6f317bb3a88ce843/qualification/wsp_research_continuation_20261220_v63_6016/q147_exact_opposed_unresolved_actual/afteronly/REPORT_Q147_EXACT_OPPOSED_UNRESOLVED_ZH.md
+[ROWACT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fe5cf254626f4507fd866a69c1ce07dfdd0b4871/qualification/wsp_research_continuation_20261220_v67_6016/rowspace_colab_actual/Hepta_River_Training_Rowspace_Actual_Full_Rank_ZH.md
+[P4ALTER]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/7361a9fbcc6160dcd3a9b629869293dc897dac14/qualification/wsp_alter_pocket4_readonly_v65/Hepta_ALTER_Pocket4_Readonly_Source_Adaptation_ZH.md
+[PARENT]: https://github.com/TrillionniumFoundation/hepta-private-ci/tree/07d535c95fd6d2b0b267a31542778d31b4300031/qualification/wsp_research_continuation_20261220_v67_6016/lora_parent_anchor_theory
+[MONOTONE]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a508e1c493884c2e84ad03e6f317bb3a88ce843/qualification/wsp_research_continuation_20261220_v67_6016/representation_diagnostics/Full_Rank_And_Monotone_Edit_Quality_Limits_ZH.md
