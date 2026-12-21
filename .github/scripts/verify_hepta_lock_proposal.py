@@ -103,9 +103,18 @@ def inspect_cargo_delta(before, after, policy):
         ("codex-hepta-agent-qualification", "0.0.0", None),
         ("codex-hepta-authbus", "0.0.0", None),
         ("codex-hepta-evidence", "0.0.0", None),
+        ("codex-hepta-contracts", "0.0.0", None),
+        ("codex-hepta-infer-worker-host", "0.0.0", None),
+        ("codex-hepta-matrix-sdk", "0.0.0", None),
+        ("codex-hepta-shadow-qualification", "0.0.0", None),
+        ("codex-hepta-supervisor", "0.0.0", None),
+        ("codex-utils-windows-private-state", "0.0.0", None),
     }
     new_local = {key for key, row in local_map.items() if row["beforePackage"] is None}
-    assert new_local == {("codex-hepta-agent-qualification", "0.0.0", None)}
+    assert new_local == {
+        ("codex-hepta-agent-qualification", "0.0.0", None),
+        ("codex-utils-windows-private-state", "0.0.0", None),
+    }
     for key, row in local_map.items():
         assert (
             (key not in old)
@@ -118,7 +127,7 @@ def inspect_cargo_delta(before, after, policy):
             "version": key[1],
         }
         expected = {tuple(x) for x in row["afterTargets"]}
-        assert len(expected) == len(row["afterTargets"]) and expected <= set(old)
+        assert len(expected) == len(row["afterTargets"]) and expected <= (set(old) | new_local)
     registry = "registry+https://github.com/rust-lang/crates.io-index"
     old_pastey = ("pastey", "0.2.1", registry)
     new_pastey = ("pastey", "0.2.3", registry)
@@ -362,7 +371,11 @@ def inspect_locked_metadata(raw, source, policy):
         ]
         assert len(found) == 1
         package = found[0]
-        relative = "codex-rs/" + name.removeprefix("codex-") + "/Cargo.toml"
+        relative = (
+            "codex-rs/utils/windows-private-state/Cargo.toml"
+            if name == "codex-utils-windows-private-state"
+            else "codex-rs/" + name.removeprefix("codex-") + "/Cargo.toml"
+        )
         assert Path(package["manifest_path"]) == source / relative
         assert {d["name"] for d in package["dependencies"]} == {
             x[0] for x in row["afterTargets"]

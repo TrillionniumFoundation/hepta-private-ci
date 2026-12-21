@@ -11,9 +11,9 @@
     "manifestPins": [
       {
         "path": "codex-rs/Cargo.toml",
-        "bytes": 24907,
-        "gitBlob": "c5dd3ae408d0408a67f67453160b49a2ed8faa6f",
-        "sha256": "0bf28d36decb47486e73150fcd4d9a00c84372a2785a7bf58ea745bb8930f9c7"
+        "bytes": 25019,
+        "gitBlob": "a7d4cdb9a6104a0eca8d00bc30ec34df3c19bfaf",
+        "sha256": "d896a9a4eebd66665b7afda5c4c33458f35c1fe862193459b4ad6731b42b1c47"
       },
       {
         "path": "codex-rs/hepta-agent-loop/Cargo.toml",
@@ -38,6 +38,42 @@
         "bytes": 958,
         "sha256": "8a4a618e4390777f06cc8552a2a6f817060f73480c15bd0345b6f446621ae604",
         "gitBlob": "46045ad8eadcc84049a872f96f62b9525fc680c3"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/Cargo.toml",
+        "bytes": 1430,
+        "gitBlob": "e79799bfd4cbd62923e2643db85fb1619e4c921d",
+        "sha256": "270c140512f1e4507c995d77643a6f03ce402eb99fd33f3f69b3f41942982422"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "bytes": 2457,
+        "gitBlob": "3bf87be99aa2432399b40849875f4c9415ce9172",
+        "sha256": "fe6dc20b1f3f1b5101381e0a8f67dd5a7087dee0c54f7a010e6e677ed3632ac0"
+      },
+      {
+        "path": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+        "bytes": 1247,
+        "gitBlob": "e09aa047ff20ed7b44dca568fbb4161bcf82692a",
+        "sha256": "708f808708b2a57ff7e60604bd89cd90e97333b87beb6e140c1f4ace883767c9"
+      },
+      {
+        "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+        "bytes": 1596,
+        "gitBlob": "5d41bbc45703f680a4f1172333da0be991b46597",
+        "sha256": "a71eb7cd13f05cef2d9a20b19df97f72bf3f54eefd7abfdd5d5ecc6eaa7a4ad7"
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/Cargo.toml",
+        "bytes": 4047,
+        "gitBlob": "b0478dd721cdef08aaf4b691f0e8ad1c51120ff6",
+        "sha256": "bcb109a9d78e59739fc1bb3b13175116fafbbad7a759de074127b95cef99d201"
+      },
+      {
+        "path": "codex-rs/utils/windows-private-state/Cargo.toml",
+        "bytes": 480,
+        "gitBlob": "2e15ccd7e7b2ed90bbba3dfe457bba7d033e7f02",
+        "sha256": "359b035366516762ad816106872d98d16bf0e78cb73fddf2c77aa0d90bdd34ec"
       }
     ],
     "beforeLock": {
@@ -45,7 +81,7 @@
       "gitBlob": "6fbb0f259f88561dcbd4d8800760a3eb4bb0ed77",
       "sha256": "40d958761bb6574b008a804ff4c025fbfa498ac16c7a276ea0545c8e52b0f3d4"
     },
-    "expectedWorkspaceMembers": 203,
+    "expectedWorkspaceMembers": 204,
     "packages": [
       {
         "identity": [
@@ -583,6 +619,835 @@
         "addedNames": [
           "futures"
         ]
+      },
+      {
+        "identity": [
+          "codex-hepta-contracts",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "name": "codex-hepta-contracts",
+          "version": "0.0.0",
+          "dependencies": [
+            "codex-utils-cargo-bin",
+            "codex-utils-path",
+            "ed25519-dalek",
+            "ml-dsa",
+            "pretty_assertions",
+            "rustix 1.1.6",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "tempfile",
+            "tokio",
+            "toml 0.9.11+spec-1.1.0",
+            "zeroize"
+          ]
+        },
+        "afterTargets": [
+          [
+            "codex-utils-cargo-bin",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-path",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-windows-private-state",
+            "0.0.0",
+            null
+          ],
+          [
+            "ed25519-dalek",
+            "3.0.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "ml-dsa",
+            "0.1.2",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "rustix",
+            "1.1.6",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde_json",
+            "1.0.157",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde",
+            "1.0.230",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sha2",
+            "0.10.9",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tempfile",
+            "3.27.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio",
+            "1.53.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "toml",
+            "0.9.11+spec-1.1.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "zeroize",
+            "1.9.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "codex-utils-windows-private-state"
+        ]
+      },
+      {
+        "identity": [
+          "codex-hepta-infer-worker-host",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "name": "codex-hepta-infer-worker-host",
+          "version": "0.0.0",
+          "dependencies": [
+            "codex-app-server-client",
+            "codex-app-server-protocol",
+            "codex-hepta-agentd",
+            "codex-hepta-codex-adapter",
+            "codex-hepta-contracts",
+            "codex-hepta-infer-core",
+            "codex-hepta-neuron",
+            "codex-hepta-types",
+            "codex-utils-absolute-path",
+            "codex-utils-cargo-bin",
+            "core_test_support",
+            "ed25519-dalek",
+            "libc",
+            "pretty_assertions",
+            "rustix 1.1.6",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "tempfile",
+            "tokio",
+            "tokio-util"
+          ]
+        },
+        "afterTargets": [
+          [
+            "codex-app-server-client",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-app-server-protocol",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-arg0",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-agentd",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-authbus",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-codex-adapter",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-contracts",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-fleet",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-infer-core",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-learning-artifacts",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-memory",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-neuron",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-operations",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-paths",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-types",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-state",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-absolute-path",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-cargo-bin",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-home-dir",
+            "0.0.0",
+            null
+          ],
+          [
+            "core_test_support",
+            "0.0.0",
+            null
+          ],
+          [
+            "ed25519-dalek",
+            "3.0.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "libc",
+            "0.2.191",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "rustix",
+            "1.1.6",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde_json",
+            "1.0.157",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde",
+            "1.0.230",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sha2",
+            "0.10.9",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sqlx",
+            "0.9.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tempfile",
+            "3.27.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio-util",
+            "0.7.20",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio",
+            "1.53.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "codex-arg0",
+          "codex-hepta-authbus",
+          "codex-hepta-fleet",
+          "codex-hepta-learning-artifacts",
+          "codex-hepta-memory",
+          "codex-hepta-operations",
+          "codex-hepta-paths",
+          "codex-state",
+          "codex-utils-home-dir",
+          "sqlx"
+        ]
+      },
+      {
+        "identity": [
+          "codex-hepta-matrix-sdk",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "name": "codex-hepta-matrix-sdk",
+          "version": "0.0.0",
+          "dependencies": [
+            "codex-hepta-contracts",
+            "codex-hepta-matrix-protocol",
+            "codex-hepta-matrix-store",
+            "codex-hepta-paths",
+            "codex-utils-path",
+            "ed25519-dalek",
+            "matrix-sdk",
+            "matrix-sdk-crypto",
+            "matrix-sdk-sqlite",
+            "pretty_assertions",
+            "serde",
+            "serde_json",
+            "tempfile",
+            "thiserror 2.0.21",
+            "tokio",
+            "tokio-util",
+            "url",
+            "wiremock"
+          ]
+        },
+        "afterTargets": [
+          [
+            "codex-hepta-contracts",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-matrix-protocol",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-matrix-store",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-paths",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-path",
+            "0.0.0",
+            null
+          ],
+          [
+            "ed25519-dalek",
+            "3.0.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "matrix-sdk-crypto",
+            "0.19.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "matrix-sdk-sqlite",
+            "0.19.1",
+            null
+          ],
+          [
+            "matrix-sdk",
+            "0.19.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "rusqlite",
+            "0.41.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde_json",
+            "1.0.157",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde",
+            "1.0.230",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tempfile",
+            "3.27.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "thiserror",
+            "2.0.21",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio-util",
+            "0.7.20",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio",
+            "1.53.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "url",
+            "2.5.9",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "wiremock",
+            "0.6.5",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "rusqlite"
+        ]
+      },
+      {
+        "identity": [
+          "codex-hepta-shadow-qualification",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "name": "codex-hepta-shadow-qualification",
+          "version": "0.0.0",
+          "dependencies": [
+            "codex-hepta-bellman-operator",
+            "codex-hepta-intelligence-eval",
+            "codex-hepta-learning-artifacts",
+            "codex-hepta-learning-ledger",
+            "codex-hepta-ndu",
+            "codex-hepta-objective",
+            "codex-hepta-types",
+            "codex-hepta-wire",
+            "ed25519-dalek",
+            "libc",
+            "pretty_assertions",
+            "rand 0.9.3",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "sqlx",
+            "tempfile",
+            "thiserror 2.0.21",
+            "tokio",
+            "toml 0.9.11+spec-1.1.0"
+          ]
+        },
+        "afterTargets": [
+          [
+            "codex-hepta-bellman-operator",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-intelligence-eval",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-learning-artifacts",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-learning-ledger",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-ndu",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-objective",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-types",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-wire",
+            "0.0.0",
+            null
+          ],
+          [
+            "ed25519-dalek",
+            "3.0.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "libc",
+            "0.2.191",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "rand",
+            "0.9.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde_json",
+            "1.0.157",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde",
+            "1.0.230",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sha2",
+            "0.10.9",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sqlx",
+            "0.9.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tempfile",
+            "3.27.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "thiserror",
+            "2.0.21",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio",
+            "1.53.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "toml",
+            "0.9.11+spec-1.1.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "winapi-util",
+            "0.1.11",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "windows-sys",
+            "0.52.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "winapi-util",
+          "windows-sys"
+        ]
+      },
+      {
+        "identity": [
+          "codex-hepta-supervisor",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "name": "codex-hepta-supervisor",
+          "version": "0.0.0",
+          "dependencies": [
+            "anyhow",
+            "base64 0.22.1",
+            "codex-hepta-agent-protocol",
+            "codex-hepta-contracts",
+            "codex-hepta-control-plane",
+            "codex-hepta-fleet",
+            "codex-hepta-intelligence-eval",
+            "codex-hepta-matrix-protocol",
+            "codex-hepta-memory",
+            "codex-hepta-paths",
+            "codex-hepta-types",
+            "codex-uds",
+            "codex-utils-cargo-bin",
+            "codex-utils-path",
+            "constant_time_eq 0.3.1",
+            "ed25519-dalek",
+            "jsonschema",
+            "libc",
+            "pretty_assertions",
+            "rustix 1.1.6",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "tempfile",
+            "thiserror 2.0.21",
+            "tokio",
+            "tokio-util",
+            "uuid",
+            "windows-sys 0.52.0",
+            "zeroize"
+          ]
+        },
+        "afterTargets": [
+          [
+            "anyhow",
+            "1.0.103",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "base64",
+            "0.22.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "codex-hepta-agent-protocol",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-agentd",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-contracts",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-control-plane",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-fleet",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-infer-worker-host",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-intelligence-eval",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-matrix-protocol",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-memory",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-paths",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-hepta-types",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-state",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-uds",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-absolute-path",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-cargo-bin",
+            "0.0.0",
+            null
+          ],
+          [
+            "codex-utils-path",
+            "0.0.0",
+            null
+          ],
+          [
+            "constant_time_eq",
+            "0.3.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "ed25519-dalek",
+            "3.0.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "jsonschema",
+            "0.33.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "libc",
+            "0.2.191",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "rustix",
+            "1.1.6",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde_json",
+            "1.0.157",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "serde",
+            "1.0.230",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sha2",
+            "0.10.9",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "sqlx",
+            "0.9.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tempfile",
+            "3.27.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "thiserror",
+            "2.0.21",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio-util",
+            "0.7.20",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "tokio",
+            "1.53.3",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "uuid",
+            "1.28.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "windows-sys",
+            "0.52.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ],
+          [
+            "zeroize",
+            "1.9.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "codex-hepta-agentd",
+          "codex-hepta-infer-worker-host",
+          "codex-state",
+          "codex-utils-absolute-path",
+          "sqlx"
+        ]
+      },
+      {
+        "identity": [
+          "codex-utils-windows-private-state",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": null,
+        "afterTargets": [
+          [
+            "windows-sys",
+            "0.52.0",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "windows-sys"
+        ]
       }
     ],
     "workspaceMemberManifests": [
@@ -784,6 +1649,7 @@
       "codex-rs/utils/string/Cargo.toml",
       "codex-rs/utils/template/Cargo.toml",
       "codex-rs/utils/time/Cargo.toml",
+      "codex-rs/utils/windows-private-state/Cargo.toml",
       "codex-rs/utils/yaml/Cargo.toml",
       "codex-rs/v8-poc/Cargo.toml",
       "codex-rs/websocket-client/Cargo.toml",
