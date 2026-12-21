@@ -12,8 +12,9 @@ use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_memory::ProductionAuthorityToken;
 use codex_hepta_paths::HeptaFleetRoot;
+use codex_state::SqliteConfig;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
-use sqlx::Connection;
 use std::error::Error;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
@@ -187,14 +188,15 @@ async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_e
         .admit("before-initialization-refusal", "test", "{}")
         .await?;
     let cut = writer.recovery_anchor().await?;
-    let options = sqlx::sqlite::SqliteConnectOptions::new()
-        .filename(writer.database_path())
-        .read_only(true);
-    let mut reader = sqlx::SqliteConnection::connect_with(&options).await?;
-    sqlx::query("BEGIN").execute(&mut reader).await?;
+    let sqlite = SqliteConfig::from_sqlite_home(AbsolutePathBuf::from_absolute_path(
+        &fixture.config.identity().home_root,
+    )?);
+    let reader_pool = sqlite.open_read_only_pool(writer.database_path()).await?;
+    let mut reader = reader_pool.acquire().await?;
+    sqlx::query("BEGIN").execute(&mut *reader).await?;
     let owner: String =
         sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
-            .fetch_one(&mut reader)
+            .fetch_one(&mut *reader)
             .await?;
     assert_eq!(owner, fixture.config.identity().agent_id.as_str());
     drop(writer);
@@ -225,11 +227,12 @@ async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_e
     );
     let after_close: String =
         sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
-            .fetch_one(&mut reader)
+            .fetch_one(&mut *reader)
             .await?;
     assert_eq!(after_close, owner);
-    sqlx::query("ROLLBACK").execute(&mut reader).await?;
+    sqlx::query("ROLLBACK").execute(&mut *reader).await?;
     reader.close().await?;
+    reader_pool.close().await;
     drop(runtime);
     fixture.reopen(&cut).await?;
     assert!(fixture.config.production_writer_host().is_none());

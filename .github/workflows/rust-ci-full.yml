@@ -366,6 +366,7 @@ jobs:
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
           version: 0.14.0
+          use-cache: false
 
       - if: ${{ matrix.target == 'x86_64-unknown-linux-musl' || matrix.target == 'aarch64-unknown-linux-musl'}}
         name: Install musl build tools
@@ -420,15 +421,46 @@ jobs:
         if: always() && !cancelled()
         uses: ./.github/actions/check-clean-worktree
 
-      - name: Upload Cargo timings (clippy)
+      - name: Stage Cargo timings and source identities
+        id: cargo-clippy-artifacts
         if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          from pathlib import Path
+          import shutil
+          import tempfile
+
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          artifact = Path(tempfile.mkdtemp(prefix="cargo-clippy-artifacts-", dir=temporary))
+
+          def retain(source, relative):
+              if source.is_file():
+                  destination = artifact / relative
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with source.open("rb") as reader, destination.open("xb") as writer:
+                      shutil.copyfileobj(reader, writer)
+
+          target_value = os.environ.get("CARGO_TARGET_DIR")
+          if target_value:
+              target = Path(target_value).absolute()
+              for matched in sorted(glob.glob(str(target / "**/cargo-timings/cargo-timing.html"), recursive=True)):
+                  source = Path(matched)
+                  retain(source, Path("timings") / source.relative_to(target))
+          for name in ("rust-source-before.txt", "rust-source-after.txt"):
+              retain(temporary / name, Path(name))
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              print(f"path={artifact}", file=output)
+          PY
+
+      - name: Upload Cargo timings (clippy)
+        if: always() && steps.cargo-clippy-artifacts.outcome == 'success'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: cargo-timings-rust-ci-clippy-${{ matrix.target }}-${{ matrix.profile }}
-          path: |
-            ${{ env.CARGO_TARGET_DIR }}/**/cargo-timings/cargo-timing.html
-            ${{ runner.temp }}/rust-source-before.txt
-            ${{ runner.temp }}/rust-source-after.txt
+          path: ${{ steps.cargo-clippy-artifacts.outputs.path }}
           if-no-files-found: warn
 
       # Save caches explicitly; make non-fatal so cache packaging

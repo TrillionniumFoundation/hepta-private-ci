@@ -52,6 +52,13 @@ runner_temp="${RUNNER_TEMP:-/tmp}"
 tool_root="${runner_temp}/codex-musl-tools-${TARGET}"
 mkdir -p "${tool_root}"
 
+# Keep both Zig caches outside the checkout, including the sysroot probe below.
+export ZIG_GLOBAL_CACHE_DIR="${tool_root}/zig-global-cache"
+export ZIG_LOCAL_CACHE_DIR="${tool_root}/zig-local-cache"
+mkdir -p "${ZIG_GLOBAL_CACHE_DIR}" "${ZIG_LOCAL_CACHE_DIR}"
+printf 'ZIG_GLOBAL_CACHE_DIR=%s\nZIG_LOCAL_CACHE_DIR=%s\n' \
+  "${ZIG_GLOBAL_CACHE_DIR}" "${ZIG_LOCAL_CACHE_DIR}" >> "${GITHUB_ENV}"
+
 libcap_root="${tool_root}/libcap-${libcap_version}"
 libcap_src_root="${libcap_root}/src"
 libcap_prefix="${libcap_root}/prefix"

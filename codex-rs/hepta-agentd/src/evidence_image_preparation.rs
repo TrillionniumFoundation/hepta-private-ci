@@ -214,8 +214,8 @@ fn invalid(message: &str) -> AgentdError {
 #[path = "evidence_image_preparation_tests.rs"]
 mod tests;
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 use crate as recovery_api;
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 #[path = "../tests/support/recovery.rs"]
 pub(crate) mod recovery_test_support;
