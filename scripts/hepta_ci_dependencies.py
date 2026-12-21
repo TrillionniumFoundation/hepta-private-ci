@@ -746,7 +746,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "--all-targets",
             "--",
             "-D",
-            "clippy::correctness",
+            "warnings",
         ]
     raise ValueError("unknown native check")
 
