@@ -184,3 +184,7 @@ ICL 内化、Edit-Ready Training 与 ALTER，区分无梯度安装和含 BP 的�
 持久化 pin/request 恢复、真正新进程自恢复、native 动态时钟调用链、外部完整轨迹、多代训练与 PoUW 效用证明仍是独立未闭合工作。历史 [source-row 审计](SOURCE_ROW_INTEGRATION_AUDIT_20261221.md) 保持当时记录；本轮实现追加说明不回写历史结论。
 
 [原生源码与验证包](source_row_evidence/README.md) 保留完整测试和版本对应。
+
+## Fixed-anchor online ridge recurrence (2026-12-21)
+
+The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README.md) derives exact addition/removal updates for the same linear objective, documents moving-anchor and Q24 inverse-storage counterexamples, and records 126 independently checked states. It does not alter the first-hop production eligibility rule or claim full-model BP speedup.

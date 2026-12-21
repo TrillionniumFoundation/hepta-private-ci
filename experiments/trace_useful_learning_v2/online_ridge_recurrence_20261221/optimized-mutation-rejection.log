@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py", line 262, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py", line 254, in main
+    require(json.loads(args.verify.read_text()) == report, "stored result differs from recomputation")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py", line 13, in require
+    raise ValueError(message)
+ValueError: stored result differs from recomputation

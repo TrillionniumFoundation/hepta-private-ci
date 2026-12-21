@@ -1,0 +1,51 @@
+{
+  "measurement_scope": "diagnostic checking only; not model training or a performance comparison",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "runs": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "check_online_ridge.py",
+        "--output",
+        "results.json"
+      ],
+      "elapsed_seconds": 0.07165683398488909,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "normal",
+      "stderr": "",
+      "stdout": "{\"atomic_source_groups\": 9, \"fixtures\": 3, \"orders_per_fixture\": 3, \"row_additions\": 63, \"row_removals\": 63, \"state_checks\": 126, \"status\": \"PASS\", \"unchanged_rejection_checks\": 36}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-O",
+        "check_online_ridge.py",
+        "--verify",
+        "results.json"
+      ],
+      "elapsed_seconds": 0.055653875053394586,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "optimized-replay",
+      "stderr": "",
+      "stdout": "{\"atomic_source_groups\": 9, \"fixtures\": 3, \"orders_per_fixture\": 3, \"row_additions\": 63, \"row_removals\": 63, \"state_checks\": 126, \"status\": \"PASS\", \"unchanged_rejection_checks\": 36}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-O",
+        "check_online_ridge.py",
+        "--verify",
+        "/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/mutated-result.json"
+      ],
+      "elapsed_seconds": 0.051184625015594065,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "optimized-mutation-rejection",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py\", line 262, in <module>\n    main()\n    ~~~~^^\n  File \"/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py\", line 254, in main\n    require(json.loads(args.verify.read_text()) == report, \"stored result differs from recomputation\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/online_ridge_recurrence_20261221/check_online_ridge.py\", line 13, in require\n    raise ValueError(message)\nValueError: stored result differs from recomputation\n",
+      "stdout": ""
+    }
+  ]
+}

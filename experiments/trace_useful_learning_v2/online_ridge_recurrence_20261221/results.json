@@ -1,0 +1,4398 @@
+{
+  "counterexamples": {
+    "moving_anchor": {
+      "all_rows_moving_anchor": "5/6",
+      "first_head": "1/2",
+      "fixed_anchor_two_rows": "2/3",
+      "new_row_only_moving_anchor": "3/4"
+    },
+    "q24_inverse_only_removal": {
+      "P": "16777216/1073741825",
+      "S": 16777216,
+      "exact_denominator": "1/1073741825",
+      "exact_remaining_inverse": "16777216",
+      "lambda": "1/16777216",
+      "rounded_P": "1/64",
+      "rounded_exact_denominator_q24_integer": 0,
+      "rounded_inverse_denominator": "0",
+      "x": 8
+    },
+    "same_head_different_history": {
+      "history_a": {
+        "A": "2",
+        "C": "1",
+        "W": "1/2"
+      },
+      "history_b": {
+        "A": "4",
+        "C": "2",
+        "W": "1/2"
+      },
+      "next_W_a": "1/3",
+      "next_W_b": "2/5",
+      "next_row": {
+        "x": 1,
+        "y": 0
+      }
+    }
+  },
+  "recurrence": {
+    "atomic_source_groups": 9,
+    "fixtures": 3,
+    "orders_per_fixture": 3,
+    "rejections": [
+      {
+        "case": "duplicate-row",
+        "fixture": "scalar",
+        "order": 0
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "scalar",
+        "order": 0
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "scalar",
+        "order": 0
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "scalar",
+        "order": 0
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "scalar",
+        "order": 1
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "scalar",
+        "order": 1
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "scalar",
+        "order": 1
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "scalar",
+        "order": 1
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "scalar",
+        "order": 2
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "scalar",
+        "order": 2
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "scalar",
+        "order": 2
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "scalar",
+        "order": 2
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "two-output",
+        "order": 0
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "two-output",
+        "order": 0
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "two-output",
+        "order": 0
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "two-output",
+        "order": 0
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "two-output",
+        "order": 1
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "two-output",
+        "order": 1
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "two-output",
+        "order": 1
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "two-output",
+        "order": 1
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "two-output",
+        "order": 2
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "two-output",
+        "order": 2
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "two-output",
+        "order": 2
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "two-output",
+        "order": 2
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1
+      },
+      {
+        "case": "duplicate-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2
+      },
+      {
+        "case": "unknown-row",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2
+      },
+      {
+        "case": "unknown-source",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2
+      },
+      {
+        "case": "wrong-dimension",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2
+      }
+    ],
+    "row_additions": 63,
+    "row_removals": 63,
+    "state_checks": 126,
+    "states": [
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "1/2"
+          ]
+        ],
+        "W": [
+          [
+            "2/3"
+          ]
+        ],
+        "denominators": [
+          "2"
+        ],
+        "event": "add:r0",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/3"
+          ]
+        ],
+        "W": [
+          [
+            "7/9"
+          ]
+        ],
+        "denominators": [
+          "3/2"
+        ],
+        "event": "add:r1",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "7/3"
+        ],
+        "event": "add:r2",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "add:r3",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/3"
+          ]
+        ],
+        "W": [
+          [
+            "-2/9"
+          ]
+        ],
+        "denominators": [
+          "7/8",
+          "3/7"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "7/3"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "7/8"
+        ],
+        "event": "remove:r3",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/3"
+          ]
+        ],
+        "W": [
+          [
+            "7/9"
+          ]
+        ],
+        "denominators": [
+          "3/7"
+        ],
+        "event": "remove:r2",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/2"
+          ]
+        ],
+        "W": [
+          [
+            "2/3"
+          ]
+        ],
+        "denominators": [
+          "2/3"
+        ],
+        "event": "remove:r1",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "1/2"
+        ],
+        "event": "remove:r0",
+        "fixture": "scalar",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "1/2"
+          ]
+        ],
+        "W": [
+          [
+            "-5/6"
+          ]
+        ],
+        "denominators": [
+          "2"
+        ],
+        "event": "add:r3",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/6"
+          ]
+        ],
+        "W": [
+          [
+            "-5/18"
+          ]
+        ],
+        "denominators": [
+          "3"
+        ],
+        "event": "add:r2",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "7/6"
+        ],
+        "event": "add:r1",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "add:r0",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/3"
+          ]
+        ],
+        "W": [
+          [
+            "-2/9"
+          ]
+        ],
+        "denominators": [
+          "7/8",
+          "3/7"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "7/3"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "7/8"
+        ],
+        "event": "remove:r0",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/6"
+          ]
+        ],
+        "W": [
+          [
+            "-5/18"
+          ]
+        ],
+        "denominators": [
+          "6/7"
+        ],
+        "event": "remove:r1",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/2"
+          ]
+        ],
+        "W": [
+          [
+            "-5/6"
+          ]
+        ],
+        "denominators": [
+          "1/3"
+        ],
+        "event": "remove:r2",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": [
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "1/2"
+        ],
+        "event": "remove:r3",
+        "fixture": "scalar",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "1/5"
+          ]
+        ],
+        "W": [
+          [
+            "1/15"
+          ]
+        ],
+        "denominators": [
+          "5"
+        ],
+        "event": "add:r2",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/6"
+          ]
+        ],
+        "W": [
+          [
+            "2/9"
+          ]
+        ],
+        "denominators": [
+          "6/5"
+        ],
+        "event": "add:r1",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "7/6"
+        ],
+        "event": "add:r0",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "add:r3",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/3"
+          ]
+        ],
+        "W": [
+          [
+            "-2/9"
+          ]
+        ],
+        "denominators": [
+          "7/8",
+          "3/7"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "7/3"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/8"
+          ]
+        ],
+        "W": [
+          [
+            "1/24"
+          ]
+        ],
+        "denominators": [
+          "8/7"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/7"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "7/8"
+        ],
+        "event": "remove:r3",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/6"
+          ]
+        ],
+        "W": [
+          [
+            "2/9"
+          ]
+        ],
+        "denominators": [
+          "6/7"
+        ],
+        "event": "remove:r0",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1/5"
+          ]
+        ],
+        "W": [
+          [
+            "1/15"
+          ]
+        ],
+        "denominators": [
+          "5/6"
+        ],
+        "event": "remove:r1",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": [
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1"
+          ]
+        ],
+        "W": [
+          [
+            "1/3"
+          ]
+        ],
+        "denominators": [
+          "1/5"
+        ],
+        "event": "remove:r2",
+        "fixture": "scalar",
+        "order": 2,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "8/11",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "9/11",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [
+          "11/3"
+        ],
+        "event": "add:r0",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/11",
+            "0"
+          ],
+          [
+            "0",
+            "8/11"
+          ]
+        ],
+        "W": [
+          [
+            "9/11",
+            "-3/55"
+          ],
+          [
+            "0",
+            "62/77"
+          ]
+        ],
+        "denominators": [
+          "11/3"
+        ],
+        "event": "add:r1",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "152/297",
+            "-64/297"
+          ],
+          [
+            "-64/297",
+            "152/297"
+          ]
+        ],
+        "W": [
+          [
+            "1319/1485",
+            "23/1485"
+          ],
+          [
+            "-496/2079",
+            "1178/2079"
+          ]
+        ],
+        "denominators": [
+          "27/11"
+        ],
+        "event": "add:r2",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "216/1313",
+            "64/1313"
+          ],
+          [
+            "64/1313",
+            "408/1313"
+          ]
+        ],
+        "W": [
+          [
+            "2591/6565",
+            "2567/6565"
+          ],
+          [
+            "-160/707",
+            "394/707"
+          ]
+        ],
+        "denominators": [
+          "1313/297"
+        ],
+        "event": "add:r3",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/1313"
+        ],
+        "event": "add:r4",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/885",
+            "176/885"
+          ],
+          [
+            "176/885",
+            "296/885"
+          ]
+        ],
+        "W": [
+          [
+            "-461/4425",
+            "-1781/4425"
+          ],
+          [
+            "-8/21",
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "1829/2189",
+          "15/31"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/1829",
+            "112/1829"
+          ],
+          [
+            "112/1829",
+            "360/1829"
+          ]
+        ],
+        "W": [
+          [
+            "2603/9145",
+            "-25/1829"
+          ],
+          [
+            "-8/31",
+            "6/217"
+          ]
+        ],
+        "denominators": [
+          "31/15"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/1829"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "216/1313",
+            "64/1313"
+          ],
+          [
+            "64/1313",
+            "408/1313"
+          ]
+        ],
+        "W": [
+          [
+            "2591/6565",
+            "2567/6565"
+          ],
+          [
+            "-160/707",
+            "394/707"
+          ]
+        ],
+        "denominators": [
+          "1313/2189"
+        ],
+        "event": "remove:r4",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "152/297",
+            "-64/297"
+          ],
+          [
+            "-64/297",
+            "152/297"
+          ]
+        ],
+        "W": [
+          [
+            "1319/1485",
+            "23/1485"
+          ],
+          [
+            "-496/2079",
+            "1178/2079"
+          ]
+        ],
+        "denominators": [
+          "297/1313"
+        ],
+        "event": "remove:r3",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/11",
+            "0"
+          ],
+          [
+            "0",
+            "8/11"
+          ]
+        ],
+        "W": [
+          [
+            "9/11",
+            "-3/55"
+          ],
+          [
+            "0",
+            "62/77"
+          ]
+        ],
+        "denominators": [
+          "11/27"
+        ],
+        "event": "remove:r2",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/11",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "9/11",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [
+          "3/11"
+        ],
+        "event": "remove:r1",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [
+          "3/11"
+        ],
+        "event": "remove:r0",
+        "fixture": "two-output",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "56/23",
+            "16/23"
+          ],
+          [
+            "16/23",
+            "40/69"
+          ]
+        ],
+        "W": [
+          [
+            "49/115",
+            "-11/23"
+          ],
+          [
+            "40/161",
+            "-74/161"
+          ]
+        ],
+        "denominators": [
+          "23/3"
+        ],
+        "event": "add:r4",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "232/589",
+            "176/589"
+          ],
+          [
+            "176/589",
+            "296/589"
+          ]
+        ],
+        "W": [
+          [
+            "-661/2945",
+            "-1781/2945"
+          ],
+          [
+            "-2920/4123",
+            "-2662/4123"
+          ]
+        ],
+        "denominators": [
+          "589/69"
+        ],
+        "event": "add:r3",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/1469",
+            "112/1469"
+          ],
+          [
+            "112/1469",
+            "360/1469"
+          ]
+        ],
+        "W": [
+          [
+            "2083/7345",
+            "-25/1469"
+          ],
+          [
+            "-488/1469",
+            "-2166/10283"
+          ]
+        ],
+        "denominators": [
+          "1469/589"
+        ],
+        "event": "add:r2",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/1829",
+            "112/1829"
+          ],
+          [
+            "112/1829",
+            "360/1829"
+          ]
+        ],
+        "W": [
+          [
+            "2603/9145",
+            "-25/1829"
+          ],
+          [
+            "-8/31",
+            "6/217"
+          ]
+        ],
+        "denominators": [
+          "1829/1469"
+        ],
+        "event": "add:r1",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/1829"
+        ],
+        "event": "add:r0",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/885",
+            "176/885"
+          ],
+          [
+            "176/885",
+            "296/885"
+          ]
+        ],
+        "W": [
+          [
+            "-461/4425",
+            "-1781/4425"
+          ],
+          [
+            "-8/21",
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "1829/2189",
+          "15/31"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/1829",
+            "112/1829"
+          ],
+          [
+            "112/1829",
+            "360/1829"
+          ]
+        ],
+        "W": [
+          [
+            "2603/9145",
+            "-25/1829"
+          ],
+          [
+            "-8/31",
+            "6/217"
+          ]
+        ],
+        "denominators": [
+          "31/15"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/1829"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/1829",
+            "112/1829"
+          ],
+          [
+            "112/1829",
+            "360/1829"
+          ]
+        ],
+        "W": [
+          [
+            "2603/9145",
+            "-25/1829"
+          ],
+          [
+            "-8/31",
+            "6/217"
+          ]
+        ],
+        "denominators": [
+          "1829/2189"
+        ],
+        "event": "remove:r0",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/1469",
+            "112/1469"
+          ],
+          [
+            "112/1469",
+            "360/1469"
+          ]
+        ],
+        "W": [
+          [
+            "2083/7345",
+            "-25/1469"
+          ],
+          [
+            "-488/1469",
+            "-2166/10283"
+          ]
+        ],
+        "denominators": [
+          "1469/1829"
+        ],
+        "event": "remove:r1",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "232/589",
+            "176/589"
+          ],
+          [
+            "176/589",
+            "296/589"
+          ]
+        ],
+        "W": [
+          [
+            "-661/2945",
+            "-1781/2945"
+          ],
+          [
+            "-2920/4123",
+            "-2662/4123"
+          ]
+        ],
+        "denominators": [
+          "589/1469"
+        ],
+        "event": "remove:r2",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "56/23",
+            "16/23"
+          ],
+          [
+            "16/23",
+            "40/69"
+          ]
+        ],
+        "W": [
+          [
+            "49/115",
+            "-11/23"
+          ],
+          [
+            "40/161",
+            "-74/161"
+          ]
+        ],
+        "denominators": [
+          "69/589"
+        ],
+        "event": "remove:r3",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [
+          "3/23"
+        ],
+        "event": "remove:r4",
+        "fixture": "two-output",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "56/23",
+            "16/23"
+          ],
+          [
+            "16/23",
+            "40/69"
+          ]
+        ],
+        "W": [
+          [
+            "49/115",
+            "-11/23"
+          ],
+          [
+            "40/161",
+            "-74/161"
+          ]
+        ],
+        "denominators": [
+          "23/3"
+        ],
+        "event": "add:r4",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "232/373",
+            "-16/373"
+          ],
+          [
+            "-16/373",
+            "104/373"
+          ]
+        ],
+        "W": [
+          [
+            "1931/1865",
+            "-429/1865"
+          ],
+          [
+            "968/2611",
+            "-1070/2611"
+          ]
+        ],
+        "denominators": [
+          "373/69"
+        ],
+        "event": "add:r2",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/477",
+            "-16/477"
+          ],
+          [
+            "-16/477",
+            "104/477"
+          ]
+        ],
+        "W": [
+          [
+            "817/795",
+            "-143/795"
+          ],
+          [
+            "120/371",
+            "-38/371"
+          ]
+        ],
+        "denominators": [
+          "477/373"
+        ],
+        "event": "add:r1",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/773",
+            "-16/773"
+          ],
+          [
+            "-16/773",
+            "168/773"
+          ]
+        ],
+        "W": [
+          [
+            "3931/3865",
+            "-693/3865"
+          ],
+          [
+            "1080/5411",
+            "-74/773"
+          ]
+        ],
+        "denominators": [
+          "773/477"
+        ],
+        "event": "add:r0",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/773"
+        ],
+        "event": "add:r3",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/885",
+            "176/885"
+          ],
+          [
+            "176/885",
+            "296/885"
+          ]
+        ],
+        "W": [
+          [
+            "-461/4425",
+            "-1781/4425"
+          ],
+          [
+            "-8/21",
+            "-2/21"
+          ]
+        ],
+        "denominators": [
+          "1829/2189",
+          "15/31"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/1829",
+            "112/1829"
+          ],
+          [
+            "112/1829",
+            "360/1829"
+          ]
+        ],
+        "W": [
+          [
+            "2603/9145",
+            "-25/1829"
+          ],
+          [
+            "-8/31",
+            "6/217"
+          ]
+        ],
+        "denominators": [
+          "31/15"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "360/2189",
+            "112/2189"
+          ],
+          [
+            "112/2189",
+            "424/2189"
+          ]
+        ],
+        "W": [
+          [
+            "4403/10945",
+            "251/10945"
+          ],
+          [
+            "-472/2189",
+            "626/15323"
+          ]
+        ],
+        "denominators": [
+          "2189/1829"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/773",
+            "-16/773"
+          ],
+          [
+            "-16/773",
+            "168/773"
+          ]
+        ],
+        "W": [
+          [
+            "3931/3865",
+            "-693/3865"
+          ],
+          [
+            "1080/5411",
+            "-74/773"
+          ]
+        ],
+        "denominators": [
+          "773/2189"
+        ],
+        "event": "remove:r3",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "296/477",
+            "-16/477"
+          ],
+          [
+            "-16/477",
+            "104/477"
+          ]
+        ],
+        "W": [
+          [
+            "817/795",
+            "-143/795"
+          ],
+          [
+            "120/371",
+            "-38/371"
+          ]
+        ],
+        "denominators": [
+          "477/773"
+        ],
+        "event": "remove:r0",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "232/373",
+            "-16/373"
+          ],
+          [
+            "-16/373",
+            "104/373"
+          ]
+        ],
+        "W": [
+          [
+            "1931/1865",
+            "-429/1865"
+          ],
+          [
+            "968/2611",
+            "-1070/2611"
+          ]
+        ],
+        "denominators": [
+          "373/477"
+        ],
+        "event": "remove:r1",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "56/23",
+            "16/23"
+          ],
+          [
+            "16/23",
+            "40/69"
+          ]
+        ],
+        "W": [
+          [
+            "49/115",
+            "-11/23"
+          ],
+          [
+            "40/161",
+            "-74/161"
+          ]
+        ],
+        "denominators": [
+          "69/373"
+        ],
+        "event": "remove:r2",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "8/3",
+            "0"
+          ],
+          [
+            "0",
+            "8/3"
+          ]
+        ],
+        "W": [
+          [
+            "1/3",
+            "-1/5"
+          ],
+          [
+            "0",
+            "2/7"
+          ]
+        ],
+        "denominators": [
+          "3/23"
+        ],
+        "event": "remove:r4",
+        "fixture": "two-output",
+        "order": 2,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "20/9",
+            "-16/9",
+            "0"
+          ],
+          [
+            "-16/9",
+            "20/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "4/9",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "9"
+        ],
+        "event": "add:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4/9",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "4/9",
+            "4/9",
+            "0"
+          ],
+          [
+            "4/9",
+            "-4/9",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "9"
+        ],
+        "event": "add:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "20/49",
+            "0",
+            "-16/49"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "-16/49",
+            "0",
+            "52/49"
+          ]
+        ],
+        "W": [
+          [
+            "24/49",
+            "4/9",
+            "20/49"
+          ],
+          [
+            "20/49",
+            "-4/9",
+            "-16/49"
+          ]
+        ],
+        "denominators": [
+          "49/9"
+        ],
+        "event": "add:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4/17",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4/9"
+          ]
+        ],
+        "W": [
+          [
+            "8/17",
+            "4/9",
+            "4/9"
+          ],
+          [
+            "8/17",
+            "-4/9",
+            "-4/9"
+          ]
+        ],
+        "denominators": [
+          "153/49"
+        ],
+        "event": "add:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "244/1073",
+            "-32/1073",
+            "-48/1073"
+          ],
+          [
+            "-32/1073",
+            "356/1073",
+            "-544/3219"
+          ],
+          [
+            "-48/1073",
+            "-544/3219",
+            "1844/9657"
+          ]
+        ],
+        "W": [
+          [
+            "12/29",
+            "20/87",
+            "32/261"
+          ],
+          [
+            "568/1073",
+            "-716/3219",
+            "-1076/9657"
+          ]
+        ],
+        "denominators": [
+          "1073/153"
+        ],
+        "event": "add:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1073"
+        ],
+        "event": "add:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "2180/6417",
+            "16/713",
+            "-656/6417"
+          ],
+          [
+            "16/713",
+            "404/713",
+            "-256/713"
+          ],
+          [
+            "-656/6417",
+            "-256/713",
+            "1940/6417"
+          ]
+        ],
+        "W": [
+          [
+            "500/6417",
+            "56/713",
+            "556/6417"
+          ],
+          [
+            "5372/6417",
+            "-60/713",
+            "-392/6417"
+          ]
+        ],
+        "denominators": [
+          "1025/1993",
+          "713/1025"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "308/1025",
+            "16/205",
+            "-416/3075"
+          ],
+          [
+            "16/205",
+            "20/41",
+            "-64/205"
+          ],
+          [
+            "-416/3075",
+            "-64/205",
+            "844/3075"
+          ]
+        ],
+        "W": [
+          [
+            "664/3075",
+            "-24/205",
+            "208/1025"
+          ],
+          [
+            "436/615",
+            "4/41",
+            "-104/615"
+          ]
+        ],
+        "denominators": [
+          "1025/713"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1025"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "244/1073",
+            "-32/1073",
+            "-48/1073"
+          ],
+          [
+            "-32/1073",
+            "356/1073",
+            "-544/3219"
+          ],
+          [
+            "-48/1073",
+            "-544/3219",
+            "1844/9657"
+          ]
+        ],
+        "W": [
+          [
+            "12/29",
+            "20/87",
+            "32/261"
+          ],
+          [
+            "568/1073",
+            "-716/3219",
+            "-1076/9657"
+          ]
+        ],
+        "denominators": [
+          "1073/1993"
+        ],
+        "event": "remove:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4/17",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4/9"
+          ]
+        ],
+        "W": [
+          [
+            "8/17",
+            "4/9",
+            "4/9"
+          ],
+          [
+            "8/17",
+            "-4/9",
+            "-4/9"
+          ]
+        ],
+        "denominators": [
+          "153/1073"
+        ],
+        "event": "remove:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "P": [
+          [
+            "20/49",
+            "0",
+            "-16/49"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "-16/49",
+            "0",
+            "52/49"
+          ]
+        ],
+        "W": [
+          [
+            "24/49",
+            "4/9",
+            "20/49"
+          ],
+          [
+            "20/49",
+            "-4/9",
+            "-16/49"
+          ]
+        ],
+        "denominators": [
+          "49/153"
+        ],
+        "event": "remove:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4/9",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "4/9",
+            "4/9",
+            "0"
+          ],
+          [
+            "4/9",
+            "-4/9",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "9/49"
+        ],
+        "event": "remove:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      {
+        "P": [
+          [
+            "20/9",
+            "-16/9",
+            "0"
+          ],
+          [
+            "-16/9",
+            "20/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "4/9",
+            "4/9",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "1/9"
+        ],
+        "event": "remove:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": [
+          "r0"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "1/9"
+        ],
+        "event": "remove:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 0,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "212/57",
+            "-32/57",
+            "-16/19"
+          ],
+          [
+            "-32/57",
+            "164/57",
+            "-32/19"
+          ],
+          [
+            "-16/19",
+            "-32/19",
+            "28/19"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "4/57",
+            "8/57",
+            "4/19"
+          ]
+        ],
+        "denominators": [
+          "57"
+        ],
+        "event": "add:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "420/113",
+            "-64/113",
+            "-96/113"
+          ],
+          [
+            "-64/113",
+            "324/113",
+            "-192/113"
+          ],
+          [
+            "-96/113",
+            "-192/113",
+            "164/113"
+          ]
+        ],
+        "W": [
+          [
+            "4/113",
+            "8/113",
+            "12/113"
+          ],
+          [
+            "4/113",
+            "8/113",
+            "12/113"
+          ]
+        ],
+        "denominators": [
+          "113/57"
+        ],
+        "event": "add:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "948/889",
+            "-1088/889",
+            "432/889"
+          ],
+          [
+            "-1088/889",
+            "2404/889",
+            "-1216/889"
+          ],
+          [
+            "432/889",
+            "-1216/889",
+            "692/889"
+          ]
+        ],
+        "W": [
+          [
+            "68/889",
+            "72/889",
+            "76/889"
+          ],
+          [
+            "584/889",
+            "200/889",
+            "-184/889"
+          ]
+        ],
+        "denominators": [
+          "889/113"
+        ],
+        "event": "add:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "164/377",
+            "-64/377",
+            "-32/1131"
+          ],
+          [
+            "-64/377",
+            "356/377",
+            "-192/377"
+          ],
+          [
+            "-32/1131",
+            "-192/377",
+            "1220/3393"
+          ]
+        ],
+        "W": [
+          [
+            "472/1131",
+            "-184/377",
+            "1232/3393"
+          ],
+          [
+            "536/1131",
+            "200/377",
+            "-1208/3393"
+          ]
+        ],
+        "denominators": [
+          "3393/889"
+        ],
+        "event": "add:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "308/1025",
+            "16/205",
+            "-416/3075"
+          ],
+          [
+            "16/205",
+            "20/41",
+            "-64/205"
+          ],
+          [
+            "-416/3075",
+            "-64/205",
+            "844/3075"
+          ]
+        ],
+        "W": [
+          [
+            "664/3075",
+            "-24/205",
+            "208/1025"
+          ],
+          [
+            "436/615",
+            "4/41",
+            "-104/615"
+          ]
+        ],
+        "denominators": [
+          "1025/377"
+        ],
+        "event": "add:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1025"
+        ],
+        "event": "add:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "2180/6417",
+            "16/713",
+            "-656/6417"
+          ],
+          [
+            "16/713",
+            "404/713",
+            "-256/713"
+          ],
+          [
+            "-656/6417",
+            "-256/713",
+            "1940/6417"
+          ]
+        ],
+        "W": [
+          [
+            "500/6417",
+            "56/713",
+            "556/6417"
+          ],
+          [
+            "5372/6417",
+            "-60/713",
+            "-392/6417"
+          ]
+        ],
+        "denominators": [
+          "1025/1993",
+          "713/1025"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "308/1025",
+            "16/205",
+            "-416/3075"
+          ],
+          [
+            "16/205",
+            "20/41",
+            "-64/205"
+          ],
+          [
+            "-416/3075",
+            "-64/205",
+            "844/3075"
+          ]
+        ],
+        "W": [
+          [
+            "664/3075",
+            "-24/205",
+            "208/1025"
+          ],
+          [
+            "436/615",
+            "4/41",
+            "-104/615"
+          ]
+        ],
+        "denominators": [
+          "1025/713"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1025"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "308/1025",
+            "16/205",
+            "-416/3075"
+          ],
+          [
+            "16/205",
+            "20/41",
+            "-64/205"
+          ],
+          [
+            "-416/3075",
+            "-64/205",
+            "844/3075"
+          ]
+        ],
+        "W": [
+          [
+            "664/3075",
+            "-24/205",
+            "208/1025"
+          ],
+          [
+            "436/615",
+            "4/41",
+            "-104/615"
+          ]
+        ],
+        "denominators": [
+          "1025/1993"
+        ],
+        "event": "remove:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "164/377",
+            "-64/377",
+            "-32/1131"
+          ],
+          [
+            "-64/377",
+            "356/377",
+            "-192/377"
+          ],
+          [
+            "-32/1131",
+            "-192/377",
+            "1220/3393"
+          ]
+        ],
+        "W": [
+          [
+            "472/1131",
+            "-184/377",
+            "1232/3393"
+          ],
+          [
+            "536/1131",
+            "200/377",
+            "-1208/3393"
+          ]
+        ],
+        "denominators": [
+          "377/1025"
+        ],
+        "event": "remove:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "948/889",
+            "-1088/889",
+            "432/889"
+          ],
+          [
+            "-1088/889",
+            "2404/889",
+            "-1216/889"
+          ],
+          [
+            "432/889",
+            "-1216/889",
+            "692/889"
+          ]
+        ],
+        "W": [
+          [
+            "68/889",
+            "72/889",
+            "76/889"
+          ],
+          [
+            "584/889",
+            "200/889",
+            "-184/889"
+          ]
+        ],
+        "denominators": [
+          "889/3393"
+        ],
+        "event": "remove:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "420/113",
+            "-64/113",
+            "-96/113"
+          ],
+          [
+            "-64/113",
+            "324/113",
+            "-192/113"
+          ],
+          [
+            "-96/113",
+            "-192/113",
+            "164/113"
+          ]
+        ],
+        "W": [
+          [
+            "4/113",
+            "8/113",
+            "12/113"
+          ],
+          [
+            "4/113",
+            "8/113",
+            "12/113"
+          ]
+        ],
+        "denominators": [
+          "113/889"
+        ],
+        "event": "remove:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "212/57",
+            "-32/57",
+            "-16/19"
+          ],
+          [
+            "-32/57",
+            "164/57",
+            "-32/19"
+          ],
+          [
+            "-16/19",
+            "-32/19",
+            "28/19"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "4/57",
+            "8/57",
+            "4/19"
+          ]
+        ],
+        "denominators": [
+          "57/113"
+        ],
+        "event": "remove:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": [
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "1/57"
+        ],
+        "event": "remove:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 1,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [],
+        "event": "initial",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": []
+      },
+      {
+        "P": [
+          [
+            "212/57",
+            "-32/57",
+            "-16/19"
+          ],
+          [
+            "-32/57",
+            "164/57",
+            "-32/19"
+          ],
+          [
+            "-16/19",
+            "-32/19",
+            "28/19"
+          ]
+        ],
+        "W": [
+          [
+            "4/57",
+            "8/57",
+            "4/19"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "57"
+        ],
+        "event": "add:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "484/257",
+            "224/257",
+            "-320/257"
+          ],
+          [
+            "224/257",
+            "452/257",
+            "-352/257"
+          ],
+          [
+            "-320/257",
+            "-352/257",
+            "356/257"
+          ]
+        ],
+        "W": [
+          [
+            "136/257",
+            "-56/257",
+            "80/257"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "257/57"
+        ],
+        "event": "add:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "228/149",
+            "176/149",
+            "-192/149"
+          ],
+          [
+            "176/149",
+            "1108/745",
+            "-992/745"
+          ],
+          [
+            "-192/149",
+            "-992/745",
+            "1028/745"
+          ]
+        ],
+        "W": [
+          [
+            "40/149",
+            "8/745",
+            "208/745"
+          ],
+          [
+            "52/149",
+            "-228/745",
+            "32/745"
+          ]
+        ],
+        "denominators": [
+          "745/257"
+        ],
+        "event": "add:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1796/4753",
+            "32/679",
+            "-832/4753"
+          ],
+          [
+            "32/679",
+            "36/97",
+            "-160/679"
+          ],
+          [
+            "-832/4753",
+            "-160/679",
+            "1444/4753"
+          ]
+        ],
+        "W": [
+          [
+            "2732/4753",
+            "212/679",
+            "-80/4753"
+          ],
+          [
+            "1572/4753",
+            "-220/679",
+            "288/4753"
+          ]
+        ],
+        "denominators": [
+          "4753/745"
+        ],
+        "event": "add:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "244/1073",
+            "-32/1073",
+            "-48/1073"
+          ],
+          [
+            "-32/1073",
+            "356/1073",
+            "-544/3219"
+          ],
+          [
+            "-48/1073",
+            "-544/3219",
+            "1844/9657"
+          ]
+        ],
+        "W": [
+          [
+            "12/29",
+            "20/87",
+            "32/261"
+          ],
+          [
+            "568/1073",
+            "-716/3219",
+            "-1076/9657"
+          ]
+        ],
+        "denominators": [
+          "9657/4753"
+        ],
+        "event": "add:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1073"
+        ],
+        "event": "add:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "2180/6417",
+            "16/713",
+            "-656/6417"
+          ],
+          [
+            "16/713",
+            "404/713",
+            "-256/713"
+          ],
+          [
+            "-656/6417",
+            "-256/713",
+            "1940/6417"
+          ]
+        ],
+        "W": [
+          [
+            "500/6417",
+            "56/713",
+            "556/6417"
+          ],
+          [
+            "5372/6417",
+            "-60/713",
+            "-392/6417"
+          ]
+        ],
+        "denominators": [
+          "1025/1993",
+          "713/1025"
+        ],
+        "event": "remove-source:source-a",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "308/1025",
+            "16/205",
+            "-416/3075"
+          ],
+          [
+            "16/205",
+            "20/41",
+            "-64/205"
+          ],
+          [
+            "-416/3075",
+            "-64/205",
+            "844/3075"
+          ]
+        ],
+        "W": [
+          [
+            "664/3075",
+            "-24/205",
+            "208/1025"
+          ],
+          [
+            "436/615",
+            "4/41",
+            "-104/615"
+          ]
+        ],
+        "denominators": [
+          "1025/713"
+        ],
+        "event": "restore-instance:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "452/1993",
+            "-64/1993",
+            "-96/1993"
+          ],
+          [
+            "-64/1993",
+            "644/1993",
+            "-1088/5979"
+          ],
+          [
+            "-96/1993",
+            "-1088/5979",
+            "3076/17937"
+          ]
+        ],
+        "W": [
+          [
+            "780/1993",
+            "868/5979",
+            "-80/17937"
+          ],
+          [
+            "1100/1993",
+            "-820/5979",
+            "296/17937"
+          ]
+        ],
+        "denominators": [
+          "1993/1025"
+        ],
+        "event": "restore-instance:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      {
+        "P": [
+          [
+            "244/1073",
+            "-32/1073",
+            "-48/1073"
+          ],
+          [
+            "-32/1073",
+            "356/1073",
+            "-544/3219"
+          ],
+          [
+            "-48/1073",
+            "-544/3219",
+            "1844/9657"
+          ]
+        ],
+        "W": [
+          [
+            "12/29",
+            "20/87",
+            "32/261"
+          ],
+          [
+            "568/1073",
+            "-716/3219",
+            "-1076/9657"
+          ]
+        ],
+        "denominators": [
+          "1073/1993"
+        ],
+        "event": "remove:r5",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "1796/4753",
+            "32/679",
+            "-832/4753"
+          ],
+          [
+            "32/679",
+            "36/97",
+            "-160/679"
+          ],
+          [
+            "-832/4753",
+            "-160/679",
+            "1444/4753"
+          ]
+        ],
+        "W": [
+          [
+            "2732/4753",
+            "212/679",
+            "-80/4753"
+          ],
+          [
+            "1572/4753",
+            "-220/679",
+            "288/4753"
+          ]
+        ],
+        "denominators": [
+          "4753/9657"
+        ],
+        "event": "remove:r3",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "228/149",
+            "176/149",
+            "-192/149"
+          ],
+          [
+            "176/149",
+            "1108/745",
+            "-992/745"
+          ],
+          [
+            "-192/149",
+            "-992/745",
+            "1028/745"
+          ]
+        ],
+        "W": [
+          [
+            "40/149",
+            "8/745",
+            "208/745"
+          ],
+          [
+            "52/149",
+            "-228/745",
+            "32/745"
+          ]
+        ],
+        "denominators": [
+          "745/4753"
+        ],
+        "event": "remove:r0",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r1",
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "484/257",
+            "224/257",
+            "-320/257"
+          ],
+          [
+            "224/257",
+            "452/257",
+            "-352/257"
+          ],
+          [
+            "-320/257",
+            "-352/257",
+            "356/257"
+          ]
+        ],
+        "W": [
+          [
+            "136/257",
+            "-56/257",
+            "80/257"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "257/745"
+        ],
+        "event": "remove:r1",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r2",
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "212/57",
+            "-32/57",
+            "-16/19"
+          ],
+          [
+            "-32/57",
+            "164/57",
+            "-32/19"
+          ],
+          [
+            "-16/19",
+            "-32/19",
+            "28/19"
+          ]
+        ],
+        "W": [
+          [
+            "4/57",
+            "8/57",
+            "4/19"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "57/257"
+        ],
+        "event": "remove:r2",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": [
+          "r4"
+        ]
+      },
+      {
+        "P": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "4"
+          ]
+        ],
+        "W": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "denominators": [
+          "1/57"
+        ],
+        "event": "remove:r4",
+        "fixture": "rank-deficient-with-intercept",
+        "order": 2,
+        "row_ids": []
+      }
+    ],
+    "unchanged_rejection_checks": 36
+  },
+  "schema": "hepta.fixed-anchor-ridge.diagnostic.v1",
+  "scope": "exact-rational fixed-coordinate linear readout; not production permission or unlearning"
+}
