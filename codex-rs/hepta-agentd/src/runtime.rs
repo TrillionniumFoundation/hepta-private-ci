@@ -543,6 +543,7 @@ async fn run_composed_with_shutdown(
         .map(|_| control.original_source_capture_join())
         .transpose()?;
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
+    let app_completion = state.app_server_drain_handle();
     let startup: Result<(), AgentdError> = async {
         if let Some(mut bootstrap) = memory_bootstrap {
             bootstrap.preflight(state.as_ref()).await?;
@@ -730,6 +731,11 @@ async fn run_composed_with_shutdown(
     .await;
     if let Err(error) = startup {
         tasks.shutdown().await;
+        if !app_completion.completed() {
+            return Err(AgentdError::Protocol(format!(
+                "embedded App Server cleanup did not complete after startup failure; clean handoff unavailable; original startup error: {error}"
+            )));
+        }
         return Err(error);
     }
     if memory_attached {
@@ -748,16 +754,27 @@ async fn run_composed_with_shutdown(
         let drained =
             source_capture::run_until_original_source_drain(&mut tasks, state, shutdown, joined)
                 .await?;
+        if !app_completion.completed() {
+            return Err(AgentdError::Protocol(
+                "embedded App Server source capture did not join all owned tasks; clean handoff unavailable".into(),
+            ));
+        }
         let closed = close.close_after_drain(drained)?;
         return capture.capture_after_close(closed).await;
     }
-    tasks
+    let result = tasks
         .run_until(async move {
             shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
-        .await
+        .await;
+    if !app_completion.completed() {
+        return Err(AgentdError::Protocol(format!(
+            "embedded App Server shutdown did not join all owned tasks; clean handoff unavailable; original runtime result: {result:?}"
+        )));
+    }
+    result
 }
 
 fn require_cognitive_retrieval_context_for_mode(
