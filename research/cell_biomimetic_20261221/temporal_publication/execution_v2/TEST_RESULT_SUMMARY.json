@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.scalar-credit.handoff-tests.v1",
+  "round": "publication_round2",
+  "source_manifest_sha256": "d9d7b0bb2f10068976d91c09ff398956e47c83da72fbc5ecad6bd65bd6047a21",
+  "tool_versions": {
+    "cargo": {
+      "path": "/home/qian-qi/.cargo/bin/cargo",
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    "rustc": {
+      "path": "/home/qian-qi/.cargo/bin/rustc",
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+      "stderr": ""
+    },
+    "just": {
+      "path": "/home/qian-qi/.cargo/bin/just",
+      "exit_code": 0,
+      "stdout": "just 1.58.0\n",
+      "stderr": ""
+    },
+    "cargo-nextest": {
+      "path": "/home/qian-qi/hepta-seven-cell-4f93-runner-integration/tools/bin/cargo-nextest",
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    }
+  },
+  "started_utc": "2026-12-21T07:01:00Z",
+  "scope": "temporal crate only",
+  "source_files_unchanged": true,
+  "exit_code": 0,
+  "all_gates_executed": true,
+  "completed_utc": "2026-12-21T07:01:06Z",
+  "commands": [
+    {
+      "phase": "live",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "--config-file",
+        "../evidence/nextest-selected-workspace.toml",
+        "--test-threads",
+        "3",
+        "--success-output",
+        "final",
+        "-p",
+        "codex-hepta-temporal-durable-research"
+      ],
+      "exit_code": 0,
+      "wall_nanos": 5656132107,
+      "child_user_seconds": 11.920829,
+      "child_system_seconds": 0.46916899999999995,
+      "junit": {
+        "bytes": 5039,
+        "sha256": "3cc0acf3d51af71b7d13adb7d2986ab802aa00929f7df4306c2f9bb5b7ad5540"
+      },
+      "junit_totals": {
+        "name": "nextest-run",
+        "tests": "22",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "uuid": "3fd50216-e631-4d19-9be8-07bdbdfa38ea",
+        "timestamp": "2026-12-21T02:01:00.911-05:00",
+        "time": "4.869"
+      }
+    },
+    {
+      "phase": "cold",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "--config-file",
+        "../evidence/nextest-selected-workspace.toml",
+        "--test-threads",
+        "1",
+        "--success-output",
+        "final",
+        "-p",
+        "codex-hepta-temporal-durable-research",
+        "--run-ignored",
+        "only",
+        "-E",
+        "test(=training_cold_tests::retained_original_journals_cold_read_without_live_objects) | test(=handoff_tests::retained_candidate_handoff_without_training_or_authority_owners)"
+      ],
+      "exit_code": 0,
+      "wall_nanos": 156672274,
+      "child_user_seconds": 0.10260800000000003,
+      "child_system_seconds": 0.06295099999999998,
+      "retained_bytes_unchanged": true,
+      "junit": {
+        "bytes": 776,
+        "sha256": "977c7b00428ddbbbe63be6f25afddb44940bbd436a5b7f3436f53110e0faa98e"
+      },
+      "junit_totals": {
+        "name": "nextest-run",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "uuid": "2cebb3f9-7c4f-4238-bc48-7f0fdfffdc41",
+        "timestamp": "2026-12-21T02:01:05.935-05:00",
+        "time": "0.039"
+      }
+    }
+  ],
+  "original_result_sha256": "e3aa74663d81719c79094b555ee3c417a1e592747e1cab072beea8164d5445f3",
+  "source": "A5B_PUBLICATION_EVIDENCE.tar.xz:publication_round2/RESULT.json"
+}

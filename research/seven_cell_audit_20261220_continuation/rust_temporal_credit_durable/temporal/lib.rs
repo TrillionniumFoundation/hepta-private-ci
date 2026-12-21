@@ -54,3 +54,11 @@ pub use handoff::scalar_credit_evaluation_digest_v1;
 #[cfg(test)]
 #[path = "handoff_tests.rs"]
 mod handoff_tests;
+
+mod publication;
+pub use publication::PreparedTemporalActionHeadPublicationV1;
+pub use publication::TEMPORAL_ACTION_PUBLICATION_PROFILE_V1;
+pub use publication::TemporalActionPublicationAttemptV1;
+pub use publication::TemporalActionPublicationErrorV1;
+pub use publication::TemporalActionPublicationPinsV1;
+pub use publication::TemporalActionPublicationSourceV1;

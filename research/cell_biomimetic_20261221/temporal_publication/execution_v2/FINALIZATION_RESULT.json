@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.a5b.finalization.v1",
+  "test_gate": "publication_round2",
+  "tests_rerun_after_fix_fmt": false,
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-temporal-durable-research",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.901535636046901
+    },
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.16099984291940928
+    }
+  ],
+  "changed_from_tested_snapshot": [
+    "codex-rs/temporal/handoff.rs",
+    "codex-rs/temporal/handoff_tests.rs",
+    "codex-rs/temporal/lib.rs",
+    "codex-rs/temporal/publication.rs",
+    "codex-rs/temporal/publication_fixture.rs",
+    "codex-rs/temporal/publication_lineage.rs",
+    "codex-rs/temporal/publication_tests.rs",
+    "codex-rs/temporal/training_tests.rs",
+    "codex-rs/temporal/training_wire.rs"
+  ],
+  "formatter_support_sha256": "2b41020163488956976a720a6271d08656f3ceb1de65e296e683f9be08416cdb",
+  "final_sources": {
+    "codex-rs/temporal/completion.rs": {
+      "sha256": "f37a48bd2a53651954ef540cbfd4b609f223669cbd8d302a1df77894b0d0ce7d",
+      "lines": 170
+    },
+    "codex-rs/temporal/completion_tests.rs": {
+      "sha256": "2e8ae447ed43e7b1d088485d9c0c37dff1b0fe54d69bf546fade0729fb70fdf3",
+      "lines": 127
+    },
+    "codex-rs/temporal/completion_wire.rs": {
+      "sha256": "b60708f7601475d5bfdf80de70024ec9bf13c13db7e479db7bd5398c8c6dc612",
+      "lines": 171
+    },
+    "codex-rs/temporal/error_wire.rs": {
+      "sha256": "0850495544b5891d2854648e8465c9c567947736c5f56fb2c87c2dc7ca536dc8",
+      "lines": 167
+    },
+    "codex-rs/temporal/fixture_projection.rs": {
+      "sha256": "addbc07a2dcaa408658e1aa6113f6591055edcd181fae0e87a7c5885feee7047",
+      "lines": 22
+    },
+    "codex-rs/temporal/handoff.rs": {
+      "sha256": "94b89c4793b20ae7992fc9d61144b810905a2b2a906fb924445880be412d5002",
+      "lines": 246
+    },
+    "codex-rs/temporal/handoff_tests.rs": {
+      "sha256": "aefb83cdb682446d2c406653bb0e5198ce319de5af98426759e7292b5953eca6",
+      "lines": 455
+    },
+    "codex-rs/temporal/lib.rs": {
+      "sha256": "65fcef0ba61d5b34709a8b106cc7ddd39504bf3129e389cec117a48f84f91e35",
+      "lines": 64
+    },
+    "codex-rs/temporal/material.rs": {
+      "sha256": "e1a74c3a90691913dc21946ba7178cb2a07043be40cd2c0219cba78f753f979a",
+      "lines": 151
+    },
+    "codex-rs/temporal/material_tests.rs": {
+      "sha256": "72d387bd17cad2698f97370144d283bf7a6614b3d01a48d85189791ca83ce805",
+      "lines": 81
+    },
+    "codex-rs/temporal/material_wire.rs": {
+      "sha256": "6ba77d697827b0f9168f4777d42aee12fd7a7619ddb2d03854105a878d896afb",
+      "lines": 208
+    },
+    "codex-rs/temporal/publication.rs": {
+      "sha256": "b84505fccdd9bccd2c0f5c726f88212d275adcbb6ea40b9b6ed6ccc4f2ee5ae9",
+      "lines": 355
+    },
+    "codex-rs/temporal/publication_fixture.rs": {
+      "sha256": "2adc369e5ae1ab67f14c814c0c7d4c853d1b6f93b442790917f5827decb6c580",
+      "lines": 225
+    },
+    "codex-rs/temporal/publication_lineage.rs": {
+      "sha256": "b63fd3632124f74071cee11ef0170fe3f6fcfd72f7ab91f29d5d695beec3a6f6",
+      "lines": 150
+    },
+    "codex-rs/temporal/publication_tests.rs": {
+      "sha256": "9ff09d34896740439ffb295322a2ce5749222028e2d6139233160a98bcb5fb9c",
+      "lines": 350
+    },
+    "codex-rs/temporal/request_wire.rs": {
+      "sha256": "3948281d8cbd2ee97fa344e95a2187f3af08ae464c1e3ec8e1ba97315a6c1f44",
+      "lines": 112
+    },
+    "codex-rs/temporal/training.rs": {
+      "sha256": "922731ca45eb59c3dbbf184a8528bfeb7b9adab9aa5939e599af0b5c3e800719",
+      "lines": 121
+    },
+    "codex-rs/temporal/training_authority_fixture.rs": {
+      "sha256": "8e830829ac2631aab90ad820d18e3e10abd83054583b0accae11601e1f5f808b",
+      "lines": 200
+    },
+    "codex-rs/temporal/training_cold_tests.rs": {
+      "sha256": "e0d89e34ec38fcf1b00e5cdf80d2846b194b9d164adcc4c212059e2e730c2bee",
+      "lines": 133
+    },
+    "codex-rs/temporal/training_fixture.rs": {
+      "sha256": "7c7b62081677dfc12e476ab441d66232058991d0feb8b7ab11709081f186bbee",
+      "lines": 261
+    },
+    "codex-rs/temporal/training_profile.rs": {
+      "sha256": "8606d74de1b53abc33033f2e59aa5ef6276c0941740d4cbc759f0d127b15811b",
+      "lines": 42
+    },
+    "codex-rs/temporal/training_run.rs": {
+      "sha256": "d86ecca4d1a9d91b936507ba2ecacb278f0e9022caf3329f155c15fa1039ab34",
+      "lines": 117
+    },
+    "codex-rs/temporal/training_tests.rs": {
+      "sha256": "fe61fdf5d413083b49b0ac41e145abd046cbc88a9fac2a2d4c8772ce9b2712ee",
+      "lines": 260
+    },
+    "codex-rs/temporal/training_types.rs": {
+      "sha256": "1bc0f9567ebc2d06fa4d9fafc55bee74e7bb46aed604ea706e6189a27c7f72e6",
+      "lines": 117
+    },
+    "codex-rs/temporal/training_wire.rs": {
+      "sha256": "3bcd86153c7a4ac5b7bc6acd51634e986fdda89fcfb88898a9667fbe21993482",
+      "lines": 162
+    }
+  }
+}
