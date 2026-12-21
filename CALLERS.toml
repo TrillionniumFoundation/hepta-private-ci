@@ -147,8 +147,8 @@ symbol = "AgentdProductionOperationRuntimeConfig::attach"
 call_pattern = '\boperations\s*\.\s*attach\s*\('
 definition_path = "codex-rs/hepta-agentd/src/production_writer_host.rs"
 definition_markers = ["pub struct AgentdProductionOperationRuntimeConfig", "pub(crate) async fn attach", "recovered_host.writer.verify_current_authority"]
-product_callers = ["codex-rs/hepta-agentd/src/runtime.rs"]
-caller_markers = ["operations.attach", "attach_production_operations", "run_production_operation_reconciler"]
+product_callers = ["codex-rs/hepta-agentd/src/runtime.rs", "codex-rs/hepta-agentd/src/notes_organ.rs"]
+caller_markers = ["operations.attach", "attach_production_operations"]
 
 [[boundary]]
 id = "learning_artifact_owner_bootstrap"
@@ -541,6 +541,16 @@ forbidden = ["ProductionDurableWriter", "CognitiveStore::open_with_recovery"]
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/runtime.rs"
 required = ["operations.attach(", "production_writer_host.as_ref()", "attach_production_operations", "run_production_operation_reconciler"]
+forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/notes_organ.rs"
+required = ["require_notes_organ_profile", "retain_registered_writer", "verify_sender_process_binding", "operations.attach(host)", "attach_production_operations", "check_notes_organ_authority", "reauthorize_pending_for_destination", "reconcile_for_destination", "mark_fenced"]
+required_function_order = [
+  { function = "fn run_notes_organ_inner(", sequence = ["config.require_notes_organ_profile()", "config.production_writer_host()", "notes.validate_host(&host)", "root.retain_registered_writer(", "verify_sender_process_binding(", "operations.attach(host)", "notes.validate_host(&host)", "state.attach_production_operations(", "state.check_notes_organ_authority()", "state.mark_notes_organ_ready()"] },
+  { function = "fn reconcile_operations(", sequence = ["state.check_notes_organ_authority()", "state.objective_admission_ready()", "reconcile_operations_batch("] },
+  { function = "fn reconcile_operations_batch(", sequence = ["reauthorize_pending_for_destination(", "check_current()", "reconcile_for_destination(", "check_current()"] },
+]
 forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes"]
 
 [[protected_file]]
