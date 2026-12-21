@@ -1,0 +1,18 @@
+cargo test --offline --locked -p codex-hepta-neuron --lib cell_head_training::tests:: -- --nocapture --test-threads=1
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/build/codex-hepta-neuron/463d58e3fbd3c8ef/out/codex_hepta_neuron-463d58e3fbd3c8ef)

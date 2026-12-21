@@ -249,6 +249,14 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 [独立复核](audit_20261220/a4a_raw_profile_independent_review/REVIEW_ZH.md)通过：233份产品来源、两版246/247源条目、31文件交付与8份旧记录一致，19个关键profile文件字节不变。该改动复用现有存储并保留raw格式，不支持A2 temporal-credit durable attempt；typed temporal profile及其来源/权限/完成语义继续单独接线。受控FixtureAuthority也不代表真实用户训练权限。
 
+### typed持久训练的共用数据入口
+
+[A4b Stage1数据facade](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)已在产品新增CellTrainingDataProfileV1/CellTrainingDataJournalV1，复用原两帧Store、锁、witness、fsync及恢复。新profile固定独立文件域，绑定profile/schema/cap/owner，帧上限1MiB、owner bytes上限64KiB；只提供数据操作，受信profile的纯度是实现合同，Rust trait本身不证明任意第三方代码纯度。
+
+新facade三项功能测试、原历史字节冷读一项、原raw生命周期17项通过；原writer没有重跑，2 ignored不重复计数。保留初次测试类型推断编译错误及修正前源码。新数据测试的临时二进制按原Temp生命周期删除，证据为真实断言及完整日志；旧raw八份文件仍可回读。原Store/raw/strict代码未改，未新增产品Cargo依赖，Stage1的temporal-credit调用为0。
+
+原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。typed temporal材料、真实A2 attempt及冷恢复整链仍在独立阶段接线。
+
 ### 强线性基线已完成的原生数值资格
 
 现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。本轮采用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W 和原校准 alpha，实际执行全部 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。

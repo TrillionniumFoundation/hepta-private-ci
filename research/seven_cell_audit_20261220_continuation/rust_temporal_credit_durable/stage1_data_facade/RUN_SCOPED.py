@@ -1,0 +1,24 @@
+import pathlib,json,hashlib,subprocess,os,sys,time,resource
+root=pathlib.Path(sys.argv[1]);label=sys.argv[2];args=json.loads(sys.argv[3])
+out=root/'evidence'/label;out.mkdir(parents=True,exist_ok=False)
+manifest_bytes=(root/'SOURCE_MANIFEST.json').read_bytes();manifest=json.loads(manifest_bytes)
+(out/'SOURCE_MANIFEST.json').write_bytes(manifest_bytes)
+def pins():
+ return {name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in manifest['files']}
+before=pins()
+assert all(before[n]==v['sha256'] for n,v in manifest['files'].items()),'source changed before execution'
+env=os.environ.copy();env['PATH']='/home/qian-qi/.cargo/bin:'+env.get('PATH','')
+env['CARGO_BUILD_JOBS']='2';env['CARGO_TARGET_DIR']=str(root/'target')
+env['HEPTA_RAW_PROFILE_FIXTURE_ROOT']='/home/qian-qi/hepta-seven-cell-4f93-a4a-baseline/legacy_bytes_v1'
+cmd=['/home/qian-qi/.cargo/bin/just','test']+args
+a=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.monotonic()
+run=subprocess.run(cmd,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+wall=time.monotonic()-start;b=resource.getrusage(resource.RUSAGE_CHILDREN)
+(out/'TEST_STDOUT.txt').write_bytes(run.stdout);(out/'TEST_STDERR.txt').write_bytes(run.stderr)
+after=pins();drift=[n for n in before if before[n]!=after[n]]
+fixture=pathlib.Path(env['HEPTA_RAW_PROFILE_FIXTURE_ROOT'])
+legacy={str(p.relative_to(fixture)):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(fixture.rglob('*')) if p.is_file()}
+result={'schema':'hepta.a4b.scoped-test.v1','label':label,'command':cmd,'cwd':str(root),'exit_code':run.returncode,'wall_seconds':wall,'child_user_seconds':b.ru_utime-a.ru_utime,'child_system_seconds':b.ru_stime-a.ru_stime,'child_max_rss_kib':b.ru_maxrss,'source_manifest_sha256':hashlib.sha256(manifest_bytes).hexdigest(),'source_changes':drift,'legacy_fixture_files':legacy,'tests_rerun_after_fmt':False}
+(out/'TEST_RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result));print(run.stdout.decode(errors='replace'));print(run.stderr.decode(errors='replace'),file=sys.stderr)
+sys.exit(run.returncode or bool(drift))

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "just",
+    "fmt"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "rustfmt --edition 2024 --config skip_children=true hepta-neuron/src/cell_training_data.rs hepta-neuron/src/cell_training_data_tests.rs hepta-neuron/src/cell_head_training.rs hepta-neuron/src/lib.rs\n",
+  "before_sha256": {
+    "cell_head_training.rs": "27df5f845baeea731b4299d9809cda602ac2aee4b4532fabf934e912ce215438",
+    "lib.rs": "b479c6f6ae41008bdccf3bd860b39d872a0262e68f5123e7860b9a2e56b71d00",
+    "cell_training_data.rs": "0c1fcb95f3fe113cd3819c7d05e3e1cc75ead4ec31da37ad8855f6dad0f599bc",
+    "cell_training_data_tests.rs": "a8770377f7d4621134a7f18b8f33e6eeaa5147330294922538d59d09a8950763"
+  },
+  "after_sha256": {
+    "cell_head_training.rs": "a44c11dc97285f8ef923c45bbd810085734bb90a005e10f54ae9588ebd728fff",
+    "lib.rs": "b479c6f6ae41008bdccf3bd860b39d872a0262e68f5123e7860b9a2e56b71d00",
+    "cell_training_data.rs": "035e01365965f4b8ca866932a2b8e48dd02918fd492dc92b34ab0050d1669a6b",
+    "cell_training_data_tests.rs": "9dac1f7c3ccafe882d9f53dce41db28eb521bbb61936a67e307aa3a4e8a8663d"
+  },
+  "source_drift_outside_changed_files": [],
+  "tests_rerun_after_fmt": false
+}

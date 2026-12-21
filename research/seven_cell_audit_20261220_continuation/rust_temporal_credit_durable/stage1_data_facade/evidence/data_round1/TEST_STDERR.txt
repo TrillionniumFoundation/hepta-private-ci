@@ -1,0 +1,68 @@
+cargo test --offline --locked -p codex-hepta-neuron --lib cell_head_training::data::tests:: -- --nocapture --test-threads=1
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling digest v0.10.7
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling serde v1.0.230
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-data/hepta-types)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-data/hepta-infer-core)
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-data/hepta-neuron)
+error[E0283]: type annotations needed
+   --> hepta-neuron/src/cell_training_data_tests.rs:56:31
+    |
+ 56 |                 scope_digest: Journal::binding_digest(&owners())?,
+    |                               ^^^^^^^ cannot infer type for type parameter `W` declared on the type alias `Journal`
+    |
+    = note: the type must implement `runtime_types::AnchorWitnessStore`
+help: the following types implement trait `runtime_types::AnchorWitnessStore`
+   --> hepta-neuron/src/cell_training_data_tests.rs:120:1
+    |
+120 | impl AnchorWitnessStore for LostCompletionAck {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `LostCompletionAck`
+    |
+   ::: hepta-neuron/src/witness.rs:137:1
+    |
+137 | impl AnchorWitnessStore for FileAnchorWitnessStore {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `witness::FileAnchorWitnessStore`
+note: required by a bound in `cell_head_training::data::CellTrainingDataJournalV1`
+   --> hepta-neuron/src/cell_training_data.rs:62:71
+    |
+ 62 | pub struct CellTrainingDataJournalV1<P: CellTrainingDataProfileV1, W: AnchorWitnessStore> {
+    |                                                                       ^^^^^^^^^^^^^^^^^^ required by this bound in `CellTrainingDataJournalV1`
+
+For more information about this error, try `rustc --explain E0283`.
+error: could not compile `codex-hepta-neuron` (lib test) due to 1 previous error
+error: recipe `test` failed on line 3 with exit code 101

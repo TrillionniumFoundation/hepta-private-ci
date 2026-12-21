@@ -1,0 +1,375 @@
+--- a/codex-rs/hepta-neuron/src/cell_head_training.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training.rs
+@@ -27,8 +27,12 @@
+ mod codec;
+ #[path = "cell_head_training_completion.rs"]
+ mod completion;
++#[path = "cell_training_data.rs"]
++mod data;
+ #[path = "cell_head_training_frame_store.rs"]
+ mod frame_store;
++pub use data::CellTrainingDataJournalV1;
++pub use data::CellTrainingDataProfileV1;
+ #[path = "cell_head_training_material.rs"]
+ mod material;
+ #[path = "cell_head_training_storage.rs"]
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -205,6 +205,8 @@
+ pub use cell_head_training::CellHeadTrainingPreviewV1;
+ pub use cell_head_training::CellHeadTrainingStatusV1;
+ pub use cell_head_training::CellHeadTrainingUseV1;
++pub use cell_head_training::CellTrainingDataJournalV1;
++pub use cell_head_training::CellTrainingDataProfileV1;
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1;
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_SOURCE_SET_UPDATE_PROFILE_V1;
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_training_data.rs
+@@ -0,0 +1,164 @@
++//! Bounded data-only extension profiles over the original witnessed frame store.
++//! Stored data is never a training permit, source grant, or publication authority.
++
++use std::fs::File;
++use std::marker::PhantomData;
++
++use codex_hepta_types::Digest32;
++
++use super::CellHeadTrainingErrorV1 as E;
++use super::frame_store;
++use crate::AnchorWitnessStore;
++
++/// A deterministic, bounded two-frame data transition. Implementations must
++/// keep owners immutable, encode their complete identity, and perform no I/O,
++/// training, authority checks or other effects in these methods. Consumers
++/// establish live authority separately; decoded status never grants permission.
++pub trait CellTrainingDataProfileV1 {
++    type Owners;
++    type Status;
++    const PROFILE_ID: &'static str;
++    const SCHEMA_VERSION: u32;
++    const MAXIMUM_PAYLOAD_BYTES: u32;
++    fn owners_bytes(owners: &Self::Owners) -> Result<Vec<u8>, E>;
++    fn empty() -> Self::Status;
++    fn transition(
++        status: &Self::Status,
++        payload: &[u8],
++        owners: &Self::Owners,
++    ) -> Result<Self::Status, E>;
++}
++
++struct BoundOwners<T> {
++    value: T,
++    bytes: Vec<u8>,
++}
++struct Extension<P>(PhantomData<P>);
++
++impl<P: CellTrainingDataProfileV1> frame_store::Profile for Extension<P> {
++    type Owners = BoundOwners<P::Owners>;
++    type Status = P::Status;
++    // External profiles cannot select either original raw/strict file domain.
++    const MAGIC: &'static [u8; 8] = b"HPTXFR01";
++    const FRAME_DOMAIN: &'static [u8] = b"hepta.cell-head-training.extension.frame.v1";
++
++    fn owners_bytes(owners: &Self::Owners) -> Result<Vec<u8>, E> {
++        Ok(owners.bytes.clone())
++    }
++    fn maximum_payload(_: &Self::Owners) -> u64 {
++        u64::from(P::MAXIMUM_PAYLOAD_BYTES)
++    }
++    fn empty() -> Self::Status {
++        P::empty()
++    }
++    fn append(
++        status: Self::Status,
++        payload: &[u8],
++        owners: &Self::Owners,
++    ) -> Result<Self::Status, E> {
++        P::transition(&status, payload, &owners.value)
++    }
++}
++
++/// Owns the host's original file and independently scoped witness. Host routing
++/// must preserve that ownership; copied files do not transfer a live attempt.
++/// The facade provides data durability only and exposes no learner or permit.
++pub struct CellTrainingDataJournalV1<P: CellTrainingDataProfileV1, W: AnchorWitnessStore> {
++    store: frame_store::Store<Extension<P>, W>,
++}
++
++impl<P: CellTrainingDataProfileV1, W: AnchorWitnessStore> CellTrainingDataJournalV1<P, W> {
++    /// Bind the exact immutable profile, schema, cap and owner data for host
++    /// witness scoping. This digest authenticates neither caller nor authority.
++    pub fn binding_digest(owners: &P::Owners) -> Result<Digest32, E> {
++        Ok(Digest32::of_bytes(&binding_bytes::<P>(owners)?))
++    }
++
++    /// The host has already established directory durability and original
++    /// ownership. Invalid profile bounds fail before invoking the file store.
++    pub fn open(file: File, witness: W, owners: P::Owners) -> Result<Self, E> {
++        let bytes = binding_bytes::<P>(&owners)?;
++        Ok(Self {
++            store: frame_store::Store::open(
++                file,
++                witness,
++                BoundOwners {
++                    value: owners,
++                    bytes,
++                },
++            )?,
++        })
++    }
++
++    /// Return healthy historical data; uncertain commits require recovery.
++    pub fn readback(&mut self) -> Result<&P::Status, E> {
++        self.store.require_healthy()?;
++        Ok(&self.store.status)
++    }
++
++    /// Validate a pure transition before writing. Publish status only after
++    /// the original fsync and witness compare-and-swap both acknowledge it.
++    /// Errors preserve the original store's uncertainty; they are not success.
++    pub fn append(&mut self, payload: &[u8]) -> Result<(), E> {
++        self.store.require_healthy()?;
++        let maximum = usize::try_from(P::MAXIMUM_PAYLOAD_BYTES).map_err(|_| E::CapacityExceeded)?;
++        if payload.is_empty() || payload.len() > maximum {
++            return Err(E::CapacityExceeded);
++        }
++        let next = P::transition(&self.store.status, payload, &self.store.owners.value)?;
++        self.store.persist(payload)?;
++        self.store.status = next;
++        Ok(())
++    }
++
++    /// Reconcile data through the original lock/witness recovery mechanism.
++    /// A complete lost-ack frame can be read; no live permission is recovered.
++    pub fn recover(&mut self) -> Result<(), E> {
++        self.store.recover()
++    }
++}
++
++fn binding_bytes<P: CellTrainingDataProfileV1>(owners: &P::Owners) -> Result<Vec<u8>, E> {
++    let profile = P::PROFILE_ID.as_bytes();
++    if !P::PROFILE_ID.starts_with("hepta.cell-head-training.extension.")
++        || !P::PROFILE_ID.is_ascii()
++        || profile.len() > 128
++        || P::SCHEMA_VERSION == 0
++    {
++        return Err(E::InvalidInput);
++    }
++    if !(1..=1_048_576).contains(&P::MAXIMUM_PAYLOAD_BYTES) {
++        return Err(E::CapacityExceeded);
++    }
++    let maximum = u64::from(P::MAXIMUM_PAYLOAD_BYTES);
++    let total = maximum
++        .checked_add(36)
++        .and_then(|n| n.checked_mul(2))
++        .and_then(|n| n.checked_add(40))
++        .ok_or(E::CapacityExceeded)?;
++    usize::try_from(total).map_err(|_| E::CapacityExceeded)?;
++    let owner = P::owners_bytes(owners)?;
++    if owner.is_empty() || owner.len() > 65_536 {
++        return Err(E::CapacityExceeded);
++    }
++    let mut bytes = b"hepta.cell-head-training.extension.binding.v1".to_vec();
++    bytes.extend_from_slice(
++        &u32::try_from(profile.len())
++            .map_err(|_| E::CapacityExceeded)?
++            .to_be_bytes(),
++    );
++    bytes.extend_from_slice(profile);
++    bytes.extend_from_slice(&P::SCHEMA_VERSION.to_be_bytes());
++    bytes.extend_from_slice(&P::MAXIMUM_PAYLOAD_BYTES.to_be_bytes());
++    bytes.extend_from_slice(
++        &u32::try_from(owner.len())
++            .map_err(|_| E::CapacityExceeded)?
++            .to_be_bytes(),
++    );
++    bytes.extend_from_slice(&owner);
++    Ok(bytes)
++}
++
++#[cfg(test)]
++#[path = "cell_training_data_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_training_data_tests.rs
+@@ -0,0 +1,179 @@
++//! Ordinary two-frame storage and lost-ack readback with real file witnesses.
++
++use super::*;
++use crate::{FileAnchorWitnessStore, JournalAnchor, JournalScope, WitnessStoreError};
++use codex_hepta_types::Generation;
++use pretty_assertions::assert_eq;
++use std::fs::{self, OpenOptions};
++use std::path::PathBuf;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++type TestResult = Result<(), Box<dyn std::error::Error>>;
++static NEXT: AtomicU64 = AtomicU64::new(1);
++
++struct QualificationProfile<const VERSION: u32>;
++impl<const VERSION: u32> CellTrainingDataProfileV1 for QualificationProfile<VERSION> {
++    type Owners = Vec<u8>;
++    type Status = u8;
++    const PROFILE_ID: &'static str = "hepta.cell-head-training.extension.data-qualification";
++    const SCHEMA_VERSION: u32 = VERSION;
++    const MAXIMUM_PAYLOAD_BYTES: u32 = 256;
++    fn owners_bytes(owners: &Self::Owners) -> Result<Vec<u8>, E> {
++        Ok(owners.clone())
++    }
++    fn empty() -> Self::Status {
++        0
++    }
++    fn transition(status: &u8, payload: &[u8], _: &Vec<u8>) -> Result<u8, E> {
++        match (*status, payload) {
++            (0, b"admitted") => Ok(1),
++            (1, b"completed") => Ok(2),
++            (2, _) => Err(E::AttemptAlreadyAdmitted),
++            _ => Err(E::InvalidInput),
++        }
++    }
++}
++type Journal<W = FileAnchorWitnessStore> = CellTrainingDataJournalV1<QualificationProfile<1>, W>;
++
++struct Temp(PathBuf);
++impl Temp {
++    fn new() -> Result<Self, Box<dyn std::error::Error>> {
++        let path = std::env::temp_dir().join(format!(
++            "hepta-data-profile-{}-{}",
++            std::process::id(),
++            NEXT.fetch_add(1, Ordering::Relaxed)
++        ));
++        fs::create_dir(&path)?;
++        Ok(Self(path))
++    }
++    fn file(&self, name: &str) -> Result<File, std::io::Error> {
++        let file = OpenOptions::new()
++            .read(true)
++            .write(true)
++            .create(true)
++            .truncate(false)
++            .open(self.0.join(name))?;
++        #[cfg(unix)]
++        File::open(&self.0)?.sync_all()?;
++        Ok(file)
++    }
++    fn witness(&self) -> Result<FileAnchorWitnessStore, Box<dyn std::error::Error>> {
++        Ok(FileAnchorWitnessStore::open(
++            self.file("witness")?,
++            JournalScope {
++                scope_digest: Journal::<FileAnchorWitnessStore>::binding_digest(&owners())?,
++                objective_digest: Digest32::of_bytes(b"controlled-data-readback"),
++            },
++            Generation::new(1)?,
++            /*max_records*/ 2,
++        )?)
++    }
++    fn open(&self) -> Result<Journal, Box<dyn std::error::Error>> {
++        Ok(Journal::open(
++            self.file("journal")?,
++            self.witness()?,
++            owners(),
++        )?)
++    }
++}
++impl Drop for Temp {
++    fn drop(&mut self) {
++        let _ = fs::remove_dir_all(&self.0);
++    }
++}
++fn owners() -> Vec<u8> {
++    b"controlled-original-data-owner/attempt-1".to_vec()
++}
++
++#[test]
++fn validated_two_frames_cold_read_exact_original_bytes() -> TestResult {
++    let temp = Temp::new()?;
++    let mut journal = temp.open()?;
++    assert_eq!(journal.readback()?, &0);
++    let empty = fs::read(temp.0.join("journal"))?;
++    assert_eq!(journal.append(b"completed"), Err(E::InvalidInput));
++    assert_eq!(journal.append(&vec![0; 257]), Err(E::CapacityExceeded));
++    assert_eq!(fs::read(temp.0.join("journal"))?, empty);
++    journal.append(b"admitted")?;
++    assert_eq!(journal.readback()?, &1);
++    journal.append(b"completed")?;
++    assert_eq!(journal.readback()?, &2);
++    assert_eq!(journal.append(b"completed"), Err(E::AttemptAlreadyAdmitted));
++    let original = fs::read(temp.0.join("journal"))?;
++    let witness = fs::read(temp.0.join("witness"))?;
++    drop(journal);
++    let mut cold = temp.open()?;
++    assert_eq!(cold.readback()?, &2);
++    assert_eq!(fs::read(temp.0.join("journal"))?, original);
++    assert_eq!(fs::read(temp.0.join("witness"))?, witness);
++    println!(
++        "DATA_COLD_READ journal={} witness={}",
++        Digest32::of_bytes(&original),
++        Digest32::of_bytes(&witness)
++    );
++    Ok(())
++}
++
++#[test]
++fn original_admission_is_data_and_new_schema_cannot_reinterpret_it() -> TestResult {
++    let temp = Temp::new()?;
++    let mut journal = temp.open()?;
++    journal.append(b"admitted")?;
++    drop(journal);
++    let original = fs::read(temp.0.join("journal"))?;
++    let changed = CellTrainingDataJournalV1::<QualificationProfile<2>, _>::open(
++        temp.file("journal")?,
++        temp.witness()?,
++        owners(),
++    );
++    assert!(matches!(changed, Err(E::ContextMismatch)));
++    let mut cold = temp.open()?;
++    assert_eq!(cold.readback()?, &1);
++    assert_eq!(fs::read(temp.0.join("journal"))?, original);
++    Ok(())
++}
++
++struct LostCompletionAck {
++    inner: FileAnchorWitnessStore,
++    pending: bool,
++}
++impl AnchorWitnessStore for LostCompletionAck {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.inner.current()
++    }
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
++        self.inner.compare_and_swap(expected, next)?;
++        if next.sequence == 2 && std::mem::take(&mut self.pending) {
++            return Err(WitnessStoreError::Indeterminate);
++        }
++        Ok(())
++    }
++}
++
++#[test]
++fn lost_completion_ack_stays_uncertain_until_original_recovery() -> TestResult {
++    let temp = Temp::new()?;
++    let mut journal = Journal::open(
++        temp.file("journal")?,
++        LostCompletionAck {
++            inner: temp.witness()?,
++            pending: true,
++        },
++        owners(),
++    )?;
++    journal.append(b"admitted")?;
++    assert_eq!(journal.append(b"completed"), Err(E::CommitUncertain));
++    assert_eq!(journal.readback(), Err(E::CommitUncertain));
++    let original = fs::read(temp.0.join("journal"))?;
++    journal.recover()?;
++    assert_eq!(journal.readback()?, &2);
++    assert_eq!(fs::read(temp.0.join("journal"))?, original);
++    drop(journal);
++    let mut cold = temp.open()?;
++    assert_eq!(cold.readback()?, &2);
++    Ok(())
++}

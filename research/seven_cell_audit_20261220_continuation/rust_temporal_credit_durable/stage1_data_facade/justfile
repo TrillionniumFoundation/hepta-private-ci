@@ -1,0 +1,6 @@
+# Isolated A4b data-facade qualification; product tests through just.
+test *args:
+    cargo test --offline --locked {{args}}
+
+fmt:
+    rustfmt --edition 2024 --config skip_children=true hepta-neuron/src/cell_training_data.rs hepta-neuron/src/cell_training_data_tests.rs hepta-neuron/src/cell_head_training.rs hepta-neuron/src/lib.rs
