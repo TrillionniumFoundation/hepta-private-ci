@@ -8,6 +8,8 @@ use super::put;
 use super::word;
 
 mod original {
+    use std::collections::BTreeSet;
+
     use super::super::super::*;
 
     include!(

@@ -9,6 +9,8 @@ use super::put;
 use super::word;
 
 mod original {
+    use std::collections::BTreeSet;
+
     use super::super::super::*;
     include!(
         "../../../hia/tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt"
