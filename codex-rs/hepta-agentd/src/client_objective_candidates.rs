@@ -10,6 +10,9 @@ use crate::ObjectiveMemoryCandidatesV1;
 
 use super::*;
 
+#[path = "client_objective_submit.rs"]
+mod submission;
+
 impl AgentdClient {
     pub async fn cognitive_candidates_for_objective_v1(
         &self,
@@ -37,6 +40,26 @@ impl AgentdClient {
         let AgentdPayload::ObjectiveMemoryCandidatesV1(observation) = payload else {
             return unexpected(payload);
         };
+        self.validate_objective_candidates(
+            &observation,
+            &objective_id,
+            objective_revision,
+            publication_digest.as_deref(),
+            &query,
+            limit,
+        )?;
+        Ok(observation)
+    }
+
+    pub(super) fn validate_objective_candidates(
+        &self,
+        observation: &ObjectiveMemoryCandidatesV1,
+        objective_id: &str,
+        objective_revision: u64,
+        publication_digest: Option<&str>,
+        query: &str,
+        limit: u16,
+    ) -> Result<(), AgentdError> {
         let returned =
             u16::try_from(observation.candidates.len()).map_err(|_| invalid_response())?;
         let mut ids = BTreeSet::new();
@@ -46,8 +69,7 @@ impl AgentdClient {
             || observation.input.objective_id != objective_id
             || observation.input.objective_revision != objective_revision
             || publication_digest
-                .as_ref()
-                .is_some_and(|expected| expected != &observation.input.publication_digest)
+                .is_some_and(|expected| expected != observation.input.publication_digest)
             || observation.input.publication_sequence == 0
             || observation.query_sha256 != Sha256Digest::for_bytes(query.as_bytes()).as_str()
             || observation.requested_limit != limit
@@ -61,7 +83,7 @@ impl AgentdClient {
                 && observation.selected_rank_policy_digest.is_none())
             || observation.request_digest != observation.recompute_request_digest()?
             || observation.candidate_receipt_digest != observation.recompute_candidate_receipt()?
-            || serde_json::to_vec(&observation)?.len() > crate::MAX_COGNITIVE_CONTEXT_BYTES
+            || serde_json::to_vec(observation)?.len() > crate::MAX_COGNITIVE_CONTEXT_BYTES
             || observation.candidates.iter().any(|candidate| {
                 !ids.insert(candidate.memory_id.as_str())
                     || candidate.revision == 0
@@ -71,7 +93,7 @@ impl AgentdClient {
         {
             return Err(invalid_response());
         }
-        Ok(observation)
+        Ok(())
     }
 }
 

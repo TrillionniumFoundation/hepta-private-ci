@@ -156,6 +156,16 @@ impl AgentdState {
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
+                    if self.objective_runtime.get().is_some() && cognitive.is_some() {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                crate::OBJECTIVE_MEMORY_SUBMIT_CAPABILITY_V1,
+                                /*major*/ 1,
+                                /*minor*/ 0,
+                            )
+                            .map_err(AgentdError::Protocol)?,
+                        );
+                    }
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
@@ -297,6 +307,44 @@ impl AgentdState {
                         transport: SessionTransport::CodexAppServerWebsocketOverUds,
                     })
                 }
+            }
+            crate::AgentdMethod::ObjectiveSubmitWithCandidatesV1 { request, memory } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                let Some(host) = self.objective_runtime.get() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        AgentdPayload::Error {
+                            code: "objective_unavailable".to_string(),
+                            message: "no owner objective profile is configured".to_string(),
+                        },
+                    );
+                };
+                return self
+                    .submit_objective_candidates_response(
+                        request_id,
+                        current_generation,
+                        host,
+                        &store,
+                        request,
+                        memory,
+                    )
+                    .await;
             }
             crate::AgentdMethod::ObjectiveStart { request } => {
                 let Some(host) = self.objective_runtime.get() else {

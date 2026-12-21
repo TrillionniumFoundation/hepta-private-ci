@@ -34,6 +34,8 @@ mod control;
 mod memory_request;
 #[path = "state_objective_candidates.rs"]
 mod objective_candidates;
+#[path = "state_objective_submit.rs"]
+mod objective_submit;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
