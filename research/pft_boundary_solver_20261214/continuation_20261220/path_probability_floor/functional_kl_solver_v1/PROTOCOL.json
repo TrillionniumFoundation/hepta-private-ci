@@ -1,0 +1,346 @@
+{
+  "schema": "pft.functional-kl-solver.synthetic-protocol.v1",
+  "declared_before_execution": true,
+  "upstream_reviewed_kernel_commit": "f005657b51821177b5d5166e597d6151e524c0c2",
+  "upstream_kernel_sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01",
+  "scope": "Complete fixed-feature constrained E+kappa*forward-KL solver; bounded synthetic validation only. No actual matrix, model, quality, HIA or decentralized execution.",
+  "objective": "E(U)=0.5 tr(U.T Q U); K(U)=mean full-vocabulary KL(p0||pU); minimize E+kappa*K subject P U=0 and whole-target-path NLL<=-log(rho).",
+  "baseline_contract": "p0 and baseline log-partition derive from the same supplied calibration_logits; fixed-feature F64 proxy is separate from actual F32 forward KL.",
+  "input_contract": {
+    "target_tokens_must_be_writable": true,
+    "proper_writable_subset": true,
+    "calibration_rows_nonempty": true,
+    "metric": "SPD without jitter; documented tiny symmetry normalization",
+    "kappa": "fixed finite nonnegative",
+    "rho": "strictly between zero and one"
+  },
+  "solver_options": {
+    "rank_rtol": 1e-12,
+    "initial_lambda": 1.0,
+    "max_lambda": 1099511627776.0,
+    "max_bracket_steps": 41,
+    "max_bisections": 60,
+    "inner_maxiter": 2000,
+    "inner_maxfun": 4000,
+    "inner_maxls": 50,
+    "inner_gtol": 1e-10,
+    "inner_ftol": 1e-15,
+    "refinement_max_steps": 12,
+    "refinement_max_cg_iterations": 256,
+    "refinement_max_backtracks": 24,
+    "refinement_armijo": 0.0001,
+    "relative_gap_tolerance": 1e-06,
+    "stationarity_tolerance": 1e-07,
+    "protection_tolerance": 1e-08,
+    "consistency_tolerance": 1e-08,
+    "retain_candidate": true
+  },
+  "strict_original_acceptance": {
+    "loss": "loss <= -log(rho)",
+    "probability": "exp(-loss) >= rho",
+    "probability_buffer": 0,
+    "protection_max_abs": 1e-08,
+    "relative_original_consistency": 1e-08,
+    "relative_gap": 1e-06,
+    "relative_Q_inverse_stationarity": 1e-07,
+    "relative_complementarity": 1e-06,
+    "negative_gap_allowance": "64*eps*(d+T+m+q)*max(1,|F|,|E|,|kappa K|,|lambda*(L-alpha)|,|<Xi,PU>|,||Q^-1/2 residual||^2/2); ordinary F64 diagnostic, not interval certification",
+    "KL_clipping": false
+  },
+  "fixed_general_metric_fixture": {
+    "cholesky": [
+      [
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        1.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        -0.25,
+        1.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.25,
+        -0.5,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.25,
+        0.125,
+        -0.25,
+        1.75
+      ]
+    ],
+    "hidden": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "calibration_features": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.3,
+        0.2,
+        -0.7,
+        0.0,
+        0.0
+      ],
+      [
+        -0.2,
+        0.6,
+        0.5,
+        0.0,
+        0.0
+      ]
+    ],
+    "protection": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "logits": [
+      [
+        0.2,
+        -0.4,
+        0.1,
+        0.7,
+        -0.1,
+        0.3,
+        -0.8
+      ],
+      [
+        -0.3,
+        0.6,
+        -0.2,
+        0.1,
+        0.4,
+        -0.5,
+        0.2
+      ]
+    ],
+    "calibration_logits": [
+      [
+        0.2,
+        -0.4,
+        0.1,
+        0.7,
+        -0.1,
+        0.3,
+        -0.8
+      ],
+      [
+        -0.3,
+        0.6,
+        -0.2,
+        0.1,
+        0.4,
+        -0.5,
+        0.2
+      ],
+      [
+        0.5,
+        -0.7,
+        0.3,
+        -0.2,
+        0.8,
+        0.1,
+        -0.4
+      ]
+    ],
+    "targets": [
+      1,
+      4
+    ],
+    "writable": [
+      1,
+      4
+    ],
+    "coordinates": [
+      [
+        0.2,
+        -0.3
+      ],
+      [
+        -0.1,
+        0.4
+      ],
+      [
+        0.35,
+        -0.2
+      ]
+    ],
+    "direction": [
+      [
+        -0.3,
+        0.1
+      ],
+      [
+        0.4,
+        -0.2
+      ],
+      [
+        0.1,
+        0.7
+      ]
+    ],
+    "original_projection_probe": [
+      [
+        0.2,
+        -0.3
+      ],
+      [
+        -0.1,
+        0.4
+      ],
+      [
+        0.35,
+        -0.2
+      ],
+      [
+        2.0,
+        -1.5
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "kappa": 0.7,
+    "multiplier": 1.7,
+    "expected_protection_rank": 1,
+    "expected_protected_width": 4,
+    "expected_joint_rank": 3
+  },
+  "toy_kappa": [
+    0.0,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "toy_rho": 0.95,
+  "protected_toy": {
+    "cholesky": [
+      [
+        1.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        1.25,
+        0.0
+      ],
+      [
+        0.5,
+        -0.25,
+        1.0
+      ]
+    ],
+    "kappa": 1.0,
+    "rho": 0.95
+  },
+  "whole_path_toy": {
+    "tokens": 2,
+    "kappa": 1.0,
+    "rho": 0.95
+  },
+  "tolerances": {
+    "finite_difference_step": 2e-06,
+    "full_vocabulary_value_gradient_hvp": 1e-11,
+    "finite_difference_derivatives": 5e-08,
+    "geometry": 1e-11,
+    "analytic_coordinate": 5e-05,
+    "analytic_relative_objective": 1e-05,
+    "analytic_relative_multiplier": 5e-05,
+    "analytic_lower_bound": 1e-10,
+    "pareto_roundoff": 1e-10
+  },
+  "fixed_checks": [
+    "full_vocabulary_derivatives_and_complete_Hessian",
+    "non_diagonal_metric_and_joint_null_projection",
+    "analytic_toy_kappa_0",
+    "analytic_toy_kappa_0p1",
+    "analytic_toy_kappa_1",
+    "analytic_toy_kappa_10",
+    "protected_metric_analytic_toy",
+    "two_token_whole_path_analytic_toy",
+    "zero_update_zero_space_and_bounded_failures",
+    "invalid_input_controls"
+  ],
+  "invalid_controls": [
+    "negative_kappa",
+    "rho_one",
+    "missing_writable_target",
+    "nonfinite_calibration",
+    "indefinite_metric",
+    "ambiguous_joint_rank",
+    "boolean_iteration_limit",
+    "mismatched_calibration_vocabulary",
+    "invalid_options_object"
+  ],
+  "failure_controls": [
+    "zero_update_already_feasible",
+    "zero_joint_space",
+    "hard_objective_budget",
+    "target_in_protection_but_joint_space_nonzero"
+  ],
+  "execution": {
+    "runtime": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1,
+    "wrapper_timeout_seconds": 180,
+    "exclusive_output_directory": true,
+    "each_check_original_json_preserved": true,
+    "all_checks_continue_after_individual_failure": true,
+    "stdout_stderr_and_terminal_receipt_preserved": true,
+    "no_parameter_search_or_retry": true
+  },
+  "new_model_calls": 0,
+  "real_feature_arrays_opened": false,
+  "intended_later_development_kappa": [
+    0.0,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "later_actual_development_requires_separate_protocol": true
+}
