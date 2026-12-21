@@ -1,0 +1,573 @@
+--- tested/codex-rs/admission/source_admission.rs
++++ final/codex-rs/admission/source_admission.rs
+@@ -1,15 +1,26 @@
+ //! Consume an A1 HEPTACH1 head only inside real owner CURRENT revalidation.
+-use codex_hepta_head_candidate_research::{
+-    ActionWeightV1, HeadAdapterError, ScalarCreditInputsV1, ScalarCreditRowV1,
+-    ScalarCreditUpdatePortV1, decode_head_v1,
+-};
+-use codex_hepta_learning_artifacts::{
+-    ArtifactClosureError, ArtifactKind, ArtifactManifest, CellParameterBundleOwnerV1,
+-    LearningArtifactOwnerService, LearningArtifactOwnerServiceError, PinnedCandidateLoadError,
+-    RegistrySnapshotReceipt, RevalidatingCandidate, ValidatedArtifactManifestV2,
+-};
+-use codex_hepta_neuron::{CellExecutionError, CellScopeV1, TemporalCreditContractV1};
+-use codex_hepta_types::{AuthorityPosture, Digest32, Generation};
++use codex_hepta_head_candidate_research::ActionWeightV1;
++use codex_hepta_head_candidate_research::HeadAdapterError;
++use codex_hepta_head_candidate_research::ScalarCreditInputsV1;
++use codex_hepta_head_candidate_research::ScalarCreditRowV1;
++use codex_hepta_head_candidate_research::ScalarCreditUpdatePortV1;
++use codex_hepta_head_candidate_research::decode_head_v1;
++use codex_hepta_learning_artifacts::ArtifactClosureError;
++use codex_hepta_learning_artifacts::ArtifactKind;
++use codex_hepta_learning_artifacts::ArtifactManifest;
++use codex_hepta_learning_artifacts::CellParameterBundleOwnerV1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
++use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
++use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
++use codex_hepta_learning_artifacts::RevalidatingCandidate;
++use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
++use codex_hepta_neuron::CellExecutionError;
++use codex_hepta_neuron::CellScopeV1;
++use codex_hepta_neuron::TemporalCreditContractV1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
+ 
+ /// Retained manifest is revalidated and matched to the actual registered bytes.
+ /// Both owner borrows exclude writes through these same owners during consume.
+--- tested/codex-rs/admission/source_admission_tests.rs
++++ final/codex-rs/admission/source_admission_tests.rs
+@@ -1,10 +1,12 @@
+ use crate::source_fixture::*;
+ use crate::*;
+-use codex_hepta_head_candidate_research::{HeadAdapterError, decode_head_v1};
+-use codex_hepta_learning_artifacts::{
+-    CellBundlePredecessorV1, CellComponentModeV1, PinnedCandidateLoadError,
+-};
+-use codex_hepta_neuron::{CellUpdateOutcomeV1, CellUpdatePortV1};
++use codex_hepta_head_candidate_research::HeadAdapterError;
++use codex_hepta_head_candidate_research::decode_head_v1;
++use codex_hepta_learning_artifacts::CellBundlePredecessorV1;
++use codex_hepta_learning_artifacts::CellComponentModeV1;
++use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
++use codex_hepta_neuron::CellUpdateOutcomeV1;
++use codex_hepta_neuron::CellUpdatePortV1;
+ use pretty_assertions::assert_eq;
+ 
+ #[test]
+--- tested/codex-rs/admission/source_fixture.rs
++++ final/codex-rs/admission/source_fixture.rs
+@@ -1,13 +1,18 @@
+ //! Controlled DatasetIndependent artifacts, published by the actual file owner.
+-use std::fs::{self, File};
++use std::fs::File;
++use std::fs::{self};
+ use std::path::PathBuf;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
+ 
+ use codex_hepta_head_candidate_research::*;
+ use codex_hepta_learning_artifacts::*;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, Generation, StableId};
+-use ed25519_dalek::{Signer, SigningKey};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use ed25519_dalek::Signer;
++use ed25519_dalek::SigningKey;
+ 
+ use crate::*;
+ 
+--- tested/codex-rs/candidate/attempt.rs
++++ final/codex-rs/candidate/attempt.rs
+@@ -2,7 +2,10 @@
+ 
+ use codex_hepta_types::Digest32;
+ 
+-use crate::{ActionWeightV1, HeadAdapterError, HeadConstructionV1, construct_action_candidate_v1};
++use crate::ActionWeightV1;
++use crate::HeadAdapterError;
++use crate::HeadConstructionV1;
++use crate::construct_action_candidate_v1;
+ 
+ /// A host-side timing record, separate from immutable model identity.
+ /// The supplied pins are request claims; only a successful result validates them.
+--- tested/codex-rs/candidate/candidate.rs
++++ final/codex-rs/candidate/candidate.rs
+@@ -1,10 +1,18 @@
+ use std::collections::BTreeSet;
+ use std::sync::Arc;
+ 
+-use codex_hepta_neuron::{CellHeadV1, MAX_CELL_HEAD_Q24_V1, canonical_cell_head_digest_v1};
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::MAX_CELL_HEAD_Q24_V1;
++use codex_hepta_neuron::canonical_cell_head_digest_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ 
+-use crate::codec::{HeadAdapterError, MAX_ACTION, MAX_INPUT, decode_head_v1, encode_head_v1};
++use crate::codec::HeadAdapterError;
++use crate::codec::MAX_ACTION;
++use crate::codec::MAX_INPUT;
++use crate::codec::decode_head_v1;
++use crate::codec::encode_head_v1;
+ 
+ /// Coordinates name only action rows; value, uncertainty, and bias are excluded.
+ #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+--- tested/codex-rs/candidate/candidate_tests.rs
++++ final/codex-rs/candidate/candidate_tests.rs
+@@ -1,5 +1,7 @@
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+ use crate::*;
+--- tested/codex-rs/candidate/codec.rs
++++ final/codex-rs/candidate/codec.rs
+@@ -1,5 +1,8 @@
+-use codex_hepta_neuron::{CellHeadError, CellHeadV1};
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_neuron::CellHeadError;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ 
+ const MAGIC: &[u8; 8] = b"HEPTACH1";
+ const MAX_PAYLOAD: usize = 16_384;
+--- tested/codex-rs/candidate/credit_update.rs
++++ final/codex-rs/candidate/credit_update.rs
+@@ -2,12 +2,17 @@
+ use std::time::Instant;
+ 
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{AuthorityPosture, Digest32, StableId};
+-
+-use crate::{
+-    ActionWeightV1, HeadAdapterError, HeadCandidateV1, HeadConstructionV1, action_mask_digest_v1,
+-    construct_action_candidate_v1, decode_head_v1,
+-};
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::ActionWeightV1;
++use crate::HeadAdapterError;
++use crate::HeadCandidateV1;
++use crate::HeadConstructionV1;
++use crate::action_mask_digest_v1;
++use crate::construct_action_candidate_v1;
++use crate::decode_head_v1;
+ 
+ const Q: i64 = 1 << 24;
+ 
+--- tested/codex-rs/candidate/credit_update_tests.rs
++++ final/codex-rs/candidate/credit_update_tests.rs
+@@ -1,6 +1,9 @@
+ use crate::*;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{AuthorityPosture, Digest32, Generation, StableId};
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+ const Q: i64 = 1 << 24;
+--- tested/codex-rs/candidate/lib.rs
++++ final/codex-rs/candidate/lib.rs
+@@ -16,10 +16,11 @@
+ pub use codec::HeadAdapterError;
+ pub use codec::decode_head_v1;
+ pub use codec::encode_head_v1;
+-pub use credit_update::{
+-    ScalarCreditAttemptV1, ScalarCreditInputIdentityV1, ScalarCreditInputsV1, ScalarCreditRowV1,
+-    ScalarCreditUpdatePortV1,
+-};
++pub use credit_update::ScalarCreditAttemptV1;
++pub use credit_update::ScalarCreditInputIdentityV1;
++pub use credit_update::ScalarCreditInputsV1;
++pub use credit_update::ScalarCreditRowV1;
++pub use credit_update::ScalarCreditUpdatePortV1;
+ 
+ #[cfg(test)]
+ #[path = "credit_update_tests.rs"]
+--- tested/codex-rs/candidate/outer_update_tests.rs
++++ final/codex-rs/candidate/outer_update_tests.rs
+@@ -1,9 +1,11 @@
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, StableId};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+ use crate::credit_update_tests::Fixture;
+-use crate::{decode_head_v1, encode_head_v1};
++use crate::decode_head_v1;
++use crate::encode_head_v1;
+ 
+ const Q: i64 = 1 << 24;
+ 
+--- tested/codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs
++++ final/codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs
+@@ -1,13 +1,17 @@
+ //! Explicit two-version cold-read qualification, using the existing real fitter.
+ //! Exported files are test-only readback copies, never transferable live permits.
+ 
+-use super::super::{codec, completion, request};
++use super::super::codec;
++use super::super::completion;
++use super::super::request;
+ use super::support::*;
+ use crate::*;
+ use codex_hepta_types::Digest32;
+ use pretty_assertions::assert_eq;
+-use std::fs::{self, File};
+-use std::path::{Path, PathBuf};
++use std::fs::File;
++use std::fs::{self};
++use std::path::Path;
++use std::path::PathBuf;
+ 
+ fn fixture_root() -> TestResult<PathBuf> {
+     Ok(PathBuf::from(
+--- tested/codex-rs/hepta-neuron/src/cell_training_data_tests.rs
++++ final/codex-rs/hepta-neuron/src/cell_training_data_tests.rs
+@@ -1,12 +1,17 @@
+ //! Ordinary two-frame storage and lost-ack readback with real file witnesses.
+ 
+ use super::*;
+-use crate::{FileAnchorWitnessStore, JournalAnchor, JournalScope, WitnessStoreError};
++use crate::FileAnchorWitnessStore;
++use crate::JournalAnchor;
++use crate::JournalScope;
++use crate::WitnessStoreError;
+ use codex_hepta_types::Generation;
+ use pretty_assertions::assert_eq;
+-use std::fs::{self, OpenOptions};
++use std::fs::OpenOptions;
++use std::fs::{self};
+ use std::path::PathBuf;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
+ 
+ type TestResult = Result<(), Box<dyn std::error::Error>>;
+ static NEXT: AtomicU64 = AtomicU64::new(1);
+--- tested/codex-rs/temporal/completion_wire.rs
++++ final/codex-rs/temporal/completion_wire.rs
+@@ -1,11 +1,17 @@
+ use crate::ScalarCreditCompletionV1;
+-use crate::error_wire::{CreditErrorWire, HeadErrorWire};
+-use crate::request_wire::{RequestWire, decode, encode, id};
++use crate::error_wire::CreditErrorWire;
++use crate::error_wire::HeadErrorWire;
++use crate::request_wire::RequestWire;
++use crate::request_wire::decode;
++use crate::request_wire::encode;
++use crate::request_wire::id;
+ use codex_hepta_head_candidate_research::ScalarCreditAttemptV1;
+ use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{AuthorityPosture, Digest32};
+-use serde::{Deserialize, Serialize};
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use serde::Deserialize;
++use serde::Serialize;
+ 
+ const DOMAIN: &str = "hepta.scalar-credit.completion.v1";
+ #[derive(Serialize, Deserialize)]
+--- tested/codex-rs/temporal/error_wire.rs
++++ final/codex-rs/temporal/error_wire.rs
+@@ -1,7 +1,8 @@
+ use codex_hepta_head_candidate_research::HeadAdapterError;
+ use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+ use codex_hepta_neuron::*;
+-use serde::{Deserialize, Serialize};
++use serde::Deserialize;
++use serde::Serialize;
+ 
+ // The numeric tables are part of scalar-credit completion schema 1.
+ const CREDIT: [TemporalCreditError; 14] = [
+--- tested/codex-rs/temporal/fixture_projection.rs
++++ final/codex-rs/temporal/fixture_projection.rs
+@@ -1,5 +1,6 @@
+ //! Reuse the unchanged A3 fixture with its exact private publication projection.
+-use codex_hepta_learning_artifacts::{ArtifactManifest, ValidatedArtifactManifestV2};
++use codex_hepta_learning_artifacts::ArtifactManifest;
++use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
+ pub(crate) fn projection(validated: &ValidatedArtifactManifestV2) -> ArtifactManifest {
+     let v = &validated.manifest;
+     ArtifactManifest {
+--- tested/codex-rs/temporal/lib.rs
++++ final/codex-rs/temporal/lib.rs
+@@ -4,7 +4,8 @@
+ mod material;
+ mod material_wire;
+ mod request_wire;
+-pub use material::{FrozenScalarCreditMaterialV1, TemporalCreditTrainingErrorV1};
++pub use material::FrozenScalarCreditMaterialV1;
++pub use material::TemporalCreditTrainingErrorV1;
+ 
+ #[cfg(test)]
+ use codex_hepta_source_admission_research::*;
+@@ -30,7 +31,8 @@
+ mod training_run;
+ mod training_types;
+ mod training_wire;
+-pub use training::{TemporalCreditJournalV1, TemporalCreditPermitV1};
++pub use training::TemporalCreditJournalV1;
++pub use training::TemporalCreditPermitV1;
+ pub use training_types::*;
+ #[cfg(test)]
+ mod training_authority_fixture;
+--- tested/codex-rs/temporal/material_tests.rs
++++ final/codex-rs/temporal/material_tests.rs
+@@ -1,7 +1,8 @@
+ use super::*;
+ use crate::source_fixture::*;
+ use codex_hepta_head_candidate_research::ScalarCreditUpdatePortV1;
+-use codex_hepta_neuron::{CellHeadTrainingErrorV1, CellUpdateBudgetV1};
++use codex_hepta_neuron::CellHeadTrainingErrorV1;
++use codex_hepta_neuron::CellUpdateBudgetV1;
+ use pretty_assertions::assert_eq;
+ 
+ fn budget() -> CellUpdateBudgetV1 {
+--- tested/codex-rs/temporal/material_wire.rs
++++ final/codex-rs/temporal/material_wire.rs
+@@ -1,13 +1,19 @@
+ use crate::FrozenScalarCreditMaterialV1 as Material;
+-use crate::request_wire::{self, RequestWire, generation, id};
+-use codex_hepta_head_candidate_research::{ActionWeightV1, ScalarCreditRowV1};
++use crate::request_wire::RequestWire;
++use crate::request_wire::generation;
++use crate::request_wire::id;
++use crate::request_wire::{self};
++use codex_hepta_head_candidate_research::ActionWeightV1;
++use codex_hepta_head_candidate_research::ScalarCreditRowV1;
+ use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
+-use codex_hepta_neuron::{
+-    CellHeadTrainingErrorV1 as E, PlasticityTrustRegionV1, TemporalCreditContractV1,
+-};
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::PlasticityTrustRegionV1;
++use codex_hepta_neuron::TemporalCreditContractV1;
+ use codex_hepta_source_admission_research::AdmittedHeadSourceReceiptV1;
+-use codex_hepta_types::{AuthorityPosture, Digest32};
+-use serde::{Deserialize, Serialize};
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use serde::Deserialize;
++use serde::Serialize;
+ 
+ #[derive(Serialize, Deserialize)]
+ struct SourceWire([[u8; 32]; 11], [u64; 3]);
+--- tested/codex-rs/temporal/request_wire.rs
++++ final/codex-rs/temporal/request_wire.rs
+@@ -1,7 +1,10 @@
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++use serde::Serialize;
+ use serde::de::DeserializeOwned;
+-use serde::{Deserialize, Serialize};
+ 
+ use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+ 
+--- tested/codex-rs/temporal/training.rs
++++ final/codex-rs/temporal/training.rs
+@@ -1,9 +1,9 @@
+ use crate::training_profile::TemporalProfile;
+ use crate::training_wire;
+ use crate::*;
+-use codex_hepta_neuron::{
+-    AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellTrainingDataJournalV1,
+-};
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::CellTrainingDataJournalV1;
+ use codex_hepta_types::Digest32;
+ use std::fs::File;
+ 
+--- tested/codex-rs/temporal/training_authority_fixture.rs
++++ final/codex-rs/temporal/training_authority_fixture.rs
+@@ -1,15 +1,17 @@
+ //! Controlled qualification owner only. Never a production or user grant.
+-use crate::source_fixture::{Fixture, id};
++use crate::source_fixture::Fixture;
++use crate::source_fixture::id;
+ use crate::*;
+-use codex_hepta_neuron::{
+-    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
+-};
++use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1 as Auth;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+ use codex_hepta_types::Digest32;
+-use serde::{Deserialize, Serialize};
++use serde::Deserialize;
++use serde::Serialize;
+ use std::fs;
+ use std::path::PathBuf;
+ use std::sync::Arc;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
+ 
+ #[derive(Serialize, Deserialize)]
+ pub(super) struct Policy {
+--- tested/codex-rs/temporal/training_cold_tests.rs
++++ final/codex-rs/temporal/training_cold_tests.rs
+@@ -1,10 +1,15 @@
+ //! Separate-process historical readback; no Fixture, learner or authority object.
+ use crate::*;
+-use codex_hepta_neuron::{FileAnchorWitnessStore, JournalScope};
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_neuron::FileAnchorWitnessStore;
++use codex_hepta_neuron::JournalScope;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+-use std::fs::{self, OpenOptions};
+-use std::path::{Path, PathBuf};
++use std::fs::OpenOptions;
++use std::fs::{self};
++use std::path::Path;
++use std::path::PathBuf;
+ 
+ fn id(s: &str) -> StableId {
+     StableId::new(s).unwrap()
+--- tested/codex-rs/temporal/training_fixture.rs
++++ final/codex-rs/temporal/training_fixture.rs
+@@ -1,11 +1,18 @@
+-use crate::source_fixture::{Fixture, NOW, d, id};
++use crate::source_fixture::Fixture;
++use crate::source_fixture::NOW;
++use crate::source_fixture::d;
++use crate::source_fixture::id;
+ use crate::training_authority_fixture::ControlledQualificationAuthority;
+ use crate::*;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, Generation};
+-use std::fs::{self, File, OpenOptions};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::fs::{self};
+ use std::io::Write;
+-use std::path::{Path, PathBuf};
++use std::path::Path;
++use std::path::PathBuf;
+ use std::sync::Arc;
+ use std::sync::atomic::AtomicU64;
+ 
+--- tested/codex-rs/temporal/training_profile.rs
++++ final/codex-rs/temporal/training_profile.rs
+@@ -1,6 +1,9 @@
++use crate::ScalarCreditCompletionV1;
++use crate::TemporalCreditOwnerBindingV1;
++use crate::TemporalCreditStatusV1;
+ use crate::training_wire;
+-use crate::{ScalarCreditCompletionV1, TemporalCreditOwnerBindingV1, TemporalCreditStatusV1};
+-use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellTrainingDataProfileV1};
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::CellTrainingDataProfileV1;
+ 
+ pub(crate) struct TemporalProfile;
+ impl CellTrainingDataProfileV1 for TemporalProfile {
+--- tested/codex-rs/temporal/training_run.rs
++++ final/codex-rs/temporal/training_run.rs
+@@ -2,10 +2,12 @@
+ use crate::*;
+ use codex_hepta_head_candidate_research::ScalarCreditInputsV1;
+ use codex_hepta_learning_artifacts::RevalidatingCandidate;
+-use codex_hepta_neuron::{AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellUpdatePortV1};
+-use codex_hepta_source_admission_research::{
+-    ScalarCreditOperationV1, ScalarCreditSourceOwnersV1, with_admitted_scalar_credit_v1,
+-};
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::CellUpdatePortV1;
++use codex_hepta_source_admission_research::ScalarCreditOperationV1;
++use codex_hepta_source_admission_research::ScalarCreditSourceOwnersV1;
++use codex_hepta_source_admission_research::with_admitted_scalar_credit_v1;
+ 
+ impl<W: AnchorWitnessStore, A: TemporalCreditAuthorizationOwnerV1>
+     TemporalCreditPermitV1<'_, W, A>
+--- tested/codex-rs/temporal/training_tests.rs
++++ final/codex-rs/temporal/training_tests.rs
+@@ -1,8 +1,11 @@
+-use crate::source_fixture::{Fixture, NOW};
++use crate::source_fixture::Fixture;
++use crate::source_fixture::NOW;
+ use crate::training_authority_fixture::revoke;
+ use crate::training_fixture::Case;
+ use crate::*;
+-use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellUpdateOutcomeV1, TemporalCreditError};
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::CellUpdateOutcomeV1;
++use codex_hepta_neuron::TemporalCreditError;
+ use pretty_assertions::assert_eq;
+ use std::fs;
+ use std::sync::atomic::Ordering;
+--- tested/codex-rs/temporal/training_types.rs
++++ final/codex-rs/temporal/training_types.rs
+@@ -1,10 +1,11 @@
+-use crate::{
+-    FrozenScalarCreditMaterialV1, ScalarCreditCompletionV1, TemporalCreditTrainingErrorV1,
+-};
+-use codex_hepta_neuron::{
+-    CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1, CellUpdateBudgetV1,
+-};
+-use codex_hepta_types::{Digest32, StableId};
++use crate::FrozenScalarCreditMaterialV1;
++use crate::ScalarCreditCompletionV1;
++use crate::TemporalCreditTrainingErrorV1;
++use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1;
++use codex_hepta_neuron::CellHeadTrainingErrorV1;
++use codex_hepta_neuron::CellUpdateBudgetV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
+ 
+ /// Original host route and independent source/model owners, not permissions.
+ /// Model frontier in this profile is the admitted semantic head digest.
+--- tested/codex-rs/temporal/training_wire.rs
++++ final/codex-rs/temporal/training_wire.rs
+@@ -1,12 +1,14 @@
+-use crate::request_wire::{decode, encode, id};
+-use crate::{
+-    FrozenScalarCreditMaterialV1, TemporalCreditAdmissionV1, TemporalCreditOwnerBindingV1,
+-};
+-use codex_hepta_neuron::{
+-    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
+-};
++use crate::FrozenScalarCreditMaterialV1;
++use crate::TemporalCreditAdmissionV1;
++use crate::TemporalCreditOwnerBindingV1;
++use crate::request_wire::decode;
++use crate::request_wire::encode;
++use crate::request_wire::id;
++use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1 as Auth;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+ use codex_hepta_types::Digest32;
+-use serde::{Deserialize, Serialize};
++use serde::Deserialize;
++use serde::Serialize;
+ 
+ pub(crate) fn owners_bytes(o: &TemporalCreditOwnerBindingV1) -> Result<Vec<u8>, E> {
+     let b = &o.budget;
