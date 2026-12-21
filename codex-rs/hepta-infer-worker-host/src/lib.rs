@@ -25,6 +25,7 @@ pub use memory_cell_driver::MemoryCellBindingV1;
 pub use memory_cell_driver::MemoryCellDriver;
 
 pub mod final_use_authorizer;
+pub mod final_use_grant_courier;
 #[cfg(feature = "experimental-local-model")]
 pub mod local_model;
 pub mod native_app_server;

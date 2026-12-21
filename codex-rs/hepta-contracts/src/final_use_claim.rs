@@ -3,6 +3,44 @@
 use super::*;
 
 impl FinalUseAuthority {
+    /// Read-only readiness check against this original owner's current issuer,
+    /// clock, revocation head and nonce state. It grants no capability and does
+    /// not reserve a nonce: callers still must claim and recheck at final entry.
+    ///
+    /// Mandatory-control owners refuse a grant-only readiness request. The
+    /// retained journal and independent frontier must still match this owner;
+    /// uncertain ownership fences the shared owner without consuming a nonce.
+    pub fn check_unclaimed_grant(
+        &self,
+        signed: &SignedFinalUseGrant,
+        expected: &FinalUseBinding,
+    ) -> Result<(), FinalUseError> {
+        if self.0.control_profile.is_some() {
+            return Err(FinalUseError::ControlRequired);
+        }
+        self.verify_exact_grant(signed, expected)?;
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let state = self.0.ensure_current_effect_state(state)?;
+        let state = self.0.ensure_persisted_state(state)?;
+        self.0.validate_grant_live(
+            &signed.grant,
+            /*control*/ None,
+            &state.head,
+            self.now_unix_ms()?,
+        )?;
+        if state.used_nonces.contains(&signed.grant.nonce) {
+            return Err(FinalUseError::AlreadyClaimed);
+        }
+        if state.used_nonces.len() >= MAX_CLAIMS {
+            return Err(FinalUseError::CapacityExceeded);
+        }
+        Ok(())
+    }
+
     /// Legacy single-issuer admission. A mandatory-control owner refuses this
     /// method before any nonce or revocation mutation; there is no fallback.
     pub fn claim(
