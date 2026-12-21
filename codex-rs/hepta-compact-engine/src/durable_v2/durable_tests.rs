@@ -232,3 +232,188 @@ fn artifact_limits_cover_the_production_ceiling() {
     };
     assert!(oversized.validate().is_err());
 }
+
+#[cfg(target_os = "linux")]
+async fn seed_payload_history(url: &str, owner: &str, rows: u64, payload_bytes: usize) {
+    let store = DurableCompactionStoreV1::open(url, owner)
+        .await
+        .expect("seed store");
+    let mut transaction = store.pool.begin().await.expect("seed transaction");
+    let mut payload = vec![0x5a; payload_bytes];
+    for index in 0..rows {
+        payload[..8].copy_from_slice(&index.to_be_bytes());
+        let digest = Digest32::of_bytes(&payload).to_string();
+        sqlx::query(
+            "INSERT INTO compaction_payloads
+             (owner_id, payload_digest, payload_bytes, payload_bytes_digest,
+              encoded_bytes, token_count, generator_key_id, generator_trust_epoch,
+              tokenizer_key_id, tokenizer_trust_epoch, created_at_unix_seconds)
+             VALUES (?, ?, ?, ?, ?, 1, 'generator', 1, 'tokenizer', 1, 1)",
+        )
+        .bind(owner)
+        .bind(&digest)
+        .bind(&payload)
+        .bind(&digest)
+        .bind(i64::try_from(payload.len()).expect("bounded fixture length"))
+        .execute(&mut *transaction)
+        .await
+        .expect("persist independent payload");
+    }
+    transaction.commit().await.expect("seed commit");
+    store.pool.close().await;
+}
+
+#[cfg(target_os = "linux")]
+fn peak_rss_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .expect("Linux process status")
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))
+        .and_then(|line| line.split_whitespace().next())
+        .expect("Linux peak RSS")
+        .parse()
+        .expect("peak RSS in KiB")
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn cold_reopen_does_not_materialize_retained_payload_history() {
+    const HISTORY_ROWS: u64 = 64;
+    const PAYLOAD_BYTES: usize = 1024 * 1024;
+    const MAX_REOPEN_GROWTH_KIB: u64 = 24 * 1024;
+    let temp = TempDir::new().expect("tempdir");
+    let url = database_url(&temp);
+    let owner = "payload-memory-owner";
+    seed_payload_history(&url, owner, HISTORY_ROWS, PAYLOAD_BYTES).await;
+    let before = peak_rss_kib();
+    let reopened = DurableCompactionStoreV1::open(&url, owner)
+        .await
+        .expect("cold reopen verifies complete retained history");
+    let after = peak_rss_kib();
+    let growth = after.saturating_sub(before);
+    reopened.pool.close().await;
+    println!(
+        "COMPACTION_PAYLOAD_REOPEN rows={HISTORY_ROWS} bytes_per_row={PAYLOAD_BYTES} peak_before_kib={before} peak_after_kib={after} growth_kib={growth}"
+    );
+    assert!(
+        growth <= MAX_REOPEN_GROWTH_KIB,
+        "cold reopen retained {growth} KiB; fixture budget is {MAX_REOPEN_GROWTH_KIB} KiB"
+    );
+}
+
+#[tokio::test]
+async fn cold_reopen_rejects_a_corrupt_payload_after_valid_cursor_pages() {
+    let temp = TempDir::new().expect("tempdir");
+    let url = database_url(&temp);
+    let owner = "later-page-owner";
+    let store = DurableCompactionStoreV1::open(&url, owner)
+        .await
+        .expect("seed store");
+    for index in 0_u64..3 {
+        let payload = index.to_be_bytes();
+        let digest = Digest32::of_bytes(&payload).to_string();
+        sqlx::query(
+            "INSERT INTO compaction_payloads
+             (owner_id, payload_digest, payload_bytes, payload_bytes_digest,
+              encoded_bytes, token_count, generator_key_id, generator_trust_epoch,
+              tokenizer_key_id, tokenizer_trust_epoch, created_at_unix_seconds)
+             VALUES (?, ?, ?, ?, ?, 1, 'generator', 1, 'tokenizer', 1, 1)",
+        )
+        .bind(owner)
+        .bind(&digest)
+        .bind(payload.as_slice())
+        .bind(&digest)
+        .bind(i64::try_from(payload.len()).expect("fixture length"))
+        .execute(&store.pool)
+        .await
+        .expect("seed valid payload");
+    }
+    let keys: Vec<String> = sqlx::query_scalar(
+        "SELECT payload_digest FROM compaction_payloads
+         WHERE owner_id = ? ORDER BY payload_digest",
+    )
+    .bind(owner)
+    .fetch_all(&store.pool)
+    .await
+    .expect("all fixture keys");
+    assert_eq!(keys.len(), 3);
+    assert!(keys[0] < keys[1] && keys[1] < keys[2]);
+    store.pool.close().await;
+
+    // Simulate on-disk corruption while the production store is closed.
+    // Reopen reinstalls this trigger; the encoded length still satisfies SQL's
+    // range constraint, so the original payload verifier must reject it.
+    let tamper = sqlx::sqlite::SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect(&url)
+        .await
+        .expect("open closed fixture for corruption");
+    sqlx::query("DROP TRIGGER compaction_payloads_no_update")
+        .execute(&tamper)
+        .await
+        .expect("remove fixture immutability trigger");
+    let changed = sqlx::query(
+        "UPDATE compaction_payloads SET encoded_bytes = encoded_bytes + 1
+         WHERE owner_id = ? AND payload_digest = ?",
+    )
+    .bind(owner)
+    .bind(&keys[2])
+    .execute(&tamper)
+    .await
+    .expect("corrupt only the final ordered payload");
+    assert_eq!(changed.rows_affected(), 1);
+    tamper.close().await;
+
+    let reopened = DurableCompactionStoreV1::open(&url, owner).await;
+    assert!(matches!(
+        reopened,
+        Err(DurableCompactionError::Corrupt(message))
+            if message == "payload row fails digest/length verification"
+    ));
+}
+
+#[tokio::test]
+async fn payload_verifier_rejects_duplicate_keys_without_a_primary_key() {
+    let pool = sqlx::sqlite::SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect("sqlite::memory:")
+        .await
+        .expect("single-connection damaged-schema fixture");
+    sqlx::query(
+        "CREATE TABLE compaction_payloads (
+            owner_id TEXT NOT NULL,
+            payload_digest TEXT NOT NULL,
+            payload_bytes BLOB NOT NULL,
+            payload_bytes_digest TEXT NOT NULL,
+            encoded_bytes INTEGER NOT NULL
+        )",
+    )
+    .execute(&pool)
+    .await
+    .expect("table deliberately has no primary-key constraint");
+    let owner = "duplicate-key-owner";
+    let payload = b"individually valid duplicate payload".as_slice();
+    let digest = Digest32::of_bytes(payload).to_string();
+    for _ in 0..2 {
+        sqlx::query(
+            "INSERT INTO compaction_payloads
+             (owner_id, payload_digest, payload_bytes, payload_bytes_digest, encoded_bytes)
+             VALUES (?, ?, ?, ?, ?)",
+        )
+        .bind(owner)
+        .bind(&digest)
+        .bind(payload)
+        .bind(&digest)
+        .bind(i64::try_from(payload.len()).expect("fixture length"))
+        .execute(&pool)
+        .await
+        .expect("persist a duplicate of the same valid row");
+    }
+    let result = verify_payload_rows(&pool, owner).await;
+    pool.close().await;
+    assert!(matches!(
+        result,
+        Err(DurableCompactionError::Corrupt(message))
+            if message == "payload rows contain duplicate digests"
+    ));
+}
