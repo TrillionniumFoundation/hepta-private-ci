@@ -4,7 +4,7 @@ This creates an isolated sparse object store, not a complete clone.
 Unrelated trees, history and working files are deliberately not materialized.
 """
 import argparse
-import datetime
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -12,12 +12,6 @@ import subprocess
 
 def oid(kind, data):
     return hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
-
-def signature(person):
-    moment = datetime.datetime.fromisoformat(person["date"].replace("Z", "+00:00"))
-    if moment.utcoffset().total_seconds() != 0:
-        raise ValueError("API timestamp was not UTC")
-    return person["name"] + " <" + person["email"] + "> " + str(int(moment.timestamp())) + " +0000"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -38,17 +32,8 @@ def main():
         if observed!=expected:
             raise ValueError("Git object write mismatch")
     commits=metadata["commit"]
-    if commits["verification"].get("signature"):
-        raise ValueError("Signed commit requires its original raw object")
-    lines=["tree "+commits["tree"]["sha"]]
-    lines += ["parent "+p["sha"] for p in commits["parents"]]
-    lines += ["author "+signature(commits["author"]), "committer "+signature(commits["committer"])]
-    header=("\n".join(lines)+"\n\n").encode()
-    candidates=[header+commits["message"].encode(),header+commits["message"].encode()+b"\n"]
-    matching=[data for data in candidates if oid("commit",data)==commits["sha"]]
-    if len(matching)!=1:
-        raise ValueError("Cannot reconstruct the published unsigned commit from standard UTC serialization")
-    write("commit",matching[0],commits["sha"])
+    raw_commit = base64.b64decode(metadata["raw_commit_base64"], validate=True)
+    write("commit", raw_commit, commits["sha"])
     for tree in metadata["trees"]:
         raw=b"".join(entry["mode"].lstrip("0").encode()+b" "+entry["path"].encode()+b"\0"+
             bytes.fromhex(entry["sha"]) for entry in tree["tree"])

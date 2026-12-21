@@ -1,6 +1,6 @@
 {
   "schema": "pft.matched-readout-preparation-repair-review.v1",
-  "status": "source_repair_and_synthetic_validation_complete_pending_independent_diff_review_and_root_publication",
+  "status": "source_repair_synthetic_validation_and_independent_diff_review_complete_pending_root_publication",
   "scope": "Source review and synthetic checks only. No scientific arrays prepared; no 27-worker study executed.",
   "original_preparer_sha256": "0cb5e1de33dc85d0c0bd92844b75909bff4fcec61508ee25712d0b93dadfb515",
   "new_source_sha256": {
@@ -74,7 +74,6 @@
   },
   "source_freeze_sha256": "3d409636145fe5744d4654df668b7187b2406bb9e8dd0370e6e46e1dea17acb8",
   "remaining_before_actual": [
-    "Independent review of preparation entry/location changes.",
     "Root publishes all 11 source files, SOURCE_FREEZE.json, and evidence.",
     "Root materializes the published commit/tree/blob identities in the isolated tmpfs repository.",
     "Run preparation --check-only, then once prepare the fixed arrays into a new tmpfs output directory.",
@@ -86,5 +85,14 @@
     "No direct weight identification theorem from input/output alone.",
     "No decentralized training speed claim.",
     "All model installation/probability checks remain a separate validation obligation."
-  ]
+  ],
+  "independent_source_review": {
+    "path": "PREPARER_INDEPENDENT_SOURCE_REVIEW.json",
+    "git_blob": "2508ac9de0ebea53e8c598cb2fbdf1bdf7ac0745",
+    "sha256": "c503e1c5b07639d50e0250e80753d5f1a81c32c5c67523e9befc57d0b835ae1d",
+    "performed_by": "inverse_theory",
+    "new_test_rerun_by_reviewer": false,
+    "read_real_candidate_arrays": false,
+    "source_blockers_found": 0
+  }
 }

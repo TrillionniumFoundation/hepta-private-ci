@@ -1,0 +1,54 @@
+{
+  "normal_checks": {
+    "passed": true,
+    "scope": "independent synthetic original-full-vocabulary curvature and bounded-control checks only",
+    "source_sha256": {
+      "path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+      "newton_cg_refinement.py": "b4b2ccfeffdf5151d13343881c4c5c31feda1e059fb18bcbded677425a1df6e3"
+    },
+    "sources_unchanged": true,
+    "actual_matrix_or_model_inputs_read": 0,
+    "model_forwards": 0,
+    "torch_imported": false,
+    "checks": {
+      "grouped_vs_original_gradient_max_abs": 1.7763568394002505e-15,
+      "p_vs_original_full_vocabulary_max_abs": 1.1102230246251565e-16,
+      "hvp_vs_dense_max_abs": 4.440892098500626e-16,
+      "hvp_vs_gradient_finite_difference_relative": 3.247132327309036e-11,
+      "jacobi_vs_dense_diagonal_max_abs": 1.7763568394002505e-15,
+      "dense_hessian_minimum_eigenvalue": 1.6754637230810396,
+      "pcg_unqualified_one_step_rejected": {
+        "iterations": 1,
+        "accepted": false,
+        "forcing_eta": 0.25,
+        "recursive_residual_is_not_the_admission_gate": true,
+        "actual_unpreconditioned_residual": 12.19571967806468,
+        "actual_relative_residual": 8.623676085809754,
+        "merit_slope_over_gradient_norm_squared": 5.037189084762134,
+        "status": "actual_residual_or_merit_descent_rejected"
+      },
+      "pcg_two_step_accepted": {
+        "iterations": 2,
+        "accepted": true,
+        "forcing_eta": 0.25,
+        "recursive_residual_is_not_the_admission_gate": true,
+        "actual_unpreconditioned_residual": 6.980681218030584e-14,
+        "actual_relative_residual": 4.9360870265709935e-14,
+        "merit_slope_over_gradient_norm_squared": -1.0000000000000226,
+        "status": "accepted"
+      },
+      "tiny_target_probability": 9.024256939227059e-36,
+      "gradient_plus_onehot_loses_probability": true,
+      "zero_step_budget_status": "bounded_newton_step_limit"
+    }
+  },
+  "extreme_probability_case": {
+    "scope": "synthetic finite-coordinate numerical qualification only",
+    "real_inputs_read": 0,
+    "nominal_coordinates_finite": true,
+    "computed_probability_sum": 2,
+    "returned": false,
+    "exception_type": "ValueError",
+    "exception": "probabilities are not a subset of a full distribution"
+  }
+}
