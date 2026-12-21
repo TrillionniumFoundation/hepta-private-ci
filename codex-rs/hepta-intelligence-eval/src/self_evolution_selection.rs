@@ -371,7 +371,8 @@ pub fn prepare_self_evolution_selection_v1(
     })
 }
 
-/// Historical V1 signing bytes. Current admission requires the qualified V2 payload.
+/// Historical V1 signing bytes. Ordinary qualified admission requires V2;
+/// product-bound admission requires the explicit V3 payload.
 pub fn selection_signing_payload_v1(
     receipt: &SelfEvolutionSelectionReceiptV1,
 ) -> Result<Vec<u8>, SelfEvolutionSelectionError> {
