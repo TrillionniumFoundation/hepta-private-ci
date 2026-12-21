@@ -91,6 +91,7 @@ class PopulationPolicy:
         )
         from .native_parameter_observations import NativeParameterCandidate
         from .native_persistent_memory import NativePersistentMemoryComponent
+        from .native_persistent_pair import NativePersistentPairComponent
         from .native_temporal_component import NativeTemporalComponent
         from .native_temporal_parameters import KERNEL as PARAMETER_KERNEL
         from .parameterized_native_temporal import ParameterizedNativeTemporalComponent
@@ -109,6 +110,10 @@ class PopulationPolicy:
             family, kernel = "persistent_memory", "hia_first_cue_q24"
             if component.cell_id != spec.cell_id or component.episode_id != partition.run_id:
                 raise CellError("persistent memory belongs to another cell or run")
+        elif type(component) is NativePersistentPairComponent:
+            family, kernel = "persistent_memory", "hia_first_latest_pair_q24"
+            if component.cell_id != spec.cell_id or component.episode_id != partition.run_id:
+                raise CellError("persistent pair belongs to another cell or run")
         elif type(component) is NativeTemporalComponent:
             family, kernel = "stateful_temporal", "hia_rot2_be"
             if (
@@ -228,8 +233,9 @@ class PopulationPolicy:
         from .native_temporal_parameters import NativeTemporalParameters
         from .population_timed import IMPLEMENTATION, execution_binding
         from .native_persistent_memory import IMPLEMENTATION as MEMORY_IMPLEMENTATION
+        from .native_persistent_pair import IMPLEMENTATION as PAIR_IMPLEMENTATION
 
-        if MEMORY_IMPLEMENTATION in (current.implementation, identity.implementation):
+        if {MEMORY_IMPLEMENTATION, PAIR_IMPLEMENTATION} & {current.implementation, identity.implementation}:
             state = json.loads(self.db.execute(
                 "SELECT state FROM cells WHERE partition=?", (partition.digest,)
             ).fetchone()["state"])
