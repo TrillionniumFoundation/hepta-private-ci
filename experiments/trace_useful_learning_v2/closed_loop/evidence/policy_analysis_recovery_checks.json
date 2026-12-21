@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.policy-analysis-recovery-checks.v1",
+  "status": "PASS",
+  "analysis_source_sha256": "23204bf048596b42ea111d5b05e24fbf949f3920ffcf6018022747df6e87f805",
+  "positive_optimized_run_output_sha256": "0da8076c06f85bc4869c4a8a2d24b1936e4dd1174bb80e950e3e639284654df4",
+  "no_assert_statements": true,
+  "no_driver_or_verifier_imports": true,
+  "adverse_cases": [
+    {
+      "case": "summary",
+      "python_optimized": true,
+      "returncode": 1,
+      "expected_rejection": "summary base success",
+      "detected": true
+    },
+    {
+      "case": "training_action",
+      "python_optimized": true,
+      "returncode": 1,
+      "expected_rejection": "training transition mismatch",
+      "detected": true
+    }
+  ],
+  "original_evidence_modified": false
+}
