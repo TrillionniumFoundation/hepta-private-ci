@@ -343,6 +343,7 @@ mod native_memory_test_support;
 mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
+mod neural_holdout;
 mod neuron_generation;
 #[cfg(unix)]
 mod neuron_generation_current;
@@ -721,6 +722,11 @@ pub use native_memory_types::NativeMemoryError;
 pub use native_memory_types::NativeMemoryExecutionV1;
 pub use native_memory_types::NativeMemoryModelConfigV1;
 pub use native_memory_types::NativeMemoryPinsV1;
+pub use neural_holdout::NeuralFinalHoldoutProviderV1;
+pub use neural_holdout::NeuralHoldoutMaterialV1;
+pub use neural_holdout::NeuralHoldoutObservationV1;
+pub use neural_holdout::NeuralHoldoutRuntimeV1;
+pub use neural_holdout::NeuralHoldoutTaskV1;
 pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
 #[cfg(unix)]
 pub use neuron_generation_current::NeuronGenerationCurrentOwnerV1;
