@@ -1,0 +1,26 @@
+{
+  "name": "Public feedback and affine NDU information state",
+  "baseline_commit": "c11481263abbf48c01b4b5ae5c928df5b2810f0b",
+  "arithmetic": "fractions.Fraction; exact equality; no random sampling",
+  "priors": ["1/4", "1/2", "3/4"],
+  "accuracies": ["1/2", "3/4", "1"],
+  "probe_fees": ["1/32", "1/8"],
+  "budgets": [1, 2, 3],
+  "discounts": ["9/10", "4/5"],
+  "refine_fee": "1/8",
+  "hidden_state": "Which of two existing synthetic modality candidates needs refinement",
+  "actions": ["stop", "text", "image", "probe"],
+  "resource_charge": "Every non-stop action consumes one unit before execution",
+  "utility_charge": "Action fee is paid before its continuation discount",
+  "terminal_quality": "1 if the hidden bottleneck was refined, otherwise 1/4",
+  "probe": "Public binary feedback; independent conditional on fixed hidden bottleneck",
+  "required_checks": [
+    "All 54 model optima equal exhaustive public-history plans and both belief DPs",
+    "Erased-feedback optimum never exceeds the public-feedback optimum",
+    "Accuracy 1/2 gives zero feedback value",
+    "Selected noisy-feedback model gives 353/800 versus blind 83/200",
+    "Hidden-discount posterior compression gives 1/2 versus 5/16",
+    "Zero utility weight cannot erase a physical hard-budget violation"
+  ],
+  "nonclaims": ["No natural media generation", "No learned posterior calibration", "No HIA or GPU speed measurement"]
+}
