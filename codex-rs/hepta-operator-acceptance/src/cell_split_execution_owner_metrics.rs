@@ -2,7 +2,6 @@
 //! These local records bind a successful Evidence flush to a signed effect;
 //! neither the records nor this audit can authorize another physical effect.
 
-use std::fs;
 use std::path::Path;
 use std::str::FromStr;
 use std::sync::Arc;
@@ -21,6 +20,7 @@ use super::CellSplitExecutionOwnerV1;
 use super::CellSplitExecutionPortV1;
 use super::CellSplitExecutionReceiptV1;
 use super::CellSplitExecutionStepV1;
+use super::FrameSnapshot;
 use super::STEP_COUNT;
 use super::decode_committed_receipt;
 use super::frame_path;
@@ -65,7 +65,7 @@ pub struct CellSplitVerifiedMetricsLedgerV1 {
 /// forensic data; only the strict ACK audit may accept its canonical binding.
 pub(super) fn capture_original_metrics_ack_frames(
     root: &Path,
-) -> Result<Vec<Option<(Vec<u8>, fs::Metadata)>>, CellSplitExecutionErrorV1> {
+) -> Result<Vec<Option<FrameSnapshot>>, CellSplitExecutionErrorV1> {
     (0..STEP_COUNT)
         .map(|index| read_frame_with_snapshot(&frame_path(root, index, "metrics-acked")))
         .collect()
@@ -75,7 +75,7 @@ pub(super) fn capture_original_metrics_ack_frames(
 /// is pinned too: a callback cannot inject an unobserved positive ACK.
 pub(super) fn verify_original_metrics_ack_frames(
     root: &Path,
-    original: &[Option<(Vec<u8>, fs::Metadata)>],
+    original: &[Option<FrameSnapshot>],
 ) -> Result<(), CellSplitExecutionErrorV1> {
     if original.len() != STEP_COUNT {
         return Err(CellSplitExecutionErrorV1::Invalid(

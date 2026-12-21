@@ -504,11 +504,6 @@ pub fn evaluate_cell_split_long_horizon_v1(
     })
 }
 
-pub(crate) fn disposition_allows_canary(receipt: &CellSplitLongHorizonEvaluationReceiptV1) -> bool {
-    receipt.decision.decision.disposition
-        == IndependentEvaluationDispositionV1::EligibleForIndependentSelection
-}
-
 #[cfg(test)]
 pub(crate) fn test_receipt_for_lifecycle(
     split: &CellSplitV1,

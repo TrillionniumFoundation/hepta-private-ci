@@ -46,6 +46,8 @@ const SCHEMA: &str = "hepta.learning.cell-split.execution-owner.v1";
 const MAX_RECORD_BYTES: usize = 64 * 1024;
 const STEP_COUNT: usize = 4;
 
+type FrameSnapshot = (Vec<u8>, fs::Metadata);
+
 /// These are ordered *committed* owner operations, not digest declarations.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -444,7 +446,7 @@ pub struct CellSplitExecutionOwnerV1<P: CellSplitExecutionPortV1> {
     reconcile_only: bool,
     metric_sink: Option<Arc<dyn PhaseMetricSinkV1>>,
     metrics_poisoned: bool,
-    metrics_ack_frames: Vec<Option<(Vec<u8>, fs::Metadata)>>,
+    metrics_ack_frames: Vec<Option<FrameSnapshot>>,
     previous_receipt_digest: String,
     frozen_plan_instance: fs::Metadata,
     frozen_pins_instance: fs::Metadata,
@@ -645,12 +647,12 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         let mut cursor = 0;
         let mut pending = false;
         let mut previous_receipt_digest = plan_digest.clone();
-        for index in 0..STEP_COUNT {
+        for (index, snapshot) in frame_snapshots.iter().enumerate() {
             let step = CellSplitExecutionStepV1::at(index)
                 .ok_or(CellSplitExecutionErrorV1::Invalid("step index"))?;
             let intent = make_intent(&plan, &plan_digest, step, &previous_receipt_digest);
             let expected = canonical_json(&intent)?;
-            let (prepared, committed) = frame_snapshots[index].clone();
+            let (prepared, committed) = snapshot.clone();
             match (prepared, committed) {
                 (None, None) => {
                     if has_successor_frame(&root, index + 1)? {
@@ -1407,7 +1409,7 @@ fn read_frame(path: &Path) -> Result<Option<Vec<u8>>, CellSplitExecutionErrorV1>
 
 fn read_frame_with_snapshot(
     path: &Path,
-) -> Result<Option<(Vec<u8>, fs::Metadata)>, CellSplitExecutionErrorV1> {
+) -> Result<Option<FrameSnapshot>, CellSplitExecutionErrorV1> {
     match fs::symlink_metadata(path) {
         Ok(_) => Ok(Some(secure_read_with_snapshot(path, MAX_RECORD_BYTES)?)),
         Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),

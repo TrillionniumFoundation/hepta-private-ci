@@ -78,17 +78,34 @@ pub struct CellSplitProposalSignalV1 {
     signal_digest: Digest32,
 }
 
+/// Unsealed inputs checked by the corresponding receipt or policy constructor.
+/// The constructor retains validation and computes the bound digest.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitProposalSignalInputsV1 {
+    pub parent_cell_id: StableId,
+    pub parent_generation: Generation,
+    pub parent_bundle_digest: Digest32,
+    pub trigger: CellSplitProposalTriggerV1,
+    pub trigger_evidence_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub observation_sequence: u64,
+    pub observed_at_micros: u64,
+}
+
 impl CellSplitProposalSignalV1 {
     pub fn new(
-        parent_cell_id: StableId,
-        parent_generation: Generation,
-        parent_bundle_digest: Digest32,
-        trigger: CellSplitProposalTriggerV1,
-        trigger_evidence_digest: Digest32,
-        policy_digest: Digest32,
-        observation_sequence: u64,
-        observed_at_micros: u64,
+        inputs: CellSplitProposalSignalInputsV1,
     ) -> Result<Self, CellSplitAutomationErrorV1> {
+        let CellSplitProposalSignalInputsV1 {
+            parent_cell_id,
+            parent_generation,
+            parent_bundle_digest,
+            trigger,
+            trigger_evidence_digest,
+            policy_digest,
+            observation_sequence,
+            observed_at_micros,
+        } = inputs;
         if parent_cell_id.as_str().is_empty()
             || parent_bundle_digest.is_zero()
             || trigger_evidence_digest.is_zero()
@@ -2228,7 +2245,7 @@ pub enum CellSplitEffectObservationV1<T> {
     NotObserved,
     Pending,
     Indeterminate,
-    Completed(CellSplitOwnerCompletionV1<T>),
+    Completed(Box<CellSplitOwnerCompletionV1<T>>),
 }
 
 /// A typed host observation of the planned parent retirement. Constructing
@@ -2376,7 +2393,7 @@ fn observation_result<T>(
     match observation {
         CellSplitEffectObservationV1::Completed(completion) => {
             completion.validate_for(request)?;
-            Ok(Ok(completion))
+            Ok(Ok(*completion))
         }
         CellSplitEffectObservationV1::NotObserved => {
             Ok(Err(CellSplitObservationStateV1::NotObserved))
@@ -3013,7 +3030,7 @@ mod tests {
         request: &CellSplitEffectRequestV1,
         value: T,
     ) -> CellSplitEffectObservationV1<T> {
-        CellSplitEffectObservationV1::Completed(completion_fixture(request, value))
+        CellSplitEffectObservationV1::Completed(Box::new(completion_fixture(request, value)))
     }
 
     impl CellSplitAutomationExecutorV1 for Executor {
@@ -3045,16 +3062,16 @@ mod tests {
             request: &CellSplitEffectRequestV1,
             split: &CellSplitV1,
         ) -> Result<CellSplitEffectObservationV1<CellSplitCanaryReceiptV1>, Self::Error> {
-            let receipt = CellSplitCanaryReceiptV1::new(
-                split.split_id.clone(),
-                split.successor_generation,
-                digest(/* seed */ 31),
-                digest(/* seed */ 32),
-                digest(/* seed */ 33),
-                /* observed_requests */ 10,
-                self.canary_failures,
-                /* rollback_verified */ true,
-            )
+            let receipt = CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+                split_id: split.split_id.clone(),
+                candidate_generation: split.successor_generation,
+                dispatch_receipt_digest: digest(/* seed */ 31),
+                old_route_fence_digest: digest(/* seed */ 32),
+                child_route_digest: digest(/* seed */ 33),
+                observed_requests: 10,
+                failed_requests: self.canary_failures,
+                rollback_verified: true,
+            })
             .expect("canary");
             Ok(completed_fixture(request, receipt))
         }
@@ -3083,16 +3100,16 @@ mod tests {
     }
 
     fn proposal(split: &CellSplitV1) -> CellSplitProposalReceiptV1 {
-        let signal = CellSplitProposalSignalV1::new(
-            split.parent_cell_id.clone(),
-            split.predecessor_generation,
-            split.parent_bundle_digest,
-            CellSplitProposalTriggerV1::TaskCoverageOpportunity,
-            digest(41),
-            digest(42),
-            1,
-            10,
-        )
+        let signal = CellSplitProposalSignalV1::new(crate::CellSplitProposalSignalInputsV1 {
+            parent_cell_id: split.parent_cell_id.clone(),
+            parent_generation: split.predecessor_generation,
+            parent_bundle_digest: split.parent_bundle_digest,
+            trigger: CellSplitProposalTriggerV1::TaskCoverageOpportunity,
+            trigger_evidence_digest: digest(41),
+            policy_digest: digest(42),
+            observation_sequence: 1,
+            observed_at_micros: 10,
+        })
         .expect("signal");
         CellSplitProposalSourceV1
             .emit(split, &signal)
@@ -3190,16 +3207,16 @@ mod tests {
         journal
             .begin_canary(evaluation.binding().evaluation_receipt_digest)
             .expect("canary start");
-        let canary = CellSplitCanaryReceiptV1::new(
-            split.split_id.clone(),
-            split.successor_generation,
-            digest(151),
-            digest(152),
-            digest(153),
-            10,
-            0,
-            true,
-        )
+        let canary = CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+            split_id: split.split_id.clone(),
+            candidate_generation: split.successor_generation,
+            dispatch_receipt_digest: digest(151),
+            old_route_fence_digest: digest(152),
+            child_route_digest: digest(153),
+            observed_requests: 10,
+            failed_requests: 0,
+            rollback_verified: true,
+        })
         .expect("canary receipt");
         journal.finish_canary(&canary).expect("canary finish");
         journal.retire(&split).expect("retire");
@@ -3234,16 +3251,16 @@ mod tests {
         let second = proposal(&split);
         assert_eq!(first, second);
 
-        let bad_signal = CellSplitProposalSignalV1::new(
-            id("other-parent"),
-            split.predecessor_generation,
-            split.parent_bundle_digest,
-            CellSplitProposalTriggerV1::ResourcePressure,
-            digest(41),
-            digest(42),
-            1,
-            10,
-        )
+        let bad_signal = CellSplitProposalSignalV1::new(crate::CellSplitProposalSignalInputsV1 {
+            parent_cell_id: id("other-parent"),
+            parent_generation: split.predecessor_generation,
+            parent_bundle_digest: split.parent_bundle_digest,
+            trigger: CellSplitProposalTriggerV1::ResourcePressure,
+            trigger_evidence_digest: digest(41),
+            policy_digest: digest(42),
+            observation_sequence: 1,
+            observed_at_micros: 10,
+        })
         .expect("signal");
         assert_eq!(
             CellSplitProposalSourceV1.emit(&split, &bad_signal),
@@ -3365,16 +3382,16 @@ mod tests {
         journal
             .begin_canary(evaluation.binding().evaluation_receipt_digest)
             .expect("canary start");
-        let canary = CellSplitCanaryReceiptV1::new(
-            split.split_id.clone(),
-            split.successor_generation,
-            digest(172),
-            digest(173),
-            digest(174),
-            10,
-            0,
-            true,
-        )
+        let canary = CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+            split_id: split.split_id.clone(),
+            candidate_generation: split.successor_generation,
+            dispatch_receipt_digest: digest(172),
+            old_route_fence_digest: digest(173),
+            child_route_digest: digest(174),
+            observed_requests: 10,
+            failed_requests: 0,
+            rollback_verified: true,
+        })
         .expect("canary");
         journal.finish_canary(&canary).expect("retained");
         journal.rollback(&split, digest(175)).expect("rollback");
@@ -3433,9 +3450,9 @@ mod tests {
         > {
             assert_eq!(request, &self.evaluation.request);
             self.observations[0] += 1;
-            Ok(CellSplitEffectObservationV1::Completed(
+            Ok(CellSplitEffectObservationV1::Completed(Box::new(
                 self.evaluation.clone(),
-            ))
+            )))
         }
 
         fn observe_canary(
@@ -3445,7 +3462,9 @@ mod tests {
         ) -> Result<CellSplitEffectObservationV1<CellSplitCanaryReceiptV1>, Self::Error> {
             assert_eq!(request, &self.canary.request);
             self.observations[1] += 1;
-            Ok(CellSplitEffectObservationV1::Completed(self.canary.clone()))
+            Ok(CellSplitEffectObservationV1::Completed(Box::new(
+                self.canary.clone(),
+            )))
         }
 
         fn observe_retirement(
@@ -3456,9 +3475,9 @@ mod tests {
         {
             assert_eq!(request, &self.retirement.request);
             self.observations[2] += 1;
-            Ok(CellSplitEffectObservationV1::Completed(
+            Ok(CellSplitEffectObservationV1::Completed(Box::new(
                 self.retirement.clone(),
-            ))
+            )))
         }
     }
 
@@ -3501,16 +3520,16 @@ mod tests {
             CellSplitEffectPhaseV1::Canary,
         )
         .expect("canary request");
-        let canary = CellSplitCanaryReceiptV1::new(
-            split.split_id.clone(),
-            split.successor_generation,
-            digest(/* seed */ 181),
-            digest(/* seed */ 182),
-            digest(/* seed */ 183),
-            /* observed_requests */ 10,
-            /* failed_requests */ 0,
-            /* rollback_verified */ true,
-        )
+        let canary = CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+            split_id: split.split_id.clone(),
+            candidate_generation: split.successor_generation,
+            dispatch_receipt_digest: digest(/* seed */ 181),
+            old_route_fence_digest: digest(/* seed */ 182),
+            child_route_digest: digest(/* seed */ 183),
+            observed_requests: 10,
+            failed_requests: 0,
+            rollback_verified: true,
+        })
         .expect("normal canary record");
         journal.finish_canary(&canary).expect("retained");
         let retirement_request = phase_request(

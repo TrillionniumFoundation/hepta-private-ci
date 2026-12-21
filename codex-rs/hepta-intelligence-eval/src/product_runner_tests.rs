@@ -4,6 +4,8 @@ use super::*;
 mod execution_tests;
 #[path = "product_holdout_release_tests.rs"]
 mod original_release;
+#[path = "product_registration_tests.rs"]
+mod registration;
 
 use std::sync::Arc;
 use std::sync::Mutex;
