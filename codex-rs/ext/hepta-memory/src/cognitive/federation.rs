@@ -1614,6 +1614,28 @@ mod tests {
         .expect("contributor")
         .expect("proposal before revoke");
         assert_eq!(first.source().as_str(), FEDERATED_COGNITIVE_SOURCE);
+        // The first proposal uses the URI-decoded cwd. The registered native
+        // spelling must retain the same binding before the revocation below.
+        let mut native_input = input("model-provider-attempt:v1:native-roundtrip");
+        native_input.cwd = &registered_workspace;
+        let native_proposal = EphemeralModelInputContributor::contribute(&extension, native_input)
+            .await
+            .expect("native roundtrip contributor")
+            .expect("native roundtrip proposal");
+        assert_eq!(
+            native_proposal.source_binding_sha256(),
+            first.source_binding_sha256()
+        );
+        let other_workspace = temp.path().join("other-workspace");
+        std::fs::create_dir(&other_workspace).expect("other workspace");
+        let mut wrong_workspace_input = input("model-provider-attempt:v1:wrong-workspace");
+        wrong_workspace_input.cwd = &other_workspace;
+        assert!(
+            EphemeralModelInputContributor::contribute(&extension, wrong_workspace_input)
+                .await
+                .expect("wrong workspace contributor")
+                .is_none()
+        );
         let (first_content, final_use_guard) = first.into_content_and_final_use_guard();
         assert!(first_content.contains(OWNER_ID));
         assert!(

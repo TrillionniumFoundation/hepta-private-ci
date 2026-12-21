@@ -21,7 +21,7 @@ pub(crate) fn registered_workspace_path(path: &Path) -> Option<PathBuf> {
     {
         return None;
     }
-    let canonical = path.canonicalize().ok()?;
+    let canonical = codex_hepta_memory::canonical_workspace_binding(path).ok()??;
     if !canonical.is_dir() || !same_physical_path_spelling(path, &canonical) {
         return None;
     }
