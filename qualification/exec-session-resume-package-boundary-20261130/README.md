@@ -33,3 +33,30 @@ The separate current-main integration proposal is not this source epoch. In
 particular, current main already contains changes to the portable daemon client,
 Memory expiry coverage, and the small FinalUse issuer; those need an explicit
 combined source gate instead of being overwritten with this historical branch.
+
+## Restoring the original evidence file
+
+The complete `raw-evidence.tar.xz` is retained byte for byte in Git commit
+`026777d3aad11328f6f952fdfa2b46a72806befa`. The current checkout stores
+`retained_file.json`, which pins its original path, mode, Git blob, byte length
+and SHA-256. Original README bytes remain the prefix above this addendum;
+historical metadata and its original success and failure observations are
+unchanged. Historical README hashes refer to that original prefix.
+
+From the repository root, restore the original path with:
+
+```sh
+python3 scripts/restore_retained_file.py \
+  --pin qualification/exec-session-resume-package-boundary-20261130/retained_file.json \
+  --output qualification/exec-session-resume-package-boundary-20261130/raw-evidence.tar.xz
+```
+
+This command reads only local inputs and validates the complete file before
+creating the output exclusively. It does not extract or execute the archive.
+For a shallow checkout or source ZIP without the pinned objects, append either
+`--source-repository /path/to/complete/local/repository` or
+`--artifact-file /path/to/the/original/raw-evidence.tar.xz` to the command. Missing
+objects cause an explicit refusal; no network fetch is attempted. Existing
+corrupt local files are refused instead of falling back to another source, and
+an existing output is never overwritten. A restored historical archive does
+not establish qualification for a later source revision.

@@ -103,3 +103,30 @@ checkpointing or a private bounded projection cache is separate work.
 `observations.tar.xz` retains raw command logs and receipts, the exact named test
 manifest and ignored-control declaration, tested/final source snapshots and
 compatibility checks. `MANIFEST.json` pins the archive and final source files.
+
+## Restoring the original evidence file
+
+The complete `observations.tar.xz` is retained byte for byte in Git commit
+`026777d3aad11328f6f952fdfa2b46a72806befa`. The current checkout stores
+`retained_file.json`, which pins its original path, mode, Git blob, byte length
+and SHA-256. Original README bytes remain the prefix above this addendum;
+historical metadata and its original success and failure observations are
+unchanged. Historical README hashes refer to that original prefix.
+
+From the repository root, restore the original path with:
+
+```sh
+python3 scripts/restore_retained_file.py \
+  --pin qualification/ledger_history_freeze_20261130/retained_file.json \
+  --output qualification/ledger_history_freeze_20261130/observations.tar.xz
+```
+
+This command reads only local inputs and validates the complete file before
+creating the output exclusively. It does not extract or execute the archive.
+For a shallow checkout or source ZIP without the pinned objects, append either
+`--source-repository /path/to/complete/local/repository` or
+`--artifact-file /path/to/the/original/observations.tar.xz` to the command. Missing
+objects cause an explicit refusal; no network fetch is attempted. Existing
+corrupt local files are refused instead of falling back to another source, and
+an existing output is never overwritten. A restored historical archive does
+not establish qualification for a later source revision.

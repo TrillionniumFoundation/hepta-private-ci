@@ -48,3 +48,30 @@ The e3 example is already exposed development material, archive SHA-256 `356e105
 The distinction is required by the [fixed official grader](https://github.com/SWE-Gym/SWE-Bench-Fork/blob/242429c188fcfd06aad13fce9a54d450470bf0ac/swebench/harness/grading.py): its `test_passed` accepts `XFAIL`, `test_failed` includes missing cases and `ERROR`, and unclassified cases can be omitted from success/failure denominators. A standalone `resolved` field is insufficient. This module does not change that grader or its historical results.
 
 Original project formatting is recorded separately from the pure controls. The repository formatter selects no language group for `qualification/*.py` or this Markdown; the original pinned Prettier formats the README. The first formatter records belong to the earlier candidate; root review then required a new semantic source epoch. No tests run after the final formatting, and its Python source bytes remain the same as the final 52-control execution. No native or scientific qualification is claimed.
+
+## Restoring the original evidence file
+
+The complete `TEST_OBSERVATION_PREPARATION.zip` is retained byte for byte in Git commit
+`026777d3aad11328f6f952fdfa2b46a72806befa`. The current checkout stores
+`retained_file.json`, which pins its original path, mode, Git blob, byte length
+and SHA-256. Original README bytes remain the prefix above this addendum;
+historical metadata and its original success and failure observations are
+unchanged. Historical README hashes refer to that original prefix.
+
+From the repository root, restore the original path with:
+
+```sh
+python3 scripts/restore_retained_file.py \
+  --pin qualification/test-observation-byte-relation-20261201-fadf/retained_file.json \
+  --output qualification/test-observation-byte-relation-20261201-fadf/TEST_OBSERVATION_PREPARATION.zip
+```
+
+This command reads only local inputs and validates the complete file before
+creating the output exclusively. It does not extract or execute the archive.
+For a shallow checkout or source ZIP without the pinned objects, append either
+`--source-repository /path/to/complete/local/repository` or
+`--artifact-file /path/to/the/original/TEST_OBSERVATION_PREPARATION.zip` to the command. Missing
+objects cause an explicit refusal; no network fetch is attempted. Existing
+corrupt local files are refused instead of falling back to another source, and
+an existing output is never overwritten. A restored historical archive does
+not establish qualification for a later source revision.

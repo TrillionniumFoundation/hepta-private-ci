@@ -942,6 +942,25 @@
       "callers": [".github/workflows/blob-size-policy.yml"],
       "entrypointKinds": ["CI"],
       "status": "active"
+    },
+    {
+      "script": "scripts/restore_retained_file.py",
+      "callers": [
+        "qualification/exec-session-resume-package-boundary-20261130/README.md",
+        "qualification/ledger_history_freeze_20261130/README.md",
+        "qualification/memory-real-expiry-fixture-20261130/README.md",
+        "qualification/native-cell-main-20261130/README.md",
+        "qualification/test-observation-byte-relation-20261201-fadf/README.md",
+        "scripts/test_restore_retained_file.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_file.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
     }
   ]
 }

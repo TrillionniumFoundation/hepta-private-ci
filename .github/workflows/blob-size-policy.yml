@@ -59,6 +59,9 @@ jobs:
       - name: Test retained evidence reconstruction
         run: python3 -B -m unittest discover -s scripts -p test_retained_artifact.py
 
+      - name: Test retained whole-file evidence restoration
+        run: python3 -B -m unittest discover -s scripts -p test_restore_retained_file.py
+
       - name: Check aggregate archive and chunk budget
         env:
           BASE_SHA: ${{ steps.range.outputs.base }}
