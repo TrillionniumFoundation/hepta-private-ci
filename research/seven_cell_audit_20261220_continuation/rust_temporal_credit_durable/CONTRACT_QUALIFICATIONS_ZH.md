@@ -1,0 +1,19 @@
+# A4b 合同适用范围与执行口径补充
+
+本补充保留原 EXECUTION_CONTRACT_ZH.md（0a2dfd1d422bca5501b059b6b3680118d16cd133）原字节，不改写其执行前记录。
+
+## 文件长度的实际偏差
+
+原计划将“每个Rust文件不超过500行”写成统一门槛。Stage1的原lib.rs已经是577行，增加两条公开导出后为579行；因此该句没有被字面满足，不能报告为全部文件门槛通过。新业务位于独立164行模块，测试位于独立179行模块，training.rs为267行。
+
+根代理重新核对固定AGENTS.md（blob faa57cc0db48123e1011f1eb47692cd3bbbcfc3a）：它将不含测试的Rust模块500行设为目标，对大约800行以上的模块要求优先另建模块。codex-rs和hepta-neuron目录没有更近的AGENTS。此次新增业务已置于新模块，原lib仅注册公开API，故保留这一受控偏差；不为两条导出扩大旧模块重构，不改变原仓库规则，也不以此推断功能测试通过。所有产品diff和准确行数都保留。
+
+## 前置拒绝与未知历史
+
+A2的输入身份检查不等于全部request gate。typed admission须核对scope、generation、mask、预算等实际前提；run仍要确认是否确有原ScalarCreditAttemptV1。
+
+没有原attempt的前置拒绝保持AdmittedUnknown，消耗本次live permit并返回原错误，不补造Completion或“原attempt”。确实生成了原attempt时才记录其原结果及实际可选候选；其credit_calls也可能为0，例如已经进入计算流程但在实际credit前达到deadline。
+
+consumer-entry、原attempt和credit调用分别记账。0 calls只能来自当次可证实的前置拒绝或原attempt本身的记录；不能从重启后的任意AdmittedUnknown状态倒推出历史计算次数。冷恢复不重建许可、不重算credit、不用重新生成的候选替代原保存bytes。
+
+本补充不改变数值算法、source/authority边界或固定测试结果。Stage1只验证数据facade及旧raw兼容；后续typed整链须保存自己实际产生的admitted/completed journal、witness和canonical材料。

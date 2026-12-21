@@ -205,6 +205,8 @@ pub use cell_head_training::CellHeadTrainingPermitV1;
 pub use cell_head_training::CellHeadTrainingPreviewV1;
 pub use cell_head_training::CellHeadTrainingStatusV1;
 pub use cell_head_training::CellHeadTrainingUseV1;
+pub use cell_head_training::CellTrainingDataJournalV1;
+pub use cell_head_training::CellTrainingDataProfileV1;
 pub use cell_head_update::CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1;
 pub use cell_head_update::CELL_HEAD_ACTION_ONLY_SOURCE_SET_UPDATE_PROFILE_V1;
 pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
