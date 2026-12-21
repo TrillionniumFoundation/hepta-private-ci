@@ -167,13 +167,20 @@ impl DurableLeaseRegistryV1 {
         let (retained, file) = windows::RetainedRegistry::open(&path)?;
         #[cfg(not(windows))]
         let file = if path.exists() {
-            Some(File::open(&path).map_err(|_| LeaseRegistryErrorV1::Unavailable)?)
+            Some(
+                File::options()
+                    .read(true)
+                    .write(true)
+                    .open(&path)
+                    .map_err(|_| LeaseRegistryErrorV1::Unavailable)?,
+            )
         } else {
             None
         };
         let state = if let Some(file) = file {
             let mut bytes = Vec::new();
-            file.take(8 * 1024 * 1024 + 1)
+            (&file)
+                .take(/*limit*/ 8 * 1024 * 1024 + 1)
                 .read_to_end(&mut bytes)
                 .map_err(|_| LeaseRegistryErrorV1::Unavailable)?;
             if bytes.len() > 8 * 1024 * 1024 {
@@ -182,6 +189,24 @@ impl DurableLeaseRegistryV1 {
             let state: StoredRegistryV1 =
                 serde_json::from_slice(&bytes).map_err(|_| LeaseRegistryErrorV1::CorruptState)?;
             validate_state(&state)?;
+            // A complete successor can survive a failed post-rename sync in
+            // the page cache. Reading it is not a durability acknowledgement.
+            file.sync_all()
+                .map_err(|_| LeaseRegistryErrorV1::IndeterminateDurability)?;
+            #[cfg(test)]
+            tests::fail_directory_sync_if_requested()
+                .map_err(|_| LeaseRegistryErrorV1::IndeterminateDurability)?;
+            #[cfg(windows)]
+            retained.sync_directory()?;
+            #[cfg(not(windows))]
+            {
+                let parent = path
+                    .parent()
+                    .ok_or(LeaseRegistryErrorV1::IndeterminateDurability)?;
+                File::open(parent)
+                    .and_then(|directory| directory.sync_all())
+                    .map_err(|_| LeaseRegistryErrorV1::IndeterminateDurability)?;
+            }
             state
         } else {
             StoredRegistryV1 {

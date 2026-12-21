@@ -57,7 +57,7 @@ impl RetainedRegistry {
         let file = match codex_utils_path::open_private_state_child(
             &directory,
             &file_name,
-            PrivateFileAccess::Read,
+            PrivateFileAccess::Write,
         ) {
             Ok(file) => Some(file),
             Err(error) if error.kind() == io::ErrorKind::NotFound => None,
@@ -105,6 +105,10 @@ impl RetainedRegistry {
         if failure == Some(PersistFailure::AfterRename) {
             return Err(LeaseRegistryErrorV1::IndeterminateDurability);
         }
+        self.sync_directory()
+    }
+
+    pub(super) fn sync_directory(&self) -> Result<(), LeaseRegistryErrorV1> {
         self.directory
             .sync_all()
             .map_err(|_| LeaseRegistryErrorV1::IndeterminateDurability)
