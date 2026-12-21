@@ -1,0 +1,93 @@
+# PFT 双风险、完整路径概率与实际模型验收
+
+本目录研究：给定父 checkpoint、固定模型特征、目标输出与保护条件，求原能量最小的参数更新，并把能量度量与质量风险度量分别保留。输入 token、初始参数、目标输出和终端伴随条件是不同对象；目前成果覆盖固定读出层的有限优化与验收，没有完成从单一输入输出恢复历史全模型权重。
+
+## 当前结果：三臂实际科学验收均失败
+
+固定主候选 `design951` 在真实 Pythia14M CPU/F32 前向中通过路径概率、greedy EOS、保护16行、暴露96行和风险门，**只失败 fresh64 质量门**。三个固定候选均完成并恢复父模型，`complete=true`；三个候选的 `scientific_success` 均为 `false`。
+
+|固定候选|实际完整路径概率|fresh64 平均 ΔNLL|保留的失败门|
+|---|---:|---:|---|
+|design951，主候选|0.9509999797486688|**1.4061762255755008**|fresh64|
+|LP，对照|0.9863461447489331|**3.8580648769475925**|protection、fresh64|
+|κ10，历史对照|0.9500001262663561|**0.39609460825708037**|exposed96、fresh64、effective_risk96、actual_risk96|
+
+原验收概率为0.95；exposed96/fresh64 平均 ΔNLL 上限均为0.01。主候选的0.951是预先固定的设计裕量。实际运行成本为7.8746秒墙时、10.5543秒CPU，backbone/head各276次；这不是完整训练速度比较。
+
+先读 [实际结果综述](fresh64/ACTUAL_REVIEW_ZH.md)，再看 [结果图](fresh64/figures/FRESH64_ACTUAL_RESULTS.svg)。最终 [V3独立核验](fresh64/INDEPENDENT_ACTUAL_REVIEW_V3.json) 的 **1112项检查全部通过**，确认执行完整、逐面板指标一致以及上述失败结论。科学门没有借比较容差放宽；V1/V2记录也保留。
+
+## 研究文件地图
+
+|主题|主要入口|已经得到的结果及边界|
+|---|---|---|
+|参数场与边界条件|[端点与参数场推导](PARAMETER_FIELD_ENDPOINT_BRIDGE_ZH.md)、[双二次型](DUAL_QUADRATIC_BOUNDARY_ZH.md)|积分器参数动力学下端点能量与作用量的联系；明确可识别性、约束资格及适用条件。|
+|固定端点、独立风险预算|[dual_risk.py](dual_risk.py)、[Colab结果与成本](colab_run_v1/PUBLIC_COST_RESULTS_REVIEW_ZH.md)|Colab CPU完成10个案例，9个接受、1个因计算风险下界拒绝；这是已暴露缓存上的有限问题。|
+|完整路径概率与零风险可行性|[概率构造](ZERO_RISK_PROBABILITY_REVIEW_ZH.md)、[LP结果](zero_risk_local_v1/RESULTS.json)|28个可写类加冻结词表桶，保留完整词表概率；LP给出旧96零风险空间中的可行构造，不声称原能量最优。|
+|零风险最小能量|[推导与V1–V3记录](ZERO_RISK_MINIMUM_ENERGY_REVIEW_ZH.md)、[原0.95 V3](zero_risk_minimum_energy_local_v3/RESULTS.json)、[0.951设计点](zero_risk_design_energy_local_v1/RESULTS.json)|原0.95能量12.1390877431；实际主候选能量12.1962494137。保留V1/V2数值拒绝及原坐标残差。|
+|正风险预算下界|[切面下界推导](POSITIVE_RISK_TANGENT_BOUND_PROOF_ZH.md)、[结果](positive_risk_tangent_bound_local_v1/RESULTS.json)|原等式保护问题的F64下界12.0483508421；主候选相对下界差约1.22754%。保护容差另有修正；未进行区间误差包围。|
+|实际模型与独立复算|[冻结执行器](fresh64/run_actual.py)、[公共数据清单](fresh64/actual_v1/PUBLIC_ARTIFACTS.json)、[独立复核说明](fresh64/INDEPENDENT_ACTUAL_REVIEW_ZH.md)|实际安装、全词表NLL/KL/top1、父状态恢复与成本已记录；新面板质量未通过。|
+|覆盖几何|[覆盖与边界信息](COVERAGE_AND_BOUNDARY_INFORMATION_ZH.md)、[fresh64只读诊断](fresh64/coverage_diagnostic_v1/README_ZH.md)|保存F32矩阵的精确秩由112升到128，旧零风险方向不能得到统一的新面板风险倍数保证；不排除正风险或小NLL编辑。|
+|HIA原生功能|[范围与证明](native/PROOF_AND_SCOPE_ZH.md)、[实际原生调用结果](native/qualification.json)|二维有界整数风险谓词完成27882次原生/oracle一致检查；包含保守量化接入，尚无完整浮点概率求解器或训练器。|
+|Hepta Neuron分解接口|[共享softmax分解](DECENTRALIZED_SHARED_SOFTMAX_PROOF_ZH.md)、[接口约束](NATIVE_COUPLED_ADAPTER_CONTRACT.json)、[分片结果](decentralized_coupling_local_v1/RESULTS.json)|18组逻辑分片比较、3次HVP差分检查通过；共享分母、HVP均值和全局风险预算不可省略。尚无此耦合问题的物理去中心化训练收益。|
+
+## 冻结与数据来源
+
+实际研究的 **source/data freeze** 是 `ee85c4e1b2ebaaed3767d0fd8ae8e7ff9a083992`，**seal commit** 是 `72b654d35af87e3374f6376c51d6dd3853bbcddb`。后续复核、诊断和说明不改变这次执行身份。六个执行源、五份数据、固定候选次序与全部科学门在 [SEALED_MANIFEST.json](fresh64/SEALED_MANIFEST.json) 中绑定；其SHA256为 `06a2484e613d533c1e82ea7d3dd4f96993f42e58ea70fe30a2e634387e5971eb`。
+
+- 已暴露输入源自提交 `ed2970a1f59e9e55323c51a4b20930cdede86fd9`；[INPUT_MANIFEST.json](INPUT_MANIFEST.json) 绑定 `inputs/INPUTS.npz`（SHA256 `a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01`）及各数组。它与 `fresh64/data/EXPOSED_CACHE.npz` 字节相同。
+- [候选来源](fresh64/data/CANDIDATE_PROVENANCE.json) 绑定候选源提交 `12388229faf0d5510fded62e47b81289f0289eef`：design951与LP分别取既有归档的 `ideal_update`，κ10取旧缓存的 `archived_kappa10_update`。最终候选NPZ的SHA256为 `4e7200a1e4deb65baabfaf6dd53c91608c03a380034257483f2619fc246da5da`。
+- [数据协议](fresh64/FRESH64_DATA_PROTOCOL.json) 固定 TinyShakespeare 前65536字节、tokenizer、`9472+160*i`的64个起点和128 token上下文；[旧数据复制记录](fresh64/data/LEGACY_COPY_RECEIPT.json) 保留来源。新面板与原122行无精确重复。数据如今已暴露，不能再次充当未来候选的未见验收。
+- 模型revision、checkpoint/tokenizer字节、版本和资源条件在 [RUNTIME_PROFILE.json](fresh64/RUNTIME_PROFILE.json)；公开结果、恢复及成本在 [净化执行回执](fresh64/PUBLIC_EXECUTION_RECEIPT.json)。公共结果只包含白名单文件，原始私有会话信息不属于发布包。
+
+## 重放命令
+
+以下命令均在本 `dual_risk/` 目录执行，参数与对应脚本CLI已逐项核对。数值重放需NumPy/SciPy；最小能量脚本还依赖仓库中既有的 `continuation_20261220/path_probability_floor/v2/`，应保留原目录结构。版本与源码摘要以各运行回执为准。每次使用新的输出路径，保留既有结果和失败。
+
+先复核已保存的真实模型结果；这里不调用模型，也不拟合：
+
+```bash
+mkdir -p replay
+python -B fresh64/verify_actual_results.py \
+  --manifest fresh64/SEALED_MANIFEST.json \
+  --expected-manifest-sha256 06a2484e613d533c1e82ea7d3dd4f96993f42e58ea70fe30a2e634387e5971eb \
+  --source fresh64 --artifacts fresh64/actual_v1 \
+  --expected-public-artifacts-sha256 3af3baede63192f27785f34910ab2fb9fed121c86c05f5c0106680f435658f1e \
+  --output replay/actual_review.json
+
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python -B diagnose_fresh_coverage.py \
+  --actual fresh64/actual_v1 --seal fresh64/SEALED_MANIFEST.json \
+  --candidates fresh64/data/CANDIDATES.npz --output replay/fresh_coverage
+```
+
+再重放已暴露缓存上的数值研究；这些命令不提供新的质量验收：
+
+```bash
+export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+python -B verify_archived_results.py --inputs inputs/INPUTS.npz \
+  --run-directory colab_run_v1 --output replay/colab_review.json
+python -B run_archived_study.py --input-dir inputs \
+  --manifest INPUT_MANIFEST.json --output replay/fixed_endpoint
+python -B run_zero_risk_study.py --inputs inputs/INPUTS.npz --output replay/zero_risk_lp
+python -B run_zero_risk_minimum_energy_v3.py --inputs inputs/INPUTS.npz \
+  --initial zero_risk_local_v1/CANDIDATE.npz --output replay/minimum_energy95
+python -B run_zero_risk_design_energy.py --inputs inputs/INPUTS.npz \
+  --initial zero_risk_local_v1/CANDIDATE.npz --output replay/design951
+python -B run_positive_risk_tangent_bound.py --output replay/positive_risk_bound
+python -B decentralized_coupling_check.py --output replay/logical_shards
+```
+
+正风险下界与分片脚本读取源码声明的**既有固定归档**，不会自动改用上述新重放输出。Colab的原科学提交为 `492e60cd3dc549c70eea94e503880962d247aa55`；上面是本地数值复现与原云端产物复核，不会创建云任务。云端材料化入口为 [prepare_colab_runner.py](cloud/prepare_colab_runner.py)。
+
+HIA重放另需Linux x86-64、Python3.12、GNU ld，以及包含 `hepta/` 包的固定编译器提交 `a2bc7dd6d479ca667098b83bc4c9fcce87e92580`。把 `PFT_HEPTA_CHECKOUT` 指向该检出目录后：
+
+```bash
+python -B native/qualify_risk_guard.py \
+  --hepta "${PFT_HEPTA_CHECKOUT:?set the pinned compiler checkout}" \
+  --output replay/native_risk_guard
+```
+
+真实模型重放须另满足冻结 `RUNTIME_PROFILE.json` 的完整运行条件，经过 `run_actual.py` 默认preflight后再显式execute；对已暴露面板的重跑属于复现。`fresh64/README.md`保留冻结源编写时的准备说明，当前执行状态以本页、实际结果和V3复核为准。
+
+## 仍未闭合的目标
+
+**未见质量保持、全模型逆解与完整训练、真实多参与者去中心化收益、HIA完整训练执行均仍开放。** 当前完整词表概率、最小能量和风险下界结果成立于明确的固定特征问题；实际新面板失败不能由旧缓存成功抵消。覆盖诊断解释了有限样本保护缺口，没有给出总体质量保证。逻辑分片等价性尚需物理节点、通信与故障处理、实际安装，以及同质量端到端成本比较；有界HIA风险核尚需扩展为全耦合数值接口。后续候选应使用新的事前冻结协议和独立质量数据，保留本轮全部失败。
