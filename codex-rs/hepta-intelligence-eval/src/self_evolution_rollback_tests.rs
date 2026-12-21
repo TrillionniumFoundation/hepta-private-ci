@@ -110,6 +110,8 @@ impl Fixture {
         let mut receipt = receipt();
         receipt.evaluation_trust_digest = verifier.trust_digest();
         let prepared = PreparedSelfEvolutionSelectionV1 {
+            product_qualification: None,
+            candidate_binding: None,
             receipt,
             generator,
             evaluator,

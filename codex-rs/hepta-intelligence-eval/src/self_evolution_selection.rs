@@ -42,6 +42,17 @@ use crate::revalidate_product_qualification_v1;
 
 const MAX_DATASET_RECORDS: u32 = 1_000_000;
 
+#[path = "self_evolution_product_selection.rs"]
+mod product_selection;
+pub use product_selection::prepare_self_evolution_product_selection_v1;
+pub use product_selection::product_candidate_binding_payload_v1;
+
+#[path = "self_evolution_retained.rs"]
+mod retained;
+pub use retained::ProductSelfEvolutionSelectionBindingV1;
+pub use retained::selection_signing_payload_v3;
+use retained::validate_retained_product_at;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SelfEvolutionSelectionPolicyV1 {
     pub no_change_baseline_id: StableId,
@@ -63,6 +74,7 @@ pub struct SelfEvolutionSelectionRequestV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SelfEvolutionSelectionReceiptV1 {
+    pub product_qualification_binding: Option<ProductSelfEvolutionSelectionBindingV1>,
     pub selection_id: StableId,
     pub objective_digest: Digest32,
     pub predecessor_id: StableId,
@@ -92,6 +104,8 @@ pub struct SelfEvolutionSelectionReceiptV1 {
 /// role-verification state.
 #[derive(Clone, Debug)]
 pub struct PreparedSelfEvolutionSelectionV1 {
+    product_qualification: Option<Box<ProductQualificationReceiptV1>>,
+    candidate_binding: Option<VerifiedLearningEvidenceV1>,
     receipt: SelfEvolutionSelectionReceiptV1,
     generator: VerifiedLearningEvidenceV1,
     evaluator: VerifiedLearningEvidenceV1,
@@ -112,6 +126,8 @@ impl PreparedSelfEvolutionSelectionV1 {
 /// a token from receipt bytes alone.
 #[derive(Clone, Debug)]
 pub struct VerifiedSelfEvolutionSelectionV1 {
+    product_qualification: Option<Box<ProductQualificationReceiptV1>>,
+    candidate_binding: Option<VerifiedLearningEvidenceV1>,
     receipt: SelfEvolutionSelectionReceiptV1,
     selector: VerifiedLearningEvidenceV1,
     selector_evidence_digest: Digest32,
@@ -145,10 +161,7 @@ impl VerifiedSelfEvolutionSelectionV1 {
         {
             return Err(SelfEvolutionSelectionError::BindingMismatch);
         }
-        for actor in &self.evaluation_actors {
-            verify_verified_role_separation(&self.selector, actor, now)?;
-        }
-        Ok(())
+        self.validate_at(now)
     }
 
     #[must_use]
@@ -197,7 +210,7 @@ impl VerifiedSelfEvolutionRollbackV1 {
         {
             return Err(SelfEvolutionSelectionError::BindingMismatch);
         }
-        verify_rollback_evaluator(&self.selection, &self.evaluator, now)
+        self.validate_at(now)
     }
 
     #[must_use]
@@ -323,6 +336,7 @@ pub fn prepare_self_evolution_selection_v1(
     verify_verified_role_separation(&evaluator, &observer, now)?;
 
     let receipt = SelfEvolutionSelectionReceiptV1 {
+        product_qualification_binding: None,
         selection_id: request.selection_id,
         objective_digest: evaluation_bundle.objective_digest,
         predecessor_id: request.predecessor_id,
@@ -346,6 +360,8 @@ pub fn prepare_self_evolution_selection_v1(
         authority: AuthorityPosture::DENY_ALL,
     };
     Ok(PreparedSelfEvolutionSelectionV1 {
+        product_qualification: None,
+        candidate_binding: None,
         receipt,
         generator,
         evaluator,
@@ -438,7 +454,18 @@ pub fn admit_self_evolution_selection_v1(
     if verifier.trust_digest() != prepared.receipt.evaluation_trust_digest {
         return Err(SelfEvolutionSelectionError::BindingMismatch);
     }
-    let payload = selection_signing_payload_v2(&prepared.receipt)?;
+    validate_retained_product_at(
+        &prepared.receipt,
+        prepared.product_qualification.as_deref(),
+        prepared.candidate_binding.as_ref(),
+        &prepared.generator,
+        now,
+    )?;
+    let payload = if prepared.receipt.product_qualification_binding.is_some() {
+        selection_signing_payload_v3(&prepared.receipt)?
+    } else {
+        selection_signing_payload_v2(&prepared.receipt)?
+    };
     let selector = verifier.verify(
         LearningEvidenceRoleV1::Selector,
         selector_evidence,
@@ -449,12 +476,17 @@ pub fn admit_self_evolution_selection_v1(
         verify_verified_role_separation(&selector, role, now)?;
     }
     let selector_evidence_digest = Digest32::of_bytes(&selector_evidence.signing_bytes());
-    let mut digest_bytes =
-        b"hepta.intelligence-eval.self-evolution-selection-receipt.v2\0".to_vec();
+    let mut digest_bytes = if prepared.receipt.product_qualification_binding.is_some() {
+        b"hepta.intelligence-eval.self-evolution-selection-receipt.v3\0".to_vec()
+    } else {
+        b"hepta.intelligence-eval.self-evolution-selection-receipt.v2\0".to_vec()
+    };
     digest_bytes.extend_from_slice(&payload);
     digest_bytes.extend_from_slice(selector_evidence_digest.as_array());
     digest_bytes.extend_from_slice(&selector_evidence.signature);
     Ok(VerifiedSelfEvolutionSelectionV1 {
+        product_qualification: prepared.product_qualification,
+        candidate_binding: prepared.candidate_binding,
         receipt: prepared.receipt,
         selector,
         selector_evidence_digest,
@@ -619,6 +651,7 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) -> Result<(), SelfEvolutionSelect
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SelfEvolutionSelectionError {
+    CanonicalQualificationRequired,
     Dataset(DatasetReceiptError),
     Evaluation(SignedEvaluationError),
     Evidence(SignedEvidenceError),
@@ -669,3 +702,7 @@ mod tests;
 #[cfg(test)]
 #[path = "self_evolution_ingress_tests.rs"]
 mod ingress_tests;
+
+#[cfg(test)]
+#[path = "self_evolution_retained_tests.rs"]
+mod retained_tests;

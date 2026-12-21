@@ -570,3 +570,6 @@ fn qualified_payload_requires_both_publication_commitments() {
         assert_ne!(selection_signing_payload_v2(&changed).unwrap(), qualified);
     }
 }
+
+#[path = "self_evolution_product_selection_tests.rs"]
+mod product_selection_tests;
