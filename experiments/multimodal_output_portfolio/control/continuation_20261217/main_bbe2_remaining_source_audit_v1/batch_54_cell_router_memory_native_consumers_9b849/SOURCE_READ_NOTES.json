@@ -1,0 +1,2320 @@
+{
+  "schema": "hepta-b54-source-notes-v1",
+  "notes": [
+    {
+      "path": "qualification/cell_circuit_route_20261208/build_native.py",
+      "bytes": 5147,
+      "sha256": "82d4601bc3c27ebb0c854b05d00682a24ddf81a749229fd4d28b28ff2da9cb45",
+      "git_blob": "c2e1c84a915ec694d93c7b534d8237b7d696cdd2",
+      "lines": 92,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "从实际 Cargo JSON artifact stream 构建研究 native executable：固定3个产品crate离线locked构建，按automation编译profile排除host/build依赖，9个所需rlib必须各唯一；显式rustc extern/native search path，保留命令、日志、源/库/二进制常规摘要及工具链和时长。",
+      "key_ranges": [
+        [
+          21,
+          40
+        ],
+        [
+          41,
+          75
+        ],
+        [
+          76,
+          88
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是将研究native driver链接到真实Rust crate库的可用入口；源码存在不等于本批实际构建，未修改产品启动或依赖manifest。",
+      "limitations": [
+        "92行完整静态阅读；0 Cargo/rustc/进程执行；普通文件摘要仅作内容身份。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/export_router_data.py",
+      "bytes": 6786,
+      "sha256": "691eb7add84b75c5d3bf408bd32a5a8873ce7851849fa7e033acd687fcd71491",
+      "git_blob": "35f61ef9446904da4955bbb9d5baed4db5b4bc9e",
+      "lines": 131,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r002",
+        "b54r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          112
+        ],
+        [
+          113,
+          131
+        ]
+      ],
+      "semantic_summary_zh": "只导出已有A/B成对episode入口：校固定selected/encoder/cache及head内容身份，fit/select各8条whole episode精确配对，首student patch状态/observation一致且全局distinct；按已核同一npz字节读6×512 int64 Q24特征，附已观察success/calls和原编码成本。",
+      "key_ranges": [
+        [
+          14,
+          37
+        ],
+        [
+          48,
+          85
+        ],
+        [
+          87,
+          119
+        ],
+        [
+          120,
+          127
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "导出的是缓存编码状态与已有轨迹结果，没有新encoder forward/teacher/随机seed；给后续router训练提供3072维输入和双专家whole-episode目标，不能等同当前Python四输出模型的数据bank。",
+      "limitations": [
+        "131行完整静态读；未载入numpy/npz或运行导出；16条观察范围不能外推新heldout质量。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/fit_router.py",
+      "bytes": 7822,
+      "sha256": "aa206c60c8dc92dbd2ac818b25bd29c544f32003a86e8a94a8ea07c475705b8f",
+      "git_blob": "1392206d172142ba09b0d3a6e3ad276e985b53b4",
+      "lines": 118,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r004",
+        "b54r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          88
+        ],
+        [
+          89,
+          118
+        ]
+      ],
+      "semantic_summary_zh": "固定protocol/encoder/binary，给A/B/pooled/BP生成Q24 numerical profiles，按3个ridge λ×2 route规则构造6候选；每条fit/select入口先实际NativeInferencePort evaluate，再独立整数重算router/child logits对齐。候选异常标不合格，按已观察whole-episode成功数、调用数和固定顺序选择并封存。",
+      "key_ranges": [
+        [
+          14,
+          46
+        ],
+        [
+          47,
+          88
+        ],
+        [
+          89,
+          114
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在从缓存3072特征→数值router权重→真实Rust prepare/resume校验→冻结profile的调用路径；评分显式是旧whole-episode结果重放，不是新episode执行或encoder训练，也非当前四输出NDU模型的共同权重训练。",
+      "limitations": [
+        "118行完整静态读；不导入numpy、不训练、不调用native；源码候选/旧profile不表示本批运行或生产接通。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "bytes": 6635,
+      "sha256": "bfed1bdcfc2d24debf42bffb98d3c928957ea934e4ed8e0e22464a8dc6b5f836",
+      "git_blob": "0b26eb3a18abfe4bd29b270fb127137aa844824d",
+      "lines": 134,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r006",
+        "b54r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          111
+        ],
+        [
+          112,
+          134
+        ]
+      ],
+      "semantic_summary_zh": "独立按公开native head序列化格式重建内容摘要，比较v1/v2 prepare/resume的相同小fixture字段；检查代、encoder、cell、weight、必填字段和action contract的typed拒绝发生于Circuit创建前，报告明确无生产权限/新encoder或learning utility。",
+      "key_ranges": [
+        [
+          16,
+          28
+        ],
+        [
+          31,
+          69
+        ],
+        [
+          70,
+          129
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F54候选核验缺口：66行使用zip(a,b)而无两侧长度/请求集合断言，summary固定报2case/4comparisons；空或短正常结果文件不能仅由这段核验证明比较完整。只做源级完整性分析，不构造错误运行。"
+      ],
+      "product_chain_zh": "核的是Q24 head identity和action schema功能互操作，不是密码算法研究，也不是模型训练效果；需要精确结果基数后才能把固定比较数当观测事实。",
+      "limitations": [
+        "134行完整静态读；不执行负例、native或普通哈希计算以外的密码工作；未声称实际运行曾错误通过。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "bytes": 9756,
+      "sha256": "7b3c436a88e8db7fe76740832b986f21268be9fae6125db4819003e0d05b0ab2",
+      "git_blob": "1685d242ef70acc4960c3d4a7aabb5a34ed81fa5",
+      "lines": 184,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r008",
+        "b54r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ],
+        [
+          117,
+          184
+        ]
+      ],
+      "semantic_summary_zh": "真实两进程prepare/resume资格脚本，以2维Q24明确fixture核9请求/决策恢复/7child执行及Circuit持久状态；既有功能拒绝controls保留terminal防重复、profile/receipt一致性、selected/unselected child边界。另声明first-maximum tie profile，明确0新encoder/learning/生产权限。",
+      "key_ranges": [
+        [
+          19,
+          50
+        ],
+        [
+          53,
+          107
+        ],
+        [
+          109,
+          165
+        ],
+        [
+          167,
+          180
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F54-02：invoke(65–81)在Popen.wait(timeout=120)异常时没有terminate/kill+wait责任归属或finally终态记录；计时、PROCESS_RECEIPTS仅在wait正常返回之后，正常超时可能丢失这次尝试的receipt且子进程仍需持有人负责。仅静态控制流结论，未启动/复现，也不推断既有作业历史原因。"
+      ],
+      "product_chain_zh": "存在实库Circuit prepare→cold resume→selected child执行验证入口，失败child保持incomplete而不冒称已终结；这是研究资格程序而非生产模型训练调用。",
+      "limitations": [
+        "184行完整静态读；既有拒绝controls只作普通一致性源码审阅，不运行/重构攻击或数据库故障流程。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_port.py",
+      "bytes": 5850,
+      "sha256": "a7e5d549343116fd93a087426d67ee2856e1ec6ac9fb307e28e21b80ad1b1fd0",
+      "git_blob": "8d690fef8b3cfb16c47bac884ebf38b63f88c0d8",
+      "lines": 106,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r010",
+        "b54r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          97
+        ],
+        [
+          98,
+          106
+        ]
+      ],
+      "semantic_summary_zh": "通过真实NativeInferencePort验证A/B route、tie拒答、action label重排与policy/decision身份、调用前参数/重复ID拒绝，以及router/child不确定性与first-max分工；selected child失败必须产生无action的failed CALL_RESULT。",
+      "key_ranges": [
+        [
+          15,
+          50
+        ],
+        [
+          51,
+          83
+        ],
+        [
+          84,
+          102
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "直接消费冻结v2 Q24 profile并比对已声明小fixture结果，证明目标是接口/动作合同而非新语义样本或当前全模态模型效果。",
+      "limitations": [
+        "106行完整静态读；没有实际native执行；固定成功计数只在未来相应断言实际完成后有运行含义。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/router_math.py",
+      "bytes": 5569,
+      "sha256": "df62aff3d50ff044f92043ee06755e78aadd961b13de56e329ddccb7aa3739bb",
+      "git_blob": "8594d9be878ec0e17abce975f36b7371f1c6dbb6",
+      "lines": 108,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r012",
+        "b54r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          108
+        ]
+      ],
+      "semantic_summary_zh": "8×3073固定设计的ridge数值训练：先int64 Gram并证有界，再float64线性求解，math.fsum独立累加theta/预测/正规方程与dual残差门；参数≤8后Q24半远离零量化，不裁剪。numerical_head核shape/整数范围和原head身份，native_outputs用Python无界累加且bias在单次向零除法前加入。",
+      "key_ranges": [
+        [
+          13,
+          58
+        ],
+        [
+          61,
+          84
+        ],
+        [
+          87,
+          108
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是明确可执行的闭式小router训练与Q24整数预测对照；目标是两专家旧成功标签，不含全局递归NDU/当前827123参数共享网络梯度。严格margin1在整数logit域等价唯一最大值，profile显式保留first-max独立规则。",
+      "limitations": [
+        "108行完整静态读；未solve/量化/调用numpy；Q24的半远离零及向零除法不自动等于当前Python Q32 ties-even合同。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/audit_results.py",
+      "bytes": 18153,
+      "sha256": "33bfe7c13510efcc1a826a6e5d69ba176b4d3ebb5c558582ed498e7034c246e5",
+      "git_blob": "c08101a04dbef809cbcfd3fc7e625aa949afa6ff",
+      "lines": 486,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r014",
+        "b54r015",
+        "b54r016",
+        "b54r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          152
+        ],
+        [
+          153,
+          302
+        ],
+        [
+          303,
+          446
+        ],
+        [
+          447,
+          486
+        ]
+      ],
+      "semantic_summary_zh": "不导入训练/执行/评分模块的记录审计：核held seal文件字节身份，逐行类型/operation/源列表/value digest/资源字段，重新计算success；按固定seed×domain×arm计划及每case完整held集合核覆盖，主臂与exact-same-router精确配对，分语言joint gate及明确描述性的Wilson/family bootstrap。",
+      "key_ranges": [
+        [
+          1,
+          61
+        ],
+        [
+          64,
+          136
+        ],
+        [
+          139,
+          309
+        ],
+        [
+          311,
+          445
+        ],
+        [
+          446,
+          482
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是memory language实验的独立记录比较/账目消费者；明示金值及provenance由sealed grader提供，并未独立重建source truth，不能认证进程历史/全部I/O或总体泛化；main要求完整plan。",
+      "limitations": [
+        "486行完整静态读；没有import/统计计算/随机抽样执行；audit_passed与primary_joint_gate是不同字段，不以其中一个替代全部证据。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/audit_transport.py",
+      "bytes": 2525,
+      "sha256": "e282601fe97681d92a3a5f1140573089af712f249468cbe042f896d920b993a2",
+      "git_blob": "7127a1f5af1f57d14f971c349a5f2edd116939e7",
+      "lines": 69,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "semantic_summary_zh": "对可选transport记录核整数非负、RPC attempts=read+validation、字节请求+响应守恒、hop与节点校验界限，accepted要求全部participant最终validate；可选amortized routing cost用原tolerance核相加。",
+      "key_ranges": [
+        [
+          5,
+          12
+        ],
+        [
+          15,
+          51
+        ],
+        [
+          52,
+          69
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "用于audit_results的记录账目核验，不是网络/实际OS计量。缺transport时返回None，调用者聚合明确None，不能据此声称所有运行均完成传输明细认证。",
+      "limitations": [
+        "69行完整静态读；无RPC/进程/计量执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/auditors/audit_source_truth.py",
+      "bytes": 17805,
+      "sha256": "e232afb19cdfb15e274af2e0423e250cdbfe372d63c37d4920941e42c8188bcd",
+      "git_blob": "e0cfe88aab496fa03d2377b71cd7d23bf9f9322a",
+      "lines": 466,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r019",
+        "b54r020",
+        "b54r021",
+        "b54r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          295
+        ],
+        [
+          296,
+          421
+        ],
+        [
+          422,
+          466
+        ]
+      ],
+      "semantic_summary_zh": "先要求完成标记/原freeze/plan/记录/COSTS/held字节身份，再readonly immutable SQLite读取source并独立核payload/metadata/frontier、cut、撤销与时序选源；自行重建6操作与procedure语义，逐请求核gold/source、exact reader、失败无partial残留以及固定case/arm和成本汇总。",
+      "key_ranges": [
+        [
+          55,
+          144
+        ],
+        [
+          147,
+          196
+        ],
+        [
+          199,
+          252
+        ],
+        [
+          259,
+          399
+        ],
+        [
+          400,
+          430
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "补充audit_results的source-truth重算，但作者也是runner/transport作者，明示不是第三方实现审计；只核冻结合成实验真值与记录账目，不重算neural predictions，不认证历史时钟/OS流量。",
+      "limitations": [
+        "466行完整静态读；无SQLite打开/源重算/权限更改；source versions/撤销不可回落的边界保持。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/auditors/verify_structure.py",
+      "bytes": 18689,
+      "sha256": "c3be0ea7d91510869fcb7b819a921ac0a09921d9a646e99bb3a094952176c4a4",
+      "git_blob": "036e3e7d7fecef67a3156addfa752b05a4c26bf3",
+      "lines": 367,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r023",
+        "b54r024",
+        "b54r025",
+        "b54r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          138,
+          222
+        ],
+        [
+          223,
+          321
+        ],
+        [
+          322,
+          367
+        ]
+      ],
+      "semantic_summary_zh": "后验只读验证两个已冻结同参数上限结构臂：绑定原reader代码/manifest/对象、从source ledger和原分割规则重建frontier及测试集；禁止fit/calibration而计数额外model reads，核参数与全部formal输入postimage不变，独立重建search/upfront/work代理与条件净收益。",
+      "key_ranges": [
+        [
+          1,
+          5
+        ],
+        [
+          38,
+          121
+        ],
+        [
+          125,
+          202
+        ],
+        [
+          203,
+          305
+        ],
+        [
+          306,
+          367
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "它确实会从冻结CellEnsemble参数产生新预测，但明确是post_hoc_additional_inference而非原始raw记录；无训练/选择/held-language访问，费用是原scenario代理不是美元/FLOPs，不应混到当前多模态NDU实跑。",
+      "limitations": [
+        "367行完整静态读；没有导入模型/monkeypatch或执行预测；source_frontier撤销后再write的泛化语义需原维护producer佐证，当前不报已确认新缺陷。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/held/author_corpus.py",
+      "bytes": 27871,
+      "sha256": "cfb2b42e5a79e8a3090b921904e3c7522a6c7a9de49d76f88c3bf091a8ac8920",
+      "git_blob": "ee835f57125e27126d12d581444a48cb2022cd17",
+      "lines": 498,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r027",
+        "b54r028",
+        "b54r029",
+        "b54r030",
+        "b54r031",
+        "b54r032"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ],
+        [
+          93,
+          194
+        ],
+        [
+          195,
+          260
+        ],
+        [
+          261,
+          364
+        ],
+        [
+          365,
+          479
+        ],
+        [
+          480,
+          498
+        ]
+      ],
+      "semantic_summary_zh": "单独assistant作者的固定英中语言模板：6已支持操作各语言16句，12类unsupported各语言4句；显式family共享跨语言/相关措辞，build核身份与归一化措辞唯一后写queries。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ],
+        [
+          13,
+          273
+        ],
+        [
+          276,
+          445
+        ],
+        [
+          448,
+          498
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是memory单次typed操作理解的合成held集，multiple_outputs/预测/新procedure/不具备的不确定性均明确unsupported；不是原始人类样本，也不能用多seed/entity/domain放大语言样本或当全模态输出组合质量。",
+      "limitations": [
+        "498行完整静态读；全部模板只作为源码数据读取，未执行其请求或生成新语料。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/native/bridge.rs",
+      "bytes": 6161,
+      "sha256": "464574301b7564acc5218a7b84f9e371dee25f8c892d650ba337d477966a7d97",
+      "git_blob": "b6ed97dbb8534eddd541d431d52832988c904ca3",
+      "lines": 160,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r033",
+        "b54r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          148,
+          160
+        ]
+      ],
+      "semantic_summary_zh": "实际Rust leaf caller从bounded JSON解canonical request/readout与owner fixture；MemorySourceVerifier核snapshot/source所属scope/entity/cut/撤销，真实revalidate后将完整readout的内容摘要作为UntrustedEvidence交context compiler，并核无trusted instruction、无authority、无omit。",
+      "key_ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          25,
+          71
+        ],
+        [
+          73,
+          112
+        ],
+        [
+          113,
+          160
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证明有canonical memory→source revalidator→context compiler的真实可编译消费接口，但owner只是静态本地fixture，传入compiler的是digest而非新数值weights；源码明确不等于持续撤销服务或完整产品集成。",
+      "limitations": [
+        "160行完整静态读；无编译/fixture运行；token_count为bytes上界而非provider tokenizer收据。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/native/qualify.py",
+      "bytes": 11089,
+      "sha256": "e1ee2e14944a75f9b97a76b89a1723e9493395fa94cf8f8f5b99577783d1be67",
+      "git_blob": "ba8be226140bdd57b955cae4088d869e168efb23",
+      "lines": 252,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r035",
+        "b54r036",
+        "b54r037"
+      ],
+      "read_ranges": [
+        [
+          1,
+          129
+        ],
+        [
+          130,
+          249
+        ],
+        [
+          250,
+          252
+        ]
+      ],
+      "semantic_summary_zh": "复制6个原Rust crate到声明leaf workspace及bridge，保留源码摘要，只移除未测试contracts的dev-dependencies；复制原nextest/cargo配置后仅移除leaf不存在package的overrides。metadata生成leaf lock后核全部外部依赖为原锁子集，再原just test(lib指定3crate)/buildbridge/可选fixture，fix-only另记源码变化。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          42,
+          136
+        ],
+        [
+          138,
+          201
+        ],
+        [
+          203,
+          242
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是受限leaf图的真实编译/测试入口而非完整产品门；static owner fixture桥不替代生产授权/持续撤销。95–113明确nextest absent-package过滤准入，已用于纠正F52 standalone gate静态合同，不运行本脚本或修改原锁。",
+      "limitations": [
+        "252行完整静态读；0 metadata/Cargo/just/fixture执行；直接源码hash不自动证明leaf依赖图等于完整生产构建。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/run_extensions.py",
+      "bytes": 4122,
+      "sha256": "789aa266bf4b4bb5bc4c69b7329358930ceda5422b410a193c5cea3a198bc950",
+      "git_blob": "5bb167a3bc474bb598b7f08d83b62dbf1fca6c9e",
+      "lines": 94,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r038"
+      ],
+      "read_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "semantic_summary_zh": "按固定配置全部seed依次运行learning/transfer/lifecycle，启动前逐源比对当前Git HEAD字节，记录source/plan身份、每case异常与FAILURE、进度、CPU/wall/retained bytes。RSS明确为Linux进程高水位，不是并发aggregate或steady model memory。",
+      "key_ranges": [
+        [
+          19,
+          41
+        ],
+        [
+          42,
+          71
+        ],
+        [
+          72,
+          94
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际调用三个study的runner存在；这是独立memory实验扩展，是否完成/有效须读真实case receipts，不能把函数存在或all_completed字段当当前模型训练通过。",
+      "limitations": [
+        "94行完整静态读；未Git-show本地、import/study运行或抽seed；configuration有效性仍依赖既有封存protocol/上层准入。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_audit.py",
+      "bytes": 8151,
+      "sha256": "4b5f616cfe5977bc4350ea665d7d1bf99a382ecfb42477c7b3f0c7db8bbf8801",
+      "git_blob": "a0bc62fce9b187cd270a115cc45d1db09edd4a37",
+      "lines": 193,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r039",
+        "b54r040"
+      ],
+      "read_ranges": [
+        [
+          1,
+          133
+        ],
+        [
+          134,
+          193
+        ]
+      ],
+      "semantic_summary_zh": "audit_results的普通记录一致性回归：完整成对证据/真实质量失败分离、资源守恒、provenance/gold/control绑定、漏行重复、语言单位不随seed复制膨胀、router OOD错误不被下游拒答掩盖、固定plan漏case及raw value对应。",
+      "key_ranges": [
+        [
+          16,
+          70
+        ],
+        [
+          73,
+          113
+        ],
+        [
+          115,
+          189
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "明确audit_passed只说明证据自洽，真实错误预测可使primary_joint_gate失败而审计通过；这些是源码中的测试合同，不是已运行质量结果。",
+      "limitations": [
+        "193行完整静态读；不导入审计器、不执行既有反例或生成新数据。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_cells.py",
+      "bytes": 7743,
+      "sha256": "d859f8d4ba9d7c60b2947925db8a5731eb826cac3f94f1a4cc1b0becb01caaf4",
+      "git_blob": "c94f7eea829479635be25800f79bf8445181d79e",
+      "lines": 135,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r041",
+        "b54r042"
+      ],
+      "read_ranges": [
+        [
+          1,
+          95
+        ],
+        [
+          96,
+          135
+        ]
+      ],
+      "semantic_summary_zh": "要求实际AssociativeCell fit降低CE、完整reload读一致、权重改变影响预测、未知written-support拒答；维护测试核correction/replay/clean rebuild删除与继承lineage，最新源被撤销的key不能再write而需new scoped identity；另核固定catalog/初始参数对照、不可行calibration拒答、typed artifact及有限procedure interpreter。",
+      "key_ranges": [
+        [
+          14,
+          56
+        ],
+        [
+          57,
+          101
+        ],
+        [
+          103,
+          131
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "给memory cell的数值训练→序列化→读出及权重因果依赖设正常验证门，并非仅有协议类型；但这些135行测试未在本批执行，也不是当前四输出共享网络或全局NDU梯度合同。",
+      "limitations": [
+        "135行完整静态读；P54-01的永久tombstone方向已有现成test意图，继续只核producer契约，不当已确认bug。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_contracts.py",
+      "bytes": 3363,
+      "sha256": "c8670a77ca77b7ade84560b3b9ce7ffa660c72fffe30f49fa58aab02a3468768",
+      "git_blob": "acddaa49a3ce85da9099839027b5515882770b12",
+      "lines": 99,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "semantic_summary_zh": "请求/读出规范测试固定编码字节、整数边界、来源类别、值与证据依赖；失败读出必须只带有界拒绝原因，不能保留成功值或来源声明。",
+      "key_ranges": [
+        "1–99"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "它约束 memory-cell 消息的类型和来源边界，不是多模态数值模型训练、真实数据有效性或全局 NDU 质量证明。",
+      "limitations": [
+        "仅静态完整审阅；本批未运行这些测试。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_evolution.py",
+      "bytes": 7802,
+      "sha256": "e75182baa3384e4901bf6c7f648f0ce398dc8e0bc14114850f83f7dc9cd1ad61",
+      "git_blob": "5209e767f1189fc55682226f8554432696118972",
+      "lines": 152,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r044",
+        "b54r045"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ],
+        [
+          117,
+          152
+        ]
+      ],
+      "semantic_summary_zh": "回归覆盖实际 parent cell 的 split/merge/keep/refit 搜索、独立 selection/retention/test、参数容量和搜索成本、预算拒绝保留负候选、sleep/reload、模型类型库存及完整学习研究产物。",
+      "key_ranges": [
+        "1–152"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在 bounded memory-cell 学习及结构候选评价闭环；没有将其声明成通用记忆或当前四模态 NDU 联合训练。",
+      "limitations": [
+        "本批没有执行 run_learning_study 或这些测试，不把测试设计当结果。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_language_runner.py",
+      "bytes": 8222,
+      "sha256": "4987269c8d490ce3bd3c8b7c6548fc7369ca4a51dd20caa17eb73fd3dbda1c7a",
+      "git_blob": "39d71bbcfe3fea6e390c7648dd06c0fbaea86962",
+      "lines": 212,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r046",
+        "b54r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          141
+        ],
+        [
+          142,
+          212
+        ]
+      ],
+      "semantic_summary_zh": "测试先准入冻结完整文件集，再打开 held；用小自建 fixture 验证请求不携带 grader target、原始评分重算，以及 exact 与 parameter 分别部署到六个进程并完整计入最后来源验证 RPC。",
+      "key_ranges": [
+        "1–212"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "说明该 memory 研究有真实参数训练/精确数据库两路消费者，明确区别参数对象与来源查询，并不能外推当前全模态模型质量或产品已接通。",
+      "limitations": [
+        "全部仅审测试源码；本批没有 Git fixture、训练或子进程执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_lifecycle.py",
+      "bytes": 3000,
+      "sha256": "d433028e5a302bea40185e3a2f762d37a5cd6007e7aa21780675f4110b76af80",
+      "git_blob": "3ea47b8f0d21621c438627556cfd9f7d8b1f86ec",
+      "lines": 59,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r048"
+      ],
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "semantic_summary_zh": "生命周期测试要求已启动节点的重启恢复、版本隔离、更新后值变化、完整 bundle 拷贝与 inode 独立、四次实际 cell fit 和 RPC 字节账完整。",
+      "key_ranges": [
+        "1–59"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "测试明确保留未被 owner 观察到的 writer 更新可能暂时服务旧值的现实边界；独立副本和 release 切换不等于持续来源撤销已自动传播。",
+      "limitations": [
+        "这里只静态审阅；没有执行进程终止、迁移、训练或恢复场景。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_memory_cli.py",
+      "bytes": 4793,
+      "sha256": "68a651e2842582271d203af6e99e94db5a19c4c99f0d68fc443acae64999163e",
+      "git_blob": "ef38dea960f9650b7141aeb6d7b0d1e6bd435b35",
+      "lines": 98,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r049"
+      ],
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "semantic_summary_zh": "通过 CLI write/train/read/inspect/revoke 的正常参数记忆流程验证新 nonce 写入、代数结果、generation、来源和源撤销后失效；router_loader 明确注入接口 stub。",
+      "key_ranges": [
+        "1–98"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是实际 memory 参数训练/读取接口的回归设计，但明确没有在该用例中验证真实自然语言 encoder 或 learned router 的准确率；nonce 和日期规范化避免实体字面成为路由答案输入。",
+      "limitations": [
+        "未执行 CLI、训练或随机 nonce 生成；接口 stub 不能算端到端自然语言能力。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_router.py",
+      "bytes": 3759,
+      "sha256": "e7fc0684f6bec9164837994a3f6633546a297ef8f29188ab33c9fb7673c398a4",
+      "git_blob": "abe85689ffbc0e1be0e3d610ffbb9cc344e16734",
+      "lines": 88,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "semantic_summary_zh": "检查 lexical router 真实拟合/selection 校准、正常保存加载预测一致、互斥训练/selection 语料、实体日期规范化，以及 loader 对文件、接受策略和 encoder 身份不一致的拒绝。",
+      "key_ranges": [
+        "1–88"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在 fitted router 数值对象和加载者；semantic 路径用固定生成的 dense fixture，只验证 encoder 身份协议，不证明现场 encoder 前向或新 held 泛化。",
+      "limitations": [
+        "普通功能/完整性边界静态审阅，未执行测试或构造故障。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_runtime.py",
+      "bytes": 6929,
+      "sha256": "9a5de4e0047f44037aad1b3dd507c7d480b7631de84bf073bbbee1486c0b37be",
+      "git_blob": "1c8527a7a322031e44eb1cdf97ef06b8b2cd8015",
+      "lines": 142,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r051",
+        "b54r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          142
+        ]
+      ],
+      "semantic_summary_zh": "对已写入研究 SQLite 进行真实 train_snapshot，验证六类操作/三个 cell、来源 epoch 失效后重训与缓存界、整个参数 lineage 的撤销、发布 CAS、失败前无 mutation 及类型检查。",
+      "key_ranges": [
+        "1–142"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此处连接新源数据→参数对象→ArtifactOwner 发布→MemoryRuntime 按来源读出，并明确 revoked training ancestry 会使全 bundle stale；与当前 joint-four-output Python NDU 仍是不同模型和消费路径。",
+      "limitations": [
+        "只审正常功能和既有防御性回归源码；未执行训练、SQLite 修改或 fault flags。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_transfer.py",
+      "bytes": 7112,
+      "sha256": "60607e71443e080588f077bf6a01a28a1550416b80adf328a99b55c1d939e869",
+      "git_blob": "92d012d529e89ae29c6578f07b1273c6f9429ba2",
+      "lines": 135,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r053",
+        "b54r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          107
+        ],
+        [
+          108,
+          135
+        ]
+      ],
+      "semantic_summary_zh": "TypedTaskCompiler 对组合图做类型/去重/节点预算；TaskExpert 的 fit→序列化→reload→execute 通过参数读 semantic/procedure，事件从源查询，预算和来源撤销使图拒绝；feedback router 冻结后路由新组合且权重确实影响 choose。",
+      "key_ranges": [
+        "1–135"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证明设计中有 feedback→可训练路由权重→组合任务执行消费者，明确不支持新增自然语言 intent，不把已有有限算子组合迁移当全模态开放生成或全局 NDU。",
+      "limitations": [
+        "本批未执行训练、回归或来源异常构造。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/tools/evidence_archive.py",
+      "bytes": 6923,
+      "sha256": "d8994c4b5307ade0ff5b394696f7dd91cb53d3f0cb2f39b6405e5386ebd08991",
+      "git_blob": "039bdbe13448c793ce990447d06975076d551066",
+      "lines": 163,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r055",
+        "b54r056"
+      ],
+      "read_ranges": [
+        [
+          1,
+          129
+        ],
+        [
+          130,
+          163
+        ]
+      ],
+      "semantic_summary_zh": "按固定文件清单将 retained evidence 打为确定性 tar.xz，分 500000 字节 transport parts；恢复逐 part、整包、成员长度/字节身份及精确集合核对，并拒绝非普通文件和重复路径。",
+      "key_ranges": [
+        "1–163"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只归档已有研究证据，明确 encoder 权重单独下载和历史缺失产物仍缺失，归档本身不证明科学执行或参数消费成功。",
+      "limitations": [
+        "普通文件完整性/互操作性静态审阅；未打包或解压，也未研究散列算法。",
+        "错误退出可能留下已创建恢复目录，需要调用方按原失败状态保留，不视为成功。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/memory-cell-v6/v6/__init__.py",
+      "bytes": 84,
+      "sha256": "e48c0b6136220a43e666e0616e415b365f4041f4ce1211846d9a144d7073bfed",
+      "git_blob": "ae85bb2330104a0ace3d9e3910f947814fc1038b",
+      "lines": 1,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "semantic_summary_zh": "包说明明确 typed memory-cell research implementation，production activation separate。",
+      "key_ranges": [
+        "1"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "不能因为有 Python 包或导入路径而声称已部署到产品 neuron/cell owner。",
+      "limitations": [
+        "文档字符串唯一一行完整阅读；没有 import。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/hepta-algorithm-docs.py",
+      "bytes": 50549,
+      "sha256": "d00e1e82699d0291f0734dd1194513b632560bd8ba39e6ad6c1c9e3cf40ad571",
+      "git_blob": "e607f2229ce7e29f3d749621b14cd2fd795c534b",
+      "lines": 1377,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r058",
+        "b54r059",
+        "b54r060",
+        "b54r061",
+        "b54r062",
+        "b54r063",
+        "b54r064",
+        "b54r065",
+        "b54r066",
+        "b54r067"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          320
+        ],
+        [
+          321,
+          458
+        ],
+        [
+          459,
+          592
+        ],
+        [
+          593,
+          729
+        ],
+        [
+          730,
+          880
+        ],
+        [
+          881,
+          1008
+        ],
+        [
+          1009,
+          1154
+        ],
+        [
+          1155,
+          1314
+        ],
+        [
+          1315,
+          1377
+        ]
+      ],
+      "semantic_summary_zh": "closed-world 算法文档/论文元数据 verifier：精确四篇 publisher abstract/extended abstract 身份、句定位与 nonclaim 边界；注册规格/协议/数据 owner/DAG/固定状态；专用与全局 workflow 调用及绑定 committed bytes 的 receipt。",
+      "key_ranges": [
+        "1–291",
+        "342–395",
+        "416–791",
+        "813–1095",
+        "1097–1377"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "明确 abstract statement 不支持 theorem/equation、Hepta 工程扩展不归论文、所有 authority=false，固定 claim ladders 仍 L0/D0/N0/SI0。此脚本不运行 encoder、数值 forward、NDU 或训练，不可把文档 closed 状态作为产品能力闭合。",
+      "limitations": [
+        "本批不执行 verifier/self-test/Git shell；只检查固定源码。",
+        "此文件检查注册的 source locks 和固定摘要身份，不代表本批重新获取论文正文或证明其定理。",
+        "全局 verifier 文件被读取；实际调用关系需以该消费者本身及相应 workflow 全文证据为准。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_agentd_ci.py",
+      "bytes": 8599,
+      "sha256": "50c789b2ee49ff8c9322cd954d32119cb73334320457db220fa0383367d458d6",
+      "git_blob": "7252bfbb5a5d0df8813d24e1d14253545c61e683",
+      "lines": 206,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r068",
+        "b54r069"
+      ],
+      "read_ranges": [
+        [
+          1,
+          143
+        ],
+        [
+          144,
+          206
+        ]
+      ],
+      "semantic_summary_zh": "静态 workflow 图回归加 shared terminal checker 子 Python 设计：完整 lane 集、每个非成功态阻断、显式 skipped 例外、source/merge 和 Linux/macOS、固定树与 native planner 共享、原行为测试和只读权限。",
+      "key_ranges": [
+        "1–206"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "检查 CI owner 的完整依赖与正常结果承接，避免把 workflow 文本或 checker 测试当 Rust process qualification 已执行；非数值模型消费者。",
+      "limitations": [
+        "本批 0 子进程/项目测试；源码 docstring 明确 wiring check 不等于 GitHub run。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_algorithm_workflow.py",
+      "bytes": 2522,
+      "sha256": "5d1692818c8c95f62221186749b3256dca02e9ea71b1066f65c8ff39a97a4460",
+      "git_blob": "5ce3d29f8bcf9760a23c2ffbf72e311ee55ba5c6",
+      "lines": 70,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "semantic_summary_zh": "回归固定 owner workflow 的 self-test/verify-sources/verify/status 与 global sources/status，禁止把注释或 verify-sources 替代独立 verify，同时允许去除重复 global self-test。",
+      "key_ranges": [
+        "1–70"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是 CI 调用责任的窄语义测试，不证明算法实现或执行结果；与源文件里的 documentation-only 状态一致。",
+      "limitations": [
+        "没有 runpy/import 或测试执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_ci_module_inputs.py",
+      "bytes": 6443,
+      "sha256": "8e36660b4f454965729cebd4c0e29d04d2f9239ac47e1087372668acf4f66185",
+      "git_blob": "38576e467f4f6a7e5822e05bd59779e8377a1989",
+      "lines": 174,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r071",
+        "b54r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          148,
+          174
+        ]
+      ],
+      "semantic_summary_zh": "用真实 Git fixture 设计检测被 #[path] 当作模块的 .md、递归 path/include 输入、raw string、外置 outlined 子模块、cfg_attr/inline 不确定性、旧图删除边和循环有界；无关说明文档保持轻量。",
+      "key_ranges": [
+        "1–174"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建依赖发现把内容消费关系优先于扩展名，保证数值/运行模块嵌入资料变化会选择 consumer 及反向依赖，而不执行候选 build script。",
+      "limitations": [
+        "本批仅静态读测试，0 Git fixture/编译/项目执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_ci_nested_inputs.py",
+      "bytes": 6675,
+      "sha256": "d253a7f4a0273e5b9b8e97b3f1218b15c95ba12287cbbca6858310ce29935cee",
+      "git_blob": "c392ae69906b135e7e62750e87ff26e21faf4bda",
+      "lines": 164,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r073",
+        "b54r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          134
+        ],
+        [
+          135,
+          164
+        ]
+      ],
+      "semantic_summary_zh": "固定 Git 树回归覆盖 include! 的非 .rs 源片段传递到 include_str 输入、computed/missing 片段的 opaque consumer、旧图删除边、递归循环终止，以及 include_bytes 只作数据不再解析。",
+      "key_ranges": [
+        "1–164"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "训练/模型/协议等被嵌入的外部数据须保留真实 Rust consumer 和反向依赖，纯 prose 不自动触发全部工作区。",
+      "limitations": [
+        "测试源码完整阅读；不解析 AST/执行 Cargo/Git fixture。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_ci_opaque_inputs.py",
+      "bytes": 10540,
+      "sha256": "6adad444f274c8ed8cef78501056d801584c9a73f31cfad59a2a0f1ed9e86fcc",
+      "git_blob": "da70be0adb7ec5c0d650eba42b3c0958492a2013",
+      "lines": 268,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r075",
+        "b54r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ],
+        [
+          147,
+          268
+        ]
+      ],
+      "semantic_summary_zh": "不透明 include/build.rs 输入变化须带上 reader 与普通/一层 dev 反向消费者，旧新图均保留；删除包不作新 cargo target，未知文件 full fallback；workflow 轻量套件全部运行并汇总失败，不因早期失败漏后续。",
+      "key_ranges": [
+        "1–268"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "保证真实数据输入和构建脚本依赖不会因文件位于别的包而漏测，依赖发现仍无 Cargo/build 脚本执行，不能把 selector pass 当产品功能 pass。",
+      "limitations": [
+        "本批没有执行 shell stub、Git fixture、Rust 或 Python 测试。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_ci_owner_transitions.py",
+      "bytes": 8473,
+      "sha256": "9c5738dedbc1a152bd82f141aa1a67d9d1aba416e461e462b06a4a26f8ea817f",
+      "git_blob": "a8d50bd26134dad020da23a7f0fe850cc69c949d",
+      "lines": 228,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r077",
+        "b54r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          143
+        ],
+        [
+          144,
+          228
+        ]
+      ],
+      "semantic_summary_zh": "包 split/merge/嵌套边界移动按 before/after owner 并集保留旧反向依赖，dev-only 不继续扩到生产下游；目录前缀不是 ownership；真实 Git glob 包增删和同树空 diff 回归。",
+      "key_ranges": [
+        "1–228"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "控制依赖选择而非部署 owner：源码从旧包迁入新包不能让旧消费者测试消失，正式 target 只在 after 图仍存在的包中选择。",
+      "limitations": [
+        "仅静态审阅，不变动任何 Cargo 包、Git tree 或 ref。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_ci_scope_roots.py",
+      "bytes": 6175,
+      "sha256": "5d6d8e67f0cb19ea89afcd89c141a4f05adc3059c9a973114c58cc1cf0ad8de9",
+      "git_blob": "77602181c04605ccb59d2c85bbeb6c3bc9ba0b70",
+      "lines": 148,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r079",
+        "b54r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          131
+        ],
+        [
+          132,
+          148
+        ]
+      ],
+      "semantic_summary_zh": "scope CLI 的真实 Git fixture 以实际 Cargo owner root 决定 native/lifecycle/learning 等标签，不以包名猜 scope；嵌入 JSON、computed include、旧边和不可用 base 图保持应有测试范围，纯文档/政策测试仍 derived。",
+      "key_ranges": [
+        "1–148"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "保证消费者变化选择对应原生测试，未知 base 不授权跳过；测试计划正确性不代表当前模型部署。",
+      "limitations": [
+        "没有运行 selector CLI、resolver、编译器或 fixture。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_implementation_source_identity.py",
+      "bytes": 15167,
+      "sha256": "6f2ac5c0e5df266f10c82699fcbfb73cc35a6fcba036cd9e7c46059f2cff009a",
+      "git_blob": "f4b864bf7ee575bb8027d30543a768deb59376f6",
+      "lines": 362,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r081",
+        "b54r082",
+        "b54r083"
+      ],
+      "read_ranges": [
+        [
+          1,
+          143
+        ],
+        [
+          144,
+          262
+        ],
+        [
+          263,
+          362
+        ]
+      ],
+      "semantic_summary_zh": "implementation map 回归按 candidate 或祖先 exact observation 绑定 source/dependency 字节，保留文档-only 后继、development 导航与 qualification 严格证据的区别；检查非空完整根、源对象集合、dirty/staged/untracked、非 canonical 路径和声明类型。",
+      "key_ranges": [
+        "1–362"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "development 导航允许正常源码变更但不续期历史 evidence/productionImplementationProved；与本审计 fixed coverage 不自动迁移到 live main 的边界相同。",
+      "limitations": [
+        "全部是只读静态审阅，0 disposable repo 或测试执行；不把 implementation map 的存在当数值消费者已运行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_native_feedback.py",
+      "bytes": 26767,
+      "sha256": "47b24db8df7e64d82961d62a2d16d9dd97e5d9e1f43f10e7735fc5b0d2d284ee",
+      "git_blob": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+      "lines": 662,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r084",
+        "b54r085",
+        "b54r086",
+        "b54r087",
+        "b54r088"
+      ],
+      "read_ranges": [
+        [
+          1,
+          136
+        ],
+        [
+          137,
+          259
+        ],
+        [
+          260,
+          404
+        ],
+        [
+          405,
+          543
+        ],
+        [
+          544,
+          662
+        ]
+      ],
+      "semantic_summary_zh": "真实 workflow shell/执行记录 owner 的回归使用 Cargo/just/Node stand-in，验证候选 tree+双父、原日志上传、原生测试早于文档门、setup prerequisite、独立 Clippy/UI 与失败记录、不抑制原退出码、受影响包/全 workspace/同树空 diff。",
+      "key_ranges": [
+        "1–662"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "该测试显式只证明参数/退出码与证据接线，不能把模拟 native 成功算真实编译、产品生命周期或独立 qualification。它要求 actual tests 仍走 just test；V8/native prerequisites 有独立前置。",
+      "limitations": [
+        "本批没有 shell、Git synthetic tree、Cargo、just 或 Node 执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_readiness_semantics.py",
+      "bytes": 6906,
+      "sha256": "a17d479b4b87c19e6c5c6ace73fd8e820d417b2ce94940ea53991c4f59b34faa",
+      "git_blob": "5eb3027a05c127a2195f72c4f0b8249f477ca494",
+      "lines": 168,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r089",
+        "b54r090"
+      ],
+      "read_ranges": [
+        [
+          1,
+          136
+        ],
+        [
+          137,
+          168
+        ]
+      ],
+      "semantic_summary_zh": "readiness 文档测试接受精简文字、明确 TODO 及对象键重排，但仍要求真实协议/gap/必要章节、非空 guide、严格 boolean false authority 和 schema 完整键；重复 JSON 键拒绝。",
+      "key_ranges": [
+        "1–168"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "保证 readiness 看语义与未决状态而非文档字数；TODO 不自动变 closure，文档满足格式不算运行/学习证据。",
+      "limitations": [
+        "0 verifier import/测试执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_rust_ci_feedback.py",
+      "bytes": 11678,
+      "sha256": "9d4b942f7cef13eb6f52bbca41e822b896afc9370fb706ca86c89a882e5f018a",
+      "git_blob": "cc73d678ae0e785886a7fbb5fcfff677e5ca75fd",
+      "lines": 318,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r091",
+        "b54r092",
+        "b54r093"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          291
+        ],
+        [
+          292,
+          318
+        ]
+      ],
+      "semantic_summary_zh": "fast Rust CI shell 回归以真实 Git fixture 验证空 diff 与未解析 base/head 的区别、literal/newline/deleted 路径、共享构建输入、manual 全门、所有必要 result 状态；benchmark 单独调度但仍阻断总门。",
+      "key_ranges": [
+        "1–318"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "选择失败/未知 flags 不能伪装无变化；诊断型 lint 的非阻断边界和必要 native gate 分开；只证明 shell selection/exit 合同。",
+      "limitations": [
+        "没有 Cargo/GitHub/API/凭据/外部效果测试执行，本批也未执行 fixture shell。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/test_hepta_source_observation.py",
+      "bytes": 8790,
+      "sha256": "7aad005973592f74ab12773e7c730a3515525e7d303e2e9d013d357bb280a257",
+      "git_blob": "f240a86bf7394b5b81f3190a6608c550031a8523",
+      "lines": 237,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r094",
+        "b54r095"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ],
+        [
+          147,
+          237
+        ]
+      ],
+      "semantic_summary_zh": "源码 observation 在精确祖先+根路径字节不变时允许无关后继，拒绝 owner/依赖漂移、脏/未跟踪来源、符号链接、非 canonical 路径、错误 tree/非祖先；不同合法模块锚点可并存，shared legacy 锚点不能续证变化源码。",
+      "key_ranges": [
+        "1–237"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "强化 source-map 当前视图与历史证据的分离；测试只校身份/路径合约，不执行模型或证明 production implementation。",
+      "limitations": [
+        "没有临时 Git histories、map verifier 或任何攻击流程执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_candidate.py",
+      "bytes": 4700,
+      "sha256": "61dc6900ef194668f874e99fb90b2df9639ef426e420fbcc3b000e17608ee9c5",
+      "git_blob": "56854f41a4f79f8107164a20f692b80ec70e209e",
+      "lines": 125,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r096"
+      ],
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "semantic_summary_zh": "candidate plan 以 literal commit、checkout、lane、双父顺序及 exact tree 比较决定 source always native、同树 merge 需 source success 才复用、不同树 merge 必须真实测试。",
+      "key_ranges": [
+        "1–125"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "复用条件是 tree 字节一致并保留来源成功依赖，不能仅编译或以不同 commit 标签冒充已测候选；这仍是计划器回归源码。",
+      "limitations": [
+        "0 Git fixture/树/ref/项目执行。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_dependencies.py",
+      "bytes": 36383,
+      "sha256": "cdb5725cd684f86af3f1ab524825dff63b2b6291699ddf7578ec785b8bbf6e08",
+      "git_blob": "58539c3879f48fe9e4d428a7212868b9e2a66cac",
+      "lines": 893,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r097",
+        "b54r098",
+        "b54r099",
+        "b54r100",
+        "b54r101",
+        "b54r102",
+        "b54r103"
+      ],
+      "read_ranges": [
+        [
+          1,
+          152
+        ],
+        [
+          153,
+          276
+        ],
+        [
+          277,
+          409
+        ],
+        [
+          410,
+          541
+        ],
+        [
+          542,
+          676
+        ],
+        [
+          677,
+          800
+        ],
+        [
+          801,
+          893
+        ]
+      ],
+      "semantic_summary_zh": "893 行回归覆盖 exact-revision Cargo 普通/build/dev 反向依赖、移除/重命名、外部和 opaque 输入、分片完整集合、runtime binary 的 owner/source/non-test executable 绑定、原 just test 环境、失败前不派测试及有界批量 Git 读取。",
+      "key_ranges": [
+        "1–893"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "runtime prerequisites 确实被设计为先构建 CLI/code-mode/RMCP 四个 fixture 目标并将精确产物注入消费者；这里 Cargo 编译输出由测试替身生成，不能认作原生二进制运行成功。测试选择不扩大成所有依赖包本身的测试，full workspace 只在第 0 shard 原样运行。",
+      "limitations": [
+        "0 Git fixture/Cargo/测试/AST；源码中 137 包和 192 inputs 是测试菜单，不是当前全仓已测试数量。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_scope.py",
+      "bytes": 12319,
+      "sha256": "0ed8bb3af363dbecafb10c9bda5b0b1d314dac6c4608c71f0e9a477fbf72018e",
+      "git_blob": "c19e9798358a6c7ecb603d6a341ebadd7bf358ba",
+      "lines": 299,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r104",
+        "b54r105",
+        "b54r106"
+      ],
+      "read_ranges": [
+        [
+          1,
+          128
+        ],
+        [
+          129,
+          259
+        ],
+        [
+          260,
+          299
+        ]
+      ],
+      "semantic_summary_zh": "scope 功能回归覆盖 Windows WAL 真实触发、运行 registry 与纯投影区别、推理/学习/生命周期/效果责任、shared types、完整 integration/Bazel 需求、未知文件 fallback、literal path 和 rename 双端。",
+      "key_ranges": [
+        "1–299"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "具体 runtime 源变更与相应原门相连；小 prose/政策测试不虚构 native 工作，未知输入与无法定位范围保持全覆盖；不是模型训练消费实现。",
+      "limitations": [
+        "0 selector/fixture/Bazel/测试执行；只读源码。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/stem-cell-v1/native_v24_packed_head.rs",
+      "bytes": 19473,
+      "sha256": "04dc1abde76213dce017d46280dfea4d5746fb09f448bea627376c5e59f209fc",
+      "git_blob": "d49f1990eae300b968fc9ac23aeb1e0a8cb9822a",
+      "lines": 548,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r107",
+        "b54r108",
+        "b54r109",
+        "b54r110"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          320
+        ],
+        [
+          321,
+          434
+        ],
+        [
+          435,
+          548
+        ]
+      ],
+      "semantic_summary_zh": "bounded frame 读取四个冻结 mmBERT feature 与两个原 trained V16 heads；每 slot 分配独立 1540 f32 存储并交替复制两组值；全 bank scalar/f64 accumulate 与16-head packed 数值比较，固定 warmup/128round、active32、RSS/日志和 create_new 结果。",
+      "key_ranges": [
+        "1–174",
+        "176–250",
+        "283–424",
+        "444–548"
+      ],
+      "ordinary_gaps_zh": [
+        "active32 的 stride=slots/32 在四种注册 slots 都为偶数，因此选中的32 physical slots 均复制第0组原 head；全 bank 仍包括两组，不影响其逐值比较，但 active32 时间数据不覆盖两种参数值。"
+      ],
+      "product_chain_zh": "确实有真实参数字节→native 数值 forward 的研究探针；源码明示 original_encoder_forward_count=0、future_source_count=0、worker_model_driver_integrated=false、q24 parity=false、DENY_ALL。不能将 slot 数视作独立学习的 skill 数或全模态/NDU 后端。",
+      "limitations": [
+        "0 Rust 编译/benchmark/测试；输入 origin digest 字段在此由上游审计提供，非签名认证。",
+        "只有两个原参数集合且4个旧probe；物理扩容不产生新训练或新泛化证据。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/stem-cell-v1/native_v25_stack_tile.rs",
+      "bytes": 21322,
+      "sha256": "a82d2218758bce866102045d22be4bc87ef0a9141fe7823eb1ffd6ca9fc3a213",
+      "git_blob": "c92f79696b2f07dcb1c34ba8000383a28a555a02",
+      "lines": 585,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r111",
+        "b54r112",
+        "b54r113",
+        "b54r114",
+        "b54r115"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          320
+        ],
+        [
+          321,
+          427
+        ],
+        [
+          428,
+          577
+        ],
+        [
+          578,
+          585
+        ]
+      ],
+      "semantic_summary_zh": "在 V24 同一二原 head/四原 features/slot 菜单上，将每 tile heap Vec 改为固定16×4 f64 栈 scratch 512B，保持每 output 的原维度累加顺序并增加非零值 bitwise 与 scratch 常量回归；输出附硬件 bandwidth=false/production Q24=false。",
+      "key_ranges": [
+        "1–585"
+      ],
+      "ordinary_gaps_zh": [
+        "active32 与 V24 同样只选择偶数物理 slot，故全部来自原 head0；全 bank 仍检查两套值。",
+        "usage/error 字符串仍写 V24，是诊断标签遗留，不影响 frame MAGIC/数值协议；不因此宣称历史产物身份错误。"
+      ],
+      "product_chain_zh": "是已保存 f32 数值权重的 CPU forward/内存分配研究，不含新 encoder 计算、训练、递归 NDU 或 ModelDriver 接线；不能由512B scratch 推出实际cache miss/功耗/SLA改善。",
+      "limitations": [
+        "0 编译/benchmark/执行；性能与数值相等的实际结果需 ROOT 独立原运行证据。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/native_source_bindings.py",
+      "bytes": 4892,
+      "sha256": "018e774e61c220cc031934a394523cdae1c8e5a282da5a302737f82e4900a91e",
+      "git_blob": "6b17c308b8586c2a70b8015253d643760cbae1cd",
+      "lines": 131,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r116"
+      ],
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "semantic_summary_zh": "以同一个实际 HEAD/tree 读取 committed ownership registry，逐 source 路径和 bytes 一致、declared root、普通符号词项集合检查；保留 historicalBlobSha 和当前 blobSha，并最后复核 HEAD 未换。",
+      "key_ranges": [
+        "1–131"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "返回 consumerCallsitesProved=false/productExecutionProved=false；符号名称存在只是结构定位，不能把它作为 encoder/NDU/native consumer 的真实调用证明，编译器和原生测试另行负责 API 有效性。",
+      "limitations": [
+        "本批不运行 tokenizer、Git 子进程或此观察器。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0003_taskflow_kernel.sql",
+      "bytes": 5219,
+      "sha256": "ac421cd5e7761bdc43d2af5ef27199552f245bb80c73462671b0d3b46af6c846",
+      "git_blob": "c973b6ff143240847344f91c277660ad1c21cb47",
+      "lines": 141,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r117"
+      ],
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "semantic_summary_zh": "v3 定义/运行/不可变事件账本：definition version/digest 唯一、run状态/revision、owner epoch/generation/fencing/lease 成组字段、command 幂等键、事件历史只增和元数据版本推进。",
+      "key_ranges": [
+        "1–141"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "原 migration 明确 qualification-only 且没有新增 scheduler/provider authority；现有 scheduler 是 wakeup owner。字段和外键提供持久结构，不会因定义存在而执行任务或学习更新。",
+      "limitations": [
+        "只静态审阅 SQL，不初始化/迁移/修改数据库；跨版本 consumer 已有 F27 发现与修复单独保留，不能把本 schema 计作修复完成。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0004_durable_causal_chain.sql",
+      "bytes": 11215,
+      "sha256": "b645a3aae930ca63e486ab8ecbf8643715d3eaa192c1c7eb0535dd610dfbdf89",
+      "git_blob": "c4fbbbc6f0a042e702b9236349ab26b069f41b13",
+      "lines": 288,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r118",
+        "b54r119",
+        "b54r120"
+      ],
+      "read_ranges": [
+        [
+          1,
+          130
+        ],
+        [
+          131,
+          281
+        ],
+        [
+          282,
+          288
+        ]
+      ],
+      "semantic_summary_zh": "v4 增加 schedule policy、occurrence lifecycle/events 和生产 step outbox；queue admission 仅中间观察，terminal 必须 receipt/time，indeterminate 必须 reconciliation_required。保留已有 qualified outbox，history append-only，canonical views 只投影。",
+      "key_ranges": [
+        "1–288"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "有 durable automation causal chain 存储；SQL 形状不代替 owner 当前判断/provider outcome，未决不能变成功或盲重试。没有 global NDU 或数值 head 字段。",
+      "limitations": [
+        "0 SQLite 迁移或测试；实际消费者与修复需另验。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0005_occurrence_step_attempt.sql",
+      "bytes": 1061,
+      "sha256": "4635a4285628648eb69cb9c87b90fb84514f98c45e48e06b0d14ee28b45ebfc0",
+      "git_blob": "3b2c99c8c0078fffd29e34ef1fed00f4d9620bfe",
+      "lines": 24,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r121"
+      ],
+      "read_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "semantic_summary_zh": "v5 增加 bounded step_attempt，并在 claim_generation 更新时用 trigger 递增；注释限于安全可重试接管，UNKNOWN 隔离。",
+      "key_ranges": [
+        "1–24"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "旧迁移历史；安全 retry 由生命周期 owner 判定。v10 已移除该 trigger，不能把 v5 单独视为现行。",
+      "limitations": [
+        "未执行 SQL；旧迁移不改。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0010_step_attempt_rollover.sql",
+      "bytes": 791,
+      "sha256": "60d6b42730365dab1d4a526de9f289d61a9b677314bca1690e01b5bcf15a2f96",
+      "git_blob": "a95f439be0739526515275ad8eefd7864f47bc4d",
+      "lines": 15,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r122"
+      ],
+      "read_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "semantic_summary_zh": "v10 删除 generation-only trigger；同 generation 新 lease token 的 provider-proven retry 由生命周期事务按 durable history 分配，避免双递增。",
+      "key_ranges": [
+        "1–15"
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "attempt 对应实际 dispatch boundary，不只是 generation 数字；保留 UNKNOWN/fence，与 F27 相关但不重复算新发现。",
+      "limitations": [
+        "未执行迁移或修复。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    }
+  ]
+}

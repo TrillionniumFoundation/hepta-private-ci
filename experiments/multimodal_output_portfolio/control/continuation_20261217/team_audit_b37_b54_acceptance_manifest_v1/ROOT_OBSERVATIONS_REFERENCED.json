@@ -1,0 +1,37 @@
+{
+  "schema": "hepta-team-audit-root-observations-v1",
+  "scope": "Only explicit ROOT observations are referenced. No missing ROOT receipt, semantic reread, per-batch acceptance, or test/science completion is invented.",
+  "facts": [
+    {
+      "kind": "normal_pinned_formal_receipt",
+      "git_blob": "ae801034864bc22fbda509ac240188d6e87338ab",
+      "formal_fixed": 1793,
+      "formal_DD25_snapshot": 1795,
+      "source": "Existing ROOT B36 receipt and coverage objects, normal full-fetched in current recovery."
+    },
+    {
+      "kind": "ROOT_collaboration_report",
+      "batch": 54,
+      "observation": "ROOT stated normal full-fetch of all39 payloads/5,275,759 bytes and full reading of REPORT/GOAL; classification addendum received for R12.",
+      "raw_receipt_not_supplied_here": true,
+      "not_a_claim_ROOT_read_all_source_lines": true
+    },
+    {
+      "kind": "ROOT_collaboration_report",
+      "publication_commit": "5ed606290565c142690d68aa89ddbf152820235d",
+      "observation": "ROOT stated R10 normal CAS publication includes B51 package, agent actual source/gates, and R2 negative/cold evidence.",
+      "not_a_uniform_B37_to_B54_acceptance": true
+    },
+    {
+      "kind": "ROOT_collaboration_report",
+      "created_R11_tree": "919edfeecbc062cde999ec1294a31986c76fd822",
+      "observation": "ROOT reported322-path tree created and being read back before publication; snapshot includes B52/B53. No completed R11 ref update asserted in this checklist."
+    },
+    {
+      "kind": "ROOT_current_instruction",
+      "observation": "ROOT agreed no requirement to reread every source semantically; team full semantic read plus complete range ledger and ROOT identity/set checks may be accepted as team scope.",
+      "formal_counter_not_changed_by_agent": true
+    }
+  ],
+  "not_reconstructed": "No older incomplete ROOT per-batch raw logs or receipts are reconstructed. ROOT may reuse its existing complete observations and only fill missing set/range admission."
+}

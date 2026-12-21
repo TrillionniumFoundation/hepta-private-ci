@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,pathlib,subprocess,shutil,json\nhome=pathlib.Path.home()\nbases=[home/n for n in (\"HeptaRuntimeTasks\",\"repos\",\"Repos\",\"projects\",\"Projects\",\"workspace\",\"workspaces\",\"src\",\"GitHub\",\"github\")]\ncandidates=set()\nfor p in home.iterdir():\n if p.is_dir() and (\"hepta\" in p.name.lower() or \"ndu\" in p.name.lower()):candidates.add(p)\nfor base in bases:\n if not base.is_dir():continue\n for p in base.iterdir():\n  if not p.is_dir():continue\n  if (\"hepta\" in p.name.lower() or \"ndu\" in p.name.lower() or p.name.startswith(\"f44\")):\n   candidates.add(p)\n   if (p/\"repo\").is_dir():candidates.add(p/\"repo\")\nassert len(candidates)<=200\nrepos=[]\nfor p in sorted(candidates):\n if not ((p/\".git\").is_file() or (p/\".git\").is_dir()):continue\n r=subprocess.run([\"/usr/bin/git\",\"-C\",str(p),\"config\",\"--get\",\"remote.origin.url\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5)\n remote=r.stdout.decode(\"utf-8\",\"replace\").lower()\n if \"trillionniumfoundation/hepta-private-ci\" not in remote:continue\n h=subprocess.run([\"/usr/bin/git\",\"-C\",str(p),\"rev-parse\",\"HEAD\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5)\n repos.append({\"path\":str(p),\"repository_matches\":True,\"head\":h.stdout.decode().strip() if h.returncode==0 else None})\ntools={n:shutil.which(n) for n in (\"git\",\"cargo\",\"rustc\",\"just\",\"node\",\"python3\")}\nprint(json.dumps({\"schema\":\"rog-readonly-relevant-source-discovery.v1\",\"home\":str(home),\"candidate_directories\":len(candidates),\"repositories\":repos,\"tools\":tools,\"free_bytes\":shutil.disk_usage(home).free,\"mutations\":0},sort_keys=True))\n"
+  ],
+  "timeout_seconds": 60,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "idempotency_key": "hepta-ndu-f49-rog-relevant-build-source-discovery-v1"
+}

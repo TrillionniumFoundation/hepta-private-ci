@@ -1,0 +1,15 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,json,pathlib,stat,shutil,hashlib\ntask=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1\")\njob=pathlib.Path(\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29912151a-d253-4094\")\npaths=[task/\"f49_native_dependency_build_v6\",task/\"f49_native_dependency_build_v6/RESULT.json\",task/\"f49_native_dependency_build_v6/cli.stdout.jsonl\",task/\"f49_native_dependency_build_v6/cli.stderr.log\",task/\"f49_native_build_cache_v6\",task/\"f49_native_build_cache_v6/debug/codex\",task/\"repo\"]\nrows=[]\nfor p in paths:\n try:s=p.lstat()\n except FileNotFoundError:rows.append({\"path\":str(p),\"exists\":False});continue\n r={\"path\":str(p),\"exists\":True,\"size\":s.st_size,\"mtime_ns\":s.st_mtime_ns,\"regular\":stat.S_ISREG(s.st_mode),\"directory\":stat.S_ISDIR(s.st_mode),\"symlink\":stat.S_ISLNK(s.st_mode)}\n if stat.S_ISREG(s.st_mode) and p.name in (\"cli.stderr.log\",\"RESULT.json\"):\n  with p.open(\"rb\") as f:\n   f.seek(max(0,s.st_size-16384));r[\"tail\"]=f.read(16384).decode(\"utf-8\",\"replace\")\n rows.append(r)\nnames=sorted(p.name for p in job.iterdir())\nassert len(names)<=128\nout={\"schema\":\"f49-v6-terminal-path-and-f53-tool-observation.v1\",\"paths\":rows,\"job_directory_names\":names,\"tools\":{n:shutil.which(n) for n in (\"node\",\"npm\",\"just\",\"bazel\")},\"available_bytes\":shutil.disk_usage(task.parent).free,\"mutations\":0,\"cancellation_cause\":None}\nprint(json.dumps(out,sort_keys=True))\n"
+  ],
+  "timeout_seconds": 30,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "idempotency_key": "hepta-ndu-f49-v6-terminal-path-f53-tools-readonly-v1"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "hepta-b54-classification-erratum-v1",
+  "frozen_delivery": "3af2b6b829231673e797970de72703a06eb6e4ee",
+  "frozen_coverage": "89e206a1d15b6ab0a356ec55a9f062b4689ca9cd",
+  "frozen_metadata_result": "289e46dc74efb31d694e500c7be0fa43afa724d3",
+  "reason": "After initial freeze, comparing the actual accepted B36 SQL classification showed that B54's generic SQL implementation role was not reliable evidence for original class. The original classifier is still unavailable, so four SQL paths are conservatively marked original_classifier_pending; no invented replacement class.",
+  "evidence": {
+    "accepted_B36_coverage_git_blob": "1a1f8f7c2d8dc8a9265536c6e6d5fa2db6c824f7",
+    "examples": [
+      "codex-rs/hepta-memory/migrations/0001_cognitive_plane.sql",
+      "codex-rs/hepta-compact-engine/src/durable_v2/compaction_schema.sql"
+    ],
+    "accepted_example_class": "other_data_or_unclassified",
+    "rule_not_recovered": true
+  },
+  "rows": [
+    {
+      "path": "codex-rs/hepta-automation/migrations/0003_taskflow_kernel.sql",
+      "git_blob": "c973b6ff143240847344f91c277660ad1c21cb47",
+      "bytes": 5219,
+      "old_class": "implementation_candidate",
+      "old_original_classification_pending": false,
+      "new_class": "original_classifier_pending",
+      "new_original_classification_pending": true,
+      "author_read_label": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0004_durable_causal_chain.sql",
+      "git_blob": "c4fbbbc6f0a042e702b9236349ab26b069f41b13",
+      "bytes": 11215,
+      "old_class": "implementation_candidate",
+      "old_original_classification_pending": false,
+      "new_class": "original_classifier_pending",
+      "new_original_classification_pending": true,
+      "author_read_label": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0005_occurrence_step_attempt.sql",
+      "git_blob": "3b2c99c8c0078fffd29e34ef1fed00f4d9620bfe",
+      "bytes": 1061,
+      "old_class": "implementation_candidate",
+      "old_original_classification_pending": false,
+      "new_class": "original_classifier_pending",
+      "new_original_classification_pending": true,
+      "author_read_label": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0010_step_attempt_rollover.sql",
+      "git_blob": "a95f439be0739526515275ad8eefd7864f47bc4d",
+      "bytes": 791,
+      "old_class": "implementation_candidate",
+      "old_original_classification_pending": false,
+      "new_class": "original_classifier_pending",
+      "new_original_classification_pending": true,
+      "author_read_label": "implementation_candidate"
+    }
+  ],
+  "unchanged": {
+    "source_files": 50,
+    "source_bytes": 508520,
+    "source_lines": 12173,
+    "complete_ranges": 122,
+    "candidate_fixed": 2693,
+    "candidate_DD25": 2693,
+    "formal_fixed": 1793,
+    "formal_DD25": 1795,
+    "remaining_unique_paths": 9943,
+    "remaining_hepta_unique_paths": 168,
+    "project_tests": 0
+  },
+  "new_totals": {
+    "known_implementation": 1,
+    "known_test": 15,
+    "new_pending": 34,
+    "cumulative_pending": 86,
+    "hepta_new_pending": 4,
+    "hepta_cumulative_pending": 19
+  },
+  "prior_metadata_scope": "39,949 checks remain an accurate result for the frozen v1 bytes and internal sets, not a proof of the original classifier rule. It is neither rerun nor relabeled.",
+  "originals_unchanged": true,
+  "source_semantic_credit_changed": false
+}

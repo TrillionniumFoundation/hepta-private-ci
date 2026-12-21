@@ -1,0 +1,59 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling typenum v1.20.0
+   Compiling zeroize v1.9.1
+   Compiling cfg-if v1.0.4
+   Compiling const-oid v0.10.2
+   Compiling cpufeatures v0.3.1
+   Compiling serde_core v1.0.228
+   Compiling der v0.8.3
+   Compiling signature v3.0.0
+   Compiling subtle v2.6.1
+   Compiling cpufeatures v0.2.17
+   Compiling zmij v1.0.19
+   Compiling memchr v2.8.1
+   Compiling hybrid-array v0.4.15
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling spki v0.8.1
+   Compiling pkcs8 v0.11.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling ed25519 v3.0.0
+   Compiling sha2 v0.10.9
+   Compiling digest v0.11.3
+   Compiling itoa v1.0.17
+   Compiling sha2 v0.11.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo/codex-rs/hepta-types)
+   Compiling serde_json v1.0.149
+   Compiling serde v1.0.228
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo/codex-rs/hepta-cognitive-types)
+   Compiling hepta-hnmf-reference v0.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo/qualification/hnmf-reference)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.07s
+────────────
+ Nextest run ID 79d84c29-b7f7-4769-a6d9-ba8f6b50009c with nextest profile: local
+    Starting 19 tests across 1 binary
+        PASS [   0.009s] ( 1/19) hepta-hnmf-reference generation_delta_tests::saturated_thresholds_record_effective_deltas_for_active_and_quiet_nodes
+        PASS [   0.009s] ( 2/19) hepta-hnmf-reference generation_delta_tests::saturated_weights_record_effective_deltas_and_keep_trace_updates
+        PASS [   0.009s] ( 3/19) hepta-hnmf-reference generation_delta_tests::final_generation_is_valid_but_has_no_successor
+        PASS [   0.011s] ( 4/19) hepta-hnmf-reference generation_delta_tests::normal_plasticity_and_forgetting_keep_exact_snapshot_successors
+        PASS [   0.007s] ( 5/19) hepta-hnmf-reference generation_delta_tests::successor_checks_keep_generation_conflicts_and_authority_flags
+        PASS [   0.007s] ( 6/19) hepta-hnmf-reference tests::applying_plasticity_creates_exact_next_generation
+        PASS [   0.008s] ( 7/19) hepta-hnmf-reference tests::contradiction_forces_abstention
+        PASS [   0.008s] ( 8/19) hepta-hnmf-reference tests::cross_modal_pattern_completion_recalls_episode
+        PASS [   0.008s] ( 9/19) hepta-hnmf-reference tests::exposes_all_modalities_and_populations
+        PASS [   0.009s] (10/19) hepta-hnmf-reference tests::eligibility_trace_decays_without_new_coactivation
+        PASS [   0.006s] (11/19) hepta-hnmf-reference tests::hard_bounds_fail_closed
+        PASS [   0.010s] (12/19) hepta-hnmf-reference tests::forgetting_prevents_recall_resurrection
+        PASS [   0.007s] (13/19) hepta-hnmf-reference tests::homeostasis_raises_threshold_for_active_node
+        PASS [   0.007s] (14/19) hepta-hnmf-reference tests::insertion_order_does_not_change_recall
+        PASS [   0.008s] (15/19) hepta-hnmf-reference tests::modulator_is_risk_and_ood_bounded
+        PASS [   0.007s] (16/19) hepta-hnmf-reference tests::plasticity_does_not_mutate_current_snapshot
+        PASS [   0.007s] (17/19) hepta-hnmf-reference tests::replay_selection_enforces_source_quota
+        PASS [   0.007s] (18/19) hepta-hnmf-reference tests::topology_proposal_cannot_self_activate
+        PASS [   0.009s] (19/19) hepta-hnmf-reference tests::sparse_competition_is_bounded
+────────────
+     Summary [   0.041s] 19 tests run: 19 passed, 0 skipped

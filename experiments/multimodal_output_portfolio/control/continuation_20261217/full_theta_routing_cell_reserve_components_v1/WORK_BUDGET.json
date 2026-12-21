@@ -1,0 +1,87 @@
+{
+  "schema": "cell-reserve-static-work-bound.v1",
+  "binding_state": "PAPER_AND_SOURCE_SHAPE_BOUND_NOT_PERFORMANCE_MEASUREMENT",
+  "parent_unchanged": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true
+  },
+  "child_time_and_resource_unchanged": {
+    "work_cpu_seconds": 12,
+    "work_wall_seconds": 20,
+    "publish_cpu_seconds": 15,
+    "publish_wall_seconds": 25,
+    "rlimit_cpu_soft": 15,
+    "rlimit_cpu_hard": 16,
+    "address_space_bytes": 1073741824,
+    "source_bytes": 131072,
+    "input_json_bytes": 65536,
+    "single_input_bytes": 2097152,
+    "input_bytes_two_pass_total": 8388608,
+    "single_output_bytes": 1048576,
+    "total_output_bytes": 4194304,
+    "checks": 500000,
+    "rational_multiply_terms": 32931,
+    "solver_calls": 1
+  },
+  "current_child_count_caps_do_not_cover_new_model": true,
+  "required_child_count_revision": {
+    "max_matrix_rows": 1347,
+    "columns": 97,
+    "max_matrix_entries": 130659,
+    "max_raw_matrix_binary_bytes": 1045272,
+    "max_rhs_binary_bytes": 10776,
+    "rational_model_compile_products_max": 286848,
+    "media_calibration_products": 9,
+    "represented_direction_check_products_upper": 63648,
+    "exact_checks_cap_to_be_enforced_by_new_child": 1000000
+  },
+  "output_note": "A 1347x97 raw F64 matrix is 1045272 bytes, below the old 1MiB single-child-file cap. Store matrix binary and RHS separately, not a >2MiB hex JSON. Full exact row reconstruction uses compact original K/A words; final adapter still to implement.",
+  "incremental_numerical_work": {
+    "quality_scalar_products": 1752,
+    "first_head_affine_terms_including_bias_slots": 409436160,
+    "flow_affine_terms_including_bias_slots_upper": 9191424,
+    "policy_affine_terms_including_bias_slots_upper": 673920,
+    "total_affine_terms_including_bias_slots_upper": 419301504,
+    "first_head_slope_multiplications": 24084480,
+    "audio_feedback_scaling_multiplications": 12288000,
+    "policy_slope_multiplications_upper": 17280,
+    "policy_pair_tangent_products_upper": 34560,
+    "old_direction_new_gradient_products": 2481369,
+    "raw_K_words": 17280,
+    "guard_coefficients_max": 55296,
+    "no_new_model_forward_or_reverse_calls": true,
+    "finite_checks_and_reductions_are_additional_work": true
+  },
+  "incremental_data": {
+    "old_D_complete_bytes": 6616984,
+    "snapshot_constant_tensor_bytes_cap": 5242880,
+    "raw_K_bytes": 138240,
+    "old_D_read_bytes_plus_bytearray_peak_upper": 13233968,
+    "tensor_bytes_are_not_total_RSS": true,
+    "Python_Fraction_and_LP_object_memory_must_be_measured": true,
+    "original_R2_full_calibration288_bytes": 1562281,
+    "original_R2_full_focus36_bytes": 3080694,
+    "transport_closure_total_not_yet_measured": true
+  },
+  "finite_exit": {
+    "budget_exhaustion": "preserve original incomplete prefix and status; no rerun or automatic cap increase",
+    "performance_guaranteed": false
+  },
+  "no_scientific_execution_performed": true
+}

@@ -1,0 +1,80 @@
+{
+  "base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "production": [
+    {
+      "bytes": 9054,
+      "sha256": "3fe6c6e23b5bcff65c813b5465125e4716670427316e054c1933ff51e9940eb5",
+      "git_blob": "c490f0b921fcafb92d0072f7c396b75ab998fff4",
+      "path": "apps/hepta-browser/src/agentd-service.js"
+    },
+    {
+      "bytes": 14416,
+      "sha256": "d97a1500f7a172e41d5fd3468bdd5fa80b3354893e2a3332ee5ccd3c3a1d45d9",
+      "git_blob": "04d5b4fc44b01a28af545ec420406e07ac5b39d9",
+      "path": "apps/hepta-browser/test/agentd-service.test.js"
+    }
+  ],
+  "context_pins": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "apps/hepta-browser/package.json",
+      "bytes": 116,
+      "sha256": "8806535ef5f2f467c284f4431cfe749f57f45ff18ede9f7012932561f1c70ad3",
+      "git_blob": "3831fef9e07c8263232f6e828be3af42051b64ee"
+    }
+  ],
+  "stage": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-f53-browser-class-host-v1/ROOT_STAGE.json",
+    "bytes": 645,
+    "sha256": "89dbf26fb4076ac50d5defb8eb0da40adcc72647ae52273de8cc21c0471cfcc3",
+    "git_blob": "a3aa7b8f6186c13839954253c7e25665d56a338b"
+  },
+  "terminal": {
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29938b297-d253-4318/exit.json",
+    "bytes": 498,
+    "sha256": "0a34dc60a26b9050db89e591287449dfff8bb3cd6c90c52482b2ec1f108f0bd6",
+    "git_blob": "355fa8c7aa8484414949e3a4412a9fd6e6e0ae9f"
+  },
+  "witness": {
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29938b297-d253-4318/exit.witness.json",
+    "bytes": 207,
+    "sha256": "aad79a5cef1cee9666724e5b215bfe4ef3df21bc7681cb45ab29b296164bef31",
+    "git_blob": "62b99e266c62fa736106157d853fa36e4800f720"
+  },
+  "stage_job": "1a29938b297-d253-4318",
+  "commands": [
+    {
+      "id": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd_relative": "codex-rs"
+    },
+    {
+      "id": "browser_package_tests",
+      "argv": [
+        "/usr/bin/npm",
+        "test"
+      ],
+      "cwd_relative": "apps/hepta-browser"
+    }
+  ]
+}

@@ -1,0 +1,2075 @@
+{
+  "schema": "hepta-b40-full-semantic-notes-v2",
+  "files": [
+    {
+      "path": "codex-rs/hepta-bao-adapter/examples/consume_secret.rs",
+      "bytes": 3446,
+      "sha256": "057e605cc615b167bf8779babd6547166d8b7ea1d0fde0c793e05e5da31f4c65",
+      "git_blob": "c5b23e65b0041d18ad1baf820e4f0bfa5632e6a7",
+      "lines": 92,
+      "characters": 3446,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "example_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "显式 host example 分 binding/consume 两种模式；配置和 CA 文件有读取上限，consume 才从 stdin 接 provider token，外部独立 grant 与本地 authority state 交 BaoClient。最终 closure 明确是待替换的本地非空检查，stdout 仅 receipt。",
+      "key_ranges": [
+        [
+          1,
+          29,
+          "example scope 与外部 config"
+        ],
+        [
+          31,
+          81,
+          "binding 或 consume 的显式入口及本地占位 consumer"
+        ],
+        [
+          83,
+          92,
+          "配置文件有限读取"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证明示例能把已有 adapter API 组合起来；没有注册实际模型 provider、AuthBus settlement host、encoder、numerical forward 或输出训练。",
+      "limitations": [
+        "完整静态审阅；没有读真实配置/token/密钥或运行外部服务。",
+        "Bazel 中该示例 target 为 testonly；不把示例 closure 当产品消费接线。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+      "bytes": 1117,
+      "sha256": "91e0de493adcf7f5c906b4e4f916e68af3d0a628320fba74939f5dd2fd92f955",
+      "git_blob": "57b77218397a49969375c8b7b43bb5ccfecef151",
+      "lines": 27,
+      "characters": 1117,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "semantic_summary_zh": "独立 fuzz target 将同一惰性 bytes 分别传给 12 个 HNMF/HNMF-learning wire decoder，忽略各 Result；源码意图是现有格式 decoder 的鲁棒性检查，未执行该 target。",
+      "key_ranges": [
+        [
+          1,
+          27,
+          "完整 fuzz wrapper 与12个类型实例化"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "CrossModalBinding、MemoryEvent、PlasticityBatch 等只在 wire decode 层实例化；类型名称没有使该回调成为 multimodal encoder、更新器或全局 NDU evaluator。",
+      "limitations": [
+        "只静态读取已有普通接口维护源码；没有构造样本、运行 fuzz、复现故障或推进漏洞目标。",
+        "原分类合同对 fuzz 路径优先规则未取到；源码覆盖唯一，类别暂待核。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+      "bytes": 18868,
+      "sha256": "0dbe8ba8a6c4b5b41b84d3d9215a989c1b3c5295d454f9eecde37edc94a5b5ef",
+      "git_blob": "1625b6282b28a6da31a69fdf97357a1e487dcfdf",
+      "lines": 522,
+      "characters": 18868,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r003",
+        "b40r004",
+        "b40r005",
+        "b40r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          522
+        ]
+      ],
+      "semantic_summary_zh": "固定旧树的三项 prompt delivery 回归通过真实 DurablePromptRegistry admission/realization API 建普通 fixture，检查被选 payload 正是 compiler attachment bytes、撤销后拒绝 delivery、registry/context model tuple 不一致拒绝。ByteTokenizer 只按 byte 计数；portfolio 是手工组装的 HeuristicNoCertificate。",
+      "key_ranges": [
+        [
+          32,
+          190,
+          "ByteTokenizer 与显式 test-only admission/realization fixture"
+        ],
+        [
+          198,
+          258,
+          "手工 portfolio 与 exercise request"
+        ],
+        [
+          260,
+          353,
+          "payload/receipt/serialization exact parity"
+        ],
+        [
+          355,
+          474,
+          "正常 revoke 与 model drift 回归"
+        ],
+        [
+          476,
+          522,
+          "共享 revoke helper"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是 prompt payload 从 durable registry 到 context attachment 的消费者测试源；没有实际模型调用、数值权重更新或由优化器求得的全局NDU。",
+      "limitations": [
+        "全文静态读取；未签署/执行 fixture 或运行测试。",
+        "该9b849旧 blob 与 DD25 已单独验收的新测试 blob不同；仅增加固定旧树覆盖，不自动增加DD25覆盖。",
+        "使用正常既有签名库仅作为 fixture 集成，无密码分析。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+      "bytes": 10736,
+      "sha256": "9bb4d070b24d1e470303fccc4b6e6075874a4dc44f641cc6f5752cfa2503c17d",
+      "git_blob": "5075cdf298069971caa5dbd8001d7cd774ceae96",
+      "lines": 326,
+      "characters": 10736,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r007",
+        "b40r008",
+        "b40r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          326
+        ]
+      ],
+      "semantic_summary_zh": "旧固定树的七项 prompt pipeline 回归使用已admit的真实registry fixture和 ByteTokenizer，核最终 framing tokens、payload occurrence、provider evidence 必需、tokenizer/cost一致、编译后时间/材料/撤销条件。准备 receipt 明确不授任何 authority。",
+      "key_ranges": [
+        [
+          23,
+          126,
+          "fixture、真实payload附件和provider evidence边界"
+        ],
+        [
+          128,
+          200,
+          "最终序列化成本及tokenizer identity/cost"
+        ],
+        [
+          202,
+          326,
+          "编译后刷新/材料与撤销的正常合同回归"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "检验 prompt bytes 交付准备而非 provider模型已消费；observe_prompt_delivery 即使给定 Delivered 仍因缺真实provider evidence拒绝，不能把该test写成一次模型推理。",
+      "limitations": [
+        "全文静态审阅，未运行测试或构造异常请求。",
+        "9b849旧 blob 与DD25已完整审阅的新blob不同；本批仅补固定旧树覆盖。",
+        "基于现有普通校验测试判断意图，不扩为漏洞复现。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/fuzz/fuzz_targets/production_contract.rs",
+      "bytes": 5603,
+      "sha256": "dd289b4b9e2fcd31f9d29e20b5e681ec1610da30b9e3ab437a0e5c6f24c4dc42",
+      "git_blob": "4f3460ac477f64fc58da88d8ab39ed7f878d06a5",
+      "lines": 139,
+      "characters": 5603,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r010"
+      ],
+      "read_ranges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "semantic_summary_zh": "已有 fuzz wrapper 从bytes限制生成最多16个候选，调用 canonical candidate/scoring/assignment commitment 的正常格式接口；calibration/OOD/model等元数据采用固定fixture，assignment为Deterministic。",
+      "key_ranges": [
+        [
+          1,
+          33,
+          "已有接口与普通digest封装"
+        ],
+        [
+          34,
+          113,
+          "有界fixture候选与声明元数据"
+        ],
+        [
+          115,
+          139,
+          "scoring/assignment commitment消费者"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "有FixedQ32/ProbabilityQ32值不等于真实scorer训练或NDU求解；model_artifact_digest仅固定fixture标识，不加载权重，0 measured ECE也不是实际校准实验。",
+      "limitations": [
+        "完整只读既有源码；没有运行fuzz/创建输入/分析hash弱点或执行项目。",
+        "fuzz路径在原classifier中的优先级未核，类别单列待定。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse.sh",
+      "bytes": 124460,
+      "sha256": "2c733cafbe5cece9697ef08c6a5ecf5747ec69ab3dfa227c3273ce38d2c2a610",
+      "git_blob": "fc5b9709041c5070820d52702d795038e37158df",
+      "lines": 3140,
+      "characters": 124460,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r011",
+        "b40r012",
+        "b40r013",
+        "b40r014",
+        "b40r015",
+        "b40r016",
+        "b40r017",
+        "b40r018",
+        "b40r019",
+        "b40r020",
+        "b40r021",
+        "b40r022",
+        "b40r023",
+        "b40r024",
+        "b40r025",
+        "b40r026",
+        "b40r027",
+        "b40r028",
+        "b40r029",
+        "b40r030",
+        "b40r031",
+        "b40r032",
+        "b40r033"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1400
+        ],
+        [
+          1401,
+          1540
+        ],
+        [
+          1541,
+          1680
+        ],
+        [
+          1681,
+          1820
+        ],
+        [
+          1821,
+          1960
+        ],
+        [
+          1961,
+          2100
+        ],
+        [
+          2101,
+          2240
+        ],
+        [
+          2241,
+          2380
+        ],
+        [
+          2381,
+          2520
+        ],
+        [
+          2521,
+          2660
+        ],
+        [
+          2661,
+          2800
+        ],
+        [
+          2801,
+          2940
+        ],
+        [
+          2941,
+          3080
+        ],
+        [
+          3081,
+          3140
+        ]
+      ],
+      "semantic_summary_zh": "完整3140行固定Mac/Xcode/Synapse qualification driver：绑定Bash/Python/host与SDK/Cargo原件，离线隔离test/product目标，解析真实Cargo executable/features；建立私有Synapse+loopback proxy，运行精确普通E2E test，核completion/历史PID终态，最后才将原生证据原子发布。diagnostic模式不称exact，promotion/operator_acceptance始终false。",
+      "key_ranges": [
+        [
+          1,
+          280,
+          "固定bootstrap/工具/source入口"
+        ],
+        [
+          281,
+          518,
+          "private root、metadata与首个cleanup安装"
+        ],
+        [
+          520,
+          1400,
+          "候选/工具/SDK/Cargo依赖闭合与正常build结构"
+        ],
+        [
+          1421,
+          2201,
+          "durable staging、受控cleanup、全部成功后发布"
+        ],
+        [
+          2203,
+          2744,
+          "固定OCI内部服务、代理与无口令manifest"
+        ],
+        [
+          2746,
+          3140,
+          "结束provenance、精确test invocation、receipt与PID核验"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F40-01：private root创建后到首个cleanup trap前有fallible setup；完整文件未提供脚本自身早期错误回收。只静态设计，未实测泄漏。"
+      ],
+      "product_chain_zh": "这是Matrix通信/双agentd双matrixd restart与隔离的真实资格执行源码，不是encoder训练。固定provider请求计数、raw service bytes和release identity用于E2E，未实现四模态global NDU或模型weights优化；宿主明确Mac/Xcode，不代表当前Colab/Kaggle/Linux可用。",
+      "limitations": [
+        "全文件静态阅读，0 shell/embedded Python/import/AST/Docker/网络/编译/test执行。",
+        "只阅读代码中的凭据处理结构，未读取或展示任何实际配置、口令或会话。",
+        "源码明确host_toolchain_hermetic=false、release_execve_atomic_binding=false、promotion=false；保留其限制。",
+        "tests/fixtures脚本的原分类优先级尚未核，独立记类别待定。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/synapse-loopback-proxy.py",
+      "bytes": 14182,
+      "sha256": "4ca56154c2e31b3476df6e2663af3d0d327fd2c000da7c8dcecb8dc486d15f67",
+      "git_blob": "7cf34bd733cf5a84e512080c9d60336b00e96f37",
+      "lines": 397,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40v2r001",
+        "b40v2r002",
+        "b40v2r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          397
+        ]
+      ],
+      "semantic_summary_zh": "固定 Docker exec 的 loopback 原始字节桥。请求不能提供桥接远端；ready JSON 私有写入，正常 signal 路径登记并终止会话，避免 signal 持锁与未启动线程快照；输出使用 os.read 避免 keep-alive 短响应等待整块。",
+      "key_ranges": [
+        [
+          31,
+          92
+        ],
+        [
+          95,
+          121
+        ],
+        [
+          149,
+          268
+        ],
+        [
+          270,
+          374
+        ],
+        [
+          385,
+          397
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "普通异常路径与正常 stop 路径需区分：run 的 342–374 清理不是 finally；main 捕获 BaseException 后只返回 70。父 shell 有外层容器/fixture 清理，本文不据此声称实际遗留资源或已复现。"
+      ],
+      "product_chain_zh": "只为 Synapse qualification 提供真实网络字节输送，不读取模型权重、不做 encoder/forward/NDU 或训练。",
+      "limitations": [
+        "静态完整源码审阅；没有启动 Docker、代理、网络或项目测试。",
+        "文件含既有 __future__ import，未新增或修改。",
+        "tests/fixtures 下脚本分类待最初 classifier 合同，路径覆盖不受影响。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/tests/formal_e2e.zsh",
+      "bytes": 13451,
+      "sha256": "f76a0c17ba292a83a1dd15d6c3db47721bbcd1333fe295f42ee459b2c637a3e0",
+      "git_blob": "7e63bd9d58c0d96f995e28b751c1898d354f5a11",
+      "lines": 303,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40v2r004",
+        "b40r038",
+        "b40r039"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          303
+        ]
+      ],
+      "semantic_summary_zh": "固定 Mac SSD wrapper 环境下的既有 operator acceptance 正常测试驱动；标准 ssh-keygen 签名/验证接口仅作功能互操作，绑定资格根、product 根、store 与外部 policy。产物明确 test_only，PASS 是脚本成功跑完时的测试输出。",
+      "key_ranges": [
+        [
+          4,
+          47
+        ],
+        [
+          48,
+          68
+        ],
+        [
+          88,
+          143
+        ],
+        [
+          154,
+          210
+        ],
+        [
+          267,
+          303
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "与 F40 早期资源清理同型：48–52 连续创建五个目录、53 chmod 和 55–61 路径检查之后，67 才安装 EXIT cleanup；后续分配失败时前面已拥有目录缺少脚本自身的统一清理保证。未执行或复现。"
+      ],
+      "product_chain_zh": "这是 operator acceptance 资格测试，不做模型加载、forward、NDU 或自动部署；不能把内嵌 PASS 字符串记为本次执行成功。",
+      "limitations": [
+        "只审既有接口、普通生命周期和正常功能契约；没有进行签名攻击、密码分析或运行负例。",
+        "测试脚本原始分类待 classifier 合同。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/examples/write_robrix_control_projection.rs",
+      "bytes": 603,
+      "sha256": "08b85b47d6c573ea926db30864bd41898f24fb176fa3683cb01596ba5be3f387",
+      "git_blob": "836a70263935cef8d340a6a13230c35ae4224243",
+      "lines": 19,
+      "class": "example_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r040"
+      ],
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "semantic_summary_zh": "单一输出目录参数的 projection 生成 CLI；拒绝缺参数和多余参数后委托 supervisor 库的 write_robrix_control_projection。",
+      "key_ranges": [
+        [
+          3,
+          19
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "生成控制面投影，未调用 encoder、模型 forward、训练或数值 head。",
+      "limitations": [
+        "示例入口静态阅读，未调用写文件方法。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/fixtures/robrix-control-v2/robrix_control_projection.rs",
+      "bytes": 1202,
+      "sha256": "aeac02f987444d875bbfde01c931c21e8eebccb0513a583279c0eebed237764d",
+      "git_blob": "71e7ed5b6380a64d38481d7271d13f94e6d19161",
+      "lines": 17,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r041"
+      ],
+      "read_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "semantic_summary_zh": "标记 generated 的 Robrix/Supervisord/Matrixd 常量 fixture：schema、帧/roster/审批上限及 bootstrap/fenced 方法集合。",
+      "key_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只包含协议投影常量；不把 schema 数字和 max roster 当模型或真实服务执行。",
+      "limitations": [
+        "fixture 原始分类待最初 classifier 合同。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/canonical_digest.rs",
+      "bytes": 15418,
+      "sha256": "d3e38771d1b4c8153690d77f9d5cbac3e46b1a03e28078091b8b987c2e41a153",
+      "git_blob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a",
+      "lines": 445,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r042",
+        "b40r043",
+        "b40r044",
+        "b40r045"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          445
+        ]
+      ],
+      "semantic_summary_zh": "V1 确定性序列化与标准 Digest32 库封装：type/schema/header、字段和 map 排序、数组顺序、类型标签与大端长度；encoder 和只读 validator 对总字节、容器数、深度、重复名、UTF-8 与完整消费作对应检查。",
+      "key_ranges": [
+        [
+          9,
+          16
+        ],
+        [
+          44,
+          92
+        ],
+        [
+          97,
+          219
+        ],
+        [
+          221,
+          272
+        ],
+        [
+          274,
+          412
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "为跨语言 typed 元数据/模型身份提供稳定字节接口，不加载数值 tensor，不授予权限，不计算 NDU。",
+      "limitations": [
+        "只验证序列化与既有库的功能一致性；未研究 SHA 安全性、碰撞或数学弱点。",
+        "静态未运行 vector/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/canonical_digest_tests.rs",
+      "bytes": 14679,
+      "sha256": "9985f3ac27b0f357653206f4788cb366b623548c53502d277cd81f1a0f3d8fbe",
+      "git_blob": "3f85f0d52ad0198b83476d051d36f0992ac6c106",
+      "lines": 442,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r046",
+        "b40r047",
+        "b40r048",
+        "b40r049"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          442
+        ]
+      ],
+      "semantic_summary_zh": "跨语言固定字节向量、整数/Unicode/空容器、字段与 map 排序、数组次序、深度边界及 validator/encoder 同值的普通功能回归；明确 V1 不进行 Unicode normalization。",
+      "key_ranges": [
+        [
+          12,
+          134
+        ],
+        [
+          136,
+          258
+        ],
+        [
+          260,
+          399
+        ],
+        [
+          401,
+          442
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "断言的是 typed 字节互操作，weights 字段是人工整数 fixture，不是模型参数。",
+      "limitations": [
+        "只读测试，不执行、不构造攻击样本，不分析摘要算法安全性。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "lines": 163,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r050",
+        "b40r051"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          163
+        ]
+      ],
+      "semantic_summary_zh": "sha2::Sha256 的 Digest32 值/增量/有界 reader/parts 封装。reader 使用固定32KiB scratch，最多多读一字节识别超限，Interrupted 重试，其它 I/O 原样返回；解析只接受64个小写hex字符。",
+      "key_ranges": [
+        [
+          7,
+          28
+        ],
+        [
+          30,
+          79
+        ],
+        [
+          94,
+          155
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通文件/typed stream 完整性接口，调用者决定授权、framing和输入上限；不承担模型或密码分析。",
+      "limitations": [
+        "既有标准库集成功能审阅；无算法研究、无源执行。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest_stream_tests.rs",
+      "bytes": 2067,
+      "sha256": "1f17aa8db764ca395264c0b5afd173e7efd69ac4b6378ff75ecff0664283b2c5",
+      "git_blob": "142e503cf30d13c39ad0c60f1b14bf5840713aeb",
+      "lines": 73,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "semantic_summary_zh": "增量分块/整块相等、buffer边界、有界reader多读一字节以及Interrupted/PermissionDenied传播的普通回归。",
+      "key_ranges": [
+        [
+          6,
+          30
+        ],
+        [
+          32,
+          57
+        ],
+        [
+          59,
+          73
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "验证文件流完整性互操作，未验证任何训练、推理或云资源可用性。",
+      "limitations": [
+        "只读，未运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest_tests.rs",
+      "bytes": 1719,
+      "sha256": "838dc12e305735321c1028dabb7c5dd4e363f1bced8126d2c50eb7527febe37c",
+      "git_blob": "9479823a601803f9c43c4e9a465907f4d466fc2b",
+      "lines": 55,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r053"
+      ],
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "semantic_summary_zh": "Digest32 小写hex往返、格式拒绝、既有确定性parser corpus与multipart拼接相等的功能测试。",
+      "key_ranges": [
+        [
+          3,
+          55
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只测试 established hash wrapper 的格式/互操作；无模型训练推理。",
+      "limitations": [
+        "未运行 fuzz corpus/测试；不分析摘要算法弱点。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+      "bytes": 467,
+      "sha256": "0a5759573429ef45f9f716d0524fd086f4729f562a3f4736e5ef06f495015043",
+      "git_blob": "296b03b20e2f6329304bfbc457cab487bd6bb379",
+      "lines": 19,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "semantic_summary_zh": "既有 wire fuzzer 入口把同一字节片依次交给完整frame、reader与17字节分块streaming decoder；错误结束streaming分支。",
+      "key_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只是 decoder 既有测试入口，不是encoder或多模态forward。",
+      "limitations": [
+        "未生成样本、未运行fuzzer；原classifier未确认。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "bytes": 384,
+      "sha256": "7ca860f039344b7629db786ccb069d150ee87838ff8f1211e9a89935da00c16e",
+      "git_blob": "d89bf7c4764cdaaa4b040a447a295965ea0142c5",
+      "lines": 19,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "semantic_summary_zh": "infer-core 默认库仅直接依赖 types、serde 与 serde_json；无可选模型/训练 feature 声明。",
+      "key_ranges": [
+        [
+          8,
+          19
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/BUILD.bazel",
+      "bytes": 135,
+      "sha256": "e2226e82373b88bbab386b11eb03e2ce19375e267cb5f5fca5d9d6ba43b9f8fa",
+      "git_blob": "99835135ede5f3842562647baaaa17dd546e51fa",
+      "lines": 6,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r056"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "通过 codex_rust_crate 声明 infer-core 标准 crate，无额外数据/模型绑定。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "lines": 23,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "semantic_summary_zh": "neuron 直接依赖 infer-core、types、serde/JSON；pretty_assertions 为 dev dependency。",
+      "key_ranges": [
+        [
+          8,
+          23
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "bytes": 662,
+      "sha256": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25",
+      "git_blob": "e5b7ff6d815513163cfddf0b7b5df86e68260f0e",
+      "lines": 24,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r058"
+      ],
+      "read_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "semantic_summary_zh": "为 neuron integration 显式加入 hcsn-pen-phase 与 hcsn_qvi fixtures；向 agentd 包导出两个 phase fixture 文件。",
+      "key_ranges": [
+        [
+          3,
+          24
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "bytes": 444,
+      "sha256": "c6452adc17615c78dfc27b22a4ea12f9f9674a633e6ec3bf0491a81106f41728",
+      "git_blob": "24ef35d8a42adab0a9d4e8adaca4c2422468c8d7",
+      "lines": 22,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r059"
+      ],
+      "read_ranges": [
+        [
+          1,
+          22
+        ]
+      ],
+      "semantic_summary_zh": "learning-artifacts 库依赖 types 与标准 ed25519-dalek；测试使用 pretty_assertions/tempfile。",
+      "key_ranges": [
+        [
+          8,
+          22
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/BUILD.bazel",
+      "bytes": 252,
+      "sha256": "de00fa2c2e9b18158964aecae0bfe25d6c78d68ea0ef08a63c9bc7534ce767ff",
+      "git_blob": "71e07fe9ffecf4ad5c610cf90f827a126ea3ff04",
+      "lines": 8,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r060"
+      ],
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "semantic_summary_zh": "标准 crate 加 pretty_assertions 和 unit-test tempfile；这是构建依赖声明，不能外推已签发真实训练产物。",
+      "key_ranges": [
+        [
+          3,
+          8
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "bytes": 1024,
+      "sha256": "e9add29beae221f63e59695052a59655a2c376753005f55d65d2c516636fbf46",
+      "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+      "lines": 38,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "semantic_summary_zh": "default=[]；legacy-write 与 ack-only-recovery 显式资格feature，后者按平台开启路径/文件依赖。默认直接消费 intuition、memory-retrieval、types及序列化/标准签名库。",
+      "key_ranges": [
+        [
+          16,
+          38
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/BUILD.bazel",
+      "bytes": 1053,
+      "sha256": "37f287184ffad9527cc5a46e6e0db76c8f4481ac5c0ac308eede63543d4c6286",
+      "git_blob": "ce203f8169d75948e854cb306d0e68a0f3037ed4",
+      "lines": 30,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r062"
+      ],
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "semantic_summary_zh": "普通库unit test开启ack-only-recovery；独立 testonly qualification-lib 才打开legacy-write，注释与target共同避免把旧fixture写入产品依赖。",
+      "key_ranges": [
+        [
+          5,
+          30
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建/feature接线证据；依赖存在不等于数值权重加载、训练或端到端NDU已完成。",
+      "limitations": [
+        "仅静态配置；没有构建、下载依赖或运行测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "bytes": 1544,
+      "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+      "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+      "lines": 40,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r063"
+      ],
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "semantic_summary_zh": "生产直接依赖认知读/类型、context compiler、eval、intuition、learning artifacts/ledger、NDU、neuron、objective、prompt optimizer/registry、plasticity；部分依赖在dev表重复。",
+      "key_ranges": [
+        [
+          16,
+          40
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/BUILD.bazel",
+      "bytes": 539,
+      "sha256": "845c544657adff3adf179d64538559642a78428727de481e391a68842e3ca802",
+      "git_blob": "e1dd35a3698a0dd9d25e08cccf99cd462e04e850",
+      "lines": 11,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r064"
+      ],
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "semantic_summary_zh": "只有 unit_test_dependency_replacements 把eval/ledger/prompt-optimizer改为测试或qualification库；这不是默认产品feature。",
+      "key_ranges": [
+        [
+          3,
+          11
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+      "bytes": 794,
+      "sha256": "33d7c803200e0c9432856841460304472ad1a8222005869fb3ee7ab064b129e6",
+      "git_blob": "c9096b1f1c77b27b7b94d7be86e4679212960295",
+      "lines": 33,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r065"
+      ],
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "semantic_summary_zh": "default=[]，trusted-inprocess-eval仅受信进程内fixture；operator_claim integration要求该feature；生产/qualification须走已签admission接口。",
+      "key_ranges": [
+        [
+          13,
+          33
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/BUILD.bazel",
+      "bytes": 399,
+      "sha256": "81a65e3ecd509db8c845ca4b4e896aa30644afb72c147a0db6d03546c5fdc7df",
+      "git_blob": "c8f4c207fcccbb2b87f2a0e82d9808cffb5cc583",
+      "lines": 10,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r066"
+      ],
+      "read_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "semantic_summary_zh": "memory_cell_lab示例源码作为integration compile_data，unit tests单独替换ledger qualification-lib。",
+      "key_ranges": [
+        [
+          3,
+          10
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "bytes": 435,
+      "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352",
+      "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d",
+      "lines": 21,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r067"
+      ],
+      "read_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "semantic_summary_zh": "Bellman库直接依赖learning-ledger和types，标准签名库只用于dev；声明没有外部数值权重文件。",
+      "key_ranges": [
+        [
+          8,
+          21
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/BUILD.bazel",
+      "bytes": 316,
+      "sha256": "614553c218d378419be9e2c5582355c41da66a560f1c3a8bf502a85bb18aebd8",
+      "git_blob": "4b3e7d8e9783e8e89689c2e93019c1ac9fc412c1",
+      "lines": 9,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "semantic_summary_zh": "标准Bellman crate，unit test单独使用legacy资格ledger替换。",
+      "key_ranges": [
+        [
+          3,
+          9
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-objective/Cargo.toml",
+      "bytes": 633,
+      "sha256": "97b40602202a04523798200363de89b8648e8128643b44aaf811487dc5756d69",
+      "git_blob": "39085cf5d2edb3766cd1c17cd721d17389ed93cc",
+      "lines": 28,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r069"
+      ],
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "semantic_summary_zh": "默认无feature；qualification-legacy-compile是显式兼容面，文档要求产品走admit_objective_v1再compile_admitted_objective_v1；types+serde/JSON依赖。",
+      "key_ranges": [
+        [
+          13,
+          28
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-objective/BUILD.bazel",
+      "bytes": 192,
+      "sha256": "ce793d54ace7d84fbcd4c75d905dc207e1e715a1f7645119dcde0fbf25302c9e",
+      "git_blob": "cc1d8ffa308353566fa2630b7b265a6a548ddaab",
+      "lines": 7,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "semantic_summary_zh": "qualification-legacy-compile只进入unit_test_features。",
+      "key_ranges": [
+        [
+          3,
+          7
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/Cargo.toml",
+      "bytes": 298,
+      "sha256": "18c15cb8ba6c9a1be619230aa7bd275bb986fb7debd617b23ee8db37e7c9728e",
+      "git_blob": "07cb9e40d44990874991620f89af8c0078575de1",
+      "lines": 17,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r071"
+      ],
+      "read_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "semantic_summary_zh": "plasticity标准库仅直接依赖types；没有训练后端或额外feature声明。",
+      "key_ranges": [
+        [
+          8,
+          17
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/BUILD.bazel",
+      "bytes": 135,
+      "sha256": "8d82c36fa3c050ee814bb57640f8e46596b5dec38dfad3b72e16beb1bfb3ead1",
+      "git_blob": "c2863e30809f6936ec1b07d624b59cf6997d7385",
+      "lines": 6,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "标准crate宏，无额外模型数据/特性接线。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对训练/递归utility消费者的构建边界；需要实际函数调用和权重加载证据，不能因依赖NDU/neuron便宣称全模态训练已接通。",
+      "limitations": [
+        "只读配置；没有运行Cargo/Bazel/tests。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/Cargo.toml",
+      "bytes": 1108,
+      "sha256": "c5655f3621fa6bcf57b53bf4ca7b45a3515b14f0d4baa39683519c8c0576aa69",
+      "git_blob": "ce06a2fdecba8cd647b25e75d3b2f9f9ff42e78b",
+      "lines": 37,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r073"
+      ],
+      "read_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "semantic_summary_zh": "runtime生产依赖control-plane/contracts/plasticity/types/wire/SQL等；intelligence和learning-ledger只在dev-dependencies，不能把运行时测试中的学习消费者外推默认生产加载。",
+      "key_ranges": [
+        [
+          16,
+          37
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/BUILD.bazel",
+      "bytes": 129,
+      "sha256": "a9f67d37d9d779c6d05eca6311f8b3d396ab9a887e0515c7729a0d4e557dcfcb",
+      "git_blob": "005066fcd4776f703518827008e9177b007fea82",
+      "lines": 6,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "标准crate target，没有另加云端profile/HIA后端/模型数据声明。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "bytes": 498,
+      "sha256": "848d0613ee522fbf4059b6807c07ecd489e46fb81287c5c8382e08a80b51f19e",
+      "git_blob": "2ce0fb9520b8440a9b20a441d2c7bcbc4529dba0",
+      "lines": 21,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "semantic_summary_zh": "context compiler直接消费contracts/types/wire和serde；编译上下文的包名不能当神经encoder的证据。",
+      "key_ranges": [
+        [
+          16,
+          21
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/BUILD.bazel",
+      "bytes": 147,
+      "sha256": "a1f329d3d52ec31a1ccad49c7b8ea846d8f5aae1ef818c2af32df7a52c34cd41",
+      "git_blob": "b013d318fc470889195dbd73d1950efb423bc4e8",
+      "lines": 6,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "标准context-compiler库target，无额外模型或测试替换配置。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/Cargo.toml",
+      "bytes": 956,
+      "sha256": "c5e3f802ced8e53653b22c2ab948f5164227c854cc4d32daea2981170e7aca9a",
+      "git_blob": "94cf142d68e68e6535b4605421926ba41e12484b",
+      "lines": 32,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r077"
+      ],
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "semantic_summary_zh": "产品直接接app-server-client/protocol、prompt-extension、wire/types与Tokio；test-support客户端、futures和websocket测试依赖仅dev。",
+      "key_ranges": [
+        [
+          16,
+          32
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/BUILD.bazel",
+      "bytes": 403,
+      "sha256": "7dc9c2bd85f88fd24280e9d7156d7d08c96adbdb600963ee994ec770568f38ba",
+      "git_blob": "26c566078c78f656d95fbfdacb9be7348b7e638b",
+      "lines": 11,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "semantic_summary_zh": "unit test替换app-server-client为test-lib，并保留HMI socket short测试超时配置。",
+      "key_ranges": [
+        [
+          3,
+          11
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3039,
+      "sha256": "1d092aa83cadee2da904c9676213af4965762d7f4ecca9a83ff98d0e74ea3035",
+      "git_blob": "e160afcff0b63cf67d977c0149bacb58ac295855",
+      "lines": 110,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r079"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_summary_zh": "default=[]；qualification与production-authority明确不同。普通daemon及恢复工具是独立bin，四个signer/approver bin要求production-authority；不由默认库编译隐式授权。",
+      "key_ranges": [
+        [
+          13,
+          64
+        ],
+        [
+          69,
+          110
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 854,
+      "sha256": "4e2d56de7527405211ec90ca968325833d129f5ee2c142b7810de9a413440a8f",
+      "git_blob": "b91b470dfccb9a3b608c88b156782bc5b26404a6",
+      "lines": 25,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "semantic_summary_zh": "两项真实fleet integration显式long timeout；fixtures用于test_data，五个caller-evidence源导出给contracts测试。",
+      "key_ranges": [
+        [
+          3,
+          25
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通产品/测试/资格构建边界；仓内runtime crate不等于已安装HeptaRuntime云资源服务，本配置不证明Colab/Kaggle/HIA任务可运行。",
+      "limitations": [
+        "静态配置；不改feature/权限/deadline，不执行项目。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/Cargo.toml",
+      "bytes": 1230,
+      "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86",
+      "git_blob": "957e84031c6b995778935d59144dfec6422f31e3",
+      "lines": 42,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r081"
+      ],
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "semantic_summary_zh": "default=[]，authbus-local-qualification仅opt-in；标准签名/摘要与平台路径依赖，Linux x86_64 sha2 asm是既有标准后端配置，不改变算法。",
+      "key_ranges": [
+        [
+          12,
+          42
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/BUILD.bazel",
+      "bytes": 4603,
+      "sha256": "37039c59c18cc5f108fea97f09d4d5759856bbbfc81220121806944955821775",
+      "git_blob": "04098e1179d086e61e1602576c59484287d3a293",
+      "lines": 107,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r082"
+      ],
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "semantic_summary_zh": "caller manifest精确导入产品源码供测试核对；AuthBus模型为testonly私有qualification库，两套显式manual test-bin与workspace wrapper，未接默认产品feature。",
+      "key_ranges": [
+        [
+          5,
+          47
+        ],
+        [
+          49,
+          107
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/Cargo.toml",
+      "bytes": 1076,
+      "sha256": "5ca154dbb3e5b0f1f21df36b2e1984e9a57b8549d5f3c5a41b8605e51ee0d191",
+      "git_blob": "dd509b3676bc50d1172128051de59f489acb73d4",
+      "lines": 38,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r083"
+      ],
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "semantic_summary_zh": "Bao生产直接连接AuthBus/contracts/types和HTTP client；TLS本地测试服务相关库位于dev表，Windows路径单独依赖。",
+      "key_ranges": [
+        [
+          16,
+          38
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/BUILD.bazel",
+      "bytes": 515,
+      "sha256": "00837e294d43dc64c336cef84aebd55700ef88d2f6077c59999286f3dfde1b99",
+      "git_blob": "992e8c83f351df0e5af276209cbfa02bfa2b0fd5",
+      "lines": 20,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "semantic_summary_zh": "产品库与consume-secret-example分开；示例是testonly rust_binary，不可当默认真实provider消费接线。",
+      "key_ranges": [
+        [
+          5,
+          20
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/Cargo.toml",
+      "bytes": 724,
+      "sha256": "e9519193bdc938523023a66cd9776d78f1be7a13d493e3c1204765a1adc2a8a5",
+      "git_blob": "5b14273ea4ff6ff2e71dda151560ae6ba7f90dba",
+      "lines": 29,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r085"
+      ],
+      "read_ranges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "semantic_summary_zh": "AuthBus直接接codex-state、绝对路径、types、SQLx及标准签名/序列化；Tokio runtime只在测试依赖声明。",
+      "key_ranges": [
+        [
+          16,
+          29
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/BUILD.bazel",
+      "bytes": 173,
+      "sha256": "0156a9923118b9818fff6ba4bdba75b84260bc55f8899b90150903f84e8239ba",
+      "git_blob": "ba1f72b6312c1ec78fa14936d496e7a3837d8863",
+      "lines": 7,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r086"
+      ],
+      "read_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "semantic_summary_zh": "migrations/**编入AuthBus compile_data，给实际存储schema消费者提供构建输入。",
+      "key_ranges": [
+        [
+          3,
+          7
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "bytes": 5902,
+      "sha256": "997cc497f51b4ee9646f78a56e94c52475ecef667c73eb2506d355340622fadb",
+      "git_blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+      "lines": 151,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r087",
+        "b40r088"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          151
+        ]
+      ],
+      "semantic_summary_zh": "生产agentd compile_data含两个HCSN phase fixture；non-Windows额外绑定codex CLI。五个unit依赖替换使用test/qualification库。认知写qualification明确同时开production-cognitive-write和qualification-cognitive-write，单独testonly库/bin；Unix process suite只Linux/macOS，runfile绑定所启动agentd并单线程。",
+      "key_ranges": [
+        [
+          6,
+          29
+        ],
+        [
+          31,
+          74
+        ],
+        [
+          76,
+          137
+        ],
+        [
+          139,
+          151
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-inferd/BUILD.bazel",
+      "bytes": 127,
+      "sha256": "202086a8d89cf5797a281230ac636908c463fdebd56d254c5ed685b17fd9ea78",
+      "git_blob": "d2ca6fdf3c0c5b90b1aca5526b42c1d9453b9a3f",
+      "lines": 6,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b40r089"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "inferd标准crate宏target，无额外checkpoint/外部训练后端声明。",
+      "key_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品与资格/fixture构建连接；不把testonly数值fixture、metadata或调用者源码清单当全模态模型训练和冷加载闭环。",
+      "limitations": [
+        "配置静态全文阅读，未执行项目/密码分析/网络/测试。"
+      ],
+      "evidence_origin": "B40_new_visible_full_source"
+    }
+  ],
+  "full_files": 50,
+  "lines": 7179,
+  "bytes": 263917,
+  "not_execution_evidence": true
+}

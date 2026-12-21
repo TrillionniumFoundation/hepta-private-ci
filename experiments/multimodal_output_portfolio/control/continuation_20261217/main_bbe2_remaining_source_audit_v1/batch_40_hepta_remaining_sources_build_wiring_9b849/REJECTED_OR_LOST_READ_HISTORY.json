@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-b40-negative-display-history-v2",
+  "new_epoch_rejected_records": [],
+  "new_epoch_rejected_credit": 0,
+  "raw_historical_receipts_available": false,
+  "reported_prior_segments": [
+    {
+      "id": "b40r034",
+      "role": "reported complete before runtime loss, canonical ledger not frozen",
+      "current_credit": 0,
+      "replaced_by": "b40v2r001"
+    },
+    {
+      "id": "b40r035",
+      "role": "reported complete before runtime loss, canonical ledger not frozen",
+      "current_credit": 0,
+      "replaced_by": "b40v2r002"
+    },
+    {
+      "id": "b40r036",
+      "role": "reported combined display truncated; inspected metadata pending true/display false/read_credit 0",
+      "current_credit": 0,
+      "replaced_by": "b40v2r003"
+    },
+    {
+      "id": "b40r037",
+      "role": "reported combined display truncated; inspected metadata pending true/display false/read_credit 0",
+      "current_credit": 0,
+      "replaced_by": "b40v2r004"
+    }
+  ],
+  "unexecuted_or_unobservable_proposed_ids": [
+    "b40r090",
+    "b40r091"
+  ],
+  "instruction": "Do not reconstruct lost events as original raw receipts. Only 89 canonical complete segments contribute one exact coverage per source byte.",
+  "clarification": "RECOVERY_HISTORY_v2 r036/r037 prose contains a discarded 'pending=false?' question; its explicit exact inspected fields and this record are complete_display_pending=true, display_complete=false, read_credit=0."
+}

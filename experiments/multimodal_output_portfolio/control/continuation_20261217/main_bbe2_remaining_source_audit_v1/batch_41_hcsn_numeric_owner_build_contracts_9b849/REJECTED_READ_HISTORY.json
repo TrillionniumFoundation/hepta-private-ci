@@ -1,0 +1,45 @@
+{
+  "schema": "hepta-b41-rejected-display-zero-credit-v1",
+  "reads": [
+    {
+      "planned_id": "b41r027",
+      "path": "tools/hcsn/native_financial_r20_20261101/independent_financial_audit.py",
+      "git_blob": "c004c036b133ae6869c272885617e65ee13b2f80",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 6061,
+      "range_sha256": "39b64b03c3f9c88314ecf4b2174104041294a7a885b98a89be35489ddebd059b",
+      "id": "b41r027",
+      "evidence_origin": "normal_visible_full_source_display_B41",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "reason": "Output exceeded the available model context and was truncated",
+      "replacement_ids": [
+        "b41r092"
+      ]
+    },
+    {
+      "planned_id": "b41r028",
+      "path": "tools/hcsn/native_financial_r20_20261101/independent_financial_audit.py",
+      "git_blob": "c004c036b133ae6869c272885617e65ee13b2f80",
+      "start_line": 121,
+      "end_line": 188,
+      "range_bytes": 5165,
+      "range_sha256": "bc170993403dc133f036a39a9e1eee971165f7134ab132bbdd1078e97402fba8",
+      "id": "b41r028",
+      "evidence_origin": "normal_visible_full_source_display_B41",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "reason": "Output exceeded the available model context and was truncated",
+      "replacement_ids": [
+        "b41r093"
+      ]
+    }
+  ],
+  "count": 2,
+  "recovery": "r027/r028 context truncation; r092/r093 new complete exact replacements. No rejected credit."
+}

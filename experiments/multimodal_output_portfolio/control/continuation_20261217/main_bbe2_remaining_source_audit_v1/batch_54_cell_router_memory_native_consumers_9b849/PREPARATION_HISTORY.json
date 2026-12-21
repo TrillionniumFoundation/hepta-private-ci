@@ -1,0 +1,37 @@
+{
+  "schema": "hepta-b54-preparation-history-v1",
+  "history": [
+    {
+      "kind": "phase_snapshots",
+      "names": [
+        "READING_SNAPSHOT_01_ROUTER_CHAIN.json",
+        "READING_SNAPSHOT_02_MEMORY_RECORDS.json",
+        "READING_SNAPSHOT_03_NATIVE_MEMORY_BRIDGE.json",
+        "RECOVERY_SNAPSHOT_04_MEMORY_TEST_CONSUMERS.json",
+        "RECOVERY_SNAPSHOT_05_CI_CONSUMER_BOUNDARIES.json",
+        "RECOVERY_SNAPSHOT_06_COMPLETE_READING.json"
+      ],
+      "originals_unchanged": true
+    },
+    {
+      "kind": "cross_context_truncation",
+      "record": "CROSS_CONTEXT_READ_LEDGER.json",
+      "main_source_credit": 0,
+      "scope": "Original lost raw receipt not recreated; actual reported zero-credit display retained, new exact two-range read acknowledged."
+    },
+    {
+      "kind": "packaging_metadata_display_truncated",
+      "source_read": false,
+      "credit": 0,
+      "scope": "Oversized schema/count display only. It is not a source display and creates no new audit credit."
+    },
+    {
+      "kind": "interrupt_for_ROOT_actual_F52_lock_blocker",
+      "separate_delivery": "835325dabefff64a0e1ff3f5fb8f3f36facc1d6c",
+      "source_change": false,
+      "project_execution": false
+    }
+  ],
+  "before_dispatch_aborted_calls": "No execution or credit inferred from a before-dispatch interruption; no synthetic raw tool receipts.",
+  "source_bytes_or_frozen_originals_changed": false
+}

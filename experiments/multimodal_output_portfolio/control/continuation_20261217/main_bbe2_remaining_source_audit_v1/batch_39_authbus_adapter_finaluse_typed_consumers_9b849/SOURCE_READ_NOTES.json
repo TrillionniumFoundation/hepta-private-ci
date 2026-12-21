@@ -1,0 +1,3047 @@
+{
+  "schema": "hepta-b39-full-semantic-source-notes-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "records": [
+    {
+      "path": "codex-rs/hepta-authbus/src/signed.rs",
+      "bytes": 4122,
+      "sha256": "35c9189bbf4e0375d435083c39c9f4855b1b8effa73e1e7fc4747bc894a06c7f",
+      "git_blob": "662a80803809da386d396a086958b0a88e8db084",
+      "lines": 123,
+      "characters": 4122,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "semantic_summary_zh": "SignedMessage以host提供的当前issuer/epoch registration调用既有ed25519_dalek verify_strict，再复用单消息结构/时效/scope检查；AuthenticatedMessage私有构造，admission不消耗durable replay也不授effect authority。",
+      "key_ranges": [
+        [
+          14,
+          21,
+          "registration须每次从可信store刷新"
+        ],
+        [
+          65,
+          108,
+          "建立的库验签和单消息临时replay模型"
+        ],
+        [
+          111,
+          123,
+          "只读claims/receipt及原测试接线"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "本模块不自行从DB刷新revoked，也没有跨调用durable replay；这是显式调用者合同，不能把authenticate成功说成最终执行授权。"
+      ],
+      "product_chain_zh": "承接B38 trust_store物化current message_issuer与原typed ReplayWindow；仍需外层durable consumer和最终使用入口。",
+      "limitations": [
+        "只读既有库集成/功能正确性；无密码学分析或源码执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/signed_tests.rs",
+      "bytes": 3026,
+      "sha256": "d8579f52d452610492e72aef5aa8cfb8076d4e667302ee3c826f1715232f841d",
+      "git_blob": "a98a4b5cc5daf1775b6b2eb1c5de82d764567404",
+      "lines": 87,
+      "characters": 3026,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "semantic_summary_zh": "两项已有普通接口回归用确定性test-only key调用真实库，检查完整消息字段一致性及当前registration/expiry/scope合同；只证明测试源意图，未运行。",
+      "key_ranges": [
+        [
+          6,
+          26,
+          "test-only正常消息fixture"
+        ],
+        [
+          28,
+          87,
+          "既有库集成和当前registration回归"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "没有持久replay或实际provider调用；这两项不闭合完整dispatch链。"
+      ],
+      "product_chain_zh": "仅对应signed.rs的admission包装消费者，复用既有验证库，不研究算法弱点。",
+      "limitations": [
+        "完整静态阅读；0测试执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/qa/real_service_smoke.py",
+      "bytes": 7636,
+      "sha256": "55a1f23cd2edf4c4b049b88f909689a2eaa83ef944b230ebf6d8df1d89a16e77",
+      "git_blob": "2647cc1668a1bb0f39791bac3e36c030dc4d91fc",
+      "lines": 210,
+      "characters": 7636,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r003",
+        "b39r004"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          210
+        ]
+      ],
+      "semantic_summary_zh": "独立consumer/signer二进制的真实TLS服务smoke驱动源码，要求外部service checkout的Instance和openssl/cryptography。全部token/key/secret是临时synthetic fixture；finally停止Instance并只输出redacted计数/版本/摘要。",
+      "key_ranges": [
+        [
+          24,
+          53,
+          "外部生命周期helper及正常service初始化"
+        ],
+        [
+          62,
+          134,
+          "分离issuer/consumer、受限参数和输出去敏"
+        ],
+        [
+          136,
+          191,
+          "既有跨进程/服务冷开场景与finally cleanup"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "文件是可执行驱动定义，不是本次真实服务已运行的回执；外部Instance实现及已安装二进制身份不在本文件中闭合。",
+        "未调用服务、未读取任何实际凭据、未运行原负例菜单。"
+      ],
+      "product_chain_zh": "面向普通secret消费与durable final-use控制链，不调用encoder、NDU训练或数值head。",
+      "limitations": [
+        "仅静态审阅既有正常接口测试；分类待原classifier规则。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+      "bytes": 10052,
+      "sha256": "ddf06452709ddec72e8a0b268df3705dfa8d8ebc2e248a779b7b1b378bfec702",
+      "git_blob": "7840a3aab99080c99849c04553611fd728df1332",
+      "lines": 282,
+      "characters": 10052,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r005",
+        "b39r006",
+        "b39r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          282
+        ]
+      ],
+      "semantic_summary_zh": "真实Bao主机组合把consumer_id映射到静态登记callback，在网络前检查独立approval与feed freshness，并在网络后进入callback前重新检查feed；调用低层guarded consumer保留claim/digest/最终交付围栏。新host初始freshness为0，须先应用已验证feed。",
+      "key_ranges": [
+        [
+          82,
+          107,
+          "静态唯一非空consumer registry"
+        ],
+        [
+          113,
+          148,
+          "host clock与已验证feed有效期"
+        ],
+        [
+          151,
+          187,
+          "独立approval→实际client→最终callback再次freshness检查"
+        ],
+        [
+          220,
+          282,
+          "两个原Unix正常registry测试"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "构造接受外部FinalUseAuthority/clock/verifier组合；原测试使用兼容open_state_dir，不能把此host自动称为B38 mandatory-control profile持久存储。",
+        "callback注册和receipt是secret消费接口，不证明真实模型数值forward执行。"
+      ],
+      "product_chain_zh": "真实secret provider I/O后的typed最终消费者；下一步完整读BaoClient和集成测试核nonce/时效/错误/取消语义。",
+      "limitations": [
+        "静态全读，0网络或测试调用。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "bytes": 21468,
+      "sha256": "78ebb074a9a9a1fc359be8bbf760f50dbd3fa2f644863556075947c6b0009e20",
+      "git_blob": "2fc9ce3431897ee1a9bce4485fc5d8a230a05066",
+      "lines": 606,
+      "characters": 21468,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r008",
+        "b39r009",
+        "b39r010",
+        "b39r011",
+        "b39r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          606
+        ]
+      ],
+      "semantic_summary_zh": "真实已登记HTTPS客户端固定destination/CA/timeout，claim一次nonce后发单次请求，限制body到1MiB、核精确KV版本/secret摘要，再通过原owner最终交付。AuthBus组合真实串接可信时间、policy、quota、dispatch持久围栏、provider观察和当前DB issuer结算；未知保留占用且不重试。",
+      "key_ranges": [
+        [
+          141,
+          228,
+          "已登记网络配置与精确operation/effect tuple"
+        ],
+        [
+          230,
+          368,
+          "实际quota→dispatch→provider→settlement组合"
+        ],
+        [
+          392,
+          479,
+          "单次网络/有界body/最终owner交付"
+        ],
+        [
+          509,
+          558,
+          "当前DB settlement_issuer消费者和pending语义"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "已确认F39-01普通错误语义缺口：provider已完成后，settle_observed中的两个evidence producer调用以?直接传播错误，未像其它结算失败一样附reservation_id与已有receipt；durable row仍保守，不是已释放配额。",
+        "本AuthBus函数与BaoFinalUseHost的独立approval/闭集callback是不同组合入口，未凭函数名认定两种产品组合已统一。"
+      ],
+      "product_chain_zh": "补齐B38未确认的当前DB issuer调用者：这里确实在验证结算前调用host.settlement_issuer。它消费secret provider而非数值encoder/NDU；evidence producer是外部trait，测试实现不代表生产服务。",
+      "limitations": [
+        "完整静态；没有网络、凭据读取或任何执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+      "bytes": 24850,
+      "sha256": "6a550539e42d5624717b8d35d079519f1b3b8674b49aa75142f50dfeadaa28ff",
+      "git_blob": "82d4eb7cf7df7dc8181ecfbb6c06473f8b156d8a",
+      "lines": 750,
+      "characters": 24850,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r013",
+        "b39r014",
+        "b39r015",
+        "b39r016",
+        "b39r017",
+        "b39r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          750
+        ]
+      ],
+      "semantic_summary_zh": "750行原Unix测试使用loopback TLS fixture与真实BaoClient/FinalUseAuthority，覆盖正常version/secret-only交付、失效/时间/response合同、无自动retry；后半用独立test-only时间/结算issuer和真实AuthBus数据库核完成成本及timeout仍held。",
+      "key_ranges": [
+        [
+          41,
+          138,
+          "真实loopback TLS与已登记grant fixture"
+        ],
+        [
+          149,
+          480,
+          "原client功能回归"
+        ],
+        [
+          482,
+          663,
+          "独立EvidenceProvider及durable AuthBus fixture"
+        ],
+        [
+          665,
+          750,
+          "成功结算与timeout占用两条真实组合测试"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "原EvidenceProvider始终返回正常签名fixture；750行中没有provider成功后trusted_time()/settlement_evidence()自身Err的receipt保留断言，F39-01需窄回归补齐。",
+        "测试源存在不代表本批或真实服务已运行；test-only keys不作生产凭据。"
+      ],
+      "product_chain_zh": "这是实际数值模型之外的资源/secret产品接口回归，最直接的现有正常fix gate材料。",
+      "limitations": [
+        "全文件静态；0TLS/数据库/测试运行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/lease_lifecycle.rs",
+      "bytes": 18223,
+      "sha256": "38e24a94df60a6c75e3ca4887d01800390ad4f470c7c98604362072586be214e",
+      "git_blob": "858b486ee74ba22073727a1d5c94d5e4e466e99c",
+      "lines": 553,
+      "characters": 18223,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r019",
+        "b39r020",
+        "b39r021",
+        "b39r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          553
+        ]
+      ],
+      "semantic_summary_zh": "DurableLeaseRegistryV1保存metadata-only Issue/Renew/Revoke原操作及provider观察，未知保持Unknown，只有显式Applied/Denied/NotApplied观察转换。全部变更先clone、validate、persist再替换内存；冷开上限8MiB，操作和lease各65536条，单lease metadata另限16KiB。",
+      "key_ranges": [
+        [
+          149,
+          185,
+          "bounded cold read与状态准入"
+        ],
+        [
+          195,
+          378,
+          "原操作准备/未知/观察对账状态机"
+        ],
+        [
+          380,
+          454,
+          "显式过期和clone后commit"
+        ],
+        [
+          477,
+          541,
+          "count/typed校验及实际持久writer"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F39-02普通容量合同不对称：冷读固定8MiB，而两平台writer只序列化、写、同步，无相同总字节admission。65536记录界及单lease16KiB界不推出整体8MiB；须统一读写预算并保留既已接纳operation的终态预留，不能只临时加cap堵住reconcile。",
+        "本模块不持有secret/网络client；ProviderLeaseObservation来自外部可信reconciler，不能把metadata状态或正常prepare当远端已执行。"
+      ],
+      "product_chain_zh": "提供secret lease metadata生命周期，但HTTPS读取和本registry未在本文件内自动组合；静态接口不证明实际cloud lease接线。",
+      "limitations": [
+        "无大数据容量复现、无provider调用、0项目执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/lease_lifecycle_tests.rs",
+      "bytes": 7408,
+      "sha256": "09e2602c54eaabde92a25c88bf4bc068e15ecd17683080ab7ad7de18d9fc0b0b",
+      "git_blob": "f914eddcf423e4e8dd5b4291ddf81d640520aeff",
+      "lines": 242,
+      "characters": 7408,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r023",
+        "b39r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          242
+        ]
+      ],
+      "semantic_summary_zh": "七项现有正常生命周期回归覆盖issue Unknown原身份对账、语义冲突、非Active issue观察不改盘、renew/revoke Unknown直到真实观察、NotApplied恢复与过期冷开。",
+      "key_ranges": [
+        [
+          26,
+          102,
+          "原issue/幂等/无durable mutation回归"
+        ],
+        [
+          104,
+          211,
+          "显式renew/revoke和NotApplied"
+        ],
+        [
+          213,
+          242,
+          "过期保存并拒绝续期"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "未包含整体serialized byte预算与冷读8MiB一致性验证；现有fixture规模很小，不作生产容量证明。"
+      ],
+      "product_chain_zh": "真实registry方法和文件冷开测试源；无网络lease实例，未运行。",
+      "limitations": [
+        "完整静态，不改原UNKNOWN语义。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/lease_lifecycle_windows.rs",
+      "bytes": 3875,
+      "sha256": "e44f12cfa6d2606c7de2f9d81b324810b9ba4740dc2ebbbe003acfec0a3ac8d3",
+      "git_blob": "e35a502e02126a1a01acb9c97f50144ccb9e552d",
+      "lines": 96,
+      "characters": 3875,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r025"
+      ],
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "semantic_summary_zh": "Windows adapter将整个目录和新建祖先句柄保留到owner销毁，以既有private-state API打开/替换文件，先验证句柄再truncate并同步，最后同步保留directory。",
+      "key_ranges": [
+        [
+          21,
+          72,
+          "retained目录链与实际私有child打开"
+        ],
+        [
+          74,
+          95,
+          "相同JSON持久替换顺序"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "与非Windows writer一样，没有把serialized bytes与主loader8MiB上限统一，属于F39-02同一问题而非独立计数。"
+      ],
+      "product_chain_zh": "保留平台私有路径库语义，不退回普通File/访问控制；没有实际Windows运行。",
+      "limitations": [
+        "只读已有接口集成，0执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/lib.rs",
+      "bytes": 6094,
+      "sha256": "34c8dc5e11bbf51c6a805562f038022a6fce9844fe2eb63edfa389d829a929f2",
+      "git_blob": "4619960ad38d965b903ca35cbbd5abd2eda0e704",
+      "lines": 184,
+      "characters": 6094,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r026",
+        "b39r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          184
+        ]
+      ],
+      "semantic_summary_zh": "实际模块导出清楚分离HTTPS consumer、final-use host、durable lease metadata与opaque secret boundary；legacy resolve只验证caller给定的metadata并生成DENY_ALL观察receipt，不能dispatch或证明provider lease。",
+      "key_ranges": [
+        [
+          17,
+          60,
+          "四模块和真实public API导出"
+        ],
+        [
+          118,
+          173,
+          "legacy metadata-only resolve与DENY_ALL"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "Legacy permission projection/opaque handle不能替代真实provider observation；lib导出本身不使lease registry与HTTPS产品链自动组合。"
+      ],
+      "product_chain_zh": "真实consumer与纯metadata投影并存；应沿具体调用入口分别记录，不因类型存在声称全模态训练可用。",
+      "limitations": [
+        "完整静态；0项目执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/lib_tests.rs",
+      "bytes": 10246,
+      "sha256": "8a51a0e1df9bc6429dfc09c6c982173d53080cde84bac3086d16bf0356efd8f2",
+      "git_blob": "6a042528b8b1217095b26fe8ce900fc13f83a5c3",
+      "lines": 290,
+      "characters": 10246,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r028",
+        "b39r029",
+        "b39r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          290
+        ]
+      ],
+      "semantic_summary_zh": "原库测试分别验证legacy opaque receipt与bounded metadata boundary：精确reference、版本/scope/时效、producer身份、完整grant字段及Denied/Unavailable/Indeterminate分类；即使Granted metadata也只能得到VerifiedUseTokenUnavailable和DENY_ALL。",
+      "key_ranges": [
+        [
+          14,
+          87,
+          "普通metadata fixture"
+        ],
+        [
+          90,
+          159,
+          "legacy receipt与bounded reference语法"
+        ],
+        [
+          161,
+          290,
+          "current permission只投影、不派发或自授权限"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这些fixture只调用纯metadata评估函数，不调用HTTPS/provider/FinalUseAuthority，不可计为实际secret消费成功。"
+      ],
+      "product_chain_zh": "与已读https_consumer真实网络链区别明确；确认permission projection不是kernel token或模型调用。",
+      "limitations": [
+        "仅静态原有功能测试，0复现/执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/secret_boundary_v1.rs",
+      "bytes": 15409,
+      "sha256": "0ff982e8ac626543b4791cf3a4ff64d296dd250cc9d0b788f2af79db131bc0e1",
+      "git_blob": "2ed3abc3c0ca6a4708f685c832c39fc992fbe2ba",
+      "lines": 465,
+      "characters": 15409,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r031",
+        "b39r032",
+        "b39r033",
+        "b39r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          465
+        ]
+      ],
+      "semantic_summary_zh": "纯metadata secret boundary先对reference/type/长度/版本/时效/producer和全部binding精确准入，再生成只有拒绝或VerifiedUseTokenUnavailable的私有decision；PROVIDER_DISPATCH_ENABLED恒false，authority恒DENY_ALL，Granted observation仍不能生成真实capability。",
+      "key_ranges": [
+        [
+          11,
+          105,
+          "独立bounded typed reference而非新wire grammar"
+        ],
+        [
+          154,
+          204,
+          "无成功/effect的decision枚举"
+        ],
+        [
+          252,
+          293,
+          "Granted也落缺少opaque token的观察"
+        ],
+        [
+          295,
+          465,
+          "全字段和metadata界限"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "该函数不读取secret、不调用provider，不可与实际HTTPS函数的回执混用；bounded metadata满足不等于外部授权有效。"
+      ],
+      "product_chain_zh": "资源和权限投影的消费者，只能提供可审观察，不是encoder/权重加载/最终数值forward。",
+      "limitations": [
+        "完整静态，不生成攻击负例或实际调用。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+      "bytes": 14445,
+      "sha256": "3bac22258b80b6dd653706b4378c703e3a29c78b4feaf0652052fbad608c7e4a",
+      "git_blob": "92836c83dc9cfc2a71fabace83783f58d9c993a9",
+      "lines": 409,
+      "characters": 14445,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r035",
+        "b39r036",
+        "b39r037"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          409
+        ]
+      ],
+      "semantic_summary_zh": "三项原Unix集成回归使用真实BaoFinalUseHost与FinalUseAuthority，验证未登记consumer、独立approval和provider I/O期间feed过期的正常拒绝；过期case以同一个ManualClock同时提供host和authority时间，并用loopback TLS推动观察。",
+      "key_ranges": [
+        [
+          67,
+          109,
+          "受控loopback server"
+        ],
+        [
+          121,
+          235,
+          "分离三个test-only角色与compat authority fixture"
+        ],
+        [
+          237,
+          409,
+          "三个真实host边界回归"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "没有AuthBus quota组合或真实模型callback，consumer只是AtomicBool/Ok fixture；不把secret最终入口测试等同全模态模型执行。"
+      ],
+      "product_chain_zh": "证明原测试源确实调用post-I/O feed freshness最终门，补齐BaoFinalUseHost→BaoClient调用链；实际通过需ROOT运行记录。",
+      "limitations": [
+        "完整静态；未打开listener、未执行或导入测试。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus.rs",
+      "bytes": 44249,
+      "sha256": "e46c0a6707e7657bf517029d2cbed92aac38882de344ef7400a5c7a67592b86f",
+      "git_blob": "c6ae2b5a511db147d64807bf9416ae5d7fe48d2c",
+      "lines": 1255,
+      "characters": 44249,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r038",
+        "b39r039",
+        "b39r040",
+        "b39r041",
+        "b39r042",
+        "b39r043",
+        "b39r044",
+        "b39r045",
+        "b39r046"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1255
+        ]
+      ],
+      "semantic_summary_zh": "B0–B3 qualification-only合同族：subject/resource/quota/request/lease/permit/receipt/revoke逐层验证schema、generation、revision和时间窗；lease相等state幂等、其他允许transition checked_add；receipt是观察不是外部effect ack。嵌入source manifest强制全authority flags false并记录gaps，实际checkout绑定另需validate_for_candidate。",
+      "key_ranges": [
+        [
+          147,
+          461,
+          "typed identity/resource/quota/request与非零/边界"
+        ],
+        [
+          463,
+          716,
+          "owner-CAS lease/permit构造"
+        ],
+        [
+          718,
+          973,
+          "观察receipt及撤销typed合同"
+        ],
+        [
+          975,
+          1255,
+          "历史Basil pin、完整source manifest与显式candidate guard"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "该合同族不打开listener、调用provider或加载模型；model_sha256只是身份摘要，不是权重loader。",
+        "canonical_bytes/普通validate与针对实际permit/lease/candidate的validate_against/for_candidate是不同层；消费者须调用正确入口，不能以JSON反序列化当授权。",
+        "Indeterminate在本有限lease transition表为不自动重开；不得把它与另外Bao metadata registry的显式reconcile状态机混成一个实现。"
+      ],
+      "product_chain_zh": "为调度/资源/可审身份提供结构合同；B38真实durable AuthBus store与本qualification类型不是因同名就自动接通。",
+      "limitations": [
+        "完整静态，既有标准完整性库只作格式校验，不研究密码学弱点。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b1.rs",
+      "bytes": 20141,
+      "sha256": "d3b026eb246ac5aa4d53230f40f7b2a184bc0478788823327b42d02db00a9ae3",
+      "git_blob": "40739cc5e033465d31ebdc1953e6053cea3b8605",
+      "lines": 524,
+      "characters": 20141,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r047",
+        "b39r048",
+        "b39r049",
+        "b39r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          524
+        ]
+      ],
+      "semantic_summary_zh": "B1只定义qualification-only的固定Basil route/key-generation profile和进程身份metadata；validate核完整allow/optional/deny清单、派生摘要及authority=false，optional route仍须以后独立permit。IdentityBinding将generation/launch nonce/subject摘要/epoch/fence和平台peer观察对齐。",
+      "key_ranges": [
+        [
+          24,
+          75,
+          "固定route profile与禁止自生key"
+        ],
+        [
+          141,
+          310,
+          "外部registration metadata及static-route gate"
+        ],
+        [
+          314,
+          519,
+          "完整process身份字段及派生subject校验"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "此模块不读取OS peer、不打开socket、不载入key；pidfd_bound等是提供者观察字段，不是本模块执行系统调用的证明。",
+        "key registration验证只是已有metadata格式合同，不能据非空algorithm字符串宣称后端实装或硬件key已就绪。"
+      ],
+      "product_chain_zh": "潜在资源/签名后端的静态qualification合同，不改变已有真实owner授权或HIA执行能力。",
+      "limitations": [
+        "普通接口/格式只读；未分析密码算法或访问任何key。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b1_tests.rs",
+      "bytes": 7366,
+      "sha256": "dda55dcb8787f0c7aa5c3a9b2ca6f541007c9ef32b38fe90c3c667ef45ff7e56",
+      "git_blob": "5069e5ce20b7048884d8996e4208f7a38e846c0f",
+      "lines": 219,
+      "characters": 7366,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r051",
+        "b39r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          219
+        ]
+      ],
+      "semantic_summary_zh": "六项原B1合同测试核固定route清单/禁自生key、registration必填字段、完整process身份与派生subject、严格serde字段以及authority默认false。所有peer/key/backend内容均为示例metadata。",
+      "key_ranges": [
+        [
+          7,
+          67,
+          "纯qualification fixtures"
+        ],
+        [
+          69,
+          132,
+          "profile和registration合同"
+        ],
+        [
+          134,
+          219,
+          "identity/serde/default-deny回归"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "没有Basil后端、OS peer或真实进程部署；不以fixture identity字段当已执行attestation。"
+      ],
+      "product_chain_zh": "静态合同消费者，只验证格式/对齐，没有资源派发或模型执行。",
+      "limitations": [
+        "全文件静态，0测试执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b2.rs",
+      "bytes": 28349,
+      "sha256": "cccba8e634952d460b7903b474b1d650e28f9daaa372f2d91863431e6b496aa5",
+      "git_blob": "2748e3d9c35a173223678235ced2b1045fc72116",
+      "lines": 809,
+      "characters": 28349,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r053",
+        "b39r054",
+        "b39r055",
+        "b39r056",
+        "b39r057",
+        "b39r058"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          809
+        ]
+      ],
+      "semantic_summary_zh": "B2八类wire/不可变观察合同显式authority=false；quota9状态canonical写出且旧名称仅decode alias，非terminal持续held，派发后经Indeterminate才能到reservation outcome。transition以revision/epoch校验、checked_add克隆更新。provider/peer/clock/resource广告均只观察，Unknown clock需非零有界uncertainty。",
+      "key_ranges": [
+        [
+          124,
+          182,
+          "admission观察"
+        ],
+        [
+          184,
+          401,
+          "九状态完整边与typed quota/CAS"
+        ],
+        [
+          403,
+          676,
+          "provider/operation/attenuation/peer结构合同"
+        ],
+        [
+          678,
+          809,
+          "bounded clock与resource advertisement"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "DispatchAccepted不是effect终态，Released/Refunded/Expired也不是effect成功；此类型transition不会代替后续实际evidence鉴别或外部quota修改。",
+        "ResourceAdvertisement.model和Available仅metadata，无资源探测/模型加载。"
+      ],
+      "product_chain_zh": "可表达NDU输出调度所需预算/身份/时间边界，但纯协议未实现最优分配或真实云provider。",
+      "limitations": [
+        "完整静态；没有H/资源profile变更或执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b2_tests.rs",
+      "bytes": 20105,
+      "sha256": "e5145cfe6afb8535cb10ea7c940a51b7c20d4605c48302ea62fb8adcb6acb10a",
+      "git_blob": "38eb6acdd6bca3e559660ff8221e79216a069f6f",
+      "lines": 532,
+      "characters": 20105,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r059",
+        "b39r060",
+        "b39r176",
+        "b39r177"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          532
+        ]
+      ],
+      "semantic_summary_zh": "B2 的八类 wire 记录使用固定 qualification fixtures 验证字段绑定、JSON canonical 形状和状态枚举；quota 全九态矩阵区分 DispatchAttempted/DispatchAccepted/PartiallyConsumed/Indeterminate 与 Released/Refunded/Expired，历史别名只解码，旧 Consumed 被拒绝。测试没有启动 provider、OS peer、真实广告或模型。",
+      "key_ranges": [
+        [
+          "1–280",
+          "固定 typed fixture、记录形状、digest 字段与绑定校验"
+        ],
+        [
+          "298–467",
+          "quota CAS、九态 canonical/alias 和完整状态矩阵"
+        ],
+        [
+          "469–532",
+          "provider revision、attenuation/clock 上界及 secret-free wire 往返"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "矩阵断言与 can_transition_to 共享实现，列举的 post-dispatch 不可直接终止断言提供额外窄约束，但不证明 durable provider 效果已结算。"
+      ],
+      "product_chain_zh": "资源/控制面 wire compatibility 的原测试源；synthetic-provider/model 字符串和 digest 只标识 fixture，不是 encoder、数值权重或云端可用性。",
+      "limitations": [
+        "仅静态阅读全文；未执行测试。",
+        "r061/r062 原显示截断零信用，使用 r176/r177 完整补读。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b3.rs",
+      "bytes": 71267,
+      "sha256": "b1556ec7612b528705b20e3d0207f0a4ad592af1c9f57cba1f2ea7805c019520",
+      "git_blob": "4e765aa4f04bb3d18b01132c0d1b8e57d983e11b",
+      "lines": 1886,
+      "characters": 71259,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r178",
+        "b39r064",
+        "b39r065",
+        "b39r066",
+        "b39r067",
+        "b39r068",
+        "b39r069",
+        "b39r070",
+        "b39r071",
+        "b39r072",
+        "b39r073",
+        "b39r074",
+        "b39r075",
+        "b39r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1400
+        ],
+        [
+          1401,
+          1540
+        ],
+        [
+          1541,
+          1680
+        ],
+        [
+          1681,
+          1820
+        ],
+        [
+          1821,
+          1886
+        ]
+      ],
+      "semantic_summary_zh": "B3 为 opaque SecretRef 刷新、轮换及 lookup-only 对账提供严格 wire 形状和 request/response 绑定；Succeeded/Quarantined 才终态，Indeterminate/ManualRequired 保持等待。SecretRefOperationRecord 是明确的本地 qualification 记录，外部回调必须给独立当前 fence；attempt/retry 校验在赋值前完成。",
+      "key_ranges": [
+        [
+          "1–125",
+          "明确 contracts-only/无 provider、socket、keystore 或 effect writer；确定性身份键封装"
+        ],
+        [
+          "184–399",
+          "outcome、状态机与独立 callback fence"
+        ],
+        [
+          "401–1316",
+          "refresh/rotate/status 的完整 typed request/response 验证"
+        ],
+        [
+          "1318–1425",
+          "本地记录、fence 以及错误原子 attempt 更新"
+        ],
+        [
+          "1427–1886",
+          "正常固定 fixture 和状态/绑定/错误原子性测试源"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "外部 signed tuple 在该层只进行结构和绑定检查；真正受信验证、当前时间及 provider 访问须由其他 consumer 完成，不能从此 API 推出部署。"
+      ],
+      "product_chain_zh": "这是资源对账合同与 qualification 状态机，不载入模型数值权重、不执行四模态 encoder、forward 或 NDU。状态查询不能转换成重新 dispatch 许可。",
+      "limitations": [
+        "全文静态审阅，原测试未执行；r063 截断零信用、r178 完整补读。",
+        "仅核标准摘要库封装的功能接口与绑定，不做密码算法或攻击分析。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b3_adapter.rs",
+      "bytes": 43906,
+      "sha256": "9cbf191a7171f8e092bc1e1561ae6f4f1f4d227449ecbb7886b1a74847c869f0",
+      "git_blob": "010da488a4c5dc0fbc565f7f4caea2ba513dcd7f",
+      "lines": 1133,
+      "characters": 43906,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r077",
+        "b39r078",
+        "b39r079",
+        "b39r080",
+        "b39r081",
+        "b39r082",
+        "b39r083",
+        "b39r084",
+        "b39r085"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1133
+        ]
+      ],
+      "semantic_summary_zh": "B3 adapter 明确是仅内存 qualification harness：ProcessBoundSecret 使用标准 Zeroizing 容器，backend/provider 通过同步 trait 注入；同 operation 的 request digest 与 kind 一致才重放缓存响应，token-family claim 在 provider 前建立但无 durable fsync。status 只调用 provider lookup，不 resolve secret 或 dispatch。",
+      "key_ranges": [
+        [
+          "1–41",
+          "qualification-only 与全部 authority/execute/production 标志 false"
+        ],
+        [
+          "163–343",
+          "受限 Debug、Zeroizing 与固定内存 backend"
+        ],
+        [
+          "398–715",
+          "内存 operation/claim、refresh/rotate 和 lookup"
+        ],
+        [
+          "718–1133",
+          "typed response 构造、状态更新、响应缓存及本地 fixture digest"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "待结合本批 integration tests 核对：apply_status_transition 将仍 Indeterminate 的 lookup outcome 映成 LookupRetryable，状态机因此转 Backoff；后续 lookup 进入时只为 Indeterminate/ManualRequired 准备 Reconciling，需明确正常持续对账路径。这是 qualification 恢复语义问题，未声称真实 provider 重试或权限绕过。"
+      ],
+      "product_chain_zh": "能证明本地 trait 组合与 operation-before-call 顺序；没有真实 OpenBao client、网络监听、durable store，也没有任何模型训练或资源实际可用性凭据。",
+      "limitations": [
+        "全文静态审阅；未调用 provider、测试、H 或项目代码。",
+        "标准 zeroize/摘要库仅审功能集成，不研究密码机制。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b4.rs",
+      "bytes": 49758,
+      "sha256": "96abf96c74601953a60e28bea0d7979f12d812ecf4013754d4a81fcbef5cec83",
+      "git_blob": "52f3b246bb3cc6d845152a70a47c345da38c92d8",
+      "lines": 1337,
+      "characters": 49758,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r086",
+        "b39r087",
+        "b39r088",
+        "b39r089",
+        "b39r090",
+        "b39r091",
+        "b39r092",
+        "b39r093",
+        "b39r094",
+        "b39r095"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1337
+        ]
+      ],
+      "semantic_summary_zh": "B4 是测试/显式 qualification feature 下的内存 scheduler 模型。它使用五维整数 quota、unknown 拒绝、跨维原子预留、当前 resource fence、subject 权重服务债与同 subject EDF；操作先校验计数并用 clone rollback 覆盖错误路径，complete 把 concurrency 作为临时占用归还。",
+      "key_ranges": [
+        [
+          "1–46",
+          "明确非 daemon/provider/product scheduler，authority false"
+        ],
+        [
+          "50–349",
+          "五维 quota、request/resource/permit 合同"
+        ],
+        [
+          "425–807",
+          "事务快照、enqueue/grant/complete/release/rebind"
+        ],
+        [
+          "809–935",
+          "队列过期、weighted/EDF 选择和 Jain ppm"
+        ],
+        [
+          "937–1337",
+          "正常 quota/公平性/错误原子/非生产状态测试源"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "rebind 后旧 permit 持续 held、旧 callback 拒绝；该本地模型没有实现后续真实 owner reconcile writer，不能把注释当成已完成恢复链。",
+        "Jain ppm 用整数与 saturating 算术；本文件固定小型 fixture 范围的断言不是任意规模计数的数值精确性证明。"
+      ],
+      "product_chain_zh": "给资源/输出组合的预算调度提供本地参照，未调用 encoder、模型权重或 NDU utility，也未实际连接 Colab/Kaggle 配额。",
+      "limitations": [
+        "仅静态阅读全文，未执行测试、scheduler 或任何复现。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_b5.rs",
+      "bytes": 54689,
+      "sha256": "62b19602c73ecbed34804ef03c9fee5bf8c10cd87b7ff1422f8fe6c2537b1eb3",
+      "git_blob": "c2a38e3ab289c0302682f2ba310e5f09a6076138",
+      "lines": 1493,
+      "characters": 54689,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r096",
+        "b39r097",
+        "b39r098",
+        "b39r099",
+        "b39r100",
+        "b39r101",
+        "b39r102",
+        "b39r103",
+        "b39r104",
+        "b39r105",
+        "b39r106"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1400
+        ],
+        [
+          1401,
+          1493
+        ]
+      ],
+      "semantic_summary_zh": "B5 是显式 qualification build 下的 append-only 内存 WAL 参考模型。Vec<Record> 与 typed fsync_witness 表示顺序，不执行物理 fsync；dispatch_once/crash_after_call 只增加 adapter_calls 计数。reopen 从完整 JSON 记录重建 maps，未知/未终结效果恢复给 LookupOnly，outbox 按 idempotency/payload 去重。",
+      "key_ranges": [
+        [
+          "1–48",
+          "qualification-only 与全部生产/authority 标志 false"
+        ],
+        [
+          "193–360",
+          "内存 witness、records 与 append"
+        ],
+        [
+          "402–698",
+          "模拟 dispatch、查状态终结与 outbox"
+        ],
+        [
+          "700–1129",
+          "reopen/recover 和标准完整性摘要校验"
+        ],
+        [
+          "1132–1493",
+          "本地正常/错误恢复测试；末尾一千次同边界、不同标识"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "fsync_witness 的 directory_fsync=true 是固定内存字段，不是 syscall 观察；RPO0/one_thousand_crash_points 的测试名不能据以宣称实际磁盘或一千种独立故障边界。"
+      ],
+      "product_chain_zh": "为真实资源执行中的 UNKNOWN→lookup-only→终态保持提供参照；不产生云任务、provider 调用、模型权重 checkpoint 或 NDU 训练结果。",
+      "limitations": [
+        "全文静态审阅；没有执行 WAL、crash helper、测试或构造异常日志。",
+        "只核普通文件完整性和标准库接口，不做密码分析。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authbus_tests.rs",
+      "bytes": 12248,
+      "sha256": "e3052c5d6f67eafca3ea075d4b66b2def881880e49bd4cd133b165be8e2b9432",
+      "git_blob": "5ee802e4815119977b47055a46d849593b7cd936",
+      "lines": 334,
+      "characters": 12248,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r107",
+        "b39r108",
+        "b39r109"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          334
+        ]
+      ],
+      "semantic_summary_zh": "基础 AuthBus 合同测试固定 historical source manifest 与 golden JSON/digest；候选验证单独要求 exact commit/tree，fixture 的 NOT_RUN/NOT_CAPTURED/LOCAL_QUALIFICATION_ONLY 明确保留。另核 request/subject generation、lease CAS、permit/receipt/revoke 绑定及 secret-free wire shape。",
+      "key_ranges": [
+        [
+          "45–147",
+          "历史 manifest 针与 exact observed candidate 验证"
+        ],
+        [
+          "149–305",
+          "request/lease/permit/receipt/revoke 的 typed 正常与拒绝断言"
+        ],
+        [
+          "307–334",
+          "wire round-trip 与 opaque reference 序列化"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这些固定 fixture 的通过条件不能升级为当前 checkout 的运行证明；model_sha256 只是 fixture 内容标识，没有读取数值 checkpoint。"
+      ],
+      "product_chain_zh": "基础 typed 合同兼容性；未构成模型或真实资源执行链。",
+      "limitations": [
+        "全文静态审阅，未执行原测试。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+      "bytes": 28639,
+      "sha256": "68c2694defb619732185319541a280e2f29e3396b3655f9ad596ae4190b49e7a",
+      "git_blob": "70254349e2cbb25597f4fdbca50e3e7ae001d94d",
+      "lines": 844,
+      "characters": 28639,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r110",
+        "b39r111",
+        "b39r112",
+        "b39r113",
+        "b39r114",
+        "b39r115",
+        "b39r116"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          844
+        ]
+      ],
+      "semantic_summary_zh": "本测试解析 CALLERS.toml，校固定 upstream/candidate、唯一 surface/excluded 列表和 named product paths，G3/G4/G5 条目分别保持 bounded qualification 的 true/false 字段及历史证据针。部分 caller 路径只检查 is_file，未调用对应产品代码或重新收取历史 receipt。",
+      "key_ranges": [
+        [
+          "1–234",
+          "manifest schema/唯一性、live named chain 与 retired surfaces"
+        ],
+        [
+          "237–368",
+          "G3 default Agentd writer 与明确未qualified项目"
+        ],
+        [
+          "370–527",
+          "G4 exact historical pins、text_only scope 与 path existence"
+        ],
+        [
+          "529–844",
+          "G5 bounded/expansion/recovery manifest assertions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "manifest 布尔字段、路径存在和历史 receipt 字符串可防意外说明漂移，不能独立证明当前源码运行通过或全模态消费接线。"
+      ],
+      "product_chain_zh": "明确 ordinary Codex 不继承 Agentd writer profile；G4 input scope 仍 text_only，G5 product_caller_named=false、provider exactly-once/acceptance/promotion false。本测试不是 encoder→NDU 数值训练 producer。",
+      "limitations": [
+        "全文静态审阅，未执行任何被列出的 qualification/test/lifecycle 动作。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/canonical.rs",
+      "bytes": 751,
+      "sha256": "5710602d0ed199727e7ce9176dba3a72ebf367bc201d8ec3ba8c006d850e5353",
+      "git_blob": "04532b02d815823a36d83f1f5d991f71cb71f98e",
+      "lines": 31,
+      "characters": 750,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r117"
+      ],
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "semantic_summary_zh": "标准 sha2 SHA-256 的长度前缀文本封装；part.len 按 UTF-8 byte length 编码为 big-endian u64，原单测固定 é 的 golden 字节摘要。",
+      "key_ranges": [
+        [
+          "6–18",
+          "标准库调用和长度前缀编码"
+        ],
+        [
+          "20–31",
+          "UTF-8 byte count 的正常 compatibility fixture"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "稳定合同标识的功能组件，不执行模型或构成密码研究。",
+      "limitations": [
+        "只审既有库集成/序列化正确性；没有密码分析或算法研究。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/identity.rs",
+      "bytes": 2133,
+      "sha256": "adeae1abde5f75cce1e10ba51f789fbc01b089167ec4f42b93efc81a847d23d8",
+      "git_blob": "e90ee04107f43a348dff2cb4be729b9df0f959a0",
+      "lines": 81,
+      "characters": 2133,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r118"
+      ],
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "semantic_summary_zh": "ActionId/DecisionId/ReceiptId 是 versioned typed 字符串；构造使用标准 SHA-256 的长度前缀元组编码，ActionId parse 委托 stable_id。原正常单测区分不同文本分段并核确定性。",
+      "key_ranges": [
+        [
+          "8–57",
+          "三个 typed ID 的构造与访问"
+        ],
+        [
+          "59–81",
+          "标准摘要库封装及正常确定性测试"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具调用/决策/回执关联身份；这些 ID 不包含数值模型权重或质量信号。",
+      "limitations": [
+        "全文静态，未执行单测；只核功能接口。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/stable_id.rs",
+      "bytes": 385,
+      "sha256": "66e5591c9461eb33ca8edbfbbbe331a2634d47c56e3f284561c7dc5bd4d21f0c",
+      "git_blob": "73febee3d89d9e56a66b94f6bd721614c329d9a0",
+      "lines": 14,
+      "characters": 385,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r119"
+      ],
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "semantic_summary_zh": "通用 typed ID parser 先核规定字符串前缀，再委托 Sha256Digest::parse 校剩余摘要文本，成功返回原字串。",
+      "key_ranges": [
+        [
+          "1–14",
+          "完整短 parser"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已有身份类型的格式校验函数，不包含模型或运行行为。",
+      "limitations": [
+        "仅静态功能审阅，未执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/tests/authbus_b3_adapter_qualification.rs",
+      "bytes": 20313,
+      "sha256": "e1695529bfa514909888fd296606e1080ac316dfe62a7aac04c38f8ba13fc734",
+      "git_blob": "8da7dee4f9db6f942a55afdf73a0f8d025124652",
+      "lines": 525,
+      "characters": 20313,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r120",
+        "b39r121",
+        "b39r122",
+        "b39r123"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          525
+        ]
+      ],
+      "semantic_summary_zh": "feature-gated B3 adapter integration 使用 ScriptedProvider 和内存 QualificationSecretBackend，计数同步 refresh/rotate/status 调用并校 opaque 返回。直接成功/原响应重放、backend typed error、invalid grant、丢响应后一次成功 lookup、过期 fence 与格式不全响应均有既有断言。",
+      "key_ranges": [
+        [
+          "1–301",
+          "显式 qualification feature、固定 backend 与 scripted provider"
+        ],
+        [
+          "303–412",
+          "普通成功/错误与 replay"
+        ],
+        [
+          "414–449",
+          "Unknown refresh 后第一次 lookup 即成功"
+        ],
+        [
+          "451–525",
+          "fence、rotation 及响应校验失败保持 Indeterminate"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "现有 loss test 不覆盖第一次 status 仍 Unknown、后续 status 成功的普通持续对账；本批 adapter 全文已确认该分支会转 Backoff，随后成功 lookup 的状态转换失败。"
+      ],
+      "product_chain_zh": "本地组合测试，不访问 OpenBao 服务，也不执行模型、encoder 或云资源。",
+      "limitations": [
+        "仅静态阅读全文；没有运行 ScriptedProvider 或任何 fault/reproduction。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/tests/authbus_local_qualification.rs",
+      "bytes": 11821,
+      "sha256": "948c91d4714dfd877383ddf378948864816ceaa4c8f48b3762b402dd376e98f6",
+      "git_blob": "2b2fbeb97515869169bc92b3ae39aecc10d11eea",
+      "lines": 319,
+      "characters": 11821,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r124",
+        "b39r125",
+        "b39r126"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          319
+        ]
+      ],
+      "semantic_summary_zh": "显式 authbus-local-qualification feature 的 integration 回归只调用 B4 LocalScheduler/B5 LocalB5Wal：unknown quota、重复请求、当前 permit 计费、序列化内存 snapshot 的 lookup-only 恢复和 outbox typed 一致性；结尾静态断言全部 production/authority 标志 false。",
+      "key_ranges": [
+        [
+          "1–127",
+          "固定本地 fixture 与私有 wire 映射"
+        ],
+        [
+          "128–294",
+          "B4/B5 本地正常/拒绝边界测试源"
+        ],
+        [
+          "296–319",
+          "全部 qualification-only 标志断言"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "没有网络或真实 fsync；测试字段/名称不能作云任务恢复或模型权重冷加载的实际证据。",
+      "limitations": [
+        "完整只读审阅，未执行测试、异常 snapshot 或项目源码。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/g5_main.rs",
+      "bytes": 6361,
+      "sha256": "af7785765d33608999b5a60b828efb91960b227a6158051dcccf8e118c0fa6e4",
+      "git_blob": "30e7a97e86dc058f94567ef5ff47989cb0757f87",
+      "lines": 165,
+      "characters": 6361,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r127",
+        "b39r128"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          165
+        ]
+      ],
+      "semantic_summary_zh": "G5 trust-assessor CLI 在 exact historical SSD/worktree/lane 环境下支持 prepare-g5 与 assess-g5；解析固定 head/evidence/policy 路径及 now/lifetime，选择 absent 或外部 detached signature，只调用 trust library 并打印 JSON。",
+      "key_ranges": [
+        [
+          "13–82",
+          "两个命令形状与 library 请求"
+        ],
+        [
+          "84–141",
+          "共同 typed 输入解析"
+        ],
+        [
+          "143–165",
+          "历史隔离 lane 环境约束"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "此入口明确绑定原 G5 lane，不是当前研究或云资源的通用执行入口；不能为了调用方便修改环境约束或视为新的 acceptance。"
+      ],
+      "product_chain_zh": "操作员资格说明/外部签名评估 CLI；不产生模型训练、checkpoint 或执行资源许可。",
+      "limitations": [
+        "仅静态阅读全文，未运行 CLI、环境修改、签名或子进程。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/g5_trust.rs",
+      "bytes": 32956,
+      "sha256": "6b470ff5af68bbef709376b30e82ff2732b2f1ff59b73c48e971aa82a5f3854b",
+      "git_blob": "4a767f487138eef390cec1645b51b25c19848df4",
+      "lines": 938,
+      "characters": 32956,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r129",
+        "b39r130",
+        "b39r131",
+        "b39r132",
+        "b39r133",
+        "b39r134",
+        "b39r135"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          938
+        ]
+      ],
+      "semantic_summary_zh": "G5 独立 trust preparation 读取 externally pinned canonical policy/allowed_signers/revocation，以 exact head/evidence 和短时 nonce 构造新私有 challenge；评估时重新加载外部 trust、核 canonical/identity/time/revocation，再通过既有 OpenSSH verifier 核 detached signature。所有 assessment authority 始终 false，即使 SIGNATURE_VERIFIED_NO_AUTHORITY。",
+      "key_ranges": [
+        [
+          "257–408",
+          "prepare/assess 的独立读入、challenge-only 写入与状态"
+        ],
+        [
+          "462–700",
+          "外部 policy/revocation 与 exact head/evidence 校验"
+        ],
+        [
+          "702–835",
+          "bounded identity/path/wire parser 和标准库 public-key 格式检查"
+        ],
+        [
+          "837–934",
+          "Unix OpenSSH 子进程、独立 inherited-pipe byte inputs；非 Unix 明确拒绝"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "READY_FOR_CHALLENGE 和签名验证均不创建 operator acceptance、不更改 CALLERS/部署/解除冻结；当前值由调用者显式提供，不能据源文件存在认定实际外部信任仪式已完成。"
+      ],
+      "product_chain_zh": "外部人工信任与候选证据评估组件；没有模型/encoder/NDU计算或 HeptaRuntime 资源调度。",
+      "limitations": [
+        "仅静态功能/标准验证库集成审阅；未调用 ssh-keygen、签名、读取凭据或运行项目。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/g5_trust_tests.rs",
+      "bytes": 14532,
+      "sha256": "e821cef601636f1dcb868f474badd89700b71115694fa5edb161dde9a95a2411",
+      "git_blob": "205238139e1236ee19eeee6447fbfda36d6eeea3",
+      "lines": 400,
+      "characters": 14532,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r136",
+        "b39r137",
+        "b39r138"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          400
+        ]
+      ],
+      "semantic_summary_zh": "G5 trust 的原测试以私有 tempdir/test_ssh_identity 建 canonical policy、revocation 和 bounded challenge；校 READY/half-open expiry、exact candidate、外部撤销变更及 canonical 拒绝。Unix 原签名测试调用现有 OpenSSH，非 Unix 明确 INVALID，二者都不授权。",
+      "key_ranges": [
+        [
+          "33–252",
+          "prepare/assess 的既有正常与拒绝断言"
+        ],
+        [
+          "254–400",
+          "固定 candidate/evidence 与私有 fixture 建立、正常标准验证工具调用"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是信任组件正常 interoperability 测试源；fixture 身份和文件不是用户凭据或当前真实 acceptance。",
+      "limitations": [
+        "完整静态审阅；没有生成密钥、签名、运行 ssh-keygen 或读取任何外部凭据。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/trust.rs",
+      "bytes": 14169,
+      "sha256": "a3053dc29018e8799612570ed22f665228c848422ad91da9083ef3683300ab8f",
+      "git_blob": "cceef4a4a0195b7e510a119742433ca33b0f011f",
+      "lines": 388,
+      "characters": 14169,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r139",
+        "b39r140",
+        "b39r141"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          388
+        ]
+      ],
+      "semantic_summary_zh": "acceptance TrustAnchor 独立载入 externally pinned canonical policy、exact acceptance-store root 与单 allowed signer；验证 read-bound SSHSIG，经 OpenSSH 子进程处理 statement，返回验证签名的字节身份。Unix 继承 pipe 持有固定已读内容，非 Unix backend 明确拒绝。",
+      "key_ranges": [
+        [
+          "62–122",
+          "独立 pin 与 store-root/signer binding"
+        ],
+        [
+          "124–195",
+          "bounded path/base64 signature 输入及标准 verifier 调用"
+        ],
+        [
+          "198–294",
+          "policy/standard public-key wire shape"
+        ],
+        [
+          "316–380",
+          "inherited descriptors 与平台边界"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "trust policy scope 明确 external revocation responsibility、no local KRL；这层没有自动查询实时撤销服务，也没有在源码读取时完成 acceptance 仪式。"
+      ],
+      "product_chain_zh": "标准签名验证库/工具的产品功能集成，提供外部 acceptance 依据；不读取模型或执行训练。",
+      "limitations": [
+        "仅静态功能审阅，不验证密码算法强度、不执行签名/子进程/测试。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/trust_tests.rs",
+      "bytes": 8658,
+      "sha256": "23a802652edf99846116025c6d69d75eeca87be329a1f93d40848bc9583935f4",
+      "git_blob": "2a4db951d6fd762bb39357a38191e87d90fcda1f",
+      "lines": 251,
+      "characters": 8658,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r142",
+        "b39r143"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          251
+        ]
+      ],
+      "semantic_summary_zh": "原 trust integration tests 在 test-owned temporary root 建策略与 SSH identity，验证 exact namespace、stored receipt base64 的普通往返、externally pinned digest/store/principal 与平台拒绝。所有 key 文件均 fixture 构造语义，源码读取不接触真实密钥。",
+      "key_ranges": [
+        [
+          "25–128",
+          "既有标准 verifier interoperability 与 typed refusal 测试源"
+        ],
+        [
+          "130–251",
+          "私有 fixture、标准签名工具和 create_new 输出 helpers"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "acceptance 组件标准库/工具互操作回归，不是当前操作员许可、部署或模型能力证明。",
+      "limitations": [
+        "完整只读；没有生成密钥、运行验证器/测试或评估密码强度。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/authority_signer.rs",
+      "bytes": 18861,
+      "sha256": "5f68e4c1498149fe58f12ce19c7505557d1733f77a8b5f120ce603b58b8df452",
+      "git_blob": "aaab6e572b5663e9948da731a25eb708a227bdbc",
+      "lines": 515,
+      "characters": 18861,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r144",
+        "b39r145",
+        "b39r146",
+        "b39r147"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          515
+        ]
+      ],
+      "semantic_summary_zh": "离线 authority signer 与 supervisor daemon 分离，不生成密钥；显式 owner-controlled file/FD 读入有限 raw/hex seed、有限 tagged JSON 请求，调用既有 H7ArtifactSigner 或 ProductionGrantSigner。正常返回路径清零临时输入，响应仅为签名 envelope/grant。",
+      "key_ranges": [
+        [
+          "30–156",
+          "bounded 显式 key source 与 Unix FD ownership"
+        ],
+        [
+          "158–269",
+          "tagged 请求读取和两个标准 signer 调用"
+        ],
+        [
+          "271–315",
+          "seed 编码与临时缓冲处理"
+        ],
+        [
+          "317–515",
+          "固定 fixture 的格式/正常签名互操作/FD 仍打开回归源"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "FD 原测试仅核 caller descriptor 仍有效，没有核 reader offset 保持；不把测试名解释成无读取副作用。",
+        "H7 fixture 由 qualification trajectory/propose_artifact 产生；签名成功不等于真实数值权重训练或新 checkpoint 加载。"
+      ],
+      "product_chain_zh": "为已有 H7 artifact 与 H8/H9 release transition 绑定独立外部许可；实际 runtime 的 artifact/数值头 consumer 仍需其独立实现与运行证据。",
+      "limitations": [
+        "全文静态功能审阅；无真实密钥读取、签名生成、算法研究或测试执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs",
+      "bytes": 4134,
+      "sha256": "f9c9db09693f76b20f5f058cc6d0bc8afb0dc9394d64bf85b16db87c2e39ee2c",
+      "git_blob": "9ee951bf3959ff44fd7677a3cf800ed3e3b6cd15",
+      "lines": 108,
+      "characters": 4134,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r148"
+      ],
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "semantic_summary_zh": "离线 signer CLI 默认拒绝，要求显式 --sign、恰一个 key-file/key-fd；禁止 key fd0 与 request stdin 冲突，拒绝重复选项，读取请求后按对应 signer 产生仅 stdout 的 typed JSON。",
+      "key_ranges": [
+        [
+          "19–55",
+          "显式确认/源互斥与输出"
+        ],
+        [
+          "57–108",
+          "完整 option parser"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "把外部 reviewable request 送给签名组件，不启动 daemon、不生成模型或执行模型请求。",
+      "limitations": [
+        "仅静态阅读全文；没有调用签名入口。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-final-use-approver.rs",
+      "bytes": 3159,
+      "sha256": "e7f81e6d3f1d3ea7fd569c1a7b2754f7ce55be9a9ca6c0bf2340a48e0cb5beb8",
+      "git_blob": "c19c13c573882e493d6fef7c1f464d51c4c1a0fb",
+      "lines": 96,
+      "characters": 3159,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r149"
+      ],
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "semantic_summary_zh": "独立 FinalUse approval CLI 读取≤16KiB grant，构造 for_grant approval；Unix 通过 owner-only/singly-linked/O_NOFOLLOW 文件载入32-byte seed，调用标准 signer，非 Unix 需专用 backend。",
+      "key_ranges": [
+        [
+          "29–61",
+          "approve CLI、bounded grant 与 typed response"
+        ],
+        [
+          "63–96",
+          "标准 key custody integration 与平台拒绝"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "与 grant issuer 独立的 approval producer；不安装 verifier、不传输 grant、不执行 final-use，也不读取模型权重。",
+      "limitations": [
+        "只审现有库集成和普通文件 ownership；无真实 key/签名操作或密码分析。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-final-use-revocation-signer.rs",
+      "bytes": 3410,
+      "sha256": "f10db5d67945c71e572d2b585ae06c619600ad140f4ebed22541119669509c9c",
+      "git_blob": "008b5deb7c4bd4b9592fc9104aa51d1a53a3a1bb",
+      "lines": 98,
+      "characters": 3410,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r150"
+      ],
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "semantic_summary_zh": "显式 sign CLI 读取≤8MiB revocation head，绑定 distributor 与 validity window，调用标准 Ed25519 signer 生成 JSON update；外部分发明确不属于该工具。Unix key custody 与 approver 相同、其他平台拒绝。",
+      "key_ranges": [
+        [
+          "29–66",
+          "bounded stdin、update 和输出"
+        ],
+        [
+          "68–98",
+          "owner-controlled key source 与平台界限"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只生产 authenticated revocation update；持久 current head、fanout 和 freshness 必须由独立 host consumer 完成。不是资源/模型实际可用性证明。",
+      "limitations": [
+        "完整静态审阅；无签名或实际分发。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-final-use-signer.rs",
+      "bytes": 2694,
+      "sha256": "8532f757ca1ee8b72f3b2bb3b5831e8834b99dfab9302705f9add63b4fb9a15a",
+      "git_blob": "4ac3677656a2a37c963ce36ffa7dbdfa968e3f74",
+      "lines": 79,
+      "characters": 2694,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r151"
+      ],
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "semantic_summary_zh": "独立 grant signer 只接受显式 sign --key，限16KiB proposal、验证 signing_bytes，Unix通过 owner-only/singly-linked/O_NOFOLLOW key file 读取固定32-byte seed，标准 signer 输出 SignedFinalUseGrant；非 Unix 明确拒绝。",
+      "key_ranges": [
+        [
+          "23–50",
+          "显式 grant 输入与标准输出"
+        ],
+        [
+          "52–79",
+          "Unix key source 与平台边界"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "生产 grant 的离线 producer，不包含 approval、revocation fanout、host install 或 final-use callback。",
+      "limitations": [
+        "全文静态；无真实 key、签名或命令执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-authority-bundle.rs",
+      "bytes": 6286,
+      "sha256": "24c8c5973fe5e2b7e613db029d75254b0ca773661f110c907c309470f2d434f2",
+      "git_blob": "7364a70d027ed4c8def9fd1d0ba752849a6ff55d",
+      "lines": 171,
+      "characters": 6286,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r152",
+        "b39r153"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          171
+        ]
+      ],
+      "semantic_summary_zh": "离线 public authority bundle 工具解析两组 verifier key/ID/非零epoch，读取固定 raw/hex 公钥，构造 ProductionAuthorityBundle 并以 create_new、Unix0600、file/parent fsync 写一个新输出；不持有私钥。",
+      "key_ranges": [
+        [
+          "9–85",
+          "输入映射与 bundle 构造"
+        ],
+        [
+          "87–138",
+          "bounded public-key read 与 create_new durable output"
+        ],
+        [
+          "141–171",
+          "epoch/UTF-8/hex/usage"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "生成受控 public verifier bundle，daemon 的显式配置载入与 actual grant consumption 是另一环节；bundle SHA 不代表模型 weight SHA。",
+      "limitations": [
+        "只读静态审阅；未创建 bundle、目录、签名或执行项目。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/signed_authority.rs",
+      "bytes": 41386,
+      "sha256": "8489929f8a87a2fdf099da0cb30e82ce12072b68209acfa739356e33b8c60f87",
+      "git_blob": "eaa8e2442e25fda6d85307042e0577b39acfb44b",
+      "lines": 1131,
+      "characters": 41386,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r154",
+        "b39r155",
+        "b39r156",
+        "b39r157",
+        "b39r158",
+        "b39r159",
+        "b39r160",
+        "b39r161",
+        "b39r162"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1131
+        ]
+      ],
+      "semantic_summary_zh": "生产 supervisor admission 要求 qualification H7 envelope 之外另有独立 pin 的 production grant。grant 绑定 agent、source/target release、H7 envelope/artifact、control revision、lifecycle generation、authority epoch 和短时窗口；verifier 同时验证独立 H7 verifier。recovery decision 只允许终结已观察的 durable source/target outcome，不直接移动 release。",
+      "key_ranges": [
+        [
+          "78–185",
+          "recovery decision 的完整 observed transaction/release binding"
+        ],
+        [
+          "187–383",
+          "外部 production grant/recovery signer"
+        ],
+        [
+          "385–587",
+          "独立 trust roots 与 current expected values 验证"
+        ],
+        [
+          "589–749",
+          "shape、transition 对应关系、Queued receipt"
+        ],
+        [
+          "847–1131",
+          "正常固定 fixture 与 epoch/expiry/cas 测试源"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "Queued receipt 明确仅表示 transition 进行中，不表示子进程 healthy；artifact digest/signature binding 不等同于读取或更新该 artifact 的数值模型权重。",
+        "实际 caller 仍须独立提供当前 owner/control/observed release；本文件验证这些参数而非主动取得 runtime 当前状态。"
+      ],
+      "product_chain_zh": "这是 H7 管理 artifact 与真实 release 生命周期之间的权限/身份层；未实现 encoder forward、NDU utility 或训练更新。",
+      "limitations": [
+        "全文静态审阅；无签名计算、密码强度分析、H/模型/测试执行。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/authority_distribution.rs",
+      "bytes": 8668,
+      "sha256": "c39dc4f7f4c322ffd75a2174bc0bf5897ec7a757aeb3230889d86343f4e2e0d9",
+      "git_blob": "e7d876bc660359de269456793dff3f8e305c301b",
+      "lines": 272,
+      "characters": 8668,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r163",
+        "b39r164"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          272
+        ]
+      ],
+      "semantic_summary_zh": "authority distribution 集成测试构造独立 H7/grant fixture keys 与 public bundle，校 pinned bundle 的 signer epoch、身份、grant expiry/daemon authority epoch；第三个正常 lifecycle case 通过真实 FleetRegistry 文件API register/install/allow/revoke/resolve，安装内容是固定退出脚本而非模型。",
+      "key_ranges": [
+        [
+          "21–160",
+          "public bundle 与标准 grant verification 正常/拒绝回归源"
+        ],
+        [
+          "162–209",
+          "当前 FleetRegistry release policy owner 的撤销可见性"
+        ],
+        [
+          "211–272",
+          "固定 H7 qualification artifact 和 grant fixture"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际覆盖的是 release policy/store consumer 的原测试设计；不包含真实模型采样、四模态训练、HIA forward 或数值 checkpoint。",
+      "limitations": [
+        "完整静态审阅；未运行测试、脚本、key 或 filesystem mutation。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+      "bytes": 9087,
+      "sha256": "d53f1367b807ab884ac7d3fa18b088b6931b7403cde782fa05c499da107606f5",
+      "git_blob": "2a186f468fcac46df5f75a5565136982a3ee6de9",
+      "lines": 255,
+      "characters": 9087,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r165",
+        "b39r166"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          255
+        ]
+      ],
+      "semantic_summary_zh": "两个正常 signed-intent 恢复测试使用 FleetRegistry 的持久状态与 NoProcessDriver：精确当前 unresolved intent digest 的 abort directive 经 recover 成 Aborted，第二次 cold recover 不复活；另一 intent 的旧 directive 保持 RecoveryRequired。driver 的任何 spawn/poll/stop 都返回错误。",
+      "key_ranges": [
+        [
+          "34–121",
+          "NoProcessDriver、普通 fleet/config/raw fixture"
+        ],
+        [
+          "124–204",
+          "当前 intent 精确终结及再次 cold recover"
+        ],
+        [
+          "206–255",
+          "不同 intent directive 保持 quarantine"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "覆盖 release control intent 的正常文件恢复设计，不启动真实进程、不加载数值模型 checkpoint，也不是用签名 receipt 替代训练。",
+      "limitations": [
+        "全文静态审阅；未运行 recovery、fixture 写入或测试。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/verify_generated.mjs",
+      "bytes": 2453,
+      "sha256": "eecd1536cf292221bf8962151a02dfeffcd93777f15e0121c83643ee15d9665c",
+      "git_blob": "d1e686821f28c4f54f3d7215fc02ea1b7dddf05c",
+      "lines": 47,
+      "characters": 2451,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r167"
+      ],
+      "read_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "semantic_summary_zh": "generated JavaScript consumer compatibility gate 导入已有 binding，校 StableId128byte、Rust ID grammar、authority DENY-only、metadata frozen，以及 nearest-ties-even profile 与 FixedQ32 toward-zero arithmetic 的显式区分。",
+      "key_ranges": [
+        [
+          "1–47",
+          "完整 generated JS consumer gate"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "未覆盖 unknown numeric profile 的 own-property membership；与 B38 F38-03 属同一已记录 typed-contract 设计，不重复计新发现。"
+      ],
+      "product_chain_zh": "运行时类型/数值profile兼容约束，不执行实际 Q32算术、encoder或NDU。B38曾作为context读，本批才给固定全文件覆盖。",
+      "limitations": [
+        "完整静态审阅，未运行 Node/import/gate。",
+        "原 classifier 待核，该路径类别先保留 pending，源码覆盖唯一一次。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_rejections.mjs",
+      "bytes": 6960,
+      "sha256": "d6455456de29ce31d84ef84cc8ca516851646d01cf755057d322357a3eb4a4af",
+      "git_blob": "8ed39a8988bd8e8da33192714139556879450133",
+      "lines": 291,
+      "characters": 6960,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r168",
+        "b39r179",
+        "b39r180"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          291
+        ]
+      ],
+      "semantic_summary_zh": "独立 Node 原始 canonical byte 语法检查器读取固定 conformance JSON，核 header/domain、标签和标识符、类型 tag、UTF-8、容器深度/项目数、字段和 map 严格排序及无 trailing bytes；末尾仅对既有拒绝向量确认 decoder 拒绝。",
+      "key_ranges": [
+        [
+          "1–149",
+          "Reader 与值语法/容器界限"
+        ],
+        [
+          "152–177",
+          "完整 canonical frame 与消耗终点"
+        ],
+        [
+          "179–291",
+          "既有 conformance 数据到拒绝 oracle 的兼容门"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是 canonical serialization 的兼容性测试来源，不是数值 tensor/encoder/NDU evaluator；未新造输入或执行拒绝场景。",
+      "limitations": [
+        "全文件静态审阅；未执行 Node、导入模块、生成向量或运行任何拒绝测试。",
+        "r169、r170 的原截断显示零信用，由新身份 r179、r180 全文替代。",
+        "原 classifier 待核；保持唯一源码覆盖并单列类别未决。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_vectors.ts",
+      "bytes": 4595,
+      "sha256": "1e29cbe33fc26613fa23574a1a37ff817c8cebb18244f14cb454d602b99d9552",
+      "git_blob": "d7a1fff002c3452c53bfdf7c008f75c17841ef4b",
+      "lines": 135,
+      "characters": 4595,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r181"
+      ],
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "semantic_summary_zh": "独立 TypeScript 兼容 oracle 使用 JavaScript 子集，对固定正向量编码大端整数、UTF-8 内容、按字节排序的字段/map，逐件核声明长度、完整 encodingHex 与标准 SHA-256 库输出。",
+      "key_ranges": [
+        [
+          "1–50",
+          "固定 conformance 输入及整数序列化"
+        ],
+        [
+          "52–120",
+          "类型值与 canonical document 编码"
+        ],
+        [
+          "123–135",
+          "固定向量的长度/字节/标准库 digest 互操作核对"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "其数值工作是整数序列化和文件完整性互操作；并不执行共享头、浮点梯度、全局 NDU 或模型 checkpoint 恢复。",
+      "limitations": [
+        "完整静态审阅；未执行 Node、hash 该项目向量或导入任何源码。",
+        "只确认固定正向量 oracle 的用途，不把 encode 函数当完整面向任意输入的公共 validator。",
+        "r171 原截断零信用，由新 r181 全读替代；原 classifier 待核。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/generated/javascript/hepta_platform_types_v1.mjs",
+      "bytes": 3794,
+      "sha256": "73480584646dc737923a3685bf1ac23f968c6a1b82e92b610741850ab3260a9d",
+      "git_blob": "76a9bd2320abd840cb12d10c07554f14442a8a97",
+      "lines": 46,
+      "characters": 3794,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "path_marked_generated",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r172"
+      ],
+      "read_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "semantic_summary_zh": "由固定 PLATFORM_TYPES_BINDINGS_V1.json 生成的 JS 运行时镜像：冻结 ID/authority/numeric/canonical 元数据，提供 UTF-8 长度与 ID grammar、单字节 DENY-only authority admission 及 profile 查询。Q32 只有 scale/rounding 描述，不实现运算。",
+      "key_ranges": [
+        [
+          "1–15",
+          "生成来源、冻结元数据和 numericProfile 查询"
+        ],
+        [
+          "16–19",
+          "authority 只接受 trustedMask=0"
+        ],
+        [
+          "20–46",
+          "ID profile grammar 与 byte bound"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "numericProfile 使用普通对象 bracket lookup + truthiness，未限定 own-property membership；已是 B38 F38-03，属于同一生成器/消费者契约问题，不重复新增编号。"
+      ],
+      "product_chain_zh": "运行时的 schema/typed-contract 支持可以约束未来 HIA/model 接口；没有 encoder、forward、NDU inverse、训练梯度或 tensor backend。B38曾作上下文读取，本批才入固定全文件覆盖。",
+      "limitations": [
+        "完整静态审阅，未 import/执行 JS、未构造绕过或运行测试。",
+        "文件声明 GENERATED；修复须由原 bindings 生成路径同步，不能只手改生成件。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/generated/python/hepta_platform_types_v1.py",
+      "bytes": 4067,
+      "sha256": "c3ef4d249519f9b5bb65fe9f38cd17a0b3a191ad8b1fd0f84718829cfaf8fd01",
+      "git_blob": "ea1d91f4473fb72eff4dd8345b6bc7682fce432d",
+      "lines": 62,
+      "characters": 4067,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "path_marked_generated",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r173"
+      ],
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "semantic_summary_zh": "Python 生成镜像将 ID/numeric profile 和 authority/canonical 元数据封为 MappingProxyType；numeric_profile 用映射 get 精确查询并返回普通副本，ID 以 UTF-8 byte 数与 ASCII grammar admission；authority 原 wire 仍只接收零 mask。",
+      "key_ranges": [
+        [
+          "1–25",
+          "固定生成 spec、只读映射与 profile 副本"
+        ],
+        [
+          "27–31",
+          "DENY-only authority wire"
+        ],
+        [
+          "33–62",
+          "ID grammar、prefix 与 byte bounds"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这些是与 Rust/JS 对齐的类型和舍入描述；未实现 FixedQ32 运算、连续 utility、模型 tensor 或自动微分。",
+      "limitations": [
+        "完整静态审阅；未 import/运行 Python 或修改生成文件。",
+        "保留原源码既有 __future__ 原字节；本批未新增 Python 源码。",
+        "Python profile 副本可修改不等于修改底层 frozen metadata，不将其误报为功能缺陷。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/generated/typescript/hepta_platform_types_v1.d.ts",
+      "bytes": 1578,
+      "sha256": "ee051dedd4b02b2e495799facfe29bdee375cd18a5b7ba7dfb559fbb936bd95c",
+      "git_blob": "935b7216e59323b08114df986e41474ec0609dd4",
+      "lines": 20,
+      "characters": 1578,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "path_marked_generated",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r174"
+      ],
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "semantic_summary_zh": "TypeScript .d.ts 将已生成 JS 的八种 ID profile、三种 numeric profile、metadata 与三个函数声明为只读结构和字面量联合类型；这是编译期表面，未提供独立 runtime 实现。",
+      "key_ranges": [
+        [
+          "1–20",
+          "完整生成声明文件"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "字面量 NumericProfileIdV1 对已类型化 TS caller 有帮助，但不能代替生成 JS 在运行时精确查询成员；沿用 B38 F38-03，不重复编号。"
+      ],
+      "product_chain_zh": "声明能标明 profile 不兼容，例如 Q32 同比例不等于同舍入；不能据此推断 HIA/F32/伴随训练或输出 portfolio 求解后端已经接通。",
+      "limitations": [
+        "完整静态审阅；未运行 tsc/Node、未改生成文件。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+      "bytes": 4293,
+      "sha256": "59a5428d6e5536073986f796396cf6af4ac2aa88e2d1b5164073268063d12a1a",
+      "git_blob": "ea1acffb0ea2fc43ceed3db01e0105e8de83f12c",
+      "lines": 126,
+      "characters": 4293,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b39r175"
+      ],
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "semantic_summary_zh": "显式 CLI registry lookup benchmark 要求正迭代数与输出路径，固定 8 项和 MAX_REGISTRY_ENTRIES_V1 两个规模，创建普通 schema entries，分别计时 identity/version 与 digest lookup，并输出 elapsed/ns-per-lookup；acceptanceThreshold 明确为 null。",
+      "key_ranges": [
+        [
+          "27–44",
+          "CLI 参数与正次数要求"
+        ],
+        [
+          "46–89",
+          "两种 registry resolve 的普通计时循环"
+        ],
+        [
+          "91–126",
+          "固定两规模与无验收阈值的报告"
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这测量类型 registry 查询，与 model weights/encoder/NDU/F32 算法吞吐不同；source 中没有实际 benchmark 结果，不能据此声称后端性能达标。",
+      "limitations": [
+        "完整静态审阅；未编译、执行计时、导入或写其输出。",
+        "标准 digest 只作为既有 registry 索引，不进行密码算法分析。"
+      ],
+      "evidence_origin": "B39_new_visible_full_source"
+    }
+  ],
+  "progress_snapshots_unchanged": true,
+  "final_addenda": "Nine transient test_candidate labels are normalized to the existing test_or_test_support_source class. Four new ambiguous QA/bindings/conformance path classes remain explicitly pending. No original read event is reconstructed.",
+  "execution": 0
+}

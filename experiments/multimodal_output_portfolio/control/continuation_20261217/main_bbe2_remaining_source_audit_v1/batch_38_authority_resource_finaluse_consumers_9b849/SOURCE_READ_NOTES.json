@@ -1,0 +1,3050 @@
+{
+  "schema": "hepta-b38-full-source-semantic-notes-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "records": [
+    {
+      "path": "tools/hcsn/digital_read_followup_20261101/native/policy.rs",
+      "bytes": 6419,
+      "sha256": "28147cf108e1394ab47ce5979cde1a2958b347d7f9d22e04003016e0995dbd6a",
+      "git_blob": "13f4836aa1f830326c13422ad734a16e06e1e90f",
+      "lines": 204,
+      "characters": 6419,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r001",
+        "b38r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          204
+        ]
+      ],
+      "semantic_summary_zh": "真实48→32 tanh→7 FP64 head消费；StructuredValue把三个终端值显式替换为0、1−2belief、2belief−1，保留READ/WAIT等学习分数与合法动作掩码。",
+      "key_ranges": [
+        {
+          "lines": [
+            54,
+            73
+          ],
+          "meaning": "结构终端变换及followup元数据固定计数。"
+        },
+        {
+          "lines": [
+            75,
+            118
+          ],
+          "meaning": "全数值参数/特征与kernel lookup准入。"
+        },
+        {
+          "lines": [
+            136,
+            204
+          ],
+          "meaning": "真实矩阵forward、稳定sigmoid、严格大于保留first tie。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "1700坐标/240updates只是输入metadata检查；未定位此模块内训练producer，不当实际训练证明。",
+        "followup存在时predict本身采用结构终端，select还按controller转换；它是特定终端任务值，不是全局多模态NDU优化器。"
+      ],
+      "product_chain_zh": "补全B37已读两个followup回归的实际生产函数；使用数值head和cell/history12维，不等于新媒体encoder调用。",
+      "limitations": [
+        "完整静态阅读；没有模型/测试执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority.rs",
+      "bytes": 6833,
+      "sha256": "3d904fecf0785eff0d038ba00fe33316e3a71407e871c828980051cb6ec503d9",
+      "git_blob": "a7db14c60eec2ebd5d57d8d28896c1a4642dd493",
+      "lines": 212,
+      "characters": 6833,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r003",
+        "b38r004"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          212
+        ]
+      ],
+      "semantic_summary_zh": "AuthBus授权策略与可信时间类型；PolicyDecision构造保留策略revision、scope、时间来源等身份，但authority始终DENY_ALL，不能把allowed布尔当执行授权。",
+      "key_ranges": [
+        {
+          "lines": [
+            12,
+            47
+          ],
+          "meaning": "crate内时间样本构造与非零来源合同。"
+        },
+        {
+          "lines": [
+            49,
+            145
+          ],
+          "meaning": "策略和只读decision绑定；构造仍DENY_ALL。"
+        },
+        {
+          "lines": [
+            148,
+            212
+          ],
+          "meaning": "quota、settlement、issuer、rollback/recovery等typed错误类别。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "该层没有模型forward或预算执行；须由后续store/host的当前视图和实际执行消费者闭合。"
+      ],
+      "product_chain_zh": "资源选择前的策略身份数据面，不能凭类型存在宣称端到端模型接通。",
+      "limitations": [
+        "只核普通类型/调用合同；不分析签名或摘要算法。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_schema.rs",
+      "bytes": 1853,
+      "sha256": "192548237ec8353ad01b4254066a9e8435b1df9a5973b4aeb0da9481d32b0f96",
+      "git_blob": "efe8d4db2d523c5d4117549675482ca3d687beb0",
+      "lines": 54,
+      "characters": 1853,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "semantic_summary_zh": "在独立内存SQLite应用同一compiled migrations，逐表/索引/trigger的SQLite规范SQL与live schema全字比较，结束关闭reference。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            49
+          ],
+          "meaning": "真实schema对照而非仅migration ledger校验。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "schema oracle不含authority数据、不成为第二owner；准入失败由store关闭pool。"
+      ],
+      "product_chain_zh": "真实AuthBus cold-open guard，属于执行前状态一致性，不是NDU/encoder实现。",
+      "limitations": [
+        "静态只读，没有SQLite/migration执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_schema_tests.rs",
+      "bytes": 3803,
+      "sha256": "9825b4a96b7f739d770e6ac2cf7426a576f7aef91a24abd6426643dab2fe8847",
+      "git_blob": "f25ec2628e2d5f3d3ba3fafc7983b01e5e76f5bc",
+      "lines": 92,
+      "characters": 3803,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "现有隔离SQLite回归覆盖schema偏离时reopen拒绝；只读确认正常迁移快照、关闭连接后复制和验证期望typed错误的接线。",
+      "key_ranges": [
+        {
+          "lines": [
+            4,
+            70
+          ],
+          "meaning": "原schema fixture和逐trigger偏离的已存在测试。"
+        },
+        {
+          "lines": [
+            72,
+            92
+          ],
+          "meaning": "表及额外对象的不一致拒绝回归。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "仅静态测试意图，不声称运行或复现；不扩展到任何外部目标。"
+      ],
+      "product_chain_zh": "对应verify_schema实际call，不构成模型或云资源已验证证据。",
+      "limitations": [
+        "没有执行DDL/测试或复现流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_store.rs",
+      "bytes": 18349,
+      "sha256": "a953850c3bad81d72f753fbae3c16a6f882b4a9e0c728de0af2b79accf98d476",
+      "git_blob": "1ba2599b4fd1b4b8a2c784330e2d7caeabe03f79",
+      "lines": 517,
+      "characters": 18349,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r007",
+        "b38r008",
+        "b38r009",
+        "b38r010"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          517
+        ]
+      ],
+      "semantic_summary_zh": "durable SQLite authority store 在quick_check/migrations/live-schema准入后标记dispatch_attempted需recovery；策略创建/替换/撤销/归档与BEGIN IMMEDIATE事务，可信时间单调地先独立持久化。",
+      "key_ranges": [
+        {
+          "lines": [
+            25,
+            60
+          ],
+          "meaning": "冷开schema验证与recovery_required初始化。"
+        },
+        {
+          "lines": [
+            81,
+            265
+          ],
+          "meaning": "4096政策容量、revision checked_add、历史和有未决reservation拒绝归档。"
+        },
+        {
+          "lines": [
+            268,
+            359
+          ],
+          "meaning": "当前revision/有效窗授权及时间来源冲突/回退拒绝。"
+        },
+        {
+          "lines": [
+            404,
+            503
+          ],
+          "meaning": "持久字段型别/非零/边界和大端u64一致。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "observe_time先独立commit是刻意的时间floor合同，后续authorize失败仍前进，不能误记为所有Err必零状态修改缺陷。",
+        "authority与modelhead/encoder训练没有直接调用。"
+      ],
+      "product_chain_zh": "资源预留/最终使用前当前策略数据源；PolicyDecision仍无执行权限，需host/store消费者组合。",
+      "limitations": [
+        "普通持久化/生命周期静态审阅；没有SQLite或项目运行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_store_tests.rs",
+      "bytes": 4600,
+      "sha256": "07e2ab92bcebbc177a838ea6c06da5b391a46bb8b4b9307be8f0dd99b5112441",
+      "git_blob": "568b2f9989395f6687f06216025acb814e732600",
+      "lines": 162,
+      "characters": 4600,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r011",
+        "b38r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          162
+        ]
+      ],
+      "semantic_summary_zh": "两条现有生命周期回归核政策revision、显式deny与撤销，以及失败授权/冷开后可信时间floor保持单调。",
+      "key_ranges": [
+        {
+          "lines": [
+            39,
+            118
+          ],
+          "meaning": "allow只是决策，始终不授执行authority；replace/revoke使旧revision无效。"
+        },
+        {
+          "lines": [
+            120,
+            162
+          ],
+          "meaning": "失败authorize也保存已观察可信time。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "没有本批实际运行结果；未覆盖4096容量与archive通路的完整边界。"
+      ],
+      "product_chain_zh": "确认时间先commit是明确测试契约，避免为形式Err原子性错误放宽时间floor。",
+      "limitations": [
+        "只读现有测试。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/host.rs",
+      "bytes": 19101,
+      "sha256": "52690348bbdafd9c6adfa9a55e2e65969ed2d140f5a19569abec8c11ecbd98bc",
+      "git_blob": "fe6c50a8f0922bd39340fe83d5c7ba36ea81ca46",
+      "lines": 610,
+      "characters": 19101,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r013",
+        "b38r014",
+        "b38r015",
+        "b38r016",
+        "b38r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          610
+        ]
+      ],
+      "semantic_summary_zh": "durable AuthBus host 将store每次改变或失败后的时间floor与外置checkpoint对账；冷开先reconcile外部generation，再256批处理未决reservation。外置JSON绑定owner和generation，Unix私有路径、原子写和sync；非Unix明确拒绝。",
+      "key_ranges": [
+        {
+          "lines": [
+            51,
+            103
+          ],
+          "meaning": "open/restart/sync/finish的真实调用链及双错误取checkpoint失败。"
+        },
+        {
+          "lines": [
+            105,
+            365
+          ],
+          "meaning": "policy/quota/issuer/settlement实际store façade；读快照不隐式reconcile。"
+        },
+        {
+          "lines": [
+            382,
+            447
+          ],
+          "meaning": "checkpoint格式和相邻generation替换。"
+        },
+        {
+          "lines": [
+            450,
+            610
+          ],
+          "meaning": "文件身份/私有路径/写入持久化，非Unix未实现。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "普通资源所有权维护项：write_private_atomic的错误清理应只删除本次已成功创建且尚未publish的临时文件；当前清理作用域涵盖create_new之前的失败。只记录最小清理所有权修复方向，不做故障/攻击复现。",
+        "Unix-only checkpoint在非Unix返回UnsafeCheckpoint，是明确产品支持边界。",
+        "此host不调用任何encoder、训练器或utility solver。"
+      ],
+      "product_chain_zh": "提供真实quota/授权状态恢复和外部checkpoint合并，不能替代模型数值checkpoint。",
+      "limitations": [
+        "只读普通持久化正确性；没有操作文件、进程、SQL或复现。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/lib.rs",
+      "bytes": 7498,
+      "sha256": "136295858dcaaedc2848cf4a1c326dcad827de18107d615b43ec9177fdcb81ee",
+      "git_blob": "e574cd82221e19136ac0a7c856f259ce1a9818a2",
+      "lines": 237,
+      "characters": 7498,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r018",
+        "b38r019"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          237
+        ]
+      ],
+      "semantic_summary_zh": "模块导出把durable authority和独立volatile replay window分开；PreverifiedEnvelope明确必须上游真实认证，nonzero signature digest只结构参考，receipt始终DENY_ALL。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            54
+          ],
+          "meaning": "真实module导出与签名/策略层界限。"
+        },
+        {
+          "lines": [
+            65,
+            141
+          ],
+          "meaning": "上游认证前提、issuer/epoch/scope replay key和16384上界。"
+        },
+        {
+          "lines": [
+            144,
+            237
+          ],
+          "meaning": "单调sequence准入、容量和仅DENY_ALL receipt。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "ReplayWindow是内存数据结构；其本身不提供cold restore或外部授权；不能把非零摘要或成功receipt当签名验证或执行权限。"
+      ],
+      "product_chain_zh": "可供已验证消息的普通防重消费；不提供模型权重加载/NDU计算。",
+      "limitations": [
+        "未检查或研究密码算法；只核既有接口使用边界。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/lib_tests.rs",
+      "bytes": 5100,
+      "sha256": "40cbd00c00eae527df9bbc8e9ad0e5abda2be1949527d99546d3e1d2166427d4",
+      "git_blob": "86c1f76430c4d9fd0b76a57a4165e162ba5f1585",
+      "lines": 186,
+      "characters": 5100,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r020",
+        "b38r021"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          186
+        ]
+      ],
+      "semantic_summary_zh": "已有replay-window普通接口测试覆盖sequence、issuer/epoch/scope隔离、显式revocation、expiry、payload一致和容量；特意断言nonzero signature reference不授authority。",
+      "key_ranges": [
+        {
+          "lines": [
+            42,
+            128
+          ],
+          "meaning": "结构/重复序列/独立key分组，成功始终DENY_ALL。"
+        },
+        {
+          "lines": [
+            130,
+            186
+          ],
+          "meaning": "既有拒绝分类与有限容量。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这些是上游已验证envelope的内存窗口测试，不是签名算法、持久重启或真正provider派发测试。"
+      ],
+      "product_chain_zh": "正确区分结构receipt与执行授权；没有数值model消费者。",
+      "limitations": [
+        "静态只读既有回归，不复现攻击，不执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota.rs",
+      "bytes": 1746,
+      "sha256": "d51df54e498a157cfddd188dfbf4b0cdaf373dcfc8fa989021f76164f255254d",
+      "git_blob": "8640126ce4a6e4e53fb661c6cd7e744491c482c8",
+      "lines": 70,
+      "characters": 1746,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "semantic_summary_zh": "quota显式分离available/reserved/consumed及unit/period/revision；reservation包含Held/DispatchAttempted/Indeterminate和终态，绑定policy/effect/dispatch/terminal evidence。",
+      "key_ranges": [
+        {
+          "lines": [
+            4,
+            37
+          ],
+          "meaning": "预算状态与期数、单位和单调revision。"
+        },
+        {
+          "lines": [
+            39,
+            70
+          ],
+          "meaning": "幂等operation和全reservation持久字段。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "类型本身不执行策略、结算或资源供给；特别Indeterminate不得被直接当release。"
+      ],
+      "product_chain_zh": "为output portfolio预算约束提供产品计账接口候选，尚非NDU optimizer或云资源实际可用证明。",
+      "limitations": [
+        "静态类型审阅。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota_store.rs",
+      "bytes": 22692,
+      "sha256": "21660a6ff377fc52cce45046cfb9a9d4e2f9ddfc7a86785b078408297e2005de",
+      "git_blob": "076e5ad5839833e13d68a3469f96b1b11fc25ed4",
+      "lines": 576,
+      "characters": 22692,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r023",
+        "b38r024",
+        "b38r025",
+        "b38r026",
+        "b38r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          576
+        ]
+      ],
+      "semantic_summary_zh": "真实事务quota会计：同period增减limit保留reserved+consumed，不同period只在reserved0切换；reserve复核当前policy/quota/revision/recovery，held余额转换；archive保留全部operation identity以供正常retry/conflict。",
+      "key_ranges": [
+        {
+          "lines": [
+            32,
+            145
+          ],
+          "meaning": "4096quotas与可用/已占/消耗守恒、period切换。"
+        },
+        {
+          "lines": [
+            148,
+            270
+          ],
+          "meaning": "恢复阻塞、匹配重试、当前策略/有效窗、16384全局和1024每principal活跃上界。"
+        },
+        {
+          "lines": [
+            293,
+            405
+          ],
+          "meaning": "只compact终态，热表和archive统一查找operation。"
+        },
+        {
+          "lines": [
+            408,
+            576
+          ],
+          "meaning": "持久字段守恒、revision与optional字段解析。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "reserve匹配重试只返回原record而不新增成本/派发；调用者仍须辨别state，不能将已有Indeterminate当允许重试效果。",
+        "这里是u64配额与单位语义的产品会计，不是连续NDU最优控制或实际GPU供给。"
+      ],
+      "product_chain_zh": "portfolio资源约束可消费此计账层，但模型/训练/HIA执行还需真实adapter接线及authority/final-use资格。",
+      "limitations": [
+        "仅SQL源码和类型静态审阅，0数据库/程序运行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota_store_tests.rs",
+      "bytes": 4463,
+      "sha256": "487e2fdaac2d62b0a71c0c8e31f1c65fa60acfba65d5b58eb2922322de9eac7a",
+      "git_blob": "fdbb5c2cd736543bc79471a6da0971f04112c88f",
+      "lines": 154,
+      "characters": 4463,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r028",
+        "b38r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          154
+        ]
+      ],
+      "semantic_summary_zh": "两条现有真实SQLite正常测试核最后一单位并发reserve仅一成功，以及精确operation重试保持同reservation、改变amount返回冲突且计账不重复。",
+      "key_ranges": [
+        {
+          "lines": [
+            43,
+            74
+          ],
+          "meaning": "PolicyDecision→quota实际fixture。"
+        },
+        {
+          "lines": [
+            76,
+            112
+          ],
+          "meaning": "BEGIN IMMEDIATE与revision实现普通并发最后单位保护。"
+        },
+        {
+          "lines": [
+            114,
+            154
+          ],
+          "meaning": "正常幂等与金额语义一致。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "无本次运行证据；超期/冷恢复/settlement在别的测试模块，不能以本文件替代。"
+      ],
+      "product_chain_zh": "真实配额状态消费者fixture，未访问云资源或运行训练。",
+      "limitations": [
+        "纯静态；不重现利用。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/recovery.rs",
+      "bytes": 17589,
+      "sha256": "3f36226630d31a3e4d8c7d2bb7c38faeafd4790edc64f7e4e32e36c53e0f4cb1",
+      "git_blob": "4e632ce769cb2577fb109cfb49427e0f88175fdb",
+      "lines": 457,
+      "characters": 17589,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r030",
+        "b38r031",
+        "b38r032",
+        "b38r033"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          457
+        ]
+      ],
+      "semantic_summary_zh": "外置witness与SQLite dirty frontier相邻generation对账，允许外置已写成功而本地尚未promote的正常cold recovery；dispatch_attempted批量转Indeterminate并保留占用。operational_snapshot同一只读事务读counts/frontier，不改变时间或恢复状态。",
+      "key_ranges": [
+        {
+          "lines": [
+            33,
+            89
+          ],
+          "meaning": "一致诊断视图，cutoff仅统计。"
+        },
+        {
+          "lines": [
+            107,
+            208
+          ],
+          "meaning": "initialize/reconcile/advance实际checkpoint状态机和checked generation。"
+        },
+        {
+          "lines": [
+            220,
+            274
+          ],
+          "meaning": "恢复只分类未决派发，不释放quota、不重发效果。"
+        },
+        {
+          "lines": [
+            346,
+            453
+          ],
+          "meaning": "完整policy/history/archive/quota/reservation/issuer规范frontier输入。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "frontier每次读取全部历史/归档行，控制面开销随累积历史增长；这里只能指出结构复杂度，未测当前runtime性能或断言实际超时。",
+        "没有通过恢复获得数值模型参数，authority checkpoint与model checkpoint不同。"
+      ],
+      "product_chain_zh": "为跨进程资源/效果状态恢复提供真实产品执行前提；未知状态被保留，不是优化器可自由回收的预算。",
+      "limitations": [
+        "既有Digest32调用仅作不透明完整性接口，无密码学分析；0执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/recovery_tests.rs",
+      "bytes": 7092,
+      "sha256": "bbd376f74ca08031569e908a523b933b386c6d326371b9e0b581198115e76968",
+      "git_blob": "e6d7b91656d758fd5c62915fea9f7e9e942399e5",
+      "lines": 211,
+      "characters": 7092,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r034",
+        "b38r035"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          211
+        ]
+      ],
+      "semantic_summary_zh": "现有recovery测试核外置checkpoint与旧DB不一致的拒绝，以及派发前缀cold-open后先禁止新reserve、再转Indeterminate保留quota。",
+      "key_ranges": [
+        {
+          "lines": [
+            37,
+            89
+          ],
+          "meaning": "既有外部checkpoint漂移防护测试意图。"
+        },
+        {
+          "lines": [
+            91,
+            211
+          ],
+          "meaning": "正常restart分类、诊断cutoff与占用守恒。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这里只读已有fixture与断言，不执行旧DB还原、故障或攻击流程。",
+        "cold-open成功不等于远端任务已终态，也没有释放未知占用。"
+      ],
+      "product_chain_zh": "佐证provider/science UNKNOWN不可用新请求掩盖；相关model部署仍需其自己的真实回执。",
+      "limitations": [
+        "静态测试接线，没有本批运行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement.rs",
+      "bytes": 4454,
+      "sha256": "953113fe291dcd8d0afe98770ec6ae753de73c4b210798062e8089a9754737f3",
+      "git_blob": "cbaa2baacffc63e9be95c1cfa5f7cdd480d3a3ac",
+      "lines": 135,
+      "characters": 4454,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "semantic_summary_zh": "结算claims绑定issuer/epoch/reservation/operation/状态/成本/终态证据和时间窗；通过既有ed25519_dalek verify_strict接口后生成crate内认证证据，公开Settlement仍DENY_ALL的字段合同。",
+      "key_ranges": [
+        {
+          "lines": [
+            11,
+            59
+          ],
+          "meaning": "结算类型与既有规范序列化字段。"
+        },
+        {
+          "lines": [
+            66,
+            111
+          ],
+          "meaning": "应用身份/时效/零拒绝成本条件后调用建立的验证库。"
+        },
+        {
+          "lines": [
+            114,
+            135
+          ],
+          "meaning": "crate内认证结果与对外结算结构。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "证据摘要非终态结果本身；必须从实际owner产生签名并经过store当前issuer视图。",
+        "未评估任何密码算法、签名安全强度或攻击方式。"
+      ],
+      "product_chain_zh": "给output资源消耗/退款提供正常终态证据类型；不是NDU效用值或多模态质量评价器。",
+      "limitations": [
+        "只核安全集成与功能合同，0签名/verify/模型执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_store.rs",
+      "bytes": 15683,
+      "sha256": "3dad02fadbe55caf16de5ec8430d08a79e9b49c2f5bbbf15c90c2b06a1e566cb",
+      "git_blob": "7c5287550181ecd961442a0bde8dcedbd5c4c5af",
+      "lines": 395,
+      "characters": 15683,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r037",
+        "b38r038",
+        "b38r039"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          395
+        ]
+      ],
+      "semantic_summary_zh": "持久quota生命周期：dispatch必须当前policy/effect一致；Held取消/超期可释放，已派发超期转Indeterminate；带合法终态证据才结算消耗/退还，终态精确重试不重复记账。",
+      "key_ranges": [
+        {
+          "lines": [
+            27,
+            139
+          ],
+          "meaning": "dispatch重新核当前policy，mark unknown及仅Held允许取消。"
+        },
+        {
+          "lines": [
+            141,
+            270
+          ],
+          "meaning": "过期分类、终态重试、认证、observed_cost与终态事务。"
+        },
+        {
+          "lines": [
+            274,
+            390
+          ],
+          "meaning": "当前policy检查和quota checked会计；返回DENY_ALL。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "settle认证使用参数中的issuer registration，调用者的当前issuer视图来源须沿consumer确认；本文件不等于完成全调用链当前性证明。",
+        "终态证据observed_at必须>=reservation.updated_at；对晚到历史证据应确认实际producer能提供符合原合同的观察，不擅自放宽时间窗或UNKNOWN约束。",
+        "纯本地临时QuotaSnapshot先更新后可能报错不等于持久DB部分commit，SQL事务失败回滚；不能套用内存ledger的Err原子性结论。"
+      ],
+      "product_chain_zh": "提供预算settlement和UNKNOWN实际守卫；尚未绑定Colab/Kaggle本次资源终态或多模态quality/NDU。",
+      "limitations": [
+        "普通计账/接口静态检查；不执行签名、SQL或效果调用。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_store_tests.rs",
+      "bytes": 12328,
+      "sha256": "6a91c696a1a6e6e4c951be30865ec066ac9822b5db9ecbd5e012848ca57975bc",
+      "git_blob": "44d89b82395f976eac636e91c018c1cb1d0931a7",
+      "lines": 386,
+      "characters": 12328,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r040",
+        "b38r041",
+        "b38r042"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          386
+        ]
+      ],
+      "semantic_summary_zh": "七项现有store回归覆盖effect一致、完成结算/精确重试、超期UNKNOWN保留、撤销阻止派发、仅Held取消、SQL状态约束与终态archive幂等。",
+      "key_ranges": [
+        {
+          "lines": [
+            28,
+            124
+          ],
+          "meaning": "固定正常quota与已建库签名fixture，不是真实provider身份。"
+        },
+        {
+          "lines": [
+            127,
+            245
+          ],
+          "meaning": "派发/正常结算/晚到终态的现有期望；晚证据时间晚于未知分类。"
+        },
+        {
+          "lines": [
+            247,
+            386
+          ],
+          "meaning": "普通撤销/取消/持久不变量/compact。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "测试issuer直接由fixture构造，没有覆盖实际trust registry当前issuer消费链；保留为scope限定。",
+        "没有实际运行，因此不把已有expected success计成已通过。"
+      ],
+      "product_chain_zh": "给预算释放和未知状态边界提供明确正常回归意图，不是资源实际可用或模型实测。",
+      "limitations": [
+        "只读现有测试，无签名执行/故障复现。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/sqlite.rs",
+      "bytes": 982,
+      "sha256": "1693a70762d31ae587c464e67a3e277cf68e28cec705cb214b057905e7cbd7ad",
+      "git_blob": "9f2994a41b1706c1a5db67742594fdf3c5eab813",
+      "lines": 26,
+      "characters": 982,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "semantic_summary_zh": "普通持久DB入口创建并规范化parent，转换AbsolutePathBuf后委托现有codex_state SqliteConfig durable evidence pool。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            26
+          ],
+          "meaning": "共用SQLite配置消费者，而非自制临时pool。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "具体busy/WAL/同步预算来自codex_state配置；本文件不能证明所有平台/真实主机运行正常。"
+      ],
+      "product_chain_zh": "AuthBus存储真实初始化，和训练checkpoint数据格式无关。",
+      "limitations": [
+        "静态集成审阅。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust.rs",
+      "bytes": 4041,
+      "sha256": "fe2edfeebae33225bca32e3b99b91e345c2c1ee6b6f6c422791ec789ca2783fa",
+      "git_blob": "e57ef9ec5d97ab4d572496a4d1beaf7cb804db4f",
+      "lines": 142,
+      "characters": 4041,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r044",
+        "b38r140"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          142
+        ]
+      ],
+      "semantic_summary_zh": "定义 purpose/epoch/revision/lifecycle 明确的 issuer 注册与可信时间 attestation；时间凭据先匹配 Active TrustedTime issuer 及 epoch，再调用既有 ed25519_dalek 验签，最后构造受约束的 TrustedTimeSample；退役回执保留字段私有性。",
+      "key_ranges": [
+        [
+          1,
+          85,
+          "issuer typed lifecycle"
+        ],
+        [
+          86,
+          142,
+          "trusted-time integration and retirement receipt"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "只审既有验证库的接口与生命周期消费，不分析密码算法或其强度。",
+        "结构本身不证明调用者取得的是当前 issuer 视图。"
+      ],
+      "product_chain_zh": "是资源授权时间与身份合同；并非 encoder、数值权重或 NDU 执行器。",
+      "limitations": [
+        "静态完整阅读，未运行签名、项目或测试；r045 原显示截断零信用，由 r140 精确补回。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust_store.rs",
+      "bytes": 12795,
+      "sha256": "62d685ee39d2cc9ce4813761bec9df541234ac03ea8edac07cb9ec15fcc32e3e",
+      "git_blob": "4d8f1c47db23d85512f0ff471550e61af03d72b9",
+      "lines": 362,
+      "characters": 12795,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r141",
+        "b38r142",
+        "b38r143"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          362
+        ]
+      ],
+      "semantic_summary_zh": "以持久事务管理 purpose 分离的 issuer enrollment/rotation/revocation/retirement；最多 4096 个未退役 epoch，rotate 检查当前 epoch/revision 后撤销旧项并插入新项。message_issuer 与 settlement_issuer 从数据库当前记录转换 revoked 位；可信时间 attestation 在同一事务中加载当前 issuer、验证并 advance_time。",
+      "key_ranges": [
+        [
+          29,
+          155,
+          "bounded durable issuer lifecycle"
+        ],
+        [
+          158,
+          217,
+          "current issuer materialization and trusted time"
+        ],
+        [
+          221,
+          362,
+          "typed persistent rows and test module"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "settlement_issuer 提供当前登记读取入口，但 settle 收到的外部 registration 是否每次经该入口刷新仍需实际调用者证据。",
+        "Enrollment 的已有 issuer 查询包含 retired 历史，不能将退役理解为可复用身份。"
+      ],
+      "product_chain_zh": "为实际资源授权/结算提供持久当前视图；不产生模型权重、NDU reward 或云任务终态。",
+      "limitations": [
+        "完整源码静态阅读，未执行 SQL/验签/测试；三原截断段零信用已由 141–143 精确补回。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust_store_tests.rs",
+      "bytes": 5026,
+      "sha256": "5311b3ae6b1d190cbc326b173cd6f4e698963422d7ff417a960e134753e4baac",
+      "git_blob": "61116a08a4dc844e5e098e0d94bf3cb08cc9bc2c",
+      "lines": 155,
+      "characters": 5026,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r049",
+        "b38r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          155
+        ]
+      ],
+      "semantic_summary_zh": "两项原有单元回归分别绑定 issuer 轮换/撤销/退役的 epoch/revision 单调性，以及可信时间必须来自当前 Active 注册者；fixture 构造签名仅用于原接口正确性断言。",
+      "key_ranges": [
+        [
+          31,
+          102,
+          "issuer lifecycle regression"
+        ],
+        [
+          104,
+          155,
+          "trusted-time current-registration regression"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "尚不覆盖 settlement consumer 是否每次刷新 registration；此文件没有模型训练或云执行证据。"
+      ],
+      "product_chain_zh": "验证资源身份与时间适配层的预期行为；不是实际科学任务状态观测。",
+      "limitations": [
+        "只读原测试源，未运行或重现任何拒绝场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_clock_host.rs",
+      "bytes": 8582,
+      "sha256": "61c74f7e011dcc2211dd08a6dfca1f498ee943781f0f48b1efb4b30242d9c7bf",
+      "git_blob": "21521e2dc70dae26306d910745c23c19aa07e100",
+      "lines": 208,
+      "characters": 8582,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r051",
+        "b38r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          208
+        ]
+      ],
+      "semantic_summary_zh": "HostAnchoredAuthorityClock 明确以信任 OS/operator 为前提，以真实 SystemTime/Instant 建立有限寿命 anchor；在互斥锁内按 monotonic elapsed 投影时间，每次（包括同毫秒）与独立持久 frontier 做 CAS。observe/finish 先 latch unavailable，未知 CAS、回退、过期、偏差或持久化延迟超界均使原实例永久失效，恢复须保留原 owner/frontier 并新采样。",
+      "key_ranges": [
+        [
+          1,
+          39,
+          "deployment assumptions and recovery rule"
+        ],
+        [
+          60,
+          128,
+          "host sampling and persistent acknowledgment"
+        ],
+        [
+          131,
+          196,
+          "latching and post-persistence freshness"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这只是受条件约束的主机时间，不是远端可信时间证明，也不允许未知 CAS 自动重试。",
+        "每次读时间含持久 CAS，实际延迟和单 writer 部署条件仍需原运行验证，不能从源码推出云后端可用。"
+      ],
+      "product_chain_zh": "为 lease/final-use 截止时间提供真实时钟适配，独立于模型前向和 NDU 数值计算。",
+      "limitations": [
+        "静态全文；未采样机器时钟、调用 frontier、测试或调整 policy。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_clock_host_tests.rs",
+      "bytes": 8201,
+      "sha256": "3a741fe3f93f9190996d84ef017c37e2c9497339f977a31ef2ee5428947c86cd",
+      "git_blob": "50a8db13029f79d660b9fe14412ecf93a141715f",
+      "lines": 255,
+      "characters": 8201,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r053",
+        "b38r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          255
+        ]
+      ],
+      "semantic_summary_zh": "九项原有回归覆盖真实 host 时间与冷开 floor、过期 anchor、时钟偏移/缺样/回退、已提交但返回未知的 CAS、迟到持久确认、同毫秒 owner 前沿比较、溢出与未来 floor，以及 Unix 文件前沿重开。MemoryFrontier 可控分支仅用于原行为断言，真实文件回归另受 Unix 条件约束。",
+      "key_ranges": [
+        [
+          8,
+          61,
+          "bounded in-memory fixture"
+        ],
+        [
+          63,
+          217,
+          "clock refusal and unchanged-fence regressions"
+        ],
+        [
+          219,
+          255,
+          "durable file reopen consumer"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "源码包含正常 host/file 测试入口，但本轮没有实际运行回执；不能把存在这些测试写成当前后端验收通过。"
+      ],
+      "product_chain_zh": "已存在时间→持久 frontier 的正常消费回归；没有 encoder、NDU 或数值 checkpoint 消费。",
+      "limitations": [
+        "完整静态阅读，未执行时钟、测试或故障流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_frontier_file.rs",
+      "bytes": 14073,
+      "sha256": "db86e601ec735f8bfdff8681a59cbb3f0bbcd9a3a753575d7169423679b8acae",
+      "git_blob": "e9d00d630f7293b7e516a1cec1ed938ead478e63",
+      "lines": 414,
+      "characters": 14073,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r055",
+        "b38r056",
+        "b38r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          414
+        ]
+      ],
+      "semantic_summary_zh": "Unix 私有目录上的有界外部 CAS frontier：create 只初始化不存在的命名文件，open 只读取原完整历史并重新确认耐久性；独占文件锁、目录/文件身份和权限检查在 load/CAS 前后保留。每次检查完整帧历史，不确定写入先 poison，恢复不截断或修复尾部。16 KiB 帧和 16 MiB 历史界为显式容量合同。",
+      "key_ranges": [
+        [
+          1,
+          37,
+          "external custody and bounded recovery scope"
+        ],
+        [
+          71,
+          182,
+          "capacity, absent-only create, exact reopen"
+        ],
+        [
+          185,
+          272,
+          "CAS and poison lifecycle"
+        ],
+        [
+          276,
+          414,
+          "typed bounded serialization and persistence checks"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "每次 load/比较均重读历史，复杂度随历史增长但受 MAX_FILE 限制；本轮无实际性能证据。",
+        "独立托管目录是部署前提；文件 digest 的使用只按普通完整性合同审阅，不作密码保护强度结论。",
+        "达到历史容量后拒绝，不得自动清空或新建 owner 规避。"
+      ],
+      "product_chain_zh": "给 authority/clock 提供真实持久化适配；不是权重 checkpoint、梯度优化或 HIA 数值后端。",
+      "limitations": [
+        "全文静态，未运行文件操作/损坏场景；仅核既有标准库和 hash 库接口使用。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_frontier_file_tests.rs",
+      "bytes": 8824,
+      "sha256": "e81e03e60a62e8ffe2cfc8ad01aa22f606b712856597bf47ea17d710a3bfbee5",
+      "git_blob": "a4ee30312b1b7091946708ccf72b43624da347e0",
+      "lines": 249,
+      "characters": 8824,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r058",
+        "b38r059"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          249
+        ]
+      ],
+      "semantic_summary_zh": "七项原有测试将外部 frontier 的 owner、排他锁、并发 CAS、完整历史冷开、容量拒绝与真实 lease registry 消费连在一起；同时明确外部托管是独立部署前提。测试不把文件普通 checksum 当成硬件/远端时效证明。",
+      "key_ranges": [
+        [
+          31,
+          99,
+          "exclusive owner and concurrent CAS"
+        ],
+        [
+          101,
+          174,
+          "bounded persistence refusal tests"
+        ],
+        [
+          176,
+          249,
+          "actual lease registry adapter and external-custody scope"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "已有冷开消费回归需由原 gate 运行后才有结果信用；本轮不执行损坏或回滚场景。",
+        "该 frontier 的 custody 前提不能由本地模型 checkpoint 文件替代。"
+      ],
+      "product_chain_zh": "建立 authority lease→外部 durable frontier 的源级消费证据；与权重加载是不同链条。",
+      "limitations": [
+        "只读原测试源，没有运行、扩展或构造复现场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "bytes": 63110,
+      "sha256": "c3864e57fa413723d99a3bc69fc741d78aa460f3f30668b2c4fc17b6414d790c",
+      "git_blob": "2de127a11228844d2ef0f446c84399830b1983cc",
+      "lines": 1741,
+      "characters": 63110,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r060",
+        "b38r061",
+        "b38r062",
+        "b38r063",
+        "b38r064",
+        "b38r065",
+        "b38r066",
+        "b38r067",
+        "b38r068",
+        "b38r069",
+        "b38r070",
+        "b38r071",
+        "b38r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1400
+        ],
+        [
+          1401,
+          1540
+        ],
+        [
+          1541,
+          1680
+        ],
+        [
+          1681,
+          1741
+        ]
+      ],
+      "semantic_summary_zh": "实现非 Clone 的 owner registry 与仅可读/验证的 cloneable verifier、不可序列化且绑定原 Arc owner 的一次 token。lease 写入、撤销、过期 prune 与 epoch rollover 分别保留 revision/tombstone/容量边界；生产 trust 构造绑定真实 clock 和外部 frontier，兼容构造的时钟/前沿能力较窄。持久化先 CAS 外部前沿再写本地，任何不确定结果 fence 原状态。最终使用区分 ConsumerEntry（验后释放锁）与 DispatchEntry（只持锁跨过短本地不可逆边界），远端运行和终态不得在锁内等待。",
+      "key_ranges": [
+        [
+          241,
+          339,
+          "distinct constructors and trust composition"
+        ],
+        [
+          366,
+          612,
+          "bounded mutation, lineage, and fail-closed persistence"
+        ],
+        [
+          670,
+          824,
+          "consumer-entry versus dispatch-entry semantics"
+        ],
+        [
+          856,
+          1076,
+          "exact live record and cold-load validation"
+        ],
+        [
+          1229,
+          1741,
+          "original lifecycle, entry ordering, and restart regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "ConsumerEntry 的释放锁是原测试明确行为，不能将其误报为应把任意消费者长期放在 owner mutex 内；需要不可逆 dispatch 的调用者应使用已存在 DispatchEntry API。",
+        "外部 CAS 已推进而本地写失败后冷开拒绝是预设边界，不可自动回退/新建前沿。",
+        "此源码没有神经网络数值权重加载或 NDU 优化；操作类 model.update 字符串仍只属于 lease binding。"
+      ],
+      "product_chain_zh": "是实际产品授权与资源使用入口，独立于 encoder→forward→gradient→weights 的科学链；可作为 HIA/runtime 合同层但不证明科学接线已完成。",
+      "limitations": [
+        "1741 行完整静态阅读，含原单元测试；未运行 Rust/文件/并发/恢复流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease_entry_clock_tests.rs",
+      "bytes": 3833,
+      "sha256": "b67a78e29cad63bbbd10d41b7ae661d9dd457a85780d81afc70d42c87ae58f45",
+      "git_blob": "ddeaf83862d90e98cea51531aa8ed8feba2a2791",
+      "lines": 110,
+      "characters": 3833,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r073"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_summary_zh": "受控 EntryClock 的两个原单元回归分别覆盖 ConsumerEntry 与 DispatchEntry 在等待原 owner mutex 后重新采样时间，过期时不进入 callback；fixture 用渠道和原锁排序，不依赖真实墙钟 sleep 来推进到期。",
+      "key_ranges": [
+        [
+          11,
+          97,
+          "controlled clock and owner-wait fixture"
+        ],
+        [
+          100,
+          110,
+          "both public boundary entry regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "原回归源存在不等于本轮运行通过；本轮不执行等待/到期场景。"
+      ],
+      "product_chain_zh": "验证 lease 最终使用时点的时间合同，不能替代模型任务执行或终态证据。",
+      "limitations": [
+        "静态完整阅读，未改变原 deadline、clock 或 owner。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease_windows.rs",
+      "bytes": 7681,
+      "sha256": "bb498f6a7278212a24991446366154233b304361ad1e4b134553c0cec87d2c9e",
+      "git_blob": "99d1dc1d8d80db4afc072797656daca311e9ce73",
+      "lines": 216,
+      "characters": 7681,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r074",
+        "b38r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          216
+        ]
+      ],
+      "semantic_summary_zh": "Windows 适配把 directory/open/exists/replace 直接绑定 codex_utils_path 的私有状态句柄 API；只映射 InvalidData/Input/PermissionDenied 为 UnsafeStateDirectory，不退回普通路径 File::open。两项原测试覆盖 exact frontier 冷开、持久撤销与私有状态约束。",
+      "key_ranges": [
+        [
+          16,
+          52,
+          "existing private-state handle adapter"
+        ],
+        [
+          92,
+          216,
+          "Windows normal lifecycle and refusal regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "Windows 私有目录/句柄合同实际实现位于 codex_utils_path，不能从包装器推断本轮 Windows gate 通过。"
+      ],
+      "product_chain_zh": "为跨平台 lease 持久恢复提供适配，不是模型 checkpoint loader。",
+      "limitations": [
+        "216 行完整静态；未执行 Windows API、Rust 或原拒绝场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_trust.rs",
+      "bytes": 2313,
+      "sha256": "7d468026631ae10908c084c66a4bd49f2caac67ed96ae1a4d3572df886cde352",
+      "git_blob": "043ffd75a20c42935959a98d37f40e3d7229c407",
+      "lines": 66,
+      "characters": 2313,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "semantic_summary_zh": "AuthorityClock 与 AuthorityFrontierStore 两项 trait 显式要求部署提供时间与独立持久 CAS；SystemAuthorityClock 只是兼容/测试来源。外部先提交、本地后提交发生不确定结果时须 fence 并走保留身份的恢复。",
+      "key_ranges": [
+        [
+          1,
+          34,
+          "trust assumptions and clock contract"
+        ],
+        [
+          36,
+          66,
+          "compatibility time and external CAS contract"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "trait 存在不制造 trust、资源可用性或实际后端接通。"
+      ],
+      "product_chain_zh": "是 HIA/runtime 资源执行边界可以实现的接口，无法替代 NDU 算子、encoder 或训练证明。",
+      "limitations": [
+        "完整静态，无时钟/存储/项目执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "bytes": 35416,
+      "sha256": "760d6745e47b3bc6ee50b40b389e61cc6709feebc0ba622acdcb42711021fa60",
+      "git_blob": "989c4058e88a7966772a638f96b78b66c1ad1670",
+      "lines": 987,
+      "characters": 35416,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r077",
+        "b38r078",
+        "b38r079",
+        "b38r080",
+        "b38r081",
+        "b38r082",
+        "b38r083",
+        "b38r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          987
+        ]
+      ],
+      "semantic_summary_zh": "FinalUseAuthority 保留 host 配置的 issuer/epoch/current revocation head 与耐久 nonce 状态；兼容单 key、受保护时间/外部前沿、key-ring V2 三类构造边界清楚。VerifiedUseToken 不 Clone/不序列化，最终 entry 再核 live binding/时钟/revocation；同步交付、短本地 dispatch、跨 future 的 active-effect guard 是不同 API 合同。active guard 释放仅允许后续 revocation 更新，不证明已进入的远端 effect 停止。",
+      "key_ranges": [
+        [
+          36,
+          162,
+          "bounded grant and issuer-library integration"
+        ],
+        [
+          227,
+          351,
+          "opaque token ownership and async entry"
+        ],
+        [
+          354,
+          485,
+          "constructor trust boundaries"
+        ],
+        [
+          544,
+          685,
+          "monotonic heads and active-effect lifecycle"
+        ],
+        [
+          687,
+          878,
+          "short dispatch and non-authorizing witness"
+        ],
+        [
+          889,
+          987,
+          "live checks, errors, and test wiring"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "revocation_head() 是当前已持久 head 的读取，不是独立 feed 的新鲜确认；实际 composition 需要后续 consumer/feed 证据。",
+        "进入外部 effect 后的取消/drop 不能外推终态，UNKNOWN 与 task receipt 必须保留。",
+        "signed proposal、key id 与 witness 都不能替代实际 owner token。"
+      ],
+      "product_chain_zh": "实际产品最终执行入口可承载模型/runtime 操作，但本模块不执行 encoder、NDU、反向梯度或数值权重恢复。",
+      "limitations": [
+        "完整静态审阅；仅核既有 ed25519/sha2 库接口与功能合同，无算法分析、运行或复现。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "bytes": 6337,
+      "sha256": "ab9e59c8977d6b827f4fe3e126645ab4cc7d9bf567d6c495e7540fb15b4dd43f",
+      "git_blob": "af3cb49414aac6c3a62730874bb1d64d5acd8173",
+      "lines": 158,
+      "characters": 6337,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r085",
+        "b38r086"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          158
+        ]
+      ],
+      "semantic_summary_zh": "legacy 与 mandatory-control 共用一次 nonce 消费实现：控制 owner 在最早入口拒绝 legacy fallback；验证精确 grant/binding/允许 epoch 后，状态锁内应用已认证的新 feed、核 live、消费 nonce、外部 CAS、耐久 append，再作持久化后的 live 检查。已消费 nonce 和已认证新 head 不因最后授权失败而回滚。",
+      "key_ranges": [
+        [
+          5,
+          58,
+          "separate legacy/controlled admission and existing signature-library use"
+        ],
+        [
+          60,
+          127,
+          "single-owner feed, nonce, persistence and late-live check"
+        ],
+        [
+          128,
+          158,
+          "opaque token and non-authorizing evidence"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "late expiry/未知持久化可能没有可用 token 但保留 nonce，这是明示恢复合同，不能用一般 Err 原子性修复撤销。",
+        "没有把 grant/witness 当成模型训练或当前远端执行终态。"
+      ],
+      "product_chain_zh": "资源执行与数值训练接线时必须保留这一一次性 claim 边界；本模块不计算网络或 NDU。",
+      "limitations": [
+        "158 行完整静态；没有运行签名、存储、项目或测试。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
+      "bytes": 46693,
+      "sha256": "01088010ee655a000c3db1f6bbcd7ea87ea58b34819792ca19f7516dbb68b777",
+      "git_blob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621",
+      "lines": 1315,
+      "characters": 46693,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r087",
+        "b38r088",
+        "b38r089",
+        "b38r090",
+        "b38r091",
+        "b38r092",
+        "b38r093",
+        "b38r094",
+        "b38r095",
+        "b38r096"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          980
+        ],
+        [
+          981,
+          1120
+        ],
+        [
+          1121,
+          1260
+        ],
+        [
+          1261,
+          1315
+        ]
+      ],
+      "semantic_summary_zh": "给 final-use primitive 增加独立 approval 与 revocation-feed 的现有库验证包装，以及最多 256 个登记节点的精确 update acknowledgement/convergence 汇总。receipt 字段私有；ack 须绑定确已应用的 update receipt，converged 仅在完整登记集合已确认且 feed 尚新鲜时成立。feed bootstrap/refresh 读取真实 durable head，但 bootstrap 调用的是兼容单 key 构造，不能与 mandatory-control 生产组合混称。",
+      "key_ranges": [
+        [
+          31,
+          215,
+          "bounded independent approval integration"
+        ],
+        [
+          217,
+          477,
+          "feed/ack identity and exact enrolled convergence"
+        ],
+        [
+          480,
+          669,
+          "authenticated apply and bootstrap/refresh"
+        ],
+        [
+          738,
+          1315,
+          "original API, freshness, and receipt regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "包装器接受调用者提供的 now_unix_ms，生产可信时钟与 mandatory-control 的实际绑定需查看 final_use_controlled 和 supervisor composition。",
+        "一次本地 applied receipt 或完整节点 ack 不证明任何远端科学任务结束，也不授权新执行。",
+        "此处没有分发网络、签名服务或模型运行；现有测试 fixture 不算部署证据。"
+      ],
+      "product_chain_zh": "补齐资源控制面的 feed/receipt 类型消费，仍独立于多模态网络训练与 portfolio 优化。",
+      "limitations": [
+        "1315 行完整静态，仅审既有加密库的正确集成/接口；不分析密码强度、不运行或扩展原拒绝测试。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+      "bytes": 13925,
+      "sha256": "bc1d60e6d167224e9f001a1c8fc280a5112c0032f1f859efa79f1055182322dc",
+      "git_blob": "41f3c97afc5220fb5ea87666db91e7bb9da32f51",
+      "lines": 386,
+      "characters": 13925,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r097",
+        "b38r098",
+        "b38r099"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          386
+        ]
+      ],
+      "semantic_summary_zh": "在原 FinalUse owner 中固定 issuer/approver/distributor 三角色且不共享 key，完整 profile 绑定 durable schema/frontier；没有第二 nonce store、签名服务或运输器。controlled claim/feed 使用 owner 的 live clock，state lock 内应用 feed 后再验 freshness，token 各入口共用同一 current-head/control 检查。legacy 与 controlled store/profile 不静默转换。",
+      "key_ranges": [
+        [
+          24,
+          145,
+          "immutable role profile and frontier binding"
+        ],
+        [
+          147,
+          285,
+          "private verified material and shared live rule"
+        ],
+        [
+          288,
+          369,
+          "exact open and current feed refresh"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "profile 初始化前沿只适用于真实新 owner，不能用于重置历史。",
+        "角色托管与 operator approval 的业务含义仍是外部部署条件；源码不证明云上已部署。"
+      ],
+      "product_chain_zh": "提供实际三角色资源授权组合，弥补包装器层与 owner 最终验证之间的源级连接；没有数值 NDU/encoder 实现。",
+      "limitations": [
+        "386 行完整静态，仅验证既有库集成和功能调用次序，无密码学研究或执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_nonce_log.rs",
+      "bytes": 3020,
+      "sha256": "19a86291bee4b380a5af81443fb27dddb528bfa6fc4b3c360e5a7bcd3bf71d3b",
+      "git_blob": "c48de06e77387a3cef9cdd71a85a144d035954de",
+      "lines": 79,
+      "characters": 3020,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r100"
+      ],
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "semantic_summary_zh": "每条 80 字节的 nonce delta 记录 epoch/revision/nonce 与普通完整性 checksum；replay 只接受 bounded complete records，旧 epoch 可由较新 checkpoint 覆盖，同 epoch 较旧 revision 必须已在 checkpoint 的 consumed 集合。部分末记录不制造缺失 nonce，调用者必须先持久化已验证前缀，独立 frontier 若超前仍拒绝生产冷开。",
+      "key_ranges": [
+        [
+          10,
+          21,
+          "fixed record and capacity"
+        ],
+        [
+          23,
+          70,
+          "bounded prefix replay and epoch/revision semantics"
+        ],
+        [
+          73,
+          79,
+          "existing integrity library adapter"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "与外部 frontier 文件的完整尾部要求不同，这是 nonce delta 日志独立且明确的恢复合同；不能据此统一自动截断其他文件。",
+        "仍须核 Store 的 checkpoint-before-truncate 与生产 external frontier 验收链。"
+      ],
+      "product_chain_zh": "授权 nonce 的增量日志，完全不同于模型训练 checkpoint 或输出 portfolio 历史。",
+      "limitations": [
+        "79 行完整静态，不运行日志恢复/修改或分析 checksum 算法。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "final_wiring_clarification": "Full subsequent lib.rs/final_use.rs/final_use_store.rs context confirms this old 80-byte authority.nonces file is not declared by the current Rust module tree. The current implementation uses 40-byte authority.claims and the wired final_use_tests/store_tests. No execution coverage is claimed."
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_nonce_tests.rs",
+      "bytes": 14335,
+      "sha256": "6af9febc896d72b97d082bdb94afe22581da8f6dcd624fb7b34f49b7d9852b7f",
+      "git_blob": "5f13b950a423d421ff2d1220d9f5fa1af06fed69",
+      "lines": 387,
+      "characters": 14335,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r101",
+        "b38r102",
+        "b38r103"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          387
+        ]
+      ],
+      "semantic_summary_zh": "原 standalone nonce regression 源描述 80-byte record 增量、冷开消费保留、prefix checkpoint、legacy schema 转换与外部前沿拒绝丢失 claim 等预期；使用 actual FinalUseAuthority API 构造 fixture，但是否被当前模块树引用还需当前 store/lib 的完整接线核对。",
+      "key_ranges": [
+        [
+          4,
+          64,
+          "append/reopen expectations"
+        ],
+        [
+          66,
+          241,
+          "retained consumption and historical format cases"
+        ],
+        [
+          243,
+          387,
+          "fixture and external frontier/epoch tests"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "当前 final_use_store.rs 起始处声明 CLAIM_FRAME_BYTES=40 且 StoredV3 结构与本测试中的 nonce_log/schema 预期不同；暂不把该文件存在计为当前测试门已包含。",
+        "须完成当前 store 模块和 tests 引用后判定历史孤立源或真实接线，不能先称覆盖已闭合。"
+      ],
+      "product_chain_zh": "授权 nonce persistence 的源级历史回归材料，不是数字权重恢复或实测 backend。",
+      "limitations": [
+        "387 行完整静态；未运行、重现或调整原拒绝场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "final_wiring_clarification": "Full subsequent lib.rs/final_use.rs/final_use_store.rs context confirms this old 80-byte authority.nonces file is not declared by the current Rust module tree. The current implementation uses 40-byte authority.claims and the wired final_use_tests/store_tests. No execution coverage is claimed."
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+      "bytes": 18784,
+      "sha256": "daae1cb895478377603f9001418b0d16f664da0e5042de88e7680fc584f98610",
+      "git_blob": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b",
+      "lines": 531,
+      "characters": 18784,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r104",
+        "b38r105",
+        "b38r106",
+        "b38r107"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          531
+        ]
+      ],
+      "semantic_summary_zh": "当前真正由 final_use.rs 引用的 Store 使用 authority.claims 的 40-byte (epoch, nonce) journal，authoritative head/trust 存在 schema3 snapshot；claim append 不重写完整 consumed 集合。open 受锁、私有目录、typed trust 和 exact/兼容 head 规则约束；legacy snapshot 先发布完整 claims 再转 schema3，现有 journal 不接受部分 record。epoch/head persist 后可 compact claims。",
+      "key_ranges": [
+        [
+          26,
+          79,
+          "current versus legacy format definitions"
+        ],
+        [
+          149,
+          284,
+          "exact/compatibility open and migration"
+        ],
+        [
+          286,
+          384,
+          "actual 40-byte append/read/compact"
+        ],
+        [
+          405,
+          531,
+          "platform wiring and current test module"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "当前模块没有引用 final_use_nonce_log.rs，也不使用 authority.nonces 或 80-byte format；该旧源及其测试不能自动计入现产品构建。",
+        "append 的持久化复杂度是 O(1) journal 写入，但 outer frontier 仍可能遍历 consumed set；不能把它推广为完整 claim 的常数成本。",
+        "Store 的普通恢复格式与外部 frontier 守卫必须合并看待，不修改截断/UNKNOWN 边界。"
+      ],
+      "product_chain_zh": "确认真实授权持久化 producer/consumer，尚不涉及任何 numeric head/model checkpoint。",
+      "limitations": [
+        "531 行完整静态；没有 SQL/Rust/文件/测试执行或格式改写。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store_tests.rs",
+      "bytes": 3623,
+      "sha256": "ad708dfda4b5106f06f727a1e2c55c3a403b8d61c95d64ffc83ad6e4f25e615a",
+      "git_blob": "8f919e58e0fcb3c7b5a6a3b906aa6116bfdbed70",
+      "lines": 101,
+      "characters": 3623,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r108"
+      ],
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "semantic_summary_zh": "当前 Store 实际 wired 两项单元回归检查旧 single-key/key-ring snapshot 转当前 claims journal 后保留 consumed nonce，以及 legacy journal 的 trust/exact-head 冷开一致；fixture 使用 current authority.claims 文件名。",
+      "key_ranges": [
+        [
+          14,
+          64,
+          "legacy snapshot conversion and append/reopen"
+        ],
+        [
+          66,
+          101,
+          "legacy journal trust/exact-head"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "该当前 wired suite 与旧 final_use_nonce_tests.rs 的 80-byte authority.nonces 套件不同；不能混算测试数量或预期 schema。"
+      ],
+      "product_chain_zh": "实际授权恢复模块的正常回归入口，无模型权重测试。",
+      "limitations": [
+        "101 行完整静态，未执行或构造故障流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store_windows.rs",
+      "bytes": 5486,
+      "sha256": "c3938f7d86845a78c9729671f1654bb4bf622ece9aafcf3b9436799033ee67e1",
+      "git_blob": "b93795487b4eb9465e8b55b030d46b1ebd6f4cf6",
+      "lines": 146,
+      "characters": 5486,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r109",
+        "b38r110"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          146
+        ]
+      ],
+      "semantic_summary_zh": "Windows final-use Store 以 codex_utils_path 私有状态句柄适配实际 authority.claims/snapshot 的 open/replace，并维持同样 durable write/rename 顺序。三个原 Windows 回归覆盖 nonce burn 冷开、文件约束与精确 issuer/head 校验。",
+      "key_ranges": [
+        [
+          18,
+          60,
+          "private-state current format adapter"
+        ],
+        [
+          77,
+          146,
+          "Windows persistence/identity regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这是当前 40-byte claims 路径的 Windows 适配；并未引用旧 authority.nonces 格式。",
+        "底层 Windows API 与当前 gate 未在本轮运行。"
+      ],
+      "product_chain_zh": "真实授权恢复消费者，非数字权重 checkpoint loader。",
+      "limitations": [
+        "146 行完整静态；无 Windows、测试或拒绝场景执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+      "bytes": 31135,
+      "sha256": "0df10bbe22b335e7e857e5ab1bffd445d64580ee13ca97e77d871a95902dea36",
+      "git_blob": "f45e4d37c3f965da0ed48d2fc3a3fc26130d5b62",
+      "lines": 912,
+      "characters": 31135,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r111",
+        "b38r112",
+        "b38r113",
+        "b38r114",
+        "b38r115",
+        "b38r116",
+        "b38r117"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          840
+        ],
+        [
+          841,
+          912
+        ]
+      ],
+      "semantic_summary_zh": "当前 final_use.rs 明确 wired 的完整单元源覆盖 claim 单次性、current owner/witness、async entry 与 unrelated head freshness、revocation/epoch/容量、时钟与 external frontier、冷开及 active-effect guard 取消。末尾实际回归固定 authority.claims 每条40字节且部分记录冷开拒绝；全文未声明旧 nonce_log/nonce_tests 模块。",
+      "key_ranges": [
+        [
+          95,
+          319,
+          "single claim, current entry, epoch and capacity"
+        ],
+        [
+          321,
+          668,
+          "clock/frontier/key-ring and persistence contracts"
+        ],
+        [
+          670,
+          862,
+          "restart, owned process fixture and active effect"
+        ],
+        [
+          864,
+          912,
+          "current fixed-width journal regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这些是当前真正接入的回归源，仍无本轮运行回执。",
+        "killed_owner 测试直接持有 Child，spawn 后个别断言早退的清理责任可沿已有 F21 任务所有权范式维护；本轮不做进程失败复现。",
+        "没有旧 80-byte authority.nonces suite 的模块声明，旧源应单列历史/未接线范围。"
+      ],
+      "product_chain_zh": "授权消费者与 current claims journal 源级闭环已定位；不代表模型数值训练/推理链或云执行完成。",
+      "limitations": [
+        "912 行完整静态，未运行测试、子进程、文件改写或拒绝流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/verified_use_witness.rs",
+      "bytes": 6248,
+      "sha256": "47df59c1199c4618909ad7fe5c35936d97bef7679602e9cb4d17655be21e475d",
+      "git_blob": "bb5847d7f1beabab6e179f0beba349e3278efbf3",
+      "lines": 198,
+      "characters": 6248,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r118",
+        "b38r119"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          198
+        ]
+      ],
+      "semantic_summary_zh": "可序列化 witness 明确仅记录一次已经完成的 ConsumerEntry/DispatchEntry 验证；分 authority family 包含 owner/grant或lease/revision/binding 元数据，validate 只做 schema/字段合同校验，不能转回 opaque token。两项原测试校验 roundtrip 与 typed 拒绝边界。",
+      "key_ranges": [
+        [
+          14,
+          105,
+          "typed evidence and structural validation"
+        ],
+        [
+          107,
+          198,
+          "crate constructors and original regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "公开可反序列化 witness 不是授权凭证；validate 不是签名认证，也不是当前 owner/远端终态确认。"
+      ],
+      "product_chain_zh": "可用于模型/runtime 执行审计，但不会自己调用 encoder、head、NDU 或资源。",
+      "limitations": [
+        "198 行完整静态；未运行或把 witness 升级为权限。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/tests/final_use_controlled.rs",
+      "bytes": 23631,
+      "sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b",
+      "git_blob": "d87c9031dc3f02ae6429d1b6e1822b2717a3d1db",
+      "lines": 702,
+      "characters": 23631,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r120",
+        "b38r121",
+        "b38r122",
+        "b38r123",
+        "b38r124",
+        "b38r125"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          420
+        ],
+        [
+          421,
+          560
+        ],
+        [
+          561,
+          700
+        ],
+        [
+          701,
+          702
+        ]
+      ],
+      "semantic_summary_zh": "完整 integration suite 在同一原 owner 中验证三角色 claim、nonce 一次性、四种最终 entry 的 feed/head freshness、late persistence 保留 burn、新有效拒绝 head 的耐久保存、active-effect 顺序和真实文件 frontier 冷开。原 legacy oracle 明确是固定字节基准，不声称旧 binary 在该测试中运行。",
+      "key_ranges": [
+        [
+          13,
+          155,
+          "controlled admission and same-head refresh"
+        ],
+        [
+          157,
+          359,
+          "late freshness and current-head retention"
+        ],
+        [
+          361,
+          467,
+          "same-owner and active-effect ordering"
+        ],
+        [
+          469,
+          702,
+          "real file cold reopen and frozen legacy interoperability"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "使用的是 authority.claims 的当前40-byte格式；与旧 nonce suite 的不同恢复预期不能混用。",
+        "未运行 integration tests；构建选择（Cargo/Bazel/feature）仍应由原 gates 覆盖。"
+      ],
+      "product_chain_zh": "产品授权 cold recovery 的真实源级消费测试；无多模态 NDU 训练实验。",
+      "limitations": [
+        "702 行完整静态，未执行任何控制拒绝或恢复场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/tests/final_use_linearization.rs",
+      "bytes": 3063,
+      "sha256": "ca77c0eae30d530bd760e284091bcfc7ac266f815add1564e2c6b4827d184ca9",
+      "git_blob": "5088cb4bdf8a7a09a64c4d100f36a0b5c05e89a7",
+      "lines": 85,
+      "characters": 3063,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r126"
+      ],
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "semantic_summary_zh": "一项 Unix integration 回归用真实 FinalUseAuthority 与 callback 内同步更新 revocation，断言 ConsumerEntry 在用户回调前释放 owner mutex；2 秒渠道 deadline 是原测试合同。",
+      "key_ranges": [
+        [
+          18,
+          85,
+          "normal reentrant callback sequencing"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "仅适用于 ConsumerEntry API；不可据此改变 DispatchEntry 短不可逆边界持锁要求。"
+      ],
+      "product_chain_zh": "验证同步调用者顺序，未执行外部 effect。",
+      "limitations": [
+        "85 行完整静态；未跑线程/测试、未放宽 deadline。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/tests/support/controlled_final_use.rs",
+      "bytes": 9572,
+      "sha256": "1e78e61bd7b7b036b34df807b6ff8e155c74390b6c9c7c2edc4bfea5d558ed77",
+      "git_blob": "dede3918b32d841b2b45c237e4717d5861340df6",
+      "lines": 297,
+      "characters": 9572,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r127",
+        "b38r128",
+        "b38r129"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          280
+        ],
+        [
+          281,
+          297
+        ]
+      ],
+      "semantic_summary_zh": "为 integration suite 提供 deterministic test-only 三角色 key、可控时钟与内存 external CAS，同时调用仓内真实 durable authority/claims implementation。私有目录显式按原权限建立；destination neuron.microbatch.worker.v1 是 fixture binding，未派发真实 worker。",
+      "key_ranges": [
+        [
+          18,
+          113,
+          "controlled clock/frontier fixture"
+        ],
+        [
+          115,
+          230,
+          "test-only role material and exact envelope"
+        ],
+        [
+          240,
+          297,
+          "actual owner constructor and unclaimed assertions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "不能把 fixture 的 worker destination 字符串或测试签名材料当作真实模型训练/资源可用证据。",
+        "可控 CAS failure 分支仅为原测试支持，本轮不执行或扩展。"
+      ],
+      "product_chain_zh": "支撑最终使用合同回归，不含真实 encoder/forward/gradient。",
+      "limitations": [
+        "297 行完整静态，无真实凭据访问、签名运行、模型或项目执行。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/generate_bindings.py",
+      "bytes": 8382,
+      "sha256": "b7c3b29fe2d76ee48ce14069c6979a54b7672bc02b5385905d91e2e42e2a81bb",
+      "git_blob": "f8f2d0ceb0d84d79cbf0121a727259b140f7b2f2",
+      "lines": 181,
+      "characters": 8382,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r130",
+        "b38r131"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          181
+        ]
+      ],
+      "semantic_summary_zh": "从固定 PLATFORM_TYPES_BINDINGS_V1.json 生成 Python/JavaScript/TypeScript 三份文本，--check 全字比较；它生成 ID/authority-wire/numeric-profile 元数据和语法适配，不实现浮点张量或 NDU 算法。Python 元数据用 MappingProxyType，JS 用 Object.freeze，TypeScript 暴露只读 schema。",
+      "key_ranges": [
+        [
+          14,
+          78,
+          "Python contract renderer"
+        ],
+        [
+          80,
+          128,
+          "JavaScript contract renderer"
+        ],
+        [
+          130,
+          181,
+          "TypeScript and deterministic output/check"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "JS numericProfile 使用普通对象方括号查找后仅判断 truthiness；应沿当前生成消费模块核未知 profile 是否严格限于声明 key，作为普通跨语言 typed-contract 一致性维护，不做利用或恶意输入复现。",
+        "生成的 fixedQ32 profile 元数据不意味着 HIA/backend 已实现相同算子或反向梯度。"
+      ],
+      "product_chain_zh": "为语言互操作提供静态类型/单位合同，不能替代 NDU 数学、训练实现或真实 encoder。",
+      "limitations": [
+        "181 行完整静态；没有执行 generator、Python import、AST 或 JavaScript binding。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "original_progress_class": "classification_pending_original_rule",
+      "classification_normalization": "Same unresolved status, renamed for predecessor schema only; no original classifier inferred."
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/verify_generated.py",
+      "bytes": 2145,
+      "sha256": "f5a41e35cd549958a34cbc771c15d09a65fdf44ab1e687d182a63c3bf97b8e6f",
+      "git_blob": "9437a58417646d1ea30bf90e7da56e4b8d358748",
+      "lines": 52,
+      "characters": 2143,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r132"
+      ],
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "semantic_summary_zh": "Python generated binding 的 consumer gate：检查 ID 长度/语法、受限 authority wire、嵌套元数据只读性、numeric profile 与 FixedQ32 arithmetic profile 的明确区别。脚本实际只 import Python generated module，不覆盖 JavaScript runtime profile lookup。",
+      "key_ranges": [
+        [
+          7,
+          52,
+          "Python-only normal compatibility assertions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "它不证明 JS/TS 运行时同样拒绝全部未声明 key；需各语言消费者正常 gate。",
+        "脚本在 -O 下 assert 行语义不同，当前标准命令未验证，不改原gate。"
+      ],
+      "product_chain_zh": "验证元数据互操作，非 NDU/encoder/梯度实验。",
+      "limitations": [
+        "52 行完整静态，无 import/执行；类别待原 classifier 明确。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "original_progress_class": "classification_pending_original_rule",
+      "classification_normalization": "Same unresolved status, renamed for predecessor schema only; no original classifier inferred."
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_vectors.py",
+      "bytes": 3988,
+      "sha256": "9bdffb8a01e0a2783161d117df568b12b21126caa94cf68867947e913e24a4a2",
+      "git_blob": "b1f6e2dc89e6ed61290e1b75f1f8e89913638d24",
+      "lines": 120,
+      "characters": 3988,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r133"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "semantic_summary_zh": "独立 Python conformance oracle 为固定 canonical V1 正向向量重建整数/文本/集合的字节编码，核 encodedLength/encodingHex，再调用标准 hashlib SHA256 检查既定摘要；属于既有格式互操作验算，不研究 hash 安全性。",
+      "key_ranges": [
+        [
+          15,
+          101,
+          "deterministic canonical encoding"
+        ],
+        [
+          104,
+          120,
+          "fixed vector byte/digest comparison"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "正向固定向量 oracle 不是完整通用 admission parser，拒绝域另有 verify_rejections.py；不能拿其 encoder 代替生产验证。"
+      ],
+      "product_chain_zh": "平台数据合同的普通互操作资料；不产生模型推理、NDU score 或训练结果。",
+      "limitations": [
+        "120 行完整静态；未执行 oracle、导入模块、探测 hash 或密码学算法。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "original_progress_class": "classification_pending_original_rule",
+      "classification_normalization": "Same unresolved status, renamed for predecessor schema only; no original classifier inferred."
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_rejections.py",
+      "bytes": 7144,
+      "sha256": "dc4cc07baf7d82f37861c58e9a7dbd9e558d47db34b0f8b93cbe53a33a9ccca8",
+      "git_blob": "fdfc3e44000763596749ca887d9d87aa59968326",
+      "lines": 256,
+      "characters": 7144,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "classification_pending_original_contract",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r134",
+        "b38r135"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          256
+        ]
+      ],
+      "semantic_summary_zh": "从固定 conformance 文档读取 V1 语法/大小/项数/深度限额，独立 raw reader 按 canonical field/map 严格顺序、typed scalar/text/ID、完整消费约束验证已有拒绝向量。它只是一份普通格式一致性 oracle。",
+      "key_ranges": [
+        [
+          21,
+          171,
+          "bounded typed reader"
+        ],
+        [
+          174,
+          256,
+          "fixed-document conformance menu"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "本轮没有执行或新增任何拒绝输入；拒绝向量通过不能外推真实生产 parser/跨语言全部性质。",
+        "该脚本不是密码学攻击或 hash 强度实验，也未计入科学数值实验。"
+      ],
+      "product_chain_zh": "提供平台字节格式互操作门，不能据此声称 NDU 算子或 HIA 后端兼容。",
+      "limitations": [
+        "256 行完整静态；无 import、AST、运行、复现或算法安全性分析。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source",
+      "original_progress_class": "classification_pending_original_rule",
+      "classification_normalization": "Same unresolved status, renamed for predecessor schema only; no original classifier inferred."
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/authority_bundle.rs",
+      "bytes": 9135,
+      "sha256": "abbc71ce115f09dd14e3a7dc0916e4f8a5d1c129a68e5cdba25f4dd792a1244a",
+      "git_blob": "dfa5426b9d20f08237ac1627ab6b3143a6e2c49e",
+      "lines": 252,
+      "characters": 9135,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r136",
+        "b38r137"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          252
+        ]
+      ],
+      "semantic_summary_zh": "读取有界 public-key bundle，并将其 schema/namespace、release/H7 signer epoch/key 与调用者提供的固定 bundle identity 对齐，再构造 H7ArtifactVerifier 和 H7H89ProductionGrantVerifier。bundle 不含私钥，本身不授权执行；附一个正常读取/精确身份原回归。",
+      "key_ranges": [
+        [
+          57,
+          117,
+          "typed public bundle and verifier construction"
+        ],
+        [
+          119,
+          169,
+          "bounded pinned load and identity"
+        ],
+        [
+          172,
+          252,
+          "format helpers and existing regression"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "这里构造的是 supervisor H7/H89 release verifier，不是 AuthBus settlement_issuer registry 的当前登记消费者；不能用同名 authority 推出两条链已连接。",
+        "bundle/load 是授权资料加载，不是 numeric model/head weights 加载。"
+      ],
+      "product_chain_zh": "明确 H7 artifact/release 身份进入 supervisor 的实际入口；不提供全局 NDU 或 encoder forward 实现。",
+      "limitations": [
+        "252 行完整静态；只审公钥配置与既有库接口，不访问凭据、不运行验签/项目或密码分析。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus-p1-3-qualification/src/lib.rs",
+      "bytes": 3447,
+      "sha256": "c260c3d9cc241f5dd2edd48870be1797856853d90234d14a1915b8bea865c711",
+      "git_blob": "87ebabe2d999c6299bf8032a963a2ba2cc141167",
+      "lines": 126,
+      "characters": 3447,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r138"
+      ],
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "semantic_summary_zh": "qualification 聚合四种必需 CaseEvidence，严格唯一、要求 rejected 和非零既有 evidence digest，输出 DENY_ALL receipt；bind_positive_receipt 也拒绝任何 grant 位。函数消费传入的 evidence 数据，并不自己调用 AuthBus verifier 或执行网络/模型。",
+      "key_ranges": [
+        [
+          57,
+          107,
+          "positive receipt and exact evidence-set aggregation"
+        ],
+        [
+          109,
+          126,
+          "deterministic identity and test module"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "四格齐全的聚合回执不等于四个真实测试被运行；应保留 case evidence 的上游实际 producer 针。",
+        "不把资格回执升级为 release/科学任务执行授权。"
+      ],
+      "product_chain_zh": "审计证据类型消费者，非训练、推理或NDU质量验收器。",
+      "limitations": [
+        "126 行完整静态；未构造或执行拒绝/攻击流程。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus-p1-3-qualification/src/lib_tests.rs",
+      "bytes": 1241,
+      "sha256": "3ba51eb5f02858693713db30008abb10d08a6bbf7df1fa905de2135e89bb6a96",
+      "git_blob": "6fd65df73234e8e0ac20b560c800985df7a4a7df",
+      "lines": 52,
+      "characters": 1241,
+      "normal_full_git_fetch": true,
+      "local_exact": false,
+      "fetch_credit": 0,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b38r139"
+      ],
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "semantic_summary_zh": "三个普通单元测试针对 qualification 聚合器完整集合、缺项和 rejected=false 的结构行为；fixture 直接生成 rejected=true 与示例 evidence 文本摘要，没有调用 AuthBus 实际验证器。",
+      "key_ranges": [
+        [
+          10,
+          26,
+          "synthetic aggregation fixture"
+        ],
+        [
+          28,
+          52,
+          "three aggregate-only regressions"
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "只能记聚合器测试源，不记过期/撤销/重放/载荷四种底层验证器实际运行证据。"
+      ],
+      "product_chain_zh": "防止把 evidence 汇总套件误认为真实模型/runtime端到端闭环。",
+      "limitations": [
+        "52 行完整静态；未运行或新增任何拒绝场景。"
+      ],
+      "evidence_origin": "B38_new_visible_full_source"
+    }
+  ],
+  "progress_snapshots_unchanged": true,
+  "final_addenda": [
+    "Four unresolved class labels normalized to the inherited spelling without class assignment.",
+    "Two old nonce files explicitly marked unwired after the later complete context read."
+  ],
+  "execution": false
+}

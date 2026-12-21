@@ -1,0 +1,583 @@
+{
+  "schema": "b54-recoverable-visible-reading-snapshot-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "notes": [
+    {
+      "path": "qualification/cell_circuit_route_20261208/build_native.py",
+      "bytes": 5147,
+      "sha256": "82d4601bc3c27ebb0c854b05d00682a24ddf81a749229fd4d28b28ff2da9cb45",
+      "git_blob": "c2e1c84a915ec694d93c7b534d8237b7d696cdd2",
+      "lines": 92,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "从实际 Cargo JSON artifact stream 构建研究 native executable：固定3个产品crate离线locked构建，按automation编译profile排除host/build依赖，9个所需rlib必须各唯一；显式rustc extern/native search path，保留命令、日志、源/库/二进制常规摘要及工具链和时长。",
+      "key_ranges": [
+        [
+          21,
+          40
+        ],
+        [
+          41,
+          75
+        ],
+        [
+          76,
+          88
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是将研究native driver链接到真实Rust crate库的可用入口；源码存在不等于本批实际构建，未修改产品启动或依赖manifest。",
+      "limitations": [
+        "92行完整静态阅读；0 Cargo/rustc/进程执行；普通文件摘要仅作内容身份。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/export_router_data.py",
+      "bytes": 6786,
+      "sha256": "691eb7add84b75c5d3bf408bd32a5a8873ce7851849fa7e033acd687fcd71491",
+      "git_blob": "35f61ef9446904da4955bbb9d5baed4db5b4bc9e",
+      "lines": 131,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r002",
+        "b54r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          112
+        ],
+        [
+          113,
+          131
+        ]
+      ],
+      "semantic_summary_zh": "只导出已有A/B成对episode入口：校固定selected/encoder/cache及head内容身份，fit/select各8条whole episode精确配对，首student patch状态/observation一致且全局distinct；按已核同一npz字节读6×512 int64 Q24特征，附已观察success/calls和原编码成本。",
+      "key_ranges": [
+        [
+          14,
+          37
+        ],
+        [
+          48,
+          85
+        ],
+        [
+          87,
+          119
+        ],
+        [
+          120,
+          127
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "导出的是缓存编码状态与已有轨迹结果，没有新encoder forward/teacher/随机seed；给后续router训练提供3072维输入和双专家whole-episode目标，不能等同当前Python四输出模型的数据bank。",
+      "limitations": [
+        "131行完整静态读；未载入numpy/npz或运行导出；16条观察范围不能外推新heldout质量。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/fit_router.py",
+      "bytes": 7822,
+      "sha256": "aa206c60c8dc92dbd2ac818b25bd29c544f32003a86e8a94a8ea07c475705b8f",
+      "git_blob": "1392206d172142ba09b0d3a6e3ad276e985b53b4",
+      "lines": 118,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r004",
+        "b54r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          88
+        ],
+        [
+          89,
+          118
+        ]
+      ],
+      "semantic_summary_zh": "固定protocol/encoder/binary，给A/B/pooled/BP生成Q24 numerical profiles，按3个ridge λ×2 route规则构造6候选；每条fit/select入口先实际NativeInferencePort evaluate，再独立整数重算router/child logits对齐。候选异常标不合格，按已观察whole-episode成功数、调用数和固定顺序选择并封存。",
+      "key_ranges": [
+        [
+          14,
+          46
+        ],
+        [
+          47,
+          88
+        ],
+        [
+          89,
+          114
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在从缓存3072特征→数值router权重→真实Rust prepare/resume校验→冻结profile的调用路径；评分显式是旧whole-episode结果重放，不是新episode执行或encoder训练，也非当前四输出NDU模型的共同权重训练。",
+      "limitations": [
+        "118行完整静态读；不导入numpy、不训练、不调用native；源码候选/旧profile不表示本批运行或生产接通。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "bytes": 6635,
+      "sha256": "bfed1bdcfc2d24debf42bffb98d3c928957ea934e4ed8e0e22464a8dc6b5f836",
+      "git_blob": "0b26eb3a18abfe4bd29b270fb127137aa844824d",
+      "lines": 134,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r006",
+        "b54r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          111
+        ],
+        [
+          112,
+          134
+        ]
+      ],
+      "semantic_summary_zh": "独立按公开native head序列化格式重建内容摘要，比较v1/v2 prepare/resume的相同小fixture字段；检查代、encoder、cell、weight、必填字段和action contract的typed拒绝发生于Circuit创建前，报告明确无生产权限/新encoder或learning utility。",
+      "key_ranges": [
+        [
+          16,
+          28
+        ],
+        [
+          31,
+          69
+        ],
+        [
+          70,
+          129
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F54候选核验缺口：66行使用zip(a,b)而无两侧长度/请求集合断言，summary固定报2case/4comparisons；空或短正常结果文件不能仅由这段核验证明比较完整。只做源级完整性分析，不构造错误运行。"
+      ],
+      "product_chain_zh": "核的是Q24 head identity和action schema功能互操作，不是密码算法研究，也不是模型训练效果；需要精确结果基数后才能把固定比较数当观测事实。",
+      "limitations": [
+        "134行完整静态读；不执行负例、native或普通哈希计算以外的密码工作；未声称实际运行曾错误通过。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "bytes": 9756,
+      "sha256": "7b3c436a88e8db7fe76740832b986f21268be9fae6125db4819003e0d05b0ab2",
+      "git_blob": "1685d242ef70acc4960c3d4a7aabb5a34ed81fa5",
+      "lines": 184,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r008",
+        "b54r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ],
+        [
+          117,
+          184
+        ]
+      ],
+      "semantic_summary_zh": "真实两进程prepare/resume资格脚本，以2维Q24明确fixture核9请求/决策恢复/7child执行及Circuit持久状态；既有功能拒绝controls保留terminal防重复、profile/receipt一致性、selected/unselected child边界。另声明first-maximum tie profile，明确0新encoder/learning/生产权限。",
+      "key_ranges": [
+        [
+          19,
+          50
+        ],
+        [
+          53,
+          107
+        ],
+        [
+          109,
+          165
+        ],
+        [
+          167,
+          180
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F54-02：invoke(65–81)在Popen.wait(timeout=120)异常时没有terminate/kill+wait责任归属或finally终态记录；计时、PROCESS_RECEIPTS仅在wait正常返回之后，正常超时可能丢失这次尝试的receipt且子进程仍需持有人负责。仅静态控制流结论，未启动/复现，也不推断既有作业历史原因。"
+      ],
+      "product_chain_zh": "存在实库Circuit prepare→cold resume→selected child执行验证入口，失败child保持incomplete而不冒称已终结；这是研究资格程序而非生产模型训练调用。",
+      "limitations": [
+        "184行完整静态读；既有拒绝controls只作普通一致性源码审阅，不运行/重构攻击或数据库故障流程。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_port.py",
+      "bytes": 5850,
+      "sha256": "a7e5d549343116fd93a087426d67ee2856e1ec6ac9fb307e28e21b80ad1b1fd0",
+      "git_blob": "8d690fef8b3cfb16c47bac884ebf38b63f88c0d8",
+      "lines": 106,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r010",
+        "b54r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          97
+        ],
+        [
+          98,
+          106
+        ]
+      ],
+      "semantic_summary_zh": "通过真实NativeInferencePort验证A/B route、tie拒答、action label重排与policy/decision身份、调用前参数/重复ID拒绝，以及router/child不确定性与first-max分工；selected child失败必须产生无action的failed CALL_RESULT。",
+      "key_ranges": [
+        [
+          15,
+          50
+        ],
+        [
+          51,
+          83
+        ],
+        [
+          84,
+          102
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "直接消费冻结v2 Q24 profile并比对已声明小fixture结果，证明目标是接口/动作合同而非新语义样本或当前全模态模型效果。",
+      "limitations": [
+        "106行完整静态读；没有实际native执行；固定成功计数只在未来相应断言实际完成后有运行含义。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/router_math.py",
+      "bytes": 5569,
+      "sha256": "df62aff3d50ff044f92043ee06755e78aadd961b13de56e329ddccb7aa3739bb",
+      "git_blob": "8594d9be878ec0e17abce975f36b7371f1c6dbb6",
+      "lines": 108,
+      "normal_fullfetch": true,
+      "source_origin": "B54_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b54r012",
+        "b54r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          108
+        ]
+      ],
+      "semantic_summary_zh": "8×3073固定设计的ridge数值训练：先int64 Gram并证有界，再float64线性求解，math.fsum独立累加theta/预测/正规方程与dual残差门；参数≤8后Q24半远离零量化，不裁剪。numerical_head核shape/整数范围和原head身份，native_outputs用Python无界累加且bias在单次向零除法前加入。",
+      "key_ranges": [
+        [
+          13,
+          58
+        ],
+        [
+          61,
+          84
+        ],
+        [
+          87,
+          108
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是明确可执行的闭式小router训练与Q24整数预测对照；目标是两专家旧成功标签，不含全局递归NDU/当前827123参数共享网络梯度。严格margin1在整数logit域等价唯一最大值，profile显式保留first-max独立规则。",
+      "limitations": [
+        "108行完整静态读；未solve/量化/调用numpy；Q24的半远离零及向零除法不自动等于当前Python Q32 ties-even合同。"
+      ],
+      "evidence_origin": "B54_new_visible_full_source"
+    }
+  ],
+  "reads": [
+    {
+      "planned_id": "b54r001",
+      "path": "qualification/cell_circuit_route_20261208/build_native.py",
+      "git_blob": "c2e1c84a915ec694d93c7b534d8237b7d696cdd2",
+      "start_line": 1,
+      "end_line": 92,
+      "range_bytes": 5147,
+      "range_sha256": "82d4601bc3c27ebb0c854b05d00682a24ddf81a749229fd4d28b28ff2da9cb45",
+      "id": "b54r001",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r002",
+      "path": "qualification/cell_circuit_route_20261208/export_router_data.py",
+      "git_blob": "35f61ef9446904da4955bbb9d5baed4db5b4bc9e",
+      "start_line": 1,
+      "end_line": 112,
+      "range_bytes": 5442,
+      "range_sha256": "484847f1d991c9c1d9f258ce6f33c10083f70b29325585bb095a478bab57edc2",
+      "id": "b54r002",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r003",
+      "path": "qualification/cell_circuit_route_20261208/export_router_data.py",
+      "git_blob": "35f61ef9446904da4955bbb9d5baed4db5b4bc9e",
+      "start_line": 113,
+      "end_line": 131,
+      "range_bytes": 1344,
+      "range_sha256": "c5f77ff44372ee805950ce3470553f1acb8e8527389f800e8d86e73fbaeb8717",
+      "id": "b54r003",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r004",
+      "path": "qualification/cell_circuit_route_20261208/fit_router.py",
+      "git_blob": "1392206d172142ba09b0d3a6e3ad276e985b53b4",
+      "start_line": 1,
+      "end_line": 88,
+      "range_bytes": 5451,
+      "range_sha256": "796e2daee8aba526f292c4a62f91841318920021e5beb4d027289df1d46264e3",
+      "id": "b54r004",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r005",
+      "path": "qualification/cell_circuit_route_20261208/fit_router.py",
+      "git_blob": "1392206d172142ba09b0d3a6e3ad276e985b53b4",
+      "start_line": 89,
+      "end_line": 118,
+      "range_bytes": 2371,
+      "range_sha256": "26fc963526a31436f69116ed6de2f05363dd0706786557e4799ea00dd5a0f35a",
+      "id": "b54r005",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r006",
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "git_blob": "0b26eb3a18abfe4bd29b270fb127137aa844824d",
+      "start_line": 1,
+      "end_line": 111,
+      "range_bytes": 5468,
+      "range_sha256": "ff4c4be13c7547b093949a7c3d6fd6f1774324ff021a4bb5f4c858a8ee9739e5",
+      "id": "b54r006",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r007",
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "git_blob": "0b26eb3a18abfe4bd29b270fb127137aa844824d",
+      "start_line": 112,
+      "end_line": 134,
+      "range_bytes": 1167,
+      "range_sha256": "6676fdcc2897f8b83e0a8413f614c51de92e0c78ab368e40d40445632da89437",
+      "id": "b54r007",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r008",
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "git_blob": "1685d242ef70acc4960c3d4a7aabb5a34ed81fa5",
+      "start_line": 1,
+      "end_line": 116,
+      "range_bytes": 5487,
+      "range_sha256": "bf672f7adcbca15196515fb1de85fe692db2247e6b903afdd6230ca2b6179ed2",
+      "id": "b54r008",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r009",
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "git_blob": "1685d242ef70acc4960c3d4a7aabb5a34ed81fa5",
+      "start_line": 117,
+      "end_line": 184,
+      "range_bytes": 4269,
+      "range_sha256": "c75716414d7071a262d45ed76065f0ab0371e2043cfaa04f243154faffec38b3",
+      "id": "b54r009",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r010",
+      "path": "qualification/cell_circuit_route_20261208/qualify_port.py",
+      "git_blob": "8d690fef8b3cfb16c47bac884ebf38b63f88c0d8",
+      "start_line": 1,
+      "end_line": 97,
+      "range_bytes": 5464,
+      "range_sha256": "e9a835a5b395ee5f3631e6e5073315a86a658634870536819d5a61a38d79b5f4",
+      "id": "b54r010",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r011",
+      "path": "qualification/cell_circuit_route_20261208/qualify_port.py",
+      "git_blob": "8d690fef8b3cfb16c47bac884ebf38b63f88c0d8",
+      "start_line": 98,
+      "end_line": 106,
+      "range_bytes": 386,
+      "range_sha256": "69bf2f2b4544e8c574422466bb98b832c6338e8d2eefca7c50a0f5ecb7aa479a",
+      "id": "b54r011",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r012",
+      "path": "qualification/cell_circuit_route_20261208/router_math.py",
+      "git_blob": "8594d9be878ec0e17abce975f36b7371f1c6dbb6",
+      "start_line": 1,
+      "end_line": 105,
+      "range_bytes": 5481,
+      "range_sha256": "0eb72abd1844609ae116c9b349ec3e1fa53fb1b2b5bfa9135035b5fa1e58e1b6",
+      "id": "b54r012",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b54r013",
+      "path": "qualification/cell_circuit_route_20261208/router_math.py",
+      "git_blob": "8594d9be878ec0e17abce975f36b7371f1c6dbb6",
+      "start_line": 106,
+      "end_line": 108,
+      "range_bytes": 88,
+      "range_sha256": "0d3b4848c148b81a63a5f15f69f6a70808eeac6d0ad83a972b9ed655af215315",
+      "id": "b54r013",
+      "evidence_origin": "normal_visible_full_source_display_B54",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F54-01",
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "lines": [
+        64,
+        69
+      ],
+      "kind": "qualification_result_cardinality",
+      "severity": "ordinary correctness",
+      "summary": "zip silently bounds comparisons by shorter result stream; no exact two-request cardinality check before fixed comparison counts.",
+      "proposal": "Assert exact lengths and exact frozen request/row identity set before per-field comparison; derive or check summary counts from accepted rows.",
+      "executed": false
+    },
+    {
+      "id": "F54-02",
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "lines": [
+        65,
+        81
+      ],
+      "kind": "process_timeout_owner",
+      "severity": "ordinary resource lifecycle",
+      "summary": "Popen.wait(timeout=120) can leave child ownership and attempted receipt unclosed; no finally observation on exceptional wait.",
+      "proposal": "Keep one child owner; record attempt immediately; on ordinary timeout retain observed unknown until bounded stop/wait completion and preserve raw errors. No deadline relaxation, original scientific/profile/menu unchanged.",
+      "executed": false
+    }
+  ],
+  "formal_paths": 1793,
+  "formal_DD25": 1795,
+  "source_count": 50,
+  "full_read_files": 7,
+  "complete_segments": 13,
+  "pending_files": 43,
+  "project_execution": 0,
+  "local_written": false
+}

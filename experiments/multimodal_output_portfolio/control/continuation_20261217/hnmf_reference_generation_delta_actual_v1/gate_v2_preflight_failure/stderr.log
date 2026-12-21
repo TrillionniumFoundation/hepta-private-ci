@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<string>", line 86, in <module>
+  File "<string>", line 35, in state
+  File "<string>", line 30, in git
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/git', '-C', '/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo', 'status', '--porcelain=v1', '-z', '--untracked-files=all']' timed out after 30 seconds

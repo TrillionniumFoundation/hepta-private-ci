@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.root.f53-class-host-functional-acceptance.v1",
+  "normal": true,
+  "actual_job": "1a2993af5de-d253-433b",
+  "actual_result_git_blob": "492fbe18423b7e6553f5725718fe6969766fd71f",
+  "actual_test_log_git_blob": "98e61981921b30802fef110686f8a56e6bd96592",
+  "commands": [
+    {
+      "id": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "browser_package_tests",
+      "argv": [
+        "/usr/bin/npm",
+        "test"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "new_real_host_regressions": 2
+  },
+  "production": [
+    {
+      "path": "apps/hepta-browser/src/agentd-service.js",
+      "preimage": {
+        "bytes": 8879,
+        "sha256": "019a8d2978d3dec105e6f88092678c3fc2a589ccd7ae30b3dc4fb627e608a96b",
+        "git_blob": "89193860b676c7c88d7f5ab22e912a3b3aa0fd36"
+      },
+      "postimage": {
+        "bytes": 9054,
+        "sha256": "3fe6c6e23b5bcff65c813b5465125e4716670427316e054c1933ff51e9940eb5",
+        "git_blob": "c490f0b921fcafb92d0072f7c396b75ab998fff4"
+      },
+      "hunks": 1,
+      "added": 4,
+      "deleted": 1
+    },
+    {
+      "path": "apps/hepta-browser/test/agentd-service.test.js",
+      "preimage": {
+        "bytes": 5356,
+        "sha256": "1476510df89930bd05fb0e67ae2031e56621d2aefdec28983590991c1618c299",
+        "git_blob": "a4678072e53bd69bab4b256cab8008f77f061452"
+      },
+      "postimage": {
+        "bytes": 14416,
+        "sha256": "d97a1500f7a172e41d5fd3468bdd5fa80b3354893e2a3332ee5ccd3c3a1d45d9",
+        "git_blob": "04d5b4fc44b01a28af545ec420406e07ac5b39d9"
+      },
+      "hunks": 2,
+      "added": 303,
+      "deleted": 0
+    }
+  ],
+  "postimages_unchanged": true,
+  "original_test_filters_skips_timeouts_retries_concurrency_unchanged": true,
+  "repair_scope": "Only the local host port accepts class instances; seven required methods, wire record checks and FinalUse authority retained.",
+  "actual_browser_deployment_claimed": false,
+  "unrelated_F53_02_03_closed": false
+}

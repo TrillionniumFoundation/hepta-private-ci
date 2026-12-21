@@ -1,0 +1,2652 @@
+{
+  "schema": "hepta-b42-full-source-semantic-notes-v1",
+  "files": [
+    {
+      "path": "apps/hepta-control-ui/rust/core/src/ledger/model.rs",
+      "bytes": 4620,
+      "sha256": "34f2447f96f6bb538ffd033ea82f4074603aac0d78009385960bc042502db2c9",
+      "git_blob": "09fbd0ce7bd37b281168a1703bd1dad9d2165d7e",
+      "lines": 140,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r001",
+        "b42r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          140
+        ]
+      ],
+      "semantic_summary_zh": "UI ledger不可变请求/显示状态模型；RequestEnvelope严格camelCase字段，DispatchTicket只持有内存reservation，只有SubmitAdmission::New可派发，Entry生成视图始终authority_granted=false。",
+      "key_ranges": [
+        [
+          4,
+          41
+        ],
+        [
+          44,
+          92
+        ],
+        [
+          94,
+          140
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是请求身份、代次与恢复显示载荷，不授予后端资格，也不包含encoder/数值权重或NDU求解。",
+      "limitations": [
+        "只审模型定义；generation/state实际转换与后端准入在其他模块，不由字段存在推定完整。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/src/error.rs",
+      "bytes": 744,
+      "sha256": "bf58ed30034aba2b1d4a3580cc352081d04fb7ae821975b9b3edf3fcbe504f2e",
+      "git_blob": "ddd8eeef380d4446baf8dd430ec1f984cc3e1ddd",
+      "lines": 20,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "semantic_summary_zh": "Agent graph存储统一Result及InvalidRequest/Internal两个显示错误类型。",
+      "key_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通存储错误接口，不提供模型训练或生成器。",
+      "limitations": [
+        "数据库错误转换是否足够细分需按消费者需求，不从枚举单独判故障。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/src/lib.rs",
+      "bytes": 335,
+      "sha256": "cbf370250c6108792d66b350bd9393b83a8cffb2dbd7b24046527aaab5ac4ef4",
+      "git_blob": "d5f40331b255f509349a13e8e70e8ccfa1ebf5bf",
+      "lines": 13,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r004"
+      ],
+      "read_ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "semantic_summary_zh": "显式导出storage-neutral AgentGraphStore、SQLite本地实现、异步future及Open/Closed状态。",
+      "key_ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "模块树接通的是thread-spawn topology存储，并非神经计算图或权重存储。",
+      "limitations": [
+        "声明/导出本身不代表生产进程已使用。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/src/local.rs",
+      "bytes": 11741,
+      "sha256": "61f8f2b4f142f19e9e5fc4854fe6c2ada51019c9c27c9620b5916495fd59cd1f",
+      "git_blob": "a7c1fd4a3395e9070f65cf7cbeff45f402c0f255",
+      "lines": 344,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r005",
+        "b42r006",
+        "b42r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          344
+        ]
+      ],
+      "semantic_summary_zh": "SQLite StateRuntime的实际薄适配：upsert/status/list全部await后映射内部错误；Open/Closed逐项同义转换。3个既有async回归覆盖稳定排序、状态更新、按每条经过边过滤的BFS后代。",
+      "key_ranges": [
+        [
+          10,
+          123
+        ],
+        [
+          157,
+          245
+        ],
+        [
+          247,
+          344
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实状态存储消费存在，但持久的是thread-spawn parent/child拓扑，不是神经计算图、checkpoint或权重学习。",
+      "limitations": [
+        "源码内普通测试未执行；cycle/事务/稳定排序的底层实现仍归StateRuntime，不从适配器重证。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/src/store.rs",
+      "bytes": 2548,
+      "sha256": "648ff983749a4f7f3c17c64795e765055f90aa45eda36c5e2a472617ef10633e",
+      "git_blob": "0760cb15d4ac94cddc58c765d70961e7c46d931c",
+      "lines": 60,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "semantic_summary_zh": "定义Send+Sync异步图存储合同：child至多一个parent、upsert替换parent/status、缺失child设状态为成功no-op，后代BFS按depth/id且过滤遍历中的每一条edge。",
+      "key_ranges": [
+        [
+          13,
+          60
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "用于持久graph和live in-memory graph合并的稳定拓扑接口，未承担模型推理。",
+      "limitations": [
+        "合同与实际底层SQL需分别验证；此文件不是执行记录。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/src/types.rs",
+      "bytes": 1363,
+      "sha256": "9542aa72ab1bb0f7877cabc8f3b2fb1f91b79d97241fff8f2dfe08c259263a6b",
+      "git_blob": "2a9f6caedb6c4e3ba3d07f5bce50c14085db3164",
+      "lines": 42,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "semantic_summary_zh": "Open/Closed生命周期枚举与snake_case序列化回归；Closed明确只是parent/child graph视角。",
+      "key_ranges": [
+        [
+          4,
+          12
+        ],
+        [
+          14,
+          42
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "不能把graph Closed等同外部计算job终态或授权lease已释放。",
+      "limitations": [
+        "原序列化测试仅静态审阅，未执行。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/model-provider-info/src/mock_metadata_tests.rs",
+      "bytes": 4226,
+      "sha256": "d4cc0146ae994813e315154a6e01e4d7a9be387a4a68476b8247c56b8d57c2af",
+      "git_blob": "b6949443b78e76bb9bb49ec6c01416f2660d25c5",
+      "lines": 86,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "semantic_summary_zh": "四项普通metadata wire合同回归：未显式绑定的loopback/友好provider名不获许可；完整当前/解析URL绑定；序列化后不恢复实例许可；factory只接收明确本地fixture地址。",
+      "key_ranges": [
+        [
+          8,
+          22
+        ],
+        [
+          24,
+          43
+        ],
+        [
+          45,
+          59
+        ],
+        [
+          61,
+          86
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "验证测试实例许可与普通配置的隔离，不执行真实API或授予产品能力；模型数值/训练不在此。",
+      "limitations": [
+        "只静态审已有测试，不构造或执行第三方利用流程。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source"
+    },
+    {
+      "path": "codex-rs/model-provider-info/src/lib.rs",
+      "bytes": 26941,
+      "sha256": "cd041bd4bf997eece272cd4a70cf12d0fae2efcecaf3107f8e41d7ea78411ce7",
+      "git_blob": "565b28cbecd35c2c1731a86b9b185222a4e0f52c",
+      "lines": 675,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r010",
+        "b42r011",
+        "b42r012",
+        "b42r013",
+        "b42r014",
+        "b42r015"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          675
+        ]
+      ],
+      "semantic_summary_zh": "Responses-only provider目录与实际ApiProvider配置转换；OpenAI/ChatGPT/OSS/Bedrock端点、重试上限、超时、header和显式认证配置分开，实例mock metadata许可不进入serde/schema。validate保持AWS与其它auth/WebSocket互斥，built-in合并只开放Bedrock指定字段。",
+      "key_ranges": [
+        [
+          67,
+          111
+        ],
+        [
+          113,
+          302
+        ],
+        [
+          304,
+          424
+        ],
+        [
+          426,
+          536
+        ],
+        [
+          544,
+          667
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "merge允许并复制Bedrock auth覆盖，但默认built-in aws=Some且仅在Some aws override时替换；完整合并结果可同时含auth与aws，与本文件validate互斥规则不一致。现有transport override测试直接断言这种合并为Ok，未接validate。需结合真实配置消费者确认是诊断/merge合同缺口，不能据此放松认证互斥或推断网络行为。"
+      ],
+      "product_chain_zh": "这是实际外部模型provider选择和传输配置，不含encoder参数、forward张量或训练；模型ID常量并非服务可用性证据。",
+      "limitations": [
+        "未访问环境变量值、凭据、网络或运行任何auth命令；这里只读函数。",
+        "模块开头称用户可override默认，但实际merge对非Bedrock内置entry保留原值；实际行为以函数为准。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "followup_context_zh": "随后有限消费者阅读确认：config/mod.rs 3687–3704合并后按ID选择；runtime provider按Bedrock名称分流，amazon_bedrock/auth.rs 51–83显式令command auth优先于AWS profile，mod.rs 173–181为command单独解析。故不能把auth+aws配置自动判为现有运行失败或移除该正常分支，也不宜直接把generic validate插入合并路径；本批只保留generic validate与实际provider策略不同的API合同观察，未准备权限/认证策略更改。",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/model-provider-info/src/model_provider_info_tests.rs",
+      "bytes": 22179,
+      "sha256": "1d6185145578cb125a876ae002589e3903e5812cbb86d72e57b3b6bd89543c57",
+      "git_blob": "27b28a9ab2c53fc4a6b16e9197a95022bf800c7b",
+      "lines": 673,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r017",
+        "b42r018",
+        "b42r019",
+        "b42r020",
+        "b42r021",
+        "b42r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          673
+        ]
+      ],
+      "semantic_summary_zh": "覆盖provider TOML/端点选择、command/AWS配置与互斥、内置Bedrock、合并与保留header、AWS refresh和0刷新间隔的普通单元回归。",
+      "key_ranges": [
+        [
+          8,
+          174
+        ],
+        [
+          176,
+          347
+        ],
+        [
+          349,
+          586
+        ],
+        [
+          588,
+          673
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "493–535 transport override测试期望auth与aws同时存在的合并结果为Ok，却不调用validate；与589–624等独立validate测试没有闭合正常最终配置合同。"
+      ],
+      "product_chain_zh": "测试定义验证外部provider配置，不验证模型执行或自有多模态head训练。",
+      "limitations": [
+        "已有测试未执行；literal token文本为固定fixture，不是实际凭据。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "followup_context_zh": "随后有限消费者阅读确认：config/mod.rs 3687–3704合并后按ID选择；runtime provider按Bedrock名称分流，amazon_bedrock/auth.rs 51–83显式令command auth优先于AWS profile，mod.rs 173–181为command单独解析。故不能把auth+aws配置自动判为现有运行失败或移除该正常分支，也不宜直接把generic validate插入合并路径；本批只保留generic validate与实际provider策略不同的API合同观察，未准备权限/认证策略更改。",
+      "semantic_role": "test_or_test_support_source"
+    },
+    {
+      "path": "codex-rs/model-provider-info/src/test_support.rs",
+      "bytes": 2045,
+      "sha256": "7c19079dc94fbdc55e028678e6da8db5a7e09b311c988ebdefca71a461d9bdfe",
+      "git_blob": "cc75aeb975a04fdd39efdff5bbc40143031e6a60",
+      "lines": 53,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r023"
+      ],
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "semantic_summary_zh": "显式实例mock metadata许可：先清旧permit，解析完整HTTP/WS URL，要求literal loopback/非零显式端口/无credentials或fragment及query_params，再绑定当前和解析完整URL。",
+      "key_ranges": [
+        [
+          1,
+          19
+        ],
+        [
+          21,
+          53
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可信进程内test helper；普通配置序列化不能发行此permit，不能作为产品模型能力或授权。",
+      "limitations": [
+        "保留权限边界，不构造绕过或运行网络测试。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/bundle.rs",
+      "bytes": 1743,
+      "sha256": "76d70b48761edce81b20986aee74b598e5701def8808384ca28cf0800f8c7a8c",
+      "git_blob": "8f67da3b3bfaf3d8b260ed293174043629c5f154",
+      "lines": 49,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "semantic_summary_zh": "定义manifest/raw-event/payload/state文件布局与schema版本，manifest必须有真实root_thread_id，new只生成固定布局字段。",
+      "key_ranges": [
+        [
+          8,
+          29
+        ],
+        [
+          31,
+          49
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "rollout trace容器身份模型；不是训练dataset装载器、模型checkpoint或科学结果manifest验收。",
+      "limitations": [
+        "只有数据布局，实际写入/replay另见writer/reducer。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/code_cell.rs",
+      "bytes": 6366,
+      "sha256": "deb1f7b6e126be0a09ee63d09cd078224e89b1aa3fa1dfbb7edd5dc1ddfc5010",
+      "git_blob": "5f2603b70adf85a19d69459137f08de4cd7bfeb1",
+      "lines": 185,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r025",
+        "b42r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          185
+        ]
+      ],
+      "semantic_summary_zh": "code-mode exec的no-op/Enabled trace handle：父cell先于nested工具记录Started，InitialResponse与Ended分开，RuntimeResponse明确映射Yielded/Terminated/Failed/Completed；原始runtime payload与模型可见output item分别记录。",
+      "key_ranges": [
+        [
+          24,
+          78
+        ],
+        [
+          80,
+          147
+        ],
+        [
+          149,
+          185
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此处只旁路记录真实执行生命周期，未执行JS或改变完成状态；trace写失败只warn不传播到产品任务。",
+      "limitations": [
+        "best-effort trace缺失不能推断实际任务没执行；Ended仍由实际调用者按终态调用，不能把initial返回当终态。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/compaction.rs",
+      "bytes": 9790,
+      "sha256": "bb8e6caa1500fc0d1add5680005eca864036da9a5b5da9a3064f645264e5ad65",
+      "git_blob": "c8f18795abac178da5ab1cb2cb312fed6a319eb3",
+      "lines": 284,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r027",
+        "b42r028",
+        "b42r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          284
+        ]
+      ],
+      "semantic_summary_zh": "远端compaction trace区分稳定checkpoint ID与各上游attempt ID；请求、响应和真正安装replacement history分别记录，失败单独事件，ResponseItem使用trace专用序列化。",
+      "key_ranges": [
+        [
+          28,
+          87
+        ],
+        [
+          89,
+          171
+        ],
+        [
+          174,
+          259
+        ],
+        [
+          262,
+          284
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "checkpoint是input_history→replacement_history的会话历史替换，不是神经参数checkpoint或本地重新训练。",
+      "limitations": [
+        "best-effort写失败可能缺日志；源码中start/completed/installed分离，不能把收到响应视为已安装。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/inference.rs",
+      "bytes": 17833,
+      "sha256": "346622c9a9e83514ea6d839734592b7d2d5e51759ccc411559c1708536d684f5",
+      "git_blob": "7cea4d0f9752abd840ab3a6123962ffd69a64587",
+      "lines": 526,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r030",
+        "b42r031",
+        "b42r032",
+        "b42r033",
+        "b42r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          526
+        ]
+      ],
+      "semantic_summary_zh": "实际上游attempt trace：每attempt独立UUID和terminal AtomicBool，记录逻辑完整请求（含WS复用场景）、成功或失败/取消的完整output items及partial evidence；trace序列化保留已有ResponseItem中的可读内容，与未来request serializer分开。",
+      "key_ranges": [
+        [
+          30,
+          92
+        ],
+        [
+          121,
+          234
+        ],
+        [
+          236,
+          345
+        ],
+        [
+          347,
+          388
+        ],
+        [
+          390,
+          526
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "旁路记录真正外部模型请求/响应，可为后续样本观察提供证据，但没有运行模型forward或把trace直接训练成权重。",
+      "limitations": [
+        "best-effort记录，terminal guard在写payload前置位；日志缺失不证明没有完成，且这里不保存逐delta完整stream。",
+        "4个既有unit测试未运行；不读取或推断任何实际私密推理内容。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/lib.rs",
+      "bytes": 3373,
+      "sha256": "82ff49e69bb52aa07f1585df2b7c59cf8068a8911656dff05232130f1bf95dcb",
+      "git_blob": "54094f0525b37f3f4759f64bf3903741cf331f67",
+      "lines": 78,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r035"
+      ],
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "semantic_summary_zh": "trace crate显式拥有writer/replay/reduced模型；导出code-cell、compaction、inference、MCP、thread、tool-dispatch各no-op-capable记录边界及raw payload/序列号。",
+      "key_ranges": [
+        [
+          1,
+          21
+        ],
+        [
+          23,
+          78
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "core热路径只依赖小writer API，语义replay在独立crate；导出并不自动接通训练或保证trace完整持久。",
+      "limitations": [
+        "未把接口/类型导出记作执行证据。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/mcp.rs",
+      "bytes": 3242,
+      "sha256": "262e622cced94bc729c127cf440c44a00f2202fafa79ed66ae60a17b9aa75beb",
+      "git_blob": "b8564e1579bf415f998609a8f8eb4feb83ad7082",
+      "lines": 99,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "semantic_summary_zh": "MCP trace仅为一次具体执行注入bridge-private correlation ID；disabled原样返回meta，enabled合并对象或创建对象，非对象metadata保持原样；2普通unit回归。",
+      "key_ranges": [
+        [
+          1,
+          16
+        ],
+        [
+          18,
+          64
+        ],
+        [
+          66,
+          99
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "Core决定是否真正执行，trace不发起MCP，也不表示上游job成功或授予后端权限。",
+      "limitations": [
+        "best-effort相关ID与实际MCP request/response终态仍需其它事件绑定；未运行测试。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/model/conversation.rs",
+      "bytes": 7123,
+      "sha256": "416ac70614b47fc0d747a8e4918169308fd6554a1487e6404b89f5ba7e6e214e",
+      "git_blob": "0cb72e85ef25a1e75dfb418fa1e2390058816f83",
+      "lines": 193,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r037",
+        "b42r038"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          193
+        ]
+      ],
+      "semantic_summary_zh": "模型可见会话条目与runtime producer引用分离；保留role/channel/agent routing/call_id、Text/Summary/Encoded/Code/raw-ref差异。InferenceCall记录完整输入/输出item ID、关联tool、usage及原始payload引用。",
+      "key_ranges": [
+        [
+          18,
+          53
+        ],
+        [
+          55,
+          154
+        ],
+        [
+          156,
+          193
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是已观察输入/输出的可还原语义模型，为后续样本整理提供结构；不生成模态embedding、奖励/NDU或梯度。",
+      "limitations": [
+        "Encoded内容按opaque数据保留，不解码或进行密码分析；外部producer不能改写模型实际看到的body。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/model/mod.rs",
+      "bytes": 5244,
+      "sha256": "5efe565bc430a194226d7f162fd8acb2321a57b1834ff4733783f4fbb239099a",
+      "git_blob": "0166121da9f4582eaeaaf27961ddc7a01f869656",
+      "lines": 123,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r039",
+        "b42r040"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          123
+        ]
+      ],
+      "semantic_summary_zh": "Reduced RolloutTrace以BTreeMap分开保存thread/turn/conversation/inference/codecell/tool/terminal/compaction/交互边与raw payload；trace capture ID独立于rollout session ID，new显式初始Running/ended=None。",
+      "key_ranges": [
+        [
+          21,
+          52
+        ],
+        [
+          54,
+          90
+        ],
+        [
+          92,
+          123
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只定义确定性replay输出与关联拓扑；本身不执行外部请求或训练。",
+      "limitations": [
+        "类型alias都是String，具体身份/生命周期约束由producer与reducer执行，不从结构体存在外推正确。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/model/runtime.rs",
+      "bytes": 12946,
+      "sha256": "3ebf213a69880f12c62ff374746141ea0df8a1621e2035c51589c3e565df3c15",
+      "git_blob": "f0d1d1caf1d1e81dbb519452b906ab76b017cb93",
+      "lines": 334,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r041",
+        "b42r042",
+        "b42r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          334
+        ]
+      ],
+      "semantic_summary_zh": "runtime/debug模型把JS cell、工具、terminal session/operation、compaction和跨agent信息边分开；cell初始yield与最终runtime终态分开，ToolCall保存原invocation/result而protocol事件另列，terminal result与模型实际看到的output观察另绑。",
+      "key_ranges": [
+        [
+          23,
+          107
+        ],
+        [
+          109,
+          211
+        ],
+        [
+          213,
+          301
+        ],
+        [
+          303,
+          334
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这些类型支持还原真实任务因果与输出可见性，不能把runtime stdout等同模型已读内容，也不把会话history checkpoint视为权重。",
+      "limitations": [
+        "结构定义不自行执行或保证所有观测齐全；Running包含trace提前结束。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/model/session.rs",
+      "bytes": 4112,
+      "sha256": "52ef3e2724b2923486717800865e6220479ada8e9c502184eec579241d2a775c",
+      "git_blob": "fccc386dc9328eb782cb0038192573b3f72362fe",
+      "lines": 110,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r044"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_summary_zh": "会话/rollout/activation模型：child关闭独立于全局rollout，nickname和默认model仅展示提示，ExecutionWindow以raw序列号表达因果、墙钟用于显示；turn是runtime激活而非chat对话轮。",
+      "key_ranges": [
+        [
+          12,
+          66
+        ],
+        [
+          68,
+          110
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "区分事件图和模型真实上游调用；不是多模态训练样本或NDU计算。",
+      "limitations": [
+        "缺终态保持Running可能只是partial trace，不能自动判远端仍运行或已停止。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/payload.rs",
+      "bytes": 1931,
+      "sha256": "d3b3b8318f3e79da1195821a6f3bb0437474e5d231bf29e3364b4ccaa441ed95",
+      "git_blob": "5efc7dc3eebece309a8a579948dcf23f2754ef28",
+      "lines": 49,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r045"
+      ],
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "semantic_summary_zh": "外置raw payload引用与角色枚举，用bundle相对路径保存较大请求/响应/日志，reduced graph不内联所有原文。",
+      "key_ranges": [
+        [
+          6,
+          25
+        ],
+        [
+          27,
+          49
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "用于trace存储与viewer延迟读取；本文件不加载模型参数，也不验证科学结果身份。",
+      "limitations": [
+        "路径实际写入、解析与生命周期在writer/reducer；引用本身不是完整内容验收。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/protocol_event.rs",
+      "bytes": 22482,
+      "sha256": "7b2c921c66cf73a47a97471d1af81a2fc017917145e9c52f84c0f27e11417b38",
+      "git_blob": "2ceabc1b9b6111f0faee6d314c778a9b3c36f1e4",
+      "lines": 558,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r046",
+        "b42r047",
+        "b42r048",
+        "b42r049",
+        "b42r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          558
+        ]
+      ],
+      "semantic_summary_zh": "将既有session/protocol边界映射成小型trace词汇；TurnStarted/Complete/Aborted、exec/patch/MCP/collab runtime事件分别序列化，exec cwd保留native path样式；大量非边界EventMsg显式穷举忽略以便新增variant编译时审定。",
+      "key_ranges": [
+        [
+          40,
+          117
+        ],
+        [
+          119,
+          275
+        ],
+        [
+          277,
+          434
+        ],
+        [
+          436,
+          554
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是已有真实执行观测的映射器，没有执行工具；SubAgentActivity Started对应父spawn工具完成，不是child任务完成，child Completed不作为同tool终态重复。",
+      "limitations": [
+        "MCP/协作等coarse执行状态与业务返回值需连reducer/dispatch上下文解释，不能由Completed标签单独声称底层科学成功。",
+        "raw delta与UserShell未全部映射，trace是选定边界而非所有系统事件。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/protocol_event_tests.rs",
+      "bytes": 5313,
+      "sha256": "7a0827094989feebacad2865c3f135f4bbfd024b9e764665b038ab99505518f1",
+      "git_blob": "c7c53c3ef32a0541546b5c9facdc7748a40c63e9",
+      "lines": 151,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r051",
+        "b42r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          151
+        ]
+      ],
+      "semantic_summary_zh": "3个普通映射测试：SubAgentActivity Started终结父工具边界而Completed不重复终结，exec begin/end的cwd按URI惯例渲染Windows/POSIX且保留plugin/script/process/时间/输出字段。",
+      "key_ranges": [
+        [
+          18,
+          65
+        ],
+        [
+          67,
+          151
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只检查trace格式与边界，既不执行shell也不说明任何真实任务本轮通过。",
+      "limitations": [
+        "测试静态阅读；未作为native Windows或POSIX运行结果。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/raw_event.rs",
+      "bytes": 11562,
+      "sha256": "94768a4fbd6a3c5b4a5bf792b4b57bb01793b7b3fbfb8f3415027d407420165f",
+      "git_blob": "bd9010d7bbee7cffdeb6d2ecde8537e2676ade21",
+      "lines": 312,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r053",
+        "b42r054",
+        "b42r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          312
+        ]
+      ],
+      "semantic_summary_zh": "统一append-only事件envelope有schema/连续seq/wall-time/rollout/thread/turn；typed payload区分runtime start/end、canonical tool result、inference partial/cancel、compaction安装、agent result与protocol观察。raw_payload_refs穷举每个variant的外置依赖。",
+      "key_ranges": [
+        [
+          22,
+          64
+        ],
+        [
+          66,
+          232
+        ],
+        [
+          234,
+          312
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "为writer先持久payload、reducer再重建提供明确数据合同；没有将日志事件当模型forward或训练。",
+      "limitations": [
+        "具体连续序列/文件存在验证依赖writer/replay实现；类型本身不验证真实性。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/code_cell.rs",
+      "bytes": 27991,
+      "sha256": "ea3ea78bf681cfd54e24596eba26bc93abc7198e4d6c2165ec0765a49495d3f1",
+      "git_blob": "11ad55f48ebd7775f893ba25ead3c5c9b7ee52bb",
+      "lines": 738,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r056",
+        "b42r057",
+        "b42r058",
+        "b42r059",
+        "b42r060",
+        "b42r061",
+        "b42r062"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          720
+        ],
+        [
+          721,
+          738
+        ]
+      ],
+      "semantic_summary_zh": "JS cell reducer协调两套到达顺序：runtime start可先于model-visible source，先queue并按source存在flush；initial/end生命周期按raw seq重放，nested工具/输出和wait反向链接后补。runtime handle按thread隔离，source/turn归属校验，completed turn不终结yield cell，取消/失败终结已存在running cell。",
+      "key_ranges": [
+        [
+          81,
+          226
+        ],
+        [
+          235,
+          422
+        ],
+        [
+          428,
+          526
+        ],
+        [
+          533,
+          655
+        ],
+        [
+          657,
+          738
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "reducer只重建观测，不执行JS或nested工具；严格要求真实custom-call来源，不用runtime output伪造model-visible内容。",
+      "limitations": [
+        "reduced code-cell ID只用model-visible call_id，runtime-cell handle则thread-local；跨thread call_id唯一性依赖上游合同，本批未证明会发生冲突。",
+        "turn-end清理循环针对已materialize cell；pending start与后到source的终态衔接需连主reducer/真实producer顺序审定，暂不是已复现故障。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/code_cell_tests.rs",
+      "bytes": 15251,
+      "sha256": "5e563700bdb3195921e29ef734752747ac08f7319b003945dff881a4c92a2705",
+      "git_blob": "1aabdb8438a5aba20244e19d8c972074dffeaac8",
+      "lines": 427,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r063",
+        "b42r064",
+        "b42r065",
+        "b42r066"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          427
+        ]
+      ],
+      "semantic_summary_zh": "4个现有普通replay回归：source在runtime start后到达仍补齐nested工具/wait/output；fast Failed在source前发生仍保持终态；取消已存在cell；不同thread可复用runtime cell ID并保持各自归属。",
+      "key_ranges": [
+        [
+          22,
+          190
+        ],
+        [
+          192,
+          269
+        ],
+        [
+          271,
+          334
+        ],
+        [
+          336,
+          427
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "创建的是trace fixture与replay输出，不执行示例JS、命令或模型。",
+      "limitations": [
+        "取消回归的source先于turn-end；不覆盖pending source尚未到达时取消的组合。",
+        "跨thread测试使用不同model call_id，只证明runtime handle的thread隔离；未执行这些回归。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/compaction.rs",
+      "bytes": 6845,
+      "sha256": "5a5dd40af0bd413a58b2092cac455ab9f8085629f0f5347056c2385ec43d42ff",
+      "git_blob": "f29b5dfa82820b61b08907cfed13c52c498948d4",
+      "lines": 183,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r067",
+        "b42r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          183
+        ]
+      ],
+      "semantic_summary_zh": "compaction reducer严格核重复start/install及thread/turn归属；request完成仅更新request窗口/响应引用，独立install才重建checkpoint、记marker与replacement并设置后续request匹配。",
+      "key_ranges": [
+        [
+          19,
+          76
+        ],
+        [
+          78,
+          111
+        ],
+        [
+          113,
+          171
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "还原会话历史替换而非模型参数保存或训练；upstream response和已安装checkpoint分开。",
+      "limitations": [
+        "未运行replay；实际normalization/reuse规则在conversation模块，不能由Compaction结构体推断任意输入历史合法。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation.rs",
+      "bytes": 26459,
+      "sha256": "06abd64b636be0ce3e0fca1ec808d22aacd21278b83dc8bb0bf68443d959a598",
+      "git_blob": "f105ffebd6d6d1752584435ece9a8a844efd6749",
+      "lines": 708,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r069",
+        "b42r070",
+        "b42r071",
+        "b42r072",
+        "b42r073",
+        "b42r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          708
+        ]
+      ],
+      "semantic_summary_zh": "实际请求/响应payload驱动会话replay；full snapshot按内容/位置复用，previous_response_id重建同thread前缀，compaction输入/新replacement/空marker分开。tool/runtime只关联已观察item；opaque reasoning身份按原文相等，补充已有可读证据不解码。",
+      "key_ranges": [
+        [
+          28,
+          191
+        ],
+        [
+          193,
+          277
+        ],
+        [
+          283,
+          402
+        ],
+        [
+          404,
+          554
+        ],
+        [
+          569,
+          708
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "FullSnapshot明确要求同一旧item在新snapshot至多复用一次（515–520），find_matching_snapshot_item也排除used_item_ids（467–479）；但213–215位置直接命中分支没有检查item_ids已用集合。正常历史重排与重复内容的组合可让此前通过fallback已复用的旧ID在其原位置再次进入新snapshot，线程汇总又按ID去重。需最小一致性guard及普通重复消息/重排回归，尚未执行。"
+      ],
+      "product_chain_zh": "保存模型真正见到的多模态/工具内容及因果引用，可以支持样本审计；它本身不是encoder、NDU计算或优化器。",
+      "limitations": [
+        "未知previous_response_id与相同call_id不同内容会明确拒绝；不能用runtime stdout代替模型可见items。",
+        "涉及Encoded字段仅作opaque字节身份，不分析加密算法。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation/normalize.rs",
+      "bytes": 18159,
+      "sha256": "8a3d04ecbab85a221b269088932ba3fd5ce1ec7a78e62bae95bb1632bc122ade",
+      "git_blob": "142c1ea93028805c98b8674cacfbee8cc93d5d9f",
+      "lines": 516,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r075",
+        "b42r076",
+        "b42r077",
+        "b42r078",
+        "b42r079"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          516
+        ]
+      ],
+      "semantic_summary_zh": "Responses形状JSON规范化：丢弃additional_tools及内部metadata，保留role/channel/agent routing、文本/opaque内容和工具output；exec转Code，非文本媒体保留raw payload引用；token usage从整数读取。",
+      "key_ranges": [
+        [
+          34,
+          160
+        ],
+        [
+          162,
+          291
+        ],
+        [
+          299,
+          410
+        ],
+        [
+          413,
+          516
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "summarize_json在500–507行用String::truncate(240)按字节直接截断；普通多字节Unicode内容不保证第240字节为char boundary，需要边界安全截断以保持相同字节上限/省略号，未执行原路径。",
+        "Json只保存240字节preview summary与raw_payload_id，而conversation_body_matches忽略该raw ID并只比较summary（conversation.rs 589–607）；显示摘要不应独自承担完整JSON内容身份。完整身份/展示分离需要单独兼容设计，未构造差异输入或改原语义。"
+      ],
+      "product_chain_zh": "这里只规范化已观察的多模态消息JSON或lazy payload引用，不执行模态encoder或数值forward；opaque内容不解码。",
+      "limitations": [
+        "可见JSON preview与完整原payload不可互换；当前未声称存在已采纳训练样本错误。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation_tests.rs",
+      "bytes": 42163,
+      "sha256": "d4da9c521c0b5afe7d8b350e1047934559dab6de72ef74c59e43e94200b5f727",
+      "git_blob": "4c4f7ace9727dce4f6122ffc82e7f4c0b47c6868",
+      "lines": 1288,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r080",
+        "b42r141",
+        "b42r142",
+        "b42r143",
+        "b42r084",
+        "b42r085",
+        "b42r086",
+        "b42r087",
+        "b42r088",
+        "b42r089",
+        "b42r090"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          720
+        ],
+        [
+          721,
+          840
+        ],
+        [
+          841,
+          960
+        ],
+        [
+          961,
+          1080
+        ],
+        [
+          1081,
+          1200
+        ],
+        [
+          1201,
+          1288
+        ]
+      ],
+      "semantic_summary_zh": "普通 trace fixture 覆盖完整/增量请求、位置复用、重新排序插入、call-id 内容一致性、opaque encoded 标识原字保留与可读正文合并、工具关联和会话 compaction；这些只是未执行源码中的断言。",
+      "key_ranges": [
+        [
+          1,
+          1288
+        ],
+        [
+          197,
+          568
+        ],
+        [
+          970,
+          1175
+        ],
+        [
+          1177,
+          1288
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "现有重排用例没有同一快照内先后重复消耗同一旧 ID；应给 F42-01 增加正常重复消息保留回归。",
+        "JSON 工具参数用例短于摘要上限，不能证明完整 JSON 身份或 Unicode 边界处理。"
+      ],
+      "product_chain_zh": "测试对象是持久 trace 的会话还原和工具调用关联，不是 encoder/权重/NDU 训练与数值恢复。",
+      "limitations": [
+        "未运行任何测试或 payload 命令；opaque 字段仅作类型与原字互操作阅读，不解码、不分析密码保护。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "key_ranges_description": "1–1288 全文；197–568 复用/增量/重排；970–1175 输入拒绝与 compaction；1177–1288 工具关联/未知 turn"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/inference.rs",
+      "bytes": 8996,
+      "sha256": "46f795356e0f4ab6775a26f54a66058417d317d846b5fa77ac213981f494b0ca",
+      "git_blob": "5becb59ca01fc2d188d371457fb53265e5eb93f8",
+      "lines": 231,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r091",
+        "b42r092"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          231
+        ]
+      ],
+      "semantic_summary_zh": "将 inference 开始事件归属于已存在且线程一致的 turn，在请求规范化成功后插入；结束 turn 将仍 Running 的观测流标为 Cancelled/Failed/Aborted，晚到部分响应保留内容与 upstream request id 而不覆盖既有终态。",
+      "key_ranges": [
+        [
+          31,
+          106
+        ],
+        [
+          108,
+          135
+        ],
+        [
+          137,
+          225
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此处只还原 provider 请求观测生命周期；没有调用模型或装载数值权重，不证明远端作业已经停止。",
+      "limitations": [
+        "未执行；未把本地终态推出远端状态；开始请求规范化的内部修改由全 bundle 失败语义约束，须结合主 reducer 阅读。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "31–106 开始准入；108–135 turn 收尾；137–225 终态/迟到证据"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/inference_tests.rs",
+      "bytes": 5375,
+      "sha256": "4e52d1442a769137e1e9faab7ba78fd5e5b01e1d201b25df15235d61a84c1419",
+      "git_blob": "77e0f39a9a35e0f87f120f9c58103f0ba4228622",
+      "lines": 158,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r093",
+        "b42r094"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          158
+        ]
+      ],
+      "semantic_summary_zh": "三个静态 fixture 分别断言取消可保留部分输出、turn 取消会关闭 Running inference、turn 已失败后迟到取消只补原始响应/upstream id 与正文而保留早先 Failed 和 ended_seq。",
+      "key_ranges": [
+        [
+          15,
+          70
+        ],
+        [
+          72,
+          97
+        ],
+        [
+          99,
+          158
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只验证 trace 还原的状态与证据关系，不执行 provider 或多模态模型。",
+      "limitations": [
+        "本轮未运行，不能报测试通过。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "key_ranges_description": "15–70 partial；72–97 turn cleanup；99–158 late cancellation"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/mod.rs",
+      "bytes": 19316,
+      "sha256": "7eb67d890c9068d0a910034a78ddefec979a0c5a0f2a1d389477e05df05f28ba",
+      "git_blob": "4a908b6e57ed3470db9ff99b73b8c59f01117892",
+      "lines": 487,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r095",
+        "b42r096",
+        "b42r097",
+        "b42r098",
+        "b42r099"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          487
+        ]
+      ],
+      "semantic_summary_zh": "按本地 NDJSON 的文件顺序分派 typed trace 事件，读取所引用 JSON 作为语义证据；任一解析/还原错误使整个 replay 返回 Err；末尾只对尚未出现 child task 的 spawn edge 做 thread fallback。模型可见源尚未出现的 code-cell/消息关联先保存在 pending 表。",
+      "key_ranges": [
+        [
+          43,
+          85
+        ],
+        [
+          88,
+          135
+        ],
+        [
+          138,
+          487
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "94–98 仅位置复用注释落后于 conversation.rs 已实现的 FullSnapshot 重排查找；修复应以实际枚举合同及测试为准。"
+      ],
+      "product_chain_zh": "这是 trace 文件到观测图的离线还原，不是可调用 HIA 后端、科学数据完整接收器或权重 checkpoint loader。",
+      "limitations": [
+        "源码中未见末尾将所有 pending runtime starts 强制变为完整节点；缺失图节点不能推出没发生过执行。",
+        "未执行读取器；本审阅不将普通 trace replay 的顺序/原始引用登记当作全部来源证明。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "43–85 replay；88–135 状态表；138–487 typed dispatcher"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/test_support.rs",
+      "bytes": 6140,
+      "sha256": "db379b662e1ef76eff033f14a4ab450cc06921788934036a07fffe99e12aae16",
+      "git_blob": "bd12e9d6522d0e46b1a0d2a63fb13393bb038d32",
+      "lines": 202,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r100",
+        "b42r101"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          202
+        ]
+      ],
+      "semantic_summary_zh": "集中写入 TempDir trace、thread/turn/inference 普通样例，保留每个测试自己的事件序列；request/response helper 只记录 gpt-test/test-provider 字符串。",
+      "key_ranges": [
+        [
+          1,
+          202
+        ],
+        [
+          107,
+          193
+        ],
+        [
+          195,
+          202
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可复用这些 helper 为 F42 的正常会话复用回归生成本地 fixture，不调用真实模型/终端。",
+      "limitations": [
+        "本轮未调用任何 helper；测试载荷中的命令文本不执行。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "key_ranges_description": "1–202 全文；107–193 推理样例；195–202 错误断言"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/thread.rs",
+      "bytes": 9213,
+      "sha256": "d1771c71d4a624d4e4484c9f9ae3f87bf0bfacea6cc74bc703321ab62db316ce",
+      "git_blob": "4ef39ee56309a09070aa0dc698b03948eafa9b18",
+      "lines": 270,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r102",
+        "b42r103",
+        "b42r104"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          270
+        ]
+      ],
+      "semantic_summary_zh": "线程采用 v2 session_source 中 child identity 优先于事件平铺字段，缺省只补显示名/model；thread 结束不等于整 rollout 结束。turn 必须属于已存在 thread，结束事件核线程一致性并收尾当前 code cell/inference。",
+      "key_ranges": [
+        [
+          25,
+          104
+        ],
+        [
+          106,
+          197
+        ],
+        [
+          207,
+          270
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "归属与时序是 trace 消费基础，不装载模型、更不授予 backend authority；嵌套身份是已有原始记录的来源选择。",
+      "limitations": [
+        "没有执行；当前代码只在 turn end 收尾调用处处理当时已知对象，迟到/缺失生产事件需按整个 trace 证据解释。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "25–104 身份；106–197 生命周期；207–270 元数据解析"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/tool.rs",
+      "bytes": 20147,
+      "sha256": "1e451355e965d99785dbe54fa8346285b8d37fc9f4323480af3a5f7bc5951e9c",
+      "git_blob": "43845ea93918627f8919322b3823038bc10819fb",
+      "lines": 517,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r105",
+        "b42r106",
+        "b42r107",
+        "b42r108",
+        "b42r109"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          517
+        ]
+      ],
+      "semantic_summary_zh": "通用工具开始先核重复 ID、所属 thread/turn，再关联已经出现的模型调用/输出与 code cell、terminal operation；canonical invocation/result 与 runtime 原始观察各存其证据，运行时 terminal 结束优先于经转换的 caller result；迟到会话项可补反向 ProducerRef。",
+      "key_ranges": [
+        [
+          43,
+          168
+        ],
+        [
+          171,
+          334
+        ],
+        [
+          336,
+          510
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具观测图串联模型输出与真实工具事件，但是否实际完成仍取各 domain runtime 与原始产物；该模块自身不执行命令、不驱动训练。",
+      "limitations": [
+        "model_visible_call_id 的唯一性查找是全 rollout，初次 item 检索按 thread；这是当前 source 的命名空间前提，未证明实际 provider 会冲突。",
+        "duplicate-correlation 等 Err 发生后整个 replay 丢弃中间状态，不对外宣称事务式可继续对象。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "43–168 开始；171–334 correlation/结束/runtime；336–510 模型关联"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/thread.rs",
+      "bytes": 19684,
+      "sha256": "29e6afa233da57139af71698692a2cee67ce109dccf1347ee3a426a39b1d0c45",
+      "git_blob": "514b8d382bc06840b1d41bdcfd323fa73ee1a5b4",
+      "lines": 529,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r110",
+        "b42r111",
+        "b42r112",
+        "b42r113",
+        "b42r114"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          529
+        ]
+      ],
+      "semantic_summary_zh": "环境显式启用时为 root 建独立 bundle、fresh child 共用 writer；resumed child 按合同禁复用已有 ThreadStarted。记录方法均 best-effort，无效/禁用不阻塞生产 session；只 root 结束写 RolloutEnded。懒构建 dispatch payload，分离 inference attempt、remote compaction checkpoint、MCP 跨进程 correlation。",
+      "key_ranges": [
+        [
+          93,
+          192
+        ],
+        [
+          194,
+          418
+        ],
+        [
+          420,
+          529
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这些确为可供会话调用的 trace hooks；只有挂接及原始事件能证明记录过一次请求，trace 存在不等于模型训练/权重恢复完成。",
+      "limitations": [
+        "未读取环境值、未启动 trace；没有根节点启动或停止操作。",
+        "compaction checkpoint 明确是对话历史替换，不能冒充数值参数 checkpoint。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "93–192 启停；194–418 typed hooks；420–529 writer wrappers"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/thread_tests.rs",
+      "bytes": 9127,
+      "sha256": "ca854b62d6e6f3144b8a091eec99b7a4483d42ca7ec8e95a0014dcd03ea27a52",
+      "git_blob": "e0a5547c334ac1ad9d6845336854d5537969196f",
+      "lines": 252,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r115",
+        "b42r116",
+        "b42r117"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          252
+        ]
+      ],
+      "semantic_summary_zh": "普通 lifecycle fixtures 覆盖 root bundle、child 共用 bundle 且 child end 不结束 rollout、disabled 全无写入及懒 invocation、不同行为模型的同 compaction 标识、选定协议原始记录。",
+      "key_ranges": [
+        [
+          23,
+          110
+        ],
+        [
+          112,
+          166
+        ],
+        [
+          168,
+          226
+        ],
+        [
+          228,
+          252
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文件系统 trace fixtures 不会运行真实 provider 或 worker；用于观察系统的兼容性门。",
+      "limitations": [
+        "本轮未执行测试，未把原 fixture 模型字符串当实际部署。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "key_ranges_description": "23–110 root/child；112–166 disabled；168–226 compaction/wrapper；228–252 helper"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/tool_dispatch.rs",
+      "bytes": 15369,
+      "sha256": "ae664b2957c0e7c515b4642c6538f81db3463d72ed4f12eb72e394970ba3edc1",
+      "git_blob": "94dcb3750723266491bea1b396e05af76acb82c0",
+      "lines": 470,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r118",
+        "b42r119",
+        "b42r120",
+        "b42r121"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          470
+        ]
+      ],
+      "semantic_summary_zh": "记录注册边界的 canonical 调用与 caller-facing 结果，模型 call-id 与 code-cell runtime 工具 ID 分离；只 suppress 无 namespace 的原生 code-mode Custom 外包装，真实 nested 调用仍由 typed hooks 记录。参数 preview 用 Unicode chars 截取 160 字符，原始 JSON 单独保存。",
+      "key_ranges": [
+        [
+          129,
+          233
+        ],
+        [
+          235,
+          344
+        ],
+        [
+          346,
+          470
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此处的权限字段只是已有请求的记录；既不执行 tool 也不增加授权。工具标签 ImageGeneration 不能证明多模态生成或端到端训练。",
+      "limitations": [
+        "正常执行状态由调用者传入，不代表独立验收；本轮未运行内嵌3测试。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "129–233 lifecycle；235–344 requester/kind/preview；346–470 result/tests"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/writer.rs",
+      "bytes": 9445,
+      "sha256": "5efa68c044b9f880e3ee1db7d208fecdea806a6e1fbdfa2f9037b74e076c6d4a",
+      "git_blob": "925f7bab7a09c83fad9fb8bbd6fd6da68f572992",
+      "lines": 265,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r122",
+        "b42r123",
+        "b42r124"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          265
+        ]
+      ],
+      "semantic_summary_zh": "Mutex 串行分配 payload ordinal/event seq；先将 JSON payload 写到文件，再 append 引用事件并 flush BufWriter；writer 本身不保有还原图。root caller 使用 UUID 新 bundle，本 API create 不是恢复旧 bundle 的入口。",
+      "key_ranges": [
+        [
+          49,
+          106
+        ],
+        [
+          108,
+          155
+        ],
+        [
+          157,
+          265
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是一种诊断 trace 写入器，没有数值权重格式或 NDU 参数更新；payload-before-event 的正常程序顺序不等于断电持久性证明。",
+      "limitations": [
+        "没有 sync_data/fsync 事务保证；best-effort 外层不得从缺失事件推出无实际调用。",
+        "本轮未执行 writer 或内嵌测试；不会尝试旧目录冲突/崩溃复现。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "key_ranges_description": "49–106 创建/payload；108–155 append/clock；157–265 普通 fixture"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/JOURNAL.md",
+      "bytes": 5667,
+      "sha256": "f71b1a9f43d964ee2623d08f7b1688ed68f31e11bd6bfb880b4b54d138d39d72",
+      "git_blob": "fca4ee203d2abc84ded326416ec3d09af252ab07",
+      "lines": 84,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r125"
+      ],
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "semantic_summary_zh": "V1 SparseJournal 文档明确只覆盖 Q24 单 population 同宽/单 run-generation 有限 segment 的确定性持久回放，host 负责授权/撤销/路径与句柄；同步不确定返回 indeterminate 并 reopen，V2 format、跨段连续性、真实 daemon 激活与已选 artifact/current owner 分发另有边界。",
+      "key_ranges": [
+        [
+          1,
+          51
+        ],
+        [
+          53,
+          66
+        ],
+        [
+          68,
+          84
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "确有神经稀疏状态 checkpoint 的设计合同，但 segment 内模型权重与拓扑不可变；不能把该日志当多模态可训练大模型权重通路。",
+      "limitations": [
+        "文档提及的既有测试/哈希只是其声明，本轮没有读取实际 CI 回执或重跑；不作密码学强度分析。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–51 范围与状态；53–66 测试证据声明；68–84 owner drop lock"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md",
+      "bytes": 8428,
+      "sha256": "3807c75490ef7fdda85ab112e8584f5f0b7cd43f27f0d387be343b1581d87d47",
+      "git_blob": "1c4f3c7c663ef8a68660d4f6618d72d956a91be2",
+      "lines": 140,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r126",
+        "b42r127"
+      ],
+      "read_ranges": [
+        [
+          1,
+          103
+        ],
+        [
+          104,
+          140
+        ]
+      ],
+      "semantic_summary_zh": "文档明示 CellSplit execution owner 未装入 canonical Agentd startup；需要7个真实 owner 的有序 effect/readback、独立 observer anchor、实际 state migration、shadow readiness、独立 selection/Final-use 与 CNS cutover。UNKNOWN 不得当 Missing，progress 不能授权。",
+      "key_ranges": [
+        [
+          1,
+          77
+        ],
+        [
+          79,
+          108
+        ],
+        [
+          110,
+          140
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "真实 live ports、子代数值状态迁移、命名 startup composition 和端到端 owner receipts 仍列为生产前置。",
+        "文档129–136 直接 cargo test/fmt 命令与已读取根 AGENTS 要求 just test/just fmt 不一致；将来运行应遵从当前实际 AGENTS，不按此旧命令当已通过。"
+      ],
+      "product_chain_zh": "这是扩容/迁移的 owner 协调框架，既有 fixture 不能给用户的 encoder→NDU→训练→切换链提供生产完成证明。",
+      "limitations": [
+        "不分析签名/校验的密码学强度；只保留既有验证/权限/UNKNOWN 边界。",
+        "未执行资格测试或故障注入。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–77 分层与7步；79–108 恢复；110–140 尚缺接线/资格"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/RUNTIME_EXTENSIONS.md",
+      "bytes": 8829,
+      "sha256": "cedb709e0b6beb0817dab4865948a9a56975fbadf9e6fa38f4b9a0bc69a9d9c5",
+      "git_blob": "51933c3bd90ba1b0aaf14bae8bc2ddeb377c70bb",
+      "lines": 145,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r128",
+        "b42r129"
+      ],
+      "read_ranges": [
+        [
+          1,
+          108
+        ],
+        [
+          109,
+          145
+        ]
+      ],
+      "semantic_summary_zh": "RuntimeTasks 是同一 task host；TaskFlow 是明确绑定 RuntimeModuleAbi 的生产 constructor，其他 legacy attachment 不自动获得版本端口。acknowledged retirement、exact predecessor、128 identity slots 与 durable owner handoff 分层；新 task generation 不证明旧 effect 或 schema migration。",
+      "key_ranges": [
+        [
+          1,
+          84
+        ],
+        [
+          86,
+          101
+        ],
+        [
+          103,
+          145
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "只有 TaskFlow 的 concrete constructor 被明确接入；不能由通用 ABI 类型或 executable digest 推出所有神经/推理模块可热替换。"
+      ],
+      "product_chain_zh": "该文支持调度和 owner 整合的现有能力，同时明确 echo fixture 不等于40个 Codex session、完整 App Server 或未来学习有效性。",
+      "limitations": [
+        "测试命令源码不是 pass receipt；将来应按根 AGENTS 使用 just test，不沿旧直接 cargo test 命令宣称完成。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–84 task/owner/ABI；86–101 executable identity；103–145 regressions"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/FINAL_USE_AUTHORITY_PORT.md",
+      "bytes": 7529,
+      "sha256": "30ecd091676bd05c31fcc12d56e7afa575e992e276b9c383d6bd354ef7b7e67e",
+      "git_blob": "29025bdaaee20d20a3f36578b830014ee81eef7c",
+      "lines": 145,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r130",
+        "b42r131"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          145
+        ]
+      ],
+      "semantic_summary_zh": "native runtime.codex 以完整被冻结的 TurnStartParams/transport/session 为 Final-use binding，在实际 turn/start 前先准入并持久 dispatch；仅当前进程的 pre-effect proof 可证明尚未发送，重开只能原身份 reconciliation。工具能力为 deny-only/model-only；ephemeral history 丢失仍 indeterminate。",
+      "key_ranges": [
+        [
+          8,
+          55
+        ],
+        [
+          57,
+          105
+        ],
+        [
+          107,
+          145
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "实际 issuer/revocation/time/target-host/real-provider qualification 仍是部署前置；ephemeral thread history 不可用不能制造终态。"
+      ],
+      "product_chain_zh": "这是一个真实模型 provider 调用入口的受控合同，与多模态 encoder 数值参数/递归 NDU 训练接线是不同责任。",
+      "limitations": [
+        "只核功能与既有授权边界，不做密码分析、不构造签名或权限绕过；E2E 在此文是受控 mock Responses provider，不能说真实 provider 已验证。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "8–55 效果边界；57–105 配置/撤销/tool ceiling；107–145 恢复与证据"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/EVALUATED_SHADOW.md",
+      "bytes": 3630,
+      "sha256": "b7dfe9f045f032de01cd1287a762c69ffe48499098b9c6355b87b910bb050c4c",
+      "git_blob": "25cf297dec560b699eaae585212dffea7f16050b",
+      "lines": 44,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r132"
+      ],
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "semantic_summary_zh": "opt-in evaluated shadow 先消费 sealed product qualification 与实际候选 bytes/代次，再调用 host 前7port；第8port直接持久一个 Decision 并等待独立 witness。abstain/slow-path不调用context/dispatch，终态host失败不写，没有虚构 Outcome/Credit。",
+      "key_ranges": [
+        [
+          1,
+          19
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          39,
+          44
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "该 wrapper 明确不实现 neural input、prompt、context、model invocation 或外部 dispatch adapters；重试 host ports 必须无外部效果。"
+      ],
+      "product_chain_zh": "说明目前可审计的学习落点是持久 Decision，不能从 LedgerEvent 存在推出数值优化、真实样本 credit 或长期学习改善。",
+      "limitations": [
+        "签名只认证 attester 不证明统计有效性；本轮只读文档，没有新质量实验/测试通过声明。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–19 admission/Decision；21–37 幂等/host责任；39–44 tests/current LedgerWriter"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/NATIVE_MAPPING.md",
+      "bytes": 7949,
+      "sha256": "04932445767409468d6b1e2d211c89cfb2ebb087fb4ebcac22967cc6d2405fbb",
+      "git_blob": "caf5d438e7c261a12537fccc09806ec59fc61b42",
+      "lines": 124,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r133",
+        "b42r134"
+      ],
+      "read_ranges": [
+        [
+          1,
+          89
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "semantic_summary_zh": "列出 point/sequential/temporal estimator 的不同容量上限、ProductRunner、holdout durable owner 与资格接口；统计前提和独立 selection 明确分开。列出的 native 符号是源映射，不能视为目标环境执行完成。",
+      "key_ranges": [
+        [
+          1,
+          47
+        ],
+        [
+          49,
+          90
+        ],
+        [
+          92,
+          124
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "本文件38行将 signed V2 列 crate-internal、83行笼统 default production closure，与同批 normative PRODUCTION_CONTRACT 的公开 signed primitive 和当前 Agentd supplied-bundle 路径不一致。需按实际源码核实并修正文档，不能将 Agentd 自动等同 ProductRunner。"
+      ],
+      "product_chain_zh": "为 NDU 政策比较提供统计/holdout 基础，但没有自动生成真实未来数据、模型权重更新或生产选择权限。",
+      "limitations": [
+        "未执行任何估计器；文档所称具体容量不外推完整pipeline容量。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–47 estimator/API；49–90 owner/统计；92–124 product/qualification"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md",
+      "bytes": 10154,
+      "sha256": "c752d248a11f43c5b26ec4154198a868e6c289d28c777df565c972ed8cfd7f8f",
+      "git_blob": "2611780c4ce626e4b78f066861299b5391d087d8",
+      "lines": 164,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r135",
+        "b42r136"
+      ],
+      "read_ranges": [
+        [
+          1,
+          104
+        ],
+        [
+          105,
+          164
+        ]
+      ],
+      "semantic_summary_zh": "规范性合同区分 sealed ProductRunner ingress 与 current Agentd 公开 signed-V2 supplied-bundle：前者从真实 sealed估计回执推区间且durable publish，后者认证 evaluator assertion而不独立重算/绑定 released cohort。所有资格结果仍 DENY_ALL，当前 Agentd 迁移到 sealed receipt 明示未闭合。",
+      "key_ranges": [
+        [
+          7,
+          35
+        ],
+        [
+          37,
+          93
+        ],
+        [
+          95,
+          135
+        ],
+        [
+          137,
+          164
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "AgentdEvaluationSessionV1::evaluate 到 ProductQualificationReceiptV1 的真实消费迁移仍是具体产品集成缺口；不能用签名或类型存在代替样本→统计→评估完整链。",
+        "NATIVE_MAPPING.md 的接口表与本规范相矛盾，需源级核验后只修说明，不改变原权限合同。"
+      ],
+      "product_chain_zh": "与用户全局 NDU 目标直接相关：优化候选还需绑定真实样本、被冻结指标、holdout与独立资格；这里无数值神经权重优化或加载实现。",
+      "limitations": [
+        "只静态全文，测试/CI定义不计实际pass；不构造输入替换/资格绕过或进行密码分析。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "7–35 API；37–93 owner/trust；95–135 runner/consumer；137–164 CI"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/MEMORY_CELL_LAB.md",
+      "bytes": 8608,
+      "sha256": "4e2d9dcc27801902b3293ba8ce6c219a2e657c8a641e928d920faf7b7af2192e",
+      "git_blob": "d6a884145e277a1582b2ac5b8e4ee9daa385dbd9",
+      "lines": 143,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r137",
+        "b42r138"
+      ],
+      "read_ranges": [
+        [
+          1,
+          109
+        ],
+        [
+          110,
+          143
+        ]
+      ],
+      "semantic_summary_zh": "实验合同明确32-feature冻结词编码器、小型双读出非线性cell真实SGD、匹配参数/共享训练预算、7控制组和artifact-only跨进程恢复；只4类2域试验，合成build-smoke与真实未来观察分开。输出 production_qualified/superiority false、未测citation精度为null。",
+      "key_ranges": [
+        [
+          38,
+          64
+        ],
+        [
+          66,
+          91
+        ],
+        [
+          93,
+          121
+        ],
+        [
+          123,
+          143
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "真实 Agentd/neuron.runtime/learning.operator/learning.artifacts/CNS 生产 owner 的组合仍明确待接；LongMemEval/LoCoMo 无原生适配和真实provider不能报告分数。"
+      ],
+      "product_chain_zh": "提供可复用的真实参数训练与干净权重冷加载小规模方法，不等于已完成全模态LLM、统一NDU objective或现有4096标量proposal可直接容纳大模型。",
+      "limitations": [
+        "本轮是文档全文审计，未重新运行SGD、compiler fixture或故障测试；不把历史定义当当前实际结果。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "38–64 模型/预算；66–91 数据；93–121 评估/权重转移；123–143 production边界"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+      "bytes": 4364,
+      "sha256": "30038e7ce008597fe0a8539682b848e13043d73060f4233499ddc05c1ab96c0b",
+      "git_blob": "7bcf8d6c5982da82db202d13e71ab753ced918e2",
+      "lines": 65,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r139"
+      ],
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "semantic_summary_zh": "native f64 covariance profile 绑定单位/坐标/范围，conditional moments 按同 conditioning stratum与duration估计；scaled Cholesky 解 ZΣ=B，rate profile做一致dt换算，显式不替换identity、不自动regularize/clip。白化头以 Z_m L=Z_xi 回原坐标再 ties-to-even Q24，receipt DENY_ALL。",
+      "key_ranges": [
+        [
+          1,
+          38
+        ],
+        [
+          40,
+          51
+        ],
+        [
+          53,
+          65
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "production profile registration/consumer integration、条件识别、FBSDE well-posedness、真实host资源测量仍明确待闭合；f64条件数诊断非严格区间证书。"
+      ],
+      "product_chain_zh": "与连续 NDU 后向/adjoint有数值兼容接口，但有限条件回归既不证明共享网络全局最优，也未把文字/声音/图像/视频encoder接成统一训练环。",
+      "limitations": [
+        "只读文档/已命名native符号，不执行矩阵运算或推导密码学问题。",
+        "所述测试未由本批运行或计为实际pass。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–38 moments/regression；40–51 coordinate conversion；53–65 tests/剩余gate"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/ORGAN_COMPOSITION.md",
+      "bytes": 3375,
+      "sha256": "97c7043ac73b06ca4976c61bae1e563e93f05df05aa0b3d2c5393377f5bd8125",
+      "git_blob": "8510d50154883640f3c659ca8e37fa96f16169dc",
+      "lines": 52,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b42r140"
+      ],
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "semantic_summary_zh": "live-shell确有 native gateway 到 compiled-in control-plane status handlers 的只读调用；generation1是状态图代次而非模型/内存代次，empty effect scopes、无动态插件/模型调用/自动fallback。正常drop逆序停handler，healthz只liveness。候选CellSplit migration另有checkpoint/optimizer/cache/fence合同。",
+      "key_ranges": [
+        [
+          1,
+          20
+        ],
+        [
+          22,
+          39
+        ],
+        [
+          41,
+          52
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "runtime status organ 不代表24器官或神经训练/推理后端都已启动；该文明确未claim Agentd启动shell。"
+      ],
+      "product_chain_zh": "现有真实产品消费是状态控制面，不能用它闭合用户所需 encoder→forward→NDU→数值优化→cold-load链。",
+      "limitations": [
+        "未发送HTTP或执行host；文档指向的测试不是部署/学习有效性回执。"
+      ],
+      "evidence_origin": "B42_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "key_ranges_description": "1–20 真实statuscaller；22–39 限制/生命周期；41–52 候选迁移"
+    }
+  ],
+  "source_executed": false,
+  "normal_complete_segments": 140,
+  "truncated_attempts_zero_credit": 3,
+  "classification_boundary": "CLASSIFICATION_ROLE_BOUNDARY.json"
+}

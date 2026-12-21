@@ -1,0 +1,75 @@
+{
+  "schema": "f52-gate-v2-source-relation-v1",
+  "old_source": {
+    "bytes": 4533,
+    "sha256": "e16e2d1409464b77df857bedb1109fa0e73d0b50443389a20ef17888a1cf43a1",
+    "git_blob": "0b9dca9c53da5491ddedfd6a4bf44b480e10afe3"
+  },
+  "new_source": {
+    "bytes": 8927,
+    "sha256": "e2983a7281e46011dea9b273a3e42cfff56e87f7dd77701ef35f3dd73503562d",
+    "git_blob": "f6c8d5762b0f285dd4bd40a0893a6f59be967323"
+  },
+  "old_input": {
+    "bytes": 6663,
+    "sha256": "876cf749e6c0bac5343c5932d9cc467d032e8624bbcf976dc0c1e48842d4c05d",
+    "git_blob": "74cf5de33fd9949ccca11faaf386e81fc6b36b72"
+  },
+  "new_input": {
+    "bytes": 9437,
+    "sha256": "2aa289b6542ef9a9368717ffa588023140773be47b644d738d03db2e21c0b141",
+    "git_blob": "38e11941777f7e0d8020187e2e8292cba05f57f5"
+  },
+  "old_request": {
+    "bytes": 10982,
+    "sha256": "27dc68bdb326384dc5ece9091432297b2c3a44baf5cb18c866ecfd748d160d53",
+    "git_blob": "28a9f1d8923ad6f5f6a0bc248e2acd1ffdc6994f"
+  },
+  "new_request": {
+    "bytes": 18451,
+    "sha256": "03c6cc76e50910deec0d4453805b2197843fdaf475e8e58661e4ff538215c07c",
+    "git_blob": "370706bdab9d6dae4e902a57edba6e1d9b1b0481"
+  },
+  "patch": {
+    "bytes": 43632,
+    "sha256": "0f404cb62f4e2216c37b254625d0ad2b4ce2d8a0d645db6838b1837a89e6a6e5",
+    "git_blob": "e40536035e0468911bfe3808605738e365edc728"
+  },
+  "deltas": [
+    {
+      "path": "gate_f52.py",
+      "hunks": 3,
+      "added": 70,
+      "deleted": 13
+    },
+    {
+      "path": "INPUT.json",
+      "hunks": 4,
+      "added": 57,
+      "deleted": 13
+    },
+    {
+      "path": "REQUEST.json",
+      "hunks": 2,
+      "added": 3,
+      "deleted": 3
+    }
+  ],
+  "input_changes": [
+    "schema",
+    "two actual fmt pins",
+    "one normal standalone-lock pin",
+    "first command fmt -> required bazel-lock-update",
+    "prior_gate/module_before/lock_repair/continuation"
+  ],
+  "request_changes": [
+    "args[3]",
+    "stdin",
+    "idempotency_key"
+  ],
+  "all_other_request_fields_identical": true,
+  "six_remaining_commands_identical": true,
+  "complete_reverse_and_forward_equal": true,
+  "new_source_author_is_T": true,
+  "not_independent_peer_of_own_source": true
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.root.f52-functional-repair-acceptance.v1",
+  "normal": true,
+  "actual_job": "1a29926a734-d253-421f",
+  "actual_result_git_blob": "b1a5aa2aac65de1196f39598ec0872f520656308",
+  "original_commands": [
+    {
+      "id": "bazel_lock_update",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "bazel-lock-update"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "check",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "check",
+        "--manifest-path",
+        "qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "fix",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "clippy",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "clippy",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "full_reference_tests",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--config-file",
+        "../.audit_tmp/f52-gate-v2/nextest.toml",
+        "--locked",
+        "--test-threads=4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "registry_self_test",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/hepta-hnmf.py",
+        "self-test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "registry_verify",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/hepta-hnmf.py",
+        "verify"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "reference_tests": {
+    "expected": 19,
+    "actual_passed": 19,
+    "skipped": 0,
+    "new_regressions": 5,
+    "old_regressions": 14,
+    "log_git_blob": "02fd2dd742dabecf0fe7391c739d3ef5138fb673"
+  },
+  "production": [
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "2bdf71bd9c431ed5f66960319b25d5018bc07ee1",
+      "bytes": 74841,
+      "sha256": "8856899b1f71506fc545e056ec4f2feb41cacec41511deeb6d011ebf94139de2"
+    },
+    {
+      "path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "git_blob": "c7113f7bc431b1e1b51e5dfad6a4dd6d920a98c2",
+      "bytes": 13562,
+      "sha256": "7f64e2b0900e2c87c36b6f8a5cf53a3e051773db6483c4a18774f3617d34f46f"
+    },
+    {
+      "path": "qualification/hnmf-reference/Cargo.lock",
+      "git_blob": "06c8b7eee1c0115573b1d1901dc9fbde0893b2a4",
+      "bytes": 10023,
+      "sha256": "1512b6a2438dedba8385f0a4a940ef04c8176b500bbcf588a1618a944c20204a"
+    }
+  ],
+  "module_lock_changed": false,
+  "original_fmt_passed_previously": true,
+  "all_sources_unchanged_by_gate": true,
+  "prior_failed_attempts": [
+    "locked-check-exit101",
+    "V2-git-status-preflight-30s-timeout",
+    "V2-bazel-not-found-exit127"
+  ],
+  "repair_scope": "checked successor overflow and effective saturated delta; immutable snapshots and existing authority rules retained",
+  "scientific_thetaF_closed": false,
+  "production_deployed": false
+}

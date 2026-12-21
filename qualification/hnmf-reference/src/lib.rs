@@ -6,24 +6,32 @@
 //! canonical cognitive/memory contracts and not wire schemas. Canonical V1
 //! contract ownership lives exclusively in `codex-rs/hepta-cognitive-types`.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::fmt;
 
-use codex_hepta_cognitive_types::hnmf::{
-    ContractIdV1, MAX_LABEL_BYTES, MAX_PROVENANCE, MAX_SEMANTIC_KEYS, MemoryEventV1,
-    MemoryLifecycleV1,
-};
-pub use codex_hepta_cognitive_types::hnmf::{
-    ModalityKindV1 as ReferenceModalityKind, PrivacyClassV1 as ReferencePrivacyClass,
-};
-pub use codex_hepta_cognitive_types::hnmf_learning::{
-    EngramPopulationV1 as ReferenceEngramPopulation, SynapseRelationV1 as ReferenceSynapseRelation,
-};
-use codex_hepta_cognitive_types::hnmf_learning::{
-    MAX_ACTIVATION_PATHS, MAX_ACTIVE_NODES, MAX_ACTIVE_PER_POPULATION, MAX_CANDIDATE_EVENTS,
-    MAX_CUE_SEEDS as CANONICAL_MAX_CUE_SEEDS, MAX_NODES, MAX_RECALL_EVENTS, MAX_RECURRENT_STEPS,
-    MAX_REPLAY_CANDIDATES, MAX_REPLAY_SELECTION, MAX_SYNAPSES, MAX_WEIGHT_DELTA_PPM,
-};
+use codex_hepta_cognitive_types::hnmf::ContractIdV1;
+use codex_hepta_cognitive_types::hnmf::MAX_LABEL_BYTES;
+use codex_hepta_cognitive_types::hnmf::MAX_PROVENANCE;
+use codex_hepta_cognitive_types::hnmf::MAX_SEMANTIC_KEYS;
+use codex_hepta_cognitive_types::hnmf::MemoryEventV1;
+use codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1;
+pub use codex_hepta_cognitive_types::hnmf::ModalityKindV1 as ReferenceModalityKind;
+pub use codex_hepta_cognitive_types::hnmf::PrivacyClassV1 as ReferencePrivacyClass;
+pub use codex_hepta_cognitive_types::hnmf_learning::EngramPopulationV1 as ReferenceEngramPopulation;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVATION_PATHS;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVE_NODES;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVE_PER_POPULATION;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_CANDIDATE_EVENTS;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_CUE_SEEDS as CANONICAL_MAX_CUE_SEEDS;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_NODES;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_RECALL_EVENTS;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_RECURRENT_STEPS;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_REPLAY_CANDIDATES;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_REPLAY_SELECTION;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_SYNAPSES;
+use codex_hepta_cognitive_types::hnmf_learning::MAX_WEIGHT_DELTA_PPM;
+pub use codex_hepta_cognitive_types::hnmf_learning::SynapseRelationV1 as ReferenceSynapseRelation;
 
 pub const PPM: i64 = codex_hepta_cognitive_types::hnmf::PPM as i64;
 pub const CURRENT_RUN_MUTATION_ALLOWED: bool = false;
@@ -567,7 +575,7 @@ pub struct ReferenceTopologyProposal {
 impl ReferenceTopologyProposal {
     pub fn validate(&self) -> Result<(), ReferenceFabricError> {
         if self.predecessor_generation == 0
-            || self.next_generation != self.predecessor_generation + 1
+            || self.next_generation != checked_next_generation(self.predecessor_generation)?
             || !self.capability_typed
             || !self.sandbox_only
             || self.operator_accepted
@@ -1121,6 +1129,7 @@ impl ReferenceHnmfFabric {
                 i64::from(self.config.maximum_weight_delta_ppm),
             );
             let new_weight = clamp_i64(i64::from(synapse.weight_ppm) + delta, -PPM, PPM);
+            let effective_delta = new_weight - i64::from(synapse.weight_ppm);
             if eligibility != i64::from(synapse.eligibility_ppm) || delta != 0 {
                 weight_proposals.push(ReferenceWeightProposal {
                     source: synapse.source,
@@ -1128,7 +1137,7 @@ impl ReferenceHnmfFabric {
                     relation: synapse.relation,
                     old_weight_ppm: synapse.weight_ppm,
                     new_weight_ppm: new_weight as i32,
-                    delta_ppm: delta as i32,
+                    delta_ppm: effective_delta as i32,
                     new_eligibility_ppm: eligibility as i32,
                 });
             }
@@ -1146,18 +1155,19 @@ impl ReferenceHnmfFabric {
             let difference = observed - i64::from(node.target_activity_ppm);
             let delta = mul_ppm(difference, i64::from(self.config.homeostasis_rate_ppm))?;
             let new_threshold = clamp_i64(i64::from(node.threshold_ppm) + delta, -PPM, PPM);
+            let effective_delta = new_threshold - i64::from(node.threshold_ppm);
             threshold_proposals.push(ReferenceThresholdProposal {
                 node_id: node.id,
                 old_threshold_ppm: node.threshold_ppm,
                 new_threshold_ppm: new_threshold as i32,
-                delta_ppm: delta as i32,
+                delta_ppm: effective_delta as i32,
             });
         }
         threshold_proposals.sort_by_key(|proposal| proposal.node_id);
 
         Ok(ReferencePlasticityProposalSet {
             predecessor_generation: self.generation,
-            next_generation: self.generation + 1,
+            next_generation: checked_next_generation(self.generation)?,
             modulator_ppm,
             weight_proposals,
             threshold_proposals,
@@ -1171,7 +1181,7 @@ impl ReferenceHnmfFabric {
         batch: &ReferencePlasticityProposalSet,
     ) -> Result<Self, ReferenceFabricError> {
         if batch.predecessor_generation != self.generation
-            || batch.next_generation != self.generation + 1
+            || batch.next_generation != checked_next_generation(self.generation)?
         {
             return Err(ReferenceFabricError::Conflict(
                 "plasticity generation mismatch",
@@ -1247,7 +1257,7 @@ impl ReferenceHnmfFabric {
         Ok(ReferenceForgetPlan {
             event_id,
             predecessor_generation: self.generation,
-            next_generation: self.generation + 1,
+            next_generation: checked_next_generation(self.generation)?,
             affected_nodes,
             affected_synapses,
             projection_rebuild_required: true,
@@ -1258,7 +1268,7 @@ impl ReferenceHnmfFabric {
 
     pub fn apply_forget(&self, batch: &ReferenceForgetPlan) -> Result<Self, ReferenceFabricError> {
         if batch.predecessor_generation != self.generation
-            || batch.next_generation != self.generation + 1
+            || batch.next_generation != checked_next_generation(self.generation)?
         {
             return Err(ReferenceFabricError::Conflict("forget generation mismatch"));
         }
@@ -1453,6 +1463,12 @@ fn is_lower_hex_64(value: &str) -> bool {
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
+fn checked_next_generation(generation: u64) -> Result<u64, ReferenceFabricError> {
+    generation
+        .checked_add(1)
+        .ok_or(ReferenceFabricError::ArithmeticOverflow)
+}
+
 fn mul_ppm(left: i64, right: i64) -> Result<i64, ReferenceFabricError> {
     left.checked_mul(right)
         .ok_or(ReferenceFabricError::ArithmeticOverflow)
@@ -1480,6 +1496,10 @@ fn ratio_ppm(numerator: usize, denominator: usize) -> u32 {
         .min(PPM as usize);
     value as u32
 }
+
+#[cfg(test)]
+#[path = "generation_delta_tests.rs"]
+mod generation_delta_tests;
 
 #[cfg(test)]
 mod tests {

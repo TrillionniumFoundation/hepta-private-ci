@@ -1,0 +1,2454 @@
+{
+  "schema": "hepta-b41-full-semantic-read-notes-v1",
+  "files": [
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/native/grid.rs",
+      "bytes": 3477,
+      "sha256": "eb434b87eb5d12cc9cc49c1e72c577d7d5378ae9dc36b2b5f41fc3181be0b41c",
+      "git_blob": "9426bfcf8ef73d303780f5747ff3cdf6f00691d4",
+      "lines": 86,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "semantic_summary_zh": "公开两job schedule的有限belief-grid反向Bellman备份；奇数网格3..1025，按job/tick/budget/point存值，对posterior线性插值，STOP/SKIP/READ/FIRE四动作按价格/延迟计算。",
+      "key_ranges": [
+        [
+          13,
+          36
+        ],
+        [
+          39,
+          53
+        ],
+        [
+          55,
+          85
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "READ通过confusion核做posterior更新并取未来期望，FIRE保留第二job；这是网格近似的有限任务控制，不是四模态输出组合或已证明连续NDU全局最优。",
+      "limitations": [
+        "只读；Public的deadline/budget/概率准入在外部task模块，不能孤立外推此构造器可接受任意值。",
+        "resident_bytes只计算value向量容量，不是进程RSS。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/native/grid_tests.rs",
+      "bytes": 1310,
+      "sha256": "f2dda0eee38385e6dd9fa735e275a6ce661e53715c07abf9b38ce63b8e1d44ce",
+      "git_blob": "91c7032d105d468bce2f8d5651133e8e98f3b1ba",
+      "lines": 40,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "semantic_summary_zh": "两条普通人工schedule回归：末slot只STOP/FIRE，FIRE保留后续job，uninformative付费READ逊于SKIP，昂贵延迟选择STOP。",
+      "key_ranges": [
+        [
+          4,
+          40
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "检验有限grid动作语义；没有使用真实多模态样本或训练权重质量。",
+      "limitations": [
+        "固定测试仅源码读取，未运行。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/native/main.rs",
+      "bytes": 4197,
+      "sha256": "7bd59f185d7d8c0aaa731e7d9cc081120b01d7835debd91335fbae75a4ca341d",
+      "git_blob": "3d149835192363970a32d2c4e6c8961e368cc90d",
+      "lines": 120,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "semantic_summary_zh": "Linux有限kernel研究CLI，严格固定选项/重复参数拒绝，family/controller显式枚举，steps≤32。Owner::open绑定public/content/policy/snapshot/ack，然后逐步owner.step直到terminal；输出来源/产物身份和分阶段时间。",
+      "key_ranges": [
+        [
+          1,
+          16
+        ],
+        [
+          27,
+          83
+        ],
+        [
+          84,
+          115
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际入口确会调用Owner载入内容模型并执行原生任务步，但源码自身声明finite_kernel、production_activation=false、DENY_ALL；时间区间有重叠说明，不可当本次运行或大模型训练完成。",
+      "limitations": [
+        "依赖round9/task_native_loop原模块；本文件未实现4模态encoder或反向训练。",
+        "没有启动可执行文件或读取实际checkpoint。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/native/policy.rs",
+      "bytes": 7680,
+      "sha256": "de9f8837d27b4fb19e95693205f6fb748ddac3c79bb53f6e973f182a5e5dc15b",
+      "git_blob": "061decf02698794e8392abaa50af97bda0c02d68",
+      "lines": 258,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r004",
+        "b41r005",
+        "b41r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          258
+        ]
+      ],
+      "semantic_summary_zh": "冻结67→24 tanh→4数值critic与公共belief-grid基线；validate绑定family/controller/67特征名/shape/norm/有限权重、正confusion行、成本及≤0.002 residual，OnceCell构建grid。predict以62公共特征+5cell状态，Grid控制器直接返回grid，其它数值分支只加有界tanh residual；fixed和select另有确定性合法动作处理。",
+      "key_ranges": [
+        [
+          60,
+          119
+        ],
+        [
+          122,
+          176
+        ],
+        [
+          179,
+          258
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "确有显式数值矩阵和forward，不是只有类型摘要。但输入是双job公共schedule与五维cell，输出四动作Q，固定权重推理不是四模态大模型训练，也未提供共享全类最优证书。",
+      "limitations": [
+        "固定控制不在动作选择时评估critic；validate仍准备grid，初始化费用与步骤费用应分开。",
+        "外部public及cell消费者需按原类型契约提供合法状态；未执行数值运算或模型载入。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/native/port.rs",
+      "bytes": 4963,
+      "sha256": "a7432c28bd89595308f19ca21f5f23e3361c45267b3396bdaefa98391e870320",
+      "git_blob": "df65b677f7db5a41344ea3b9e080599a768bd8e1",
+      "lines": 128,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r007",
+        "b41r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          128
+        ]
+      ],
+      "semantic_summary_zh": "实现实际NeuronModelPort：核feature_vector_q24和weights_digest；Value分支查询cell后critic.predict再合法动作select，Grid用固定cell占位且只gridQ，Fixed/DirectFixed只固定规则。输出Q24 one-hot selected-action信号和完整runtime身份回执。",
+      "key_ranges": [
+        [
+          44,
+          95
+        ],
+        [
+          96,
+          128
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是实际Rust trait执行桥与数值critic调用；drive是所选动作，不是量化critic或新模态embedding。config的encoder/head digest只是身份字段，本文件不调用文字/声/图/视频encoder。",
+      "limitations": [
+        "resident_bytes来自policy估计，transient_allocation_bytes固定4096；它们不是实际进程RSS或每次分配测量。",
+        "未调用execute或模型加载，未把finite研究入口当生产激活。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "bytes": 11926,
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+      "git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+      "lines": 266,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r009",
+        "b41r010",
+        "b41r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          237
+        ],
+        [
+          238,
+          266
+        ]
+      ],
+      "semantic_summary_zh": "9参数+state的标量forward-AD金融kernel：Dual逐运算传播10维tangent，CDF/logCDF稳定组合，小分母用固定8点quadrature，equity局部10阶Taylor与原式用五次权重连接；返回5输出及5×10 Jacobian。输入控制盒、边界可解性、precision/state坐标有显式准入。",
+      "key_ranges": [
+        [
+          13,
+          107
+        ],
+        [
+          110,
+          173
+        ],
+        [
+          175,
+          227
+        ],
+        [
+          230,
+          266
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "确有数值计算与AD实现，但它是固定He–Xiong风格金融核，不是encoder或四模态生成器；本次未独立证明文件所称论文公式或盒上的统一误差/最优停止。",
+      "limitations": [
+        "mixed32先量化输入、FP64算值/tangent、输出转F32，源码明确tangent不是RNE不连续映射的数学导数。",
+        "native float32仅audit模式、不准入训练；default扩展非C1的限制保留。",
+        "只读，不import NumPy/SciPy、不算参数或候选。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/propagation/probe.rs",
+      "bytes": 2509,
+      "sha256": "8cae5dcb3647c14e5576a3296e877d769064d62e16f199a548577f590e26be07",
+      "git_blob": "e7fba2978013a10b1e569b4f45396f690eb4a8e1",
+      "lines": 82,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "semantic_summary_zh": "直接复用owner同一round9 Cell的只读数值probe：输入≤1,000,000 B、events≤4096，每事件advance可在指定点snapshot/restore，再query并打印generator/features/概率和完整receipts。",
+      "key_ranges": [
+        [
+          1,
+          30
+        ],
+        [
+          32,
+          56
+        ],
+        [
+          58,
+          82
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "有限Cell传播与恢复验证入口，显式continuum_equivalence=false与production_activation=false；真实数值计算只会在运行时发生，本次没有运行。",
+      "limitations": [
+        "restore_after没有命中事件时等同未恢复；不得将任意请求的输出都标为已检验恢复。",
+        "不加载多模态encoder或进行权重训练。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/propagation/probe_tests.rs",
+      "bytes": 1392,
+      "sha256": "9b220c08e79d5bbde65598fb194c92dde3632f230c788f65957b8a1537266124",
+      "git_blob": "a7102eb47f75f6f85a75e87b045e354c58c086e3",
+      "lines": 35,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "semantic_summary_zh": "两个固定正常恢复回归：distribution在第二事件后restore，sampled在第一事件后restore，完整JSON结果与直跑相等，覆盖RNG/event-time状态保留。",
+      "key_ranges": [
+        [
+          4,
+          35
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证明目标是同一有限Cell的状态/receipt恢复一致；不能替代连续模型等价性或encoder训练。",
+      "limitations": [
+        "测试源码未运行；没有提供本次通过结果。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/audit.py",
+      "bytes": 8834,
+      "sha256": "95fb214a77f73e34dfa599f9d76b90bfa68157955bdfc2f61b45a4e957ca2a8e",
+      "git_blob": "49ef27b7285dd39c7137d3798e47bbafbd403cd9",
+      "lines": 162,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r014",
+        "b41r015"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          162
+        ]
+      ],
+      "semantic_summary_zh": "固定13任务参数的独立FD审核驱动：基于原R18 reference自行构造plus/minus，核输入Git身份、confirmation的SOURCE_FREEZE、所有网格/准入时刻的scaled误差；分支变化披露且不从统计剔除，同时要求各坐标有稳定通过记录和每mesh非零jump覆盖。",
+      "key_ranges": [
+        [
+          20,
+          41
+        ],
+        [
+          44,
+          85
+        ],
+        [
+          86,
+          140
+        ],
+        [
+          141,
+          162
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "对固定网格active-branch任务导数提供实际可运行审核入口；明确不覆盖移动时间/域/continuum、完整金融/神经梯度或质量采纳。",
+      "limitations": [
+        "本次只读，不运行FD/reference/candidate；源码中的passed布尔不是本次实验结论。",
+        "依赖固定PROTOCOL菜单，development只用首profile/mesh和3参数；不能把development标confirmation。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/followup.py",
+      "bytes": 5978,
+      "sha256": "4bc871dd9b01bfdb0c7a6983d1f1ba3b18a703cd57bb0efae31cfdb2a511c530",
+      "git_blob": "0e2277a5703e6e566394ddddd13127e9af53d569",
+      "lines": 97,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "semantic_summary_zh": "前瞻小步长FD后继，强制原CONFIRMATION.passed=false；核独立freeze和输入身份，所有profile/mesh/13参数/FDstep重新比原reference，保存最大误差位置及plus/minus/tangent值、全数组hash、形状和分支变化。",
+      "key_ranges": [
+        [
+          21,
+          45
+        ],
+        [
+          46,
+          83
+        ],
+        [
+          86,
+          97
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "固定网格active-branch局部导数后继，原失败保留；不作action-switch/global/continuum或完整neural梯度结论。",
+      "limitations": [
+        "只读；本次没有重算FD或查看/改写实际CONFIRMATION。",
+        "全扰动数组仅保存hash与最差点，独立全数组复算能力受限。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/followup_record_check.py",
+      "bytes": 5491,
+      "sha256": "a5f0124a7d609466c1efd4fe4ebef9ef5fe0e0f2a9386f467a279a20969ab85a",
+      "git_blob": "626409c41cd4a29b6746a30222b92edba4ea286f",
+      "lines": 92,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "纯标准库的后继记录接收：核11件freeze含原失败、6case/156唯一菜单、shape/标量数、最差点FD/scaled误差、稳定分支与三gate组合；输出明确原gate仍false。",
+      "key_ranges": [
+        [
+          16,
+          36
+        ],
+        [
+          37,
+          72
+        ],
+        [
+          73,
+          92
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只验证保存记录与最差点算术及身份；源码明确不能由未归档数组独立重建whole-array maxima/hash，不等同科学重算或新模型质量。",
+      "limitations": [
+        "本次只读取checker，不执行其metadata或数学函数。",
+        "候选字段的自述通过不作为本次实测证据。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/record_check.py",
+      "bytes": 4637,
+      "sha256": "3bbedf6e510bc582119447234925706bb0be70c7e24c89e0bee4e8e22130ea35",
+      "git_blob": "fa07732588995fe6a71981e71eb5bf0136ae533c",
+      "lines": 78,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "semantic_summary_zh": "原confirmation记录的标准库接收器：核source freeze、结果protocol、已列源hash、菜单/重复记录、标量数量、分支稳定和primal/jump/gate组合；无NumPy或数值求解器导入。",
+      "key_ranges": [
+        [
+          10,
+          28
+        ],
+        [
+          29,
+          55
+        ],
+        [
+          56,
+          78
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "独立菜单边界仍由result.candidate_parameters本身决定，未与本地固定13坐标契约比较；cases也未先核唯一完整profile×mesh集合。与followup_record_check的独立PARAMETERS和6case验证不同，原记录接收器不能独立保证固定菜单未收缩。静态合同缺口，不声称当前已保存结果有误。"
+      ],
+      "product_chain_zh": "只做记录完整性与aggregate重组，明确没有归档per-scalar FD arrays、不能独立验证求解器或全局可微性。",
+      "limitations": [
+        "未执行checker或构造/修改输入记录。",
+        "正常修复应在读取声明后先核固定坐标及case集合，保留原统计/阈值，不改科学菜单。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/tangent_solver.py",
+      "bytes": 7272,
+      "sha256": "172a3895685b9222864dd15b6f4344fa292ca930aa912c0405d8b303f25184e7",
+      "git_blob": "c90402ab09a8aad48c12d57cc6f90b54ef8887e3",
+      "lines": 141,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r019",
+        "b41r020"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          141
+        ]
+      ],
+      "semantic_summary_zh": "固定mesh的13参数active-branch jump-aware tangent求解器：reset插值点须内点且非knot，包含reset位置、transition行retention、fee/recovery/reward导数；先算admission左值及其tangent，再按右侧reset比较形成跳跃与分支mask。",
+      "key_ranges": [
+        [
+          16,
+          62
+        ],
+        [
+          64,
+          109
+        ],
+        [
+          110,
+          141
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实banded数值求解与分支tangent实现，显式保留左右极限和jump，不把reset当平滑扩散；只覆盖固定grid/延迟/domain，不是连续HJB或全部金融/神经参数的梯度证明。",
+      "limitations": [
+        "128次policy-iteration上限和2e-12收敛检查保留。",
+        "ties可能不唯一；原failed whole-array gate必须保留，后继小步长不重写原结果。",
+        "只读，不调用SciPy/solve/perturb或实际输入。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/digital_mechanisms_20261101/renewal_native.rs",
+      "bytes": 9344,
+      "sha256": "64df3f47465ba0d66451830e8cc845339b8dd67fedd64727b14fab5ca988f2fc",
+      "git_blob": "fa6ece489ce1e02d3f2411991c58f195586dae2f",
+      "lines": 258,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r021",
+        "b41r022",
+        "b41r023"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          258
+        ]
+      ],
+      "semantic_summary_zh": "独立有限CTMC研究executor，Model逐行核generator，PathState保存绝对pending跳时/目的state/RNG和计数；advance跨until保留pending，new/resume/switch显式身份/维度检查，q改变才丢旧pending重采样；checkpoint/trace使用create_new及sync_all。",
+      "key_ranges": [
+        [
+          1,
+          81
+        ],
+        [
+          83,
+          150
+        ],
+        [
+          151,
+          213
+        ],
+        [
+          216,
+          258
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "确有有限jump过程和同源checkpoint冷恢复语义；非生产owner，源码明确不提供密码学信任，fingerprint只作研究数据一致性。不能把该状态/随机过程当真实4模态encoder初值或Brownian连续极限。",
+      "limitations": [
+        "只读，不运行随机路径、不读取checkpoint、不分析checksum安全性。",
+        "100000B输入、10000000跳/trace界与dimension界同时适用。",
+        "trace先创建、checkpoint后创建；任一步失败返回2，不代表两个输出已完成原子发布，需上层保留部分产物状态。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/audit_records.py",
+      "bytes": 3466,
+      "sha256": "2b17510e0022505d0ee1b6dcfbd00526f507b35c16a5e6dcdc928ce69eff20cb",
+      "git_blob": "4e364611bac021b12253d2f3f11b2870c1c4acbf",
+      "lines": 66,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "semantic_summary_zh": "标准库读取归档RAW gzip，按summary SHA核完整解压数据，核72模型×2001值、129CDF、7拒绝以及40state generator/emission/prior质量和保存误差统计；重核列出的源hash。",
+      "key_ranges": [
+        [
+          9,
+          55
+        ],
+        [
+          56,
+          66
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "归档全数组的记录算术复核，比仅最差点记录保留更多数据；仍明确80位参考是原verifier中的已保存结果，此checker不重新进行高精度金融计算。",
+      "limitations": [
+        "只读，不解压实际RAW或运行checker；源码中的passed/all_blockers_closed字段不是本次成果。",
+        "输出写RECORD_AUDIT.json，可覆盖已有同名文件；独立后继执行应由ROOT在新版本目录保留旧记录，不能默默覆盖历史。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/financial.rs",
+      "bytes": 6809,
+      "sha256": "4b3d60b3aa3a56387bb07efb9ff9024a1634493dbecbd8d7c682cdd1bf5f57b4",
+      "git_blob": "023ff6a956a31e62d612feea681a89edb602067e",
+      "lines": 213,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r025",
+        "b41r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          213
+        ]
+      ],
+      "semantic_summary_zh": "Rust构建固定40state的R12/R15有限financial law：有界sigma/liquidity/maturity的静态H-X边界，固定16点积分/CDF尾积分，8phase×4content加两阶段恢复；构建generator、5类read、4类refresh与prior。",
+      "key_ranges": [
+        [
+          15,
+          80
+        ],
+        [
+          82,
+          126
+        ],
+        [
+          128,
+          202
+        ],
+        [
+          203,
+          213
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际数值model constructor，不是只有metadata；但它是静态金融边界参数化的有限law，不是continuum神经QVI或多模态大模型。",
+      "limitations": [
+        "只读源；本次没有生成Q矩阵、算CDF/边界或证明全控制盒误差。",
+        "reset必须位于中心内且非插值knot，中心差分rates需严格正；不放宽拒绝条件。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/independent_financial_audit.py",
+      "bytes": 11226,
+      "sha256": "809bd1c0692f67abf75c8708329099230a18f7acebc94bdeb5ccd5cd1632c323",
+      "git_blob": "c004c036b133ae6869c272885617e65ee13b2f80",
+      "lines": 188,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r092",
+        "b41r093"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          188
+        ]
+      ],
+      "semantic_summary_zh": "独立90位自适应Gaussian/B积分审核读取既有72模型payload与冻结native binary；选12边界和9CDF点交叉检查，再对全部已存数组重建40state generator/read/refresh/prior。",
+      "key_ranges": [
+        [
+          22,
+          57
+        ],
+        [
+          60,
+          95
+        ],
+        [
+          98,
+          134
+        ],
+        [
+          135,
+          176
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此源提供另一条数值参考与有限结构审查，仍是固定金融有限law；不产生encoder或通用神经训练链。",
+      "limitations": [
+        "只读，未执行其subprocess/CDF guard/插值knot搜索或任何数值计算。",
+        "mpmath高精度值与有限点阈值不是有向区间/全控制盒FP64严格误差证明；源码末尾也明确不作continuous金融/神经解、全梯度或生产资格声明。",
+        "原SOURCE_FREEZE、REFERENCE_IDENTITIES、raw/binary摘要均为准入依赖；本批没有接收或重新生成对应科学产物。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/main.rs",
+      "bytes": 1103,
+      "sha256": "014f85b401c17c01db234656da60406ce47f72f8f3b3f9982624702c0b1fa737",
+      "git_blob": "7a01a2c26355e9959ae24c13d8fbab9494c04d2a",
+      "lines": 36,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "semantic_summary_zh": "独立Rust入口实际调用financial::construct或normal_cdf，将boundary、Q/read/refresh/prior按固定2001数顺序序列化到stdout；失败打印stderr并exit2。",
+      "key_ranges": [
+        [
+          1,
+          19
+        ],
+        [
+          20,
+          36
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可被同目录verify.py通过rustc构建并逐参数调用，是有限law数值构建入口；不是仅记录metadata，也不是完整模态模型。",
+      "limitations": [
+        "只读、未编译/运行。stdout不提供预期状态，科学比较在Python接收端完成。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/verify.py",
+      "bytes": 7544,
+      "sha256": "ffb34ab9d1b388bbd8293fd190a9925227fe04d99a15005d3bd48710f16a2735",
+      "git_blob": "597887abcac0e13a9786e49dfa38e34c389ea68d",
+      "lines": 142,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r030",
+        "b41r031"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          142
+        ]
+      ],
+      "semantic_summary_zh": "真实构建/调用合同：可指定rustc（默认固定1.95路径），正式模式核PUBLICATION与namespace/source；8角点+64固定RNG样本构造2001值、129CDF与7正常拒绝入口，比较R12参考及80位直接公式。",
+      "key_ranges": [
+        [
+          29,
+          61
+        ],
+        [
+          64,
+          91
+        ],
+        [
+          92,
+          124
+        ],
+        [
+          126,
+          138
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "源码把native参数→完整有限law→独立比较→RAW/SUMMARY连起来；SUMMARY明确production_activation=false、all_blockers_closed=false，不是多模态训练/推理已完成。",
+      "limitations": [
+        "只读，未rustc/subprocess/随机采样或读取实际RAW。",
+        "计时scope明确是包含build/child的下界，排除最终SUMMARY序列化与未计量首轮smoke；不能当全服务资源证明。",
+        "子进程没有各自timeout；若未来执行需ROOT原封装与独立预算，不能借该源码假定已有资源限制。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/independent_cycle_probe.py",
+      "bytes": 2589,
+      "sha256": "bee3d23b7d487a3c330b0123034162607665a6cb83b4c66039e29c6bf4c4931c",
+      "git_blob": "0a5b768cfdcbae7badc15177c299f7e070b2dcc1",
+      "lines": 58,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r032"
+      ],
+      "read_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "semantic_summary_zh": "标准库独立2state循环嵌入40维：rates2与3，7固定时点比较future、survivor、first-hit与期望event count的闭式式子，保留完整input/stdout/stderr及binary/source摘要。",
+      "key_ranges": [
+        [
+          10,
+          17
+        ],
+        [
+          20,
+          50
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是有限jump kernel的独立功能参考，区分首次跳变概率和累计事件期望；无神经权重或多模态encoder。",
+      "limitations": [
+        "只读，未执行native/subprocess/闭式计算。",
+        "source和binary摘要分别记录而非证明编译对应，正式构建链仍需外部receipt；范围明确不是full model qualification。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/main.rs",
+      "bytes": 7325,
+      "sha256": "b92a118e50d0db585ba0eaecf4b26757a55be371c2a0a86f3debb3fcc9fd2537",
+      "git_blob": "98596589871c54de76ed91c601e01295182c85ca",
+      "lines": 228,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r033",
+        "b41r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          228
+        ]
+      ],
+      "semantic_summary_zh": "40state有限native kernel，输入冻结generator/emissions/prior，验证有限性、质量与exit-rate范围。正uniformization分段mu≤8、固定160项，同时累计first/event flux；PROP/READ/REFRESH/RESET/MISSING/DIAG分开处理，killed generator保留首次通路。",
+      "key_ranges": [
+        [
+          20,
+          66
+        ],
+        [
+          68,
+          127
+        ],
+        [
+          140,
+          173
+        ],
+        [
+          174,
+          228
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "有实际状态传播、Bayes观测和reset数值消费者；它接收模型矩阵而非encoder文本/声音/图片/视频，未包含NDU反传或权重训练。",
+      "limitations": [
+        "只读，未运行uniformization或任何操作stream。",
+        "2,000,000B/512操作/20duration/100exit-rate为明确有限输入范围；不能据此声称端到端CPU或RSS保证。",
+        "浮点与固定Poisson截断误差需要独立科学证据；源码说明有限prototype，不作全连续解证明。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/verify.py",
+      "bytes": 11601,
+      "sha256": "7f8c37210673125820527410cc74fd4224e0828ebc26b625f4dd84320ebd53aa",
+      "git_blob": "f181f029c8d4b2766c71d81638703d89f17446e0",
+      "lines": 197,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r035",
+        "b41r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          197
+        ]
+      ],
+      "semantic_summary_zh": "Rust standalone kernel对SciPy expm独立矩阵/增广积分参考：8law×8priors，64冷续接与semigroup检查、tiny-first/repeated-event区分，完整输入输出和普通拒绝记录封存。",
+      "key_ranges": [
+        [
+          25,
+          65
+        ],
+        [
+          68,
+          131
+        ],
+        [
+          133,
+          178
+        ],
+        [
+          179,
+          193
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "alterations元组声明(q, prior, commands)，但155–159循环仅替换q与commands、始终复用valid中的model.prior；所声明的单例prior并未进入该case帧。当前不据此推断实际门失败或原结果错误。"
+      ],
+      "product_chain_zh": "实际kernel→观测/跳变→参考误差→冷续接的有限数值测试链。冷续接是导出40概率state后新进程重载，不是神经参数checkpoint或多模态encoder恢复。",
+      "limitations": [
+        "只读，未执行Rust、SciPy、随机菜单或拒绝case。",
+        "固定编译器路径与科学产物仅源码声明；本批不确认其当前存在/运行。",
+        "未来若维护case构造，可直接复用frame(model, prior, commands)的既有typed合同保留门限；本批未编写/运行复现。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/planner_r19_20261101/independent_audit_sources/numeric_run.py",
+      "bytes": 8375,
+      "sha256": "7ed8805278ca9c90764ba798338e6cf651b4b477c57b113dcd26b058103f9c0c",
+      "git_blob": "79ac169f8a3c8ba13078677a8181e691710b0c14",
+      "lines": 150,
+      "class": "classification_pending_original_contract",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r037",
+        "b41r038"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          150
+        ]
+      ],
+      "semantic_summary_zh": "保留的独立审阅源码：numeric比较R18与OwnedPlanner在point-mass/只读/稀疏belief上的value/answer/posteriors精确一致；records从已存episode重建fee/reward/utility、CPU/峰值比与独特world数。",
+      "key_ranges": [
+        [
+          19,
+          60
+        ],
+        [
+          63,
+          138
+        ],
+        [
+          141,
+          150
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是planner性能/语义审阅的归档source。记录成本与收益而非优化神经权重，不是global NDU训练消费者。",
+      "limitations": [
+        "只读，未导入NumPy/CTMC或重放任何case。",
+        "此归档目录固定树仅有numeric_run.py；其HERE/相对导入仍按父planner目录布局，不能把归档副本直接当已可运行入口；同批独立读取父independent_review.py核实际位置。",
+        "明确只比R18参考而非独立CTMC求解；6组共1000world与1fitted seed，投资数是历史R18成本，不是整个项目总成本。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "tools/hcsn/planner_r19_20261101/independent_review.py",
+      "bytes": 8593,
+      "sha256": "158421a8afe1377cf9078529baf54e63f67b9c875eecd4f9c2284b44953200c9",
+      "git_blob": "9bbf3f9f7a92dd164d5ef1a1f16d7448739c65ff",
+      "lines": 152,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r039",
+        "b41r040"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          152
+        ]
+      ],
+      "semantic_summary_zh": "父目录实际独立审阅入口与归档副本前120行相同；关键差别是从R18 COST_LEDGER读取历史投入下界并记录其摘要。numeric执行selected exact parity；records逐记录重建6组共同world语义和计量，不重模拟隐藏世界。",
+      "key_ranges": [
+        [
+          19,
+          60
+        ],
+        [
+          63,
+          128
+        ],
+        [
+          129,
+          152
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "审的是有限planner优化是否保值、成本是否回本。records的passed=True表示重建一致，原online/allocation/investment gates可分别为false；不能改写为模型性能全部通过。",
+      "limitations": [
+        "只读，未执行numeric/records或原CPU1 affinity设定。",
+        "投资数仍明确是历史R18 measured child CPU lower bound，而非全项目投资；不将同1000world的6组当6000独立样本。",
+        "模块相对导入在父planner包位置成立；归档子目录副本不构成新的运行入口。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/planner_r19_20261101/raw_audit.py",
+      "bytes": 5946,
+      "sha256": "88746ab5f2476f69e8331ae0048d71b29f2c5c41eefcfe574ac428c4cf505bd6",
+      "git_blob": "7c8df38f21c15ad43de55575d74de250c4745268",
+      "lines": 104,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r041"
+      ],
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "semantic_summary_zh": "纯标准库逐条重建paired三mode records：轮换顺序、语义内容/摘要、6queries、三slot限制、fee/reward/utility、CPU含preparation、actor wall与memory峰值/均值及各ratio。",
+      "key_ranges": [
+        [
+          11,
+          46
+        ],
+        [
+          47,
+          85
+        ],
+        [
+          86,
+          104
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "属于结果接收层，确认已存字段彼此一致；不调用planner/执行器，也不重新模拟hidden world或训练模型。",
+      "limitations": [
+        "只读，未解压或执行实际RAW audit。",
+        "passed=True是record arithmetic一致，不等于original_online_cpu_gate/allocation_reduction_gate为true；两门分别按原ratio阈值重建并保留原值。",
+        "该checker从SUMMARY列举groups；固定科学菜单的独立来源需同时绑定PROTOCOL/independent_review，不能把自洽记录本身当完整科学复算。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/planner_r19_20261101/restore_evidence.py",
+      "bytes": 5090,
+      "sha256": "19c2d6e5bbad29881c0c39eb6b8b74d0824d76e066795743d811d2770bcb452a",
+      "git_blob": "ba67a200e7dd4e3b3912e07a8e953ec4f11e1465",
+      "lines": 115,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r042"
+      ],
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "semantic_summary_zh": "内容地址研究证据恢复器：按manifest核分片/压缩与tar普通SHA256身份和容量，逐member只读普通文件对象，不tar.extract；预检全目标既有内容一致，再exclusive-create缺失文件。",
+      "key_ranges": [
+        [
+          17,
+          55
+        ],
+        [
+          56,
+          86
+        ],
+        [
+          87,
+          107
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "负责研究证据transport物理恢复，不运行归档源码或重建科学结果；不能等同模型checkpoint语义加载。",
+      "limitations": [
+        "仅审既有完整性库使用、路径/写入功能；未分析或尝试突破任何密码学保护，也未构造恶意归档。",
+        "只读，未读实际archive/创建文件；多文件写入不是事务或断电持久性证明，源码未声称全目录原子提交。",
+        "现有相同内容文件保留，恢复新件用原mode；当前主任务不修改该restore工具或访问控制。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/cell.rs",
+      "bytes": 15962,
+      "sha256": "0c6fe1d2d8a906e4e5f8cb7aa129ca43e57a39f3d40284b41996d64585c64938",
+      "git_blob": "c0265ac370cfb46835a47f7b80ec7c10b8d38dd1",
+      "lines": 444,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r043",
+        "b41r044",
+        "b41r045",
+        "b41r046"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          444
+        ]
+      ],
+      "semantic_summary_zh": "五state finite regenerative CTMC/ordinary gates共用Cell：11有限参数、three families；Distribution正uniformization与first-hit/repeated-count分离，Sampled保留integrated hazard和RNG模拟状态，advance/restore在clone完成校验后提交。",
+      "key_ranges": [
+        [
+          73,
+          118
+        ],
+        [
+          134,
+          227
+        ],
+        [
+          228,
+          331
+        ],
+        [
+          333,
+          378
+        ],
+        [
+          381,
+          444
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真正的数值state与可冷加载snapshot实现，query形成5维cell特征；它仍是固定有限cell，snapshot包含physical/RNG状态而不是encoder/critic新训练结果。",
+      "limitations": [
+        "仅审普通功能、参数/状态绑定与simulation PRNG使用；无随机源安全研究、密码分析或运行。",
+        "完整snapshot绑定schema/model/family，canonical浮点bits与RNG文本；不把普通摘要当访问授权，也不放松owner/fence合同。",
+        "uniformization原文明确几何tail界只针对exact arithmetic，不是累计FP64证明；本批不执行/证明连续diffusion等价。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/main.rs",
+      "bytes": 3677,
+      "sha256": "37f93c36d0014e8727f8d14618c298d75aaef29e17577130531c4799c3bad04b",
+      "git_blob": "8a9f992fa155d299e9cf3600b814006c6b5b0a47",
+      "lines": 105,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "semantic_summary_zh": "native owner可执行入口读取11参数/family/seed模型，按OWNER_DIR与acknowledged pair打开Owner后逐JSON行调用step并返回receipt/error。tail-probe和ensemble分支明确native_owner_used=false。",
+      "key_ranges": [
+        [
+          14,
+          44
+        ],
+        [
+          45,
+          70
+        ],
+        [
+          71,
+          105
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实模型解析→Cell→Owner.step入口存在；主请求输出与纯physics探针严格分开，不能把ensemble当owner持久化或生产资格。",
+      "limitations": [
+        "只读，未执行模型、probe/ensemble或请求stream。",
+        "每行32KiB检查在BufRead.lines读取之后，模型文件读取未设此限；本批不构造异常输入或声称资源/安全故障。",
+        "具体owner持久化与恢复边界需继续同批owner.rs全文。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/native.rs",
+      "bytes": 5537,
+      "sha256": "9ad1c26ea2ed7fb37631165f7c1217ec5f57c3f7be600f00ae2855ff8decb850",
+      "git_blob": "ca4d0b85b8e55c79575dd70baca47ae69ea767fb",
+      "lines": 140,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r048",
+        "b41r049"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          140
+        ]
+      ],
+      "semantic_summary_zh": "实际NeuronModelPort::execute核输入/weights绑定后运行Cell.query，5个特征量化Q24，构造LocalModelRuntimeReceipt和canonical output摘要；config含研究worst-case校准/OOD，generation1，sequence≤1024。",
+      "key_ranges": [
+        [
+          17,
+          80
+        ],
+        [
+          82,
+          140
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实Rust numerical cell-query接入NeuronModelPort，encoder/preprocessor名称是numeric因果输入标识，无tokenizer；prediction全零，不能声称已经有文字/声音/图片/视频encoder。",
+      "limitations": [
+        "只读，未调用port/学习或科学实验。",
+        "resident/transient各512是写入receipt的固定申报值，不是本次或OS峰值实测；latency计时仅execute段。",
+        "物理/readout参数digest用于一致性，SOURCE_DIGEST由build环境注入；不能由标识字段推断真实权重训练或HIA执行已验证。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/owner.rs",
+      "bytes": 11735,
+      "sha256": "6bf58c9d7ff6cc4038071ef43870e6287d9219df883873bd09d973e9c6f50913",
+      "git_blob": "4d5e6b6ed68aa35023780a35b1731704451f9eb1",
+      "lines": 313,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r050",
+        "b41r051",
+        "b41r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          313
+        ]
+      ],
+      "semantic_summary_zh": "Owner把Cell与真实NeuronRuntime/FileAnchorWitnessStore配对：恢复核外部ack pair/source/model/family以及同sequence/native checkpoint，runtime suffix必须一致。step先clone物理advance，再tick；native commit后立即poison直到物理pair fsync+rename+目录fsync与回执构造成功。",
+      "key_ranges": [
+        [
+          94,
+          182
+        ],
+        [
+          184,
+          242
+        ],
+        [
+          243,
+          313
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是实际physical-state→port query→NeuronRuntime.tick→双checkpoint/外部ack的消费链。input.ndu_snapshot_digest在230行是request/snapshot绑定摘要，并无在此求解递归NDU；11参数加载与物理恢复不等于新多模态训练。",
+      "limitations": [
+        "只读，未创建owner目录/调用runtime/恢复或故障复现。",
+        "源明确两次commit间中断必须fail closed；当前审阅不弱化外部ack、poison或frontier规则，也不把它描述为跨两件原子事务。",
+        "成功receipt仍production_activation=false、authority=DENY_ALL；durable_bytes是三类写入长度合计，不是文件系统物理写放大实测。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/tests.rs",
+      "bytes": 7135,
+      "sha256": "5e216f13c145e88bb380b4c979ed620b1153b49c10dcf18254a2c8bef01ec058",
+      "git_blob": "86ae7187a8a7b606495e0a30ccb888b2841d21a5",
+      "lines": 202,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r053",
+        "b41r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          202
+        ]
+      ],
+      "semantic_summary_zh": "9项既有单元回归覆盖rare-tail、Sampled分段相同跳序/RNG、snapshot精确恢复/只读query、Distribution/ordinary semigroup、真实runtime冷开恢复、错误无状态消耗、ack/journal一致性、publication中断fail-closed及独占/model绑定。",
+      "key_ranges": [
+        [
+          40,
+          115
+        ],
+        [
+          117,
+          156
+        ],
+        [
+          158,
+          202
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "测试确实调用Owner/NeuronRuntime/Cell而不是只检查类型名；仍只有固定finite cell fixtures，不是全模态encoder训练集或新数值权重恢复验收。",
+      "limitations": [
+        "只静态阅读既有测试，不运行、构造篡改/中断复现或改owner资格。",
+        "当前结果为测试定义/断言范围，没有把源码存在记成9项实际pass。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/render_results.py",
+      "bytes": 2852,
+      "sha256": "e7643212722464cd650d82183a69e67956327ac08ab9a7e12574d5c1cc7132b3",
+      "git_blob": "d29d9dd79e8ef28e07c50db920ddb6d615f18b7c",
+      "lines": 50,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "semantic_summary_zh": "冻结确认结果的图形后处理：读SUMMARY中IID/OOD D−B配对utility、Student区间/Holm p，以及复用拟合与相同校准收费两种CPU比；图题明确没有confirmed gain、fit reuse不等于kernel加速。",
+      "key_ranges": [
+        [
+          11,
+          32
+        ],
+        [
+          33,
+          50
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此文件只可视化既有结果，不选择模型/训练或执行encoder；保留负面结论和成本口径很重要。",
+      "limitations": [
+        "只读，未导入Matplotlib/NumPy或读取实际SUMMARY/生成图片。",
+        "8配对fits与轴范围是此冻结结果的预设展示；本批未核数据支持度，不把图题当新的实际实验结果。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/review/audit_stage_01_ties.py",
+      "bytes": 5335,
+      "sha256": "575c8b1977e679dd22b2b72ea6a638f8c44bfd35c15ed3bc9e0687908cbfde40",
+      "git_blob": "ac0c07c340da0c013aa5f9934916c75c683a0386",
+      "lines": 60,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r056"
+      ],
+      "read_ranges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "semantic_summary_zh": "针对冻结D与HMM动作不一致episode逐step重放诊断：收p/Q/action、history/token、budget与真实terminal scoring字段，并断言actions/acquired_tokens与原确认记录逐项相同；记录source/fit/library/freeze摘要。",
+      "key_ranges": [
+        [
+          10,
+          18
+        ],
+        [
+          20,
+          49
+        ],
+        [
+          51,
+          60
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "在已有fit/shared model下诊断有限planner的tie和belief差异，不训练或选择新模型；原文明确replay不算新held-out evidence。",
+      "limitations": [
+        "只读，未导入Torch/Estimator/重放确认菜单或改raw。",
+        "stage1仅把source/fit/library匹配记为布尔provenance，需后续stage聚合门；不把单个raw输出当全面验收。",
+        "latent terminal仅用于score诊断，不是新encoder输入；本批未审实际raw数值。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/review/audit_stage_02_checks.py",
+      "bytes": 14287,
+      "sha256": "f79ec61cc41fae2cc5840db3fa916fad13780ee8a13c3c7e53f7d3bbfa98351f",
+      "git_blob": "eeccbe930cb2e1bb71f59cf0f909df8b8f7b373d",
+      "lines": 105,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r057",
+        "b41r058",
+        "b41r059"
+      ],
+      "read_ranges": [
+        [
+          1,
+          64
+        ],
+        [
+          65,
+          98
+        ],
+        [
+          99,
+          105
+        ]
+      ],
+      "semantic_summary_zh": "独立确认复核串联固定8seeds×2domains、24fits/同训练验证数据和预选core、归档摘要、episode真实score/采样动作重放、冻结模型sequence预测、两成本口径及配对Student/全符号枚举/Holm门。",
+      "key_ranges": [
+        [
+          17,
+          38
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          81,
+          105
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "源码从已训练fit读取数值模型并重算有限任务预测，是实际consumer定义；这次复核不训练/选择模型，且quality_gain/cost_acceptance与records一致性分别保存。",
+      "limitations": [
+        "只读，未导入Torch/重放data或执行statistics；原frozen研究结果未由本批重新验收。",
+        "该阶段将check booleans和all_checks_passed写raw并打印，无显式失败exit；不能仅根据进程exit0把所有门视为通过。",
+        "序列尺寸/8seed等是原固定合同，不推广至真实四模态泛化或连续状态最优。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/review/audit_stage_03_ledger.py",
+      "bytes": 4719,
+      "sha256": "8a676a0fb768eb1165793b2cd0ae96cef0124c0d649357eb47663b33e7108471",
+      "git_blob": "f85127ac080bf0eb90e2eb8831447bdce6680978",
+      "lines": 17,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r060"
+      ],
+      "read_ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "semantic_summary_zh": "会计披露附录按seed重建HX/GRU/SSM训练与准备CPU、全部候选共享投入及丢弃SSM成本；保留原冻结primary amortization/acceptance，并复核freeze未变。",
+      "key_ranges": [
+        [
+          2,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "解释research选择支出与部署收费差异，不改变模型/判据。明确1000episode是假设摊销场景、fit复用不是数值kernel加速。",
+      "limitations": [
+        "只读未运行或读取实际ledger。",
+        "原文列明解释器/import、编译、开发、diagnostics、world预构造等排除项，不能把该总数说成全项目成本。",
+        "已有native receipt只按read-only存在记录，仍需ROOT单独实际终态/完整验收。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/review/audit_stage_04_finalize.py",
+      "bytes": 3535,
+      "sha256": "f96d23a2292ebb78b0051f13383a947080f0694d6b4e66f542411ec2b316883d",
+      "git_blob": "dd113ba5444bc32c640c4c7aaab20240bf289148",
+      "lines": 3,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "semantic_summary_zh": "冻结单次review收尾脚本，把既有诊断结论写raw并标complete，再记录freeze字节是否未变。固定正文保留quality/cost未接受、tie roundoff、generic HMM等价、有限CTMC/合成token/8配对seed/OOD仅时间间隔等范围。",
+      "key_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文档收尾而非数值验证器或生产执行：明确无HX独占推理新颖性证明、无真实sensor/network内容获取成本，也无全物理参数独立识别。",
+      "limitations": [
+        "只读，未执行。源码内5/901等具体结果是历史硬编码陈述，不能当本批独立实际观测。",
+        "status=complete是无条件文档状态；all_checks_passed与freeze_unchanged另存/打印，不应仅凭complete或exit0推断科学门成功。",
+        "matrix exponential对应有限20state generator的数学半群，不据此宣称有限浮点调用与原连续HX过程严格相等。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/theory/audit.py",
+      "bytes": 11681,
+      "sha256": "ef54b93442809bbbb80f0dc30f3b3a7bea48dd2f7f8f0a58d342fd2915cd6357",
+      "git_blob": "eef4e007516b11fa1e821e9c3d19da8f78e5ed59",
+      "lines": 267,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r062",
+        "b41r063",
+        "b41r064"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          267
+        ]
+      ],
+      "semantic_summary_zh": "独立有限fixtures检验正generator/Poisson uniformization/semigroup，构造同均值或同marginal却不同first-hit/未来决策的统计信息丢失例子；另测Bayes evidence放大、有限horizon模型误差/critic regret与discounted Bellman收缩。",
+      "key_ranges": [
+        [
+          15,
+          89
+        ],
+        [
+          92,
+          152
+        ],
+        [
+          155,
+          190
+        ],
+        [
+          193,
+          267
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "说明belief/joint/recovery phase需要作为充分状态的理论动机，并显式区分occupancy、first-event概率与event count；不是任务确认或生产kernel审计。",
+      "limitations": [
+        "只静态读，未运行随机fixtures、数值半群或任何反例计算。",
+        "局部数值fixture/预置断言不等于对当前模型PDE比较/全域收敛或全模态NDU最优的证明。",
+        "固定default输出用write_text；未来执行必须新版本/原件保留，本批不改或调用。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/theory/audit_contract.py",
+      "bytes": 8825,
+      "sha256": "b264cfe56db4920473e67106c3b9f74f018095edc57708a9c922314720d52b40",
+      "git_blob": "f8407d8e21f3178c530cca9a10d5cb70d4b2b18a",
+      "lines": 167,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r065",
+        "b41r066"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          167
+        ]
+      ],
+      "semantic_summary_zh": "针对实际R12 contract/model的有限局部验证入口：true generator/prior/emission、reset retention、Torch/SciPy/Poisson传播对比；自定义financial AD经过boundary/reset/Q/matrix_exp/收益，比较固定FD并核generic filtering、mask token与raw/logit梯度。",
+      "key_ranges": [
+        [
+          25,
+          81
+        ],
+        [
+          82,
+          105
+        ],
+        [
+          106,
+          136
+        ],
+        [
+          137,
+          163
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在真实PyTorch first-derivative计算路径与hypothetical监督prefix损失；这是有限synthetic模型局部功能检查，不是新的dataset训练、确认泛化或全模态NDU训练。",
+      "limitations": [
+        "只读，未import、autograd、FD或执行任何本地科学检查。",
+        "源码明确CPU first derivatives、drift-sign kink局部性、边界离散/上截断/recovery扩展，不能把finite CTMC正确性外推原continuum equality。",
+        "F/G只是exported diagnostics；Q用drift/diffusion/boundary-driven reset，task payoff用E/debt，不推出financial boundary为task-optimal。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/tie_resolution/audit.py",
+      "bytes": 7658,
+      "sha256": "4a132d70a3538f51ba587345c1dfd6373eacf9aacea26db78f1c833abb193900",
+      "git_blob": "0cae8f42d9210a409c685c8c11d95b202bdf922c",
+      "lines": 156,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r067",
+        "b41r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          156
+        ]
+      ],
+      "semantic_summary_zh": "候选tie resolver固定合法/拒绝fixtures、512行Fraction对represented FP64 tol规则精确交叉核验，以及真实planner只读Q/选中value一致；对保存5个formal Q pair和既有development Q做post-confirmation选择诊断。",
+      "key_ranges": [
+        [
+          30,
+          79
+        ],
+        [
+          80,
+          104
+        ],
+        [
+          105,
+          150
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只检验后继数值repair候选和已存Q，不重跑/替换原确认episode；明确不产生新的quality/significance结论。",
+      "limitations": [
+        "仅源码阅读，未执行候选/随机fixtures/Fraction或修改冻结controller。",
+        "实际历史5pair/最大loss等依赖既有raw，尚未由本批重新接收；本批不能预填门通过。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/tie_resolution/candidate.py",
+      "bytes": 2881,
+      "sha256": "d84f465b9362d0ceb644fc95651ad41330c1adea002eef2db303c4bb858ac83a",
+      "git_blob": "f3ed300aff004e773f79c91bc12ed5a4bd70ca12",
+      "lines": 66,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r069"
+      ],
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "semantic_summary_zh": "后确认tie选择器对represented FP64 Q采用absolute tol、首个eligible动作、-inf mask，拒绝无有限action/NaN/+inf；TwoSum余量处理rounded gap==tol边界。wrapper用原Q返回被选动作对应value。",
+      "key_ranges": [
+        [
+          15,
+          53
+        ],
+        [
+          56,
+          66
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只改变返回的root action；原Bellman递归/optimal continuation保留，源码明确未用于冻结run。不是新全局portfolio policy训练。",
+      "limitations": [
+        "只读，未exec_module/import原controller或运行resolver。",
+        "输入整数也会转换FP64，合同明确对转换后表示值而非任意精确整数；tol规则本身并非统计质量改善。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/tie_resolution/stability_check.py",
+      "bytes": 2305,
+      "sha256": "a42bd10d79455b046c3edf881ca0da15bc540f3d0267a29a0d2b8a33297410d2",
+      "git_blob": "bef62279bbdd78a7615363a89fc780c86fad2d59",
+      "lines": 56,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "semantic_summary_zh": "专门保留tol cutoff不连续性：nextafter两侧action不同，Fraction核次正规微差导致rounded subtraction边界，已存formal terminal Q按cutoff margin>2δ检验相同eligible集合充分条件。",
+      "key_ranges": [
+        [
+          16,
+          26
+        ],
+        [
+          27,
+          51
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "数值repair的稳定性边界，不把所观测ties统一外推任意相近Q都会相同行为；不改变冻结confirmation。",
+      "limitations": [
+        "只读未运行candidate/nextafter/Fraction或读取实际Q pairs。",
+        "有限保存对的margin门不是整个共享网络参数域稳定性证明。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "test_or_test_support_source",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/verification/verify.py",
+      "bytes": 16049,
+      "sha256": "59a70767aaf1df983dd94e49c89c482869564d8810942051e592b1a9f6168022",
+      "git_blob": "6fbacdfb948a97561b320335dbbe8be1add925c5",
+      "lines": 289,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r071",
+        "b41r072",
+        "b41r073"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          237
+        ],
+        [
+          238,
+          289
+        ]
+      ],
+      "semantic_summary_zh": "独立开发扫描合同：固定float64/first derivative梯度菜单，长Bayes/近reset边界、10输入financial bridge选定坐标FD；absorb0/reflectL谱参考、half-cell候选与8/16/32/64有限网格action差异，另核quadrature refinement和drift kink。",
+      "key_ranges": [
+        [
+          38,
+          53
+        ],
+        [
+          56,
+          136
+        ],
+        [
+          139,
+          210
+        ],
+        [
+          213,
+          245
+        ],
+        [
+          249,
+          289
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际模型→matrix_exp/Bayes loss→AD/FD的开发验证源码存在；动作regret明确以N64 finite Q为参考，不是连续真值，原root Q不被half-cell候选替换。",
+      "limitations": [
+        "只读，未运行prepare/gradients/spectrum/FD或任何科学菜单。",
+        "finite mechanistic development scan，没有confirmation episodes或continuous-regret certification；不能声称全部坐标/二阶AD/FP32已经验证。",
+        "prepare用source文本包含特定reset-width片段作简易前提，正式复现仍需精确source身份；in-memory near-boundary修改只属于该独立开发阶段。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "implementation_candidate",
+      "classification_basis": "ordinary source/path convention used in ROOT accepted B36; not a newly recovered classifier program"
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "lines": 762,
+      "class": "build_configuration_or_interface_definition",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r074",
+        "b41r075",
+        "b41r076",
+        "b41r077",
+        "b41r078",
+        "b41r079",
+        "b41r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          719
+        ],
+        [
+          720,
+          762
+        ]
+      ],
+      "semantic_summary_zh": "Bazel Rust crate宏连接normal/dev依赖、test-only库/feature/replacement closure、二进制/CARGO_BIN_EXE、原native与Windows/Wine integration wrappers，按runfiles解析真实exe与cwd；普通library不会自动获得test-only feature。",
+      "key_ranges": [
+        [
+          49,
+          181
+        ],
+        [
+          183,
+          292
+        ],
+        [
+          324,
+          439
+        ],
+        [
+          441,
+          546
+        ],
+        [
+          557,
+          668
+        ],
+        [
+          670,
+          762
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F41-02：native test_kwargs在570–573纳入per-test integration tags/timeout，而Wine与windows-cross wrapper的kwargs只从integration_test_args重新开始；其显式tags仅全局test_tags，因此漏传实际已选timeout与per-test tags。289–291的Wine继承文档与实现不一致。"
+      ],
+      "product_chain_zh": "说明研究/test helper源入compile_data、unit-test feature或extra_binaries不等于进入产品normal库；跨crate CLI需extra_binaries显式runfile依赖，test suite不自动制造完整训练消费链。",
+      "limitations": [
+        "只读未执行Starlark/Bazel/cquery/test/编译；发现为静态target合同差异，不归因任何历史timeout。",
+        "最小修复应让两个外wrapper继承同一选定timeout和per-test tags，保留原args/shard/flaky/deadline数值与platform约束；不改测试body或放宽时限。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "build_configuration_or_interface_definition",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/EXECUTION.md",
+      "bytes": 7682,
+      "sha256": "3d64931ba28429da6328ff8737c19b62e6ead5bc630628b6fce109d291dc97d9",
+      "git_blob": "becfb068fb3556d0d44036fb05585faefb1c486d",
+      "lines": 112,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r081",
+        "b41r082"
+      ],
+      "read_ranges": [
+        [
+          1,
+          101
+        ],
+        [
+          102,
+          112
+        ]
+      ],
+      "semantic_summary_zh": "机制边界文档：外部冻结encoder/head供drive，Q24 sparse temporal/top-k/局部eligibility不是全dense梯度；纯tick/宿主持久化分界，V2完整runtime tuple/record、owner独立选择/校准与population新profile版本要求。",
+      "key_ranges": [
+        [
+          8,
+          51
+        ],
+        [
+          53,
+          88
+        ],
+        [
+          90,
+          112
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文档直接说明产品daemon activation、selected-artifact/current-owner与独立real-model qualification尚需集成；配置/eligibility接口存在不能算全模态大模型端到端训练已接通。",
+      "limitations": [
+        "本批完整文档阅读，不代替对应实现或实际just test/编译结果。",
+        "保留原授权、校准、owner与V1/V2迁移合同；不分析或复现历史编码问题。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/RECOVERY_ANCHOR.md",
+      "bytes": 3893,
+      "sha256": "7cd1962bec351b23e7132e6a5d167c822102c5746aa8b7980ec364b0c8b320fe",
+      "git_blob": "85e29f2c0dbc51faf6abd258e3750712ed842486",
+      "lines": 62,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r083"
+      ],
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "semantic_summary_zh": "恢复合同要求独立保留并认证的acknowledged anchor，先核历史再允许后续不完整tail处理；完整后续commit保留供ack丢失reconcile，journal→witness→external ack顺序。",
+      "key_ranges": [
+        [
+          7,
+          38
+        ],
+        [
+          40,
+          62
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "弥补持久状态历史证明与宿主owner事实边界，不是新模型、生产调用或数值权重训练。NeuronRuntime/FileAnchorWitnessStore仍依赖组合宿主认证当前owner/选择/撤销。",
+      "limitations": [
+        "仅文档合同阅读；不构造篡改/rollback/漏洞复现，不研究摘要算法。",
+        "文档明确test source≠execution；只按ROOT实际gate才可报通过。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/PINNED_LOAD.md",
+      "bytes": 3617,
+      "sha256": "02c496c4c2c02ee86ebc1bcce81ed39287792c41a62dbfc5f4f6ccfcaf39a78e",
+      "git_blob": "bc1e189debac86310c79e98149ea2acbf38816e1",
+      "lines": 66,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "semantic_summary_zh": "Pinned candidate read合同串联独立receipt的registry恢复、全manifest相等、祖先eligibility与payload内容界；最终使用必须opaque VerifiedCurrentRegistryViewV1，cached consumer每次重验当前view，失败永久关闭且不回退旧snapshot。",
+      "key_ranges": [
+        [
+          3,
+          13
+        ],
+        [
+          15,
+          49
+        ],
+        [
+          51,
+          66
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "提供已开File→eligible immutable bytes→read-only consumer的准入层；文档明确不执行/安装/选择/训练payload，不直接证明数值encoder/head权重已被反序列化并forward。",
+      "limitations": [
+        "完整只读文档，不复现访问/rollback问题或修改资格/签名/current owner。",
+        "真实host负责最新view发现、publication/use串行、bodygeneration与最终effect；本批不由文档推断部署资格。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md",
+      "bytes": 11288,
+      "sha256": "fd654ad4ee4cebb46e2f4dc2bac1e1e7c2c9d8c94acccc9506fe574fda8db0d9",
+      "git_blob": "2d3cdb83dde51d99993c0ede12c713ef5802addd",
+      "lines": 179,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r085",
+        "b41r086"
+      ],
+      "read_ranges": [
+        [
+          1,
+          80
+        ],
+        [
+          81,
+          179
+        ]
+      ],
+      "semantic_summary_zh": "将V1 immutable registry/payload与V2/V3 manifest/withdrawal/publication/lifecycle/iteration映射到实际Rust符号；单writer SensorCore投影、CURRENT verifier/service、独立selector、分阶段durability及历史事件按occurred_at重放。",
+      "key_ranges": [
+        [
+          8,
+          64
+        ],
+        [
+          66,
+          111
+        ],
+        [
+          113,
+          158
+        ],
+        [
+          160,
+          179
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "明确candidate storage/qualification不是selection/activation；iteration ledger只记录外部typed证据，不执行sandbox/evaluation/选胜者。最终数值模型加载与真实进程consumer仍属部署宿主工作。",
+      "limitations": [
+        "完整文档阅读，没有新实现源码/实际workflow执行信用。",
+        "4096记录/64MiB payload与路径/owner限制原样保留；不探索攻击或弱化访问控制。",
+        "qualification-composed 与product-composed source按原表述区分，不把文档implemented状态当实际生产激活。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/NATIVE_MAPPING.md",
+      "bytes": 12852,
+      "sha256": "171b211002db2cdc4702e99afb7a369572e3297f7eba042ccb3b13d0358a46df",
+      "git_blob": "aed8d31668a614a75e51f251c3e264e567860958",
+      "lines": 223,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r087",
+        "b41r088"
+      ],
+      "read_ranges": [
+        [
+          1,
+          108
+        ],
+        [
+          109,
+          223
+        ]
+      ],
+      "semantic_summary_zh": "LedgerWriter product-facing admission/decision/outcome/correction/atomic conserved credit、current dataset freeze/revalidation、source→dataset logical unlearning、独立witness和typed protocol/read-index的符号映射；历史V1兼容与新V2writer分开。",
+      "key_ranges": [
+        [
+          8,
+          66
+        ],
+        [
+          68,
+          122
+        ],
+        [
+          124,
+          169
+        ],
+        [
+          171,
+          223
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文档明确terminal closure调用点是source-composed、live daemon binding待接，dataset和credit事实不是模型参数更新；logical unlearning不等于物理删除或已证明模型unlearning。",
+      "limitations": [
+        "只读文档与标准签名库集成合同，不做密码分析/签名绕过/错误复现。",
+        "pending/censored/missing outcome不当zero reward，历史/当前认证与UNKNOWN语义保留。",
+        "最终host独立观测、key custody、目标硬件性能/恢复/RSS和selection/activation证据均未因文档自动闭合。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/RECURSIVE_UTILITY.md",
+      "bytes": 2544,
+      "sha256": "597430b09d42df8f7b9d1fff3c1aecb146acebc75107f833adccf36673dcdc7b",
+      "git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+      "lines": 40,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r089"
+      ],
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "semantic_summary_zh": "确定性NDU子模块合同：一个immutable path、n1..512、signed Q32 ties-even，逆序U[k]=clip(instant+discount*U[k+1])；terminal需独立outcome引用，完整输入/units绑定，missing reward不补0。",
+      "key_ranges": [
+        [
+          3,
+          20
+        ],
+        [
+          22,
+          40
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是有限单路径确定性backward recursion子切片；文档明确无stochastic FBSDE/conditional expectation regression/learned coefficient/策略功效证明，也不构造production caller或selected artifact。不能直接把它当用户设想的动态全局随机NDU portfolio solver。",
+      "limitations": [
+        "完整文档阅读，不冒充本批实际测试/实现全域证明。",
+        "该子模块边界不否定研究分支另行求解的exact NDU实验；两条证据需通过实际consumer集成证明连接。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md",
+      "bytes": 11002,
+      "sha256": "7cb34e4e3597349ce2e854e503dd39c6ab8f00d90c840e4d03b66db788e9162c",
+      "git_blob": "31948d161bbbb548f05da562518762b66b537b2c",
+      "lines": 174,
+      "class": "documentation_or_license",
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b41r090",
+        "b41r091"
+      ],
+      "read_ranges": [
+        [
+          1,
+          97
+        ],
+        [
+          98,
+          174
+        ]
+      ],
+      "semantic_summary_zh": "区分train兼容别名实际仅build_targets、完整tabular learner、dataset-bound qualification、action-conditioned world model与regularity/独立验签；加载HEPTTB01由外部pin→LoadedTabularOperator私有状态，已有跨进程/跨owner工程回归定义。",
+      "key_ranges": [
+        [
+          8,
+          35
+        ],
+        [
+          37,
+          105
+        ],
+        [
+          107,
+          135
+        ],
+        [
+          138,
+          174
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "有真实可训练tabular baseline和持久数值cell predictor接口；train函数名不等于neural fit，合成world predictions不是独立事实outcome。文档明确生产selector/process loader、目标硬件训练/推理与未来held-out证据另需接通。",
+      "limitations": [
+        "只读文档，不把源声明/test定义当本批实际执行或live deployment。",
+        "original training digest含未保留样本，加载端不虚构重建；外部独立pin/current lineage规则保留。",
+        "这一baseline与研究分支全参数encoder/NDU实验之间尚需具体真实consumer证据，不能靠相同artifact/digest字段宣称集成。"
+      ],
+      "evidence_origin": "B41_new_visible_full_source",
+      "semantic_role": "documentation_or_license",
+      "classification_basis": "file-format bucket already present in inherited coverage"
+    }
+  ],
+  "source_executed": false,
+  "normal_complete_segments": 91,
+  "truncated_attempts_zero_credit": 2,
+  "classification_boundary": "See CLASSIFICATION_ROLE_BOUNDARY.json; archive path original classifier pending."
+}

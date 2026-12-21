@@ -229,7 +229,10 @@ export class BrowserAgentdService {
   #authority;
 
   constructor({ host, channel, authority }) {
-    requireRecord(host, "browser host");
+    // The local host port may be a class instance, unlike wire records.
+    if (host === null || typeof host !== "object" || Array.isArray(host)) {
+      throw new TypeError("browser host must be an object");
+    }
     for (const method of [
       "openProfile",
       "admitEffectGrant",

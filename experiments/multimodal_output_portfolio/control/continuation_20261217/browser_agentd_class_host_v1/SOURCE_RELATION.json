@@ -1,0 +1,96 @@
+{
+  "schema": "f53-01-exact-source-relation-v1",
+  "source_targets": [
+    {
+      "path": "apps/hepta-browser/src/agentd-service.js",
+      "preimage": {
+        "bytes": 8879,
+        "sha256": "019a8d2978d3dec105e6f88092678c3fc2a589ccd7ae30b3dc4fb627e608a96b",
+        "git_blob": "89193860b676c7c88d7f5ab22e912a3b3aa0fd36"
+      },
+      "postimage": {
+        "bytes": 9054,
+        "sha256": "3fe6c6e23b5bcff65c813b5465125e4716670427316e054c1933ff51e9940eb5",
+        "git_blob": "c490f0b921fcafb92d0072f7c396b75ab998fff4"
+      },
+      "hunks": 1,
+      "added": 4,
+      "deleted": 1
+    },
+    {
+      "path": "apps/hepta-browser/test/agentd-service.test.js",
+      "preimage": {
+        "bytes": 5356,
+        "sha256": "1476510df89930bd05fb0e67ae2031e56621d2aefdec28983590991c1618c299",
+        "git_blob": "a4678072e53bd69bab4b256cab8008f77f061452"
+      },
+      "postimage": {
+        "bytes": 14416,
+        "sha256": "d97a1500f7a172e41d5fd3468bdd5fa80b3354893e2a3332ee5ccd3c3a1d45d9",
+        "git_blob": "04d5b4fc44b01a28af545ec420406e07ac5b39d9"
+      },
+      "hunks": 2,
+      "added": 303,
+      "deleted": 0
+    }
+  ],
+  "production_reverse": "Replace the new four-line class-compatible host gate with the original requireRecord(host) call; the complete original production text is recovered.",
+  "production_unchanged": [
+    "Wire/payload requireRecord retains Object.prototype equality.",
+    "All seven callable host method checks remain byte-identical.",
+    "Entire ParentFinalUseAuthority class and explicit instanceof requirement remain byte-identical.",
+    "AgentdBrowserChannel, frame protocol, dispatch/serve loop and per-method calls remain unchanged."
+  ],
+  "tests_reverse": "Remove exactly the three imports, three digest constants, and appended fixture/two-test section; complete original 174-line test text is recovered.",
+  "original_test_names": [
+    "navigate request challenges Agentd before local dispatch and reports the boundary before response",
+    "authority witness drift fails closed without a dispatch-boundary acknowledgement",
+    "Agentd service protocol rejects payload digest drift"
+  ],
+  "new_test_names": [
+    "real BrowserProfileHost serves open, observe, and close through Agentd",
+    "real host service reconciles an indeterminate effect before closing"
+  ],
+  "metadata_result": {
+    "bytes": 1098,
+    "sha256": "38f3d37a91e4bb6d63b2d32bdb68ebfab1a62b95d0b43f129db511a2e2eb4f3c",
+    "git_blob": "3fe1079d77bf72d51e12f4825ecdd3eeec949df7"
+  },
+  "metadata_history": {
+    "initial_failed_checker": {
+      "bytes": 4138,
+      "sha256": "dc98e4b1250276961687ae5be5fb3f6674dc6feb21d65d7a6c9847607692ba3d",
+      "git_blob": "8a8dbd6bde799ae7b9ca80d20829723c538a751a"
+    },
+    "failure": {
+      "bytes": 704,
+      "sha256": "a76bb9a3723a670f0558d81e79dfd492644bee9be1fa2a18a9dccd3d5c5971a4",
+      "git_blob": "e3365fff2973412dd669ed83671942bc3454ac74"
+    },
+    "corrected_checker": {
+      "bytes": 4246,
+      "sha256": "40e55147deb9b3a9e53f896d31bf81946fdf2f7d56097455847b696498f8f692",
+      "git_blob": "294b649dc700cf55e37cedec904f40bbc2a38d86"
+    },
+    "source_or_tests_changed_between_metadata_attempts": false
+  },
+  "execution_boundary": "39 successful pure text/JSON/hash/diff checks; these are not Node syntax checks, project tests, or independent peer review.",
+  "metadata_reproduction": {
+    "input": {
+      "bytes": 72646,
+      "sha256": "26fe62a14f6e96a1cc43743e762979962e302c76116b598385a0e4179d41fb88",
+      "git_blob": "8bacdfea979fb9d3c763629503b2b7c14a2dcc30"
+    },
+    "hash_helper": {
+      "bytes": 3028,
+      "sha256": "94e61c7fe647c3f2a0ad6c47ed8f45e1228944ae127178a3f48191e77d4c0a1e",
+      "git_blob": "8fb8a54ad6d53a94dca4690b421d225e7a2d3876"
+    },
+    "diff_helper": {
+      "bytes": 2387,
+      "sha256": "eecfbd58e75ca2bfa1b64ae52365bcb66701f8c19b8b63f7cb7d1a925950c378",
+      "git_blob": "b6996194e85b2b4b710011eba0d2d511f6418f2d"
+    },
+    "call": "verify(parsed STATIC_INPUT, pinText, applyOne) from STATIC_CHECK.js, metadata only; never evaluate source/test payload strings."
+  }
+}

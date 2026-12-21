@@ -1,0 +1,554 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: navigation digest binds policy and expected revision
+ok 1 - navigation digest binds policy and expected revision
+  ---
+  duration_ms: 3.891583
+  type: 'test'
+  ...
+# Subtest: credential and upload actions carry references, never ambient secret or path fields
+ok 2 - credential and upload actions carry references, never ambient secret or path fields
+  ---
+  duration_ms: 1.968024
+  type: 'test'
+  ...
+# Subtest: navigate request challenges Agentd before local dispatch and reports the boundary before response
+ok 3 - navigate request challenges Agentd before local dispatch and reports the boundary before response
+  ---
+  duration_ms: 14.397744
+  type: 'test'
+  ...
+# Subtest: authority witness drift fails closed without a dispatch-boundary acknowledgement
+ok 4 - authority witness drift fails closed without a dispatch-boundary acknowledgement
+  ---
+  duration_ms: 3.63226
+  type: 'test'
+  ...
+# Subtest: Agentd service protocol rejects payload digest drift
+ok 5 - Agentd service protocol rejects payload digest drift
+  ---
+  duration_ms: 0.92457
+  type: 'test'
+  ...
+# Subtest: real BrowserProfileHost serves open, observe, and close through Agentd
+ok 6 - real BrowserProfileHost serves open, observe, and close through Agentd
+  ---
+  duration_ms: 9.390353
+  type: 'test'
+  ...
+# Subtest: real host service reconciles an indeterminate effect before closing
+ok 7 - real host service reconciles an indeterminate effect before closing
+  ---
+  duration_ms: 14.942579
+  type: 'test'
+  ...
+# Subtest: initial navigation is a page-generation-zero authorized effect
+ok 8 - initial navigation is a page-generation-zero authorized effect
+  ---
+  duration_ms: 4.316918
+  type: 'test'
+  ...
+# Subtest: navigation intent becomes the exact typed runtime payload and grant binding
+ok 9 - navigation intent becomes the exact typed runtime payload and grant binding
+  ---
+  duration_ms: 1.871678
+  type: 'test'
+  ...
+# Subtest: bridge refuses authority-bearing intents and mismatched session/page generations
+ok 10 - bridge refuses authority-bearing intents and mismatched session/page generations
+  ---
+  duration_ms: 0.885965
+  type: 'test'
+  ...
+# Subtest: bridge refuses quarantined or off-origin observations
+ok 11 - bridge refuses quarantined or off-origin observations
+  ---
+  duration_ms: 0.471119
+  type: 'test'
+  ...
+# Subtest: navigation intent is normalized and authority free
+ok 12 - navigation intent is normalized and authority free
+  ---
+  duration_ms: 2.116084
+  type: 'test'
+  ...
+# Subtest: non-web schemes fail closed
+ok 13 - non-web schemes fail closed
+  ---
+  duration_ms: 0.757381
+  type: 'test'
+  ...
+# Subtest: page projection excludes untrusted payloads
+ok 14 - page projection excludes untrusted payloads
+  ---
+  duration_ms: 1.287933
+  type: 'test'
+  ...
+# Subtest: legacy V1 navigation normalization remains unchanged
+ok 15 - legacy V1 navigation normalization remains unchanged
+  ---
+  duration_ms: 0.286379
+  type: 'test'
+  ...
+# Subtest: canonical navigation produces an unregistered authority-free proposal
+ok 16 - canonical navigation produces an unregistered authority-free proposal
+  ---
+  duration_ms: 1.145899
+  type: 'test'
+  ...
+# Subtest: normalized URL is bounded by final UTF-8 bytes
+ok 17 - normalized URL is bounded by final UTF-8 bytes
+  ---
+  duration_ms: 1.803366
+  type: 'test'
+  ...
+# Subtest: credentials, controls, non-web schemes, and coercion fail closed
+ok 18 - credentials, controls, non-web schemes, and coercion fail closed
+  ---
+  duration_ms: 0.6037
+  type: 'test'
+  ...
+# Subtest: canonical page observation rejects unknown fields and zero digest
+ok 19 - canonical page observation rejects unknown fields and zero digest
+  ---
+  duration_ms: 0.772151
+  type: 'test'
+  ...
+# Subtest: canonical JSON rejects duplicates, field reordering, and non-strings
+ok 20 - canonical JSON rejects duplicates, field reordering, and non-strings
+  ---
+  duration_ms: 0.772501
+  type: 'test'
+  ...
+# Subtest: local schemas, policy digest, enums, and revisions fail closed
+ok 21 - local schemas, policy digest, enums, and revisions fail closed
+  ---
+  duration_ms: 2.29641
+  type: 'test'
+  ...
+# Subtest: both local entrypoints enforce complete closed canonical fields
+ok 22 - both local entrypoints enforce complete closed canonical fields
+  ---
+  duration_ms: 0.888527
+  type: 'test'
+  ...
+# Subtest: local entrypoints reject hostile objects without invoking traps
+ok 23 - local entrypoints reject hostile objects without invoking traps
+  ---
+  duration_ms: 0.370256
+  type: 'test'
+  ...
+# Subtest: local JSON input byte ceiling is inclusive at 8192
+ok 24 - local JSON input byte ceiling is inclusive at 8192
+  ---
+  duration_ms: 0.341991
+  type: 'test'
+  ...
+# Subtest: WHATWG normalization has exact Unicode and IDNA boundaries
+ok 25 - WHATWG normalization has exact Unicode and IDNA boundaries
+  ---
+  duration_ms: 4.42431
+  type: 'test'
+  ...
+# Subtest: lone UTF-16 surrogates are rejected without rejecting replacement characters
+ok 26 - lone UTF-16 surrogates are rejected without rejecting replacement characters
+  ---
+  duration_ms: 0.794913
+  type: 'test'
+  ...
+# Subtest: encoded controls and all empty userinfo slash forms are rejected
+ok 27 - encoded controls and all empty userinfo slash forms are rejected
+  ---
+  duration_ms: 0.666087
+  type: 'test'
+  ...
+# Subtest: at signs in path and query are not mistaken for userinfo
+ok 28 - at signs in path and query are not mistaken for userinfo
+  ---
+  duration_ms: 0.379213
+  type: 'test'
+  ...
+# Subtest: port lower, upper, and overflow boundaries are deterministic
+ok 29 - port lower, upper, and overflow boundaries are deterministic
+  ---
+  duration_ms: 0.481829
+  type: 'test'
+  ...
+# Subtest: WHATWG path normalization handles encoded dots and backslashes
+ok 30 - WHATWG path normalization handles encoded dots and backslashes
+  ---
+  duration_ms: 0.248792
+  type: 'test'
+  ...
+# Subtest: stable identifier and maximum revision boundaries are exact
+ok 31 - stable identifier and maximum revision boundaries are exact
+  ---
+  duration_ms: 0.507699
+  type: 'test'
+  ...
+# Subtest: dispatch awaits the file barrier followed by its parent-directory barrier
+ok 32 - dispatch awaits the file barrier followed by its parent-directory barrier
+  ---
+  duration_ms: 34.060567
+  type: 'test'
+  ...
+# Subtest: new nested parents and their directory entries are synchronized
+ok 33 - new nested parents and their directory entries are synchronized
+  ---
+  duration_ms: 59.110251
+  type: 'test'
+  ...
+# Subtest: successful parent initialization is not repeated on every append
+ok 34 - successful parent initialization is not repeated on every append
+  ---
+  duration_ms: 80.59131
+  type: 'test'
+  ...
+# Subtest: a file-sync failure fences queued writes, retries and ordinary reads
+ok 35 - a file-sync failure fences queued writes, retries and ordinary reads
+  ---
+  duration_ms: 14.628718
+  type: 'test'
+  ...
+# Subtest: a directory-sync failure after writing cannot become successful dedupe
+ok 36 - a directory-sync failure after writing cannot become successful dedupe
+  ---
+  duration_ms: 24.9576
+  type: 'test'
+  ...
+# Subtest: a parent-initialization failure never creates or acknowledges a journal
+ok 37 - a parent-initialization failure never creates or acknowledges a journal
+  ---
+  duration_ms: 7.092717
+  type: 'test'
+  ...
+# Subtest: a short failed write is fenced and a fresh reader rejects its torn tail
+ok 38 - a short failed write is fenced and a fresh reader rejects its torn tail
+  ---
+  duration_ms: 12.390064
+  type: 'test'
+  ...
+# Subtest: semantic rejection before writing does not fence unrelated work
+ok 39 - semantic rejection before writing does not fence unrelated work
+  ---
+  duration_ms: 26.829419
+  type: 'test'
+  ...
+# Subtest: ENOENT from a directory barrier is not mistaken for an absent journal
+ok 40 - ENOENT from a directory barrier is not mistaken for an absent journal
+  ---
+  duration_ms: 7.513519
+  type: 'test'
+  ...
+# Subtest: failed terminal persistence cannot be exposed as an ordinary success
+ok 41 - failed terminal persistence cannot be exposed as an ordinary success
+  ---
+  duration_ms: 28.495581
+  type: 'test'
+  ...
+# Subtest: a close failure after a write also fences the live owner
+ok 42 - a close failure after a write also fences the live owner
+  ---
+  duration_ms: 12.456477
+  type: 'test'
+  ...
+# Subtest: file: restores a v1 reconciliation written with the receipt discriminator
+ok 43 - file: restores a v1 reconciliation written with the receipt discriminator
+  ---
+  duration_ms: 35.850157
+  type: 'test'
+  ...
+# Subtest: memory: duplicate dispatch cannot erase an observed terminal result
+ok 44 - memory: duplicate dispatch cannot erase an observed terminal result
+  ---
+  duration_ms: 0.829369
+  type: 'test'
+  ...
+# Subtest: memory: same request digest does not permit changed semantic digest
+ok 45 - memory: same request digest does not permit changed semantic digest
+  ---
+  duration_ms: 1.179984
+  type: 'test'
+  ...
+# Subtest: memory: terminal result cannot return to indeterminate
+ok 46 - memory: terminal result cannot return to indeterminate
+  ---
+  duration_ms: 0.843289
+  type: 'test'
+  ...
+# Subtest: memory: conflicting terminal result rejects without changing stored result
+ok 47 - memory: conflicting terminal result rejects without changing stored result
+  ---
+  duration_ms: 0.613888
+  type: 'test'
+  ...
+# Subtest: memory: entry snapshots caller-owned scalar fields before awaiting
+ok 48 - memory: entry snapshots caller-owned scalar fields before awaiting
+  ---
+  duration_ms: 0.351914
+  type: 'test'
+  ...
+# Subtest: memory: unknown observation can still reconcile to an observed terminal result
+ok 49 - memory: unknown observation can still reconcile to an observed terminal result
+  ---
+  duration_ms: 1.767078
+  type: 'test'
+  ...
+# Subtest: memory: rejected rollback does not block an unrelated operation
+ok 50 - memory: rejected rollback does not block an unrelated operation
+  ---
+  duration_ms: 1.305797
+  type: 'test'
+  ...
+# Subtest: memory: independently named generations retain separate records
+ok 51 - memory: independently named generations retain separate records
+  ---
+  duration_ms: 1.041915
+  type: 'test'
+  ...
+# Subtest: file: duplicate dispatch cannot erase an observed terminal result
+ok 52 - file: duplicate dispatch cannot erase an observed terminal result
+  ---
+  duration_ms: 59.678362
+  type: 'test'
+  ...
+# Subtest: file: same request digest does not permit changed semantic digest
+ok 53 - file: same request digest does not permit changed semantic digest
+  ---
+  duration_ms: 47.440682
+  type: 'test'
+  ...
+# Subtest: file: terminal result cannot return to indeterminate
+ok 54 - file: terminal result cannot return to indeterminate
+  ---
+  duration_ms: 56.68861
+  type: 'test'
+  ...
+# Subtest: file: conflicting terminal result rejects without changing stored result
+ok 55 - file: conflicting terminal result rejects without changing stored result
+  ---
+  duration_ms: 36.749201
+  type: 'test'
+  ...
+# Subtest: file: entry snapshots caller-owned scalar fields before awaiting
+ok 56 - file: entry snapshots caller-owned scalar fields before awaiting
+  ---
+  duration_ms: 44.845621
+  type: 'test'
+  ...
+# Subtest: file: unknown observation can still reconcile to an observed terminal result
+ok 57 - file: unknown observation can still reconcile to an observed terminal result
+  ---
+  duration_ms: 32.770048
+  type: 'test'
+  ...
+# Subtest: file: rejected rollback does not block an unrelated operation
+ok 58 - file: rejected rollback does not block an unrelated operation
+  ---
+  duration_ms: 70.606622
+  type: 'test'
+  ...
+# Subtest: file: independently named generations retain separate records
+ok 59 - file: independently named generations retain separate records
+  ---
+  duration_ms: 113.32874
+  type: 'test'
+  ...
+# Subtest: file: same dispatch/observation retries write no extra journal bytes
+ok 60 - file: same dispatch/observation retries write no extra journal bytes
+  ---
+  duration_ms: 31.425072
+  type: 'test'
+  ...
+# Subtest: file: replay of an old duplicate dispatch cannot erase a later observation
+ok 61 - file: replay of an old duplicate dispatch cannot erase a later observation
+  ---
+  duration_ms: 43.935557
+  type: 'test'
+  ...
+# Subtest: file: even valid checksums cannot authorize terminal-state rollback on replay
+ok 62 - file: even valid checksums cannot authorize terminal-state rollback on replay
+  ---
+  duration_ms: 21.561822
+  type: 'test'
+  ...
+# Subtest: file: valid JSON without final newline is incomplete and cannot be appended to
+ok 63 - file: valid JSON without final newline is incomplete and cannot be appended to
+  ---
+  duration_ms: 14.27974
+  type: 'test'
+  ...
+# Subtest: file: abrupt process exit after synced observation preserves terminal dedupe on reopen
+ok 64 - file: abrupt process exit after synced observation preserves terminal dedupe on reopen
+  ---
+  duration_ms: 124.515882
+  type: 'test'
+  ...
+# Subtest: file: queued observations use their entry-time identity
+ok 65 - file: queued observations use their entry-time identity
+  ---
+  duration_ms: 19.34337
+  type: 'test'
+  ...
+# Subtest: file journal fsyncs dispatch intent and restores latest observation
+ok 66 - file journal fsyncs dispatch intent and restores latest observation
+  ---
+  duration_ms: 42.442887
+  type: 'test'
+  ...
+# Subtest: file journal fails closed on tampering
+ok 67 - file journal fails closed on tampering
+  ---
+  duration_ms: 46.048838
+  type: 'test'
+  ...
+# Subtest: opens, observes, reconciles indeterminate action, and closes
+ok 68 - opens, observes, reconciles indeterminate action, and closes
+  ---
+  duration_ms: 12.727474
+  type: 'test'
+  ...
+# Subtest: same operation is single-flight and never double-dispatches
+ok 69 - same operation is single-flight and never double-dispatches
+  ---
+  duration_ms: 9.005799
+  type: 'test'
+  ...
+# Subtest: driver throw after dispatch boundary becomes indeterminate and retry never redispatches
+ok 70 - driver throw after dispatch boundary becomes indeterminate and retry never redispatches
+  ---
+  duration_ms: 3.541234
+  type: 'test'
+  ...
+# Subtest: reconciliation and cleanup remain available after grant and deadline expiry
+ok 71 - reconciliation and cleanup remain available after grant and deadline expiry
+  ---
+  duration_ms: 2.359299
+  type: 'test'
+  ...
+# Subtest: typed action bytes are bound to final payload digest and destination
+ok 72 - typed action bytes are bound to final payload digest and destination
+  ---
+  duration_ms: 1.323971
+  type: 'test'
+  ...
+# Subtest: final-use authority denial cannot reach the driver
+ok 73 - final-use authority denial cannot reach the driver
+  ---
+  duration_ms: 1.010757
+  type: 'test'
+  ...
+# Subtest: durable intent and local dispatch occur inside the final-use fence
+ok 74 - durable intent and local dispatch occur inside the final-use fence
+  ---
+  duration_ms: 1.769404
+  type: 'test'
+  ...
+# Subtest: profile serialization prevents close racing an in-flight effect
+ok 75 - profile serialization prevents close racing an in-flight effect
+  ---
+  duration_ms: 7.340081
+  type: 'test'
+  ...
+# Subtest: driver timeout aborts dispatch and preserves an indeterminate operation
+ok 76 - driver timeout aborts dispatch and preserves an indeterminate operation
+  ---
+  duration_ms: 12.877582
+  type: 'test'
+  ...
+# Subtest: replay rejects immutable semantic substitution
+ok 77 - replay rejects immutable semantic substitution
+  ---
+  duration_ms: 2.662675
+  type: 'test'
+  ...
+# Subtest: disallowed observed origin is quarantined and cannot authorize an action
+ok 78 - disallowed observed origin is quarantined and cannot authorize an action
+  ---
+  duration_ms: 1.028087
+  type: 'test'
+  ...
+# Subtest: persisted indeterminate operation reconciles after host process loss without redispatch
+ok 79 - persisted indeterminate operation reconciles after host process loss without redispatch
+  ---
+  duration_ms: 3.904492
+  type: 'test'
+  ...
+# Subtest: terminal operation retention uses durable tombstones instead of exhausting active capacity
+ok 80 - terminal operation retention uses durable tombstones instead of exhausting active capacity
+  ---
+  duration_ms: 137.250427
+  type: 'test'
+  ...
+# Subtest: effect grants can be admitted after profile open without widening final-use authority
+ok 81 - effect grants can be admitted after profile open without widening final-use authority
+  ---
+  duration_ms: 1.142756
+  type: 'test'
+  ...
+# Subtest: artifact-bound subprocess driver uses only the private framed channel
+ok 82 - artifact-bound subprocess driver uses only the private framed channel
+  ---
+  duration_ms: 29.811416
+  type: 'test'
+  ...
+# Subtest: dispatch returns at local pipe write without waiting for worker execution response
+ok 83 - dispatch returns at local pipe write without waiting for worker execution response
+  ---
+  duration_ms: 15.433095
+  type: 'test'
+  ...
+# Subtest: subprocess driver fails closed on worker artifact digest drift
+ok 84 - subprocess driver fails closed on worker artifact digest drift
+  ---
+  duration_ms: 2.842378
+  type: 'test'
+  ...
+# Subtest: Linux bubblewrap launcher exposes only the explicit runtime closure
+ok 85 - Linux bubblewrap launcher exposes only the explicit runtime closure
+  ---
+  duration_ms: 1.885455
+  type: 'test'
+  ...
+# Subtest: subprocess driver rejects launchers that do not enforce the isolation posture
+ok 86 - subprocess driver rejects launchers that do not enforce the isolation posture
+  ---
+  duration_ms: 0.454846
+  type: 'test'
+  ...
+# Subtest: worker frames are canonical, digest-bound, and decode across chunk boundaries
+ok 87 - worker frames are canonical, digest-bound, and decode across chunk boundaries
+  ---
+  duration_ms: 4.282908
+  type: 'test'
+  ...
+# Subtest: worker frames reject unknown fields and payload drift
+ok 88 - worker frames reject unknown fields and payload drift
+  ---
+  duration_ms: 0.991469
+  type: 'test'
+  ...
+# Subtest: decoder rejects non-canonical and oversized announced frames
+ok 89 - decoder rejects non-canonical and oversized announced frames
+  ---
+  duration_ms: 0.761569
+  type: 'test'
+  ...
+# Subtest: decoder fails closed on partial channel termination
+ok 90 - decoder fails closed on partial channel termination
+  ---
+  duration_ms: 0.572138
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2755.145387

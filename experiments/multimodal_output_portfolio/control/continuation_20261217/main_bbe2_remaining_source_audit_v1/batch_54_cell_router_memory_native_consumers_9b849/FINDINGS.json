@@ -1,0 +1,34 @@
+{
+  "schema": "hepta-b54-ordinary-functional-findings-v1",
+  "findings": [
+    {
+      "id": "F54-01",
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "lines": [
+        64,
+        69
+      ],
+      "kind": "qualification_result_cardinality",
+      "severity": "ordinary correctness",
+      "summary": "zip silently bounds comparisons by shorter result stream; no exact two-request cardinality check before fixed comparison counts.",
+      "proposal": "Assert exact lengths and exact frozen request/row identity set before per-field comparison; derive or check summary counts from accepted rows.",
+      "executed": false
+    },
+    {
+      "id": "F54-02",
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "lines": [
+        65,
+        81
+      ],
+      "kind": "process_timeout_owner",
+      "severity": "ordinary resource lifecycle",
+      "summary": "Popen.wait(timeout=120) can leave child ownership and attempted receipt unclosed; no finally observation on exceptional wait.",
+      "proposal": "Keep one child owner; record attempt immediately; on ordinary timeout retain observed unknown until bounded stop/wait completion and preserve raw errors. No deadline relaxation, original scientific/profile/menu unchanged.",
+      "executed": false
+    }
+  ],
+  "runtime_failure_claimed": false,
+  "project_or_reproducer_execution": false,
+  "new_source_postimages_created": false
+}

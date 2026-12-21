@@ -1,0 +1,51 @@
+{
+  "schema": "root-f52-v3-tool-path-admission-v1",
+  "source": "3d71a12a5bcc888f22dadb0f662d55a619275ef7",
+  "input": "f1f83028ff3fa9ee76c010af050ad061c87b998a",
+  "request": "adce94d343d0981671d22f5aee5d106646daf23c",
+  "source_change": {
+    "base": "f6c8d5762b0f285dd4bd40a0893a6f59be967323",
+    "result": "3d71a12a5bcc888f22dadb0f662d55a619275ef7",
+    "insert": "prior_bazel=spec[\"prior_bazel_failure\"]\ncheck(pathlib.Path(prior_bazel[\"result\"][\"path\"]),prior_bazel[\"result\"])\nfailed=json.loads(pathlib.Path(prior_bazel[\"result\"][\"path\"]).read_text())\nfailure_terminal=embedded(prior_bazel[\"terminal\"])\nassert failure_terminal[\"job_id\"]==prior_bazel[\"job_id\"] and failure_terminal[\"exit_code\"]==1\nassert not failure_terminal[\"cancelled\"] and not failure_terminal[\"timed_out\"] and failure_terminal[\"output_complete\"] and failure_terminal[\"output_durable\"]\nassert failed[\"normal\"] is False and [(r[\"id\"],r[\"exit_code\"]) for r in failed[\"records\"]]==[(\"bazel_lock_update\",127)]\nassert failed[\"module_history\"][\"changed\"] is False and failed[\"postimages\"]==prior[\"postimages\"]\n",
+    "output_directory_only": "gate_v2 -> gate_v3",
+    "schema_only": "result-v2 -> result-v3",
+    "unchanged_commands": true,
+    "request_changes": [
+      "source",
+      "stdin provenance",
+      "PATH prepend observed existing .local/bin",
+      "idempotency_key"
+    ]
+  },
+  "prior_bazel_failure": "469ec90d2f9243d2105f1d716ef787e5caba0905",
+  "prior_job": "1a299227421-d253-41da",
+  "discovery_job": "1a29924c0b9-d253-41f8",
+  "discovery": {
+    "schema": "f52-existing-tool-discovery-v1",
+    "selected_PATH": "/home/qian-qi/.elan/bin:/home/qian-qi/.local/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "tools": {
+      "bazel": {
+        "path": "/home/qian-qi/.local/bin/bazel",
+        "resolved": "/home/qian-qi/.local/bin/bazelisk"
+      },
+      "bazelisk": {
+        "path": "/home/qian-qi/.local/bin/bazelisk",
+        "resolved": "/home/qian-qi/.local/bin/bazelisk"
+      },
+      "cargo": {
+        "path": "/home/qian-qi/.cargo/bin/cargo",
+        "resolved": "/home/qian-qi/.cargo/bin/rustup"
+      },
+      "just": {
+        "path": "/home/qian-qi/.cargo/bin/just",
+        "resolved": "/home/qian-qi/.cargo/bin/just"
+      }
+    },
+    "tools_executed": 0
+  },
+  "prior_normal_tool_context_job": "1a29883f415-d253-3671",
+  "tools_installed_or_changed": 0,
+  "commands_or_deadlines_changed": false,
+  "tests_executed_by_review": 0,
+  "dispatch_authorized": true
+}

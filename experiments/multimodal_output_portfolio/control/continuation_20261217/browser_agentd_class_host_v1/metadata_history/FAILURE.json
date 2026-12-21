@@ -1,0 +1,15 @@
+{
+  "schema": "f53-01-static-metadata-failure-v1",
+  "normal": false,
+  "checker": {
+    "bytes": 4138,
+    "sha256": "dc98e4b1250276961687ae5be5fb3f6674dc6feb21d65d7a6c9847607692ba3d",
+    "git_blob": "8a8dbd6bde799ae7b9ca80d20829723c538a751a"
+  },
+  "phase": "seven-method textual section extraction",
+  "reason": "Error: all original seven method checks exact",
+  "cause": "The metadata-only section helper searched the end marker from file start; an earlier AgentdBrowserChannel constructor contained that marker. It produced an empty range. The source/test candidates were not executed or changed.",
+  "project_tests_executed": 0,
+  "node_import_parse_execution": 0,
+  "checks_not_returned": null
+}

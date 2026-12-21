@@ -1,0 +1,267 @@
+diff --git a/gate_f52.py b/gate_f52.py
+--- a/gate_f52.py
++++ b/gate_f52.py
+@@ -1,11 +1,13 @@
++import os,sys,json,pathlib,hashlib,stat,subprocess,time,traceback,difflib
+-import os,sys,json,pathlib,hashlib,stat,subprocess,time,traceback
+ os.umask(0o077)
+ spec=json.loads(sys.stdin.read(131073))
+ task=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1")
++repo=task/"repo";out=task/"gate_v2";module=repo/"MODULE.bazel.lock"
+-repo=task/"repo";out=task/"gate_v1"
+ env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_OPTIONAL_LOCKS="0")
+ assert env.get("CARGO_TARGET_DIR")==str(task/"target_v1")
+ started=time.monotonic();records=[];normal=False;error=None
++module_history=None;module_started=False;final_error=None;post=None
++module_current=spec["module_before"]
+ def pin(p):
+  s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1,str(p)
+  h=hashlib.sha256()
+@@ -20,44 +22,94 @@
+ def check(p,row):
+  x=pin(p)
+  assert (x["bytes"],x["sha256"])==(row["bytes"],row["sha256"]),str(p)
++def embedded(row):
++ raw=row["raw_text"].encode("utf-8")
++ assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"]
++ return json.loads(raw)
+ def git(*args):
+  r=subprocess.run(["/usr/bin/git","-C",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+  assert r.returncode==0,r.stderr.decode("utf-8","replace")[-4096:]
+  return r.stdout
++def state(expected_module):
+-def state():
+  assert git("rev-parse","HEAD").strip().decode()==spec["base"]
+  raw=git("status","--porcelain=v1","-z","--untracked-files=all")
+  observed={v[3:].decode() for v in raw.split(b"\0") if v}
++ required={x["path"] for x in spec["production"]}|{"qualification/hnmf-reference/Cargo.lock"}
++ assert required<=observed and observed<=required|{".audit_tmp/f52-gate-v2/nextest.toml","MODULE.bazel.lock"},observed
+- required={x["path"] for x in spec["production"]}
+- assert required<=observed and observed<=required|{".audit_tmp/f52-gate-v2/nextest.toml"},observed
+  for row in spec["context_pins"]:check(repo/row["path"],row)
+  check(repo/".audit_tmp/f52-gate-v2/nextest.toml",spec["config"])
++ check(module,expected_module)
+  return [pin(repo/x["path"]) for x in spec["production"]]
++def module_copy(name):
++ source_pin=pin(module);data=module.read_bytes()
++ assert len(data)==source_pin["bytes"] and hashlib.sha256(data).hexdigest()==source_pin["sha256"]
++ assert pin(module)==source_pin
++ destination=out/name
++ with destination.open("xb") as f:f.write(data)
++ check(destination,source_pin)
++ return {"source":source_pin,"saved":pin(destination)}
++def module_change():
++ before_path=out/"MODULE.before.bazel.lock"
++ check(before_path,spec["module_before"])
++ after=module_copy("MODULE.after.bazel.lock")
++ old=before_path.read_bytes();new=(out/"MODULE.after.bazel.lock").read_bytes()
++ lines=difflib.unified_diff(old.decode("utf-8").splitlines(keepends=True),new.decode("utf-8").splitlines(keepends=True),fromfile="a/MODULE.bazel.lock",tofile="b/MODULE.bazel.lock")
++ delta="".join(line if line.endswith("\n") else line+"\n\\ No newline at end of file\n" for line in lines)
++ delta_path=out/"MODULE.bazel.lock.diff"
++ with delta_path.open("xb") as f:f.write(delta.encode("utf-8"))
++ return {"before":pin(before_path),"after":after["saved"],"source_after":after["source"],"diff":pin(delta_path),"changed":old!=new}
+ check(pathlib.Path(spec["stage"]["path"]),spec["stage"])
+ check(pathlib.Path(spec["stage_terminal"]["path"]),spec["stage_terminal"])
+ terminal=json.loads(pathlib.Path(spec["stage_terminal"]["path"]).read_text())
+ assert terminal["job_id"]=="1a29900c748-d253-3f4a" and terminal["exit_code"]==0 and not terminal["cancelled"] and not terminal["timed_out"] and terminal["output_complete"] and terminal["output_durable"]
+ stage=json.loads(pathlib.Path(spec["stage"]["path"]).read_text())
+ assert stage["normal"] is True and stage["origin_27_paths_unchanged"] is True
++check(pathlib.Path(spec["prior_gate"]["path"]),spec["prior_gate"])
++prior=json.loads(pathlib.Path(spec["prior_gate"]["path"]).read_text())
++assert prior["normal"] is False and prior["exit_code"]==1 and prior["base"]==spec["base"]
++assert [(r["id"],r["exit_code"]) for r in prior["records"]]==[("fmt",0),("check",101)]
++assert prior["reference_tests_expected"]==19 and prior["project_deadline_retry_selection_unchanged"] is True
++repair=spec["lock_repair"]
++check(pathlib.Path(repair["result"]["path"]),repair["result"])
++repaired=json.loads(pathlib.Path(repair["result"]["path"]).read_text())
++repair_exit=embedded(repair["terminal"]);repair_witness=embedded(repair["witness"])
++assert repair_exit["job_id"]==repair["job_id"] and repair_exit["launch_nonce"]==repair["launch_nonce"]
++assert repair_exit["exit_code"]==0 and not repair_exit["cancelled"] and not repair_exit["timed_out"]
++assert repair_exit["output_complete"] and repair_exit["output_durable"] and repair_exit["terminal_publication_protocol"]==1
++assert repair_witness=={"exit_sha256":repair["terminal"]["sha256"],"job_id":repair["job_id"],"launch_nonce":repair["launch_nonce"],"terminal_publication_protocol":1}
++assert repaired["normal"] is True and repaired["exit_code"]==0 and repaired["project_tests_executed"]==0
++assert repaired["old_packages"]==24 and repaired["new_packages"]==45 and repaired["existing_identities_retained"] is True
++assert repaired["removed_identities"]==[] and len(repaired["added_identities"])==21
++assert repaired["module_before"]==repaired["module_after"]==spec["module_before"]
++lock_pin=next(row for row in spec["context_pins"] if row["path"]=="qualification/hnmf-reference/Cargo.lock")
++assert repaired["new_lock"]=={"path":str(repo/lock_pin["path"]),"bytes":lock_pin["bytes"],"sha256":lock_pin["sha256"]}
++before=state(module_current)
++assert before==prior["postimages"]==prior["records"][0]["postimages"]==prior["records"][1]["postimages"]
+-before=state()
+ for row in spec["production"]:check(repo/row["path"],row)
++assert [c["id"] for c in spec["commands"]]==["bazel_lock_update","check","fix","clippy","full_reference_tests","registry_self_test","registry_verify"]
++assert spec["commands"][0]["argv"]==["/home/qian-qi/.cargo/bin/just","bazel-lock-update"]
+ out.mkdir(exist_ok=False)
+ (out/"INPUT.json").write_text(json.dumps(spec,sort_keys=True),encoding="utf-8")
+ try:
++ module_copy("MODULE.before.bazel.lock")
++ check(out/"MODULE.before.bazel.lock",spec["module_before"])
+  for command in spec["commands"]:
+   name=command["id"];argv=command["argv"]
+-  assert name in ("fmt","check","fix","clippy","full_reference_tests","registry_self_test","registry_verify")
+   assert argv[0] in ("/home/qian-qi/.cargo/bin/just","/home/qian-qi/.cargo/bin/cargo","/usr/bin/python3")
+   print(json.dumps({"starting":name,"argv":argv}),flush=True)
+   so=out/(name+".stdout.log");se=out/(name+".stderr.log")
+   t=time.monotonic()
++  if name=="bazel_lock_update":module_started=True
+   with so.open("xb") as a,se.open("xb") as b:
+    proc=subprocess.run(argv,cwd=repo,env=env,stdin=subprocess.DEVNULL,stdout=a,stderr=b,timeout=max(1,1170-(time.monotonic()-started)))
++  rec={"id":name,"argv":argv,"exit_code":proc.returncode,"wall_seconds":time.monotonic()-t,"stdout":pin(so),"stderr":pin(se),"postimages":None,"module":None}
+-  after=state()
+-  rec={"id":name,"argv":argv,"exit_code":proc.returncode,"wall_seconds":time.monotonic()-t,"stdout":pin(so),"stderr":pin(se),"postimages":after}
+   records.append(rec)
++  if name=="bazel_lock_update":
++   module_history=module_change();module_current=module_history["source_after"]
++  after=state(module_current)
++  rec.update(postimages=after,module=pin(module))
+   (out/(name+".RECEIPT.json")).write_text(json.dumps(rec,sort_keys=True),encoding="utf-8")
++  if name!="fix":assert after==before,"unexpected source change by "+name
+-  if name not in ("fmt","fix"):assert after==before,"unexpected source change by "+name
+   before=after
+   print(json.dumps({"completed":name,"exit_code":proc.returncode,"postimages":after}),flush=True)
+   if proc.returncode:
+@@ -68,8 +120,13 @@
+ except Exception as exc:
+  error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+ finally:
++ try:
++  if module_started and module_history is None:
++   module_history=module_change();module_current=module_history["source_after"]
++  post=state(module_current)
++ except Exception as exc:
++  normal=False;final_error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
++ result={"schema":"f52-original-reference-gates-v2","normal":normal,"exit_code":0 if normal else 1,"records":records,"postimages":post,"base":spec["base"],"error":error,"final_validation_error":final_error,"module_history":module_history,"standalone_lock":repaired["new_lock"],"prior_gate":spec["prior_gate"],"lock_repair_result":repair["result"],"wall_seconds":time.monotonic()-started,"production_authority":False,"thetaF":None,"project_deadline_retry_selection_unchanged":True,"reference_tests_expected":19}
+- post=state()
+- result={"schema":"f52-original-reference-gates-v1","normal":normal,"exit_code":0 if normal else 1,"records":records,"postimages":post,"base":spec["base"],"error":error,"wall_seconds":time.monotonic()-started,"production_authority":False,"thetaF":None,"project_deadline_retry_selection_unchanged":True,"reference_tests_expected":19}
+  (out/"RESULT.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
++ print(json.dumps({"normal":normal,"commands_completed":len(records),"result_path":str(out/"RESULT.json"),"error":error,"final_validation_error":final_error}),flush=True)
+- print(json.dumps({"normal":normal,"commands_completed":len(records),"result_path":str(out/"RESULT.json"),"error":error}),flush=True)
+ raise SystemExit(result["exit_code"])
+diff --git a/INPUT.json b/INPUT.json
+--- a/INPUT.json
++++ b/INPUT.json
+@@ -1,18 +1,18 @@
+ {
++  "schema": "f52-original-reference-gates-input-v2",
+-  "schema": "f52-original-reference-gates-input-v1",
+   "base": "9b849ab60cb26677831b3fcac409317093e9585e",
+   "production": [
+     {
+       "path": "qualification/hnmf-reference/src/lib.rs",
++      "bytes": 74841,
++      "sha256": "8856899b1f71506fc545e056ec4f2feb41cacec41511deeb6d011ebf94139de2",
++      "git_blob": "2bdf71bd9c431ed5f66960319b25d5018bc07ee1"
+-      "bytes": 74051,
+-      "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+-      "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+     },
+     {
+       "path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
++      "bytes": 13562,
++      "sha256": "7f64e2b0900e2c87c36b6f8a5cf53a3e051773db6483c4a18774f3617d34f46f",
++      "git_blob": "c7113f7bc431b1e1b51e5dfad6a4dd6d920a98c2"
+-      "bytes": 13429,
+-      "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+-      "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0"
+     }
+   ],
+   "context_pins": [
+@@ -36,9 +36,9 @@
+     },
+     {
+       "path": "qualification/hnmf-reference/Cargo.lock",
++      "bytes": 10023,
++      "sha256": "1512b6a2438dedba8385f0a4a940ef04c8176b500bbcf588a1618a944c20204a",
++      "git_blob": "06c8b7eee1c0115573b1d1901dc9fbde0893b2a4"
+-      "bytes": 5117,
+-      "sha256": "8557470dd0e1e6c68b52ce54835b754beca16e00a2f0b20098e48c06530422ac",
+-      "git_blob": "0bca7785bf1abdbf3f9011f8d7ab411a6119ee64"
+     },
+     {
+       "path": "qualification/hnmf-contract-reference/Cargo.toml",
+@@ -114,10 +114,10 @@
+   },
+   "commands": [
+     {
++      "id": "bazel_lock_update",
+-      "id": "fmt",
+       "argv": [
+         "/home/qian-qi/.cargo/bin/just",
++        "bazel-lock-update"
+-        "fmt"
+       ]
+     },
+     {
+@@ -211,5 +211,49 @@
+   ],
+   "author_delivery": "6fca2c15d053870a8f801ea3500b78a315f3c51e",
+   "peer_delivery": "96bc09e23a9c1cc16100994f72b972000b704848",
++  "standalone_projection_delivery": "71750d241526997c5f61df875667a66674d2cb79",
++  "prior_gate": {
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/gate_v1/RESULT.json",
++    "bytes": 3097,
++    "sha256": "4983f9905e9bc574393838ac1d56df0080e3bd2d8108dd5976184a37fa914c08",
++    "git_blob": "3b746f0a2717826f94f83be6777b5327ffeefb17"
++  },
++  "module_before": {
++    "bytes": 1750757,
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo/MODULE.bazel.lock",
++    "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
++  },
++  "lock_repair": {
++    "job_id": "1a2990bbfa3-d253-402e",
++    "launch_nonce": "8a76360e27e0d3dfa1af23bd235ac662",
++    "result": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/lock_repair_v1/RESULT.json",
++      "bytes": 4856,
++      "sha256": "89e7c14d73d5208ff486fad0052cbf5b057409f182ffeb5ed853f9b074d1b574",
++      "git_blob": "e3436f9cdeaf8303c8ba2f24672b0cdd952e98d5"
++    },
++    "terminal": {
++      "bytes": 500,
++      "sha256": "9dd4d02cc6834f7c5976d7580cc81f00a951372f739f42987cd5abfe83c52c85",
++      "git_blob": "5558e436b23f77aa6da9c8e8e7726d421c7008c5",
++      "raw_text": "{\"at_unix_ms\": 1797864021754, \"cancelled\": false, \"exit_code\": 0, \"job_id\": \"1a2990bbfa3-d253-402e\", \"launch_nonce\": \"8a76360e27e0d3dfa1af23bd235ac662\", \"log_bytes\": {\"stderr\": {\"seen\": 0, \"stored\": 0}, \"stdout\": {\"seen\": 4857, \"stored\": 4857}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}\n"
++    },
++    "witness": {
++      "bytes": 207,
++      "sha256": "6deb5440bb86389fef26503507a4678fcd27baf5434915666cd9eb60e8f7debf",
++      "git_blob": "3d2650692b296f2bef22e8a426816d4409ad8772",
++      "raw_text": "{\"exit_sha256\": \"9dd4d02cc6834f7c5976d7580cc81f00a951372f739f42987cd5abfe83c52c85\", \"job_id\": \"1a2990bbfa3-d253-402e\", \"launch_nonce\": \"8a76360e27e0d3dfa1af23bd235ac662\", \"terminal_publication_protocol\": 1}\n"
++    }
++  },
++  "continuation": {
++    "previous_gate_normal": false,
++    "previous_fmt_exit_code": 0,
++    "previous_locked_check_exit_code": 101,
++    "previous_tests_executed": 0,
++    "output_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/gate_v2",
++    "lock_refresh_delivery": "835325dabefff64a0e1ff3f5fb8f3f36facc1d6c",
++    "module_update": "Run original just bazel-lock-update; retain full before/after/diff, including unchanged bytes. Later steps bind the observed new MODULE.bazel.lock. No other new mutation permission.",
++    "author_execution_count": 0,
++    "root_only_dispatch": true
++  }
+-  "standalone_projection_delivery": "71750d241526997c5f61df875667a66674d2cb79"
+ }
+diff --git a/REQUEST.json b/REQUEST.json
+--- a/REQUEST.json
++++ b/REQUEST.json
+@@ -5,9 +5,9 @@
+     "-I",
+     "-B",
+     "-c",
++    "import os,sys,json,pathlib,hashlib,stat,subprocess,time,traceback,difflib\nos.umask(0o077)\nspec=json.loads(sys.stdin.read(131073))\ntask=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1\")\nrepo=task/\"repo\";out=task/\"gate_v2\";module=repo/\"MODULE.bazel.lock\"\nenv=dict(os.environ,GIT_NO_LAZY_FETCH=\"1\",GIT_OPTIONAL_LOCKS=\"0\")\nassert env.get(\"CARGO_TARGET_DIR\")==str(task/\"target_v1\")\nstarted=time.monotonic();records=[];normal=False;error=None\nmodule_history=None;module_started=False;final_error=None;post=None\nmodule_current=spec[\"module_before\"]\ndef pin(p):\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1,str(p)\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   h.update(b)\n t=p.lstat()\n assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n return {\"path\":str(p),\"bytes\":s.st_size,\"sha256\":h.hexdigest()}\ndef check(p,row):\n x=pin(p)\n assert (x[\"bytes\"],x[\"sha256\"])==(row[\"bytes\"],row[\"sha256\"]),str(p)\ndef embedded(row):\n raw=row[\"raw_text\"].encode(\"utf-8\")\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"]\n return json.loads(raw)\ndef git(*args):\n r=subprocess.run([\"/usr/bin/git\",\"-C\",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\n assert r.returncode==0,r.stderr.decode(\"utf-8\",\"replace\")[-4096:]\n return r.stdout\ndef state(expected_module):\n assert git(\"rev-parse\",\"HEAD\").strip().decode()==spec[\"base\"]\n raw=git(\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\")\n observed={v[3:].decode() for v in raw.split(b\"\\0\") if v}\n required={x[\"path\"] for x in spec[\"production\"]}|{\"qualification/hnmf-reference/Cargo.lock\"}\n assert required<=observed and observed<=required|{\".audit_tmp/f52-gate-v2/nextest.toml\",\"MODULE.bazel.lock\"},observed\n for row in spec[\"context_pins\"]:check(repo/row[\"path\"],row)\n check(repo/\".audit_tmp/f52-gate-v2/nextest.toml\",spec[\"config\"])\n check(module,expected_module)\n return [pin(repo/x[\"path\"]) for x in spec[\"production\"]]\ndef module_copy(name):\n source_pin=pin(module);data=module.read_bytes()\n assert len(data)==source_pin[\"bytes\"] and hashlib.sha256(data).hexdigest()==source_pin[\"sha256\"]\n assert pin(module)==source_pin\n destination=out/name\n with destination.open(\"xb\") as f:f.write(data)\n check(destination,source_pin)\n return {\"source\":source_pin,\"saved\":pin(destination)}\ndef module_change():\n before_path=out/\"MODULE.before.bazel.lock\"\n check(before_path,spec[\"module_before\"])\n after=module_copy(\"MODULE.after.bazel.lock\")\n old=before_path.read_bytes();new=(out/\"MODULE.after.bazel.lock\").read_bytes()\n lines=difflib.unified_diff(old.decode(\"utf-8\").splitlines(keepends=True),new.decode(\"utf-8\").splitlines(keepends=True),fromfile=\"a/MODULE.bazel.lock\",tofile=\"b/MODULE.bazel.lock\")\n delta=\"\".join(line if line.endswith(\"\\n\") else line+\"\\n\\\\ No newline at end of file\\n\" for line in lines)\n delta_path=out/\"MODULE.bazel.lock.diff\"\n with delta_path.open(\"xb\") as f:f.write(delta.encode(\"utf-8\"))\n return {\"before\":pin(before_path),\"after\":after[\"saved\"],\"source_after\":after[\"source\"],\"diff\":pin(delta_path),\"changed\":old!=new}\ncheck(pathlib.Path(spec[\"stage\"][\"path\"]),spec[\"stage\"])\ncheck(pathlib.Path(spec[\"stage_terminal\"][\"path\"]),spec[\"stage_terminal\"])\nterminal=json.loads(pathlib.Path(spec[\"stage_terminal\"][\"path\"]).read_text())\nassert terminal[\"job_id\"]==\"1a29900c748-d253-3f4a\" and terminal[\"exit_code\"]==0 and not terminal[\"cancelled\"] and not terminal[\"timed_out\"] and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nstage=json.loads(pathlib.Path(spec[\"stage\"][\"path\"]).read_text())\nassert stage[\"normal\"] is True and stage[\"origin_27_paths_unchanged\"] is True\ncheck(pathlib.Path(spec[\"prior_gate\"][\"path\"]),spec[\"prior_gate\"])\nprior=json.loads(pathlib.Path(spec[\"prior_gate\"][\"path\"]).read_text())\nassert prior[\"normal\"] is False and prior[\"exit_code\"]==1 and prior[\"base\"]==spec[\"base\"]\nassert [(r[\"id\"],r[\"exit_code\"]) for r in prior[\"records\"]]==[(\"fmt\",0),(\"check\",101)]\nassert prior[\"reference_tests_expected\"]==19 and prior[\"project_deadline_retry_selection_unchanged\"] is True\nrepair=spec[\"lock_repair\"]\ncheck(pathlib.Path(repair[\"result\"][\"path\"]),repair[\"result\"])\nrepaired=json.loads(pathlib.Path(repair[\"result\"][\"path\"]).read_text())\nrepair_exit=embedded(repair[\"terminal\"]);repair_witness=embedded(repair[\"witness\"])\nassert repair_exit[\"job_id\"]==repair[\"job_id\"] and repair_exit[\"launch_nonce\"]==repair[\"launch_nonce\"]\nassert repair_exit[\"exit_code\"]==0 and not repair_exit[\"cancelled\"] and not repair_exit[\"timed_out\"]\nassert repair_exit[\"output_complete\"] and repair_exit[\"output_durable\"] and repair_exit[\"terminal_publication_protocol\"]==1\nassert repair_witness=={\"exit_sha256\":repair[\"terminal\"][\"sha256\"],\"job_id\":repair[\"job_id\"],\"launch_nonce\":repair[\"launch_nonce\"],\"terminal_publication_protocol\":1}\nassert repaired[\"normal\"] is True and repaired[\"exit_code\"]==0 and repaired[\"project_tests_executed\"]==0\nassert repaired[\"old_packages\"]==24 and repaired[\"new_packages\"]==45 and repaired[\"existing_identities_retained\"] is True\nassert repaired[\"removed_identities\"]==[] and len(repaired[\"added_identities\"])==21\nassert repaired[\"module_before\"]==repaired[\"module_after\"]==spec[\"module_before\"]\nlock_pin=next(row for row in spec[\"context_pins\"] if row[\"path\"]==\"qualification/hnmf-reference/Cargo.lock\")\nassert repaired[\"new_lock\"]=={\"path\":str(repo/lock_pin[\"path\"]),\"bytes\":lock_pin[\"bytes\"],\"sha256\":lock_pin[\"sha256\"]}\nbefore=state(module_current)\nassert before==prior[\"postimages\"]==prior[\"records\"][0][\"postimages\"]==prior[\"records\"][1][\"postimages\"]\nfor row in spec[\"production\"]:check(repo/row[\"path\"],row)\nassert [c[\"id\"] for c in spec[\"commands\"]]==[\"bazel_lock_update\",\"check\",\"fix\",\"clippy\",\"full_reference_tests\",\"registry_self_test\",\"registry_verify\"]\nassert spec[\"commands\"][0][\"argv\"]==[\"/home/qian-qi/.cargo/bin/just\",\"bazel-lock-update\"]\nout.mkdir(exist_ok=False)\n(out/\"INPUT.json\").write_text(json.dumps(spec,sort_keys=True),encoding=\"utf-8\")\ntry:\n module_copy(\"MODULE.before.bazel.lock\")\n check(out/\"MODULE.before.bazel.lock\",spec[\"module_before\"])\n for command in spec[\"commands\"]:\n  name=command[\"id\"];argv=command[\"argv\"]\n  assert argv[0] in (\"/home/qian-qi/.cargo/bin/just\",\"/home/qian-qi/.cargo/bin/cargo\",\"/usr/bin/python3\")\n  print(json.dumps({\"starting\":name,\"argv\":argv}),flush=True)\n  so=out/(name+\".stdout.log\");se=out/(name+\".stderr.log\")\n  t=time.monotonic()\n  if name==\"bazel_lock_update\":module_started=True\n  with so.open(\"xb\") as a,se.open(\"xb\") as b:\n   proc=subprocess.run(argv,cwd=repo,env=env,stdin=subprocess.DEVNULL,stdout=a,stderr=b,timeout=max(1,1170-(time.monotonic()-started)))\n  rec={\"id\":name,\"argv\":argv,\"exit_code\":proc.returncode,\"wall_seconds\":time.monotonic()-t,\"stdout\":pin(so),\"stderr\":pin(se),\"postimages\":None,\"module\":None}\n  records.append(rec)\n  if name==\"bazel_lock_update\":\n   module_history=module_change();module_current=module_history[\"source_after\"]\n  after=state(module_current)\n  rec.update(postimages=after,module=pin(module))\n  (out/(name+\".RECEIPT.json\")).write_text(json.dumps(rec,sort_keys=True),encoding=\"utf-8\")\n  if name!=\"fix\":assert after==before,\"unexpected source change by \"+name\n  before=after\n  print(json.dumps({\"completed\":name,\"exit_code\":proc.returncode,\"postimages\":after}),flush=True)\n  if proc.returncode:\n   with se.open(\"rb\") as f:f.seek(max(0,se.stat().st_size-8192));tail=f.read(8192).decode(\"utf-8\",\"replace\")\n   print(json.dumps({\"failed\":name,\"stderr_tail\":tail}),flush=True)\n   raise RuntimeError(\"original command failed: \"+name+\" exit \"+str(proc.returncode))\n normal=True\nexcept Exception as exc:\n error={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\nfinally:\n try:\n  if module_started and module_history is None:\n   module_history=module_change();module_current=module_history[\"source_after\"]\n  post=state(module_current)\n except Exception as exc:\n  normal=False;final_error={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\n result={\"schema\":\"f52-original-reference-gates-v2\",\"normal\":normal,\"exit_code\":0 if normal else 1,\"records\":records,\"postimages\":post,\"base\":spec[\"base\"],\"error\":error,\"final_validation_error\":final_error,\"module_history\":module_history,\"standalone_lock\":repaired[\"new_lock\"],\"prior_gate\":spec[\"prior_gate\"],\"lock_repair_result\":repair[\"result\"],\"wall_seconds\":time.monotonic()-started,\"production_authority\":False,\"thetaF\":None,\"project_deadline_retry_selection_unchanged\":True,\"reference_tests_expected\":19}\n (out/\"RESULT.json\").write_text(json.dumps(result,sort_keys=True),encoding=\"utf-8\")\n print(json.dumps({\"normal\":normal,\"commands_completed\":len(records),\"result_path\":str(out/\"RESULT.json\"),\"error\":error,\"final_validation_error\":final_error}),flush=True)\nraise SystemExit(result[\"exit_code\"])\n"
+-    "import os,sys,json,pathlib,hashlib,stat,subprocess,time,traceback\nos.umask(0o077)\nspec=json.loads(sys.stdin.read(131073))\ntask=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1\")\nrepo=task/\"repo\";out=task/\"gate_v1\"\nenv=dict(os.environ,GIT_NO_LAZY_FETCH=\"1\",GIT_OPTIONAL_LOCKS=\"0\")\nassert env.get(\"CARGO_TARGET_DIR\")==str(task/\"target_v1\")\nstarted=time.monotonic();records=[];normal=False;error=None\ndef pin(p):\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1,str(p)\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   h.update(b)\n t=p.lstat()\n assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n return {\"path\":str(p),\"bytes\":s.st_size,\"sha256\":h.hexdigest()}\ndef check(p,row):\n x=pin(p)\n assert (x[\"bytes\"],x[\"sha256\"])==(row[\"bytes\"],row[\"sha256\"]),str(p)\ndef git(*args):\n r=subprocess.run([\"/usr/bin/git\",\"-C\",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\n assert r.returncode==0,r.stderr.decode(\"utf-8\",\"replace\")[-4096:]\n return r.stdout\ndef state():\n assert git(\"rev-parse\",\"HEAD\").strip().decode()==spec[\"base\"]\n raw=git(\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\")\n observed={v[3:].decode() for v in raw.split(b\"\\0\") if v}\n required={x[\"path\"] for x in spec[\"production\"]}\n assert required<=observed and observed<=required|{\".audit_tmp/f52-gate-v2/nextest.toml\"},observed\n for row in spec[\"context_pins\"]:check(repo/row[\"path\"],row)\n check(repo/\".audit_tmp/f52-gate-v2/nextest.toml\",spec[\"config\"])\n return [pin(repo/x[\"path\"]) for x in spec[\"production\"]]\ncheck(pathlib.Path(spec[\"stage\"][\"path\"]),spec[\"stage\"])\ncheck(pathlib.Path(spec[\"stage_terminal\"][\"path\"]),spec[\"stage_terminal\"])\nterminal=json.loads(pathlib.Path(spec[\"stage_terminal\"][\"path\"]).read_text())\nassert terminal[\"job_id\"]==\"1a29900c748-d253-3f4a\" and terminal[\"exit_code\"]==0 and not terminal[\"cancelled\"] and not terminal[\"timed_out\"] and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nstage=json.loads(pathlib.Path(spec[\"stage\"][\"path\"]).read_text())\nassert stage[\"normal\"] is True and stage[\"origin_27_paths_unchanged\"] is True\nbefore=state()\nfor row in spec[\"production\"]:check(repo/row[\"path\"],row)\nout.mkdir(exist_ok=False)\n(out/\"INPUT.json\").write_text(json.dumps(spec,sort_keys=True),encoding=\"utf-8\")\ntry:\n for command in spec[\"commands\"]:\n  name=command[\"id\"];argv=command[\"argv\"]\n  assert name in (\"fmt\",\"check\",\"fix\",\"clippy\",\"full_reference_tests\",\"registry_self_test\",\"registry_verify\")\n  assert argv[0] in (\"/home/qian-qi/.cargo/bin/just\",\"/home/qian-qi/.cargo/bin/cargo\",\"/usr/bin/python3\")\n  print(json.dumps({\"starting\":name,\"argv\":argv}),flush=True)\n  so=out/(name+\".stdout.log\");se=out/(name+\".stderr.log\")\n  t=time.monotonic()\n  with so.open(\"xb\") as a,se.open(\"xb\") as b:\n   proc=subprocess.run(argv,cwd=repo,env=env,stdin=subprocess.DEVNULL,stdout=a,stderr=b,timeout=max(1,1170-(time.monotonic()-started)))\n  after=state()\n  rec={\"id\":name,\"argv\":argv,\"exit_code\":proc.returncode,\"wall_seconds\":time.monotonic()-t,\"stdout\":pin(so),\"stderr\":pin(se),\"postimages\":after}\n  records.append(rec)\n  (out/(name+\".RECEIPT.json\")).write_text(json.dumps(rec,sort_keys=True),encoding=\"utf-8\")\n  if name not in (\"fmt\",\"fix\"):assert after==before,\"unexpected source change by \"+name\n  before=after\n  print(json.dumps({\"completed\":name,\"exit_code\":proc.returncode,\"postimages\":after}),flush=True)\n  if proc.returncode:\n   with se.open(\"rb\") as f:f.seek(max(0,se.stat().st_size-8192));tail=f.read(8192).decode(\"utf-8\",\"replace\")\n   print(json.dumps({\"failed\":name,\"stderr_tail\":tail}),flush=True)\n   raise RuntimeError(\"original command failed: \"+name+\" exit \"+str(proc.returncode))\n normal=True\nexcept Exception as exc:\n error={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\nfinally:\n post=state()\n result={\"schema\":\"f52-original-reference-gates-v1\",\"normal\":normal,\"exit_code\":0 if normal else 1,\"records\":records,\"postimages\":post,\"base\":spec[\"base\"],\"error\":error,\"wall_seconds\":time.monotonic()-started,\"production_authority\":False,\"thetaF\":None,\"project_deadline_retry_selection_unchanged\":True,\"reference_tests_expected\":19}\n (out/\"RESULT.json\").write_text(json.dumps(result,sort_keys=True),encoding=\"utf-8\")\n print(json.dumps({\"normal\":normal,\"commands_completed\":len(records),\"result_path\":str(out/\"RESULT.json\"),\"error\":error}),flush=True)\nraise SystemExit(result[\"exit_code\"])\n"
+   ],
++  "stdin": "{\"schema\":\"f52-original-reference-gates-input-v2\",\"base\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"production\":[{\"path\":\"qualification/hnmf-reference/src/lib.rs\",\"bytes\":74841,\"sha256\":\"8856899b1f71506fc545e056ec4f2feb41cacec41511deeb6d011ebf94139de2\",\"git_blob\":\"2bdf71bd9c431ed5f66960319b25d5018bc07ee1\"},{\"path\":\"qualification/hnmf-reference/src/generation_delta_tests.rs\",\"bytes\":13562,\"sha256\":\"7f64e2b0900e2c87c36b6f8a5cf53a3e051773db6483c4a18774f3617d34f46f\",\"git_blob\":\"c7113f7bc431b1e1b51e5dfad6a4dd6d920a98c2\"}],\"context_pins\":[{\"path\":\"AGENTS.md\",\"bytes\":22519,\"sha256\":\"c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480\",\"git_blob\":\"faa57cc0db48123e1011f1eb47692cd3bbbcfc3a\"},{\"path\":\"justfile\",\"bytes\":7838,\"sha256\":\"74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124\",\"git_blob\":\"a215a76cf407ace9715bca39c20497014e7dd4dc\"},{\"path\":\"qualification/hnmf-reference/Cargo.toml\",\"bytes\":303,\"sha256\":\"c9765679d9f2a30e27443013bbf49366dc49f4938473b9ac955e8932a43cc5bc\",\"git_blob\":\"c7154a0846379d29c5ddcd4d2818bc51475e693f\"},{\"path\":\"qualification/hnmf-reference/Cargo.lock\",\"bytes\":10023,\"sha256\":\"1512b6a2438dedba8385f0a4a940ef04c8176b500bbcf588a1618a944c20204a\",\"git_blob\":\"06c8b7eee1c0115573b1d1901dc9fbde0893b2a4\"},{\"path\":\"qualification/hnmf-contract-reference/Cargo.toml\",\"bytes\":312,\"sha256\":\"d2caf3324f2eb0faa22c16dcb4b5de9bb8e41d3a2df936ff5305f18cf439cda3\",\"git_blob\":\"6c907ba9e975e1caa184d446bb620435b1856f64\"},{\"path\":\"codex-rs/.config/nextest.toml\",\"bytes\":5681,\"sha256\":\"e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1\",\"git_blob\":\"b4d157a15341bce7a32d6a1eb7003787d3ede138\"},{\"path\":\"scripts/run-nextest.py\",\"bytes\":10206,\"sha256\":\"45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127\",\"git_blob\":\"1ed63abe84267b320cbfb0123a70aac5507f4595\"},{\"path\":\"scripts/format.py\",\"bytes\":18117,\"sha256\":\"40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5\",\"git_blob\":\"4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb\"},{\"path\":\"qualification/hnmf-reference/README.md\",\"bytes\":1074,\"sha256\":\"cb85a1d4c8a3b45f81f84f45b2cd99b35db86095cf464b6a1302a66232359459\",\"git_blob\":\"f0097b74a7fae84d65603a121134cf3a742c02a4\"},{\"path\":\".github/workflows/hnmf-qualification.yml\",\"bytes\":4522,\"sha256\":\"9fb0efb9240a242323e5a06259d82b2464e4f47698480df3b0ea373354979dbd\",\"git_blob\":\"178e47acc1f35b21bda334345f71e95e784481d3\"},{\"path\":\"scripts/hepta-hnmf.py\",\"bytes\":22448,\"sha256\":\"e3788e6525eb08b8fc9e8dca39597d5f9cee12d54dde0924956cfda3ff6fee79\",\"git_blob\":\"705dd54756cb18bb45a7cee39ee6a8d28106cb24\"},{\"path\":\".gitignore\",\"bytes\":931,\"sha256\":\"cb7ad0c00bee003f77837a731bdea2539c999bce2333a1fda584f1860e3f5740\",\"git_blob\":\"dbcd8633154a13966c231033a6c07ad8be169c73\"},{\"path\":\"scripts/just-shell.py\",\"bytes\":2030,\"sha256\":\"444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9\",\"git_blob\":\"bb2db6ebc4312a301ee39d2793fde16289d046d8\"}],\"config\":{\"bytes\":2611,\"sha256\":\"6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372\",\"git_blob\":\"114e7fc2df83e6c48ce98f3759cd25c2b649cc88\"},\"stage\":{\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/ROOT_STAGE.json\",\"bytes\":937,\"sha256\":\"94d95c9e5ff86116a51b9d89e8cb2b21c08e197bd7c6667728c53870a79414b9\",\"git_blob\":\"80acd24efbabcc99f2ac3fd16710f78a97b3d64c\"},\"stage_terminal\":{\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29900c748-d253-3f4a/exit.json\",\"bytes\":498,\"sha256\":\"18503fe2e7d2be3fe909093afc88eeb8ee87e3cb7bd7321f82c19f649c886290\",\"git_blob\":\"cf527b1dab799d54115e5c1b8b5c7f433f3e6e18\"},\"commands\":[{\"id\":\"bazel_lock_update\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"bazel-lock-update\"]},{\"id\":\"check\",\"argv\":[\"/home/qian-qi/.cargo/bin/cargo\",\"check\",\"--manifest-path\",\"qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\"]},{\"id\":\"fix\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"fix\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\",\"--\",\"-D\",\"clippy::correctness\",\"-D\",\"clippy::await_holding_lock\",\"-D\",\"clippy::await_holding_invalid_type\",\"-A\",\"clippy::if_same_then_else\",\"-A\",\"clippy::field_reassign_with_default\",\"-A\",\"clippy::assertions_on_constants\"]},{\"id\":\"clippy\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"clippy\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\",\"--\",\"-D\",\"clippy::correctness\",\"-D\",\"clippy::await_holding_lock\",\"-D\",\"clippy::await_holding_invalid_type\",\"-A\",\"clippy::if_same_then_else\",\"-A\",\"clippy::field_reassign_with_default\",\"-A\",\"clippy::assertions_on_constants\"]},{\"id\":\"full_reference_tests\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--config-file\",\"../.audit_tmp/f52-gate-v2/nextest.toml\",\"--locked\",\"--test-threads=4\"]},{\"id\":\"registry_self_test\",\"argv\":[\"/usr/bin/python3\",\"scripts/hepta-hnmf.py\",\"self-test\"]},{\"id\":\"registry_verify\",\"argv\":[\"/usr/bin/python3\",\"scripts/hepta-hnmf.py\",\"verify\"]}],\"author_delivery\":\"6fca2c15d053870a8f801ea3500b78a315f3c51e\",\"peer_delivery\":\"96bc09e23a9c1cc16100994f72b972000b704848\",\"standalone_projection_delivery\":\"71750d241526997c5f61df875667a66674d2cb79\",\"prior_gate\":{\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/gate_v1/RESULT.json\",\"bytes\":3097,\"sha256\":\"4983f9905e9bc574393838ac1d56df0080e3bd2d8108dd5976184a37fa914c08\",\"git_blob\":\"3b746f0a2717826f94f83be6777b5327ffeefb17\"},\"module_before\":{\"bytes\":1750757,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo/MODULE.bazel.lock\",\"sha256\":\"0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29\"},\"lock_repair\":{\"job_id\":\"1a2990bbfa3-d253-402e\",\"launch_nonce\":\"8a76360e27e0d3dfa1af23bd235ac662\",\"result\":{\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/lock_repair_v1/RESULT.json\",\"bytes\":4856,\"sha256\":\"89e7c14d73d5208ff486fad0052cbf5b057409f182ffeb5ed853f9b074d1b574\",\"git_blob\":\"e3436f9cdeaf8303c8ba2f24672b0cdd952e98d5\"},\"terminal\":{\"bytes\":500,\"sha256\":\"9dd4d02cc6834f7c5976d7580cc81f00a951372f739f42987cd5abfe83c52c85\",\"git_blob\":\"5558e436b23f77aa6da9c8e8e7726d421c7008c5\",\"raw_text\":\"{\\\"at_unix_ms\\\": 1797864021754, \\\"cancelled\\\": false, \\\"exit_code\\\": 0, \\\"job_id\\\": \\\"1a2990bbfa3-d253-402e\\\", \\\"launch_nonce\\\": \\\"8a76360e27e0d3dfa1af23bd235ac662\\\", \\\"log_bytes\\\": {\\\"stderr\\\": {\\\"seen\\\": 0, \\\"stored\\\": 0}, \\\"stdout\\\": {\\\"seen\\\": 4857, \\\"stored\\\": 4857}}, \\\"log_errors\\\": {\\\"stderr\\\": null, \\\"stdout\\\": null}, \\\"log_synced\\\": {\\\"stderr\\\": true, \\\"stdout\\\": true}, \\\"log_truncated\\\": {\\\"stderr\\\": false, \\\"stdout\\\": false}, \\\"output_complete\\\": true, \\\"output_durable\\\": true, \\\"terminal_publication_protocol\\\": 1, \\\"timed_out\\\": false}\\n\"},\"witness\":{\"bytes\":207,\"sha256\":\"6deb5440bb86389fef26503507a4678fcd27baf5434915666cd9eb60e8f7debf\",\"git_blob\":\"3d2650692b296f2bef22e8a426816d4409ad8772\",\"raw_text\":\"{\\\"exit_sha256\\\": \\\"9dd4d02cc6834f7c5976d7580cc81f00a951372f739f42987cd5abfe83c52c85\\\", \\\"job_id\\\": \\\"1a2990bbfa3-d253-402e\\\", \\\"launch_nonce\\\": \\\"8a76360e27e0d3dfa1af23bd235ac662\\\", \\\"terminal_publication_protocol\\\": 1}\\n\"}},\"continuation\":{\"previous_gate_normal\":false,\"previous_fmt_exit_code\":0,\"previous_locked_check_exit_code\":101,\"previous_tests_executed\":0,\"output_directory\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/gate_v2\",\"lock_refresh_delivery\":\"835325dabefff64a0e1ff3f5fb8f3f36facc1d6c\",\"module_update\":\"Run original just bazel-lock-update; retain full before/after/diff, including unchanged bytes. Later steps bind the observed new MODULE.bazel.lock. No other new mutation permission.\",\"author_execution_count\":0,\"root_only_dispatch\":true}}",
+-  "stdin": "{\"schema\":\"f52-original-reference-gates-input-v1\",\"base\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"production\":[{\"path\":\"qualification/hnmf-reference/src/lib.rs\",\"bytes\":74051,\"sha256\":\"acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984\",\"git_blob\":\"bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52\"},{\"path\":\"qualification/hnmf-reference/src/generation_delta_tests.rs\",\"bytes\":13429,\"sha256\":\"2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb\",\"git_blob\":\"0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0\"}],\"context_pins\":[{\"path\":\"AGENTS.md\",\"bytes\":22519,\"sha256\":\"c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480\",\"git_blob\":\"faa57cc0db48123e1011f1eb47692cd3bbbcfc3a\"},{\"path\":\"justfile\",\"bytes\":7838,\"sha256\":\"74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124\",\"git_blob\":\"a215a76cf407ace9715bca39c20497014e7dd4dc\"},{\"path\":\"qualification/hnmf-reference/Cargo.toml\",\"bytes\":303,\"sha256\":\"c9765679d9f2a30e27443013bbf49366dc49f4938473b9ac955e8932a43cc5bc\",\"git_blob\":\"c7154a0846379d29c5ddcd4d2818bc51475e693f\"},{\"path\":\"qualification/hnmf-reference/Cargo.lock\",\"bytes\":5117,\"sha256\":\"8557470dd0e1e6c68b52ce54835b754beca16e00a2f0b20098e48c06530422ac\",\"git_blob\":\"0bca7785bf1abdbf3f9011f8d7ab411a6119ee64\"},{\"path\":\"qualification/hnmf-contract-reference/Cargo.toml\",\"bytes\":312,\"sha256\":\"d2caf3324f2eb0faa22c16dcb4b5de9bb8e41d3a2df936ff5305f18cf439cda3\",\"git_blob\":\"6c907ba9e975e1caa184d446bb620435b1856f64\"},{\"path\":\"codex-rs/.config/nextest.toml\",\"bytes\":5681,\"sha256\":\"e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1\",\"git_blob\":\"b4d157a15341bce7a32d6a1eb7003787d3ede138\"},{\"path\":\"scripts/run-nextest.py\",\"bytes\":10206,\"sha256\":\"45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127\",\"git_blob\":\"1ed63abe84267b320cbfb0123a70aac5507f4595\"},{\"path\":\"scripts/format.py\",\"bytes\":18117,\"sha256\":\"40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5\",\"git_blob\":\"4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb\"},{\"path\":\"qualification/hnmf-reference/README.md\",\"bytes\":1074,\"sha256\":\"cb85a1d4c8a3b45f81f84f45b2cd99b35db86095cf464b6a1302a66232359459\",\"git_blob\":\"f0097b74a7fae84d65603a121134cf3a742c02a4\"},{\"path\":\".github/workflows/hnmf-qualification.yml\",\"bytes\":4522,\"sha256\":\"9fb0efb9240a242323e5a06259d82b2464e4f47698480df3b0ea373354979dbd\",\"git_blob\":\"178e47acc1f35b21bda334345f71e95e784481d3\"},{\"path\":\"scripts/hepta-hnmf.py\",\"bytes\":22448,\"sha256\":\"e3788e6525eb08b8fc9e8dca39597d5f9cee12d54dde0924956cfda3ff6fee79\",\"git_blob\":\"705dd54756cb18bb45a7cee39ee6a8d28106cb24\"},{\"path\":\".gitignore\",\"bytes\":931,\"sha256\":\"cb7ad0c00bee003f77837a731bdea2539c999bce2333a1fda584f1860e3f5740\",\"git_blob\":\"dbcd8633154a13966c231033a6c07ad8be169c73\"},{\"path\":\"scripts/just-shell.py\",\"bytes\":2030,\"sha256\":\"444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9\",\"git_blob\":\"bb2db6ebc4312a301ee39d2793fde16289d046d8\"}],\"config\":{\"bytes\":2611,\"sha256\":\"6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372\",\"git_blob\":\"114e7fc2df83e6c48ce98f3759cd25c2b649cc88\"},\"stage\":{\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/ROOT_STAGE.json\",\"bytes\":937,\"sha256\":\"94d95c9e5ff86116a51b9d89e8cb2b21c08e197bd7c6667728c53870a79414b9\",\"git_blob\":\"80acd24efbabcc99f2ac3fd16710f78a97b3d64c\"},\"stage_terminal\":{\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29900c748-d253-3f4a/exit.json\",\"bytes\":498,\"sha256\":\"18503fe2e7d2be3fe909093afc88eeb8ee87e3cb7bd7321f82c19f649c886290\",\"git_blob\":\"cf527b1dab799d54115e5c1b8b5c7f433f3e6e18\"},\"commands\":[{\"id\":\"fmt\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"fmt\"]},{\"id\":\"check\",\"argv\":[\"/home/qian-qi/.cargo/bin/cargo\",\"check\",\"--manifest-path\",\"qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\"]},{\"id\":\"fix\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"fix\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\",\"--\",\"-D\",\"clippy::correctness\",\"-D\",\"clippy::await_holding_lock\",\"-D\",\"clippy::await_holding_invalid_type\",\"-A\",\"clippy::if_same_then_else\",\"-A\",\"clippy::field_reassign_with_default\",\"-A\",\"clippy::assertions_on_constants\"]},{\"id\":\"clippy\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"clippy\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--all-targets\",\"--locked\",\"--\",\"-D\",\"clippy::correctness\",\"-D\",\"clippy::await_holding_lock\",\"-D\",\"clippy::await_holding_invalid_type\",\"-A\",\"clippy::if_same_then_else\",\"-A\",\"clippy::field_reassign_with_default\",\"-A\",\"clippy::assertions_on_constants\"]},{\"id\":\"full_reference_tests\",\"argv\":[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"--manifest-path\",\"../qualification/hnmf-reference/Cargo.toml\",\"--config-file\",\"../.audit_tmp/f52-gate-v2/nextest.toml\",\"--locked\",\"--test-threads=4\"]},{\"id\":\"registry_self_test\",\"argv\":[\"/usr/bin/python3\",\"scripts/hepta-hnmf.py\",\"self-test\"]},{\"id\":\"registry_verify\",\"argv\":[\"/usr/bin/python3\",\"scripts/hepta-hnmf.py\",\"verify\"]}],\"author_delivery\":\"6fca2c15d053870a8f801ea3500b78a315f3c51e\",\"peer_delivery\":\"96bc09e23a9c1cc16100994f72b972000b704848\",\"standalone_projection_delivery\":\"71750d241526997c5f61df875667a66674d2cb79\"}",
+   "env": {
+     "CARGO_BUILD_JOBS": "4",
+     "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/target_v1",
+@@ -18,5 +18,5 @@
+   "memory_max_bytes": 4294967296,
+   "nice": 15,
+   "timeout_seconds": 1200,
++  "idempotency_key": "hepta-ndu-f52-original-reference-gates-v2"
+-  "idempotency_key": "hepta-ndu-f52-original-reference-gates-v1"
+ }

@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-b54-observation-resolution-v1",
+  "observations": [
+    {
+      "id": "P54-01",
+      "path": "qualification/memory-cell-v6/auditors/verify_structure.py",
+      "lines": [
+        38,
+        58
+      ],
+      "status": "unresolved_source_contract_question_not_a_confirmed_finding",
+      "question": "source_frontier records tombstones when latest source revoked and never clears on a later write. Need original maintenance producer/valid ledger ordering to decide whether later same-key writes are legal in this frozen experiment; do not claim actual incorrect result or execute a reproducer."
+    },
+    {
+      "id": "P54-01-resolution",
+      "resolves": "P54-01",
+      "status": "resolved_intended_producer_contract_no_fix",
+      "evidence": [
+        {
+          "path": "qualification/memory-cell-v6/v6/learning.py",
+          "git_blob": "9c2c0457a618cb16f935f8d7d640eae136f9f901",
+          "ranges": [
+            [
+              30,
+              62
+            ],
+            [
+              64,
+              105
+            ]
+          ],
+          "new_unique_credit": 0
+        },
+        {
+          "path": "qualification/memory-cell-v6/tests/test_cells.py",
+          "git_blob": "c94f7eea829479635be25800f79bf8445181d79e",
+          "ranges": [
+            [
+              33,
+              55
+            ]
+          ]
+        }
+      ],
+      "conclusion": "Writer refuses a new event for a tombstoned key; latest-source revocation permanently scopes out that key, while older-source revocation need not remove a newer correction. The auditor preserves the same source frontier. Existing-event idempotency does not resurrect the revoked key. No production change proposed; prior unresolved observation remains preserved."
+    },
+    {
+      "id": "O54-02",
+      "status": "confirmed_scope_limit_not_runtime_failure",
+      "path": "qualification/stem-cell-v1/native_v24_packed_head.rs",
+      "git_blob": "d49f1990eae300b968fc9ac23aeb1e0a8cb9822a",
+      "ranges": [
+        [
+          176,
+          190
+        ],
+        [
+          339,
+          353
+        ]
+      ],
+      "conclusion": "At all declared slots 64/256/1024/4096 with ACTIVE=32, selected_ids=i*slots/32 are even; physical_bank uses heads[slot%2], so active32 selects only original head 0. Full-bank numeric comparisons still cover both saved heads. Do not infer independent learned model diversity or active two-head coverage from allocated slot count.",
+      "execution": false
+    },
+    {
+      "id": "O54-03",
+      "status": "confirmed_scope_limit_not_runtime_failure",
+      "path": "qualification/stem-cell-v1/native_v25_stack_tile.rs",
+      "git_blob": "c92f79696b2f07dcb1c34ba8000383a28a555a02",
+      "ranges": [
+        [
+          176,
+          190
+        ],
+        [
+          340,
+          354
+        ]
+      ],
+      "conclusion": "Same even-slot active32 selection as V24; full-bank comparison covers both original parameter sets, active32 scope does not. Stack scratch=512 bytes is a structural bound only, not observed hardware bandwidth or product runtime integration.",
+      "execution": false
+    }
+  ],
+  "scope": "P54-01 is resolved by the original legal producer contract; O54-02/03 are precise scope limits, not observed runtime failures."
+}

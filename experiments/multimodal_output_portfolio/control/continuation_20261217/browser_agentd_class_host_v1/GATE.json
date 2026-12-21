@@ -1,0 +1,66 @@
+{
+  "schema": "f53-01-class-host-root-gate-plan-v1",
+  "status": "STATIC_NOT_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "dispatcher": "ROOT only",
+  "author_executes_gate": false,
+  "required_preconditions": [
+    "Read applicable AGENTS at the actual checkout; fixed-tree root AGENTS was read by T.",
+    "Verify both target preimages against TARGETS.json; apply the exact two-file patch in an isolated ROOT-owned checkout.",
+    "Use the actual existing Node/npm and repository tools; do not invent version or installation evidence."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd_relative": "codex-rs",
+      "basis": {
+        "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "rule": "Run just fmt in codex-rs after code changes anywhere in this repository."
+      },
+      "expected_result": "Observe actual exit and preserve all formatting postimages; no no-op claim is made."
+    },
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd_relative": "apps/hepta-browser",
+      "basis": {
+        "git_blob": "3831fef9e07c8263232f6e828be3af42051b64ee",
+        "script": "node --test"
+      },
+      "expected_result": "Run the original complete browser package test discovery, including all original tests and the two additions. Preserve actual complete stdout/stderr/exit and discovered test count."
+    }
+  ],
+  "test_options_changed": false,
+  "test_name_filter": null,
+  "skip_changes": false,
+  "timeout_changes": false,
+  "retry_changes": false,
+  "concurrency_changes": false,
+  "original_target_test_count": 3,
+  "new_target_test_count": 2,
+  "whole_package_test_count": "Unknown until the actual original gate reports it.",
+  "new_test_fixtures": {
+    "real_components": [
+      "BrowserProfileHost class facade and inherited runtime state machine",
+      "ParentFinalUseAuthority",
+      "AgentdBrowserChannel over paired PassThrough streams",
+      "MemoryBrowserOperationJournal"
+    ],
+    "controlled_component": "Literal asynchronous driver fixture; no actual browser, worker, process, network, or filesystem journal is launched by the two new cases."
+  },
+  "scope_limits": [
+    "No Rust source or dependencies are changed; this package does not add a speculative Cargo/Bazel/Clippy gate.",
+    "No claim is made about a real Servo process, browser sandbox, FileBrowserOperationJournal crash durability, late authority arrival, or other B53 findings.",
+    "Any failure remains a failure; do not adjust assertions or original settings solely to obtain a pass."
+  ],
+  "project_or_node_execution_by_author": 0,
+  "H_calls_by_author": 0,
+  "worktree_or_ref_mutation_by_author": 0
+}

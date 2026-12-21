@@ -1,0 +1,42 @@
+{
+  "schema": "f52-v2-format-binding-static-v1",
+  "normal": true,
+  "checks": 120,
+  "files": [
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "hunks": 1,
+      "source": {
+        "bytes": 74051,
+        "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+        "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+      },
+      "postimage": {
+        "bytes": 74841,
+        "sha256": "8856899b1f71506fc545e056ec4f2feb41cacec41511deeb6d011ebf94139de2",
+        "git_blob": "2bdf71bd9c431ed5f66960319b25d5018bc07ee1"
+      }
+    },
+    {
+      "path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "hunks": 7,
+      "source": {
+        "bytes": 13429,
+        "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+        "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0"
+      },
+      "postimage": {
+        "bytes": 13562,
+        "sha256": "7f64e2b0900e2c87c36b6f8a5cf53a3e051773db6483c4a18774f3617d34f46f",
+        "git_blob": "c7113f7bc431b1e1b51e5dfad6a4dd6d920a98c2"
+      }
+    }
+  ],
+  "lib_body_after_imports_byte_equal": true,
+  "complete_eight_hunks_read": true,
+  "test_count_static_expected": 19,
+  "old_test_execution_count_in_failure": 0,
+  "actual_fmt_exit0": true,
+  "actual_check_exit101": true,
+  "claim": "Formatting/import layout and trailing commas only by explicit full hunk review plus exact postimage reconstruction; not an AST equivalence proof or compile result."
+}

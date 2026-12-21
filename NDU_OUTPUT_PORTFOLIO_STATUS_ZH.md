@@ -1,12 +1,14 @@
 # NDU 多模态输出组合：研究、实现与实际验证状态
 
-## R11 当前结论与已实现边界
+## R12 当前结论与已实现边界
 
-**这条路线可以形成明确的动态控制问题与可执行研究系统，当前已建立四输出生成原型、递归 NDU、固定质量约束和真实 HIA 局部算子。完整全模态基础模型训练仍在推进。**
+**这条路线已有明确的动态控制定义、四输出生成原型、递归 NDU 和真实 HIA 局部算子；共同质量可行点与完整全模态基础模型训练仍是主要研究目标。**
 
-本轮最重要的新结果有三项。第一，18 个固定算例完成独立有理数参考、36 次 HIA VM 和 36 次真实 native 对照，72 个返回值全部一致。第二，第二轮失败恢复的真实输出树已经逐叶分解：主要视频损失来自 Hamilton 配额在一个 F32 舍入边界的换位，同时存在较小但真实的内容质量下降。第三，新增两个源码审阅批次，并在独立工作树中推进 HNMF 代际溢出与饱和更新量修复；原依赖锁缺项已经通过 Cargo 正常补齐，剩余原门禁待完成。
+本轮实际闭合两组功能修复：HNMF 代际溢出与饱和有效增量通过全部原七项门禁及 **19/19** reference 测试；浏览器服务的真实 class-host 接口修复通过原 fmt 与完整 npm test，**90/90** 通过、零跳过。两组最终源码及 HNMF Cargo.lock 随本提交落到正常项目路径，未部署生产服务。
 
-本提交以 R10 的 5ed606290565c142690d68aa89ddbf152820235d 为父版本。原实验、拒绝结果、异常与回归记录保留在历史及本轮对应目录中。根目录状态文档说明当前结论；各 DELIVERY 与实际 exit/RESULT 说明具体范围。静态候选包中的“尚未执行”保留其冻结时事实，后续实际记录不改写原包。
+全仓静态审计新增900路径已由ROOT完成原件、连续区间与集合验收，固定版本正式覆盖为 **2693/12636**，剩余9943。新 NDU 方法则已补齐固定 Hamilton cell 内的正确媒体导数、完整状态切线和半步经验预留量提议；组件完成独立静态复核，完整新求解器与协调器尚未作为科学实验运行。
+
+本轮父提交为 R11 `0d3aa26b4cdb6361d3c821245d6b07efb07eca76`。以下历史数值保留原实验口径，新的实际记录不改写冻结时的静态包。原接收点仍80/96，thetaF=null。
 
 ## 1. 原目标怎样落到可训练、可推理的系统
 
@@ -63,6 +65,18 @@ continuous_q 与 fine64_q 的视频内容项也为负，量级约 4e-9 至 6e-9�
 
 记录位于 roundcontext_r2_context2_content_and_cells_v2/、其 root_independent/，以及 roundcontext_r2_context2_tree_extraction_v1/。
 
+## 3.1 新提议：固定 cell 媒体导数与同基状态切线
+
+旧 legacy quality lift 使用 qH(anchor)+qC(theta)-qC(anchor)，其梯度包含连续路由贡献。在实际 Hamilton 配额固定的区域内，这部分贡献不会成为真实的路径概率收益。本轮新增 quality-only wrapper，只 detach 完整73叶的路径质量权重；媒体→反馈→flow→后续head仍连接。连续质量保留原张量，原 global NDU 接口不修改。需要重新计算48个质量VJP，不能沿用旧legacy梯度。
+
+将正F32 raw词写成 U_i=2^149 w_i、T=sum(U)、k_i=floor(11U_i/T)。固定原 winner 集W的精确条件为 floor 下侧11U_i-k_iT>=0，上侧(k_i+1)T-11U_i>=1，以及全部 winner/loser 对的11(U_i-U_j)-(k_i-k_j)T>=delta_ij；i>j时delta=1，否则0。实际端点仍须检查正词和原基础配额。固定全部节点counts可令legacy叶概率不变，故质量变化只剩旧概率下的媒体项M0。
+
+提议使用同一新基上的raw-policy切线K=J_w B。代码包含首head、完整反馈、canonical flow1/flow2和policy的参数项与输入项。严格行保留full-step原正gap的一半，弱行保持非负；这给出三个lambda的**仿射预测**符号闭包。真实F32端点仍要逐节点整数核验，半gap不自动给出机器端点保证。
+
+一个固定半步LP采用 (A/2)c+t>=b+Ehat、原signed b、完整cell行、L1<=1与原theta0球心。Ehat来自明确的旧点诊断，三条legacy/context2媒体斜率另计新收缩；未估计的21行保持unestimated。经验预留量不是未来统一误差界。仍只产生一个方向，完整评估原三个步长与96项硬质量并冷重建；模型flag不替代原科学门。
+
+完整证明、六份组件源码和有限工作菜单位于 `full_theta_routing_cell_reserve_components_v1/`；独立窄peer位于 `cell_reserve_critical_components_peer_v1/`。已核三关键组件与原799行joint/335行native接口，未宣称新JwB数值验证或完整child运行已通过。新child/coordinator执行仍待完成。
+
 ## 4. HIA：局部 NDU 算子已经真实运行
 
 F(u)=9u/8+u^3/64，CE=mean-variance/4。Core 接收 p,a,b in [0,65536]，返回 floor(65536*F^-1(CE))。原 3 blocks、284 operations 在当前 managed HIA 服务完成准入、直接生成、链接和执行；canonical JSON 与原 Core 值完全相同。
@@ -75,44 +89,47 @@ F(u)=9u/8+u^3/64，CE=mean-variance/4。Core 接收 p,a,b in [0,65536]，返回 
 
 这里闭合的是“固定域局部 inverse 的参考、VM、native 接线与返回值”组件。全树带符号 NDU、tensor/GPU、反向导数、原始 encoder 与完整训练还需各自实现和验证。完整代码、执行记录、原生 ELF/object 的 base64 完整字节位于 hia_local_cubic64_managed_v2/。原 manifest 124/125 计数准备失败保留，修订使用独立目录并完成原 18 例。
 
-## 5. HNMF 功能修复与正常门禁
+## 5. HNMF 与浏览器实际功能修复
 
-B52 确认两处普通功能问题：代际计数 successor 的裸加法在最大值溢出；饱和截断后 proposal 中记录的 delta 与实际新旧值差可能不一致。候选使用 checked_add 产生明确 ArithmeticOverflow；合法的 MAX-1 到 MAX 保留，MAX 快照仍可读但没有 successor。权重和阈值 proposal 记录实际 new_clamped-old，原 eligibility、权限和应用规则保留。
+HNMF 使用checked_add处理五处successor，保留合法MAX-1→MAX和可读取的MAX快照；权重/阈值proposal记录new_clamped-old。原eligibility、权限及快照不可变规则保持。补丁五项新测试与原十四项共同运行，实际19 passed、0 skipped。
 
-补丁附五个新测试，原十四个测试保持。独立源码审阅完成；ROOT 在单独 worktree 落盘，原有 27 项生命周期工作树改动没有混入。实际 fmt 正常，随后原 --locked check 因现有 lock 缺既有 manifest 的依赖而 exit101，尚未执行测试。
+正常离线Cargo维护保留原24个package身份，补21个既有manifest所需依赖；新standalone Cargo.lock为10023字节。随后Bazel同步、locked check、原fix/clippy、完整reference tests、registry self-test/verify七步全部exit0；MODULE.bazel.lock逐字不变，最终两源码也未被这些门禁改写。实际作业 `1a29926a734-d253-421f`。
 
-正常维护命令 cargo update --manifest-path qualification/hnmf-reference/Cargo.toml --workspace --offline 已实际 exit0。原 24 个 package 的版本、来源、checksum 身份全部保留，新增 21 个依赖，总计 45 个；没有删除 --locked 绕过检查。新 Cargo.lock 为 10023 字节，SHA256 1512b6a2438dedba8385f0a4a940ef04c8176b500bbcf588a1618a944c20204a。其余源文件与 MODULE.bazel.lock 保持。Bazel lock 同步和后续原 check/fix/clippy/19 tests/self-test/verify 继续待实际完成，本轮只发布候选及已观察证据。
+保留三个历史阻碍：初次locked check101、V2的30秒git-status预检超时、已知终态重试时Bazel127。后一项确认是控制器PATH遗漏已存在的~/.local/bin；V3只加入该已观察路径并绑定先前实际失败，未安装或替换Bazel，也未更改原测试选择、超时或retry。临时nextest只去掉standalone不存在包的override，原通用配置保持。
 
-nextest 临时配置只删除引用 standalone workspace 不存在包的十个 override 块，保留通用规则、timeout、retry、Junit 与四线程设置；没有改变生产配置。实际格式化八个 diff hunk 已完整核对：production 除 use 排列/展开外原字不变，测试仅布局与尾逗号变更。
+浏览器生产入口真实构造BrowserProfileHost类实例，旧service却要求Object.prototype普通对象。本轮仅改本地host准入为非空、非数组object，并保留原七个callable方法、wire plain record、ParentFinalUseAuthority及完整FinalUse。原三测试正文保持，新增真实host/channel/authority/memory-journal的正常生命周期与indeterminate→reconcile→close两例。原fmt及npm test实际exit0；90 passed、0 failed/skipped/cancelled/todo，两新例为ok6/7。实际作业 `1a2993af5de-d253-433b`。
 
-具体目录为 hnmf_reference_generation_delta_v1/、对应 peer、lock_consistency 与 generation_delta_actual_v1/。
+实际源码和日志分别位于HNMF原件目录及 `browser_agentd_class_host_v1/`、其ROOT实际门禁目录。这里只闭合这两项功能差错，不声称部署真实浏览器或其他F53发现已闭合。
 
-## 6. 原生依赖恢复和已发布 Rust 修复
+## 6. 原生依赖构建仍受外部取消与缓存消失阻碍
 
-R10 的 agent 首次提交 owner 五项生产文件已经发布，并完成原 bazel-lock-update、fmt、fix、clippy。state/goal/agent 的原生回归仍受依赖可执行文件可用性阻碍。
+R10的agent首次提交owner五项生产文件已发布，并完成原Bazel/fmt/fix/clippy。state/goal/agent的原生回归仍需要完整依赖工件。
 
-V4 私有构建 1a298ac45ac-d253-38da 已被原生终态确认为 cancelled、exit -15、未超时、输出完整。前五项 Cargo 完成，第六项已开始；没有完整 RESULT，不能按成功接纳。随后只读观察确认旧私有 target、RESULT 与 zsh 工件均不存在。取消和目录消失原因仍未知。后续 systemd unit 的 Result=success 不覆盖原进程取消终态。
+V4构建曾在五项完成、第六项开始后收到取消，exit -15且未超时；旧target随后消失。V6使用新独占target及原六项Cargo菜单、七工件、27源码针。其实际作业 `1a29912151a-d253-4094` 也于第一个CLI构建期间取消，exit -15、timed_out=false、完整终态已保存。任务目录内存在匹配nonce的cancel-request.json，但不含发起者或原因；不能据此归因给用户、其他代理或某个故障。
 
-V5 cache 恢复方案在执行前被实际路径观察推翻，保留为未执行历史。V6 改用新独占 target，完整六项 Cargo 菜单、七个工件、27 项源码针、V8 配对、模块锁与原资源预算保持；重读旧取消终态，若旧路径重现便保存并拒绝继续。V6 实际已启动 job 1a29912151a-d253-4094；本提交快照为 running。它正常完成后仍需原 scoped tests 与后续门禁。
+随后只读观察确认V6 target及CLI工件不存在，RESULT没有生成；两份Cargo日志仍在，未被当作完整构建通过。ROG与AI395硬件状态已读取，ROG有约40GiB可用内存，迁移或重建前仍需验证实际源码和工具链。没有把重复启动编译当作消除此阻碍。
 
-原 core/app 历史 5168 项实际运行中 5164 pass、1 fixture fail、3 timeout、另12 skip 保留；静态审阅或依赖编译不替代回归结果。
+原core/app历史5168项运行中5164 pass、1 fixture fail、3 timeout、另12 skip继续保留；静态审阅和部分依赖编译不替代这些回归。
 
-## 7. 全仓审阅覆盖和剩余工作
+## 7. 正式审计覆盖与剩余目标
 
-B52 新读 50 个源码、681650 字节、19255 行；B53 新读 50 个源码、409815 字节、12283 行。显示截断项均零覆盖，并取得完整替代段。候选累计 2643 个固定路径，固定总体 12636，剩余 9993；正式 ROOT 覆盖口径仍为 1793，DD25 对应口径 1795，未自动升级。另52个分类路径待处理。
+B37–B54新增900个固定源码路径已完成团队完整语义阅读与ROOT原件验收：11233543字节、298317行、2332个有效连续区间。40条不完整历史阅读保持零计数；旧1793路径逐一保持相同blob，新900无重复，正式并集2693。总目录12636，剩余9943。86个原始类别减项仍pending，精确逐类别剩余数未成立。
 
-本轮审阅源固定在 9b849ab60cb26677831b3fcac409317093e9585e。实际 main 观察为 6007681c4e37a4d99ea03890a670628737e0cb5f；旧版本源码审阅没有转记为当前 main 全量完成。
+正式覆盖固定提交 `9b849ab60cb26677831b3fcac409317093e9585e`。观察到main为 `6007681c4e37a4d99ea03890a670628737e0cb5f`，独立树比较确认17个修改文件和一个新增文件；增量完整验收另行进行，不直接转记成current main全量完成。B55新50份候选已到，尚未纳入本轮2693正式计数。
 
-B53 新功能缺口包括：BrowserProfileHost class 与 plain-object 校验形态不匹配；stop 错误时 driver 与 host 的 cleanup 责任不一致；client 在异步端口返回后才登记 in-flight。Host 已有 durable dispatch/UNKNOWN/reconcile，不能从 client 局部缺口推出整个 backend 会重复执行。这些问题仍待普通功能复现与修复。
+B54核实旧Q24 ridge路由、memory训练/发布/撤销、native bank与真实调用消费者，同时指出若干大slot测试的stride重复使用同一旧head，不能把名义slot数当独立技能规模。实际Rust状态更新和恢复存在，和当前共享827123参数模型的完整训练链仍须逐接口接通。
 
 | 目标 | 当前实质结果 | 下一闭合条件 |
 | --- | --- | --- |
-| 全局 NDU 动态组合 | 四份实际输出、受控修订、递归价值、条件过滤下降 | 固定96项共同可行 thetaF、同预算三目标训练与泛化 |
-| 方法可靠性 | 288行余量诊断、36坐标逐叶分解、F32 cell 条件定位 | 同一候选同时控制配额边界与真实内容误差 |
-| encoder 到输出 | 预编码输入、共享827123参数模型和真实decoder | 原始四模态encoder接入同一训练合同 |
-| HIA | 18例参考与72次VM/native一致 | 全树符号域、导数、tensor/设备端实现与实际收益 |
-| HNMF 修复 | 明确源码差分、五新测试、fmt与依赖锁修复实际通过 | Bazel/原剩余门禁通过再落生产源码 |
-| Rust 生命周期 | 多批源码与原fmt/clippy完成 | 新私有构建、scoped/core/app/workspace门禁 |
-| 全仓审计 | B52/B53百份源码与研究/生产接口映射 | 其余固定源码、正式覆盖复核、当前main差异 |
+| 全局NDU动态组合 | 四实际输出、受控修订、递归价值、条件下降 | 共同96约束thetaF、同预算三目标训练与泛化 |
+| 提议可靠性 | 288行诊断、36坐标分解、新fixed-cell媒体导数与同基切线 | 新单方向真实三点与冷验证 |
+| encoder到输出 | 预编码输入、共享827123参数模型与真实decoder | 原始四模态encoder接入同一训练合同 |
+| HIA | 18例参考和72次VM/native一致 | 全树符号域、导数、tensor/设备端及真实收益 |
+| HNMF修复 | 原七门全过、19/19测试，生产源码/lock发布 | 更大端到端系统集成独立评估 |
+| 浏览器class接口 | 最小修复、完整包90/90测试 | 剩余cleanup/in-flight问题与实际worker集成 |
+| Rust生命周期 | 多批源码和原fmt/clippy完成 | 构建取消/缓存丢失消除、原scoped/core/app门 |
+| 全仓审计 | 固定2693正式覆盖、900源完整区间验收 | 其余9943、分类86、main18文件增量 |
+
+
 
 计算优先级继续采用 HeptaRuntime Colab/Kaggle。原 Colab UNKNOWN、Kaggle HTTP_ERROR，以及云 profile 的4MiB单文件/8MiB输入不能承载本轮317MB梯度载荷的实际证据保留；当前原生 fallback 沿用已说明的资源边界。没有创建每小时续研任务。研究推进由推导、真实候选、失败定位和正常修复组成，尚未声明20小时已完成或所有 blocker 闭合。
