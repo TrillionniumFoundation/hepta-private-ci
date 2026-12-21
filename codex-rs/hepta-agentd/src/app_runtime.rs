@@ -210,21 +210,10 @@ pub(crate) fn app_server_runtime_options_for_agent(
 }
 
 #[cfg(test)]
-pub(crate) fn app_server_runtime_options_for_agent_test_profile(
-    identity: &AgentdIdentity,
-    state: Arc<AgentdState>,
-    cognitive_runtime: CognitiveRuntime,
-    production_cognitive_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
-    model_tools: AppServerModelToolProfile,
-) -> std::io::Result<AppServerRuntimeOptions> {
-    app_server_runtime_options_for_agent_with_profile(
-        identity,
-        state,
-        cognitive_runtime,
-        production_cognitive_mutation,
-        model_tools,
-    )
-}
+#[path = "app_runtime_test_support.rs"]
+mod test_support;
+#[cfg(test)]
+pub(crate) use test_support::app_server_runtime_options_for_agent_test_profile;
 
 fn app_server_runtime_options_for_agent_with_profile(
     identity: &AgentdIdentity,
