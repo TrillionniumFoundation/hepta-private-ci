@@ -1,0 +1,70 @@
+{
+  "schema": "actual-half-DAG-adjoint-fixed-menu.v1",
+  "status": "STATIC_PREPARATION",
+  "checkpoint_sha256": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+  "thetaF": false,
+  "laws": [
+    "continuous_q",
+    "fine64_q",
+    "legacy_hamilton16"
+  ],
+  "profiles": [
+    "mean",
+    "recursive_mean_variance",
+    "implicit_cubic_q8over9"
+  ],
+  "contexts": 8,
+  "physical_actor_nodes": 72,
+  "shared_actor_nodes": 64,
+  "child_public_classes": 56,
+  "terminal_nodes_per_case": 584,
+  "branch_nodes_per_case_including_mean_virtual_root": 65,
+  "edges_per_case": 648,
+  "total_nodes_per_case": 649,
+  "direct_global_core_evaluations": 9,
+  "global_bridge_evaluations": 9,
+  "explicit_local_value_calls": 585,
+  "continuous_actor_FD_directions": 960,
+  "FD_sides_per_direction": 2,
+  "context_FD_evaluations": 1920,
+  "total_local_calls_success": 17115,
+  "implicit_local_calls_maximum": 5705,
+  "binary64_bisection_per_implicit_call_maximum": 96,
+  "new_exact_Q80_inverse_searches": 0,
+  "finite_difference_step": [
+    "1",
+    "65536"
+  ],
+  "finite_difference_tolerance": [
+    "1",
+    "67108864"
+  ],
+  "exact_interval_comparison_relative_scale": [
+    "1",
+    "1099511627776"
+  ],
+  "derivative_report_grid_bits": 80,
+  "shared_actor_logit_scope": "formal normalized positive-weight/softmax coordinates only; not actual F32/tanh/shared-theta or Hamilton/fine derivative",
+  "no_new_theta": true,
+  "models": 0,
+  "VJP": 0,
+  "codec": 0,
+  "LP": 0,
+  "heldout": 0,
+  "old_restoration_replays": 0,
+  "profile_invariant": "implicit linear9/8 cubic1/64 alpha1/4; mean virtual root; fee only in Q32 terminal",
+  "implicit_local_calls_success": 5696,
+  "exact_original_certificate_local_rechecks": 648,
+  "saved_Q80_endpoint_polynomial_rechecks": 432,
+  "original_reference_local_boundary_instrumented": true,
+  "input_file_count": 13,
+  "exact_input_total_bytes": 2941946,
+  "counted_rational_products_cap": 2000000,
+  "other_fraction_scalar_operations": "fixed by source/menu and 8192-bit/time caps; not exhaustively included in the mul helper counter",
+  "directed_derivative_report_encoding": "[binary64.hex,lo*2^80 integer,hi*2^80 integer]",
+  "carrier_artifacts": [
+    "DAG_REPORTS.tar.gz",
+    "DAG_CARRIER.json"
+  ],
+  "private_task_request_id": "ndu-actual-half-dag-adjoint-colab-v1"
+}

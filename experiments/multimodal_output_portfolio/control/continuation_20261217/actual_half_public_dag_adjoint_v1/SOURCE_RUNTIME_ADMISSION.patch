@@ -1,0 +1,52 @@
+--- a/verify_actual_dag.py
++++ b/verify_actual_dag.py
+@@ -40,7 +40,11 @@
+     "core": "recursive_ndu_adjoint.py",
+     "bridge": "neural_ndu_bridge.py",
+ }
+-T0, C0 = time.monotonic(), time.process_time()
++ENTRY_CLOCKS = globals().get("_NDU_ENTRY_CLOCKS")
++T0, C0 = (time.monotonic(), 0.0) if ENTRY_CLOCKS is None else ENTRY_CLOCKS
++if not (type(T0) in (int, float) and math.isfinite(T0)
++        and 0 <= T0 <= time.monotonic() and C0 == 0.0):
++    raise ValueError("trusted entry monotonic start and whole-process CPU origin")
+ WORK = {
+     "checks": 0, "counted_rational_products": 0, "read_bytes": 0,
+     "exact_certificate_locals": 0, "endpoint_polynomials": 0,
+@@ -66,7 +70,7 @@
+     cpu, wall = time.process_time() - C0, time.monotonic() - T0
+     if cpu > (35 if PUBLISH else 30) or wall > (50 if PUBLISH else 42):
+         raise Limited("fixed CPU/wall work or publication budget")
+-    if WORK["counted_rational_products"] > 2_000_000:
++    if not PUBLISH and WORK["counted_rational_products"] > 2_000_000:
+         raise Limited("fixed rational-product budget")
+ 
+ 
+@@ -86,6 +90,8 @@
+ 
+ 
+ def mul(a, b):
++    if WORK["counted_rational_products"] >= 2_000_000:
++        raise Limited("fixed rational-product budget before another multiplication")
+     WORK["counted_rational_products"] += 1
+     if WORK["counted_rational_products"] % 512 == 0:
+         check()
+@@ -890,10 +896,17 @@
+     OUTPUT.mkdir(mode=0o700, exist_ok=False)
+     signal.signal(signal.SIGALRM, interrupted)
+     signal.signal(signal.SIGXCPU, interrupted)
+-    signal.setitimer(signal.ITIMER_REAL, 50)
++    remaining = 50 - (time.monotonic() - T0)
++    if remaining <= 0:
++        raise Limited("whole-entry publication wall budget exhausted before admission")
++    signal.setitimer(signal.ITIMER_REAL, remaining)
+     lower_limit(resource.RLIMIT_AS, 512 << 20, 512 << 20)
+     lower_limit(resource.RLIMIT_CPU, 36, 37)
+     sys.dont_write_bytecode = True
++    need(sys.implementation.name == "cpython" and sys.version_info >= (3, 10)
++         and sys.float_info.radix == 2 and sys.float_info.mant_dig == 53
++         and sys.float_info.max_exp == 1024 and sys.float_info.rounds == 1,
++         "CPython with nearest-rounding binary64 reference arithmetic")
+     result_pin = None
+     try:
+         CURRENT.update({"stage": "admission"})

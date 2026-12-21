@@ -67,3 +67,14 @@ B44进一步确认真实产品链Agentd→Control→NDU V2已有上下文交付�
 - 保留第二轮原任务已退役且历史未知的权威对账；通过另行定义的新研究任务继续推进，不重放原请求。
 
 本次持续推进的是审计、证明、实现与实际验证；未建立每小时续研定时任务，也未把一个长时间运行的实验视为研究目标完成。
+
+
+## 最新连续推进记录
+
+连续扩散NDU的指数变换比较原理已完成独立审阅与修订；所列条件下给出比较与连续解唯一性，不由此推出共享权重全局最优。正文见joint_output_control/NDU_DIFFUSION_EXPONENTIAL_COMPARISON_ZH.md。
+
+实际half公共DAG核验的15项源码/合同及3项独立peer已全量接收，包含960个预定形式actor方向。ROG正常staging与Colab plan后，唯一execute的外层H进程正常exit0，但云原job be7688eb-b513-4830-8fa8-ffe21eea6802仍unknown/FileNotFoundError；原ID inspect及adapter本地读取没有科学终态或artifact。所有计数仍是预定菜单，尚无本次科学通过结论。见actual_half_dag_colab_execution_v1。
+
+F44五路径初始化生命周期修复已在desktop固定9b849提交的独立完整worktree应用，原just fmt正常exit0；scoped thread-store Clippy已正常启动，尚待编译结果。原工作树保留。九个新增Rust测试尚未取得执行结果；该修复不代替模型权重checkpoint验证。
+
+当次Git main观察为7e6060e2290d126527565933ba74a50836990ed0。已报告的固定9b849审读覆盖不自动转移到新main。encoder指标识别证明、动作混合命题和联合tensor模块继续独立审阅；仍为79/96，thetaF=null，没有三臂训练结果。

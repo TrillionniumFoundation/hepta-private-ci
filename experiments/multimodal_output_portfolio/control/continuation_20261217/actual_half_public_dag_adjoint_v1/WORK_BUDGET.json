@@ -1,0 +1,118 @@
+{
+  "schema": "actual-half-public-DAG-adjoint-work-budget.v1",
+  "status": "STATIC_BOUND_NOT_A_PERFORMANCE_RESULT",
+  "author_executes_science": false,
+  "root_only_launcher": true,
+  "input_files": 13,
+  "input_bytes": 2941946,
+  "max_input_file": 1254532,
+  "entry_source_bytes": 10261,
+  "private_contract_required": {
+    "provider_preference": "Colab qiqian CPU, current installed v14 protocol",
+    "max_files": 16,
+    "single_file_bytes": 4194304,
+    "total_input_bytes": 8388608,
+    "child_CPU_soft_seconds": 45,
+    "child_CPU_hard_seconds": 46,
+    "child_wall_seconds": 60,
+    "allocation_guarantee": false
+  },
+  "program_budget": {
+    "work_cpu_seconds": 30,
+    "work_wall_seconds": 42,
+    "publication_cpu_seconds": 35,
+    "publication_wall_seconds": 50,
+    "address_space_bytes": 536870912,
+    "single_input_output_bytes": 4194304,
+    "aggregate_input_bytes": 8388608,
+    "aggregate_output_bytes": 8388608,
+    "two_pass_read_bytes": 16777216,
+    "counted_rational_products": 2000000,
+    "rational_bits": 8192,
+    "RLIMIT_CPU_soft": 36,
+    "RLIMIT_CPU_hard": 37
+  },
+  "normal_menu": {
+    "actor_laws": 72,
+    "leaf_laws": 24,
+    "terminal_reconstructions": 584,
+    "exact_certificate_locals": 648,
+    "endpoint_polynomials": 432,
+    "new_exact_inverse_searches": 0,
+    "direct_global_calls": 9,
+    "bridge_global_calls": 9,
+    "explicit_local_calls": 585,
+    "context_FD_calls": 1920,
+    "FD_directions": 960,
+    "local_calls_observed": 17115,
+    "implicit_calls_observed": 5696
+  },
+  "upper_only": {
+    "implicit_local_calls": 5705,
+    "bisection_iterations_per_implicit_call": 96,
+    "fraction_bits": 8192,
+    "counted_fraction_products": 2000000
+  },
+  "imports": [
+    "stdlib",
+    "pinned recursive_ndu_adjoint.py",
+    "pinned neural_ndu_bridge.py"
+  ],
+  "not_imported_or_executed": [
+    "Torch",
+    "NumPy",
+    "SciPy",
+    "model",
+    "codec",
+    "LP",
+    "old toy tests",
+    "unknown restoration"
+  ],
+  "float_precondition": "CPython>=3.10, radix2,mantissa53,max_exp1024,rounds1",
+  "count_justification": {
+    "branches_per_global": 65,
+    "branches_per_context": 8,
+    "full_calls": 18,
+    "explicit_local": 585,
+    "FD_context_calls": 1920,
+    "total_local": "18*65+585+1920*8=17115",
+    "implicit": "(6+3)*64+640*8=5696; virtual mean root excluded",
+    "exact_saved_certificate_rechecks": "9*(56+2*8)=648",
+    "endpoint_polynomials": "3*(56+2*8)*2=432; no inverse search"
+  },
+  "limits_meaning": {
+    "work": "entry reading, imports, certificates, FD, case serialization count in30CPU42wall",
+    "publication": "35CPU50wall OVERALL from entry including source finalization and faithful archive/carrier",
+    "parent": "current45CPUsoft/46hard60wall remains unchanged",
+    "bit_guard": "stored rational endpoints and mul helper results bounded8192bits",
+    "product_guard": "counted mul helper<=2M, rejected before next multiply; other fixed scalar operations not exhaustively counted",
+    "failure_publication": "no new scientific mul; the exhausted mul budget does not itself block metadata publication",
+    "resource_metrics": "whole-process CPU origin0; RUSAGE_SELF peak, no subprocess",
+    "performance": "no new timed execution has occurred; exhaustion is incomplete menu, never pass"
+  },
+  "outputs": {
+    "normal_internal_files": 14,
+    "normal_internal_payloads": 13,
+    "single_JSON_bytes": 4194304,
+    "aggregate_JSON_bytes": 8388608,
+    "fixed_artifacts": [
+      "DAG_REPORTS.tar.gz",
+      "DAG_CARRIER.json"
+    ],
+    "archive_cap_bytes": 4194304,
+    "carrier_cap_bytes": 65536,
+    "archive_format": "USTAR inside deterministic-mtime gzip level6, all actual original JSON bytes",
+    "failure": "actual existing source prefix only; no synthesized science file; hard kill may prevent complete transport",
+    "aggregate_generated_resident_cap_bytes": 12648448,
+    "disk_scope": "scientific raw reports admission cap8MiB + complete archive4MiB + carrier64KiB; official receipts/private inputs/entry separate",
+    "failed_partial_write_scope": "unrecorded interrupted/failed writes are not silently accepted; carrier independently checks all actually present files and caps"
+  },
+  "byte_work": {
+    "input_firstpass_plus_postimage_maximum": 5883892,
+    "entry_extra_source_and_INPUT_gate_bytes": 58268,
+    "archive_original_JSON_read_bytes_maximum": 8388608,
+    "archive_final_hash_read_bytes_maximum": 4194304,
+    "not_part_of_scientific_fraction_menu": true
+  },
+  "scientific_changes": 0
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "actual-half-DAG-adjoint-root-only-process-contract.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "request_id": "ndu-actual-half-dag-adjoint-colab-v1",
+  "launcher": "ROOT only; author and peer do not execute science, compiler, AST, imports or model",
+  "new_task_distinct_from_retired_unknown_restoration": true,
+  "source": {
+    "name": "verify_actual_dag.py",
+    "bytes": 53718,
+    "sha256": "316551745c39e67b26f7768be728f615b51fc3ac2a9534d6da314eeff61c5b03",
+    "git_blob": "35bd894ef472073f38f168574a318ef6349d86f6"
+  },
+  "input": {
+    "name": "INPUT.json",
+    "bytes": 4550,
+    "sha256": "629ff3286653978afde5c2563eed328f0c758acd5aa16ec43eb1b939bf508b96",
+    "git_blob": "67268954006cd33016a8dfc3072819746e6f81e8"
+  },
+  "entry": {
+    "name": "colab_entry.py",
+    "bytes": 10261,
+    "sha256": "bb6bc81739175de636ef6a1e8a8412a11a366dfb4c785dc6c6427ded081c7639",
+    "git_blob": "afd18f165db8c85302deee31bf57d97cb8fdfae5"
+  },
+  "private_manifest": {
+    "name": "private-input-manifest.json",
+    "bytes": 3758,
+    "sha256": "f4d1ac394e804fcef3bf021b7e66f8fc0445d8e7f26a88c9df59ce60486f7198",
+    "git_blob": "6016aa65ae7f0d7b600f7b3c054a51c11dab5bf0"
+  },
+  "current_installed_private_protocol": {
+    "git_blob": "e5653e658f56e6eacdb22a832d95342df09b687a",
+    "bytes": 15695,
+    "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "read_scope": "normal Git full text; declaration, stage_before_child and child_bootstrap consumed; not a generic public release assumption"
+  },
+  "preconditions": {
+    "colab_readiness": "ROOT normal read-only qiqian CPU ready/authenticated/profile_binding_ready with active_runtime_count0; this is not allocation guarantee",
+    "required_source_peer": "final complete source/entry/contract review",
+    "all_13_inputs": "whole bytes/hash verify before official plan; 2941946 B, every input below4MiB and total below8MiB",
+    "ownership": "private source+manifest+all13inputs normal0600 owner-private files",
+    "source_role": "code-only pinned thin entry; business data solely declared private inputs",
+    "no_unapproved_profile_change": true
+  },
+  "plan_subcommand": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--request-id",
+    "ndu-actual-half-dag-adjoint-colab-v1",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-half-dag-adjoint-colab-v1/source.py",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-half-dag-adjoint-colab-v1/private-input-manifest.json",
+    "--colab-private-inputs-v1",
+    "--artifact",
+    "DAG_REPORTS.tar.gz",
+    "--artifact",
+    "DAG_CARRIER.json",
+    "--json"
+  ],
+  "execute": "ROOT uses only the normal current CLI/plan returned identity; do not guess an execute API or replay an UNKNOWN; one scientific verifier invocation",
+  "runtime_arguments_from_entry": [
+    "{HEPTA_PRIVATE_INPUT_ROOT}/verify_actual_dag.py",
+    "--input",
+    "{HEPTA_PRIVATE_INPUT_ROOT}/INPUT.json",
+    "--input-sha256",
+    "629ff3286653978afde5c2563eed328f0c758acd5aa16ec43eb1b939bf508b96"
+  ],
+  "layout": {
+    "official_input_env": "HEPTA_PRIVATE_INPUT_ROOT",
+    "official_work_attestation_env": "HEPTA_PRIVATE_INPUT_ATTESTATION",
+    "required_layout": "official inputs and work are sibling directories; exact source output work/actual_dag_adjoint_v1",
+    "entry_uses_cwd": false,
+    "original_desktop_paths_opened": false
+  },
+  "budget": {
+    "work_cpu_seconds": 30,
+    "work_wall_seconds": 42,
+    "publication_cpu_seconds": 35,
+    "publication_wall_seconds": 50,
+    "address_space_bytes": 536870912,
+    "single_input_output_bytes": 4194304,
+    "aggregate_input_bytes": 8388608,
+    "aggregate_output_bytes": 8388608,
+    "two_pass_read_bytes": 16777216,
+    "counted_rational_products": 2000000,
+    "rational_bits": 8192,
+    "RLIMIT_CPU_soft": 36,
+    "RLIMIT_CPU_hard": 37
+  },
+  "whole_process_enforcement": {
+    "entry_monotonic_start_passed_to_source": true,
+    "absolute_process_CPU_origin": 0,
+    "shared_publication_wall_deadline_seconds": 50,
+    "scientific_work_CPU_seconds": 30,
+    "scientific_work_wall_seconds": 42,
+    "archive_and_carrier_inside_same_35CPU50wall": true,
+    "RLIMIT_CPU_soft_hard": [
+      36,
+      37
+    ],
+    "RLIMIT_AS_bytes": 536870912,
+    "official_parent_cpu_soft_hard": [
+      45,
+      46
+    ],
+    "official_parent_wall": 60,
+    "no_extra_process_or_network": true
+  },
+  "normal_menu": {
+    "actor_laws": 72,
+    "leaf_laws": 24,
+    "terminal_reconstructions": 584,
+    "exact_certificate_locals": 648,
+    "endpoint_polynomials": 432,
+    "new_exact_inverse_searches": 0,
+    "direct_global_calls": 9,
+    "bridge_global_calls": 9,
+    "explicit_local_calls": 585,
+    "context_FD_calls": 1920,
+    "FD_directions": 960,
+    "local_calls_observed": 17115,
+    "implicit_calls_observed": 5696
+  },
+  "artifact_contract": {
+    "declared": [
+      "DAG_REPORTS.tar.gz",
+      "DAG_CARRIER.json"
+    ],
+    "automatic_attestations_not_declared_again": true,
+    "normal_source_JSON_files": 14,
+    "normal_source_payloads_before_manifest": 13,
+    "original_JSON_single_cap": 4194304,
+    "original_JSON_aggregate_cap": 8388608,
+    "full_archive_cap": 4194304,
+    "carrier_cap": 65536,
+    "compression": "gzip level6 mtime0; USTAR regular entries from fixed exact namespace",
+    "normal_transport_requires": "source exit0 +14 actual originals+complete raw manifest matches+complete archive+carrier0",
+    "failure": "preserve source nonzero exactly; archive only existing prefix and carrier explicit nonnormal; no placeholder scientific cases, no dropped files to fit cap",
+    "hard_limit_boundary": "if no recovery budget or hard-killed before carrier, preserve original external status; never synthesize completed data",
+    "scientific_raw_directory_admission_cap": 8388608,
+    "raw_plus_archive_plus_carrier_admission_cap": 12648448,
+    "resident_disk_scope": "8MiB applies only to admitted scientific raw report directory, not entire disk; archive4MiB and carrier64KiB additional; system attestation/private inputs separate"
+  },
+  "postrun_required": [
+    "ROOT reads authoritative original terminal/stdout/stderr without replay",
+    "download both fixed artifacts and automatic attestations by returned references",
+    "verify carrier complete archive SHA/bytes, all USTAR regular names, expansion<=8MiB, per-file<=4MiB, no traversal or symlink",
+    "verify every original manifest entry and full byte SHA/Git including original RESULT/case/FD files",
+    "check all normal menu counts and all expected case reports without executing the source again",
+    "retain original half PARTIAL_RESTORATION and thetaF null; this test does not close17kappa"
+  ],
+  "scope_no_claims": [
+    "no full827123thetaVJP",
+    "no originalmodelorcodec replay",
+    "no newtheta or qualitycandidate",
+    "no actual Hamilton/fine logit derivative",
+    "no globaloptimality or NDUtraining arm",
+    "no HIA/MP1 execution"
+  ]
+}
