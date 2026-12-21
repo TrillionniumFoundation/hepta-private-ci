@@ -83,6 +83,11 @@ class CellSpec:
                 ("retrieval", "rule_verifier", "numerical", "tool_wrapper"),
                 ("frozen",),
             ),
+            "persistent_memory": (
+                ("MEM",),
+                ("hia_first_cue_q24",),
+                ("frozen",),
+            ),
         }
         if self.family not in routes:
             raise CellError("unknown implemented Cell family")

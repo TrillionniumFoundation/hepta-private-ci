@@ -90,6 +90,7 @@ class PopulationPolicy:
             ToolCell,
         )
         from .native_parameter_observations import NativeParameterCandidate
+        from .native_persistent_memory import NativePersistentMemoryComponent
         from .native_temporal_component import NativeTemporalComponent
         from .native_temporal_parameters import KERNEL as PARAMETER_KERNEL
         from .parameterized_native_temporal import ParameterizedNativeTemporalComponent
@@ -104,6 +105,10 @@ class PopulationPolicy:
             if component._cell.cell_id != spec.cell_id:
                 raise CellError("semantic component belongs to another logical cell")
             bundle = component.bundle
+        elif type(component) is NativePersistentMemoryComponent:
+            family, kernel = "persistent_memory", "hia_first_cue_q24"
+            if component.cell_id != spec.cell_id or component.episode_id != partition.run_id:
+                raise CellError("persistent memory belongs to another cell or run")
         elif type(component) is NativeTemporalComponent:
             family, kernel = "stateful_temporal", "hia_rot2_be"
             if (
@@ -222,6 +227,14 @@ class PopulationPolicy:
         )
         from .native_temporal_parameters import NativeTemporalParameters
         from .population_timed import IMPLEMENTATION, execution_binding
+        from .native_persistent_memory import IMPLEMENTATION as MEMORY_IMPLEMENTATION
+
+        if MEMORY_IMPLEMENTATION in (current.implementation, identity.implementation):
+            state = json.loads(self.db.execute(
+                "SELECT state FROM cells WHERE partition=?", (partition.digest,)
+            ).fetchone()["state"])
+            if current != identity or state.get("execution_binding") != component.execution_binding:
+                raise CellError("frozen persistent memory transition changed version or run")
 
         if {IMPLEMENTATION, NATIVE_IMPLEMENTATION, PARAMETER_IMPLEMENTATION} & {
             current.implementation,
