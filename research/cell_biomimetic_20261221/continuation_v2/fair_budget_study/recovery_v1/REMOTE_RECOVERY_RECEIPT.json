@@ -1,0 +1,44 @@
+{
+  "host": "rog",
+  "job_id": "1a2993bf93f-d253-4358",
+  "status": {
+    "at_unix_ms": 1797867179791,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2993bf93f-d253-4358",
+    "launch_nonce": "df9ab91328c9eeef3117e29ef1671bc8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2998,
+        "stored": 2998
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"action\": \"read-only scientific recovery\", \"command\": [\"/usr/bin/python3\", \"-B\", \"/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/recovery_v1/recover_saved_evidence.py\", \"--original-run\", \"/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/run\", \"--output\", \"/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/recovery_v1/products\", \"--analysis-script\", \"/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/recovery_v1/analyze_saved_results.py\"], \"new_fits\": 0}\n{\"status\": \"RECOVERY_AND_INDEPENDENT_AUDIT_PASS\", \"original_process_status\": \"FAILED_OR_INCOMPLETE\", \"original_source_unchanged\": true, \"original_raw_unchanged\": true, \"original_raw_files\": 252, \"original_raw_bytes\": 23541055, \"original_fits_retained\": 80, \"original_metric_rows_retained\": 12800, \"new_fits\": 0, \"new_random_data\": false, \"native_calls\": 0, \"recovery_wall_ns\": 4996275545, \"recovery_cpu_ns\": 295697750, \"recovery_completed_utc\": \"2026-12-21T15:32:59.743593+00:00\", \"output\": \"/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/recovery_v1/products\"}\n{\"status\": \"RECOVERED_METADATA\", \"original_process_status\": \"FAILED_AFTER_COMPLETE_METRIC_TABLES\", \"primary_candidate\": \"pred6_mem2\", \"original_primary_description\": \"pred6_mem2; fixed 8 numeric slots, with reduced PRED basis and explicit metadata/costs\", \"selection_changed\": false, \"cue_threshold\": 0.0001, \"cue_conditions_checked\": 256, \"all_seed_long_condition_cue_threshold_pass\": true, \"largest_primary_cue_nmse\": 9.215807679209061e-07, \"dynamic_tolerance\": 0.01, \"descriptive_only_not_population_noninferiority\": true, \"dynamic_paired_differences\": [{\"scope\": \"all_long\", \"candidate\": \"pred6_mem2\", \"baseline\": \"pred8\", \"target\": \"exact_lowpass\", \"paired_mean_difference\": 0.0012590575358079781, \"paired_difference_seed_sd\": 0.00011446933552514385, \"seeds_strictly_better\": 0, \"seeds\": 8}, {\"scope\": \"all_long\", \"candidate\": \"pred6_mem2\", \"baseline\": \"pred8\", \"target\": \"exact_oscillator\", \"paired_mean_difference\": -0.0002450595058473207, \"paired_difference_seed_sd\": 0.0003407176175373316, \"seeds_strictly_better\": 6, \"seeds\": 8}, {\"scope\": \"all_long\", \"candidate\": \"pred6_mem2\", \"baseline\": \"pred8\", \"target\": \"delay_2_units\", \"paired_mean_difference\": -0.029113476481456818, \"paired_difference_seed_sd\": 0.41219539773923003, \"seeds_strictly_better\": 6, \"seeds\": 8}]}\n{\"status\": \"PASS\", \"scope\": \"independent saved-data reconstruction, no scientific rerun or refit\", \"source_freeze_sha256\": \"361b718992128f3d90cf4fdfca97b7faafe66bc6e8898fabc5d00855d72916bd\", \"artifact_files_verified\": 258, \"feature_scalars_checked\": 3612672, \"label_scalars_checked\": 215040, \"normal_equation_coordinates_checked\": 3760, \"metric_rows_checked\": 12800, \"cost_integer_fields_checked\": 43200, \"memory_trace_events_checked\": 4096, \"seed_summary_rows_checked\": 1920, \"summary_rows_checked\": 240, \"largest_feature_difference\": 2.220446049250313e-16, \"training_fits\": 0, \"native_calls\": 0, \"wall_ns\": 4491915504, \"completed_utc\": \"2026-12-21T15:32:59.627244+00:00\"}\n",
+  "stderr": "",
+  "stream_complete": true
+}

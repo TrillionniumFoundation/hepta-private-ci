@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "scope": "future-only admission guard, extracted by AST from proposed patched code",
+  "valid_protocol_accepted": true,
+  "invalid_cases": [
+    {
+      "case": "description used as identifier",
+      "status": "correctly rejected",
+      "message": "primary_candidate_id must exactly match one candidate"
+    },
+    {
+      "case": "missing primary id",
+      "status": "correctly rejected",
+      "message": "primary_candidate_id must exactly match one candidate"
+    },
+    {
+      "case": "unknown primary id",
+      "status": "correctly rejected",
+      "message": "primary_candidate_id must exactly match one candidate"
+    },
+    {
+      "case": "empty candidates",
+      "status": "correctly rejected",
+      "message": "candidates must be a nonempty list"
+    },
+    {
+      "case": "duplicate candidate identifier",
+      "status": "correctly rejected",
+      "message": "candidate identifiers must be unique"
+    },
+    {
+      "case": "empty contrasts",
+      "status": "correctly rejected",
+      "message": "contrasts must be a nonempty list"
+    },
+    {
+      "case": "unknown contrast model",
+      "status": "correctly rejected",
+      "message": "contrast identifiers must be distinct declared outputs"
+    },
+    {
+      "case": "malformed contrast",
+      "status": "correctly rejected",
+      "message": "each contrast must contain two model identifiers"
+    }
+  ],
+  "original_v2_unmodified": true,
+  "scientific_settings_unchanged": true,
+  "fits": 0,
+  "random_data_generated": false,
+  "native_calls": 0,
+  "patch_sha256": "e7ca46adab5e2865f06b3587bbef54efa5f6e08864b9ac50d3bf2d7f22dd8887"
+}

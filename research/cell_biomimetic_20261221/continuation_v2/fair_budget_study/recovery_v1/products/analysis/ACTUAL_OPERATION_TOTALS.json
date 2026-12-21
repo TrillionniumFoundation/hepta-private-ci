@@ -1,0 +1,24 @@
+{
+  "scope": "actual instrumented study algorithm counters, not hardware FLOPs",
+  "test_state_prefix_rule": "each seed/model/family maximum-horizon row exactly once",
+  "test_readout_rule": "all recorded query rows plus all extra intervention/routed rows",
+  "train_fit_count": 80,
+  "train_observed_sequence_events": 163840,
+  "test_observed_sequence_events": 10485760,
+  "train_state_mul_add": 3162112,
+  "test_state_mul_add": 202375168,
+  "train_state_numeric_writes": 862124,
+  "test_state_numeric_writes": 53061978,
+  "base_test_readout_dot_products": 2048000,
+  "auxiliary_test_readout_dot_products": 1146880,
+  "fit_dot_products": 9456,
+  "fit_dot_scalar_multiplications": 2321696,
+  "actual_native_calls": 0,
+  "excluded_from_scalar_counters": "allocation, coefficient setup, metrics, verification and IO; timed process includes run overhead",
+  "unmeasured_solver_flops": true,
+  "references": [
+    "seed_*/fit_costs.json",
+    "seed_*/deployment_costs.csv",
+    "seed_*/auxiliary_readout_costs.csv"
+  ]
+}

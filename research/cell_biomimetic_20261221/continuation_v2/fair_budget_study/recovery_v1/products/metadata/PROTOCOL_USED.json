@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.fair-budget-persistent-memory.protocol.v2",
+  "status_at_creation": "Frozen before fresh trial data generation; Git publication receipt is external",
+  "execution": "CPU NumPy reference; primary cloud dispatch by root; no native qualification claim",
+  "seeds": [
+    2026122141,
+    2026122142,
+    2026122143,
+    2026122144,
+    2026122145,
+    2026122146,
+    2026122147,
+    2026122148
+  ],
+  "train_examples": 256,
+  "test_examples": 256,
+  "train_events": 8,
+  "test_events": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "event_dt": 0.5,
+  "input_scale": 2048,
+  "input_codes": "independent uniform integers -2048 through 2048 inclusive; int16",
+  "rng": "NumPy PCG64/SeedSequence([seed, stream]); train 0, test 1, train gates 2, family gates 10+i",
+  "train_family_assignment": "even rows single observable initial cue; odd rows repeated_seen",
+  "test_families": [
+    "single",
+    "repeated_seen",
+    "burst_unseen",
+    "sparse_reset_unseen"
+  ],
+  "gates": {
+    "visibility": "write and reset are observed protocol input fields, not learned predictions",
+    "event_order": "reset first, then observable write, then read at event end",
+    "payload": "current input code; every nonwrite input is a distractor to cue storage but remains a dynamics input",
+    "single": "write event 0 only; no resets",
+    "repeated_seen": "independent Bernoulli write=.35 and reset=.15; override write0=true, reset0=false",
+    "burst_unseen": "three consecutive writes per 17 events with per-row random phase; reset period29 offset11 with independent phase",
+    "sparse_reset_unseen": "write period23 and reset period19, independent per-row phase",
+    "all_test_families": "write0=true, reset0=false; no model-specific gates or payloads",
+    "memory_semantics": "two independent width-1 registers with distinct epochs/revisions: first since reset is write-once; latest uses separate reset+write on each write event; logical compound completion only in reference, never one width-2 occupied overwrite",
+    "native_scope": "current native occupied WRITE rejects; latest overwrite is not claimed to be one native WRITE"
+  },
+  "lambda": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "omega": [
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "diag_lambda": [
+    0.25,
+    0.375,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "fast_integration": "one canonical BE event step of length .5; unchanged raw drive gain .5 for rotational blocks and 1/sqrt(8) for diagonals",
+  "gated_pred": "first two 2D blocks consume all u; last two consume write*u and are zeroed on observed reset; no exact persistent slots",
+  "candidates": [
+    {
+      "name": "pred8",
+      "kind": "rot",
+      "fast_slots": 8,
+      "memory": false,
+      "initial": false
+    },
+    {
+      "name": "pred8_gated",
+      "kind": "rot_gate",
+      "fast_slots": 8,
+      "memory": false,
+      "initial": false
+    },
+    {
+      "name": "diag8",
+      "kind": "diag",
+      "fast_slots": 8,
+      "memory": false,
+      "initial": false
+    },
+    {
+      "name": "history8",
+      "kind": "history",
+      "fast_slots": 8,
+      "memory": false,
+      "initial": false
+    },
+    {
+      "name": "history7_initial",
+      "kind": "history",
+      "fast_slots": 7,
+      "memory": false,
+      "initial": true
+    },
+    {
+      "name": "pred6_mem2",
+      "kind": "rot",
+      "fast_slots": 6,
+      "memory": true,
+      "initial": false
+    },
+    {
+      "name": "diag6_mem2",
+      "kind": "diag",
+      "fast_slots": 6,
+      "memory": true,
+      "initial": false
+    },
+    {
+      "name": "history6_mem2",
+      "kind": "history",
+      "fast_slots": 6,
+      "memory": true,
+      "initial": false
+    },
+    {
+      "name": "pred8_mem2",
+      "kind": "rot",
+      "fast_slots": 8,
+      "memory": true,
+      "initial": false
+    },
+    {
+      "name": "history8_mem2",
+      "kind": "history",
+      "fast_slots": 8,
+      "memory": true,
+      "initial": false
+    }
+  ],
+  "targets": [
+    "exact_lowpass",
+    "exact_oscillator",
+    "delay_2_units",
+    "first_cue_since_reset",
+    "latest_cue_since_reset"
+  ],
+  "dynamic_targets": "exact held-input ODE flow: lambda=.5, omega=0 or1, gain=.5; lag is input at n-5; never reset these targets on MEM reset",
+  "cue_targets": "zero if no write at or after latest reset; otherwise first and latest payload selected independently from raw event indices",
+  "ridge_alpha": 0.0001,
+  "fit": "one 5-output affine ridge per base candidate per seed, own training mean/std; no hyperparameter search; 80 total fits",
+  "fit_scale_floor": 1e-12,
+  "auxiliary_readouts": {
+    "erase_mem": "each of five MEM candidates, reuse unchanged W/bias; set last two feature coordinates to zero; no extra fit",
+    "routed": "pred8_mem2 fast state with original pred8 three dynamic head columns; direct prescribed first/latest output from MEM; no new fit, no learned routing"
+  },
+  "primary_candidate": "pred6_mem2; fixed 8 numeric slots, with reduced PRED basis and explicit metadata/costs",
+  "primary_memory_comparisons": [
+    "pred8",
+    "pred8_gated",
+    "history6_mem2"
+  ],
+  "memory_repair_threshold": "report whether first and latest NMSE <1e-4 for every long condition of every seed; no threshold-based candidate substitution",
+  "dynamic_tolerance": "report each target's paired mean NMSE increase vs pred8; <=.01 is a predeclared descriptive tolerance, not a population noninferiority proof",
+  "scopes": "all_long=4 families x4 long horizons; heldout_gate_long=2 unseen gate families x4 long horizons; single_long=original first-cue case x4 long horizons",
+  "contrasts": [
+    [
+      "pred6_mem2",
+      "pred8"
+    ],
+    [
+      "pred6_mem2",
+      "pred8_gated"
+    ],
+    [
+      "pred6_mem2",
+      "history6_mem2"
+    ],
+    [
+      "pred8_mem2",
+      "pred8"
+    ],
+    [
+      "pred8_mem2",
+      "history8_mem2"
+    ],
+    [
+      "diag6_mem2",
+      "diag8"
+    ],
+    [
+      "history6_mem2",
+      "history8"
+    ],
+    [
+      "pred8_mem2__routed",
+      "pred8"
+    ],
+    [
+      "pred6_mem2__erase_mem",
+      "pred6_mem2"
+    ],
+    [
+      "history7_initial",
+      "history8"
+    ]
+  ],
+  "metric": "MSE divided by exact conditional population second moment under independent zero-mean input codes; cue denominator=input variance*observed-gate present fraction",
+  "statistical_unit": "seed; shared test input values across families and shared prefixes across horizons are dependent",
+  "statistics": "per-seed mean and worst condition, then eight-seed mean and sample SD; paired differences and improvement counts; no multiplicity-adjusted significance claim",
+  "fairness": "same train rows, event inputs, observed gates, one fit; 8 vs10 numeric slots and45 vs55 head parameters are explicit; no equal-compute or equal-byte claim",
+  "cost_frontier": "all predeclared base candidates; four-dimensional descriptive Pareto set: mean all-long NMSE, state bytes, max-horizon logical mul/add, writes/gates/cursor work; no model selection",
+  "cost_measurements": "actual executed array-expression scalar counts; persistent writes/reads, input conversions, gate operations, readout dots, fit dots/solve shapes, replay bytes, wall/CPU, whole-process peak RSS",
+  "cost_limitations": "logical arithmetic is not hardware FLOPs; LAPACK solve arithmetic unmeasured; tiny timed batches include instrumentation, snapshots and amortization; no artificial padding to pretend iso-compute",
+  "state_storage": "rot/diag float64; history int16 ring + uint32 cursor; first/latest int32 values + two bool flags; common declared uint64 event clock; native owner/ABI headers not instantiated",
+  "hia_mem_abi_projection": {
+    "status": "cost accounting for a future composition, not actual native calls or ABI-valid trace simulation",
+    "instances": "two independent width-1 instances; each checkpoint68B=64B metadata+4B payload, workspace68B, output88B",
+    "pair_checkpoint_bytes": 136,
+    "pair_metadata_bytes": 128,
+    "serial_live_buffers_bytes": "292=two persistent checkpoints136+one workspace68+one output88; excludes Python objects, owner state, migration, receipt IO and extra commit copies",
+    "dispatch": "sparse event dispatch; no HOLD calls; each global reset dispatches RESET to both instances; fresh first cue dispatches WRITE; every write dispatches latest RESET then WRITE; each capture dispatches READ to both",
+    "overlap": "global reset coincident with write still charges the separately executed latest reset before write; no unregistered optimization merges commands",
+    "commands": "2*global_reset_count + first_write_count +2*write_count +2*captured_sequence_count",
+    "atomicity": "two-register transactions, independent request sequence/generation/epoch handling, fault recovery and runtime cost remain unqualified"
+  },
+  "counterbalanced_order": "candidate order cyclically shifted by seed index, not by observed runtime or scores",
+  "data_retention": "per seed input/gate arrays, train features/labels, weights/scalers, all condition feature/label arrays, metrics, operation ledger and one complete memory trace per family",
+  "validation": "separate frozen verifier reconstructs dynamics by scalar recurrence, features by independent matrix/ring lookup, cue by event scan; checks fitted normal equations, metrics, counts, summary and artifact hashes; no refits",
+  "max_committed_file_bytes": 480000,
+  "no_claims": [
+    "RSI",
+    "learned gate",
+    "all-task long-term memory",
+    "native or Rust execution",
+    "equal computational budget",
+    "best possible architecture",
+    "all temporal grids"
+  ]
+}

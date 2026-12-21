@@ -1,0 +1,45 @@
+{
+  "status": "RECOVERED_METADATA",
+  "original_process_status": "FAILED_AFTER_COMPLETE_METRIC_TABLES",
+  "primary_candidate": "pred6_mem2",
+  "original_primary_description": "pred6_mem2; fixed 8 numeric slots, with reduced PRED basis and explicit metadata/costs",
+  "selection_changed": false,
+  "cue_threshold": 0.0001,
+  "cue_conditions_checked": 256,
+  "all_seed_long_condition_cue_threshold_pass": true,
+  "largest_primary_cue_nmse": 9.215807679209061e-07,
+  "dynamic_tolerance": 0.01,
+  "descriptive_only_not_population_noninferiority": true,
+  "dynamic_paired_differences": [
+    {
+      "scope": "all_long",
+      "candidate": "pred6_mem2",
+      "baseline": "pred8",
+      "target": "exact_lowpass",
+      "paired_mean_difference": 0.0012590575358079781,
+      "paired_difference_seed_sd": 0.00011446933552514385,
+      "seeds_strictly_better": 0,
+      "seeds": 8
+    },
+    {
+      "scope": "all_long",
+      "candidate": "pred6_mem2",
+      "baseline": "pred8",
+      "target": "exact_oscillator",
+      "paired_mean_difference": -0.0002450595058473207,
+      "paired_difference_seed_sd": 0.0003407176175373316,
+      "seeds_strictly_better": 6,
+      "seeds": 8
+    },
+    {
+      "scope": "all_long",
+      "candidate": "pred6_mem2",
+      "baseline": "pred8",
+      "target": "delay_2_units",
+      "paired_mean_difference": -0.029113476481456818,
+      "paired_difference_seed_sd": 0.41219539773923003,
+      "seeds_strictly_better": 6,
+      "seeds": 8
+    }
+  ]
+}

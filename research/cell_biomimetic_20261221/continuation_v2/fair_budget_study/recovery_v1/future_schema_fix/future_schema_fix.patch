@@ -1,0 +1,86 @@
+--- a/PROTOCOL.json
++++ b/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.fair-budget-persistent-memory.protocol.v2",
++  "schema": "hepta.fair-budget-persistent-memory.protocol.v3-schema-guard",
+   "status_at_creation": "Frozen before fresh trial data generation; Git publication receipt is external",
+   "execution": "CPU NumPy reference; primary cloud dispatch by root; no native qualification claim",
+   "seeds": [2026122141, 2026122142, 2026122143, 2026122144, 2026122145, 2026122146, 2026122147, 2026122148],
+@@ -52,7 +52,8 @@
+     "erase_mem": "each of five MEM candidates, reuse unchanged W/bias; set last two feature coordinates to zero; no extra fit",
+     "routed": "pred8_mem2 fast state with original pred8 three dynamic head columns; direct prescribed first/latest output from MEM; no new fit, no learned routing"
+   },
+-  "primary_candidate": "pred6_mem2; fixed 8 numeric slots, with reduced PRED basis and explicit metadata/costs",
++  "primary_candidate_id": "pred6_mem2",
++  "primary_candidate_description": "fixed 8 numeric slots, with reduced PRED basis and explicit metadata/costs",
+   "primary_memory_comparisons": ["pred8", "pred8_gated", "history6_mem2"],
+   "memory_repair_threshold": "report whether first and latest NMSE <1e-4 for every long condition of every seed; no threshold-based candidate substitution",
+   "dynamic_tolerance": "report each target's paired mean NMSE increase vs pred8; <=.01 is a predeclared descriptive tolerance, not a population noninferiority proof",
+--- a/run_fair_budget.py
++++ b/run_fair_budget.py
+@@ -550,15 +550,15 @@
+     write_csv(out / "summary.csv", summary)
+     write_csv(out / "paired_contrasts.csv", paired)
+     write_csv(out / "cost_frontier.csv", frontier)
+-    primary_cue = [r for r in metrics if r["model"] == cfg["primary_candidate"]
++    primary_cue = [r for r in metrics if r["model"] == cfg["primary_candidate_id"]
+                    and r["events"] > cfg["train_events"] and r["target"] in TARGETS[3:]]
+-    decisions = {"primary_candidate": cfg["primary_candidate"], "selection_changed": False,
++    decisions = {"primary_candidate": cfg["primary_candidate_id"], "selection_changed": False,
+         "cue_threshold": 1e-4, "cue_conditions_checked": len(primary_cue),
+         "all_seed_long_condition_cue_threshold_pass": all(r["nmse"] < 1e-4 for r in primary_cue),
+         "largest_primary_cue_nmse": max(r["nmse"] for r in primary_cue),
+         "dynamic_tolerance": 0.01, "descriptive_only_not_population_noninferiority": True,
+         "dynamic_paired_differences": [r for r in paired if r["scope"] == "all_long"
+-            and r["candidate"] == cfg["primary_candidate"] and r["baseline"] == "pred8"
++            and r["candidate"] == cfg["primary_candidate_id"] and r["baseline"] == "pred8"
+             and r["target"] in TARGETS[:3]]}
+     write_json(out / "PREDECLARED_DECISIONS.json", decisions)
+     write_json(out / "MEM_INVARIANTS.json", {"finite_checked_prefixes": len(invariant_records),
+@@ -603,6 +603,37 @@
+     print(json.dumps({k: result[k] for k in ("status", "fits", "metric_rows", "wall_ns", "process_peak_rss_bytes")}), flush=True)
+ 
+ 
++def validate_protocol(cfg):
++    """Reject invalid identifiers before output creation or data generation."""
++    candidates = cfg.get("candidates")
++    if not isinstance(candidates, list) or not candidates:
++        raise ValueError("candidates must be a nonempty list")
++    if not all(isinstance(item, dict) for item in candidates):
++        raise ValueError("candidate entries must be objects")
++    identifiers = [item.get("name") for item in candidates]
++    if not all(isinstance(name, str) and name for name in identifiers):
++        raise ValueError("candidate identifiers must be nonempty strings")
++    if len(identifiers) != len(set(identifiers)):
++        raise ValueError("candidate identifiers must be unique")
++    primary = cfg.get("primary_candidate_id")
++    if not isinstance(primary, str) or primary not in identifiers:
++        raise ValueError("primary_candidate_id must exactly match one candidate")
++    if not isinstance(cfg.get("primary_candidate_description"), str):
++        raise ValueError("primary_candidate_description must be separate text")
++    allowed = set(identifiers)
++    allowed.update(item["name"] + "__erase_mem" for item in candidates if item.get("memory"))
++    if "pred8" in allowed and "pred8_mem2" in allowed:
++        allowed.add("pred8_mem2__routed")
++    contrasts = cfg.get("contrasts")
++    if not isinstance(contrasts, list) or not contrasts:
++        raise ValueError("contrasts must be a nonempty list")
++    for pair in contrasts:
++        if not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(name, str) for name in pair):
++            raise ValueError("each contrast must contain two model identifiers")
++        if pair[0] == pair[1] or any(name not in allowed for name in pair):
++            raise ValueError("contrast identifiers must be distinct declared outputs")
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--output", type=Path, required=True)
+@@ -611,6 +642,7 @@
+     args = parser.parse_args()
+     verify_freeze(args.expected_freeze_sha256)
+     cfg = json.loads((HERE / "PROTOCOL.json").read_text())
++    validate_protocol(cfg)
+     if cfg["targets"] != TARGETS:
+         raise RuntimeError("Target order mismatch")
+     args.output.mkdir(parents=True, exist_ok=False)
