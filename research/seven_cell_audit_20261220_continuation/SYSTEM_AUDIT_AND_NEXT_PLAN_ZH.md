@@ -267,7 +267,7 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 [A4b Stage2a](rust_temporal_credit_durable/stage2a_material/README_ZH.md)新增完整历史材料：从真实A3 CURRENT入口取得源head、各自来源身份、request、单坐标与全部rows，冷读采用相同A2纯输入检查及canonical往返。A2新增inspect_inputs/borrowed_inputs，原propose实现逐字不变。
 
-材料3项与原A2/A1/outer 17项定向测试均首轮通过，使用313项固定输入的隔离缩减workspace；公开justfile是cargo test --offline --locked的包装入口，不是完整monorepo/nextest资格。Stage2a没有typed completion或live permit。原不确定封存任务未被记为成功，另从匹配实测manifest的源建立独立sealed目录并完成fmt；最终格式化后未重测。完整26文件证据、失败/unknown口径及锁文件均已保存。
+材料3项与原A2/A1/outer 17项定向测试均首轮通过，使用313项固定输入的隔离缩减workspace；公开justfile是cargo test --offline --locked的包装入口，不是完整monorepo/nextest资格。Stage2a没有typed completion或live permit。原不确定封存任务未被记为成功，另从匹配实测manifest的源建立独立sealed目录并完成fmt；最终格式化后未重测。完整26文件证据、失败/unknown口径及锁文件均已保存。 [独立Stage2a复核](audit_20261220/a4b_material_independent_review/REVIEW_ZH.md)核对全部313输入、26文件及301份未改来源，643份审阅文件保持不变；确认原身份块与完整propose尾段逐字一致，保留隔离workspace、格式化及尚未durable的范围。
 
 ### 强线性基线已完成的原生数值资格
 
