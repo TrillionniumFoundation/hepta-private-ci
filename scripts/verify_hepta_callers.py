@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "CALLERS.toml"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hepta_typed_callers import (
+    CallIndexes,
     UnresolvedTypedReceiver,
     authority_fields,
     has_authority_call,
@@ -511,6 +512,7 @@ def _nominal_fields(
     raw_source_index: dict[str, str] | None,
     *,
     field_indexes: dict[tuple[Any, ...], Any] | None = None,
+    call_indexes: CallIndexes | None = None,
 ):
     """Resolve opt-in homonyms from actual declarations, never caller names."""
     relative = Path(boundary.definition_path)
@@ -574,6 +576,7 @@ def _nominal_fields(
         crate_name=crate_name,
         crate_root=crate_root,
         definition_path=boundary.definition_path,
+        call_indexes=call_indexes,
     )
     if field_indexes is not None:
         field_indexes[field_key] = fields
@@ -588,6 +591,7 @@ def _verify_boundary(
     *,
     raw_source_index: dict[str, str] | None = None,
     field_indexes: dict[tuple[Any, ...], Any] | None = None,
+    call_indexes: CallIndexes | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -612,6 +616,7 @@ def _verify_boundary(
                 ignored_fragments,
                 raw_source_index,
                 field_indexes=field_indexes,
+                call_indexes=call_indexes,
             )
         elif boundary.receiver_type:
             if field_indexes is not None:
@@ -623,7 +628,9 @@ def _verify_boundary(
             if field_indexes is not None and field_key in field_indexes:
                 fields = field_indexes[field_key]
             else:
-                fields = authority_fields(source_index, boundary.receiver_type)
+                fields = authority_fields(
+                    source_index, boundary.receiver_type, call_indexes=call_indexes
+                )
                 if field_indexes is not None:
                     field_indexes[field_key] = fields
         else:
@@ -648,6 +655,7 @@ def _verify_boundary(
                         method,
                         fields,
                         source_path=relative,
+                        call_indexes=call_indexes,
                     )
                     for method in methods
                 )
@@ -867,6 +875,9 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
     # Reuse only successful indexes within this verification's source snapshot.
     # Every boundary still performs its own definition, method and caller checks.
     field_indexes: dict[tuple[Any, ...], Any] = {}
+    # Parsing indexes share only complete string inputs in this invocation.
+    # They do not cache boundary decisions or suppress any caller checks.
+    call_indexes = CallIndexes()
     results = [
         _verify_boundary(
             root,
@@ -875,6 +886,7 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
             ignored,
             raw_source_index=raw_source_index,
             field_indexes=field_indexes,
+            call_indexes=call_indexes,
         )
         for boundary in boundaries
     ]
