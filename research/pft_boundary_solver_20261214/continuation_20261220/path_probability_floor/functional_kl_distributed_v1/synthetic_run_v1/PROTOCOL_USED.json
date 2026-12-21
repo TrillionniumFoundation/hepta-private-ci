@@ -1,0 +1,314 @@
+{
+  "comparison": {
+    "Q_distance_bound": "sqrt(2*max(0,F_D-L_common+allowance))+sqrt(2*max(0,F_C-L_common+allowance))+fixed_floor; L_common=max(0,L_D,L_C)",
+    "bound_scope": "ordinary-F64 consistency diagnostic motivated by exact-real strong convexity, not interval proof",
+    "central_after_distributed_sealed": true,
+    "central_used_for_owner_update": false,
+    "relative_objective_tolerance": 2e-05,
+    "relative_update_roundoff_floor": 1e-08,
+    "requires_both_original_acceptances": true
+  },
+  "costs": {
+    "both_solver_reports_and_counters": true,
+    "cold_start_wrapper_wall": true,
+    "descriptive_only": true,
+    "exact_packet_JSON_bytes": true,
+    "full_training_speedup": null,
+    "input_preparation_wall": true,
+    "logical_core_F64_payload_elements": true,
+    "network_wire_bytes": null,
+    "owner_and_coordinator_phase_wall_and_CPU": true,
+    "physical_hosts": 0,
+    "worker_import_wall": true
+  },
+  "declared_before_any_execution": true,
+  "environment": {
+    "OMP_NUM_THREADS": 1,
+    "blas_threads": 1,
+    "numpy": "2.3.5",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "python_version": "3.12.16",
+    "scipy": "1.17.0",
+    "source_bytecode_writes": false,
+    "threadpoolctl": "3.6.0"
+  },
+  "execution_order": [
+    "archive fixed fixture and common identity",
+    "main phase1 global projection",
+    "main phase2 joint Gram reduction",
+    "18 fixed invalid controls; no optimizer",
+    "full-rank geometry control and global/local protection probe; no optimizer",
+    "one reduced solver call",
+    "main phase3 immutable aggregate",
+    "main phase4 actual-aggregate gradient audit",
+    "independent full-matrix audit of sealed proposal",
+    "one central reference solver call",
+    "fixed equivalence comparison and cost ledger"
+  ],
+  "failure_policy": "Preserve STARTED, completed packets/records, raw stdout/stderr, solver rejection reports and terminal error/timeout. No output reuse, relaunch, tolerance change or central replacement of rejected owner work.",
+  "fixture": {
+    "block_cholesky": [
+      [
+        [
+          1.25,
+          0,
+          0
+        ],
+        [
+          0.25,
+          1,
+          0
+        ],
+        [
+          -0.125,
+          0.25,
+          1.5
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.375,
+          1.5,
+          0
+        ],
+        [
+          0.125,
+          -0.25,
+          1.25
+        ]
+      ],
+      [
+        [
+          1.5,
+          0,
+          0
+        ],
+        [
+          -0.25,
+          1.25,
+          0
+        ],
+        [
+          0.25,
+          0.125,
+          1
+        ]
+      ]
+    ],
+    "calibration_rows": [
+      "t**4",
+      "t**5",
+      "t**2+t**4"
+    ],
+    "expected_geometry_control_joint_rank": 5,
+    "expected_main_joint_rank": 4,
+    "expected_protection_rank": 2,
+    "fullrank_control_calibration_degrees": [
+      4,
+      5,
+      6
+    ],
+    "global_protection_probe": {
+      "each_owner_PU_nonzero": true,
+      "expected_global_PU": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "indices": [
+        0,
+        4,
+        8
+      ],
+      "values": [
+        1,
+        -2,
+        1
+      ]
+    },
+    "kappa": 0.7,
+    "name": "dyadic-polynomial-nine-coordinate-three-owner-v1",
+    "node_denominator": 4,
+    "node_numerators": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "owner_widths": [
+      3,
+      3,
+      3
+    ],
+    "parent_head_formula": "W0[i,v] = ((((i+2)*(v+3)) % 11)-5)/16",
+    "protection_degrees": [
+      0,
+      1
+    ],
+    "random_numbers_used": false,
+    "rho": 0.8,
+    "target_degrees": [
+      2,
+      3
+    ],
+    "targets": [
+      1,
+      4
+    ],
+    "vocabulary_size": 7,
+    "writable": [
+      1,
+      4
+    ]
+  },
+  "geometry": {
+    "ambiguous_spectrum_rule": "reject eigenvalue in (numerical_zero,cutoff]",
+    "cutoff_rule": "max(rank_rtol*spectral_scale,4*numerical_zero)",
+    "eigenvector_scope": "registered environment retained; no cross-platform repeated-eigenspace byte identity claim",
+    "gram_rank_rtol": 1e-12,
+    "negative_spectrum_rule": "reject below -numerical_zero, no jitter",
+    "protection_rank_policy": "all registered rows; reject deficient rank",
+    "relative_consistency": 1e-09,
+    "symmetry_rtol": 1e-12,
+    "zero_rule": "64*eps*max(1,n,total_width)*spectral_scale"
+  },
+  "independent_audit": {
+    "central_features_given_to_coordinator": false,
+    "relative_tolerance": 1e-09,
+    "requires": [
+      "P F",
+      "F.T Q F",
+      "M F",
+      "received vs full MU and PU",
+      "original energy",
+      "full-vocabulary objective/KL/loss",
+      "summed vs full inverse-metric gradient square",
+      "retained equality term"
+    ]
+  },
+  "limits": {
+    "geometry_control_owner_function_calls": 6,
+    "maximum_main_owner_function_calls": 12,
+    "maximum_solver_calls": 2,
+    "model_forward_calls": 0,
+    "network_backprop_calls": 0,
+    "optimizer_retries": 0,
+    "parameter_tuning_after_results": false,
+    "physical_owner_jobs": 0,
+    "scientific_retries": 0,
+    "stop_downstream_on_rejection": true
+  },
+  "original_acceptance": {
+    "KL_clipping": false,
+    "analytic_zero_lower_separate_from_KL": true,
+    "equality_residual_retained": true,
+    "lower": "F+lambda*(L-alpha)+<Xi,PU>-sum_j tau_j/2",
+    "negative_gap_allowance": "64*eps*(d+T+m+q)*max(1,abs(F),abs(E),abs(kappa*KL),abs(complementarity),abs(<Xi,PU>),tau/2)",
+    "probability_buffer": 0,
+    "protection_max": 1e-08,
+    "relative_Q_inverse_stationarity": 1e-07,
+    "relative_complementarity": 1e-06,
+    "relative_original_gap": 1e-06,
+    "relative_range_and_energy": 1e-08,
+    "rigorous_interval_certificate": false,
+    "strict_loss": true,
+    "strict_probability": true
+  },
+  "pre_solver_invalid_controls": [
+    "negative_kappa",
+    "rho_one",
+    "nonfinite_logits",
+    "overlapping_columns",
+    "indefinite_metric",
+    "nonsymmetric_metric",
+    "missing_owner",
+    "duplicate_owner",
+    "altered_result_without_new_digest",
+    "wrong_parent_identity",
+    "wrong_row_identity",
+    "wrong_vocabulary_identity",
+    "wrong_owner_source_identity",
+    "stale_predecessor",
+    "different_deterministic_request",
+    "indefinite_Gram",
+    "ambiguous_Gram_rank",
+    "rank_deficient_global_protection"
+  ],
+  "problem": {
+    "common_identity_digests_are_signatures": false,
+    "constraints": [
+      "sum_j P_j U_j = 0",
+      "sum target-row NLL <= -log(rho)"
+    ],
+    "metric": "block diagonal SPD, each block exactly symmetric; no jitter",
+    "objective": "0.5*sum_j tr(U_j.T Q_j U_j) + kappa*mean full-vocabulary KL(parent || updated)",
+    "owner_honesty_proven": false
+  },
+  "resources": {
+    "address_space_bytes": 1073741824,
+    "cpu_affinity_count": 1,
+    "cpu_seconds": 120,
+    "nice_increment": 10,
+    "wall_seconds": 180
+  },
+  "schema": "pft.functional-kl-distributed.synthetic-protocol.v1",
+  "scope": "Fixed staged kernels plus one future bounded synthetic equivalence study; no physical owners, model forwards, quality claims or training speedup.",
+  "solver_options": {
+    "consistency_tolerance": 1e-08,
+    "initial_lambda": 1.0,
+    "inner_ftol": 1e-15,
+    "inner_gtol": 1e-10,
+    "inner_maxfun": 4000,
+    "inner_maxiter": 2000,
+    "inner_maxls": 50,
+    "max_bisections": 60,
+    "max_bracket_steps": 41,
+    "max_lambda": 1099511627776.0,
+    "protection_tolerance": 1e-08,
+    "rank_rtol": 1e-12,
+    "refinement_armijo": 0.0001,
+    "refinement_max_backtracks": 24,
+    "refinement_max_cg_iterations": 256,
+    "refinement_max_steps": 12,
+    "relative_gap_tolerance": 1e-06,
+    "retain_candidate": true,
+    "stationarity_tolerance": 1e-07
+  },
+  "source_policy": {
+    "authoritative_freeze_filename": "SOURCE_FREEZE.json",
+    "reviewed_joint_reduction_commit": "fd732dfaf311a12fca02c0272725a0a71e3ba998",
+    "root_review_and_publication_required": true,
+    "source_commit_required": true,
+    "source_freeze_sha256_required": true,
+    "upstream_complete_solver_commit": "c1a2aeec7be66c5726191df978905799face5cf8",
+    "upstream_modification_allowed": false
+  },
+  "stages": {
+    "aggregation": "fixed registered order",
+    "owner_order": [
+      "owner-0",
+      "owner-1",
+      "owner-2"
+    ],
+    "phase1": "A_j, D_j",
+    "phase2": "global B, local C_j, K_j and protection cross",
+    "phase3": "global inverse spectral coefficient, owner U_j/M_jU_j/P_jU_j/energy",
+    "phase4": "actual received aggregate derivatives and Xi, then local Q-inverse gradient square",
+    "solution_coordinates": "unchanged solver ORIGINAL INPUT update W only",
+    "state": "common source/input identity, exact deterministic request, predecessor, residual/update and coordinator record digests"
+  },
+  "status": "proposed source and protocol; no synthetic execution"
+}
