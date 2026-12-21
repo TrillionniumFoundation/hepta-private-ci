@@ -1,0 +1,46 @@
+{
+  "schema": "pft.nonlinear-boundary-independent-review.v1",
+  "review_date": "2026-12-20",
+  "document": "NONLINEAR_BOUNDARY_CONTINUATION_ZH.md",
+  "document_sha256": "2658ab1e771f9a365d46d2db3c65c67305d9909d2a999e2bc2b6ef0bf8493db7",
+  "document_git_blob_sha": "64963cacb102466b24c72a95183db73cedb7594e",
+  "scope": "Independent mathematical text review, not a new numerical/model experiment.",
+  "passed": true,
+  "blocking_findings": [],
+  "checks": [
+    {
+      "claim": "Exact minimum-norm Newton recurrence and ball invariance",
+      "result": "pass",
+      "reason": "||A†||<=1/gamma and the integral Taylor remainder give r_next<=L*r^2/(2*gamma^2). Finite partial sums plus the next step are bounded by 2*r0/gamma<R before invoking Taylor; the limit remains strictly inside the open ball. The displayed doubly exponential bound follows by induction."
+    },
+    {
+      "claim": "Affine special case L=0",
+      "result": "pass",
+      "reason": "With a valid full-row-rank Jacobian the exact step solves the affine equation in one step; the text separates this special case from the recurrence notation."
+    },
+    {
+      "claim": "Inexact residual versus step norm",
+      "result": "pass",
+      "reason": "The independent conditions ||As+c||<=eta*r and ||s||<=beta*r give r_next<=eta*r+L*beta^2*r^2/2. The stated initial-radius conditions imply q=(1+eta)/2 contraction and the geometric step-sum bound; small residual alone does not bound nullspace step components."
+    },
+    {
+      "claim": "Stale Jacobian budget",
+      "result": "pass",
+      "reason": "Triangle inequality with Atilde=A+E yields eta<=eta_solver+delta*beta. A common Lipschitz map gives delta<=L||z_old-z||. Validity requires the same map, coordinates, ordering and uniform/admitted step bounds."
+    },
+    {
+      "claim": "Nonlinear protection and endpoint optimality",
+      "result": "pass",
+      "reason": "A tangent-protection step incurs a second-order nonlinear defect; joint residual continuation repairs terminal feasibility but not every intermediate point. For z1^2+z2=1, Newton from zero reaches energy1/2 whereas endpoints (±1/sqrt(2),1/2) have minimum energy3/8, so local minimum steps do not imply global minimum endpoint energy."
+    },
+    {
+      "claim": "Distributed Jacobian coupling and scope",
+      "result": "pass",
+      "reason": "Block-diagonal Q gives K=sum_j J_j Q_j^-1 J_j^T with a common multiplier; row partition needs cross-user Gram terms. Nonzero cross-owner metric terms cannot be omitted. The text does not claim full-model, stochastic-control, BP-free or HIA experimental completion."
+    }
+  ],
+  "nonblocking_notes": [
+    "The counterexample refutes the general inference from minimum steps to minimum endpoint energy; it is not claimed to satisfy the sufficient small-residual radius of the preceding theorem.",
+    "All singular-value and Lipschitz bounds are mathematical hypotheses, not values established for a live LLM."
+  ]
+}
