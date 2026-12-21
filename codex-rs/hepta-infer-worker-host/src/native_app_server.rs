@@ -105,6 +105,7 @@ pub use observer_transport::UnixNativeTerminalObserverV1;
 
 #[path = "native_terminal_durable_learning.rs"]
 mod durable_learning;
+pub use durable_learning::NativeDurableCaptureRecoveryV1;
 pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
