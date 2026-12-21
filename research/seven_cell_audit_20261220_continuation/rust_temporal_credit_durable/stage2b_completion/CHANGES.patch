@@ -1,0 +1,653 @@
+--- a/temporal/error_wire.rs
++++ b/temporal/error_wire.rs
+@@ -0,0 +1,166 @@
++use codex_hepta_head_candidate_research::HeadAdapterError;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::*;
++use serde::{Deserialize, Serialize};
++
++// The numeric tables are part of scalar-credit completion schema 1.
++const CREDIT: [TemporalCreditError; 14] = [
++    TemporalCreditError::InvalidContract,
++    TemporalCreditError::InvalidAction,
++    TemporalCreditError::InvalidFeedback,
++    TemporalCreditError::DuplicateAction,
++    TemporalCreditError::DuplicateFeedback,
++    TemporalCreditError::UnknownAction,
++    TemporalCreditError::FutureAction,
++    TemporalCreditError::FutureFeedback,
++    TemporalCreditError::FeedbackBeforeAction,
++    TemporalCreditError::FrozenEvaluationLeak,
++    TemporalCreditError::OwnerOrModelDrift,
++    TemporalCreditError::SourceOrCheckpointDrift,
++    TemporalCreditError::InvalidGroup,
++    TemporalCreditError::Arithmetic,
++];
++const PROJECTION: [PlasticityError; 11] = [
++    PlasticityError::HistoryCountOutOfRange,
++    PlasticityError::EligibilityDimensionOutOfRange,
++    PlasticityError::EligibilityDimensionMismatch,
++    PlasticityError::EligibilityNormExceeded,
++    PlasticityError::EmptyCheckpointDigest,
++    PlasticityError::ModulatorDimensionOutOfRange,
++    PlasticityError::InvalidModulator,
++    PlasticityError::EmptyObservationReceipt,
++    PlasticityError::GroupCountOutOfRange,
++    PlasticityError::InvalidTrustRegion,
++    PlasticityError::Arithmetic,
++];
++const ADAPTER: [HeadAdapterError; 10] = [
++    HeadAdapterError::PayloadLimit,
++    HeadAdapterError::PayloadPin,
++    HeadAdapterError::PayloadVersion,
++    HeadAdapterError::Truncated,
++    HeadAdapterError::TrailingBytes,
++    HeadAdapterError::Identity,
++    HeadAdapterError::Profile,
++    HeadAdapterError::Mask,
++    HeadAdapterError::ParameterRange,
++    HeadAdapterError::GenerationOverflow,
++];
++const HEAD: [CellHeadError; 14] = [
++    CellHeadError::EmptyDigest("encoder"),
++    CellHeadError::EmptyDigest("head"),
++    CellHeadError::InvalidInputWidth,
++    CellHeadError::InvalidActionWidth,
++    CellHeadError::ParameterShapeMismatch,
++    CellHeadError::ParameterDigestMismatch,
++    CellHeadError::ParameterRangeViolation,
++    CellHeadError::ThresholdRangeViolation,
++    CellHeadError::EncoderBindingMismatch,
++    CellHeadError::GenerationMismatch,
++    CellHeadError::CellNotInBatch,
++    CellHeadError::FeatureWidthMismatch,
++    CellHeadError::ArithmeticOverflow,
++    CellHeadError::OutputRangeViolation,
++];
++fn code<T: PartialEq>(table: &[T], value: &T) -> Result<u8, E> {
++    table
++        .iter()
++        .position(|x| x == value)
++        .and_then(|i| u8::try_from(i).ok())
++        .ok_or(E::InvalidInput)
++}
++fn unit<T: Clone>(table: &[T], index: u8) -> Result<T, E> {
++    table
++        .get(usize::from(index))
++        .cloned()
++        .ok_or(E::InvalidInput)
++}
++#[derive(Serialize, Deserialize)]
++struct ProjectionWire(u8, Option<String>);
++impl ProjectionWire {
++    fn from_error(error: &PlasticityError) -> Result<Self, E> {
++        let named = match error {
++            PlasticityError::DuplicateGroup(name) => Some((11, name)),
++            PlasticityError::ProjectionDimensionMismatch(name) => Some((12, name)),
++            PlasticityError::ProjectionNormExceeded(name) => Some((13, name)),
++            _ => None,
++        };
++        if let Some((tag, name)) = named {
++            if name.is_empty() || name.len() > 128 {
++                return Err(E::InvalidInput);
++            }
++            return Ok(Self(tag, Some(name.clone())));
++        }
++        Ok(Self(code(&PROJECTION, error)?, None))
++    }
++    fn into_error(self) -> Result<PlasticityError, E> {
++        match self {
++            Self(tag, None) => unit(&PROJECTION, tag),
++            Self(tag, Some(name)) if !name.is_empty() && name.len() <= 128 => match tag {
++                11 => Ok(PlasticityError::DuplicateGroup(name)),
++                12 => Ok(PlasticityError::ProjectionDimensionMismatch(name)),
++                13 => Ok(PlasticityError::ProjectionNormExceeded(name)),
++                _ => Err(E::InvalidInput),
++            },
++            _ => Err(E::InvalidInput),
++        }
++    }
++}
++#[derive(Serialize, Deserialize)]
++pub(crate) struct CreditErrorWire(u8, Option<ProjectionWire>);
++impl CreditErrorWire {
++    pub(crate) fn from_error(error: &TemporalCreditError) -> Result<Self, E> {
++        if let TemporalCreditError::Projection(p) = error {
++            Ok(Self(14, Some(ProjectionWire::from_error(p)?)))
++        } else {
++            Ok(Self(code(&CREDIT, error)?, None))
++        }
++    }
++    pub(crate) fn into_error(self) -> Result<TemporalCreditError, E> {
++        match self {
++            Self(14, Some(p)) => Ok(TemporalCreditError::Projection(p.into_error()?)),
++            Self(tag, None) => unit(&CREDIT, tag),
++            _ => Err(E::InvalidInput),
++        }
++    }
++}
++#[derive(Serialize, Deserialize)]
++struct CoreHeadWire(u8, Option<u64>);
++impl CoreHeadWire {
++    fn from_error(error: &CellHeadError) -> Result<Self, E> {
++        if let CellHeadError::ParameterLimitExceeded(n) = error {
++            Ok(Self(
++                14,
++                Some(u64::try_from(*n).map_err(|_| E::InvalidInput)?),
++            ))
++        } else {
++            Ok(Self(code(&HEAD, error)?, None))
++        }
++    }
++    fn into_error(self) -> Result<CellHeadError, E> {
++        match self {
++            Self(14, Some(n)) => Ok(CellHeadError::ParameterLimitExceeded(
++                usize::try_from(n).map_err(|_| E::InvalidInput)?,
++            )),
++            Self(tag, None) => unit(&HEAD, tag),
++            _ => Err(E::InvalidInput),
++        }
++    }
++}
++#[derive(Serialize, Deserialize)]
++pub(crate) struct HeadErrorWire(u8, Option<CoreHeadWire>);
++impl HeadErrorWire {
++    pub(crate) fn from_error(error: &HeadAdapterError) -> Result<Self, E> {
++        if let HeadAdapterError::Head(h) = error {
++            Ok(Self(10, Some(CoreHeadWire::from_error(h)?)))
++        } else {
++            Ok(Self(code(&ADAPTER, error)?, None))
++        }
++    }
++    pub(crate) fn into_error(self) -> Result<HeadAdapterError, E> {
++        match self {
++            Self(10, Some(h)) => Ok(HeadAdapterError::Head(h.into_error()?)),
++            Self(tag, None) => unit(&ADAPTER, tag),
++            _ => Err(E::InvalidInput),
++        }
++    }
++}
+--- a/temporal/completion.rs
++++ b/temporal/completion.rs
+@@ -0,0 +1,170 @@
++use codex_hepta_head_candidate_research::*;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::*;
++
++use crate::FrozenScalarCreditMaterialV1;
++
++/// Original measured facts plus historical HEPTACH1 bytes, never a live permit.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct ScalarCreditCompletionV1 {
++    pub attempt: ScalarCreditAttemptV1,
++    pub candidate_payload: Option<Vec<u8>>,
++}
++impl ScalarCreditCompletionV1 {
++    pub fn to_bytes(&self, material: &FrozenScalarCreditMaterialV1) -> Result<Vec<u8>, E> {
++        self.validate(material)?;
++        crate::completion_wire::encode_completion(self)
++    }
++    /// Strict historical decoding: no port, numerical credit, or candidate constructor.
++    pub fn from_bytes(bytes: &[u8], material: &FrozenScalarCreditMaterialV1) -> Result<Self, E> {
++        let result = crate::completion_wire::decode_completion(bytes)?;
++        result.validate(material)?;
++        Ok(result)
++    }
++    pub(crate) fn validate(&self, material: &FrozenScalarCreditMaterialV1) -> Result<(), E> {
++        material.validate()?;
++        let a = &self.attempt;
++        if a.request != material.request || a.credit_calls_attempted > 1 {
++            return Err(E::ContextMismatch);
++        }
++        if a.result == Err(CellExecutionError::DeadlineExceeded)
++            && a.elapsed_nanos / 1000 <= u128::from(a.request.budget.maximum_elapsed_micros)
++        {
++            return Err(E::ContextMismatch);
++        }
++        if a.credit_calls_attempted == 0 {
++            if a.credit_receipt.is_some()
++                || a.credit_error.is_some()
++                || a.head_error.is_some()
++                || a.result != Err(CellExecutionError::DeadlineExceeded)
++                || self.candidate_payload.is_some()
++            {
++                return Err(E::ContextMismatch);
++            }
++            return Ok(());
++        }
++        if a.credit_receipt.is_some() == a.credit_error.is_some()
++            || (a.head_error.is_some() && a.credit_receipt.is_none())
++        {
++            return Err(E::ContextMismatch);
++        }
++        if let Some(credit) = &a.credit_receipt {
++            validate_credit(credit, material)?;
++        }
++        match &a.result {
++            Ok(CellUpdateOutcomeV1::Candidate(candidate)) => {
++                if a.credit_error.is_some() || a.head_error.is_some() {
++                    return Err(E::ContextMismatch);
++                }
++                self.validate_candidate(material, candidate)
++            }
++            Ok(CellUpdateOutcomeV1::NoUpdate) => {
++                if a.credit_error.is_some()
++                    || a.head_error.is_some()
++                    || self.candidate_payload.is_some()
++                    || a.credit_receipt
++                        .as_ref()
++                        .map(|x| x.group_deltas[0].delta_q24)
++                        != Some(0)
++                {
++                    return Err(E::ContextMismatch);
++                }
++                Ok(())
++            }
++            Err(CellExecutionError::InvalidInput | CellExecutionError::DeadlineExceeded) => {
++                if self.candidate_payload.is_some() {
++                    return Err(E::ContextMismatch);
++                }
++                Ok(())
++            }
++            _ => Err(E::ContextMismatch),
++        }
++    }
++    fn validate_candidate(
++        &self,
++        m: &FrozenScalarCreditMaterialV1,
++        c: &CellUpdateCandidateV1,
++    ) -> Result<(), E> {
++        let r = &self.attempt.request;
++        let input = m.borrowed_inputs();
++        let identity = ScalarCreditUpdatePortV1::inspect_inputs(&input)?;
++        let payload = self.candidate_payload.as_ref().ok_or(E::ContextMismatch)?;
++        let old =
++            decode_head_v1(input.source_payload, input.source_pin).map_err(|_| E::InvalidInput)?;
++        let new =
++            decode_head_v1(payload, c.candidate_artifact_digest).map_err(|_| E::InvalidInput)?;
++        let credit = self
++            .attempt
++            .credit_receipt
++            .as_ref()
++            .ok_or(E::ContextMismatch)?;
++        let delta = credit.group_deltas[0].delta_q24;
++        if c.proposal_id != r.proposal_id
++            || c.base_bundle_digest != r.base_bundle_digest
++            || c.dataset_digest != r.dataset_digest
++            || c.credit_profile_digest != r.credit_profile_digest
++            || c.trainable_mask_digest != r.trainable_mask_digest
++            || c.candidate_generation != r.candidate_generation
++            || c.changed_parameters != r.trainable_parameters
++            || c.authority.grants_any()
++            || c.executed_steps != m.rows.len() as u64
++            || c.peak_working_bytes != identity.working_bytes_bound
++            || c.elapsed_micros > r.budget.maximum_elapsed_micros
++            || u128::from(c.elapsed_micros) > self.attempt.elapsed_nanos / 1000
++            || new.generation() != r.candidate_generation
++            || new.cell_id() != old.cell_id()
++            || new.encoder_digest() != old.encoder_digest()
++            || new.input_width() != old.input_width()
++            || new.action_width() != old.action_width()
++            || new.bias_q24() != old.bias_q24()
++            || new.abstain_threshold_q24() != old.abstain_threshold_q24()
++            || new.weights_q24().len() != old.weights_q24().len()
++            || delta == 0
++        {
++            return Err(E::ContextMismatch);
++        }
++        let index = m.parameter.action * old.input_width() + m.parameter.feature;
++        for (i, (before, after)) in old.weights_q24().iter().zip(new.weights_q24()).enumerate() {
++            let expected = if i == index {
++                before.checked_add(delta).ok_or(E::ContextMismatch)?
++            } else {
++                *before
++            };
++            if *after != expected {
++                return Err(E::ContextMismatch);
++            }
++        }
++        Ok(())
++    }
++}
++fn validate_credit(
++    c: &FrozenTemporalCreditProposalV1,
++    m: &FrozenScalarCreditMaterialV1,
++) -> Result<(), E> {
++    let t = m.contract.trust_region;
++    let count = u32::try_from(m.rows.len()).map_err(|_| E::InvalidInput)?;
++    let id = m.parameter.parameter_id().map_err(|_| E::InvalidInput)?;
++    if c.arm != TemporalCreditArmV1::Routed
++        || c.authority.grants_any()
++        || c.group_deltas.len() != 1
++        || c.group_deltas[0].group_id != id
++        || c.causal_training_digest.is_zero()
++        || c.unobserved_action_count != 0
++        || c.matched_feedback_count
++            .checked_add(c.expired_feedback_count)
++            != Some(count)
++        || c.projection_count > 2
++        || !(1..=4 * (1 << 24)).contains(&t.maximum_group_delta_q24)
++        || !(1..=4 * (1 << 24)).contains(&t.maximum_global_l1_q24)
++    {
++        return Err(E::ContextMismatch);
++    }
++    let magnitude = c.group_deltas[0]
++        .delta_q24
++        .checked_abs()
++        .ok_or(E::ContextMismatch)?;
++    if magnitude > t.maximum_group_delta_q24 || magnitude > t.maximum_global_l1_q24 {
++        return Err(E::ContextMismatch);
++    }
++    Ok(())
++}
+--- a/temporal/completion_wire.rs
++++ b/temporal/completion_wire.rs
+@@ -0,0 +1,165 @@
++use crate::ScalarCreditCompletionV1;
++use crate::error_wire::{CreditErrorWire, HeadErrorWire};
++use crate::request_wire::{RequestWire, decode, encode, id};
++use codex_hepta_head_candidate_research::ScalarCreditAttemptV1;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
++use codex_hepta_neuron::*;
++use codex_hepta_types::{AuthorityPosture, Digest32};
++use serde::{Deserialize, Serialize};
++
++const DOMAIN: &str = "hepta.scalar-credit.completion.v1";
++#[derive(Serialize, Deserialize)]
++struct CreditWire(String, i64, [u32; 4], [u8; 32]);
++impl CreditWire {
++    fn from_credit(c: &FrozenTemporalCreditProposalV1) -> Self {
++        Self(
++            c.group_deltas[0].group_id.to_string(),
++            c.group_deltas[0].delta_q24,
++            [
++                c.matched_feedback_count,
++                c.expired_feedback_count,
++                c.unobserved_action_count,
++                c.projection_count,
++            ],
++            c.causal_training_digest.into_array(),
++        )
++    }
++    fn into_credit(self) -> Result<FrozenTemporalCreditProposalV1, E> {
++        let Self(group, delta, [matched, expired, unobserved, projections], digest) = self;
++        Ok(FrozenTemporalCreditProposalV1 {
++            arm: TemporalCreditArmV1::Routed,
++            group_deltas: vec![TemporalGroupDeltaV1 {
++                group_id: id(group)?,
++                delta_q24: delta,
++            }],
++            matched_feedback_count: matched,
++            expired_feedback_count: expired,
++            unobserved_action_count: unobserved,
++            projection_count: projections,
++            causal_training_digest: Digest32::from_array(digest),
++            authority: AuthorityPosture::DENY_ALL,
++        })
++    }
++}
++#[derive(Serialize, Deserialize)]
++struct CandidateWire([u8; 32], Vec<String>, [u64; 3]);
++#[derive(Serialize, Deserialize)]
++enum OutcomeWire {
++    NoUpdate,
++    Candidate(CandidateWire),
++    InvalidInput,
++    DeadlineExceeded,
++}
++impl OutcomeWire {
++    fn from_result(value: &Result<CellUpdateOutcomeV1, CellExecutionError>) -> Result<Self, E> {
++        Ok(match value {
++            Ok(CellUpdateOutcomeV1::NoUpdate) => Self::NoUpdate,
++            Ok(CellUpdateOutcomeV1::Candidate(c)) => Self::Candidate(CandidateWire(
++                c.candidate_artifact_digest.into_array(),
++                c.changed_parameters
++                    .iter()
++                    .map(ToString::to_string)
++                    .collect(),
++                [c.executed_steps, c.elapsed_micros, c.peak_working_bytes],
++            )),
++            Err(CellExecutionError::InvalidInput) => Self::InvalidInput,
++            Err(CellExecutionError::DeadlineExceeded) => Self::DeadlineExceeded,
++            _ => return Err(E::InvalidInput),
++        })
++    }
++    fn into_result(
++        self,
++        r: &CellUpdateRequestV1,
++    ) -> Result<Result<CellUpdateOutcomeV1, CellExecutionError>, E> {
++        Ok(match self {
++            Self::NoUpdate => Ok(CellUpdateOutcomeV1::NoUpdate),
++            Self::InvalidInput => Err(CellExecutionError::InvalidInput),
++            Self::DeadlineExceeded => Err(CellExecutionError::DeadlineExceeded),
++            Self::Candidate(CandidateWire(digest, changed, [steps, elapsed, working])) => {
++                if changed.len() != 1 {
++                    return Err(E::InvalidInput);
++                }
++                Ok(CellUpdateOutcomeV1::Candidate(Box::new(
++                    CellUpdateCandidateV1 {
++                        proposal_id: r.proposal_id.clone(),
++                        base_bundle_digest: r.base_bundle_digest,
++                        dataset_digest: r.dataset_digest,
++                        credit_profile_digest: r.credit_profile_digest,
++                        trainable_mask_digest: r.trainable_mask_digest,
++                        candidate_generation: r.candidate_generation,
++                        candidate_artifact_digest: Digest32::from_array(digest),
++                        changed_parameters: changed
++                            .into_iter()
++                            .map(id)
++                            .collect::<Result<_, _>>()?,
++                        executed_steps: steps,
++                        elapsed_micros: elapsed,
++                        peak_working_bytes: working,
++                        authority: AuthorityPosture::DENY_ALL,
++                    },
++                )))
++            }
++        })
++    }
++}
++#[derive(Serialize, Deserialize)]
++struct CompletionWire {
++    domain: String,
++    request: RequestWire,
++    credit_calls: u32,
++    credit: Option<CreditWire>,
++    credit_error: Option<CreditErrorWire>,
++    head_error: Option<HeadErrorWire>,
++    elapsed_nanos: [u64; 2],
++    outcome: OutcomeWire,
++    candidate_payload: Option<Vec<u8>>,
++}
++pub(crate) fn encode_completion(c: &ScalarCreditCompletionV1) -> Result<Vec<u8>, E> {
++    let a = &c.attempt;
++    encode(&CompletionWire {
++        domain: DOMAIN.into(),
++        request: RequestWire::from_request(&a.request),
++        credit_calls: a.credit_calls_attempted,
++        credit: a.credit_receipt.as_ref().map(CreditWire::from_credit),
++        credit_error: a
++            .credit_error
++            .as_ref()
++            .map(CreditErrorWire::from_error)
++            .transpose()?,
++        head_error: a
++            .head_error
++            .as_ref()
++            .map(HeadErrorWire::from_error)
++            .transpose()?,
++        elapsed_nanos: [(a.elapsed_nanos >> 64) as u64, a.elapsed_nanos as u64],
++        outcome: OutcomeWire::from_result(&a.result)?,
++        candidate_payload: c.candidate_payload.clone(),
++    })
++}
++pub(crate) fn decode_completion(bytes: &[u8]) -> Result<ScalarCreditCompletionV1, E> {
++    let w: CompletionWire = decode(bytes)?;
++    if w.domain != DOMAIN
++        || w.candidate_payload
++            .as_ref()
++            .is_some_and(|p| p.len() > 16_384)
++    {
++        return Err(E::InvalidInput);
++    }
++    let request = w.request.into_request()?;
++    let result = w.outcome.into_result(&request)?;
++    Ok(ScalarCreditCompletionV1 {
++        attempt: ScalarCreditAttemptV1 {
++            request,
++            credit_calls_attempted: w.credit_calls,
++            credit_receipt: w.credit.map(CreditWire::into_credit).transpose()?,
++            credit_error: w
++                .credit_error
++                .map(CreditErrorWire::into_error)
++                .transpose()?,
++            head_error: w.head_error.map(HeadErrorWire::into_error).transpose()?,
++            elapsed_nanos: (u128::from(w.elapsed_nanos[0]) << 64) | u128::from(w.elapsed_nanos[1]),
++            result,
++        },
++        candidate_payload: w.candidate_payload,
++    })
++}
+--- a/temporal/completion_tests.rs
++++ b/temporal/completion_tests.rs
+@@ -0,0 +1,127 @@
++use super::*;
++use crate::source_fixture::*;
++use codex_hepta_head_candidate_research::*;
++use codex_hepta_neuron::*;
++use pretty_assertions::assert_eq;
++
++fn actual_record(f: &Fixture) -> (FrozenScalarCreditMaterialV1, ScalarCreditCompletionV1) {
++    let mut loaded = f.load();
++    let material = FrozenScalarCreditMaterialV1::from_current(
++        f.owners(),
++        &mut loaded,
++        f.operation(),
++        id("controlled.completion"),
++        CellUpdateBudgetV1 {
++            maximum_dataset_bytes: 1_048_576,
++            maximum_steps: 64,
++            maximum_elapsed_micros: 10_000_000,
++            maximum_working_bytes: 1_048_576,
++        },
++        NOW,
++    )
++    .unwrap();
++    let mut port = ScalarCreditUpdatePortV1::new(material.borrowed_inputs()).unwrap();
++    let result = port.propose(material.request());
++    let completion = ScalarCreditCompletionV1 {
++        attempt: port.attempt().unwrap().clone(),
++        candidate_payload: port.candidate().map(|c| c.payload().to_vec()),
++    };
++    assert_eq!(completion.attempt.result, result);
++    assert_eq!(completion.attempt.credit_calls_attempted, 1);
++    let bytes = completion.to_bytes(&material).unwrap();
++    let cold = ScalarCreditCompletionV1::from_bytes(&bytes, &material).unwrap();
++    assert_eq!(cold, completion);
++    assert_eq!(cold.to_bytes(&material).unwrap(), bytes);
++    // The source port still holds exactly one original attempt.
++    assert_eq!(port.attempt(), Some(&completion.attempt));
++    println!(
++        "COMPLETION_ROUND_TRIP bytes={} original_credit_calls={} result={:?}",
++        bytes.len(),
++        completion.attempt.credit_calls_attempted,
++        completion.attempt.result
++    );
++    (material, cold)
++}
++#[test]
++fn actual_candidate_record_round_trips_without_recomputing_credit() {
++    let (material, record) = actual_record(&Fixture::new(None));
++    let candidate = match &record.attempt.result {
++        Ok(CellUpdateOutcomeV1::Candidate(c)) => c,
++        value => panic!("expected actual candidate, got {value:?}"),
++    };
++    let decoded = decode_head_v1(
++        record.candidate_payload.as_ref().unwrap(),
++        candidate.candidate_artifact_digest,
++    )
++    .unwrap();
++    assert_eq!(
++        decoded.generation(),
++        material.request().candidate_generation
++    );
++    assert_eq!(decoded.weights_q24()[0], Q + Q / 4);
++    let mut changed = record.clone();
++    changed.attempt.credit_calls_attempted = 0;
++    assert!(changed.to_bytes(&material).is_err());
++    let mut inconsistent_deadline = record.clone();
++    inconsistent_deadline.attempt.result = Err(CellExecutionError::DeadlineExceeded);
++    inconsistent_deadline.attempt.elapsed_nanos = 0;
++    inconsistent_deadline.candidate_payload = None;
++    assert!(inconsistent_deadline.to_bytes(&material).is_err());
++}
++#[test]
++fn actual_no_update_record_retains_zero_delta_and_one_call() {
++    let mut f = Fixture::new(None);
++    f.rows[0].modulator_q24 = 0;
++    let (_, record) = actual_record(&f);
++    assert_eq!(record.attempt.result, Ok(CellUpdateOutcomeV1::NoUpdate));
++    assert!(record.candidate_payload.is_none());
++}
++#[test]
++fn actual_credit_error_retains_its_original_error_and_one_call() {
++    let mut f = Fixture::new(None);
++    f.rows[0].available_sequence = 3;
++    let (_, record) = actual_record(&f);
++    assert_eq!(
++        record.attempt.credit_error,
++        Some(TemporalCreditError::FutureFeedback)
++    );
++    assert_eq!(record.attempt.result, Err(CellExecutionError::InvalidInput));
++    assert!(record.candidate_payload.is_none());
++}
++#[test]
++fn actual_head_range_error_retains_credit_and_adapter_error() {
++    let original = source();
++    let mut weights = original.weights_q24().to_vec();
++    weights[0] = 8 * Q;
++    let digest = canonical_cell_head_digest_v1(
++        original.cell_id(),
++        original.generation(),
++        original.encoder_digest(),
++        original.input_width(),
++        original.action_width(),
++        &weights,
++        original.bias_q24(),
++        original.abstain_threshold_q24(),
++    );
++    let head = CellHeadV1::new(
++        original.cell_id().clone(),
++        original.generation(),
++        original.encoder_digest(),
++        digest,
++        original.input_width(),
++        original.action_width(),
++        weights,
++        original.bias_q24().to_vec(),
++        original.abstain_threshold_q24(),
++    )
++    .unwrap();
++    let mut f = Fixture::new(Some(encode_head_v1(&head).unwrap()));
++    f.head = head;
++    let (_, record) = actual_record(&f);
++    assert_eq!(
++        record.attempt.head_error,
++        Some(HeadAdapterError::ParameterRange)
++    );
++    assert!(record.attempt.credit_receipt.is_some());
++    assert_eq!(record.attempt.result, Err(CellExecutionError::InvalidInput));
++}
+--- a/temporal/lib.rs
++++ b/temporal/lib.rs
+@@ -17,3 +17,10 @@
+ #[cfg(test)]
+ #[path = "material_tests.rs"]
+ mod tests;
++
++mod completion;
++mod completion_wire;
++mod error_wire;
++pub use completion::ScalarCreditCompletionV1;
++#[cfg(test)]
++mod completion_tests;

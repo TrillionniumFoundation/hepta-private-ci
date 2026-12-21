@@ -1,0 +1,100 @@
+cargo test --offline --locked -p codex-hepta-temporal-durable-research completion_tests -- --nocapture
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.230
+   Compiling zeroize v1.9.1
+   Compiling const-oid v0.9.6
+   Compiling semver v1.0.28
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling zmij v1.0.23
+   Compiling sha2 v0.10.9
+   Compiling rustc_version v0.4.1
+   Compiling der v0.7.10
+   Compiling syn v3.0.10
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling spki v0.7.3
+   Compiling curve25519-dalek v4.1.3
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/hepta-types)
+   Compiling serde_derive v1.0.230
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling pkcs8 v0.10.2
+   Compiling subtle v2.6.1
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/hepta-infer-core)
+   Compiling ed25519-dalek v2.2.0
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/hepta-learning-artifacts)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/hepta-neuron)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-head-candidate-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/candidate)
+   Compiling codex-hepta-source-admission-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/admission)
+   Compiling codex-hepta-temporal-durable-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2/temporal)
+warning: fields `config` and `head_request` are never read
+  --> temporal/../admission/source_fixture.rs:52:9
+   |
+49 | pub struct Fixture {
+   |            ------- fields in this struct
+...
+52 |     pub config: LearningArtifactOwnerServiceConfigV1,
+   |         ^^^^^^
+53 |     pub head_request: LearningArtifactPublishRequestV1,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `reopen` and `request` are never used
+   --> temporal/../admission/source_fixture.rs:255:12
+    |
+ 62 | impl Fixture {
+    | ------------ methods in this implementation
+...
+255 |     pub fn reopen(&mut self) {
+    |            ^^^^^^
+...
+268 |     pub fn request(
+    |            ^^^^^^^
+
+warning: struct `Identity` is never constructed
+   --> temporal/../admission/source_fixture.rs:417:8
+    |
+417 | struct Identity;
+    |        ^^^^^^^^
+
+warning: function `forward` is never used
+   --> temporal/../admission/source_fixture.rs:433:8
+    |
+433 | pub fn forward(head: &CellHeadV1) -> CellHeadOutputV1 {
+    |        ^^^^^^^
+
+warning: `codex-hepta-temporal-durable-research` (lib test) generated 4 warnings
+    Finished `test` profile [unoptimized] target(s) in 8.66s
+     Running unittests lib.rs (target/debug/build/codex-hepta-temporal-durable-research/d7c56499b66f67b0/out/codex_hepta_temporal_durable_research-d7c56499b66f67b0)
