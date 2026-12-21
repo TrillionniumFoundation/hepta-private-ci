@@ -1,6 +1,3 @@
-#[path = "store_version_migration_crypto.rs"]
-mod crypto_migration;
-
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
@@ -14,6 +11,7 @@ use super::MatrixSdkClient;
 use crate::MatrixSdkPaths;
 use crate::MatrixSession;
 use crate::MatrixSidecarConfig;
+use crate::store_version_migration_crypto as crypto_migration;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_matrix_protocol::MATRIX_BINDING_SCHEMA_VERSION;
 use codex_hepta_matrix_protocol::MatrixBindingV1;

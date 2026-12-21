@@ -2192,3 +2192,7 @@ async fn redaction_replay_is_idempotent_without_replacing_original_evidence() ->
     }
     Ok(())
 }
+
+#[cfg(unix)]
+#[path = "support/reconciliation_budget.rs"]
+mod reconciliation_budget;
