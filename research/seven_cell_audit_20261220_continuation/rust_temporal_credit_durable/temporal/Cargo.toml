@@ -1,0 +1,25 @@
+[package]
+name = "codex-hepta-temporal-durable-research"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+doctest = false
+
+[dependencies]
+codex-hepta-head-candidate-research = { path = "../candidate" }
+codex-hepta-source-admission-research = { path = "../admission" }
+codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+[dev-dependencies]
+ed25519-dalek.workspace = true
+pretty_assertions.workspace = true
+
+[lints]
+workspace = true
