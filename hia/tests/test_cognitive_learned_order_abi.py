@@ -131,6 +131,7 @@ QUALIFICATION_PATHS = (
     'codex-rs/hepta-memory-retrieval/src/decision.rs',
     'codex-rs/hepta-memory-retrieval/src/decision_tests.rs',
     'codex-rs/hepta-types/src/fixed.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs',
 )
 
 

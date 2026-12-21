@@ -1,8 +1,9 @@
 //! Borrowed-ABI ordering of validated generation-bound candidates.
 //!
-//! The union owner supplies complete identity order; the Engram owner supplies
-//! weighted-score/identity order. Both retain their secondary order through
-//! original input positions, without shortening identities or score values.
+//! The union owner supplies complete identity order; Engram selection supplies
+//! weighted-score/identity order, and settled active nodes supply complete node
+//! identity order. Each retains its secondary order through original input
+//! positions, without shortening identities or score values.
 
 use super::CandidateUnionEntryV1;
 use super::MAX_GENERATION_BOUND_CANDIDATES;

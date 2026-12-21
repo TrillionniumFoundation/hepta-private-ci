@@ -887,12 +887,16 @@ pub fn settle_engram(
             }
         })
         .collect::<Vec<_>>();
+    #[cfg(not(feature = "hia-native"))]
     active_nodes.sort_by(|left, right| {
         right
             .activation
             .cmp(&left.activation)
             .then_with(|| left.node_id.cmp(&right.node_id))
     });
+    #[cfg(feature = "hia-native")]
+    crate::generation_bound::order_admitted_scores(&mut active_nodes, |node| node.activation.raw())
+        .map_err(|_| EngramErrorV1::Arithmetic)?;
 
     // Exactly one contribution per canonical edge. The edge ordinal breaks
     // ties by source, target and relation, without cloning discarded IDs.

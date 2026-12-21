@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 13921,
-      "sha256": "2089f7e7a4ed1be34426180232ed2d2370e7f55481f9a8612ac5b495eb9eeb9b"
+      "bytes": 13993,
+      "sha256": "9bc05a3e05521a345605d5f72ddfbb910391c255d9b3462e528f8c7f0226b574"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -157,8 +157,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs",
-      "bytes": 4937,
-      "sha256": "7dc5a00ead34d74376676f63563a7700071df9989fee3ef7b1d26b3ecd28073f"
+      "bytes": 5002,
+      "sha256": "b26ec216f5509baa8f62bd5feda268e417afa5f2444ca7d658f160c81bbc7807"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native_tests.rs",
@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 147694,
-      "sha256": "828dd4801ee8ad609ff796824faebd182fe9ea377f45715b11e7ca5a7e205da5"
+      "bytes": 148382,
+      "sha256": "e4d470fc599e9ea44708192a802507d97ccd8841e17ea38dd4bf8d4f0b4fc0a0"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -217,13 +217,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 59361,
-      "sha256": "45cbcf0638659fedc03a6b5f1f89f08b4ea161a5778a6fe032356e769d5e015c"
+      "bytes": 59586,
+      "sha256": "d727409589f1c1dc3832d85edabf526be6b7643c814f1afb0ba54786f32c1407"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "bytes": 85127,
-      "sha256": "dfb1fc4ad22186f4e2db8e57183aaf56bc17fcf3f2386969691cf202e5a51bec"
+      "bytes": 85193,
+      "sha256": "fac376a9ce575abb38718ae3b70f34f972599cef6c510d211a632525ef46cad5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
@@ -244,6 +244,11 @@
       "path": "codex-rs/hepta-types/src/fixed.rs",
       "bytes": 5451,
       "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs",
+      "bytes": 7513,
+      "sha256": "e5aab013f5534faa22334b3aa27936a522705d6837dc18c157a0106299c43c9f"
     }
   ],
   "validation": {
@@ -287,7 +292,7 @@
     "tie_rank": "The existing ranked vector is an order-preserving filtered subsequence of a validated union: weighted_score descending, full StableId ascending, Revision ascending. Original input position preserves all three secondary keys.",
     "shared_adapter": "generation_bound_order_native.rs encodes each score once and validates reply ordering against those exact signed bytes. Union canonical identity checks remain in its own entry. Complete permutation validation precedes every swap.",
     "error_order": "Only the original final sort location changes. The selector returns Result; recall_with_engram maps RecallErrorV1 through EngramErrorV1::Recall and observe_retrieval_assignment maps through InvalidRecall after their original prior validations. Native refusal/malformed replies retain the shared Arithmetic boundary, without fallback or successful empty/abstained results.",
-    "owner_retained": "eligible_support sorting, maximum_results take, original field copies, disposition/omitted/digest/authority and full receipt/assignment validation. Settling, Q32 methods, graph algorithms and persistence are unchanged.",
+    "owner_retained": "eligible_support sorting, maximum_results take, original field copies, disposition/omitted/digest/authority and full receipt/assignment validation. Settling arithmetic, Q32 methods, graph algorithms and persistence are unchanged; final active-node receipt ordering is described separately below.",
     "semantic_reference": {
       "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
@@ -310,6 +315,42 @@
     "ordinary_host_tests": "Frozen original selector and packet construction plus complete expected generated/assignment objects; actual shared encoder/validator/swap functions receive explicit independent Rust protocol fixtures. These fixtures do not execute or qualify HIA.",
     "current_native_qualification": "NOT_RUN",
     "current_owner_qualification": "NOT_RUN",
+    "historical_pass_transferred": false
+  },
+  "active_node_consumer": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "function": "settle_engram: final active_nodes order",
+    "direct_production_caller": "engram.rs::recall_with_engram",
+    "generation_bound_production_chain": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> settle_engram",
+    "maximum_active_nodes": 448,
+    "maximum_per_population": 64,
+    "populations": 7,
+    "score_domain": "Complete positive FixedQ32 activation.raw() values through 2^32, with no conversion or new arithmetic.",
+    "input_rank": "snapshot.indexed() rejects non-strict complete StableId node order before policy validation. expanded is an ascending enumeration subsequence; the active filter and object construction preserve this order. Original row position is therefore the exact complete node_id tie rank.",
+    "bound_proof": "The unchanged sparse_select truncates each of seven populations to policy.maximum_active_per_population <= 64, then truncates the combined ranks to policy.maximum_active_nodes <= 448 and zeros every other activation. The final positive/minimum-activation filter can only reduce this set.",
+    "shared_adapter": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs::order_admitted_scores",
+    "maximum_input_bytes": 3600,
+    "maximum_output_bytes": 3600,
+    "maximum_workspace_bytes": 3584,
+    "original_order": "activation descending, complete StableId node_id ascending",
+    "native_reply_acceptance": "Exact extent/version/count, complete in-range unique permutation and adjacent signed-score/input-rank order are all checked before the first object swap.",
+    "error_order": "Only the original final active_nodes comparator location changes. Cue, union, snapshot, policy, generation checks and all original checked settling arithmetic retain their order before it. A native/codec refusal maps to EngramErrorV1::Arithmetic at this location, without fallback or a successful empty receipt.",
+    "retained_after_call": "Original path filtering/selection, contradiction calculation, resource receipt, full receipt fields and digest logic remain byte-identical.",
+    "default_feature": "The original Rust sort_by comparator is retained byte-for-byte under not(hia-native). No feature, dependency, kernel, ABI or capacity changes.",
+    "semantic_reference": {
+      "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 84858,
+      "sha256": "7926ec7327c565103718345c1f2bd682629d67f7aa720342159c40a19af41270",
+      "git_blob": "881b2b1e5464c3a8b42cfa8dc3af49b775ed9e26",
+      "function": "tests::reference::settle_engram",
+      "function_bytes": 11922,
+      "function_sha256": "e35d2b62072da4c7ff98646f47c3a13507c3eb96c911312310065fa5098d0b8b",
+      "function_and_original_test_prefix_preserved": true
+    },
+    "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification.",
+    "current_owner_qualification": "NOT_RUN",
+    "current_native_qualification": "NOT_RUN",
     "historical_pass_transferred": false
   }
 }
