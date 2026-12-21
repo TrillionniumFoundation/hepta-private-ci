@@ -8,6 +8,8 @@
 
 本文给出一个直接连接：在明确的参数积分器动力学下，端点最小能量编辑正好等价于连续时间参数场的最小作用量问题。这为本轮固定特征求解器提供了一个有限、可复核的控制解释。
 
+沿网络深度 s 建模时，X₀=encoder(x) 可以是激活状态的初值，θ(s) 则是驱动激活演化的参数控制场；终端约束是 readout(X₁) 接近 y。沿训练时间 t 建模时，Θ₀ 来自已知 checkpoint，终端约束是 F_{Θ_T}(x)=y。双轴参数场 θ(s,t) 还需要明确深度结构、训练动力学和函数空间。同一激活端点通常容许许多控制场，两个时间轴也不能直接混用。
+
 ## 2. 可识别性与正则选择
 
 设观测映射 G: Rᵖ→Rᵐ 在某个解 θ* 邻域可微，且该邻域的 Jacobian 秩恒为 r。常秩定理给出：在局部适当坐标下，G 的等值集具有 p−r 个自由方向。若 r<p，观测在该邻域不能识别唯一参数。
@@ -109,6 +111,19 @@ d\Theta_t=b(\Theta_t,V_t)dt+\Sigma(\Theta_t,V_t)dW_t,
 
 随机控制的反向变量还包含鞅系数 Z，Hamiltonian 包括 Z 与扩散的配对项。终端梯度结构仍由终端目标决定；它不会把标签直接转换成已经知道的参数或伴随边界。本轮没有把随机训练的存在唯一性或全局复杂度从确定性积分器命题中推出。
 
+为给出一个明确而有限的随机例式，令扩散 σ(Θ) 不直接依赖控制，控制集凸，并假定所需的光滑性、可积性与最优控制存在。采用本文的最小化符号，第一伴随系统写为
+
+\[
+\begin{aligned}
+d\Theta_t&=b(\Theta_t,u_t)dt+\sigma(\Theta_t)dW_t,\\
+dY_t&=-\partial_\theta H(\Theta_t,u_t,Y_t,Z_t)dt+Z_t dW_t,\\
+H(\theta,u,Y,Z)&=L(\theta,u)+Y^\top b(\theta,u)
+ +\operatorname{tr}(Z^\top\sigma(\theta)).
+\end{aligned}
+\]
+
+控制方向的必要变分不等式在 Hamiltonian 对 u 凸时可写成 u_t∈argmin_u H，终端条件仍来自上述目标和约束。仅控制方向凸，不足以把一般全网络必要条件变为充分全局最优条件。若扩散受控制且允许非凸控制域，不能不加说明地只沿用这一简化的一阶系统；一般随机最大值原理还涉及相应的二阶变分与伴随结构。给定 x,y 不会同时确定 b、σ、L、过滤和这一前后向系统的解。
+
 ## 5. 哪一类端点能直接消元
 
 固定特征时，精确 logit 端点可写成 AU=B。若 B 在 A 的值域内，最小能量问题
@@ -124,6 +139,14 @@ U_0=Q_0^{-1}A^\top(AQ_0^{-1}A^\top)^\dagger B.
 \]
 
 **验证。** 任意其他可行点为 U₀+W 且 AW=0。由 Q₀U₀=AᵀΛ 得 \(\langle W,Q_0U_0\rangle=0\)，故 E₀(U₀+W)=E₀(U₀)+E₀(W)，Q₀ 正定给出唯一性。这是受限线性逆问题的原坐标结论。
+
+例如 F_W(x)=Wx、已知 W₀ 且 x≠0 时，所有满足单个目标输出的更新为
+
+\[
+\Delta W=\frac{(y-W_0x)x^\top}{\|x\|^2}+K,\qquad Kx=0.
+\]
+
+最小 Frobenius 能量选择 K=0；正交分解可直接验证其唯一性。其余 K 说明同一个 x,y 并未识别历史权重。若 x=0，则 y≠0 时不可行；y=0 时输出本身不约束 W，最小更新选择 ΔW=0。
 
 本轮增加独立风险预算 \(\|FU\|_F^2/2\le b\)，保持原 Q₀ 能量，所得标量乘子解见 `DUAL_QUADRATIC_BOUNDARY_ZH.md`。把 Q₀ 直接改成风险矩阵会改变优化目标。
 
@@ -193,11 +216,13 @@ R_*(U)=\tfrac12\operatorname{tr}(U^\top C_*U)
 
 上界由 D≼νI 得到；D=νI 属于集合并达到等号。这是给定协方差不确定集合的精确稳健约束。ν 的选择必须由适用的分布假设、独立数据或确定性表示界支持，不能从一个训练面板的成功自动推出。
 
-本轮真实几何中，已暴露风险和保护仍留下 16 个自由方向，单独令经验风险接近零并未约束这些方向的新数据风险。最小能量减少了这一风险来源，但不等于给出了适用的 κ、ν。新 64 行将独立评价候选；评价后可分析覆盖缺口，不能再把同一面板作为新的未见数据使用。
+本轮真实几何中，已暴露风险和保护仍留下 16 个自由方向，单独令经验风险接近零并未约束这些方向的新数据风险。最小能量减少了这一风险来源，但不等于给出了适用的 κ、ν。冻结的新64行已经完成实际评价：主候选通过原路径和保护门，平均 NLL 上升1.4061762256，失败于原0.01质量门，见 `fresh64/ACTUAL_REVIEW_ZH.md`。评价后的覆盖诊断见 `fresh64/coverage_diagnostic_v1/README_ZH.md`；同一面板现在用于诊断，不再作为未来候选的未见验收数据。
 
 ## 8. 资料与本轮关系
 
 - [Li, Chen, Tai and E, JMLR 18(165), 2018](https://jmlr.org/papers/v18/17-653.html)：最大值原理用于神经网络训练的已发表背景。
+- [Peng, SIAM Journal on Control and Optimization 28(4), 1990](https://epubs.siam.org/doi/10.1137/0328054)：一般随机最大值原理，包括控制进入扩散及非凸控制域的情况。
+- [Peng and Wu, SIAM Journal on Control and Optimization 37(3), 1999](https://epubs.siam.org/doi/10.1137/S0363012996313549)：在其规定条件下，完全耦合 FBSDE 的存在唯一性及随机 Hamilton 系统背景。
 - [Boyd and Vandenberghe, Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)：凸二次问题、对偶与最优性条件的背景。
 - `COVERAGE_AND_BOUNDARY_INFORMATION_ZH.md`：本轮风险覆盖的充要条件与精确存储数据秩。
 - `POSITIVE_RISK_TANGENT_BOUND_PROOF_ZH.md`：原正风险预算的对偶下界与候选差距。
