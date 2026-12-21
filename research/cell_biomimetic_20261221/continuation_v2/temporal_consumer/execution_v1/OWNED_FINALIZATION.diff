@@ -1,0 +1,1576 @@
+--- as_tested/codex-rs/hepta-agentd/src/cell_learning_source_policy.rs
++++ finalized/codex-rs/hepta-agentd/src/cell_learning_source_policy.rs
+@@ -111,7 +111,9 @@
+         let now = clock.now_unix_ms()? / 1000;
+         let current = owner.current_registry_view(now)?;
+         let verified = selector.verify(&selection, &current, now)?;
+-        let manifest = current.registry().manifest(source.artifact_id())
++        let manifest = current
++            .registry()
++            .manifest(source.artifact_id())
+             .ok_or("selected source artifact is absent")?;
+         if verified.artifact_id() != source.artifact_id()
+             || manifest.content_digest != source.binding().spec.artifact_digest
+@@ -124,10 +126,15 @@
+         }
+         let selection_digest = verified.selection_digest();
+         let activation_binding = cell_head_cold_start_binding_v1(
+-            &identity, source.binding(), &profile, selection_digest,
++            &identity,
++            source.binding(),
++            &profile,
++            selection_digest,
+         )?;
+         activation.verifier.verify_use(
+-            activation.lease_id.as_str(), activation.revision, &activation_binding,
++            activation.lease_id.as_str(),
++            activation.revision,
++            &activation_binding,
+         )?;
+         source.check_current(owner, clock)?;
+         Ok(Self {
+@@ -144,8 +151,12 @@
+         })
+     }
+ 
+-    pub fn binding(&self) -> &CellActionHeadBindingV1 { &self.binding }
+-    pub fn profile(&self) -> &CanonicalPolicyProfileV1 { &self.profile }
++    pub fn binding(&self) -> &CellActionHeadBindingV1 {
++        &self.binding
++    }
++    pub fn profile(&self) -> &CanonicalPolicyProfileV1 {
++        &self.profile
++    }
+ 
+     fn require_source<S: CurrentCellHeadPolicySourceV1>(
+         &self,
+@@ -166,12 +177,15 @@
+         learning: Arc<IntuitionPolicyLearningSink>,
+     ) -> CellHeadColdStartResultV1<AgentdIntuitionPolicyHostV1> {
+         self.activation.verifier.verify_use(
+-            self.activation.lease_id.as_str(), self.activation.revision,
++            self.activation.lease_id.as_str(),
++            self.activation.revision,
+             &self.activation_binding,
+         )?;
+         let profile = &self.profile;
+         Ok(AgentdIntuitionPolicyHostV1::new_product(
+-            self.identity.agent_id.clone(), self.identity.spawn_generation, verifier,
++            self.identity.agent_id.clone(),
++            self.identity.spawn_generation,
++            verifier,
+             AgentdIntuitionPolicyPinsV2 {
+                 policy_profile_digest: canonical_policy_profile_digest_v1(profile)?,
+                 policy_digest: profile.policy_digest,
+--- as_tested/codex-rs/hepta-agentd/src/cell_learning_source_score.rs
++++ finalized/codex-rs/hepta-agentd/src/cell_learning_source_score.rs
+@@ -33,10 +33,15 @@
+             || request.objective_class_digest != self.profile.objective_class_digest
+             || request.calibration.artifact_digest != self.profile.calibration_artifact_digest
+             || request.ood.artifact_digest != self.profile.ood_artifact_digest
+-            || request.candidates.iter().map(|candidate| &candidate.candidate_id)
++            || request
++                .candidates
++                .iter()
++                .map(|candidate| &candidate.candidate_id)
+                 .ne(self.binding.spec.candidate_ids.iter())
+         {
+-            return Err("policy input differs from the selected profile or action interpretation".into());
++            return Err(
++                "policy input differs from the selected profile or action interpretation".into(),
++            );
+         }
+         if request.decision_id != before.decision_id
+             || request.objective_digest != before.objective_digest
+@@ -60,48 +65,65 @@
+         let request_digest = input.digest_for(&self.binding)?;
+         source.check_current(owner, clock)?;
+         let now = clock.now_unix_ms()? / 1000;
+-        self.selector.verify(&self.selection, &owner.current_registry_view(now)?, now)?;
++        self.selector
++            .verify(&self.selection, &owner.current_registry_view(now)?, now)?;
+         let token = self.activation.verifier.verify_use(
+-            self.activation.lease_id.as_str(), self.activation.revision, &self.activation_binding,
++            self.activation.lease_id.as_str(),
++            self.activation.revision,
++            &self.activation_binding,
+         )?;
+         let lease_digest = Digest32::of_bytes(&serde_json::to_vec(token.lease())?);
+         let profile_digest = canonical_policy_profile_digest_v1(&self.profile)?;
+         let numerical = self.activation.verifier.with_verified_use(
+             token,
+             &self.activation_binding,
+-            || source.execute_current(owner, clock, &input, |admission| {
+-                let now = clock.now_unix_ms()? / 1000;
+-                let current = owner.current_registry_view(now)?;
+-                self.selector.verify(&self.selection, &current, now)?;
+-                if admission.artifact_digest != self.binding.spec.artifact_digest
+-                    || admission.binding_digest != self.binding.binding_digest
+-                    || admission.request_digest != request_digest
+-                    || admission.source_use_digest != self.source_use_digest
+-                    || admission.registry_head_digest != current.receipt().head_digest
+-                    || admission.registry_witness_digest != current.witness_digest()
+-                    || admission.artifact_owner_trust_digest != current.trust_digest()
+-                {
+-                    return Err("source admission differs from selected task or current owner".into());
+-                }
+-                persist_admission(&CellHeadColdAdmissionV1 {
+-                    numerical: admission.clone(),
+-                    selection_digest: self.selection_digest,
+-                    activation_lease_digest: lease_digest,
+-                    policy_profile_digest: profile_digest,
++            || {
++                source.execute_current(owner, clock, &input, |admission| {
++                    let now = clock.now_unix_ms()? / 1000;
++                    let current = owner.current_registry_view(now)?;
++                    self.selector.verify(&self.selection, &current, now)?;
++                    if admission.artifact_digest != self.binding.spec.artifact_digest
++                        || admission.binding_digest != self.binding.binding_digest
++                        || admission.request_digest != request_digest
++                        || admission.source_use_digest != self.source_use_digest
++                        || admission.registry_head_digest != current.receipt().head_digest
++                        || admission.registry_witness_digest != current.witness_digest()
++                        || admission.artifact_owner_trust_digest != current.trust_digest()
++                    {
++                        return Err(
++                            "source admission differs from selected task or current owner".into(),
++                        );
++                    }
++                    persist_admission(&CellHeadColdAdmissionV1 {
++                        numerical: admission.clone(),
++                        selection_digest: self.selection_digest,
++                        activation_lease_digest: lease_digest,
++                        policy_profile_digest: profile_digest,
++                    })
+                 })
+-            }),
++            },
+         )??;
+-        let activation_postcheck = self.activation.verifier.verify_use(
+-            self.activation.lease_id.as_str(), self.activation.revision, &self.activation_binding,
+-        ).map(|_| ()).map_err(Into::into);
++        let activation_postcheck = self
++            .activation
++            .verifier
++            .verify_use(
++                self.activation.lease_id.as_str(),
++                self.activation.revision,
++                &self.activation_binding,
++            )
++            .map(|_| ())
++            .map_err(Into::into);
+         let selection_postcheck = (|| -> CellHeadColdStartResultV1<()> {
+             let now = clock.now_unix_ms()? / 1000;
+-            self.selector.verify(&self.selection, &owner.current_registry_view(now)?, now)?;
++            self.selector
++                .verify(&self.selection, &owner.current_registry_view(now)?, now)?;
+             Ok(())
+         })();
+         let scored = (|| -> CellHeadColdStartResultV1<CellHeadScoredPolicyInputV1> {
+-            if numerical.source_postcheck.is_err() || numerical.artifact_postcheck.is_err()
+-                || activation_postcheck.is_err() || selection_postcheck.is_err()
++            if numerical.source_postcheck.is_err()
++                || numerical.artifact_postcheck.is_err()
++                || activation_postcheck.is_err()
++                || selection_postcheck.is_err()
+                 || numerical.authority != AuthorityPosture::DENY_ALL
+                 || numerical.numerical.authority != AuthorityPosture::DENY_ALL
+                 || numerical.numerical.binding_digest != self.binding.binding_digest
+@@ -109,17 +131,21 @@
+             {
+                 return Err("current use or numerical binding refused policy input".into());
+             }
+-            let output = numerical.numerical.outcome.as_ref()
++            let output = numerical
++                .numerical
++                .outcome
++                .as_ref()
+                 .map_err(std::string::ToString::to_string)?;
+             if output.abstain || output.action_logits_q24.len() != request.candidates.len() {
+                 return Err("head abstained or output width changed".into());
+             }
+-            for (candidate, value) in request.candidates.iter_mut()
++            for (candidate, value) in request
++                .candidates
++                .iter_mut()
+                 .zip(output.action_logits_q24.iter())
+             {
+-                candidate.utility = FixedQ32::from_raw(
+-                    value.checked_mul(256).ok_or("Q24 to Q32 overflow")?,
+-                );
++                candidate.utility =
++                    FixedQ32::from_raw(value.checked_mul(256).ok_or("Q24 to Q32 overflow")?);
+             }
+             request.completeness.candidate_set_digest =
+                 canonical_candidate_set_digest_v1(&request.candidates)?;
+@@ -128,7 +154,9 @@
+                 feature_snapshot_digest: input.input_digest,
+                 feature_schema_digest: input.source_profile_digest,
+                 scorer_contract_digest: self.profile.scorer.scorer_contract_digest,
+-                candidate_identity_digest: canonical_candidate_identity_digest_v2(&request.candidates)?,
++                candidate_identity_digest: canonical_candidate_identity_digest_v2(
++                    &request.candidates,
++                )?,
+                 scored_outputs_digest: canonical_scored_outputs_digest_v2(&request)?,
+                 policy_digest: request.policy_digest,
+                 policy_generation: PolicyGeneration::new(request.policy_generation)?,
+@@ -136,10 +164,17 @@
+             let assignment = AssignmentCommitmentV2::Deterministic {
+                 distribution_digest: canonical_assignment_distribution_digest_v2(&request)?,
+             };
+-            Ok(CellHeadScoredPolicyInputV1 { request, scoring, assignment })
++            Ok(CellHeadScoredPolicyInputV1 {
++                request,
++                scoring,
++                assignment,
++            })
+         })();
+         Ok(CellHeadSourceColdAttemptV1 {
+-            numerical, activation_postcheck, selection_postcheck, scored,
++            numerical,
++            activation_postcheck,
++            selection_postcheck,
++            scored,
+         })
+     }
+ }
+--- as_tested/codex-rs/hepta-agentd/src/lib.rs
++++ finalized/codex-rs/hepta-agentd/src/lib.rs
+@@ -27,9 +27,9 @@
+ mod cell_head_model_update_lease;
+ mod cell_head_source_set_model_update_lease;
+ mod cell_learning_cold_start;
+-mod cell_learning_source_policy;
+ mod cell_learning_dataset;
+ mod cell_learning_runtime;
++mod cell_learning_source_policy;
+ #[cfg(unix)]
+ mod cell_learning_training;
+ mod cell_semantic_binding;
+@@ -130,16 +130,16 @@
+ pub use cell_learning_cold_start::CellHeadColdStartResultV1;
+ pub use cell_learning_cold_start::CellHeadScoredPolicyInputV1;
+ pub use cell_learning_cold_start::cell_head_cold_start_binding_v1;
+-pub use cell_learning_source_policy::CellHeadCurrentSourceAttemptV1;
+-pub use cell_learning_source_policy::CellHeadSourceColdAttemptV1;
+-pub use cell_learning_source_policy::CellHeadSourceColdPolicyV1;
+-pub use cell_learning_source_policy::CurrentCellHeadPolicySourceV1;
+ pub use cell_learning_dataset::AgentdCellLearningDatasetV1;
+ pub use cell_learning_dataset::CellLearningDatasetErrorV1;
+ pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
+ pub use cell_learning_runtime::AgentdCellLearningObservationV1;
+ pub use cell_learning_runtime::CellLearningObservationCapacityV1;
+ pub use cell_learning_runtime::CellLearningSampleUseV1;
++pub use cell_learning_source_policy::CellHeadCurrentSourceAttemptV1;
++pub use cell_learning_source_policy::CellHeadSourceColdAttemptV1;
++pub use cell_learning_source_policy::CellHeadSourceColdPolicyV1;
++pub use cell_learning_source_policy::CurrentCellHeadPolicySourceV1;
+ #[cfg(unix)]
+ pub use cell_learning_training::CellLearningCandidateRouteV1;
+ #[cfg(unix)]
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/agentd_tests.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/agentd_tests.rs
+@@ -3,32 +3,30 @@
+ //! no public/private constructor bypass and no trimmed Agentd implementation.
+ use super::*;
+ use crate::*;
+-use codex_hepta_head_candidate_research::*;
+ use codex_hepta_learning_artifacts::*;
+ use codex_hepta_neuron::*;
+ use codex_hepta_source_admission_research::*;
+ use codex_hepta_temporal_durable_research::*;
+-use codex_hepta_types::*;
+ use std::os::unix::fs::PermissionsExt;
+ 
+-#[path = "source_fixture.rs"]
+-mod source_fixture;
+ #[path = "authority_fixture.rs"]
+ mod authority_fixture;
++#[path = "policy_commit.rs"]
++mod policy_commit;
++#[path = "projection.rs"]
++mod projection;
+ #[path = "publication_fixture.rs"]
+ mod publication_fixture;
+-#[path = "temporal_fixture.rs"]
+-mod temporal_fixture;
+-#[path = "source_adapter.rs"]
+-mod source_adapter;
+ #[path = "qualification.rs"]
+ mod qualification;
+ #[path = "selection.rs"]
+ mod selection;
+-#[path = "policy_commit.rs"]
+-mod policy_commit;
+-#[path = "projection.rs"]
+-mod projection;
++#[path = "source_adapter.rs"]
++mod source_adapter;
++#[path = "source_fixture.rs"]
++mod source_fixture;
++#[path = "temporal_fixture.rs"]
++mod temporal_fixture;
+ use projection::projection;
+ 
+ type PipelineResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+@@ -43,7 +41,10 @@
+     Ok(())
+ }
+ fn write_bytes(root: &Path, name: &str, bytes: &[u8]) -> PipelineResult {
+-    let mut file = OpenOptions::new().write(true).create_new(true).open(root.join(name))?;
++    let mut file = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(root.join(name))?;
+     file.write_all(bytes)?;
+     file.sync_all()?;
+     File::open(root)?.sync_all()?;
+@@ -53,10 +54,13 @@
+     private_dir(target)?;
+     for entry in std::fs::read_dir(source)? {
+         let entry = entry?;
+-        if entry.file_type()?.is_dir() { archive(&entry.path(), &target.join(entry.file_name()))?; }
+-        else if entry.file_type()?.is_file() {
++        if entry.file_type()?.is_dir() {
++            archive(&entry.path(), &target.join(entry.file_name()))?;
++        } else if entry.file_type()?.is_file() {
+             std::fs::copy(entry.path(), target.join(entry.file_name()))?;
+-        } else { return Err("unexpected owner archive entry".into()); }
++        } else {
++            return Err("unexpected owner archive entry".into());
++        }
+     }
+     Ok(())
+ }
+@@ -73,26 +77,41 @@
+         let path = std::path::PathBuf::from(path);
+         std::fs::create_dir(&path)?;
+         path
+-    } else { tempfile::tempdir()?.keep() };
++    } else {
++        tempfile::tempdir()?.keep()
++    };
+     private_dir(&root)?;
+     println!("temporal_consumer_root={}", root.display());
+     let identity = fixture.state.identity().clone();
+     let objectives = Arc::new(AgentdObjectiveInputOwnerV1::new(
+-        identity.agent_id.clone(), identity.spawn_generation,
+-        ObjectiveInputCapacityV1 { maximum_records: 4, maximum_objective_bytes: 1_048_576 },
++        identity.agent_id.clone(),
++        identity.spawn_generation,
++        ObjectiveInputCapacityV1 {
++            maximum_records: 4,
++            maximum_objective_bytes: 1_048_576,
++        },
+     )?);
+     let (client, cancellation, task) = attach(&fixture, Arc::clone(&objectives)).await;
+-    client.objective_start(request(&fixture, 1, &["read"])).await?;
+-    let first = objectives.get(&id("run.capture.1"))?.ok_or("first actual task absent")?;
++    client
++        .objective_start(request(&fixture, 1, &["read"]))
++        .await?;
++    let first = objectives
++        .get(&id("run.capture.1"))?
++        .ok_or("first actual task absent")?;
+     let (_, initial) = policy_inputs(&first);
+     let encoder = CalibratedCellActivationProfileV1::new(CalibratedCellProfileSpecV1 {
+-        candidate_ids: [initial.candidates[0].candidate_id.clone(), initial.candidates[1].candidate_id.clone()],
++        candidate_ids: [
++            initial.candidates[0].candidate_id.clone(),
++            initial.candidates[1].candidate_id.clone(),
++        ],
+         action_semantics_digest: digest("fixed-read-wait-actions-before-training"),
+         score_semantics_digest: digest("fixed-existing-policy-coordinates"),
+-        policy_digest: initial.policy_digest, policy_generation: initial.policy_generation,
++        policy_digest: initial.policy_digest,
++        policy_generation: initial.policy_generation,
+         objective_class_digest: initial.objective_class_digest,
+         maximum_in_domain_ood_score: initial.ood.maximum_in_domain_score,
+-        utility_lower: FixedQ32::ZERO, utility_upper: FixedQ32::from_raw(2_i64 << 32),
++        utility_lower: FixedQ32::ZERO,
++        utility_upper: FixedQ32::from_raw(2_i64 << 32),
+     })?;
+     let plan = serde_json::to_vec(&serde_json::json!({
+         "reference_action":"action.read", "decision_rule":"strict-read-logit-greater-than-wait-and-no-abstain",
+@@ -113,70 +132,170 @@
+     let input_root = root.join("task-inputs");
+     private_dir(&input_root)?;
+     let inputs = open(&input_root, &scope(&first))?;
+-    let status = client.run_status(first.record().snapshot.run_id.to_string()).await?.unwrap();
+-    client.run_cancel(first.record().snapshot.run_id.to_string(), status.revision, "frozen-plan-created".into()).await?;
++    let status = client
++        .run_status(first.record().snapshot.run_id.to_string())
++        .await?
++        .unwrap();
++    client
++        .run_cancel(
++            first.record().snapshot.run_id.to_string(),
++            status.revision,
++            "frozen-plan-created".into(),
++        )
++        .await?;
+     // This task does not exist until both real temporal training journals close.
+-    client.objective_start(request(&fixture, 2, &["read"])).await?;
+-    let heldout = objectives.get(&id("run.capture.2"))?.ok_or("holdout absent")?;
++    client
++        .objective_start(request(&fixture, 2, &["read"]))
++        .await?;
++    let heldout = objectives
++        .get(&id("run.capture.2"))?
++        .ok_or("holdout absent")?;
+     let (run, mut policy_input) = policy_inputs(&heldout);
+     policy_input.decision_id = id("post-temporal-holdout");
+-    let holdout = Fresh { input: inputs.capture(&identity, &heldout, &run, &policy_input)?, source: heldout, run };
++    let holdout = Fresh {
++        input: inputs.capture(&identity, &heldout, &run, &policy_input)?,
++        source: heldout,
++        run,
++    };
+     let plan_digest = Digest32::of_bytes(&plan);
+-    let bad_quality = qualification::evaluate(&mut bad, &holdout, &encoder, &selection::Clock, plan_digest)?;
+-    let good_quality = qualification::evaluate(&mut good, &holdout, &encoder, &selection::Clock, plan_digest)?;
++    let bad_quality =
++        qualification::evaluate(&mut bad, &holdout, &encoder, &selection::Clock, plan_digest)?;
++    let good_quality = qualification::evaluate(
++        &mut good,
++        &holdout,
++        &encoder,
++        &selection::Clock,
++        plan_digest,
++    )?;
+     assert!(!bad_quality.passed);
+     assert!(good_quality.passed);
+     let mut bad_selector = selection::Selector::new(&bad)?;
+     assert!(bad_selector.select(&bad, &bad_quality)?.is_none());
+     assert_eq!(bad_selector.issued, 0);
+-    assert!(bad.owner.acknowledged_publication_receipt(&bad.issued)?.is_some());
++    assert!(bad
++        .owner
++        .acknowledged_publication_receipt(&bad.issued)?
++        .is_some());
+     let mut good_selector = selection::Selector::new(&good)?;
+-    let selected = good_selector.select(&good, &good_quality)?.ok_or("good was not selected")?;
++    let selected = good_selector
++        .select(&good, &good_quality)?
++        .ok_or("good was not selected")?;
+     let (policy, _activation_owner) = selection::activate(
+-        &root, &identity, &mut good, &good_quality, &good_selector, selected,
++        &root,
++        &identity,
++        &mut good,
++        &good_quality,
++        &good_selector,
++        selected,
+     )?;
+     assert_eq!(good_selector.issued, 1);
+-    let status = client.run_status(holdout.run.run_id.to_string()).await?.unwrap();
+-    client.run_cancel(holdout.run.run_id.to_string(), status.revision, "qualification-finished".into()).await?;
++    let status = client
++        .run_status(holdout.run.run_id.to_string())
++        .await?
++        .unwrap();
++    client
++        .run_cancel(
++            holdout.run.run_id.to_string(),
++            status.revision,
++            "qualification-finished".into(),
++        )
++        .await?;
+     // A different task is first created after selection and activation.
+-    client.objective_start(request(&fixture, 3, &["read"])).await?;
+-    let source = objectives.get(&id("run.capture.3"))?.ok_or("next task absent")?;
++    client
++        .objective_start(request(&fixture, 3, &["read"]))
++        .await?;
++    let source = objectives
++        .get(&id("run.capture.3"))?
++        .ok_or("next task absent")?;
+     let (run, mut next_request) = policy_inputs(&source);
+     next_request.decision_id = id("next-task-after-temporal-activation");
+     next_request.candidates[0].utility = FixedQ32::from_raw(5_i64 << 30);
+-    next_request.completeness.candidate_set_digest = canonical_candidate_set_digest_v1(&next_request.candidates)?;
+-    let next = Fresh { input: inputs.capture(&identity, &source, &run, &next_request)?, source, run };
++    next_request.completeness.candidate_set_digest =
++        canonical_candidate_set_digest_v1(&next_request.candidates)?;
++    let next = Fresh {
++        input: inputs.capture(&identity, &source, &run, &next_request)?,
++        source,
++        run,
++    };
+     assert_ne!(next.input.anchor(), holdout.input.anchor());
+     let scored_request = qualification::request_for(policy.profile(), &next_request);
+     let before = good.model.attempted_executions();
+     let mut changed = scored_request.clone();
+     changed.candidates.reverse();
+-    assert!(good.with_source(|source, owner| policy.score(source, owner, &selection::Clock,
+-        &next.input, &encoder, changed, |_| Ok(()))).is_err());
++    assert!(good
++        .with_source(|source, owner| policy.score(
++            source,
++            owner,
++            &selection::Clock,
++            &next.input,
++            &encoder,
++            changed,
++            |_| Ok(())
++        ))
++        .is_err());
+     assert_eq!(good.model.attempted_executions(), before);
+     let mut wrong_policy = scored_request.clone();
+     wrong_policy.policy_digest = digest("another-policy");
+-    assert!(good.with_source(|source, owner| policy.score(source, owner, &selection::Clock,
+-        &next.input, &encoder, wrong_policy, |_| Ok(()))).is_err());
++    assert!(good
++        .with_source(|source, owner| policy.score(
++            source,
++            owner,
++            &selection::Clock,
++            &next.input,
++            &encoder,
++            wrong_policy,
++            |_| Ok(())
++        ))
++        .is_err());
+     assert_eq!(good.model.attempted_executions(), before);
+-    assert!(bad.with_source(|source, owner| policy.score(source, owner, &selection::Clock,
+-        &next.input, &encoder, scored_request.clone(), |_| Ok(()))).is_err());
+-    let attempt = good.with_source(|source, owner| policy.score(source, owner, &selection::Clock,
+-        &next.input, &encoder, scored_request, |admission| write_bytes(&root, "NEXT_TASK_ADMISSION.json",
+-            &serde_json::to_vec(&serde_json::json!({
+-                "source_use":admission.numerical.source_use_digest.to_string(),
+-                "request":admission.numerical.request_digest.to_string(),
+-                "model":admission.numerical.artifact_digest.to_string(),
+-                "selection":admission.selection_digest.to_string(),
+-                "activation":admission.activation_lease_digest.to_string(),
+-                "profile":admission.policy_profile_digest.to_string(),
+-                "task_input":next.input.anchor().checkpoint_digest.to_string(),
+-            }))?)))?;
++    assert!(bad
++        .with_source(|source, owner| policy.score(
++            source,
++            owner,
++            &selection::Clock,
++            &next.input,
++            &encoder,
++            scored_request.clone(),
++            |_| Ok(())
++        ))
++        .is_err());
++    let attempt = good.with_source(|source, owner| {
++        policy.score(
++            source,
++            owner,
++            &selection::Clock,
++            &next.input,
++            &encoder,
++            scored_request,
++            |admission| {
++                write_bytes(
++                    &root,
++                    "NEXT_TASK_ADMISSION.json",
++                    &serde_json::to_vec(&serde_json::json!({
++                        "source_use":admission.numerical.source_use_digest.to_string(),
++                        "request":admission.numerical.request_digest.to_string(),
++                        "model":admission.numerical.artifact_digest.to_string(),
++                        "selection":admission.selection_digest.to_string(),
++                        "activation":admission.activation_lease_digest.to_string(),
++                        "profile":admission.policy_profile_digest.to_string(),
++                        "task_input":next.input.anchor().checkpoint_digest.to_string(),
++                    }))?,
++                )
++            },
++        )
++    })?;
+     assert_eq!(good.model.attempted_executions(), before + 1);
+     let scored = attempt.scored?;
+     assert!(scored.request.candidates[0].utility > scored.request.candidates[1].utility);
+-    let receipt = policy_commit::commit_with_roles(&root, &identity, policy.profile(),
+-        &good_quality.bytes, scored, &next, |verifier, learning| policy.new_policy_host(verifier, learning))?;
++    let receipt = policy_commit::commit_with_roles(
++        &root,
++        &identity,
++        policy.profile(),
++        &good_quality.bytes,
++        scored,
++        &next,
++        |verifier, learning| policy.new_policy_host(verifier, learning),
++    )?;
+     assert!(receipt.learning.is_some());
+     assert_eq!(good.authority.consumer_entries, fit_calls);
+     assert_eq!(std::fs::read(good.root.join("training"))?, good_training);
+@@ -186,24 +305,42 @@
+     let input = qualification::head_request(&next.input, &encoder, good.model.binding())?;
+     let policy_path = good.root.join("source-policy.json");
+     let before_revoke = good.model.attempted_executions();
+-    assert!(good.with_source(|source, owner| source.execute_current(owner, &selection::Clock,
+-        &input, |_| { authority_fixture::revoke(&policy_path, true); Ok(()) })).is_err());
++    assert!(good
++        .with_source(|source, owner| source.execute_current(
++            owner,
++            &selection::Clock,
++            &input,
++            |_| {
++                authority_fixture::revoke(&policy_path, true);
++                Ok(())
++            }
++        ))
++        .is_err());
+     assert_eq!(good.model.attempted_executions(), before_revoke);
+-    assert!(good.with_source(|source, owner| source.check_current(owner, &selection::Clock)).is_err());
+-    assert!(good.owner.acknowledged_publication_receipt(&good.issued)?.is_some());
+-    write_bytes(&root, "RESULT.json", &serde_json::to_vec_pretty(&serde_json::json!({
+-        "scope":"real-agentd-isolated-functional-source-extension",
+-        "bad_finite_gate":"HOLD", "bad_selector_signatures":bad_selector.issued,
+-        "good_selector_signatures":good_selector.issued, "missing_activation_refused":true,
+-        "candidate_order_substitution_refused":true, "source_substitution_refused":true,
+-        "next_task_original_run":next.input.run_id(), "actual_numerical_entries":good.model.attempted_executions(),
+-        "normal_role_qualified_policy_receipt":format!("{receipt:?}"),
+-        "revocation_during_admission_refused_without_execution":true,
+-        "source_update_entries":good.authority.consumer_entries, "training_bytes_unchanged":true,
+-        "artifact_reopen":"same-process-close-and-reopen", "activation_clock":"controlled-logical-realm",
+-        "production_config_installed":false, "effect_dispatched":false,
+-        "population_benefit_or_RSI_claim":false,
+-    }))?)?;
++    assert!(good
++        .with_source(|source, owner| source.check_current(owner, &selection::Clock))
++        .is_err());
++    assert!(good
++        .owner
++        .acknowledged_publication_receipt(&good.issued)?
++        .is_some());
++    write_bytes(
++        &root,
++        "RESULT.json",
++        &serde_json::to_vec_pretty(&serde_json::json!({
++            "scope":"real-agentd-isolated-functional-source-extension",
++            "bad_finite_gate":"HOLD", "bad_selector_signatures":bad_selector.issued,
++            "good_selector_signatures":good_selector.issued, "missing_activation_refused":true,
++            "candidate_order_substitution_refused":true, "source_substitution_refused":true,
++            "next_task_original_run":next.input.run_id(), "actual_numerical_entries":good.model.attempted_executions(),
++            "normal_role_qualified_policy_receipt":format!("{receipt:?}"),
++            "revocation_during_admission_refused_without_execution":true,
++            "source_update_entries":good.authority.consumer_entries, "training_bytes_unchanged":true,
++            "artifact_reopen":"same-process-close-and-reopen", "activation_clock":"controlled-logical-realm",
++            "production_config_installed":false, "effect_dispatched":false,
++            "population_benefit_or_RSI_claim":false,
++        }))?,
++    )?;
+     archive(&good.fixture.directory, &root.join("good-owner-files"))?;
+     archive(&bad.fixture.directory, &root.join("bad-owner-files"))?;
+     cancellation.cancel();
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/authority_fixture.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/authority_fixture.rs
+@@ -1,7 +1,7 @@
+ // Same controlled owner, adapted only to this integration module.
+ //! Controlled qualification owner only. Never a production or user grant.
++use super::source_fixture::id;
+ use super::source_fixture::Fixture;
+-use super::source_fixture::id;
+ use super::*;
+ use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1 as Auth;
+ use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+@@ -10,9 +10,9 @@
+ use serde::Serialize;
+ use std::fs;
+ use std::path::PathBuf;
+-use std::sync::Arc;
+ use std::sync::atomic::AtomicU64;
+ use std::sync::atomic::Ordering;
++use std::sync::Arc;
+ 
+ #[derive(Serialize, Deserialize)]
+ pub(super) struct Policy {
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/publication_fixture.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/publication_fixture.rs
+@@ -1,12 +1,9 @@
+ //! Controlled existing-owner fixture; no deployment credentials or production claims.
+-use super::*;
++use super::source_fixture::d;
++use super::source_fixture::id;
+ use super::source_fixture::Fixture;
+ use super::source_fixture::NOW;
+-use super::source_fixture::Q;
+-use super::source_fixture::d;
+-use super::source_fixture::id;
+-use codex_hepta_head_candidate_research::encode_head_v1;
+-use codex_hepta_types::*;
++use super::*;
+ use ed25519_dalek::Signer;
+ use ed25519_dalek::SigningKey;
+ 
+@@ -84,4 +81,3 @@
+     f.config.required_current_head = Some(f.head_request.signed_current_head.clone());
+     f.service = Some(LearningArtifactOwnerService::open(f.config.clone()).unwrap());
+ }
+-
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/qualification.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/qualification.rs
+@@ -18,28 +18,38 @@
+     let request = descriptive_calibrated_request_from_bytes_v1(original.request_bytes())?;
+     let input = profile.encode(&request)?;
+     Ok(CellActionHeadRequestV1 {
+-        request_id: request.decision_id, binding_digest: binding.binding_digest,
++        request_id: request.decision_id,
++        binding_digest: binding.binding_digest,
+         source_cell_id: binding.head_cell_id.clone(),
+         source_evidence_digest: original.anchor().checkpoint_digest,
+-        source_profile_digest: input.source_profile_digest(), input_digest: input.input_digest(),
++        source_profile_digest: input.source_profile_digest(),
++        input_digest: input.input_digest(),
+         input_q24: input.values_q24().to_vec(),
+     })
+ }
+ 
+ pub(super) fn evaluate(
+-    case: &mut TemporalCase, task: &Fresh, encoder: &CalibratedCellActivationProfileV1,
+-    clock: &dyn AuthorityClock, frozen_plan: Digest32,
++    case: &mut TemporalCase,
++    task: &Fresh,
++    encoder: &CalibratedCellActivationProfileV1,
++    clock: &dyn AuthorityClock,
++    frozen_plan: Digest32,
+ ) -> PipelineResult<Qualification> {
+     let input = head_request(&task.input, encoder, case.model.binding())?;
+     let root = case.root.clone();
+     let numerical = case.with_source(|source, owner| {
+         source.execute_current(owner, clock, &input, |admission| {
+-            write_bytes(&root, "qualification-admission.json", &serde_json::to_vec(
+-                &serde_json::json!({"request":admission.request_digest.to_string(),
++            write_bytes(
++                &root,
++                "qualification-admission.json",
++                &serde_json::to_vec(
++                    &serde_json::json!({"request":admission.request_digest.to_string(),
+                     "model":admission.artifact_digest.to_string(),
+                     "source_use":admission.source_use_digest.to_string(),
+                     "original_input_checkpoint":task.input.anchor().checkpoint_digest.to_string(),
+-                    "frozen_plan":frozen_plan.to_string()}))?)
++                    "frozen_plan":frozen_plan.to_string()}),
++                )?,
++            )
+         })
+     })?;
+     numerical.source_postcheck?;
+@@ -52,7 +62,8 @@
+     let request = descriptive_calibrated_request_from_bytes_v1(task.input.request_bytes())?;
+     assert_eq!(request.candidates[0].candidate_id, id("action.read"));
+     let correct = !output.abstain && output.action_logits_q24[0] > output.action_logits_q24[1];
+-    let baseline_correct = !baseline.abstain && baseline.action_logits_q24[0] > baseline.action_logits_q24[1];
++    let baseline_correct =
++        !baseline.abstain && baseline.action_logits_q24[0] > baseline.action_logits_q24[1];
+     let measured_ece_ppm = if correct { 0 } else { 1_000_000 };
+     let mut outside = request.clone();
+     outside.candidates[0].utility = FixedQ32::from_raw(3_i64 << 32);
+@@ -82,7 +93,9 @@
+         profile_id: id("temporal-finite-source-policy"),
+         policy_digest: super::digest("temporal-actual-source-policy-v2"),
+         objective_class_digest: request.objective_class_digest,
+-        generation: binding.head_generation.get(), valid_from_sequence: 1, expires_after_sequence: 10,
++        generation: binding.head_generation.get(),
++        valid_from_sequence: 1,
++        expires_after_sequence: 10,
+         minimum_confidence: request.minimum_confidence,
+         maximum_ece_ppm: request.maximum_ece_ppm,
+         maximum_ood_false_acceptance_ppm: request.maximum_ood_false_acceptance_ppm,
+@@ -93,17 +106,25 @@
+             feature_schema_digest: binding.spec.source_profile_digest,
+             output_schema_digest: super::digest("ordered-affinity-utilities-q32"),
+             score_semantics_digest: super::digest("finite-read-wait-local-qualification"),
+-            scorer_contract_digest: Digest32::of_bytes(CELL_HEAD_COLD_SCORER_CONTRACT_V1.as_bytes()),
++            scorer_contract_digest: Digest32::of_bytes(
++                CELL_HEAD_COLD_SCORER_CONTRACT_V1.as_bytes(),
++            ),
+         },
+         calibration_dataset_digest: Digest32::of_bytes(task.input.request_bytes()),
+         ood_dataset_digest: Digest32::of_bytes(&outside_bytes),
+-        calibration_artifact_digest: digest, ood_artifact_digest: digest,
++        calibration_artifact_digest: digest,
++        ood_artifact_digest: digest,
+     };
+-    Ok(Qualification { passed, bytes, profile })
++    Ok(Qualification {
++        passed,
++        bytes,
++        profile,
++    })
+ }
+ 
+ pub(super) fn request_for(
+-    profile: &CanonicalPolicyProfileV1, original: &CalibratedDecisionRequestV1,
++    profile: &CanonicalPolicyProfileV1,
++    original: &CalibratedDecisionRequestV1,
+ ) -> CalibratedDecisionRequestV1 {
+     let mut request = original.clone();
+     request.policy_digest = profile.policy_digest;
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/selection.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/selection.rs
+@@ -1,11 +1,11 @@
+ //! A separate local selector and real authority registry, after the finite gate.
+ use super::*;
++use codex_hepta_contracts::authority_lease::AuthorityLease;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseFrontier;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
+ use codex_hepta_contracts::AuthorityClock;
+ use codex_hepta_contracts::AuthorityTrustError;
+ use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
+-use codex_hepta_contracts::authority_lease::AuthorityLease;
+-use codex_hepta_contracts::authority_lease::AuthorityLeaseFrontier;
+-use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
+ use ed25519_dalek::Signer;
+ use ed25519_dalek::SigningKey;
+ use std::io::Read;
+@@ -13,7 +13,9 @@
+ 
+ pub(super) struct Clock;
+ impl AuthorityClock for Clock {
+-    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> { Ok(source_fixture::NOW * 1000) }
++    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
++        Ok(source_fixture::NOW * 1000)
++    }
+ }
+ 
+ pub(super) struct Selector {
+@@ -30,27 +32,47 @@
+         let trust = &case.fixture.config.trust;
+         let verifier = Arc::new(ArtifactSelectionVerifierV1::new(
+             ArtifactSelectionTrustV1 {
+-                registry_id: trust.registry_id.clone(), withdrawal_scope_digest: trust.withdrawal_scope_digest,
++                registry_id: trust.registry_id.clone(),
++                withdrawal_scope_digest: trust.withdrawal_scope_digest,
+                 minimum_authority_epoch: 1,
+                 selectors: vec![TrustedArtifactSelectorV1 {
+                     selector_id: id("temporal-independent-local-selector"),
+                     verifying_key: key.verifying_key().to_bytes(),
+-                    minimum_authority_epoch: 1, maximum_authority_epoch: 1,
+-                    valid_from: 10, expires_at: 500, revoked_at: None,
++                    minimum_authority_epoch: 1,
++                    maximum_authority_epoch: 1,
++                    valid_from: 10,
++                    expires_at: 500,
++                    revoked_at: None,
+                 }],
+-            }, trust,
++            },
++            trust,
+         )?);
+-        Ok(Self { key, verifier, issued: 0 })
++        Ok(Self {
++            key,
++            verifier,
++            issued: 0,
++        })
+     }
+     pub fn select(
+-        &mut self, case: &TemporalCase, qualification: &qualification::Qualification,
++        &mut self,
++        case: &TemporalCase,
++        qualification: &qualification::Qualification,
+     ) -> PipelineResult<Option<SignedArtifactSelectionV1>> {
+         let report: serde_json::Value = serde_json::from_slice(&qualification.bytes)?;
+         if !qualification.passed || report["finite_gate"].as_str() != Some("PASS") {
+             return Ok(None);
+         }
+-        if report["model"].as_str() != Some(case.model.binding().spec.artifact_digest.to_string().as_str())
+-            || Digest32::of_bytes(&qualification.bytes) != qualification.profile.calibration_artifact_digest
++        if report["model"].as_str()
++            != Some(
++                case.model
++                    .binding()
++                    .spec
++                    .artifact_digest
++                    .to_string()
++                    .as_str(),
++            )
++            || Digest32::of_bytes(&qualification.bytes)
++                != qualification.profile.calibration_artifact_digest
+             || report["candidate_correct"].as_bool() != Some(true)
+             || report["baseline_correct"].as_bool() != Some(false)
+             || report["actual_probe_refused"].as_bool() != Some(true)
+@@ -58,66 +80,122 @@
+             return Err("selector did not receive exact measured qualification".into());
+         }
+         let current = case.owner.current_registry_view(source_fixture::NOW)?;
+-        let manifest = current.registry().manifest(case.model.artifact_id()).ok_or("candidate absent")?;
++        let manifest = current
++            .registry()
++            .manifest(case.model.artifact_id())
++            .ok_or("candidate absent")?;
+         let trust = &case.fixture.config.trust;
+         let mut signed = SignedArtifactSelectionV1 {
+-            selection_id: id("temporal-finite-gate-selection"), artifact_id: manifest.artifact_id.clone(),
+-            registry_id: trust.registry_id.clone(), withdrawal_scope_digest: trust.withdrawal_scope_digest,
++            selection_id: id("temporal-finite-gate-selection"),
++            artifact_id: manifest.artifact_id.clone(),
++            registry_id: trust.registry_id.clone(),
++            withdrawal_scope_digest: trust.withdrawal_scope_digest,
+             registry_head_digest: current.receipt().head_digest,
+-            current_witness_digest: current.witness_digest(), current_trust_digest: current.trust_digest(),
+-            artifact_kind: manifest.kind, artifact_generation: manifest.generation,
+-            predecessor_id: manifest.predecessor_id.clone(), content_digest: manifest.content_digest,
+-            objective_digest: manifest.objective_digest, support_digest: manifest.support_digest,
+-            compatibility_digest: manifest.compatibility_digest, encoded_size_bytes: manifest.encoded_size_bytes,
++            current_witness_digest: current.witness_digest(),
++            current_trust_digest: current.trust_digest(),
++            artifact_kind: manifest.kind,
++            artifact_generation: manifest.generation,
++            predecessor_id: manifest.predecessor_id.clone(),
++            content_digest: manifest.content_digest,
++            objective_digest: manifest.objective_digest,
++            support_digest: manifest.support_digest,
++            compatibility_digest: manifest.compatibility_digest,
++            encoded_size_bytes: manifest.encoded_size_bytes,
+             selector_id: id("temporal-independent-local-selector"),
+             selector_credential_digest: digest("controlled-selector-enrolled-separately"),
+             signing_key_digest: Digest32::of_bytes(&self.key.verifying_key().to_bytes()),
+-            authority_epoch: 1, issued_at: source_fixture::NOW, expires_at: 300, signature: [0; 64],
++            authority_epoch: 1,
++            issued_at: source_fixture::NOW,
++            expires_at: 300,
++            signature: [0; 64],
+         };
+         signed.signature = self.key.sign(&signed.signing_bytes()).to_bytes();
+-        self.verifier.verify(&signed, &current, source_fixture::NOW)?;
++        self.verifier
++            .verify(&signed, &current, source_fixture::NOW)?;
+         self.issued += 1;
+         Ok(Some(signed))
+     }
+ }
+ 
+ pub(super) fn activate(
+-    root: &Path, identity: &AgentdIdentity, case: &mut TemporalCase,
+-    qualifier: &qualification::Qualification, selector: &Selector,
++    root: &Path,
++    identity: &AgentdIdentity,
++    case: &mut TemporalCase,
++    qualifier: &qualification::Qualification,
++    selector: &Selector,
+     signed: SignedArtifactSelectionV1,
+ ) -> PipelineResult<(CellHeadSourceColdPolicyV1, AuthorityLeaseRegistry)> {
+-    if !qualifier.passed { return Err("finite qualification HOLD".into()); }
++    if !qualifier.passed {
++        return Err("finite qualification HOLD".into());
++    }
+     private_dir(&root.join("activation-frontier"))?;
+     let clock: Arc<dyn AuthorityClock> = Arc::new(Clock);
+     let registry = AuthorityLeaseRegistry::open_state_dir_with_trust(
+-        &root.join("activation-state"), "temporal-local-administrator".into(), Arc::clone(&clock),
++        &root.join("activation-state"),
++        "temporal-local-administrator".into(),
++        Arc::clone(&clock),
+         Arc::new(FileAuthorityFrontierStoreV1::create(
+-            File::open(root.join("activation-frontier"))?, "temporal-local-administrator".into(),
++            File::open(root.join("activation-frontier"))?,
++            "temporal-local-administrator".into(),
+             AuthorityLeaseFrontier::for_empty_epoch(1)?,
+         )?),
+     )?;
+-    let selected = selector.verifier.verify(&signed,
+-        &case.owner.current_registry_view(source_fixture::NOW)?, source_fixture::NOW)?;
+-    let binding = cell_head_cold_start_binding_v1(identity, case.model.binding(),
+-        &qualifier.profile, selected.selection_digest())?;
++    let selected = selector.verifier.verify(
++        &signed,
++        &case.owner.current_registry_view(source_fixture::NOW)?,
++        source_fixture::NOW,
++    )?;
++    let binding = cell_head_cold_start_binding_v1(
++        identity,
++        case.model.binding(),
++        &qualifier.profile,
++        selected.selection_digest(),
++    )?;
+     // No lease exists yet. Constructor must reject even an actually selected head.
+-    let missing = case.with_source(|source, owner| CellHeadSourceColdPolicyV1::load(
+-        identity.clone(), source, owner, clock.as_ref(), signed.clone(), Arc::clone(&selector.verifier),
+-        qualifier.profile.clone(), CellHeadColdStartAuthorityV1 {
+-            verifier: registry.verifier(), lease_id: id("temporal-selected-model-use"), revision: 1,
++    let missing = case.with_source(|source, owner| {
++        CellHeadSourceColdPolicyV1::load(
++            identity.clone(),
++            source,
++            owner,
++            clock.as_ref(),
++            signed.clone(),
++            Arc::clone(&selector.verifier),
++            qualifier.profile.clone(),
++            CellHeadColdStartAuthorityV1 {
++                verifier: registry.verifier(),
++                lease_id: id("temporal-selected-model-use"),
++                revision: 1,
++            },
++        )
++    });
++    assert!(missing.is_err());
++    registry.put_lease(
++        AuthorityLease {
++            schema_version: 1,
++            lease_id: "temporal-selected-model-use".into(),
++            authority_epoch: 1,
++            revision: 1,
++            binding,
++            issued_at_unix_ms: clock.now_unix_ms()?,
++            expires_at_unix_ms: clock.now_unix_ms()? + 60_000,
+         },
+-    ));
+-    assert!(missing.is_err());
+-    registry.put_lease(AuthorityLease {
+-        schema_version: 1, lease_id: "temporal-selected-model-use".into(), authority_epoch: 1,
+-        revision: 1, binding, issued_at_unix_ms: clock.now_unix_ms()?,
+-        expires_at_unix_ms: clock.now_unix_ms()? + 60_000,
+-    }, 0)?;
+-    let policy = case.with_source(|source, owner| CellHeadSourceColdPolicyV1::load(
+-        identity.clone(), source, owner, clock.as_ref(), signed, Arc::clone(&selector.verifier),
+-        qualifier.profile.clone(), CellHeadColdStartAuthorityV1 {
+-            verifier: registry.verifier(), lease_id: id("temporal-selected-model-use"), revision: 1,
+-        },
+-    ))?;
++        0,
++    )?;
++    let policy = case.with_source(|source, owner| {
++        CellHeadSourceColdPolicyV1::load(
++            identity.clone(),
++            source,
++            owner,
++            clock.as_ref(),
++            signed,
++            Arc::clone(&selector.verifier),
++            qualifier.profile.clone(),
++            CellHeadColdStartAuthorityV1 {
++                verifier: registry.verifier(),
++                lease_id: id("temporal-selected-model-use"),
++                revision: 1,
++            },
++        )
++    })?;
+     Ok((policy, registry))
+ }
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/source_adapter.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/source_adapter.rs
+@@ -14,8 +14,10 @@
+ 
+ fn admission(value: &TemporalActionConsumptionAdmissionV1) -> CellHeadShadowAdmissionV1 {
+     CellHeadShadowAdmissionV1 {
+-        artifact_digest: value.artifact_digest, binding_digest: value.binding_digest,
+-        request_digest: value.request_digest, source_use_digest: value.source_use_digest,
++        artifact_digest: value.artifact_digest,
++        binding_digest: value.binding_digest,
++        request_digest: value.request_digest,
++        source_use_digest: value.source_use_digest,
+         registry_head_digest: value.registry_head_digest,
+         registry_witness_digest: value.registry_witness_digest,
+         artifact_owner_trust_digest: value.artifact_owner_trust_digest,
+@@ -23,32 +25,57 @@
+ }
+ 
+ impl CurrentCellHeadPolicySourceV1 for Adapter<'_> {
+-    fn artifact_id(&self) -> &StableId { self.model.artifact_id() }
+-    fn binding(&self) -> &CellActionHeadBindingV1 { self.model.binding() }
+-    fn source_use_digest(&self) -> Digest32 { self.model.source_use_digest() }
++    fn artifact_id(&self) -> &StableId {
++        self.model.artifact_id()
++    }
++    fn binding(&self) -> &CellActionHeadBindingV1 {
++        self.model.binding()
++    }
++    fn source_use_digest(&self) -> Digest32 {
++        self.model.source_use_digest()
++    }
+     fn check_current(
+-        &mut self, owner: &LearningArtifactOwnerService, clock: &dyn AuthorityClock,
++        &mut self,
++        owner: &LearningArtifactOwnerService,
++        clock: &dyn AuthorityClock,
+     ) -> CellHeadColdStartResultV1<()> {
+-        self.model.check_current(self.journal,
+-            &mut TemporalActionPublicationSourceV1 { bundles: self.bundles,
+-                loaded_parent: self.parent, authorization: self.authorization },
+-            owner, || Ok(clock.now_unix_ms()? / 1000))
++        self.model.check_current(
++            self.journal,
++            &mut TemporalActionPublicationSourceV1 {
++                bundles: self.bundles,
++                loaded_parent: self.parent,
++                authorization: self.authorization,
++            },
++            owner,
++            || Ok(clock.now_unix_ms()? / 1000),
++        )
+     }
+     fn execute_current(
+-        &mut self, owner: &LearningArtifactOwnerService, clock: &dyn AuthorityClock,
++        &mut self,
++        owner: &LearningArtifactOwnerService,
++        clock: &dyn AuthorityClock,
+         request: &CellActionHeadRequestV1,
+         persist: impl FnOnce(&CellHeadShadowAdmissionV1) -> CellHeadColdStartResultV1<()>,
+     ) -> CellHeadColdStartResultV1<CellHeadCurrentSourceAttemptV1> {
+-        let value = self.model.execute_current(self.journal,
+-            &mut TemporalActionPublicationSourceV1 { bundles: self.bundles,
+-                loaded_parent: self.parent, authorization: self.authorization },
+-            owner, || Ok(clock.now_unix_ms()? / 1000), request,
+-            |value| persist(&admission(value)))?;
++        let value = self.model.execute_current(
++            self.journal,
++            &mut TemporalActionPublicationSourceV1 {
++                bundles: self.bundles,
++                loaded_parent: self.parent,
++                authorization: self.authorization,
++            },
++            owner,
++            || Ok(clock.now_unix_ms()? / 1000),
++            request,
++            |value| persist(&admission(value)),
++        )?;
+         Ok(CellHeadCurrentSourceAttemptV1 {
+-            admission: admission(&value.admission), numerical: value.numerical,
++            admission: admission(&value.admission),
++            numerical: value.numerical,
+             source_postcheck: value.source_postcheck.map(|_| ()).map_err(Into::into),
+             artifact_postcheck: value.artifact_postcheck.map(|_| ()),
+-            elapsed_nanos: value.elapsed_nanos, authority: value.authority,
++            elapsed_nanos: value.elapsed_nanos,
++            authority: value.authority,
+         })
+     }
+ }
+@@ -58,8 +85,15 @@
+         &mut self,
+         run: impl FnOnce(&mut Adapter<'_>, &LearningArtifactOwnerService) -> PipelineResult<T>,
+     ) -> PipelineResult<T> {
+-        run(&mut Adapter { model: &mut self.model, journal: &mut self.journal,
+-            bundles: &self.fixture.bundles, parent: &mut self.parent,
+-            authorization: &mut self.authority }, &self.owner)
++        run(
++            &mut Adapter {
++                model: &mut self.model,
++                journal: &mut self.journal,
++                bundles: &self.fixture.bundles,
++                parent: &mut self.parent,
++                authorization: &mut self.authority,
++            },
++            &self.owner,
++        )
+     }
+ }
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/source_fixture.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/source_fixture.rs
+@@ -263,12 +263,11 @@
+         let mut config = self.config.clone();
+         config.required_current_head = Some(self.head_request.signed_current_head.clone());
+         self.service = Some(LearningArtifactOwnerService::open(config).unwrap());
+-        assert!(
+-            self.service()
+-                .acknowledged_publication_receipt(&self.head_request)
+-                .unwrap()
+-                .is_some()
+-        );
++        assert!(self
++            .service()
++            .acknowledged_publication_receipt(&self.head_request)
++            .unwrap()
++            .is_some());
+     }
+ 
+     pub fn request(
+--- as_tested/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/temporal_fixture.rs
++++ finalized/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/temporal_fixture.rs
+@@ -32,19 +32,39 @@
+     let weights = vec![0; 56];
+     let bias = vec![Q / 2, 5 * Q / 8, Q / 2, Q / 4];
+     let head = CellHeadV1::new(
+-        f.head.cell_id().clone(), generation, encoder.encoder_digest(),
+-        canonical_cell_head_digest_v1(f.head.cell_id(), generation,
+-            encoder.encoder_digest(), 14, 2, &weights, &bias, Q / 2),
+-        14, 2, weights, bias, Q / 2,
++        f.head.cell_id().clone(),
++        generation,
++        encoder.encoder_digest(),
++        canonical_cell_head_digest_v1(
++            f.head.cell_id(),
++            generation,
++            encoder.encoder_digest(),
++            14,
++            2,
++            &weights,
++            &bias,
++            Q / 2,
++        ),
++        14,
++        2,
++        weights,
++        bias,
++        Q / 2,
+     )?;
+     let native = CellHeadArtifactV1::from_head(head.clone()).to_bytes()?;
+     let spec = CellActionHeadSpecV1 {
+         artifact_digest: Digest32::of_bytes(&native),
+-        source_profile_digest: profile.source_profile_digest(), source_input_width: 14,
+-        candidate_ids: request.candidates.iter().map(|c| c.candidate_id.clone()).collect(),
++        source_profile_digest: profile.source_profile_digest(),
++        source_input_width: 14,
++        candidate_ids: request
++            .candidates
++            .iter()
++            .map(|c| c.candidate_id.clone())
++            .collect(),
+     };
+     let binding = FrozenCellActionHeadV1::from_activation_identity_bytes(&native, spec.clone())?
+-        .binding().clone();
++        .binding()
++        .clone();
+     let payload = encode_head_v1(&head)?;
+     let mut manifest = f.head_manifest.manifest.clone();
+     manifest.artifact_id = id("controlled.prebound.task.parent");
+@@ -55,7 +75,8 @@
+     manifest.objective_class_digest = request.objective_class_digest;
+     manifest.provenance_mode = ProvenanceModeV1::DatasetDerived;
+     manifest.source_dataset_digests = vec![digest("prebound-task-parent")];
+-    let issued = publication_fixture::request(f.service(), "task.parent", manifest, payload.clone());
++    let issued =
++        publication_fixture::request(f.service(), "task.parent", manifest, payload.clone());
+     f.service.as_mut().unwrap().publish(issued.clone())?;
+     f.head_manifest = issued.admission.validated_manifest.clone();
+     f.head_request = issued;
+@@ -75,7 +96,11 @@
+     bundle.head.compatibility_digest = binding.binding_digest;
+     bundle.artifact_manifest = CellArtifactManifestV1::from_entries(
+         id("controlled.prebound.task.bundle-manifest"),
+-        vec![bundle.shared_base.clone(), bundle.adapter.artifact.clone(), reference],
++        vec![
++            bundle.shared_base.clone(),
++            bundle.adapter.artifact.clone(),
++            reference,
++        ],
+     )?;
+     bundle.bundle_digest = Digest32::ZERO;
+     bundle.seal()?;
+@@ -89,11 +114,17 @@
+     owners: &TemporalCreditOwnerBindingV1,
+     create: bool,
+ ) -> PipelineResult<TemporalCreditJournalV1<FileAnchorWitnessStore>> {
+-    let witness = FileAnchorWitnessStore::open(file(root, "training-witness"),
++    let witness = FileAnchorWitnessStore::open(
++        file(root, "training-witness"),
+         JournalScope {
+-            scope_digest: TemporalCreditJournalV1::<FileAnchorWitnessStore>::binding_digest(owners)?,
++            scope_digest: TemporalCreditJournalV1::<FileAnchorWitnessStore>::binding_digest(
++                owners,
++            )?,
+             objective_digest: digest("controlled-temporal-consumer-qualification"),
+-        }, Generation::new(1)?, 2)?;
++        },
++        Generation::new(1)?,
++        2,
++    )?;
+     let original = file(root, "training");
+     File::open(root)?.sync_all()?;
+     Ok(if create {
+@@ -113,12 +144,19 @@
+         private_dir(root)?;
+         let (mut fixture, spec) = action_parent(profile, request, direction)?;
+         let mut parent = fixture.load();
+-        let budget = CellUpdateBudgetV1 { maximum_dataset_bytes: 1_048_576,
+-            maximum_steps: 64, maximum_elapsed_micros: 10_000_000,
+-            maximum_working_bytes: 1_048_576 };
++        let budget = CellUpdateBudgetV1 {
++            maximum_dataset_bytes: 1_048_576,
++            maximum_steps: 64,
++            maximum_elapsed_micros: 10_000_000,
++            maximum_working_bytes: 1_048_576,
++        };
+         let material = FrozenScalarCreditMaterialV1::from_current(
+-            fixture.owners(), &mut parent, fixture.operation(), id("controlled.task.update"),
+-            budget.clone(), NOW,
++            fixture.owners(),
++            &mut parent,
++            fixture.operation(),
++            id("controlled.task.update"),
++            budget.clone(),
++            NOW,
+         )?;
+         let owners = TemporalCreditOwnerBindingV1 {
+             training_owner_id: id("controlled.training.owner"),
+@@ -127,13 +165,17 @@
+             source_authorization_id: id("controlled.rows.permission"),
+             update_owner_id: id("controlled.model.owner"),
+             update_authorization_id: id("controlled.model.permission"),
+-            scope_digest: fixture.scope.digest(), budget,
++            scope_digest: fixture.scope.digest(),
++            budget,
+         };
+         write_bytes(root, "material.json", &material.to_bytes()?)?;
+         let mut journal = open_journal(root, &owners, true)?;
+         let mut authority = ControlledQualificationAuthority::unissued(
+-            root.join("source-policy.json"), Arc::new(AtomicU64::new(NOW)),
+-            &owners, &material, &fixture,
++            root.join("source-policy.json"),
++            Arc::new(AtomicU64::new(NOW)),
++            &owners,
++            &material,
++            &fixture,
+         );
+         authority.issue(&journal.preview(material.clone())?);
+         let permit = journal.admit(material.clone(), &mut authority)?;
+@@ -141,25 +183,35 @@
+         let TemporalCreditStatusV1::Completed { completion, .. } = journal.readback()? else {
+             return Err("original temporal attempt did not complete".into());
+         };
+-        let candidate_payload = completion.candidate_payload.as_ref().ok_or("no candidate")?;
++        let candidate_payload = completion
++            .candidate_payload
++            .as_ref()
++            .ok_or("no candidate")?;
+         let candidate = decode_head_v1(candidate_payload, Digest32::of_bytes(candidate_payload))?;
+         write_bytes(root, "original-candidate.heptach1", candidate_payload)?;
+-        write_bytes(root, "original-completion.json", &completion.to_bytes(&material)?)?;
++        write_bytes(
++            root,
++            "original-completion.json",
++            &completion.to_bytes(&material)?,
++        )?;
+         let values = profile.encode(request)?;
+         let batch = |head: &CellHeadV1| -> PipelineResult<SharedFeatureBatchV1> {
+             Ok(profile.encoder_owner(head.generation())?.encode_for_cells(
+                 &SharedEncoderRequestV1 {
+                     request_id: id("descriptive-handoff-before-holdout"),
+-                    generation: head.generation(), encoder_digest: head.encoder_digest(),
++                    generation: head.generation(),
++                    encoder_digest: head.encoder_digest(),
+                     input_digest: values.input_digest(),
+                     input_features_q24: values.values_q24().to_vec(),
+-                }, std::slice::from_ref(head.cell_id()),
++                },
++                std::slice::from_ref(head.cell_id()),
+             )?)
+         };
+         let samples = vec![ScalarCreditEvaluationSampleV1 {
+             row_id: digest("descriptive-handoff-row"),
+             source_receipt_digest: digest("descriptive-handoff-source"),
+-            baseline_features: batch(&fixture.head)?, candidate_features: batch(&candidate)?,
++            baseline_features: batch(&fixture.head)?,
++            candidate_features: batch(&candidate)?,
+             targets_q24: vec![0; 3],
+         }];
+         let handoff = ScalarCreditHandoffBindingV1 {
+@@ -172,7 +224,8 @@
+             metric_digest: Digest32::of_bytes(SCALAR_CREDIT_EVALUATION_PROFILE_V1.as_bytes()),
+         };
+         let pins = TemporalActionPublicationPinsV1 {
+-            artifact_id: id("controlled.temporal.task.candidate"), parent_action_spec: spec.clone(),
++            artifact_id: id("controlled.temporal.task.candidate"),
++            parent_action_spec: spec.clone(),
+             predecessor_closure: vec![fixture.head_manifest.clone()],
+             training_code_digest: digest("actual-temporal-credit-v1"),
+             runtime_tuple_digest: digest("isolated-real-agentd-qualification"),
+@@ -181,12 +234,23 @@
+         let prepared = journal.prepare_action_publication(&handoff, &samples, pins.clone())?;
+         publication_fixture::training_publisher(&mut fixture, &owners.training_owner_id);
+         let mut owner = fixture.service.take().unwrap();
+-        let issued = publication_fixture::request(&owner, "temporal.task.publication",
+-            prepared.manifest(NOW, 900), prepared.payload().to_vec());
+-        let published = prepared.publish(&mut journal,
+-            &mut TemporalActionPublicationSourceV1 { bundles: &fixture.bundles,
+-                loaded_parent: &mut parent, authorization: &mut authority },
+-            &mut owner, issued.clone(), || Ok(NOW))?;
++        let issued = publication_fixture::request(
++            &owner,
++            "temporal.task.publication",
++            prepared.manifest(NOW, 900),
++            prepared.payload().to_vec(),
++        );
++        let published = prepared.publish(
++            &mut journal,
++            &mut TemporalActionPublicationSourceV1 {
++                bundles: &fixture.bundles,
++                loaded_parent: &mut parent,
++                authorization: &mut authority,
++            },
++            &mut owner,
++            issued.clone(),
++            || Ok(NOW),
++        )?;
+         let ack = published.publication?;
+         assert_eq!(published.historical_ack?, Some(ack.clone()));
+         published.source_postcheck.unwrap()?;
+@@ -202,17 +266,43 @@
+         let prepared = journal.prepare_action_publication(&handoff, &samples, pins)?;
+         let current = owner.current_registry_view(NOW)?;
+         let snapshot = File::open(fixture.directory.join("registries").join(format!(
+-            "{}-{}.snapshot", current.receipt().head_digest, current.receipt().file_digest)))?;
++            "{}-{}.snapshot",
++            current.receipt().head_digest,
++            current.receipt().file_digest
++        )))?;
+         let payload = File::open(fixture.directory.join("payloads").join(format!(
+-            "{}-{}.bin", issued.admission.validated_manifest.manifest.artifact_id,
+-            prepared.binding().spec.artifact_digest)))?;
+-        let model = prepared.load_published(&mut journal,
+-            &mut TemporalActionPublicationSourceV1 { bundles: &fixture.bundles,
+-                loaded_parent: &mut parent, authorization: &mut authority },
+-            &owner, &issued, snapshot, payload, || Ok(NOW))?;
++            "{}-{}.bin",
++            issued.admission.validated_manifest.manifest.artifact_id,
++            prepared.binding().spec.artifact_digest
++        )))?;
++        let model = prepared.load_published(
++            &mut journal,
++            &mut TemporalActionPublicationSourceV1 {
++                bundles: &fixture.bundles,
++                loaded_parent: &mut parent,
++                authorization: &mut authority,
++            },
++            &owner,
++            &issued,
++            snapshot,
++            payload,
++            || Ok(NOW),
++        )?;
+         let baseline = FrozenCellActionHeadV1::from_activation_identity_bytes(
+-            &CellHeadArtifactV1::from_head(fixture.head.clone()).to_bytes()?, spec)?;
+-        Ok(Self { root: root.to_path_buf(), fixture, material, journal, authority,
+-            parent, owner, issued, model, baseline })
++            &CellHeadArtifactV1::from_head(fixture.head.clone()).to_bytes()?,
++            spec,
++        )?;
++        Ok(Self {
++            root: root.to_path_buf(),
++            fixture,
++            material,
++            journal,
++            authority,
++            parent,
++            owner,
++            issued,
++            model,
++            baseline,
++        })
+     }
+ }
+--- as_tested/research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/lib.rs
++++ finalized/research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/lib.rs
+@@ -57,12 +57,12 @@
+ 
+ mod publication;
+ pub use publication::PreparedTemporalActionHeadPublicationV1;
++pub use publication::PublishedTemporalActionHeadV1;
+ pub use publication::TEMPORAL_ACTION_PUBLICATION_PROFILE_V1;
++pub use publication::TemporalActionConsumerResultV1;
++pub use publication::TemporalActionConsumptionAdmissionV1;
++pub use publication::TemporalActionConsumptionAttemptV1;
+ pub use publication::TemporalActionPublicationAttemptV1;
+ pub use publication::TemporalActionPublicationErrorV1;
+ pub use publication::TemporalActionPublicationPinsV1;
+ pub use publication::TemporalActionPublicationSourceV1;
+-pub use publication::PublishedTemporalActionHeadV1;
+-pub use publication::TemporalActionConsumerResultV1;
+-pub use publication::TemporalActionConsumptionAdmissionV1;
+-pub use publication::TemporalActionConsumptionAttemptV1;
+--- as_tested/research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_consumer.rs
++++ finalized/research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_consumer.rs
+@@ -6,8 +6,7 @@
+ use std::fs::File;
+ use std::time::Instant;
+ 
+-pub type TemporalActionConsumerResultV1<T> =
+-    Result<T, Box<dyn std::error::Error + Send + Sync>>;
++pub type TemporalActionConsumerResultV1<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct TemporalActionConsumptionAdmissionV1 {
+@@ -74,9 +73,11 @@
+         self.require_artifact(owner, &manifest, now)?;
+         let current = owner.current_registry_view(now)?;
+         if current.receipt().binding != issued.signed_current_head.binding
+-            || !current.registry().records().iter().any(|record| {
+-                record.chain_digest == receipt.registry_head_digest
+-            })
++            || !current
++                .registry()
++                .records()
++                .iter()
++                .any(|record| record.chain_digest == receipt.registry_head_digest)
+         {
+             return Err(Error::Binding("acknowledged publication registry prefix").into());
+         }
+@@ -136,14 +137,17 @@
+         owner: &LearningArtifactOwnerService,
+         now: u64,
+     ) -> TemporalActionConsumerResultV1<VerifiedCurrentRegistryViewV1> {
+-        self.candidate.require_artifact(owner, &self.manifest, now)?;
++        self.candidate
++            .require_artifact(owner, &self.manifest, now)?;
+         let current = owner.current_registry_view(now)?;
+         owner.revalidate_current_registry_view(&current, now)?;
+         if current.receipt().binding != self.storage_binding
+             || current.trust_digest() != self.trust_digest
+-            || !current.registry().records().iter().any(|record| {
+-                record.chain_digest == self.receipt.registry_head_digest
+-            })
++            || !current
++                .registry()
++                .records()
++                .iter()
++                .any(|record| record.chain_digest == self.receipt.registry_head_digest)
+         {
+             return Err(Error::Binding("current original publication owner").into());
+         }
+@@ -159,10 +163,15 @@
+         owner: &LearningArtifactOwnerService,
+         mut clock_seconds: impl FnMut() -> TemporalActionConsumerResultV1<u64>,
+     ) -> TemporalActionConsumerResultV1<()> {
+-        let mut cache = self.cache.take().ok_or(PinnedCandidateLoadError::Unavailable)?;
+-        self.candidate.require_source(journal, source, owner, clock_seconds()?)?;
++        let mut cache = self
++            .cache
++            .take()
++            .ok_or(PinnedCandidateLoadError::Unavailable)?;
++        self.candidate
++            .require_source(journal, source, owner, clock_seconds()?)?;
+         cache.with_current(self.current_artifact(owner, clock_seconds()?)?, |_| ())?;
+-        self.candidate.require_source(journal, source, owner, clock_seconds()?)?;
++        self.candidate
++            .require_source(journal, source, owner, clock_seconds()?)?;
+         self.cache = Some(cache);
+         Ok(())
+     }
+@@ -184,8 +193,12 @@
+         ) -> TemporalActionConsumerResultV1<()>,
+     ) -> TemporalActionConsumerResultV1<TemporalActionConsumptionAttemptV1> {
+         let started = Instant::now();
+-        let mut cache = self.cache.take().ok_or(PinnedCandidateLoadError::Unavailable)?;
+-        self.candidate.require_source(journal, source, owner, clock_seconds()?)?;
++        let mut cache = self
++            .cache
++            .take()
++            .ok_or(PinnedCandidateLoadError::Unavailable)?;
++        self.candidate
++            .require_source(journal, source, owner, clock_seconds()?)?;
+         let request_digest = request.digest_for(self.binding())?;
+         let current = self.current_artifact(owner, clock_seconds()?)?;
+         let admission = TemporalActionConsumptionAdmissionV1 {
+@@ -199,17 +212,21 @@
+         };
+         cache.with_current(current, |_| ())?;
+         persist_admission(&admission)?;
+-        self.candidate.require_source(journal, source, owner, clock_seconds()?)?;
++        self.candidate
++            .require_source(journal, source, owner, clock_seconds()?)?;
+         let current = self.current_artifact(owner, clock_seconds()?)?;
+         if current.receipt().head_digest != admission.registry_head_digest
+             || current.witness_digest() != admission.registry_witness_digest
+         {
+             return Err(Error::Binding("Artifact CURRENT changed during admission").into());
+         }
+-        let next = self.attempted_executions.checked_add(1)
++        let next = self
++            .attempted_executions
++            .checked_add(1)
+             .ok_or(Error::Binding("temporal consumption counter exhausted"))?;
+         let numerical = cache.with_current(current, |_| {
+-            self.candidate.require_source(journal, source, owner, clock_seconds()?)?;
++            self.candidate
++                .require_source(journal, source, owner, clock_seconds()?)?;
+             self.attempted_executions = next;
+             Ok::<_, Box<dyn std::error::Error + Send + Sync>>(self.model.execute(request))
+         })??;

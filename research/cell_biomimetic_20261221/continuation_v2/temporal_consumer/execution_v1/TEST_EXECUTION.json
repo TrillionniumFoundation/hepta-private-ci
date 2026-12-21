@@ -1,0 +1,40 @@
+[
+  {
+    "stage": "test-existing-input-policy",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--test-threads",
+      "1",
+      "-E",
+      "test(original_authbus_capture_has_exact_durable_input_and_cold_readback) | test(original_policy_owner_two_phase_fit_lost_reply_and_cold_no_refit)",
+      "--success-output",
+      "final"
+    ],
+    "returncode": 0,
+    "wall_seconds": 2.276948133017868
+  },
+  {
+    "stage": "test-temporal-crate",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-temporal-durable-research",
+      "--lib",
+      "--test-threads",
+      "1",
+      "--success-output",
+      "final"
+    ],
+    "returncode": 0,
+    "wall_seconds": 17.82056507584639
+  }
+]
