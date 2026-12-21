@@ -3,7 +3,7 @@
   "scope": "mechanistic training-subset diagnostic, not large-model or four-modal validation",
   "baseline_fits": 9,
   "followup_fits": 6,
-  "model_updates": 1080,
+  "model_updates": 1440,
   "additional_critic_only_updates": 1200,
   "shared_generator_actor_initialization": true,
   "critic_hidden_layer_initialization_varies_with_seed": true,
@@ -72,6 +72,42 @@
         "stochastic_quality": 0.8212695989253168,
         "critic_gap": 0.26938370660780636
       }
+    },
+    {
+      "arm": "risk_calibrated_oce",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.7848408641899883,
+        "stochastic_ce5": 0.6233977551249302,
+        "greedy_ce0": 0.7864820089658653,
+        "greedy_ce5": 0.6279759561490105,
+        "stochastic_quality": 0.8209486442558434,
+        "critic_gap": 0.20534590569766187
+      }
+    },
+    {
+      "arm": "oracle_iid5_zero",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.782711096575628,
+        "stochastic_ce5": 0.6227391646110679,
+        "greedy_ce0": 0.7846255732801217,
+        "greedy_ce5": 0.6277914787886781,
+        "stochastic_quality": 0.8188034437226057,
+        "critic_gap": null
+      }
+    },
+    {
+      "arm": "oracle_family5_zero",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.7796360056767296,
+        "stochastic_ce5": 0.6185102417177343,
+        "greedy_ce0": 0.7811559719520567,
+        "greedy_ce5": 0.6228919229185328,
+        "stochastic_quality": 0.8157596091022081,
+        "critic_gap": null
+      }
     }
   ],
   "no_surrogate_loss_comparisons": true,
@@ -88,25 +124,44 @@
   "artifacts": [
     {
       "round": "pilot_v2",
+      "path": "repro/pilot_artifacts.tar.gz",
       "sha256": "8844364347d439cc04493a4ccfd9365c9f4be5a97d36256743388117df454eeb",
       "bytes": 1137854
     },
     {
       "round": "followup_v1",
+      "path": "repro/followup_artifacts.tar.gz",
       "sha256": "412ac2f9a8766735664b46129088bf9edbc59e4ade7451e0db1cf2fe77d1ea7b",
       "bytes": 2020101
+    },
+    {
+      "round": "calibration_v1",
+      "path": "repro/calibration_artifacts.tar.gz",
+      "sha256": "1f258155b13302377cbd3006b69cf1f5fd1951b528ba6290bd049f6d52e3e3c0",
+      "bytes": 1165774
+    },
+    {
+      "round": "stratified_v1",
+      "path": "repro/stratified_artifacts.tar.gz",
+      "sha256": "c0741e9e9c19c9ad0e6ec4799cee763c44ce65314ba6f96d695631e7dc500d73",
+      "bytes": 2096912
     }
   ],
-  "artifact_location": "retained on the authorized ROG host; archive bytes not included in this source commit",
+  "artifact_location": "All four original archives and five frozen source runners are retained under repro/ and bound by repro/MANIFEST.json.",
   "qualification_tests_distinct": {
-    "numpy": 12,
-    "torch": 4
+    "numpy_objectives": 12,
+    "torch_objectives": 14,
+    "materializer": 4,
+    "numpy_forward": 9,
+    "total": 39
   },
   "limitations": [
     "Only512 reused training rows; no held-out generalization claim",
     "Same generator/controller initialization; not3 independent datasets or model initializations",
     "Runtime source hash and terminal status do not prove deployment or global correctness",
-    "No claim of20 continuous working hours or all original blockers closed"
+    "No claim of20 continuous working hours or all original blockers closed",
+    "Risk-calibrated and stratified follow-ups were selected after observing earlier diagnostic results, not an untouched confirmatory evaluation.",
+    "Lower variance of one initial gradient coordinate did not imply higher trained CE5; all three paired stratified fits were worse."
   ],
   "calibration_fits": 3,
   "calibration": {
@@ -504,5 +559,27 @@
     },
     "prior_reload_passed": true
   },
-  "distinct_objective_tests": 20
+  "distinct_objective_tests": 26,
+  "stratified_fits": 6,
+  "total_model_fits": 24,
+  "stratified": {
+    "result": "results/stratified_v1/RESULT.json",
+    "equal_draws": 5,
+    "completed_model_updates": 360,
+    "critic_only_updates": 0,
+    "mean_ce5_difference_family_minus_iid": -0.0042289228933336,
+    "all_three_seed_differences_negative": true,
+    "initial_beta0_variance_ratio": 0.6616187834598161,
+    "full_covariance_or_uniform_variance_reduction_proved": false
+  },
+  "independent_forward_verification": {
+    "result": "results/NUMPY_FORWARD_VERIFY.json",
+    "backend": "NumPy; separate forward implementation, shared CE/mass/recursion helpers",
+    "fits": 24,
+    "passed": true,
+    "metric_max_absolute_error": 2.220446049250313e-16,
+    "flat_nested_max_absolute_error": 7.771561172376096e-16,
+    "heldout": false,
+    "training_reproduced": false
+  }
 }

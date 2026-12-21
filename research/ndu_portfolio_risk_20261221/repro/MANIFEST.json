@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.ndu.portfolio-reproduction.v1",
+  "scope": "Original 24 finite-law training fits on 512 training inputs; not held-out validation",
+  "model_updates": 1440,
+  "critic_only_updates": 1200,
+  "files": {
+    "cloud_pilot_v1_failed.py": {
+      "bytes": 247535,
+      "sha256": "fd251be2ccd9e8ccb4a0c088798de6a9ca6667457406c9a665940c2b6ce4d121"
+    },
+    "cloud_pilot_v2.py": {
+      "bytes": 247571,
+      "sha256": "876ddfae5deb74de53b654dfa72af900595c5c752d78c36893151bd2eeb828fa"
+    },
+    "followup_source_v1.py": {
+      "bytes": 13941,
+      "sha256": "50a48cfc388a56af4a8de1555d79fa8a5d87c3a05e048f5dbaae90406231bb86"
+    },
+    "calibration_source_v1.py": {
+      "bytes": 20614,
+      "sha256": "cc77ac5cfd4491ff2afef7d701d99a9c4312d579e89d89d6a93ac8b108996d26"
+    },
+    "stratified_source_v1.py": {
+      "bytes": 26499,
+      "sha256": "9de0617fc93f448bc1813690ded2541e158b56c5be757fb09b0f29421a234ffd"
+    },
+    "pilot_artifacts.tar.gz": {
+      "bytes": 1137854,
+      "sha256": "8844364347d439cc04493a4ccfd9365c9f4be5a97d36256743388117df454eeb"
+    },
+    "followup_artifacts.tar.gz": {
+      "bytes": 2020101,
+      "sha256": "412ac2f9a8766735664b46129088bf9edbc59e4ade7451e0db1cf2fe77d1ea7b"
+    },
+    "calibration_artifacts.tar.gz": {
+      "bytes": 1165774,
+      "sha256": "1f258155b13302377cbd3006b69cf1f5fd1951b528ba6290bd049f6d52e3e3c0"
+    },
+    "stratified_artifacts.tar.gz": {
+      "bytes": 2096912,
+      "sha256": "c0741e9e9c19c9ad0e6ec4799cee763c44ce65314ba6f96d695631e7dc500d73"
+    }
+  },
+  "cohorts": {
+    "v2": {
+      "runner": "cloud_pilot_v2.py",
+      "archive": "pilot_artifacts.tar.gz",
+      "fits": 9
+    },
+    "followup_v1": {
+      "runner": "followup_source_v1.py",
+      "archive": "followup_artifacts.tar.gz",
+      "fits": 6
+    },
+    "calibration_v1": {
+      "runner": "calibration_source_v1.py",
+      "archive": "calibration_artifacts.tar.gz",
+      "fits": 3
+    },
+    "stratified_v1": {
+      "runner": "stratified_source_v1.py",
+      "archive": "stratified_artifacts.tar.gz",
+      "fits": 6
+    }
+  },
+  "failed_qualifications": [
+    {
+      "runner": "cloud_pilot_v1_failed.py",
+      "model_updates": 0,
+      "reason": "K1 qualification rejected by samples>=2 guard before training; v2 allows K1 with zero baseline"
+    }
+  ],
+  "runtime": {
+    "torch": "2.14.0+cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "whole_environment_image_frozen": false
+  },
+  "validation_or_test_inputs_used": false,
+  "archived_python_executed_by_materializer": false
+}
