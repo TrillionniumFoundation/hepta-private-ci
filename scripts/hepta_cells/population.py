@@ -85,7 +85,7 @@ class CellSpec:
             ),
             "persistent_memory": (
                 ("MEM",),
-                ("hia_first_cue_q24", "hia_first_latest_pair_q24"),
+                ("hia_first_cue_q24", "hia_first_latest_pair_q24", "hia_ring_delay_q24"),
                 ("frozen",),
             ),
         }
