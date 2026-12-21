@@ -1034,7 +1034,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Five pure decisions at original claim_operation and claim_next observation points: exact eligibility, owner generation, attempt limit and increment, full-width counter increment, signed deadline. Existing SQL transactions, decoding order, recovery, quarantine SQL, commits and signed binds stay with the owner.",
+      "production_entry": "Five pure decisions at original claim_operation and claim_next observation points: exact eligibility, owner generation, attempt limit and increment, full-width counter increment, signed deadline. Existing SQL transactions, decoding order, recovery, quarantine SQL, commits and signed binds stay with the owner. The same full-width counter decision is also called through next_revision at the unchanged renew_claim, authorize_dispatch, adopt_unsettled_generation, record_dispatch_tx, mark_indeterminate_tx and release_not_dispatched_tx sites. This records library call routing, not proof that an external product path executes it.",
       "consumer_packages": [
         {
           "package": "codex-hepta-operations",

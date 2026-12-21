@@ -359,3 +359,50 @@ async fn revision_bind_overflow_rolls_back_the_already_updated_outbox() {
         assert_eq!(snapshot(&reopened).await, before);
     }
 }
+
+#[tokio::test]
+async fn renew_revision_bind_failure_rolls_back_outbox_and_preserves_first_update_error() {
+    for refuse_first_update in [false, true] {
+        let (directory, store, intent) = setup().await;
+        let claimed = claim(&store, &intent, ClaimKind::Next, /*owner*/ 1)
+            .await
+            .expect("claim before renew boundary")
+            .expect("valid claim");
+        alter_fixture(
+            &store,
+            &["UPDATE operation_ledger SET revision = 9223372036854775807"],
+        )
+        .await;
+        if refuse_first_update {
+            alter_fixture(
+                &store,
+                &["CREATE TRIGGER renew_update_refused BEFORE UPDATE ON cross_owner_outbox
+                   BEGIN SELECT RAISE(ABORT, 'renew_outbox_blocked'); END"],
+            )
+            .await;
+        }
+        let before = snapshot(&store).await;
+
+        // The counter still fits u64. The signed revision bind remains after
+        // the first outbox UPDATE, including that UPDATE's original error.
+        let result = store
+            .renew_claim(&claimed, Duration::from_secs(/*secs*/ 30))
+            .await;
+        if refuse_first_update {
+            assert!(matches!(
+                result,
+                Err(DurableOperationError::Unavailable(message))
+                    if message.contains("renew_outbox_blocked")
+            ));
+        } else {
+            assert!(matches!(result, Err(DurableOperationError::Capacity)));
+        }
+        assert_eq!(snapshot(&store).await, before);
+        store.pool.close().await;
+        let reopened = DurableOperationStore::open(&directory.path().join("claims.sqlite3"))
+            .await
+            .expect("reopen after failed renew");
+        assert_eq!(snapshot(&reopened).await, before);
+        reopened.close().await;
+    }
+}

@@ -1455,9 +1455,7 @@ pub(super) fn validate_lease(lease: Duration) -> Result<u64, DurableOperationErr
 }
 
 fn next_revision(revision: u64) -> Result<u64, DurableOperationError> {
-    revision
-        .checked_add(1)
-        .ok_or(DurableOperationError::Capacity)
+    crate::claim_transition::next_counter(revision)
 }
 
 pub(super) fn now_millis() -> Result<i64, DurableOperationError> {
