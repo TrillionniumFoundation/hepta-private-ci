@@ -57,7 +57,11 @@ mod handoff_tests;
 
 mod publication;
 pub use publication::PreparedTemporalActionHeadPublicationV1;
+pub use publication::PublishedTemporalActionHeadV1;
 pub use publication::TEMPORAL_ACTION_PUBLICATION_PROFILE_V1;
+pub use publication::TemporalActionConsumerResultV1;
+pub use publication::TemporalActionConsumptionAdmissionV1;
+pub use publication::TemporalActionConsumptionAttemptV1;
 pub use publication::TemporalActionPublicationAttemptV1;
 pub use publication::TemporalActionPublicationErrorV1;
 pub use publication::TemporalActionPublicationPinsV1;

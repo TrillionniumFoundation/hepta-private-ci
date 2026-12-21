@@ -14,6 +14,13 @@ use crate::*;
 #[path = "publication_lineage.rs"]
 mod lineage;
 
+#[path = "publication_consumer.rs"]
+mod consumer;
+pub use consumer::PublishedTemporalActionHeadV1;
+pub use consumer::TemporalActionConsumerResultV1;
+pub use consumer::TemporalActionConsumptionAdmissionV1;
+pub use consumer::TemporalActionConsumptionAttemptV1;
+
 pub const TEMPORAL_ACTION_PUBLICATION_PROFILE_V1: &str =
     "hepta.temporal-credit.native-action-publication.v1";
 
