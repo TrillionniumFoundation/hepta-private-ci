@@ -110,12 +110,8 @@ pub fn diagnose_recovery(
         }
     };
     let intent_pending = intent.as_ref().is_some_and(|intent| {
-        matches!(
-            intent.status,
-            SignedIntentStatus::Prepared
-                | SignedIntentStatus::Queued
-                | SignedIntentStatus::RecoveryRequired
-        )
+        intent.requires_recovery()
+            || matches!(intent.status, SignedIntentStatus::Prepared | SignedIntentStatus::Queued)
     });
     let release_pending = transaction
         .as_ref()

@@ -5,11 +5,13 @@
 
 use std::io::BufRead;
 use std::io::BufReader;
+use std::io::Read;
 use std::io::Write;
 use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::path::PathBuf;
+use std::time::Duration;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -18,6 +20,7 @@ use codex_hepta_agent_protocol::AgentdPayload;
 use codex_hepta_agent_protocol::AgentdRequest;
 use codex_hepta_agent_protocol::AgentdResponse;
 use codex_hepta_agent_protocol::HealthSnapshot;
+use codex_hepta_agent_protocol::MAX_CONTROL_FRAME_BYTES;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
@@ -60,6 +63,10 @@ fn run_agent_child() -> Result<()> {
             PathBuf::from(std::env::var_os("HEPTA_AGENT_HOME").context("HEPTA_AGENT_HOME")?);
         let workspace = std::env::current_dir()?;
         let lifecycle = latest_lifecycle(&run_root)?;
+        anyhow::ensure!(
+            lifecycle.agent_id == agent_id,
+            "fixture lifecycle agent identity differs"
+        );
         let payload = agent_fixture::payload(
             &request,
             spawn_generation,
@@ -162,13 +169,31 @@ fn run_matrix_child() -> Result<()> {
 pub(crate) fn read_fixture_request<T: serde::de::DeserializeOwned>(
     stream: UnixStream,
 ) -> Result<Option<(UnixStream, T)>> {
+    stream.set_read_timeout(Some(Duration::from_millis(/*millis*/ 200)))?;
+    stream.set_write_timeout(Some(Duration::from_millis(/*millis*/ 200)))?;
     let mut reader = BufReader::new(stream);
     let mut frame = Vec::new();
-    match reader.read_until(b'\n', &mut frame) {
+    match reader
+        .by_ref()
+        .take(MAX_CONTROL_FRAME_BYTES + 1)
+        .read_until(b'\n', &mut frame)
+    {
+        Ok(_) if frame.len() as u64 > MAX_CONTROL_FRAME_BYTES => {
+            anyhow::bail!("fixture requires one bounded complete control frame")
+        }
         // An earlier probe can disconnect before delivering a full frame.
         Ok(_) if !frame.ends_with(b"\n") => Ok(None),
         Ok(_) => Ok(Some((reader.into_inner(), serde_json::from_slice(&frame)?))),
-        Err(error) if error.kind() == std::io::ErrorKind::ConnectionReset => Ok(None),
+        Err(error)
+            if matches!(
+                error.kind(),
+                std::io::ErrorKind::ConnectionReset
+                    | std::io::ErrorKind::WouldBlock
+                    | std::io::ErrorKind::TimedOut
+            ) =>
+        {
+            Ok(None)
+        }
         Err(error) => Err(error.into()),
     }
 }

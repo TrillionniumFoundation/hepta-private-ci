@@ -50,6 +50,7 @@ fn stale_unsupported_or_non_draining_requests_never_acknowledge() {
     bad_schema.schema_version = AGENTD_CONTROL_SCHEMA_VERSION + 1;
     for invalid in [
         bad_schema,
+        AgentdRequest::drain(/*request_id*/ 0, /*spawn_generation*/ 7),
         AgentdRequest::drain(/*request_id*/ 17, /*spawn_generation*/ 6),
         AgentdRequest::capabilities(/*request_id*/ 17, /*spawn_generation*/ 7),
     ] {

@@ -116,24 +116,29 @@ fn lease_read_error_retains_other_blockers_without_exposing_filesystem_detail() 
 
 #[test]
 fn terminal_records_keep_their_existing_diagnostic_with_a_lease() -> anyhow::Result<()> {
-    let dir = tempfile::tempdir()?;
-    let (intent, transaction) = tests::unresolved_state(dir.path());
-    write_intent(
-        dir.path(),
-        &intent.with_status(SignedIntentStatus::Aborted)?,
-    )?;
-    write_release_transaction(
-        dir.path(),
-        &transaction.with_phase(ReleaseTransactionPhase::Aborted)?,
-    )?;
-    let context = RecoveryDiagnosticContext::default();
-    let baseline = diagnose_recovery(dir.path(), &context);
-    assert!(!baseline.recovery_required);
-    assert!(baseline.blockers.is_empty());
-    write_lease(dir.path(), &ordinary_lease(&intent)?)?;
-    let before = run_snapshot(dir.path())?;
-    assert_eq!(diagnose_recovery(dir.path(), &context), baseline);
-    assert_eq!(run_snapshot(dir.path())?, before);
+    for (status, phase) in [
+        (SignedIntentStatus::Committed, ReleaseTransactionPhase::Committed),
+        (SignedIntentStatus::RolledBack, ReleaseTransactionPhase::RolledBack),
+    ] {
+        let dir = tempfile::tempdir()?;
+        let (intent, transaction) = tests::unresolved_state(dir.path());
+        write_intent(
+            dir.path(),
+            &intent.with_status(status)?,
+        )?;
+        write_release_transaction(
+            dir.path(),
+            &transaction.with_phase(phase)?,
+        )?;
+        let context = RecoveryDiagnosticContext::default();
+        let baseline = diagnose_recovery(dir.path(), &context);
+        assert!(!baseline.recovery_required);
+        assert!(baseline.blockers.is_empty());
+        write_lease(dir.path(), &ordinary_lease(&intent)?)?;
+        let before = run_snapshot(dir.path())?;
+        assert_eq!(diagnose_recovery(dir.path(), &context), baseline);
+        assert_eq!(run_snapshot(dir.path())?, before);
+    }
     Ok(())
 }
 
@@ -169,6 +174,33 @@ fn unsigned_transaction_keeps_its_existing_diagnostic_with_a_lease() -> anyhow::
     write_lease(dir.path(), &ordinary_lease(&intent)?)?;
     let before = run_snapshot(dir.path())?;
     assert_eq!(diagnose_recovery(dir.path(), &context), baseline);
+    assert_eq!(run_snapshot(dir.path())?, before);
+    Ok(())
+}
+
+#[test]
+fn legacy_aborted_intent_remains_pending_with_a_process_lease() -> anyhow::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let (intent, transaction) = tests::unresolved_state(dir.path());
+    write_intent(
+        dir.path(),
+        &intent.with_status(SignedIntentStatus::Aborted)?,
+    )?;
+    write_release_transaction(
+        dir.path(),
+        &transaction.with_phase(ReleaseTransactionPhase::Aborted)?,
+    )?;
+    let context = RecoveryDiagnosticContext::default();
+    let baseline = diagnose_recovery(dir.path(), &context);
+    assert!(baseline.recovery_required);
+    assert!(baseline.blockers.is_empty());
+    write_lease(dir.path(), &ordinary_lease(&intent)?)?;
+    let before = run_snapshot(dir.path())?;
+    let observed = diagnose_recovery(dir.path(), &context);
+    assert!(observed.recovery_required);
+    assert!(observed.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::ProcessAmbiguity
+    }));
     assert_eq!(run_snapshot(dir.path())?, before);
     Ok(())
 }

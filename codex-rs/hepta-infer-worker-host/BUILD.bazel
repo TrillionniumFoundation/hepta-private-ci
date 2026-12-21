@@ -70,3 +70,9 @@ exports_files(
     ],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
+
+# The Supervisor real-CLI fixture opens this same ordinary owner schema.
+exports_files(
+    ["ordinary_cpu_owner.sql"],
+    visibility = ["//codex-rs/hepta-supervisor:__pkg__"],
+)

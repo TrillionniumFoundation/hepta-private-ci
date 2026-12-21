@@ -184,6 +184,9 @@ struct FakeWorld {
     processes: BTreeMap<u64, FakeState>,
     reject_adoption: BTreeSet<AgentId>,
     reject_spawn_programs: BTreeSet<PathBuf>,
+    reject_kill: BTreeSet<AgentId>,
+    reject_stop: BTreeSet<AgentId>,
+    adoption_requests: usize,
 }
 
 struct FakeState {
@@ -379,7 +382,8 @@ impl ProcessDriver for FakeDriver {
     }
 
     fn adopt(&mut self, spec: &AdoptSpec) -> Result<Adoption<Self::Process>, ProcessDriverError> {
-        let world = self.world.lock().expect("fake world lock");
+        let mut world = self.world.lock().expect("fake world lock");
+        world.adoption_requests += 1;
         if world.reject_adoption.contains(&spec.agent_id) {
             return Ok(Adoption::Rejected);
         }
@@ -438,7 +442,8 @@ impl ProcessDriver for FakeDriver {
         &mut self,
         spec: &MatrixAdoptSpec,
     ) -> Result<Adoption<Self::Process>, ProcessDriverError> {
-        let world = self.world.lock().expect("fake world lock");
+        let mut world = self.world.lock().expect("fake world lock");
+        world.adoption_requests += 1;
         let Some((&id, _)) = world.processes.iter().find(|(_, state)| {
             state.agent_id == spec.agent_id
                 && state.role == FakeRole::Matrixd
@@ -486,24 +491,24 @@ impl ManagedProcess for FakeProcess {
     }
 
     fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
-        self.world
-            .lock()
-            .expect("fake world lock")
-            .processes
-            .get_mut(&self.id)
-            .expect("fake process")
-            .stop_requests += 1;
+        let mut world = self.world.lock().expect("fake world lock");
+        let state = world.processes.get_mut(&self.id).expect("fake process");
+        state.stop_requests += 1;
+        let agent_id = state.agent_id.clone();
+        if world.reject_stop.contains(&agent_id) {
+            return Err(ProcessDriverError::new("injected stop failure"));
+        }
         Ok(())
     }
 
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
-        self.world
-            .lock()
-            .expect("fake world lock")
-            .processes
-            .get_mut(&self.id)
-            .expect("fake process")
-            .kill_requests += 1;
+        let mut world = self.world.lock().expect("fake world lock");
+        let state = world.processes.get_mut(&self.id).expect("fake process");
+        state.kill_requests += 1;
+        let agent_id = state.agent_id.clone();
+        if world.reject_kill.contains(&agent_id) {
+            return Err(ProcessDriverError::new("injected kill failure"));
+        }
         Ok(())
     }
 }
@@ -2592,3 +2597,12 @@ fn finish_release_drain(
     control.set_exit(agent_id);
     assert_eq!(supervisor.tick(now), TickReport::default());
 }
+
+#[path = "signed_intent_recovery_owner_tests.rs"]
+mod signed_intent_recovery_owner_tests;
+
+#[path = "signed_admission_owner_tests.rs"]
+mod signed_admission_owner_tests;
+
+#[path = "unknown_recovery_owner_tests.rs"]
+mod unknown_recovery_owner_tests;

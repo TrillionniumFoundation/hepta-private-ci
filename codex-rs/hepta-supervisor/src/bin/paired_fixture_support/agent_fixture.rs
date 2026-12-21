@@ -13,6 +13,7 @@ pub(super) fn payload(
     health: HealthSnapshot,
 ) -> AgentdPayload {
     if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION
+        || request.request_id == 0
         || request.spawn_generation != spawn_generation
     {
         return rejected();

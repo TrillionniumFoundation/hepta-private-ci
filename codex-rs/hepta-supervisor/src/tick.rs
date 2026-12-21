@@ -65,6 +65,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         if slot.runtime.is_none()
             && slot.release_change.is_none()
             && slot.restart_pending
+            && !slot
+                .signed_intent
+                .as_ref()
+                .is_some_and(super::signed_intent::SignedSupervisorIntent::requires_recovery)
             && slot
                 .restart_not_before
                 .is_none_or(|eligible| now >= eligible)
@@ -246,6 +250,14 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
         }
         if runtime.fenced {
+            if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
+                runtime
+                    .process
+                    .kill()
+                    .map_err(|error| driver_error(agent_id, error))?;
+                runtime.phase = RuntimePhase::Killing;
+                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {

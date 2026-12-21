@@ -249,6 +249,84 @@ workspace_root_test(
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
 
+# Restore the two explicit external-signer integration gates. The ordinary
+# library and default generated tests retain their existing feature profile.
+
+rust_test(
+    name = "hepta-supervisor-final-use-courier-cli-feature-test-bin",
+    srcs = ["tests/final_use_courier_cli.rs"],
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
+    compile_data = ["//codex-rs/hepta-infer-worker-host:ordinary_cpu_owner.sql"],
+    crate_features = ["production-authority"],
+    crate_name = "final_use_courier_cli",
+    crate_root = "tests/final_use_courier_cli.rs",
+    data = [":hepta-final-use-signer"],
+    edition = "2024",
+    rustc_env = {
+        "BAZEL_PACKAGE": package_name(),
+        "CARGO_BIN_EXE_hepta-final-use-signer": "$(rlocationpath :hepta-final-use-signer)",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    tags = ["manual"],
+    target_compatible_with = _UNIX_ONLY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-supervisor-production-authority-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-supervisor-final-use-courier-cli-feature-test",
+    runfile_env = {
+        ":hepta-final-use-signer": "CARGO_BIN_EXE_hepta-final-use-signer",
+    },
+    target_compatible_with = _UNIX_ONLY,
+    test_bin = ":hepta-supervisor-final-use-courier-cli-feature-test-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+rust_test(
+    name = "hepta-supervisor-unknown-recovery-signer-feature-test-bin",
+    srcs = ["tests/unknown_recovery_signer.rs"],
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
+    crate_features = ["production-authority"],
+    crate_name = "unknown_recovery_signer",
+    crate_root = "tests/unknown_recovery_signer.rs",
+    data = [":hepta-authority-signer"],
+    edition = "2024",
+    rustc_env = {
+        "BAZEL_PACKAGE": package_name(),
+        "CARGO_BIN_EXE_hepta-authority-signer": "$(rlocationpath :hepta-authority-signer)",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+    deps = [":hepta-supervisor-production-authority-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-supervisor-unknown-recovery-signer-feature-test",
+    runfile_env = {
+        ":hepta-authority-signer": "CARGO_BIN_EXE_hepta-authority-signer",
+    },
+    test_bin = ":hepta-supervisor-unknown-recovery-signer-feature-test-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
 # Caller evidence inspected by the Hepta contracts tests.
 exports_files(
     [
