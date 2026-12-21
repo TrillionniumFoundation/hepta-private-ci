@@ -273,7 +273,7 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 [A4b Stage2b-1](rust_temporal_credit_durable/stage2b_completion/README_ZH.md)保存原attempt、完整typed信用收据/错误、原u128纳秒和可选HEPTACH1候选。冷路径只做canonical解析、原材料身份及字段关系检查，不调用credit或candidate constructor。Candidate、NoUpdate、FutureFeedback、ParameterRange四条实际A2路径通过；独立审阅补入DeadlineExceeded必须确实超过原预算的关系后，同四项再次通过，原记录全部保留。
 
-这两轮各4/4不是8个独立科学样本。该阶段从A3冻结材料后直接调用A2，尚未再次CURRENT复核或接入authority/journal；不能把进程内codec往返算成持久attempt恢复。完整33文件证据保留两组317输入、原结果和最终格式化差异。
+这两轮各4/4不是8个独立科学样本。该阶段从A3冻结材料后直接调用A2，尚未再次CURRENT复核或接入authority/journal；不能把进程内codec往返算成持久attempt恢复。完整33文件证据保留两组317输入、原结果和最终格式化差异。 [独立Stage2b-1复核](audit_20261220/a4b_completion_independent_review/REVIEW_ZH.md)已核对317项每轮输入、33项交付、312项未改旧来源及666份审阅文件；两条实际错误分别是credit FutureFeedback和head ParameterRange。文字勘误单独留档，未重跑或新增测量。
 
 ### 强线性基线已完成的原生数值资格
 
@@ -344,6 +344,7 @@ F(\theta-\eta(g+e))
 | A2候选与A3实际来源 | [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md)、[README_ZH.md](rust_cell_source_admission/README_ZH.md) |
 | A4a原raw兼容 | [README_ZH.md](rust_raw_profile_learner_port/README_ZH.md) |
 | A4b共用数据与typed材料 | [README_ZH.md](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)、[README_ZH.md](rust_temporal_credit_durable/stage2a_material/README_ZH.md) |
+| A4b原completion与独立复核 | [README_ZH.md](rust_temporal_credit_durable/stage2b_completion/README_ZH.md)、[REVIEW_ZH.md](audit_20261220/a4b_completion_independent_review/REVIEW_ZH.md) |
 | 实际kernel/state接线 | [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md) |
 | 分化与联合更新推导 | [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md)、[CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md) |
 
