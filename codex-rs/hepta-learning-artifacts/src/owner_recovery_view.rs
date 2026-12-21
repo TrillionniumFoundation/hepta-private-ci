@@ -40,6 +40,19 @@ pub(super) fn read_publication_checkpoints(
     let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
     for phase in ordered_phases() {
         let path = checkpoint_path(root, operation_id, phase);
+        if phase == ArtifactPublicationPhaseV1::PayloadDurable
+            && checkpoints.last().is_some_and(
+                |checkpoint: &ArtifactOwnerPublicationCheckpointV1| checkpoint.revocation.is_some(),
+            )
+        {
+            // Revocation has no payload phase. A physical record at this phase
+            // is a conflict, not an ignored publication checkpoint.
+            match fs::symlink_metadata(&path) {
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+                Ok(_) => return Err(ArtifactOwnerHostError::CheckpointMismatch),
+                Err(error) => return Err(error.into()),
+            }
+        }
         if !path.exists() {
             missing_seen = true;
             continue;

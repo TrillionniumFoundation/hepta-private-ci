@@ -78,6 +78,13 @@ pub use owner_read::ArtifactReadErrorV1;
 pub use owner_read::ArtifactReadPinsV1;
 pub use owner_read::VerifiedArtifactReadV1;
 
+#[path = "owner_revocation_service.rs"]
+mod revocation;
+pub use revocation::ArtifactRevocationReceiptV1;
+pub use revocation::LearningArtifactRevokeRequestV1;
+#[path = "owner_service_observation.rs"]
+mod observation;
+
 #[path = "owner_service_controls.rs"]
 mod controls;
 #[path = "owner_service_durable_control.rs"]
@@ -126,6 +133,7 @@ pub struct LearningArtifactOwnerService {
     registry: ArtifactRegistry,
     storage_binding: Digest32,
     recovery_required: Option<StableId>,
+    observation_guard: Option<std::fs::File>,
     trust: ArtifactOwnerTrustV1,
     lease: SignedArtifactWriterLeaseV1,
     last_now: u64,
@@ -186,6 +194,10 @@ impl LearningArtifactOwnerService {
                 config.now,
             )?,
         };
+        let observation_guard = host.acquire_current_observation_exclusive()?;
+        // Reestablish readable ACK durability under the original observation
+        // fence before startup exposes this owner to any reader or writer.
+        host.reconcile_readable_acknowledgements()?;
         let registry = host.recover_current_registry(config.now)?;
         let recovery = host.recovery_required_operations()?;
         if recovery.len() > 1 {
@@ -224,6 +236,7 @@ impl LearningArtifactOwnerService {
             withdrawal_registry,
             registry,
             storage_binding: config.storage_binding,
+            observation_guard: recovery_required.as_ref().map(|_| observation_guard),
             recovery_required,
             trust,
             lease,
@@ -433,8 +446,9 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();
-        match self.publish_inner(&request, &payload) {
+        let result = match self.publish_inner(&request, &payload) {
             Ok(receipt) => {
                 self.recovery_required = None;
                 self.successful_requests = self.successful_requests.saturating_add(1);
@@ -442,6 +456,15 @@ impl LearningArtifactOwnerService {
             }
             Err(error) => {
                 self.rejected_requests = self.rejected_requests.saturating_add(1);
+                if matches!(
+                    &error,
+                    LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::Indeterminate)
+                        | LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::Storage(
+                            crate::ArtifactStorageError::Indeterminate
+                        ))
+                ) {
+                    self.recovery_required = Some(operation_id.clone());
+                }
                 // A failed recovery read is itself an uncertainty fence. Do not
                 // let `?` discard this guard and admit a different operation ID.
                 match self.host.recover_publication(&operation_id) {
@@ -473,7 +496,11 @@ impl LearningArtifactOwnerService {
                 }
                 Err(error)
             }
+        };
+        if self.recovery_required.is_none() {
+            self.observation_guard = None;
         }
+        result
     }
 
     fn publish_inner(
@@ -490,6 +517,8 @@ impl LearningArtifactOwnerService {
             if recovery.checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged {
                 let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
                 payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
+                self.host
+                    .reconcile_acknowledged_publication(&recovery.checkpoint)?;
                 if self.recovery_required.is_some() {
                     self.registry = self.host.recover_current_registry(request.now)?;
                 }
@@ -780,7 +809,8 @@ fn validate_request_against_checkpoint(
     request: &LearningArtifactPublishRequestV1,
     checkpoint: &ArtifactOwnerPublicationCheckpointV1,
 ) -> Result<(), LearningArtifactOwnerServiceError> {
-    if checkpoint.operation_id != request.operation_id
+    if checkpoint.revocation.is_some()
+        || checkpoint.operation_id != request.operation_id
         || checkpoint.admission_digest != request.admission.admission_digest
         || checkpoint.withdrawal_scope_digest != request.admission.withdrawal_scope_digest
         || checkpoint.withdrawal_head_digest != request.admission.withdrawal_head_digest
@@ -846,6 +876,9 @@ fn rebuild_transaction(
 fn receipt_from_checkpoint(
     checkpoint: &ArtifactOwnerPublicationCheckpointV1,
 ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+    if checkpoint.revocation.is_some() {
+        return Err(LearningArtifactOwnerServiceError::CheckpointShape);
+    }
     let registry = checkpoint
         .registry_receipt
         .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?;
@@ -951,3 +984,11 @@ mod publication_readback_tests;
 #[cfg(all(test, target_os = "linux"))]
 #[path = "owner_service_frontier_coherence_tests.rs"]
 mod frontier_coherence_tests;
+
+#[cfg(test)]
+#[path = "owner_revocation_tests.rs"]
+mod revocation_tests;
+
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
+#[path = "owner_reader_tests.rs"]
+mod reader_tests;

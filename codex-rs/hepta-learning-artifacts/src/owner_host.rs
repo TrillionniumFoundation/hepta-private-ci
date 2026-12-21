@@ -91,6 +91,29 @@ mod current_reader;
 #[path = "owner_current_validity.rs"]
 mod current_validity;
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+#[path = "owner_current_store.rs"]
+mod owner_current_store;
+#[path = "owner_observation.rs"]
+mod owner_observation;
+#[path = "owner_durability.rs"]
+mod durability;
+#[path = "owner_checkpoint_codec.rs"]
+mod checkpoint_codec;
+#[path = "owner_checkpoint_durability.rs"]
+mod checkpoint_durability;
+#[path = "owner_revocation_host.rs"]
+mod revocation;
+#[path = "owner_revocation_persistence.rs"]
+mod revocation_persistence;
+use checkpoint_codec::decode_checkpoint;
+use checkpoint_codec::encode_checkpoint;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use checkpoint_durability::bounded_entries;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use checkpoint_durability::read_checkpoint_entries;
+pub use revocation::ArtifactRevocationBindingV2;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
@@ -102,6 +125,7 @@ const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;
 const MAX_SMALL_RECORD_BYTES: usize = 16 * 1024;
 const CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-CHECKPOINT-V1";
+const REVOCATION_CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-REVOCATION-CHECKPOINT-V2";
 const CURRENT_HEAD_MAGIC: &str = "HEPTA-ARTIFACT-CURRENT-HEAD-V1";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -200,6 +224,7 @@ pub struct VerifiedCurrentArtifactHeadV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ArtifactOwnerPublicationCheckpointV1 {
+    pub revocation: Option<ArtifactRevocationBindingV2>,
     pub operation_id: StableId,
     pub phase: ArtifactPublicationPhaseV1,
     pub intent_digest: Digest32,
@@ -399,10 +424,16 @@ impl ArtifactOwnerVerifierV1 {
 pub struct LearningArtifactOwnerHost {
     root: PathBuf,
     writer_fence: Arc<RetainedArtifactOwnerFence>,
+    observation_fence: File,
     verifier: ArtifactOwnerVerifierV1,
     lease: SignedArtifactWriterLeaseV1,
     verified_lease: VerifiedArtifactWriterLeaseV1,
     required_current_head: Option<SignedCurrentArtifactHeadV1>,
+    #[cfg(test)]
+    pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
+    #[cfg(test)]
+    pub(crate) revocation_checkpoint_sync_fault:
+        std::sync::Mutex<Option<ArtifactPublicationPhaseV1>>,
 }
 
 impl fmt::Debug for LearningArtifactOwnerHost {
@@ -462,7 +493,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<Self, ArtifactOwnerHostError> {
         let verifier = ArtifactOwnerVerifierV1::new(trust)?;
         let verified_lease = verifier.verify_writer_lease(&lease, now)?;
-        fs::create_dir_all(root.as_ref())?;
+        durability::create_root(root.as_ref())?;
         let root = fs::canonicalize(root)?;
         for directory in [
             "writer",
@@ -485,13 +516,19 @@ impl LearningArtifactOwnerHost {
             Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        let observation_fence = owner_observation::create_for_writer(&root)?;
         Ok(Self {
             root,
             writer_fence: Arc::new(RetainedArtifactOwnerFence { file: writer_fence }),
+            observation_fence,
             verifier,
             lease,
             verified_lease,
             required_current_head,
+            #[cfg(test)]
+            acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
+            #[cfg(test)]
+            revocation_checkpoint_sync_fault: std::sync::Mutex::new(/*t*/ None),
         })
     }
 
@@ -1064,11 +1101,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let checkpoint =
             checkpoint_from_snapshot(&transaction.snapshot(), self.verified_lease.lease_digest);
-        let bytes = encode_checkpoint(&checkpoint);
-        write_create_only_or_exact(
-            &self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase),
-            &bytes,
-        )
+        self.persist_publication_checkpoint(&checkpoint)
     }
 
     fn checkpoint_path(
@@ -1099,6 +1132,7 @@ fn checkpoint_from_snapshot(
     original_writer_lease_digest: Digest32,
 ) -> ArtifactOwnerPublicationCheckpointV1 {
     ArtifactOwnerPublicationCheckpointV1 {
+        revocation: None,
         operation_id: snapshot.intent.operation_id.clone(),
         phase: snapshot.phase,
         intent_digest: snapshot.intent.intent_digest,
@@ -1144,74 +1178,6 @@ fn phase_from_code(value: &str) -> Result<ArtifactPublicationPhaseV1, ArtifactOw
         "4" => Ok(ArtifactPublicationPhaseV1::Acknowledged),
         _ => Err(ArtifactOwnerHostError::CheckpointMismatch),
     }
-}
-
-fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
-    let registry = value.registry_receipt.map_or_else(
-        || "-".to_owned(),
-        |receipt| {
-            format!(
-                "{},{},{},{},{}",
-                receipt.binding,
-                receipt.head_digest,
-                receipt.file_digest,
-                receipt.records,
-                receipt.encoded_bytes
-            )
-        },
-    );
-    let witness = value.witness_receipt.map_or_else(
-        || "-".to_owned(),
-        |receipt| {
-            format!(
-                "{},{},{},{}",
-                receipt.binding, receipt.witness_digest, receipt.file_digest, receipt.encoded_bytes
-            )
-        },
-    );
-    format!(
-        "{CHECKPOINT_MAGIC}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{registry}\n{witness}\n{}\n",
-        value.operation_id,
-        phase_code(value.phase),
-        value.intent_digest,
-        value.admission_digest,
-        value.withdrawal_scope_digest,
-        value.withdrawal_head_digest,
-        value.expected_registry_predecessor_head,
-        value.state_digest,
-        value.original_writer_lease_digest,
-        value
-            .acknowledged_at
-            .map_or_else(|| "-".to_owned(), |at| at.to_string()),
-    )
-    .into_bytes()
-}
-
-fn decode_checkpoint(
-    bytes: &[u8],
-) -> Result<ArtifactOwnerPublicationCheckpointV1, ArtifactOwnerHostError> {
-    let text =
-        std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
-    let fields = text.lines().collect::<Vec<_>>();
-    if fields.len() != 13 || fields[0] != CHECKPOINT_MAGIC {
-        return Err(ArtifactOwnerHostError::CheckpointMismatch);
-    }
-    Ok(ArtifactOwnerPublicationCheckpointV1 {
-        operation_id: StableId::new(fields[1].to_owned())
-            .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?,
-        phase: phase_from_code(fields[2])?,
-        intent_digest: parse_digest(fields[3])?,
-        admission_digest: parse_digest(fields[4])?,
-        withdrawal_scope_digest: parse_digest(fields[5])?,
-        withdrawal_head_digest: parse_digest(fields[6])?,
-        expected_registry_predecessor_head: parse_digest(fields[7])?,
-        state_digest: parse_digest(fields[8])?,
-        original_writer_lease_digest: parse_digest(fields[9])?,
-        registry_receipt: parse_registry_receipt(fields[10])?,
-        witness_receipt: parse_witness_receipt(fields[11])?,
-        acknowledged_at: parse_optional_u64(fields[12])?,
-        authority: AuthorityPosture::DENY_ALL,
-    })
 }
 
 fn parse_registry_receipt(
@@ -1566,6 +1532,10 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    UnsupportedObservationPlatform,
+    CurrentObservationFence,
+    CurrentObservationBusy,
+    CurrentObservationUnsettled,
     ParameterShards(crate::PftParameterShardErrorV1),
     ShardedPayloadRequired,
     LegacyShardedCheckpoint,

@@ -9,10 +9,8 @@ use crate::ArtifactKind;
 use crate::DatasetWithdrawalScopeV1;
 use crate::LearningArtifactManifestV2;
 use crate::ProvenanceModeV1;
-#[cfg(target_os = "linux")]
 use crate::RegistryHeadWitnessV1;
 use crate::TrustedArtifactSignerV1;
-#[cfg(target_os = "linux")]
 use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 
@@ -25,7 +23,7 @@ impl TestDir {
     pub(super) fn new() -> Self {
         let directory = crate::test_support::artifact_test_dir();
         Self {
-            root: directory.path().to_owned(),
+            root: directory.path().canonicalize().fixture("canonical artifact test directory"),
             _directory: directory,
         }
     }
@@ -118,7 +116,6 @@ pub(super) fn manifest() -> LearningArtifactManifestV2 {
     }
 }
 
-#[cfg(target_os = "linux")]
 pub(super) fn publish_request(
     key: &SigningKey,
     withdrawals: &DatasetWithdrawalRegistry,

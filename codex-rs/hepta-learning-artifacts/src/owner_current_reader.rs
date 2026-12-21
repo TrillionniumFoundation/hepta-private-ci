@@ -32,6 +32,9 @@ use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
 
+#[path = "owner_observed_reader.rs"]
+mod observed_reader;
+
 /// Read the existing owner's CURRENT store without acquiring its writer fence.
 ///
 /// This reader accepts no writer lease and exposes no publication operation.
@@ -42,6 +45,7 @@ pub struct ArtifactOwnerCurrentReaderV1 {
     root: PathBuf,
     verifier: ArtifactOwnerVerifierV1,
     required_current_head: SignedCurrentArtifactHeadV1,
+    observation_fence: Option<std::fs::File>,
 }
 
 impl ArtifactOwnerCurrentReaderV1 {
@@ -66,6 +70,7 @@ impl ArtifactOwnerCurrentReaderV1 {
             root,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
+            observation_fence: None,
         };
         reader.store_reader().discover_current_head(now)?;
         Ok(reader)
@@ -90,6 +95,9 @@ impl ArtifactOwnerCurrentReaderV1 {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        if self.observation_fence.is_some() {
+            return self.observed_current_registry_view(now);
+        }
         let store = self.store_reader();
         for _ in 0..2 {
             let (view, before) = store.current_registry_view(now)?;

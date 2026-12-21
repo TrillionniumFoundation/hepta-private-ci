@@ -165,6 +165,9 @@ impl LearningArtifactOwnerService {
             context.expected_registry_predecessor_head,
             fresh(clock, started)?,
         )?;
+        if self.observation_guard.is_none() {
+            self.observation_guard = Some(self.host.acquire_current_observation_exclusive()?);
+        }
         self.last_now = started;
         self.recovery_required = Some(context.operation_id.clone());
         self.original_preparation_active = true;
@@ -303,6 +306,7 @@ impl LearningArtifactOwnerService {
         self.registry = prepared.staged;
         self.recovery_required = None;
         self.original_preparation_active = false;
+        self.observation_guard = None;
         Ok(receipt)
     }
 }
