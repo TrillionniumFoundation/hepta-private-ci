@@ -1,0 +1,39 @@
+--- v1/run_scientific_once.py
++++ v2/run_scientific_once.py
+@@ -11,6 +11,17 @@
+ from pathlib import Path
+ import durable
+ import result_contract
++
++
++def prelaunch_space(directory, minimum):
++    if type(minimum) is not int or minimum <= 0:
++        raise ValueError("positive integer prelaunch free-space requirement")
++    stat = os.statvfs(directory)
++    available = stat.f_bavail * stat.f_frsize
++    if available < minimum:
++        raise OSError("prelaunch free-space gate: available=" + str(available) +
++                      " required=" + str(minimum))
++    return dict(directory=str(directory), available_bytes=available, minimum_bytes=minimum)
+ 
+ 
+ def main(path):
+@@ -31,13 +42,16 @@
+                  "accepted_solver_result","candidate","solver_protocol","solver_claim","solver_parent_receipt","original_archive"):
+         if name in protocol:inputs.append(protocol[name])
+     for item in inputs:durable.checked(item)
+-    out=Path(protocol["output"]);out.mkdir();durable.sync_dir(out.parent)
++    out=Path(protocol["output"])
++    space=prelaunch_space(out.parent,protocol["prelaunch_minimum_free_bytes"])
++    out.mkdir();durable.sync_dir(out.parent)
+     journal=out/"PARENT_EVENTS.jsonl"
+     durable.save(out/"CLAIM.json",dict(key=protocol["scientific_key"],pid=os.getpid(),protocol_path=str(path),
+         protocol_sha256=hashlib.sha256(raw).hexdigest(),automatic_retry=False,
+         max_solver_calls=protocol["maximum_solver_calls"],max_candidates=protocol["maximum_candidates"],source_pins=protocol["source_pins"],
+         max_real_parameter_points=protocol.get("maximum_real_parameter_points",1),
+-        max_exact_dual_checks=protocol.get("maximum_exact_dual_checks",0), max_native_calls=protocol["maximum_native_calls"]))
++        max_exact_dual_checks=protocol.get("maximum_exact_dual_checks",0), max_native_calls=protocol["maximum_native_calls"],
++        prelaunch_space=space))
+     admission_wall_seconds=time.monotonic()-entered_wall
+     limits=protocol["resource"];env=dict(os.environ)
+     env.update({k:"1" for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS","PYTHONNOUSERSITE")})
