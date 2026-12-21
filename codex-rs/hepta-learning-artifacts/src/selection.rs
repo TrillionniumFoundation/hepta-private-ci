@@ -35,6 +35,15 @@ use crate::RevalidatingCandidate;
 use crate::VerifiedCurrentRegistryViewV1;
 use crate::load_pinned_candidate;
 
+#[path = "initial_smollm_genesis.rs"]
+mod initial_smollm_genesis;
+#[path = "selected_initial_smollm.rs"]
+mod selected_initial_smollm;
+pub use selected_initial_smollm::SMOLLM_PUBLIC_INITIAL_CONTRACT_V2;
+pub use selected_initial_smollm::SMOLLM_PUBLIC_INITIAL_PROFILE_V2;
+pub use selected_initial_smollm::SelectedInitialSmolLmMaterialV1;
+pub use selected_initial_smollm::SelectedPublicInitialSmolLmMaterialV2;
+
 const MAX_TRUSTED_SELECTORS: usize = 32;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -132,6 +141,7 @@ pub struct VerifiedArtifactSelectionV1 {
     expires_at: u64,
     trust_digest: Digest32,
     authority: AuthorityPosture,
+    initial_window: selected_initial_smollm::InitialSelectionWindowV1,
 }
 
 impl VerifiedArtifactSelectionV1 {
@@ -267,6 +277,10 @@ impl ArtifactSelectionVerifierV1 {
         current: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<VerifiedArtifactSelectionV1, ArtifactSelectionError> {
+        current
+            .validity()
+            .validate_at(now)
+            .map_err(ArtifactSelectionError::Load)?;
         if current.trust_digest() != self.artifact_owner_trust_digest
             || signed.current_trust_digest != self.artifact_owner_trust_digest
         {
@@ -353,6 +367,12 @@ impl ArtifactSelectionVerifierV1 {
             ),
             trust_digest: self.trust_digest,
             authority: AuthorityPosture::DENY_ALL,
+            initial_window: selected_initial_smollm::InitialSelectionWindowV1 {
+                verified_at: now,
+                expires_at: signed.expires_at.min(selector.expires_at),
+                revoked_at: selector.revoked_at,
+                owner_trust_digest: self.artifact_owner_trust_digest,
+            },
         })
     }
 }
@@ -401,8 +421,10 @@ pub fn load_selected_candidate(
     payload_file: File,
     selection: VerifiedArtifactSelectionV1,
 ) -> Result<RevalidatingCandidate, ArtifactSelectionError> {
+    initial_smollm_genesis::validate_manifest(&selection.pin.manifest)?;
     let loaded = load_pinned_candidate(snapshot_file, payload_file, selection.pin)
         .map_err(ArtifactSelectionError::Load)?;
+    initial_smollm_genesis::validate_payload(&loaded)?;
     Ok(RevalidatingCandidate::new(loaded))
 }
 
@@ -444,6 +466,7 @@ pub enum ArtifactSelectionError {
     CurrentHeadMismatch,
     ArtifactUnavailable,
     ManifestMismatch,
+    InitialGenesisMaterial,
     RoleCollision,
     Lifecycle(ArtifactLifecycleJournalError),
     Load(PinnedCandidateLoadError),
@@ -473,6 +496,7 @@ impl StdError for ArtifactSelectionError {
             | Self::CurrentHeadMismatch
             | Self::ArtifactUnavailable
             | Self::ManifestMismatch
+            | Self::InitialGenesisMaterial
             | Self::RoleCollision => None,
         }
     }
