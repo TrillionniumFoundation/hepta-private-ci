@@ -6,10 +6,13 @@ production authorization. Each external workload must write its own measured
 JSON. The resulting packet is diagnostic until independently attested.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
 import re
+import stat
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -21,10 +24,39 @@ from hepta_cell_split_perf_gate import (
     TRACE_FIELD,
     InvalidEvidence,
     analyze,
+    validate_run_numbers,
 )
 
 SCHEMA = "hepta.cell-split.execution-matrix.v1"
 MEASUREMENT_SCHEMA = "hepta.cell-split.host-measurement.v1"
+MAX_MANIFEST_BYTES = 128 * 1024
+MAX_HOST_RESULT_BYTES = 256 * 1024
+
+
+def read_bounded_json(path: Path, limit: int, label: str) -> Any:
+    """Read an external JSON packet without unbounded memory or FIFO waits."""
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_CLOEXEC", 0)
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
+    try:
+        with os.fdopen(os.open(path, flags), "rb") as source:
+            metadata = os.fstat(source.fileno())
+            if not stat.S_ISREG(metadata.st_mode):
+                raise InvalidEvidence(f"{label}: regular file required")
+            if metadata.st_size > limit:
+                raise InvalidEvidence(f"{label}: exceeds {limit} byte limit")
+            raw = source.read(limit + 1)
+    except OSError as error:
+        raise InvalidEvidence(f"{label}: file unavailable: {error}") from error
+    if len(raw) > limit:
+        raise InvalidEvidence(f"{label}: exceeds {limit} byte limit")
+    try:
+        return json.loads(raw)
+    except (UnicodeDecodeError, ValueError) as error:
+        raise InvalidEvidence(f"{label}: invalid JSON: {error}") from error
 
 
 def validate_manifest(manifest: dict[str, Any]) -> dict[tuple[int, str], list[str]]:
@@ -110,6 +142,9 @@ def validate_measurement(
         raise InvalidEvidence(
             f"{scope}/{mode}: canonical attempted request trace is required"
         )
+    # Reject malformed or rounded measurements before spending resources
+    # on the remaining runs. The comparison stage uses the same validator.
+    validate_run_numbers(observed, scope, mode)
     return {
         "scopes": scope,
         "mode": mode,
@@ -143,9 +178,8 @@ def execute_matrix(
             env["HEPTA_CELL_SPLIT_EXPECTED_SCOPE"] = str(scope)
             env["HEPTA_CELL_SPLIT_EXPECTED_MODE"] = mode
             argv = commands[(scope, mode)]
-            # A matching HEAD at matrix startup is insufficient: a workload
-            # may modify tracked code between two runs. Revalidate the exact
-            # checkout immediately before every external invocation.
+            # Freeze source identity for *each* workload: a command may modify
+            # tracked source after the initial matrix-level preflight.
             verify_exact_source(repository, manifest["source_sha"])
             with prefix.with_suffix(".stdout.log").open("wb") as stdout:
                 with prefix.with_suffix(".stderr.log").open("wb") as stderr:
@@ -167,15 +201,12 @@ def execute_matrix(
                 raise InvalidEvidence(
                     f"{scope}/{mode}: workload exited {result.returncode}"
                 )
-            # Never accept a measurement from a command that changed tracked
-            # source. Stop before reading its JSON or launching the next mode.
+            # Reject a result even if it reports the expected SHA when the
+            # executed workload changed the checkout. Never start the next run.
             verify_exact_source(repository, manifest["source_sha"])
-            try:
-                observed = json.loads(result_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError) as error:
-                raise InvalidEvidence(
-                    f"{scope}/{mode}: result missing or invalid: {error}"
-                ) from error
+            observed = read_bounded_json(
+                result_path, MAX_HOST_RESULT_BYTES, f"{scope}/{mode} host result"
+            )
             measurements.append(validate_measurement(observed, manifest, scope, mode))
     packet = {
         "schema": "hepta.cell-split.performance.v1",
@@ -187,8 +218,8 @@ def execute_matrix(
     }
     # Validate complete comparable evidence, but never sign/activate it.
     comparison = analyze(packet)
-    # Refuse a final report if another process changed the checkout while the
-    # measurements were being assembled. This is not host attestation.
+    # Last check before publishing a complete diagnostic packet, including
+    # concurrent tracked-file edits made during comparison/serialization.
     verify_exact_source(repository, manifest["source_sha"])
     (output / "measured-matrix.json").write_text(
         json.dumps(packet, sort_keys=True, indent=2) + "\n", encoding="utf-8"
@@ -207,7 +238,9 @@ def main() -> int:
     parser.add_argument("--timeout-seconds", type=int, default=1800)
     args = parser.parse_args()
     try:
-        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        manifest = read_bounded_json(
+            args.manifest, MAX_MANIFEST_BYTES, "execution manifest"
+        )
         comparison = execute_matrix(
             manifest,
             args.repository.resolve(),

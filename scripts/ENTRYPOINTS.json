@@ -968,6 +968,34 @@
       "callers": [".github/workflows/blob-size-policy.yml"],
       "entrypointKinds": ["CI"],
       "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_matrix_capture.py",
+      "callers": [
+        ".github/scripts/test_hepta_cell_split_evidence_observer.py",
+        ".github/scripts/test_hepta_cell_split_matrix_capture.py",
+        "scripts/hepta_cell_split_evidence_observer.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_perf_gate.py",
+      "callers": [
+        ".github/scripts/test_hepta_cell_split_evidence_observer.py",
+        ".github/scripts/test_hepta_cell_split_matrix_capture.py",
+        ".github/scripts/test_hepta_cell_split_perf_gate.py",
+        "scripts/hepta_cell_split_evidence_observer.py",
+        "scripts/hepta_cell_split_matrix_capture.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_evidence_observer.py",
+      "callers": [".github/scripts/test_hepta_cell_split_evidence_observer.py"],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
     }
   ]
 }

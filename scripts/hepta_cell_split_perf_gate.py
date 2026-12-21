@@ -5,6 +5,8 @@ This compares supplied measurements; it does not run models, authenticate
 hardware, verify signatures, or issue production/activation authorization.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import math
@@ -15,6 +17,22 @@ from typing import Any
 SCOPES = (64, 256, 1024, 4096)
 MODES = ("no_split", "logical_split", "optimized_logical_split", "physical_split")
 TRACE_FIELD = "attempted_request_trace_sha256"
+# Host counters are exact u64 quantities. Conversion through float silently
+# erases distinctions above 2**53, including terminal accounting mismatches.
+COUNT_FIELDS = frozenset(
+    {
+        "attempted",
+        "completed",
+        "communication_bytes",
+        "rss_peak_bytes",
+        "native_backend_calls",
+        "native_batch_requests",
+        "fsync_count",
+        "failed_requests",
+    }
+)
+MAX_U64 = (1 << 64) - 1
+
 FIELDS = (
     "attempted",
     "completed",
@@ -46,6 +64,92 @@ def positive_number(value: Any, field: str, *, allow_zero: bool = True) -> float
     if not math.isfinite(value) or value < 0 or (not allow_zero and value == 0):
         raise InvalidEvidence(f"{field}: non-finite or invalid measurement")
     return value
+
+
+def exact_count(value: Any, field: str, *, allow_zero: bool = True) -> int:
+    if (
+        type(value) is not int
+        or value < 0
+        or value > MAX_U64
+        or (not allow_zero and value == 0)
+    ):
+        raise InvalidEvidence(
+            f"{field}: expected exact unsigned 64-bit integer measurement"
+        )
+    return value
+
+
+def validate_run_numbers(
+    entry: dict[str, Any], scope: int, mode: str
+) -> dict[str, Any]:
+    """Check one host measurement before executing another expensive workload."""
+    key = (scope, mode)
+    vals = {
+        field: (
+            exact_count(
+                entry.get(field),
+                f"{scope}/{mode}/{field}",
+                allow_zero=field not in ("attempted", "completed"),
+            )
+            if field in COUNT_FIELDS
+            else positive_number(
+                entry.get(field),
+                f"{scope}/{mode}/{field}",
+                allow_zero=field != "elapsed_seconds",
+            )
+        )
+        for field in FIELDS
+    }
+    if vals["completed"] + vals["failed_requests"] != vals["attempted"]:
+        raise InvalidEvidence(f"{key}: inconsistent terminal request accounting")
+    if not vals["p50_ms"] <= vals["p95_ms"] <= vals["p99_ms"]:
+        raise InvalidEvidence(f"{key}: percentiles out of order")
+    if vals["native_batch_requests"] > vals["completed"]:
+        raise InvalidEvidence(f"{key}: impossible native batch accounting")
+    if vals["native_batch_requests"] and not vals["native_backend_calls"]:
+        raise InvalidEvidence(f"{key}: native batch requests without a backend call")
+    if vals["negative_transfer_rate"] > 1:
+        raise InvalidEvidence(f"{key}: negative-transfer rate is not a fraction")
+    # A run that completed real model requests cannot claim a measured
+    # zero-cost CPU, zero resident memory, zero backend work or zero recovery.
+    # Such packets are incomplete diagnostics, not exceptional performance.
+    # This is only a plausibility check; independently signed target-host
+    # provenance remains a separate required production gate.
+    for field in (
+        "p50_ms",
+        "cpu_seconds",
+        "rss_peak_bytes",
+        "native_backend_calls",
+        "recovery_ms",
+    ):
+        if vals[field] == 0:
+            raise InvalidEvidence(
+                f"{scope}/{mode}: missing nonzero observation of {field}"
+            )
+    vals["throughput_rps"] = vals["completed"] / vals["elapsed_seconds"]
+    vals["cpu_per_request_s"] = vals["cpu_seconds"] / vals["completed"]
+    vals["communication_per_request_bytes"] = (
+        vals["communication_bytes"] / vals["completed"]
+    )
+    vals["fsync_per_request"] = vals["fsync_count"] / vals["completed"]
+    vals["lock_wait_per_request_ms"] = vals["lock_wait_ms"] / vals["completed"]
+    vals["failure_rate"] = vals["failed_requests"] / vals["attempted"]
+    vals["native_batch_requests_per_call"] = (
+        vals["native_batch_requests"] / vals["native_backend_calls"]
+        if vals["native_backend_calls"]
+        else 0.0
+    )
+    return vals
+
+
+def exact_per_request_count_regressed(
+    candidate: dict[str, Any], baseline: dict[str, Any], field: str
+) -> bool:
+    """Compare count/request ratios with exact integers, even beyond 2**53."""
+    return (
+        candidate[field] * baseline["completed"]
+        > baseline[field] * candidate["completed"]
+    )
 
 
 def analyze(packet: dict[str, Any], max_p99_regression: float = 0.0) -> dict[str, Any]:
@@ -82,67 +186,8 @@ def analyze(packet: dict[str, Any], max_p99_regression: float = 0.0) -> dict[str
             raise InvalidEvidence(
                 f"{scope}/{mode}: missing canonical attempted request trace SHA-256"
             )
-        vals = {
-            field: positive_number(
-                entry.get(field),
-                f"{scope}/{mode}/{field}",
-                allow_zero=field not in ("attempted", "completed", "elapsed_seconds"),
-            )
-            for field in FIELDS
-        }
+        vals = validate_run_numbers(entry, scope, mode)
         vals[TRACE_FIELD] = trace
-        for field in (
-            "attempted",
-            "completed",
-            "communication_bytes",
-            "native_backend_calls",
-            "native_batch_requests",
-            "fsync_count",
-            "failed_requests",
-        ):
-            if not vals[field].is_integer():
-                raise InvalidEvidence(f"{scope}/{mode}/{field}: expected integer")
-        if vals["completed"] + vals["failed_requests"] != vals["attempted"]:
-            raise InvalidEvidence(f"{key}: inconsistent terminal request accounting")
-        if not vals["p50_ms"] <= vals["p95_ms"] <= vals["p99_ms"]:
-            raise InvalidEvidence(f"{key}: percentiles out of order")
-        if vals["native_batch_requests"] > vals["completed"]:
-            raise InvalidEvidence(f"{key}: impossible native batch accounting")
-        if vals["native_batch_requests"] and not vals["native_backend_calls"]:
-            raise InvalidEvidence(
-                f"{key}: native batch requests without a backend call"
-            )
-        if vals["negative_transfer_rate"] > 1:
-            raise InvalidEvidence(f"{key}: negative-transfer rate is not a fraction")
-        # A run that completed real model requests cannot claim a measured
-        # zero-cost CPU, zero resident memory, zero backend work or zero recovery.
-        # Such packets are incomplete diagnostics, not exceptional performance.
-        # This is only a plausibility check; independently signed target-host
-        # provenance remains a separate required production gate.
-        for field in (
-            "p50_ms",
-            "cpu_seconds",
-            "rss_peak_bytes",
-            "native_backend_calls",
-            "recovery_ms",
-        ):
-            if vals[field] == 0:
-                raise InvalidEvidence(
-                    f"{scope}/{mode}: missing nonzero observation of {field}"
-                )
-        vals["throughput_rps"] = vals["completed"] / vals["elapsed_seconds"]
-        vals["cpu_per_request_s"] = vals["cpu_seconds"] / vals["completed"]
-        vals["communication_per_request_bytes"] = (
-            vals["communication_bytes"] / vals["completed"]
-        )
-        vals["fsync_per_request"] = vals["fsync_count"] / vals["completed"]
-        vals["lock_wait_per_request_ms"] = vals["lock_wait_ms"] / vals["completed"]
-        vals["failure_rate"] = vals["failed_requests"] / vals["attempted"]
-        vals["native_batch_requests_per_call"] = (
-            vals["native_batch_requests"] / vals["native_backend_calls"]
-            if vals["native_backend_calls"]
-            else 0.0
-        )
         measurements[key] = vals
     if len(measurements) != 16:
         raise InvalidEvidence("missing mode/scope combination")
@@ -202,14 +247,18 @@ def analyze(packet: dict[str, Any], max_p99_regression: float = 0.0) -> dict[str
                 )
         for key in (
             "cpu_per_request_s",
-            "communication_per_request_bytes",
-            "fsync_per_request",
             "lock_wait_per_request_ms",
             "rss_peak_bytes",
             "recovery_ms",
         ):
             if optimized[key] > logical[key]:
                 violations.append(f"{scope}: optimized {key} regressed")
+        for field, metric in (
+            ("communication_bytes", "communication_per_request_bytes"),
+            ("fsync_count", "fsync_per_request"),
+        ):
+            if exact_per_request_count_regressed(optimized, logical, field):
+                violations.append(f"{scope}: optimized {metric} regressed")
         if optimized["failure_rate"] > logical["failure_rate"]:
             violations.append(f"{scope}: optimized failure rate regressed")
         if optimized["negative_transfer_rate"] > logical["negative_transfer_rate"]:
@@ -227,14 +276,18 @@ def analyze(packet: dict[str, Any], max_p99_regression: float = 0.0) -> dict[str
                 )
         for key in (
             "cpu_per_request_s",
-            "communication_per_request_bytes",
-            "fsync_per_request",
             "lock_wait_per_request_ms",
             "rss_peak_bytes",
             "recovery_ms",
         ):
             if physical[key] > baseline[key]:
                 violations.append(f"{scope}: physical {key} regressed")
+        for field, metric in (
+            ("communication_bytes", "communication_per_request_bytes"),
+            ("fsync_count", "fsync_per_request"),
+        ):
+            if exact_per_request_count_regressed(physical, baseline, field):
+                violations.append(f"{scope}: physical {metric} regressed")
         if physical["failure_rate"] > baseline["failure_rate"]:
             violations.append(f"{scope}: physical failure rate regressed")
         if physical["negative_transfer_rate"] > baseline["negative_transfer_rate"]:

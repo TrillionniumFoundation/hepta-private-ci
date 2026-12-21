@@ -139,6 +139,72 @@ class CellSplitPerformanceGateTests(unittest.TestCase):
         self.assertTrue(any("1024: physical p50" in x for x in result["violations"]))
         self.assertFalse(result["production_activation_authorized"])
 
+    def test_exact_u64_accounting_never_rounds_terminal_mismatch(self):
+        packet = synthetic_matrix()
+        packet["runs"][0]["attempted"] = (1 << 53) + 1
+        packet["runs"][0]["completed"] = 1 << 53
+        packet["runs"][0]["failed_requests"] = 0
+        with self.assertRaisesRegex(InvalidEvidence, "inconsistent terminal request"):
+            analyze(packet)
+
+    def test_u64_counters_reject_float_bool_negative_and_overflow(self):
+        for invalid in (1.0, True, -1, 1 << 64):
+            with self.subTest(invalid=invalid):
+                packet = synthetic_matrix()
+                packet["runs"][0]["native_backend_calls"] = invalid
+                with self.assertRaisesRegex(InvalidEvidence, "exact unsigned 64-bit"):
+                    analyze(packet)
+
+    def test_exact_unsigned_rss_and_large_communication_counts(self):
+        packet = synthetic_matrix()
+        packet["runs"][0]["rss_peak_bytes"] = 1024.5
+        with self.assertRaisesRegex(InvalidEvidence, "exact unsigned 64-bit"):
+            analyze(packet)
+        packet = synthetic_matrix()
+        packet["runs"][0]["rss_peak_bytes"] = 1 << 64
+        with self.assertRaisesRegex(InvalidEvidence, "exact unsigned 64-bit"):
+            analyze(packet)
+        packet = synthetic_matrix()
+        for row in packet["runs"]:
+            row["communication_bytes"] = (1 << 64) - 1
+        result = analyze(packet)
+        self.assertEqual(
+            result["comparisons"][0]["no_split"]["communication_bytes"],
+            (1 << 64) - 1,
+        )
+        self.assertFalse(result["production_evidence_verified"])
+
+    def test_u64_per_request_cost_regressions_below_float_precision_are_rejected(self):
+        packet = synthetic_matrix()
+        for row in packet["runs"]:
+            row["communication_bytes"] = 1 << 53
+            row["fsync_count"] = 1 << 53
+        optimized = next(
+            row
+            for row in packet["runs"]
+            if row["scopes"] == 1024 and row["mode"] == "optimized_logical_split"
+        )
+        physical = next(
+            row
+            for row in packet["runs"]
+            if row["scopes"] == 4096 and row["mode"] == "physical_split"
+        )
+        optimized["communication_bytes"] += 1
+        optimized["fsync_count"] += 1
+        physical["communication_bytes"] += 1
+        physical["fsync_count"] += 1
+        result = analyze(packet)
+        self.assertFalse(result["comparative_gate_passed"])
+        for message in (
+            "1024: optimized communication_per_request_bytes",
+            "1024: optimized fsync_per_request",
+            "4096: physical communication_per_request_bytes",
+            "4096: physical fsync_per_request",
+        ):
+            self.assertTrue(
+                any(message in reason for reason in result["violations"]), message
+            )
+
     def test_zero_resource_and_backend_counters_are_not_real_scale_evidence(self):
         for field in (
             "p50_ms",
