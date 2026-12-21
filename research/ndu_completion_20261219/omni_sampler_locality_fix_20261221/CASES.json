@@ -1,0 +1,343 @@
+{
+  "schema": "hepta.omni.sampler.locality-plan.v1",
+  "source_only": true,
+  "scientific_execution": false,
+  "source_original_sha256": "3e1abbc12290bce9073dc1345d9557578cae90df898282a751d9b2ba4699a216",
+  "projected_source_sha256": "67461ac6a8b6ce76eb035f424b688891628a41c6cea10f74f3d37db32c97fb35",
+  "expected": {
+    "sampler_calls": 16,
+    "spy_forwards": 30,
+    "forward_hard_limit": 40,
+    "complete_cases": 13,
+    "incomplete_cases": 3,
+    "completion_classifications": 16,
+    "require_complete_returns": 13,
+    "require_complete_expected_errors": 3
+  },
+  "limits": {
+    "batch": 2,
+    "sequence": 6,
+    "vocabulary": 3,
+    "real_model_forwards": 0,
+    "weights_loaded": 0,
+    "training_updates": 0,
+    "data_rows": 0,
+    "inner_wait_seconds": 180,
+    "supervisor_seconds": 300
+  },
+  "common": {
+    "prompt_length": 1,
+    "prompt_token": 0,
+    "mask_token_id": 2,
+    "boa_token_id": 151684,
+    "logits": [
+      -2,
+      3,
+      -7
+    ],
+    "temperature": 0,
+    "alg_temp": null,
+    "top_p": null,
+    "top_k": null,
+    "eps": 0.001,
+    "cfg": 0,
+    "repeat_penalty": 1,
+    "max_position_penalty": 1,
+    "return_history": true
+  },
+  "fixture_schema": {
+    "prefill": "explicit [batch,absolute_position,token] on initialization hook only",
+    "step_ratio": "null keeps configured steps",
+    "expected_forwards": "predeclared manual source deduction, not observed"
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "seed": 2026122101,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE",
+      "old_saved_case": 1
+    },
+    {
+      "id": "L02",
+      "seed": 2026122102,
+      "algorithm": "maskgit_plus",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE",
+      "old_saved_case": 2
+    },
+    {
+      "id": "L03",
+      "seed": 2026122103,
+      "algorithm": "origin",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 1,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 1,
+      "expected_status": "COMPLETE",
+      "old_saved_case": 3
+    },
+    {
+      "id": "L04",
+      "seed": 2026122104,
+      "algorithm": "entropy",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L05",
+      "seed": 2026122105,
+      "algorithm": "maskgit_plus",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L06",
+      "seed": 2026122106,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 5,
+      "steps": 5,
+      "block_size": 2,
+      "add_boa": true,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 4,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L07",
+      "seed": 2026122107,
+      "algorithm": "maskgit_plus",
+      "batch": 1,
+      "new_tokens": 5,
+      "steps": 5,
+      "block_size": 2,
+      "add_boa": true,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 4,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L08",
+      "seed": 2026122108,
+      "algorithm": "entropy",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L09",
+      "seed": 2026122109,
+      "algorithm": "entropy",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 1,
+      "add_boa": false,
+      "prefill": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "step_ratio": null,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L10",
+      "seed": 2026122110,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 5,
+      "steps": 5,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "step_ratio": null,
+      "expected_forwards": 3,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L11",
+      "seed": 2026122111,
+      "algorithm": "entropy",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "alg_temp": 0.5,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L12",
+      "seed": 2026122112,
+      "algorithm": "maskgit_plus",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "alg_temp": 0.5,
+      "expected_forwards": 2,
+      "expected_status": "COMPLETE"
+    },
+    {
+      "id": "L13",
+      "seed": 2026122113,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "logits": [
+        -6,
+        -3,
+        4
+      ],
+      "expected_forwards": 2,
+      "expected_status": "INCOMPLETE"
+    },
+    {
+      "id": "L14",
+      "seed": 2026122114,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": 0,
+      "expected_forwards": 0,
+      "expected_status": "INCOMPLETE"
+    },
+    {
+      "id": "L15",
+      "seed": 2026122115,
+      "algorithm": "entropy",
+      "batch": 1,
+      "new_tokens": 2,
+      "steps": 1,
+      "block_size": 1,
+      "add_boa": false,
+      "prefill": [],
+      "step_ratio": null,
+      "expected_forwards": 0,
+      "expected_status": "INCOMPLETE"
+    },
+    {
+      "id": "L16",
+      "seed": 2026122116,
+      "algorithm": "entropy",
+      "batch": 2,
+      "new_tokens": 2,
+      "steps": 2,
+      "block_size": 2,
+      "add_boa": false,
+      "prefill": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "step_ratio": null,
+      "expected_forwards": 0,
+      "expected_status": "COMPLETE"
+    }
+  ]
+}
