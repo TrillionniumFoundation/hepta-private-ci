@@ -61,6 +61,8 @@ def arguments():
 
 
 def verify(args):
+    inherited_hia_keys = sorted(name for name in os.environ if name.startswith("HEPTA_HIA_"))
+    require(not inherited_hia_keys, "Inherited HIA selector keys must be absent: " + repr(inherited_hia_keys))
     plan_path = Path(args.plan)
     plan = read_json(plan_path)
     freeze_path = HERE / "SOURCE_FREEZE.json"
@@ -95,7 +97,7 @@ def verify(args):
             and os.environ.get("PYTHONDONTWRITEBYTECODE") == "1", "No loader injection or bytecode mutation")
     profiles = {s: plan["profiles"][str(s)] for s in SEEDS}
     old = retained_verify(plan["retained"], profiles)
-    return plan, frozen, dict(plan=identity(plan_path), freeze=identity(freeze_path),
+    return plan, frozen, dict(plan=identity(plan_path), freeze=identity(freeze_path), hia_selector_keys=inherited_hia_keys,
         source=source, kernel=kernel, compiler=compiler, tools=tools, headers=headers, retained=old)
 
 
