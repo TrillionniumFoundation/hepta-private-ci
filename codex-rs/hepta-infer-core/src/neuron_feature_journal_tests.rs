@@ -7,6 +7,7 @@ use crate::verify_neuron_feature_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use std::fs;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
@@ -322,4 +323,126 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
             .receipt,
         None
     );
+}
+
+fn assert_pending_budget_matches_records(control: &DurableInferenceControl) {
+    let pending = control
+        .neuron
+        .records
+        .values()
+        .filter(|record| record.receipt.is_none())
+        .count() as u64;
+    assert_eq!(
+        control.neuron.pending_receipt_bytes(),
+        pending * MAX_EVENT_BYTES as u64
+    );
+}
+
+#[test]
+fn pending_cache_preserves_other_ids_rejections_and_cold_replay() {
+    let fixture = Fixture::new();
+    let mut control = fixture.open();
+    let requests = [request("cache:a"), request("cache:b"), request("cache:c")];
+    for req in &requests {
+        checked(assign(&mut control, req));
+    }
+    let owners = control.records.clone();
+    for req in &requests[..2] {
+        checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+        assert_pending_budget_matches_records(&control);
+    }
+    let before = control.neuron.records.clone();
+    let bytes = checked(fs::read(&fixture.0));
+    control.journal_bytes =
+        super::super::MAX_JOURNAL_BYTES - control.neuron.pending_receipt_bytes();
+    assert_eq!(
+        control.begin_neuron_feature(/*now_ms*/ 10, requests[2].clone(), runtime()),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(control.neuron.records, before);
+    assert_pending_budget_matches_records(&control);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    control.journal_bytes = bytes.len() as u64;
+    checked(control.begin_neuron_feature(/*now_ms*/ 10, requests[2].clone(), runtime()));
+    let before = control.neuron.records.clone();
+    let bytes = checked(fs::read(&fixture.0));
+    let mut unknown = observation(&requests[1]);
+    unknown.status = NeuronFeatureTerminalStatusV1::Indeterminate;
+    assert_eq!(
+        control.record_neuron_feature_observation(&requests[1], runtime(), unknown),
+        Err(Error::TerminalObservationMissing)
+    );
+    assert_eq!(control.neuron.records, before);
+    assert_pending_budget_matches_records(&control);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let receipt = checked(control.record_neuron_feature_observation(
+        &requests[0],
+        runtime(),
+        observation(&requests[0]),
+    ));
+    assert_pending_budget_matches_records(&control);
+    for req in &requests[1..] {
+        assert_eq!(
+            control.neuron.records.get(req.request_id.as_str()),
+            before.get(req.request_id.as_str())
+        );
+    }
+    let expected = control.neuron.records.clone();
+    let bytes = checked(fs::read(&fixture.0));
+    assert_eq!(
+        checked(control.record_neuron_feature_observation(
+            &requests[0],
+            runtime(),
+            observation(&requests[0]),
+        )),
+        receipt
+    );
+    let mut conflict = observation(&requests[0]);
+    conflict.latency_micros += 1;
+    assert_eq!(
+        control.record_neuron_feature_observation(&requests[0], runtime(), conflict),
+        Err(Error::Conflict)
+    );
+    assert_eq!(control.neuron.records, expected);
+    assert_pending_budget_matches_records(&control);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(control.records, owners);
+    drop(control);
+    let reopened = fixture.open();
+    assert_eq!(reopened.neuron.records, expected);
+    assert_eq!(reopened.records, owners);
+    assert_pending_budget_matches_records(&reopened);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+}
+
+#[cfg(unix)]
+#[test]
+fn failed_observation_keeps_all_pending_budgets_until_reopen() {
+    let fixture = Fixture::new();
+    let mut control = fixture.open();
+    let requests = [request("write:a"), request("write:b")];
+    for req in &requests {
+        checked(assign(&mut control, req));
+        checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+    }
+    let before = control.neuron.records.clone();
+    let bytes = checked(fs::read(&fixture.0));
+    control.file = checked(fs::File::open(&fixture.0));
+    checked(control.file.try_lock());
+    assert!(
+        control
+            .record_neuron_feature_observation(&requests[0], runtime(), observation(&requests[0]))
+            .is_err()
+    );
+    assert_eq!(control.neuron.records, before);
+    assert_pending_budget_matches_records(&control);
+    assert_eq!(
+        control.neuron_feature_record(&requests[1]),
+        Err(Error::WriterUnavailable)
+    );
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    drop(control);
+    let reopened = fixture.open();
+    assert_eq!(reopened.neuron.records, before);
+    assert_pending_budget_matches_records(&reopened);
 }

@@ -34,6 +34,15 @@ pub struct NeuronFeatureJournalRecordV1 {
 #[derive(Clone, Debug, Default)]
 pub(super) struct NeuronFeatureJournal {
     pub(super) records: BTreeMap<String, NeuronFeatureJournalRecordV1>,
+    // Exact global count of pending records multiplied by MAX_EVENT_BYTES.
+    // Only install a validated record and its budget together.
+    pending_receipt_bytes: u64,
+}
+
+struct NeuronFeatureUpdate {
+    request_id: String,
+    record: NeuronFeatureJournalRecordV1,
+    pending_receipt_bytes: u64,
 }
 
 impl DurableInferenceControl {
@@ -143,27 +152,22 @@ impl DurableInferenceControl {
         if encoded.len() > MAX_EVENT_BYTES {
             return Err(Error::CapacityExceeded);
         }
-        let mut next = self.neuron.clone();
-        next.apply(event, &self.records)?;
+        let next = self.neuron.prepare(event, &self.records)?;
         self.append_with_reservations(
             &encoded,
             self.capture.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
-            next.pending_receipt_bytes(),
+            next.pending_receipt_bytes,
             self.native_candidate.pending_commit_bytes(),
         )?;
-        self.neuron = next;
+        self.neuron.install(next);
         Ok(())
     }
 }
 
 impl NeuronFeatureJournal {
     pub(super) fn pending_receipt_bytes(&self) -> u64 {
-        self.records
-            .values()
-            .filter(|r| r.receipt.is_none())
-            .count() as u64
-            * MAX_EVENT_BYTES as u64
+        self.pending_receipt_bytes
     }
 
     pub(super) fn replay(
@@ -176,14 +180,16 @@ impl NeuronFeatureJournal {
         }
         let event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("neuron decode"))?;
-        self.apply(event, owners)
+        let next = self.prepare(event, owners)?;
+        self.install(next);
+        Ok(())
     }
 
-    fn apply(
-        &mut self,
+    fn prepare(
+        &self,
         event: Event,
         owners: &BTreeMap<String, RequestRecord>,
-    ) -> Result<(), Error> {
+    ) -> Result<NeuronFeatureUpdate, Error> {
         match event {
             Event::Begin { frozen } => {
                 let record = frozen.decode()?;
@@ -193,7 +199,15 @@ impl NeuronFeatureJournal {
                 if owner.state != RequestState::Assigned || self.records.contains_key(id) {
                     return Err(Error::Conflict);
                 }
-                self.records.insert(id.to_string(), record);
+                let pending_receipt_bytes = self
+                    .pending_receipt_bytes
+                    .checked_add(MAX_EVENT_BYTES as u64)
+                    .ok_or(Error::ArithmeticOverflow)?;
+                Ok(NeuronFeatureUpdate {
+                    request_id: id.to_string(),
+                    record,
+                    pending_receipt_bytes,
+                })
             }
             Event::Observation {
                 request_id,
@@ -201,16 +215,30 @@ impl NeuronFeatureJournal {
             } => {
                 let record = self
                     .records
-                    .get_mut(&request_id)
+                    .get(&request_id)
                     .ok_or(Error::RequestNotFound)?;
                 let receipt = observed.decode(record)?;
                 if record.receipt.is_some() {
                     return Err(Error::Conflict);
                 }
-                record.receipt = Some(receipt);
+                let pending_receipt_bytes = self
+                    .pending_receipt_bytes
+                    .checked_sub(MAX_EVENT_BYTES as u64)
+                    .ok_or(Error::ArithmeticOverflow)?;
+                let mut next = record.clone();
+                next.receipt = Some(receipt);
+                Ok(NeuronFeatureUpdate {
+                    request_id,
+                    record: next,
+                    pending_receipt_bytes,
+                })
             }
         }
-        Ok(())
+    }
+
+    fn install(&mut self, next: NeuronFeatureUpdate) {
+        self.records.insert(next.request_id, next.record);
+        self.pending_receipt_bytes = next.pending_receipt_bytes;
     }
 }
 

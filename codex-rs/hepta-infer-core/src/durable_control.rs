@@ -23,6 +23,8 @@ pub mod native;
 pub mod native_candidate;
 #[path = "neuron_feature_journal.rs"]
 mod neuron;
+#[path = "durable_control_staging.rs"]
+mod staging;
 pub use neuron::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
@@ -275,7 +277,7 @@ impl DurableInferenceControl {
                 || local_candidate.records.len() > capacity
                 || native_candidate.records.len() > capacity
                 || neuron.records.len() > capacity
-                || records.keys().any(|id| native.records.contains_key(id))
+                || staging::request_ids_overlap(&records, &native.records)
             {
                 return Err(Error::CapacityExceeded);
             }
@@ -484,26 +486,6 @@ impl DurableInferenceControl {
 
     pub fn journal_path(&self) -> &Path {
         &self.path
-    }
-
-    fn commit(&mut self, event: Event) -> Result<ControlReceipt, Error> {
-        if self.poisoned {
-            return Err(Error::WriterUnavailable);
-        }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let encoded = format!("{}\n", encode_event(&event));
-        self.append(&encoded)?;
-        let request_id = event.request_id().to_string();
-        self.records = next;
-        self.local_candidate.observe_source(&event);
-        let record = self
-            .records
-            .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
     }
 
     fn append(&mut self, encoded: &str) -> Result<(), Error> {
