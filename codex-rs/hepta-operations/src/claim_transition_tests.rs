@@ -376,8 +376,10 @@ async fn renew_revision_bind_failure_rolls_back_outbox_and_preserves_first_updat
         if refuse_first_update {
             alter_fixture(
                 &store,
-                &["CREATE TRIGGER renew_update_refused BEFORE UPDATE ON cross_owner_outbox
-                   BEGIN SELECT RAISE(ABORT, 'renew_outbox_blocked'); END"],
+                &[
+                    "CREATE TRIGGER renew_update_refused BEFORE UPDATE ON cross_owner_outbox
+                   BEGIN SELECT RAISE(ABORT, 'renew_outbox_blocked'); END",
+                ],
             )
             .await;
         }
