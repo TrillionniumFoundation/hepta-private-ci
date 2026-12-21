@@ -18,6 +18,7 @@ CELL_CRATES = (
     "hepta-plasticity",
     "hepta-infer-core",
     "hepta-cognitive-types",
+    "hepta-types",
 )
 DEPENDENCY_SECTIONS = frozenset(
     ("dependencies", "dev-dependencies", "build-dependencies")
@@ -132,8 +133,8 @@ def check_cargo_configuration_sources(root: Path) -> list[str]:
     """
     violations: list[str] = []
     workspace_root = root / "codex-rs"
-    # hepta-types has a separate pure-contract check in the current gate.
-    configuration_crates = ("hepta-types", *CELL_CRATES)
+    # All seven Cell owners, including the pure contract crate, are checked.
+    configuration_crates = CELL_CRATES
     directories = (root, workspace_root, *(workspace_root / name for name in configuration_crates))
     for directory in directories:
         cargo_dir = directory / ".cargo"
@@ -222,6 +223,82 @@ def check_cargo_configuration_sources(root: Path) -> list[str]:
     return violations
 
 
+def reviewed_assertion_helpers(dependencies: Any) -> bool:
+    """Retain the current development-only assertion dependency exception.
+
+    Workspace package inheritance is checked by check_pure_cell_contract.
+    This helper never admits production or build dependencies.
+    """
+    if not isinstance(dependencies, dict) or set(dependencies) - {"pretty_assertions"}:
+        return False
+    if not dependencies:
+        return True
+    declaration = dependencies["pretty_assertions"]
+    return isinstance(declaration, str) or (
+        isinstance(declaration, dict)
+        and declaration.get("package", "pretty_assertions") == "pretty_assertions"
+    )
+
+
+def check_foundation_manifest(manifest: dict[str, Any]) -> list[str]:
+    """Keep production Cell contracts on pinned sha2 and reviewed test helpers.
+
+    A non-Codex runtime such as tokio/rmcp/reqwest could bypass the normal
+    codex-* denylist without this strict foundational dependency check.
+    """
+    violations: list[str] = []
+    dependencies = manifest.get("dependencies")
+    if dependencies != {"sha2": {"workspace": True}}:
+        violations.append(
+            "hepta-types: foundation dependencies must be exactly sha2 (workspace = true)"
+        )
+    for key in ("dev-dependencies", "build-dependencies"):
+        if key == "dev-dependencies" and reviewed_assertion_helpers(manifest.get(key, {})):
+            continue
+        if manifest.get(key):
+            violations.append(f"hepta-types: unreviewed {key} dependencies")
+    targets = manifest.get("target")
+    if isinstance(targets, dict):
+        for target, configuration in targets.items():
+            if isinstance(configuration, dict):
+                for key in DEPENDENCY_SECTIONS:
+                    if key == "dev-dependencies" and reviewed_assertion_helpers(configuration.get(key, {})):
+                        continue
+                    if configuration.get(key):
+                        violations.append(
+                            f"hepta-types: target.{target}.{key} may not add dependencies"
+                        )
+    return violations
+
+
+def check_foundation_build_boundary(
+    manifest: dict[str, Any], crate_root: Path, crate: str = "hepta-types"
+) -> list[str]:
+    """Deny compile-time effects even without extra Cargo dependencies.
+
+    Cargo automatically executes an adjacent build.rs unless explicitly disabled.
+    An imported contract crate cannot become an authority path by adding a build
+    script, proc macro or custom native linking declaration.
+    """
+    violations: list[str] = []
+    package = manifest.get("package")
+    package = package if isinstance(package, dict) else {}
+    if "build" in package and package["build"] is not False:
+        violations.append(f"{crate}: explicit build script is forbidden")
+    if "links" in package:
+        violations.append(f"{crate}: native linking declaration is forbidden")
+
+    lib = manifest.get("lib")
+    lib = lib if isinstance(lib, dict) else {}
+    if lib.get("proc-macro") is True:
+        violations.append(f"{crate}: proc-macro entry point is forbidden")
+
+    implicit_build = crate_root / "build.rs"
+    if implicit_build.is_symlink() or implicit_build.exists():
+        violations.append(f"{crate}: implicit build.rs is forbidden")
+    return violations
+
+
 def check_workspace(root: Path) -> list[str]:
     violations: list[str] = []
     workspace_file = root / "codex-rs" / "Cargo.toml"
@@ -245,8 +322,54 @@ def check_workspace(root: Path) -> list[str]:
         if package_name != f"codex-{name}":
             violations.append(f"{name}: crate identity differs from expected codex-{name}")
         violations.extend(check_manifest(manifest, name, workspace_deps))
+        violations.extend(check_foundation_build_boundary(manifest, manifest_file.parent, name))
+        if name == "hepta-types":
+            violations.extend(check_foundation_manifest(manifest))
     return violations
 
+
+
+PURE_NATIVE_EXPORTS = (
+    "EXECUTION_CONTRACT_VERSION_V1",
+    "CellExecutionIntentV1",
+    "CodexTurnBindingV1",
+    "ExecutionContractError",
+    "ExecutionIntentKindV1",
+    "ExecutionReceiptV1",
+    "ExecutionStatusV1",
+    "FinalPayloadDigestV1",
+    "GenerationFenceWitnessV1",
+    "NativeExecutionAdapter",
+    "RecoveryDispositionV1",
+    "RuntimeExecutionError",
+    "RuntimeReceiptV1",
+    "RuntimeToolIntentV1",
+    "ToolOutcomeV1",
+)
+
+
+
+def check_native_facade_exports(facade_source: str) -> list[str]:
+    """Source-only ABI custody guard; Rust compilation remains mandatory."""
+    import re
+
+    violations: list[str] = []
+    for name in PURE_NATIVE_EXPORTS:
+        expected = rf"(?m)^[ \t]*pub[ \t]+use[ \t]+codex_hepta_types[ \t]*::[ \t]*{re.escape(name)}[ \t]*;[ \t]*(?://.*)?$"
+        if not re.search(expected, facade_source):
+            violations.append(
+                f"hepta-codex-adapter: missing direct pure ABI re-export {name}"
+            )
+
+    protected_names = "|".join(re.escape(name) for name in PURE_NATIVE_EXPORTS)
+    local_definition = (
+        rf"\b(?:pub(?:\s*\([^)]*\))?\s+)?"
+        rf"(?:struct|enum|trait|type|union|const|static)\s+"
+        rf"(?:{protected_names})\b"
+    )
+    if re.search(local_definition, facade_source):
+        violations.append("hepta-codex-adapter: duplicate execution contract definition")
+    return violations
 
 
 def check_pure_cell_contract(root: Path) -> list[str]:
@@ -324,12 +447,7 @@ def check_pure_cell_contract(root: Path) -> list[str]:
         errors.append("hepta-types: pure execution contract imports a Codex crate")
     if "pub trait NativeExecutionAdapter" not in pure_source:
         errors.append("hepta-types: native execution contract missing")
-    if "pub use codex_hepta_types::" not in facade_source:
-        errors.append("hepta-codex-adapter: compatibility facade missing")
-    # Prevent a second, independently mutable execution/receipt shape in
-    # the Codex facade, which could bypass pure contract validation.
-    if re.search(r"\b(?:pub\s+)?(?:struct|enum|trait)\s+(?:CellExecutionIntentV1|ExecutionReceiptV1|RuntimeReceiptV1)\b", facade_source):
-        errors.append("hepta-codex-adapter: duplicate execution contract definition")
+    errors.extend(check_native_facade_exports(facade_source))
     return errors
 
 
