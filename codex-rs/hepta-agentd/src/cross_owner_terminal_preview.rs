@@ -20,8 +20,11 @@ use super::validation::compatibility_manifest;
 use crate::AgentdSharedReplayHostV1;
 use crate::IntuitionPolicyLearningSink;
 
-/// This model produces DENY_ALL predictions only. The recorded FinalUse binding
-/// is an obligation for a separate effect boundary, never a claim or dispatch.
+#[path = "cross_owner_terminal_use.rs"]
+mod final_use;
+
+/// Predictions remain DENY_ALL. `predict` is read-only; `consume_prediction`
+/// additionally consumes a token from the original recipient FinalUse owner.
 pub struct CrossOwnerTerminalPreviewV1 {
     admission: PreparedCrossOwnerTerminalReuseV1,
     model: LoadedTabularOperatorV1,

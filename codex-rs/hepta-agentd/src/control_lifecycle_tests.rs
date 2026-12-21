@@ -32,9 +32,18 @@ use crate::AgentdState;
 type TestResult = Result<(), Box<dyn Error>>;
 
 fn fixture() -> anyhow::Result<(tempfile::TempDir, Arc<AgentdState>)> {
-    // Darwin sockaddr_un is short and TMPDIR can be deeply nested. Keep the
-    // transport pathname under /tmp; canonicalize only the Fleet state root.
-    let temp = tempfile::Builder::new().prefix("ad").tempdir_in("/tmp")?;
+    // Darwin sockaddr_un is short. Keep /tmp as the default and use the existing
+    // private Linux socket root when selected; canonicalize only Fleet state.
+    #[cfg(target_os = "linux")]
+    let socket_tmp = std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR").map_or_else(
+        || std::path::PathBuf::from("/tmp"),
+        std::path::PathBuf::from,
+    );
+    #[cfg(not(target_os = "linux"))]
+    let socket_tmp = std::path::PathBuf::from("/tmp");
+    let temp = tempfile::Builder::new()
+        .prefix("ad")
+        .tempdir_in(socket_tmp)?;
     let root = temp.path().canonicalize()?;
     fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
     let fleet_path = root.join("fleet");
