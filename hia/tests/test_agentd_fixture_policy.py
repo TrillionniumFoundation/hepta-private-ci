@@ -499,6 +499,24 @@ fn source_built_cli() {
                 run.summary["external_artifact_hashes"].update(built["result"]["input_hashes"])
             return environment, built
 
+        support = fixture.validate.agentd_test_support
+        native_cli_cargo_log = support.native_cli_cargo_log
+
+        def harness_native_cli_cargo_log(cli):
+            # This zero-dependency fixture has no native policy qualification.
+            # Production still rejects it; only this test supplies its real log.
+            self.assertEqual(cli["result"]["qualification_scope"],
+                             "zero-dependency-nextest-harness")
+            self.assertIs(cli["result"]["native_policy_qualified"], False)
+            self.assertEqual(cli["result"]["mode"], "native")
+            self.assertIn("hia-native", cli["result"]["features"])
+            with self.assertRaisesRegex(KeyError, "native_policy"):
+                native_cli_cargo_log(cli)
+            cargo_log = Path(cli["stdout"])
+            self.assertEqual(support.file_record(cargo_log)["sha256"],
+                             cli["result"]["input_hashes"][str(cargo_log)])
+            return cargo_log
+
         for native in (False, True):
             output = Path(evidence.name) / ("native" if native else "default")
             output.mkdir()
@@ -508,9 +526,12 @@ fn source_built_cli() {
             environment = {**os.environ, "CARGO_TERM_COLOR": "always",
                            "HIA_FIXTURE_NATIVE": "1" if native else "0",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
-            with patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli):
+            with (patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli),
+                  patch.object(support, "native_cli_cargo_log", side_effect=harness_native_cli_cargo_log)
+                  as harness_log):
                 fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
                                              native, config, environment, ())
+            self.assertEqual(harness_log.call_count, len(policy.PROFILES) if native else 0)
             failures = [{"name": item["name"], "error": item.get("error"),
                          "stderr": Path(item["stderr"]).read_text()[-4000:] if "stderr" in item else ""}
                         for item in run.summary["stages"] if item["status"] == "failed"]
