@@ -30,12 +30,29 @@
       "tests": [
         "codex-rs/hepta-intuition/src/calibrated_tests.rs",
         "codex-rs/hepta-intuition/src/calibrated_native_tests.rs",
-        "hia/tests/test_intuition_calibrated_abi.py"
+        "codex-rs/hepta-intuition/src/calibrated_admission_tests.rs",
+        "hia/tests/test_intuition_calibrated_abi.py",
+        "hia/tests/test_intuition_admission_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "decide_calibrated",
       "mappingClass": "owner_native",
       "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-intuition/src/calibrated_admission_native.rs",
+          "symbol": "pub(super) fn validate(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/intuition_admission.rs",
+          "symbol": "pub fn intuition_admission(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "hia/intuition_admission.hepta",
+          "symbol": "f0",
+          "role": "supporting_algorithm"
+        },
         {
           "path": "codex-rs/hepta-intuition/src/calibrated_native.rs",
           "symbol": "pub(super) fn reduce(",
@@ -52,7 +69,7 @@
           "role": "supporting_algorithm"
         }
       ],
-      "sourceSemantics": "The opt-in hia-native feature replaces only the numeric reduction after the unchanged validate_request. It preserves legal/veto and OOD/confidence eligibility, assignment-error precedence, full signed utility ordering, canonical ties, counter-draw boundaries and all output propensities. The original request admission and canonical receipt encoding remain in the caller. The default implementation and original tests are retained; the opt-in path reports an ABI failure without running the Rust reducer."
+      "sourceSemantics": "The opt-in hia-native feature executes request admission and numeric reduction at the existing typed decision boundary. Admission preserves candidate-count precedence, required nonzero digests, canonical set/order equality, declared count, policy/objective bindings, generation equality, inclusive validity windows, quality limits, and per-row byte order before support-digest checks. The original canonical commitment encoders and established hash library remain in the caller. Numeric reduction preserves legal/veto and OOD/confidence eligibility, assignment-error precedence, full signed utility ordering, canonical ties, counter-draw boundaries and all output propensities. The default Rust implementation and its complete test inventory are retained; native boundary failures return an ABI error without running an old algorithm."
     },
     {
       "operation": "decide_calibrated_v2",
@@ -68,8 +85,8 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Qualify the complete Intuition default and opt-in native owner tests, raw ABI and actual Intelligence/Agentd consumers at the combined source and merge tree.",
-    "Move remaining policy validation, canonical request/receipt encodings and authenticated host composition into their HIA domain implementations while preserving existing trust, final-use, RNG and writer boundaries."
+    "Qualify complete Intuition default/native owners, both native admission and numeric ABI entries, and the actual Intelligence/Agentd consumers at the combined source and merge tree.",
+    "Move the remaining canonical request/receipt encodings and authenticated host composition into their HIA domains while preserving established cryptographic libraries, trust, final-use, RNG and writer boundaries."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

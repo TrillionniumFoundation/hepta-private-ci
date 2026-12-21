@@ -625,14 +625,17 @@ separate operation tags and frozen original consumer oracles for these profiles.
 A primitive pass is combined with complete owner-crate and real consumer tests;
 state ownership and product activation require their own gates.
 
-The Intuition calibrated decision has an opt-in HIA numeric reduction at the
-existing validated request boundary. Its signed utility ties, eligibility
-masks, assignment errors, counter draws and complete propensities are
-compared with the retained original Rust behavior. Intelligence and Agentd
-forward the same feature through their existing callers. Whole-domain
-completion additionally requires policy validation, receipt encoding and
-authenticated host composition; a numeric component pass does not establish
-these release conditions.
+The Intuition calibrated decision routes request admission and numeric
+reduction through the same opt-in HIA feature. Admission retains the original
+error precedence, generation and artifact bindings, inclusive validity windows,
+quality limits and per-candidate order/support checks. The numerical stage
+retains signed utility ties, eligibility masks, assignment errors, counter draws
+and complete propensities. Original typed Rust request cases, both native ABI
+entries, complete owner tests and real consumer calls qualify these boundaries.
+Canonical commitment encoders and established hash libraries remain in the
+caller. Intelligence and Agentd forward the feature through existing callers;
+whole-domain completion also requires canonical encodings, authenticated host
+composition, state ownership and the corresponding product release gates.
 
 Keep main as the formal product line and rewrite/hia-native as the temporary
 integration line. Retire a branch only after its source pins and selected behavior
