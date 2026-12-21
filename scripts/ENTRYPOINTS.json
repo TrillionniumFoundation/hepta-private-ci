@@ -932,7 +932,8 @@
       "script": "scripts/retained_artifact.py",
       "callers": [
         "qualification/cell_source_retention_20261204_5362/rebuild_evidence.py",
-        "qualification/cell_source_set_proposal_20261204_5362/rebuild_evidence.py"
+        "qualification/cell_source_set_proposal_20261204_5362/rebuild_evidence.py",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/chain1037-ci/rebuild_evidence.py"
       ],
       "entrypointKinds": ["indirect"],
       "status": "active"
@@ -958,6 +959,12 @@
     },
     {
       "script": "scripts/test_restore_retained_file.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_retained_chain_ci.py",
       "callers": [".github/workflows/blob-size-policy.yml"],
       "entrypointKinds": ["CI"],
       "status": "active"

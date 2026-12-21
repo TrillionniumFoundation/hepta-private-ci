@@ -54,3 +54,52 @@ assert hashlib.sha256(archive).hexdigest() == manifest['archive']['sha256']
 ```
 
 The later source fixes and any new native outcome must have their own identities and records. This archive preserves the original failures.
+
+## Retained storage and the current reconstruction entry
+
+The eight original parts are retained in Git commit
+`910f36b4c1661f21cc1d2f0d8d4a77c921cb016f`. The original `MANIFEST.json`, all
+238 member identities, the original failure observations and the two explicit
+compiled-executable exclusions above remain unchanged. `retained_git.json` pins
+the original manifest and each part to its exact tree path and Git blob. Moving
+these generated CI evidence parts out of the current source tree does not change
+their bytes or qualify the original executions.
+
+From the repository root, reconstruct the original archive to a new file outside
+the checkout:
+
+```sh
+python3 qualification/decentralized-learning-audit-20261129/followup-ci/chain1037-ci/rebuild_evidence.py \
+  --output /absolute/path/outside-checkout/EVIDENCE.tar.xz
+```
+
+The entry reads any existing local part first. Only a missing part may be read
+from the pinned local Git commit; an existing corrupt part, a dangling symlink or
+a permission error is refused. It verifies every original part's length, SHA256
+and Git blob, then checks the ordered complete archive before exclusively creating
+the output. An existing output is preserved. The entry does not extract or execute
+the reconstructed contents and never fetches Git objects or moves refs.
+
+A source ZIP or shallow checkout may not contain the pinned commit. Supply a
+complete local repository explicitly:
+
+```sh
+python3 qualification/decentralized-learning-audit-20261129/followup-ci/chain1037-ci/rebuild_evidence.py \
+  --source-repository /absolute/path/to/complete-local-repository \
+  --output /absolute/path/outside-checkout/EVIDENCE.tar.xz
+```
+
+Alternatively, provide a directory containing all eight original part files:
+
+```sh
+python3 qualification/decentralized-learning-audit-20261129/followup-ci/chain1037-ci/rebuild_evidence.py \
+  --parts-dir /absolute/path/to/original-eight-parts \
+  --output /absolute/path/outside-checkout/EVIDENCE.tar.xz
+```
+
+The explicit-parts route requires no Git history or retained-reader helper.
+Absent or incorrect bytes remain an error. The earlier inline reconstruction is
+preserved as the original procedure for a directory containing those original
+parts; this entry provides the supported reconstruction path after their storage
+move. No experiment, source repair or regenerated evidence replaces an original
+member.

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,36 @@ class RetainedEvidenceEntryTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
         return result.stdout
+
+    def remove_original_fixture_object(self, excluded):
+        # Exercise a packed source; preserve every other native object exactly.
+        self.git("repack", "-ad")
+        records = self.git(
+            "cat-file",
+            "--batch-all-objects",
+            "--batch-check=%(objectname) %(objecttype)",
+        ).splitlines()
+        self.assertIn(excluded.encode() + b" blob", records)
+        replacement = self.directory / "incomplete-object-store"
+        replacement.mkdir()
+        for record in records:
+            object_id, kind = record.decode().split()
+            if object_id == excluded:
+                continue
+            data = self.git("cat-file", kind, object_id)
+            encoded = kind.encode() + b" " + str(len(data)).encode() + b"\0" + data
+            self.assertEqual(hashlib.sha1(encoded).hexdigest(), object_id)
+            path = replacement / object_id[:2] / object_id[2:]
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(zlib.compress(encoded))
+        objects = self.repo / ".git/objects"
+        objects.rename(self.directory / "complete-original-object-store")
+        replacement.rename(objects)
+        missing = self.git("rev-list", "--objects", "--missing=print", self.original)
+        self.assertEqual(
+            [line for line in missing.splitlines() if line.startswith(b"?")],
+            [b"?" + excluded.encode()],
+        )
 
     def write_pin(self):
         (self.archive / "retained_git.json").write_text(
@@ -223,7 +254,7 @@ class RetainedEvidenceEntryTests(unittest.TestCase):
         self.pin["source_commit"] = original_pin
         self.write_pin()
         oid = self.pin["parts"][next(iter(self.parts))]
-        (self.repo / ".git/objects" / oid[:2] / oid[2:]).unlink()
+        self.remove_original_fixture_object(oid)
         self.assert_refusal(self.rebuild())
 
     def test_git_environment_and_replace_refs_do_not_redirect_pinned_bytes(self):

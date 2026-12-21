@@ -31,17 +31,25 @@ class RetainedGitArchive:
             GIT_CONFIG_GLOBAL=os.devnull,
         )
         self.manifest_path = PurePosixPath(manifest_path)
+        if not isinstance(pin, dict):
+            raise RetainedArchiveError("missing retained Git archive identity")
+        formats = {
+            "ordinary-evidence-local-git-v1": ("archive_parts.json", "name", None),
+            "chain1037-ci-evidence-local-git-v1": (
+                "MANIFEST.json",
+                "path",
+                "chain1037-official-ci-evidence-v1",
+            ),
+        }
+        if pin.get("schema") not in formats:
+            raise RetainedArchiveError("missing retained Git archive identity")
+        filename, part_name, manifest_schema = formats[pin["schema"]]
         if (
             self.manifest_path.is_absolute()
             or ".." in self.manifest_path.parts
-            or self.manifest_path.name != "archive_parts.json"
+            or self.manifest_path.name != filename
         ):
             raise RetainedArchiveError("invalid retained manifest path")
-        if (
-            not isinstance(pin, dict)
-            or pin.get("schema") != "ordinary-evidence-local-git-v1"
-        ):
-            raise RetainedArchiveError("missing retained Git archive identity")
         self.commit = self._oid(pin["source_commit"])
         if self._git("cat-file", "-t", self.commit).strip() != b"commit":
             raise RetainedArchiveError("retained source is not a local commit")
@@ -53,12 +61,14 @@ class RetainedGitArchive:
             original["sha256"],
         )
         expected = json.loads(original_bytes)
+        if manifest_schema is not None and expected.get("schema") != manifest_schema:
+            raise RetainedArchiveError("retained archive manifest schema mismatch")
         canonical = {"sort_keys": True, "separators": (",", ":")}
         if json.dumps(manifest, **canonical) != json.dumps(expected, **canonical):
             raise RetainedArchiveError(
                 "archive manifest differs from its retained original"
             )
-        self.parts = {part["name"]: part for part in expected["parts"]}
+        self.parts = {part[part_name]: part for part in expected["parts"]}
         if len(self.parts) != len(expected["parts"]):
             raise RetainedArchiveError("duplicate retained archive part")
         self.part_oids = pin["parts"]
@@ -72,6 +82,8 @@ class RetainedGitArchive:
             ):
                 raise RetainedArchiveError("invalid retained part name")
             self._oid(oid)
+            if manifest_schema is not None and self.parts[name]["git_blob"] != oid:
+                raise RetainedArchiveError("retained part and manifest object differ")
 
     @staticmethod
     def _oid(value: str) -> str:
