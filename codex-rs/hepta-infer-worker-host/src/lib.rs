@@ -45,6 +45,13 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_host;
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_process;
+#[cfg(target_os = "linux")]
+pub mod smollm_neural_read;
+
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
 pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
