@@ -160,6 +160,10 @@ $$
 
 ### 5.1 官方划分准确率
 
+![两个真实checkpoint的固定body七臂准确率](figures/HCSN_Weight_Edit_Accuracy.svg)
+
+图由冻结的TEST_RESULT.json汇总值生成，没有重新读取测试样本或运行模型。绘图器固定输入SHA并保留全部七臂；[源码](figures/plot_results.py)可用Matplotlib重绘，虚线标出各自原模型。
+
 | 方法 | Raw正确数/3498 | Raw准确率 | Anchored正确数/3498 | Anchored准确率 |
 | --- | ---: | ---: | ---: | ---: |
 | 原始zero_edit | 2522 | **72.098%** | 3071 | **87.793%** |
@@ -294,6 +298,23 @@ $$
 
 Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接求解的子问题、提前判定不可达目标；它不能提供缺失观察或新分布，也不能把局部二次近似的最优点变成全系统NDU全局最优。
 
+新增的[全局NDU条件性准入推导](NDU_EDIT_ADMISSION.md)已对照实际NDU规格、recursive.rs与group.rs核验。固定真实目标/聚合器，若候选递归算子单调，且在完整相关历史域满足
+
+$
+\mathcal B'_k[V_{k+1}]\ge V_k,
+$
+
+则有限次反向归纳得到候选初始效用不低于旧策略。近似critic需满足更强裕量：
+
+$
+\widehat{\mathcal B}'_k[\widehat V_{k+1}]-\widehat V_k
+\ge e_k+L_ke_{k+1}+\delta_k.
+$
+
+此式分别支付当前critic、后继critic与算子计算误差，不需要对权重求梯度。实际Q32零噪声递推的单调性与一般随机NDU的比较条件已分开；量化算子不能直接继承实数递推的Lipschitz常数。候选Reset/终止需对应共同历史和保持终端效用的吸收规则，不能默认补零reward即可。
+
+这是条件性证明，目前没有可把Laya/HCSN标为已满足的完整候选规律与统一误差界。修改utility estimator也不能重定义成功尺度。实际准入仍按原规格绑定独立未来效用及保留能力等联合门槛。
+
 本轮结果决定优先级：先绑定真实模型、作用路径与验收效用，再选求解器。小型凸读出适合直接解；状态体和闭环控制修改须有可复现行为证据支持。
 
 ## 9. 闭合状态与具体blocker
@@ -309,6 +330,7 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 | 原生scope与host边界 | 已完成组件验证 | 29292原生用例、33上下文用例和实际绑定 |
 | 真实owner归档完整投影 | 已完成独立验证器 | 18种情形、两个完整成员与49个编辑值；未等同原read_cohort入口 |
 | Laya新增独立质量证据 | 未闭合 | 无新成熟标签，行情陈旧；历史五类证据已追溯，完整live数值/loader上下文仍不足 |
+| 局部编辑到全局NDU的条件性比较 | 已完成源码约束的推导 | 有限时域单调比较、critic/算子误差裕量；当前模型未验满足 |
 | 全局NDU实际闭环 | 未闭合 | 目标、状态、执行和transition统一绑定不足 |
 | 完整HIA WSP owner/MCP集成 | 未闭合 | 新scope/context尚未接入全模型生产链 |
 | WISP官方机器人复现 | 代码可用性阻断 | 作者页当时仍标代码待发布 |
@@ -323,6 +345,8 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 按[REPRODUCE.md](study/REPRODUCE.md)在新目录恢复输入，依次prepare、qualify、fit-dev。已完成的目录不再用于测试。
 
 - [目标语义与有限集间隔保护](OBJECTIVE_ANALYSIS.md)
+- [NDU条件性准入推导](NDU_EDIT_ADMISSION.md)
+- [固定实验结果图](figures/HCSN_Weight_Edit_Accuracy.svg)
 - [实际Laya五类身份追溯](pocket4/IDENTITY_GROUNDING_REVIEW.md)
 - [科学源码](study/study.py)
 - [收敛对照源码](study/posttest_convergence.py)
