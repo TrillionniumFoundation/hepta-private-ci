@@ -139,3 +139,30 @@ V_n=O\!\left((M+1)n^{4/(d+2)}
 - [From Diagnosis to Repair](https://arxiv.org/abs/2612.14947)，2026-12-09 **预印本**：MNIST/Fashion-MNIST147接受修复中146主要改输出层；禁止bias修改时平均改善接近targeted fine-tuning。不能直接外推foundation model。
 - [AlphaEdit, ICLR2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html)的[官方compute_z.py](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py)用Adam及`loss.backward()`生成目标latent，完整方法不是无BP。
 - [DAgger, AISTATS2011](https://proceedings.mlr.press/v15/ross11a.html)是学生访问状态补标签的理论动机。本v2是小型有限环境诊断，不是论文应用复现，未比较真实LLM训练成本。
+
+## 7. 分布式模块训练的直接先例及对 Hepta 的含义
+
+本节是2026-12-21补充的原始文献核对；下表为论文事实，不是本仓库复现实验。它们分别回答模块组合、通信和协调问题，不能合并成同一项端到端系统已完成的证据。
+
+| 原始来源与版本 | 直接支持的结果 | 需要保留的条件 |
+|---|---|---|
+| [DiPaCo](https://arxiv.org/html/2403.10616v1)，2024预印本；核对§2、§4、§6 | 共享模块组成路径，训练按路径分配worker，推理只激活一条路径；有C4语言模型实验 | 使用DiLoCo及内层梯度；作者明确报告FLOP效率弱于其dense对照，不能把壁钟改善当成同总计算量优势；持续学习仍列为后续工作 |
+| [Scaling Laws for DiLoCo](https://proceedings.neurips.cc/paper_files/paper/2025/hash/99acb4c087266e80b547aed79247266b-Abstract-Conference.html)，NeurIPS 2025正式论文 | 在固定计算预算下研究模型大小、副本、超参数和token预算；调好后的DiLoCo有可预测的规模表现 | 结果依赖模型、优化器与预算条件；副本数的结果不是任意用户数据或新能力数量的定律 |
+| [Factored Gossip DiLoCo](https://proceedings.mlr.press/v306/hewa-koneputugodage26a.html)，ICML 2026正式论文 | 将同步分成可与计算重叠的非阻塞mixing和收紧一致性的阻塞mixing；低带宽下改善利用率和失效韧性 | 采用近似同步，需权衡计算利用率与优化稳定性；没有给Hepta的精确矩合并或useful-work提供现成实现 |
+| [Decoupled DiLoCo](https://arxiv.org/html/2604.21428v1)，2026-04预印本；核对§3 | learner独立优化并异步交换参数片段，减少慢worker和局部失效引发的全局停顿 | 保留central synchronizer和内层梯度；算力分散、更新协调和准入权力需要分别定义 |
+
+### 7.1 本项目的设计推论
+
+模块路径和较少同步已有大模型研究先例，因此Hepta的Cell/Circuit目标可以形成具体实现路线。建议把跨设备训练交换与任务内的推理调用分别设计：训练阶段异步交换有身份和版本的统计量、候选或可复用编辑程序；推理阶段将频繁协作的Cell尽量放在同一设备或低延迟组织内，只让较粗粒度路径跨网络。
+
+对一条实际依赖路径，端到端延迟至少包含沿该路径串行发生的计算、通信和排队。单纯减少每个Cell的计算量，不能保证抵消新增远程依赖。应固定实际网络条件，比较最佳单Cell、强固定路径、学习路由和可生长Circuit的任务质量及完整成本。
+
+近似参数混合与当前精确Gram/RHS合并也需要保留各自语义。后者的代数相等性要求共同坐标、共同目标/先验和底层行不重复；训练行不必在统计学上独立。对统计量重复转发或直接平均，会改变有效样本权重，不能继续声称与原集中式ridge目标相同。只有在另行声明权重、来源和目标后，才可研究相应近似更新。
+
+算力和训练副本分布到多台机器后，仍需指定谁负责源准入、候选冻结、独立评价、模型采用以及失败后的恢复。PoN应记录这些实际环节的可核验关系；论文中的通信效率不能替代这些产品与治理条件。当前Chain曝光历史修复和Hepta来源接线正处在这一边界。
+
+### 7.2 下一次网络实验的匹配条件
+
+至少共同固定任务流、可访问训练/评价信息、活跃设备及总计算预算，并分别记录总计算量、壁钟、上传字节、阻塞时间、失败/重试和验证成本。结构候选必须与当前实际parent比较；新能力与旧能力均评价完整推理路径。
+
+本仓库已有的0/50ms RTT面板仍是假设网络，没有因引用这些论文变成跨机实测。真正的下一项比较应在实际owner、真实流量及受控失效下执行，并保留同预算强固定调度对照。这里不新增未执行实验的性能数字。
