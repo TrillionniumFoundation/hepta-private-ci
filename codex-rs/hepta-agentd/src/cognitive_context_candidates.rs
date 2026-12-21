@@ -154,7 +154,7 @@ where
             memory_id: key.0.clone(),
             revision: key.1,
             content: String::new(),
-            content_sha256: binding.content_sha256.to_string(),
+            content_sha256: binding.content_sha256.as_str().to_string(),
         });
         bindings.insert(key, binding);
     }
@@ -218,8 +218,8 @@ where
             knowledge_facts: frontier.knowledge_facts,
             knowledge_graph_generation: frontier.knowledge_graph.get(),
         },
-        generator_observation_digest: observation.observation_sha256().to_string(),
-        generator_profile_digest: observation.generator_profile_sha256()?.to_string(),
+        generator_observation_digest: observation.observation_sha256().as_str().to_string(),
+        generator_profile_digest: observation.generator_profile_sha256()?.as_str().to_string(),
         generator_limit_reached: observation
             .channels()
             .iter()

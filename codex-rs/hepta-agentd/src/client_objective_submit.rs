@@ -70,7 +70,7 @@ impl AgentdClient {
             .any(|value| {
                 value
                     .parse::<Digest32>()
-                    .map_or(true, |digest| digest.is_zero())
+                    .map_or(true, codex_hepta_types::Digest32::is_zero)
             })
             || observation.query_sha256 != Sha256Digest::for_bytes(memory.query.as_bytes()).as_str()
             || observation.requested_limit != memory.limit
