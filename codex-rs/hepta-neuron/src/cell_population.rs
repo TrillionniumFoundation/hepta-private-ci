@@ -181,6 +181,13 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     }
 }
 
+#[path = "cell_population_staged.rs"]
+mod staged;
+pub use staged::CellDeferredPreparationV1;
+pub use staged::CellDispatchTimingV1;
+pub use staged::CellPendingDispatchV1;
+pub use staged::CellPreparedDispatchV1;
+
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]
 mod tests;
