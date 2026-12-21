@@ -18,6 +18,9 @@ use crate::LearningEvidenceTrustV1;
 use crate::LearningEvidenceVerifierV1;
 use crate::SignedEvidenceError;
 
+#[path = "current_trust.rs"]
+mod current_trust;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LearningTrustRootV1 {
     pub root_id: StableId,

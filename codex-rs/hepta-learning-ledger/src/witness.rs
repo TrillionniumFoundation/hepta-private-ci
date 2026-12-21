@@ -180,6 +180,11 @@ impl LedgerWitnessStore {
         bytes
     }
 
+    #[cfg(feature = "qualification-state-observation")]
+    pub(crate) fn bytes_for_qualification(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_qualification()
+    }
+
     #[cfg(test)]
     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
         self.file.bytes_for_test()

@@ -402,6 +402,22 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
             String::from_utf8_lossy(&output.stderr)
         );
         let mut recovered = recover(&fixture, fixture.file("witness"));
+        // A metadata-only receipt is not a signed issuance or a successful
+        // freeze. Keep the original old-receipt refusal below as well.
+        let metadata_current = if *stage == "witness" {
+            freeze_dataset_from_ledger(
+                &recovered.snapshot()?,
+                DatasetFreezePlanV2 {
+                    snapshot_id: old.snapshot.snapshot_id.clone(),
+                    objective_digest: old.snapshot.objective_digest,
+                    inclusion_policy_digest: old.inclusion_policy_digest,
+                },
+                old.producer.clone(),
+                /*now*/ 50,
+            )?
+        } else {
+            freeze_current(&recovered)?
+        };
         if *stage == "witness" {
             assert!(matches!(
                 freeze_current(&recovered),
@@ -424,6 +440,23 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
                 ))
             ));
             assert_eq!(calls.get(), 0);
+            let calls = Cell::new(/*value*/ 0);
+            assert!(matches!(
+                recovered.rebuild_terminal_feedback_v1(
+                    &metadata_current,
+                    profile(),
+                    /*now*/ 50,
+                    (),
+                    |_, _| {
+                        calls.set(calls.get() + 1);
+                        Ok::<_, Infallible>(())
+                    }
+                ),
+                Err(FeedbackProjectionError::Ledger(
+                    ProductionLedgerError::WitnessLag
+                ))
+            ));
+            assert_eq!(calls.get(), 0);
         }
         assert_eq!(
             append_feedback(&mut recovered, predecessor, feedback("late", /*value*/ 9))?
@@ -431,6 +464,7 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
             AppendDisposition::IdempotentReplay
         );
         let current = freeze_current(&recovered)?;
+        assert_eq!(current, metadata_current);
         assert!(
             recovered
                 .rebuild_terminal_feedback_v1(

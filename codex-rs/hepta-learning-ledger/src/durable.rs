@@ -155,6 +155,11 @@ impl DurableLedger {
         })
     }
 
+    #[cfg(feature = "qualification-state-observation")]
+    pub(crate) fn bytes_for_qualification(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_qualification()
+    }
+
     #[cfg(feature = "qualification-legacy-write")]
     pub(crate) fn qualification_file_bytes(
         &mut self,
