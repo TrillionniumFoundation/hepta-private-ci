@@ -1,0 +1,31 @@
+--- normal-parent/bootstrap_v2.py
++++ round-context/bootstrap.py
+@@ -1,15 +1,13 @@
+ import os,sys,pathlib,json,subprocess,re,hashlib,stat
+ os.umask(0o077)
+-root=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1")
++root=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1")
+ source=root/"source"/"run_anchored_restoration.py";inputs=root/"INPUT.json"
+ def check(p,size,digest):
+  s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size
+  b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)
+  assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+  return b
+-check(source,124429,"c6a8ef9f7f5a4cb43a3200dc28057ecf502c06d20755a095fbf859782eefb458");cfg=json.loads(check(inputs,28583,"5322cc799926d0b6177f1d8e84d5295d2f1671bc8179320a7f0f601053ac8f86"))
+-prior=json.loads(check(pathlib.Path("/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29872bd8a-d253-357f/exit.json"),496,"dcfceca226ec353be0db7bd4a69662ea7f68c25fbf8933caa69ef8c7af74feb7"))
+-assert prior["job_id"]=="1a29872bd8a-d253-357f" and prior["exit_code"]==1 and prior["output_complete"] is True and prior["output_durable"] is True and prior["cancelled"] is False and prior["timed_out"] is False
++check(source,118093,"9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb");cfg=json.loads(check(inputs,36048,"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592"))
+ assert not (root/"actual_one").exists() and not (root/"ROOT_BOOTSTRAP.json").exists() and not (root/"tmp").exists()
+ for p in cfg["sources"].values():check(pathlib.Path(p["path"]),p["bytes"],p["sha256"])
+ rows=[line[3:] for line in pathlib.Path("/proc/self/cgroup").read_text().splitlines() if line.startswith("0::")];assert len(rows)==1
+@@ -30,8 +28,8 @@
+ for k in ("ATEN_CPU_CAPABILITY","DNNL_DEFAULT_FPMATH_MODE","MKL_CBWR","MKL_DEBUG_CPU_TYPE","ONEDNN_DEFAULT_FPMATH_MODE","LD_LIBRARY_PATH","LD_PRELOAD","PYTHONPATH","PYTHONHOME"):os.environ.pop(k,None)
+ exe="/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python"
+ os.environ.update(TMPDIR=str(root/"tmp"),PATH=str(pathlib.Path(exe).parent)+":/usr/bin:/bin",PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1",VECLIB_MAXIMUM_THREADS="1")
+-record={"schema":"root-direct-H-fresh-F64-phaseI-bootstrap-v2","input_sha256":"5322cc799926d0b6177f1d8e84d5295d2f1671bc8179320a7f0f601053ac8f86","source_sha256":"c6a8ef9f7f5a4cb43a3200dc28057ecf502c06d20755a095fbf859782eefb458","own_unit":unit,"limits":limits,"affinity":[5],"nice":15,"bootstrap_systemctl_calls":1,"changes_only_own_new_H_unit":True,"H_supervisor_timeout_seconds":255,"systemd_RuntimeMaxSec_set":False,"prior_carrier_setup_failed_job":"1a29872bd8a-d253-357f","scientific_child_processes_maximum":1,"scientific_parent_child_same_H_cgroup":True,"whole_unit_CPU_charged_by_science":True,"old_units_modified":False}
++record={"schema":"root-direct-H-RoundContext-F64-phaseI-bootstrap-v1","contract_nonce":"3142b9a417dc30f1c9f948f68b54823e","input_sha256":"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592","source_sha256":"9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb","own_unit":unit,"limits":limits,"affinity":[5],"nice":15,"bootstrap_systemctl_calls":1,"changes_only_own_new_H_unit":True,"H_supervisor_timeout_seconds":255,"systemd_RuntimeMaxSec_set":False,"prior_normal_carrier_job":"1a298780242-d253-35bf","old_failed_carriers_replayed":False,"scientific_child_processes_maximum":1,"scientific_parent_child_same_H_cgroup":True,"whole_unit_CPU_charged_by_science":True,"old_units_modified":False}
+ with (root/"ROOT_BOOTSTRAP.json").open("x") as f:json.dump(record,f,sort_keys=True)
+ print(json.dumps(record,sort_keys=True),flush=True)
+ os.chdir(root)
+-os.execv(exe,[exe,"-I","-B","-u",str(source),"--input",str(inputs),"--input-sha256","5322cc799926d0b6177f1d8e84d5295d2f1671bc8179320a7f0f601053ac8f86"])
++os.execv(exe,[exe,"-I","-B","-u",str(source),"--input",str(inputs),"--input-sha256","bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592"])

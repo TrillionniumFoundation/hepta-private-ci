@@ -1,0 +1,488 @@
+--- parent/run_anchored_restoration.py
++++ round_context/run_anchored_restoration.py
+@@ -25,12 +25,12 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1"
+-SCHEMA = "neural-media-full-theta-phase1-joint-F64.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1"
++SCHEMA = "neural-media-full-theta-phase1-joint-F64-round-context.v2"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 512 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-EXPECTED_ANCHOR = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
++FUNCTIONAL_SEED = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+ CGROUP_CPU_FILE = None
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ BUNDLE_SHA = "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+@@ -43,8 +43,8 @@
+ WRITER, RUNTIME, PROPOSAL_PROGRESS = None, {}, {}
+ 
+ 
+-EXPECTED_SOURCE_PINS = {"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"anchored_feedback.py":[5060,"310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"],"anchored_restoration_proxy.py":[11781,"ef9b5c5e176450ae00abc994a5a0fc7a3d0cf9f51e5c199db0c44fcf6fd5cfcf"],"anchored_norm_matrix.py":[31217,"cb059fb76c5f5b0446c4b1187090d02d1a67a16a3c0de5b62360f4171da7de57"],"solve_anchored_lp.py":[42718,"7c92c1c5280bf63767b54a76bf9f1e32d2f427a34bb1fbe54519e6ff39772d27"],"joint_ndu_bundle.py":[44318,"e32e530bb0e9e3d43a52f053f08bea5ff1a48213a08bbed580abe86ff7a7766c"],"primal32_adjoint64.py":[15952,"872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f"]}
+-IMPLEMENTATION = {"fresh_VJP_rows":48,"new_masked_basis_columns":48,"all_new_Gram_entries":2304,"original_theta0_radius_origin":True,"nominal_radius_rule":"(127-ceil(1024*sqrt(received_exact_anchor_edit_squared)))/1024","native_gradient_dtype":"F64_continuous_lift","full_native_gradient_bytes":317615232,"F32_primal_forward_words_unchanged":True,"canonical_public_alias_tensors_shared":True,"normalization_integer_exponent_range":[-1074,1024],"basis_shift_range":[0,20],"norm_grid_denominator_power":2148,"norm_bins_per_call":5115,"norm_calls_with_fixtures":56,"scaled_subnormal_rounding_reported":True,"one_existing_isolated_SciPy_child":True,"whole_parent_child_cgroup_CPU_budget":True,"actual_joint64_v3_reception_required":True,"old_VJP_or_Gram_reuse":False,"phase_entries":{"admission":1,"data_load":1,"radius":1,"proxy":1,"proposal":1,"basis_row":48,"norm":56,"gram":1,"model_build":1,"lp_child":1,"model_check":1,"direction_composition":1,"native_read":96,"endpoint_freeze":1,"endpoint":3,"postimage":1},"complete_boundary_events":430,"boundary_event_capacity":512,"observation_JSON_cap_bytes":1048576,"CPU_placement_must_be_ROOT_frozen_before_dispatch":True,"thetaF_requires_separate_full_three_checkpoint_cold_receipt":True}
++EXPECTED_SOURCE_PINS = {"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"anchored_feedback.py":[5060,"310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"],"anchored_restoration_proxy.py":[12030,"ca94ba7d2bcb8c2ac5bd60741c9e33549566bda7d1ad7a7d077834a8b675b69e"],"anchored_norm_matrix.py":[31266,"cbec3237d64ac2a5bacba4d82fbb8ae64167a8201f2e70fdc6a2c2c7df0e30c7"],"solve_anchored_lp.py":[43064,"639573f2eb9421815589eab0ad3084968b52b244e22f9081846b8922ba415a43"],"joint_ndu_bundle.py":[44318,"e32e530bb0e9e3d43a52f053f08bea5ff1a48213a08bbed580abe86ff7a7766c"],"primal32_adjoint64.py":[15952,"872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f"],"round_context.py":[19362,"918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3"]}
++IMPLEMENTATION = {"fresh_VJP_rows":48,"new_masked_basis_columns":48,"all_new_Gram_entries":2304,"original_theta0_radius_origin":True,"nominal_radius_rule":"(127-ceil(1024*sqrt(received_exact_anchor_edit_squared)))/1024","native_gradient_dtype":"F64_continuous_lift","full_native_gradient_bytes":317615232,"canonical_public_alias_tensors_shared":True,"normalization_integer_exponent_range":[-1074,1024],"basis_shift_range":[0,20],"norm_grid_denominator_power":2148,"norm_bins_per_call":5115,"norm_calls_with_fixtures":56,"scaled_subnormal_rounding_reported":True,"one_existing_isolated_SciPy_child":True,"whole_parent_child_cgroup_CPU_budget":True,"actual_joint64_v3_reception_required":True,"old_VJP_or_Gram_reuse":False,"phase_entries":{"admission":1,"data_load":1,"radius":1,"proxy":1,"proposal":1,"basis_row":48,"norm":56,"gram":1,"model_build":1,"lp_child":1,"model_check":1,"direction_composition":1,"native_read":96,"endpoint_freeze":1,"endpoint":3,"postimage":1},"complete_boundary_events":430,"boundary_event_capacity":512,"observation_JSON_cap_bytes":1048576,"CPU_placement_must_be_ROOT_frozen_before_dispatch":True,"thetaF_requires_separate_full_three_checkpoint_cold_receipt":True,"RoundContext_required":True,"F32_primal_matches_current_cold_archive_commitments":True,"historical_full_forward_container_is_new_primal_gate":False,"historical_functional_seed_sha256":"d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b","independent_norm_receipt_kind":"ROOT_accepted_complete_cold_original_origin_norm","current_literal_whole_cohort_derived":True}
+ SELECTION = {"rank": ["exact_max_original_kappa_deficit", "exact_sum_original_kappa_deficit", "exact_F32_edit_squared_norm", "fixed_lambda_order"], "target": "original_kappa", "baseline_nonregression_all96": False, "text_equalities_actual": True, "text_adapter_four_blocks_byte_identical": True, "domain_and_complete_required": True, "actual_edit_L2_at_most": ["1", "8"], "filter_fraction": ["1", "16"], "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)", "proxy_exact_and_upper_rhs_checks_reported_separately": True, "proxy_model_pass_required_for_actual_assessment": False, "proxy_model_pass_required_for_actual_selection": False, "cross_cell_actual_validated_candidate_may_be_retained": True, "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": True, "NDU_used_for_restoration_selection": False, "eval_loaded": False, "objective_arms_started": 0, "automatic_adoption": False, "filter_reference": "received_historical_theta_bar", "total_edit_reference": "original_theta0", "heldout_or_NDU_used_for_ranking": False}
+ LP_OPTIONS = {"maxiter": 10000, "time_limit": 4, "presolve": True, "dual_feasibility_tolerance": 1e-10, "primal_feasibility_tolerance": 1e-10, "simplex_dual_edge_weight_strategy": "steepest-devex", "disp": False, "threads": 1, "parallel": False, "small_matrix_value": 1e-12}
+ LP_CAPS = {"work_cpu_seconds": 12, "work_wall_seconds": 20, "publish_cpu_seconds": 15, "publish_wall_seconds": 25, "rlimit_cpu_soft": 15, "rlimit_cpu_hard": 16, "address_space_bytes": 1073741824, "source_bytes": 131072, "input_json_bytes": 65536, "single_input_bytes": 2097152, "input_bytes_two_pass_total": 8388608, "single_output_bytes": 1048576, "total_output_bytes": 4194304, "checks": 500000, "rational_multiply_terms": 32931, "solver_calls": 1}
+@@ -168,6 +168,10 @@
+         raise ValueError(reason)
+ 
+ 
++def current_anchor_sha256():
++    return RUNTIME["round_identity"]["anchor_checkpoint_sha256"]
++
++
+ def sha(raw):
+     return hashlib.sha256(raw).hexdigest()
+ 
+@@ -576,7 +580,7 @@
+             record = parse(archive.read("TREE.json"))
+             calls = parse(archive.read("CALLS.json"))
+             need(record["video_id"] == TRAIN_IDS[c] == packet["video_id"]
+-                 and record["checkpoint_sha256"] == EXPECTED_ANCHOR
++                 and record["checkpoint_sha256"] == current_anchor_sha256()
+                  and record["targets_sha256"] == packet["target_sha256"]
+                  and record["inputs_sha256"] == packet["input_sha256"]
+                  and record["decoder_route"] == "text-initial-memory-v1",
+@@ -609,7 +613,8 @@
+                          "every original text emission exactly equals target bytes")
+                     text_checks += 1
+                 payloads.append({"mode": mode, "raw": content, "feedback": list(feedback),
+-                                 "head_sha256": item["head_f32_sha256"]})
++                                 "head_sha256": item["head_f32_sha256"],
++                                  "quality_pair": modules["actual_ndu_assessment"].pair(quality)})
+             need(set(archive.namelist()) == {"TREE.json", "CALLS.json"} | {
+                 row["name"] for row in record["payload_storage"]}, "no hidden old archive members")
+         nodes = [dict(row) for row in record["policy_nodes"]]
+@@ -655,49 +660,51 @@
+     })
+     return anchors
+ 
+-def load_joint_anchors(spec, train, modules):
+-    """Bind full saved media/public classes to the unchanged canonical joint API."""
+-    api = modules["joint_ndu_bundle"]
+-    rational_report = parse(read_pin(spec["previous_partial"]["rational"]))
+-    structure_report = parse(read_pin(spec["previous_partial"]["structure"]))
+-    original_manifest = parse(read_pin(spec["retained_manifest"]))
+-    files = {row["name"]:row for row in original_manifest["files"]}
++def load_joint_anchors(spec, train, anchor_assessment, anchors, modules):
++    """Derive the complete current literal cohort, then bind the unchanged joint API."""
++    api, context_module = modules["joint_ndu_bundle"], modules["round_context"]
++    state = modules["round_state"]
++    endpoint = state["endpoint"]
++    root_members, child_members = {}, {}
++    for context, reference in enumerate(anchors):
++        root_members.setdefault(reference["root_key"], []).append(context)
++        groups, _ = modules["shared_ndu_step"].public_skeleton(reference)
++        expected_leaf_groups = (tuple(range(1,19)),) + tuple(
++            tuple(range(1+9*n,10+9*n)) for n in range(2,8))
++        need(tuple(tuple(g) for g in groups) == expected_leaf_groups,
++             "UNSUPPORTED_PUBLIC_COHORT: compare public_skeleton leaf groups, not branch indices")
++        for n, branch in enumerate(reference["branches"]):
++            child_members.setdefault(branch["public_key"], []).extend(
++                [context, leaf] for leaf in range(1+9*n, 10+9*n))
++    roots, children = list(root_members.values()), list(child_members.values())
++    cross = [members for members in children if len({c for c,_ in members}) > 1]
++    need(roots == [[c] for c in range(8)] and not cross
++         and roots == endpoint["structure"]["after_root_context_classes"]
++         and children == endpoint["structure"]["after_global_child_members"],
++         "UNSUPPORTED_PUBLIC_COHORT or cold partition mismatch; flags alone are insufficient")
+     joint_anchors = []
+     for context, original_pin in enumerate(spec["anchor_trees"]):
+-        pin = {**original_pin,"name":f"trees/lambda_1_2/train/{context:02d}.zip"}
+-        need(files[pin["name"]]["bytes"] == pin["bytes"]
+-             and files[pin["name"]]["sha256"] == pin["sha256"],"same original whole archive")
+-        matches = [row for row in rational_report["complete_leaf_inputs"]
+-                   if row["archive_name"] == pin["name"] and row["checkpoint_sha256"] == EXPECTED_ANCHOR]
+-        need(len(matches) == 1,"one complete independently decoded anchor archive")
++        name = state["entry"]["all8_complete_archives"][context]["archive"]["name"]
++        pin = dict(original_pin, name=name)
++        received = context_module.leaf_record(
++            state, anchor_assessment, pin, anchors[context], context, train[context]["video_id"], need)
+         joint_anchors.append(api.admit_archive_context(
+-            read_pin(pin),pin,train[context],matches[0],context,EXPECTED_ANCHOR))
+-    partition = structure_report["literal_partitions"]["lambda_1_2"]
+-    expected_groups = [[[c,i] for n in members for i in range(1+9*n,10+9*n)]
+-                       for c,a in enumerate(joint_anchors) for members in a["classes"]]
+-    need(partition["root_classes"] == [[c] for c in range(8)]
+-         and partition["cross_root_child_aliases"] == []
+-         and partition["global_child_members"] == expected_groups
+-         and len({a["root"] for a in joint_anchors}) == 8,
+-         "whole cohort literal public partition, not eight independent assumptions")
+-    for anchor in joint_anchors:
+-        found = [row for row in structure_report["identity_trees"]
+-                 if row["name"] == anchor["archive_pin"]["name"]]
+-        need(len(found) == 1 and found[0]["root_public_sha256"] == api.public_digest(anchor["root"])
+-             and found[0]["public_groups_leaf_indices"] ==
+-             [[i for n in members for i in range(1+9*n,10+9*n)] for members in anchor["classes"]],
+-             "same actual whole-public-DAG classes")
+-    WRITER.json("JOINT_ALIAS_ADMISSION.json",dict(
+-        checkpoint_sha256=EXPECTED_ANCHOR,context_count=8,root_classes=partition["root_classes"],
+-        global_child_members=partition["global_child_members"],
+-        cross_root_child_aliases=partition["cross_root_child_aliases"],
+-        fixed_half_classes_only=True,candidate_partitions_must_be_rebuilt=True,
+-        independent_leaf_report=spec["previous_partial"]["rational"],
+-        independent_structure_report=spec["previous_partial"]["structure"],
+-        model_codec_forwards_in_this_admission=0))
++            read_pin(pin), pin, train[context], received, context, current_anchor_sha256()))
++    need(len({a["root"] for a in joint_anchors}) == 8
++         and all(a["root"] == anchors[i]["root_key"] for i,a in enumerate(joint_anchors)),
++         "same actual roots in archive adapter and joint graph")
++    WRITER.json("JOINT_ALIAS_ADMISSION.json", dict(
++        checkpoint_sha256=current_anchor_sha256(), round_identity=state["identity"], context_count=8,
++        root_classes=roots, global_child_members=children, cross_root_child_aliases=cross,
++        supported_classes_proved_from_current_literal_archives=True,
++        candidate_partitions_must_be_rebuilt=True,
++        complete_cold_result=spec["previous_partial"]["cold_result"],
++        complete_cold_comparisons=spec["previous_partial"]["cold_comparisons"],
++        ROOT_acceptance=spec["previous_partial"]["root_acceptance"],
++        leaf_adapter_is_derived_from_cold_verified_originals_not_an_original_receiver_file=True,
++        independent_codec_algorithm_claimed=False, model_codec_forwards_in_this_admission=0))
+     return joint_anchors
+ 
+-
+ def structural_report(cohort, anchors, modules):
+     """Preserve actor cells/public membership even if recursive NDU is unavailable."""
+     def global_members(trees, is_anchor):
+@@ -868,7 +875,7 @@
+     state = ("COMMON_FEASIBLE_CHECKPOINT_PENDING_COLD_AND_ROOT_RECEPTION" if selected_feasible else
+              "PARTIAL_RESTORATION" if selected is not None else "NO_ACCEPTED_RESTORATION_DIRECTION")
+     return {"schema": "actual-train-only-current-anchor-kappa-filter-decision.v1",
+-        "filter_reference_checkpoint_sha256": EXPECTED_ANCHOR,
++        "filter_reference_checkpoint_sha256": current_anchor_sha256(),
+         "norm_reference_checkpoint_sha256": EXPECTED_BASELINE,
+         "anchor_residual": [assessment.pair(v) for v in start], "candidates": rows,
+         "filter_fraction": ["1", "16"], "filter_H_bound": assessment.pair(h_bound),
+@@ -892,84 +899,8 @@
+         "no_positive_real_common_feasible_point_claimed_before_actual_assessment": True}
+ 
+ def admitted_previous_partial(spec, baseline_status, modules):
+-    """Consume the received round-one half; keep theta0 as radius/Q0 origin."""
+-    assessment = modules["actual_ndu_assessment"]
+-    pins = spec["previous_partial"]
+-    need(set(pins) == {"result", "rational", "structure"}, "three complete prior receiver records")
+-    prior = {name: parse(read_pin(pin)) for name, pin in pins.items()}
+-    result, rational_report, structural = prior["result"], prior["rational"], prior["structure"]
+-    need(result["schema"] == "phase-I-anchored-three-endpoint-independent-data-reception.v1"
+-         and result["normal"] is True and result["independent_checks"] == 30126092
+-         and result["selected_restoration_label"] == "lambda_1_2" and result["thetaF_label"] is None
+-         and result["restoration_status"] == "PARTIAL_RESTORATION"
+-         and result["historically_retained_progress_origin"] == "new_anchored_proxy_round"
+-         and result["historically_retained_label"] == "lambda_1_2",
+-         "normal received round-one half, still not a common feasible checkpoint")
+-    need(result["receiver_source"]["bytes"] == 99771
+-         and result["receiver_source"]["sha256"] ==
+-         "f3f451c7a433e140294da22f6c6020e7715d5f8a419d82260549164573a69ab2"
+-         and result["input_sha256"] ==
+-         "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d"
+-         and result["original_manifest"]["sha256"] ==
+-         "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
+-         "same complete independent reception and original producer manifest")
+-    details = {row["name"]: row for row in result["complete_detail_reports"]}
+-    for role, name in (("rational", "RATIONAL_AND_QUALITY.json"),
+-                       ("structure", "STRUCTURE_AND_DECISION.json")):
+-        need(details[name]["bytes"] == pins[role]["bytes"] and details[name]["sha256"] == pins[role]["sha256"],
+-             "prior detail belongs to that independent result")
+-    need(rational_report["schema"] == "anchored-feedback-restoration-full-rational-reception.v1"
+-         and structural["schema"] == "anchored-feedback-restoration-structure-and-selection-reception.v1"
+-         and rational_report["normal"] is True and structural["normal"] is True
+-         and len(rational_report["classifications"]) == 3, "complete prior three-endpoint reception")
+-    old = rational_report["classifications"][1]
+-    old_decision = structural["training_decision"]
+-    need(len(old_decision["candidates"]) == 3, "all prior candidates retained")
+-    record = old_decision["candidates"][1]
+-    need(old["index"] == 1 and record["label"] == "lambda_1_2"
+-         and old["checkpoint_sha256"] == record["checkpoint"]["sha256"] == EXPECTED_ANCHOR,
+-         "same received half checkpoint and index1")
+-    previous_generation_anchor = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
+-    need(old_decision["selected_restoration_label"] == "lambda_1_2"
+-         and old_decision["thetaF_label"] is None
+-         and old_decision["filter_reference_checkpoint_sha256"] == previous_generation_anchor
+-         and old_decision["norm_reference_checkpoint_sha256"] == EXPECTED_BASELINE
+-         and old_decision["anchor_residual"] == [rational_report["anchor_quality"]["max_deficit"],
+-                                                rational_report["anchor_quality"]["sum_deficit"]]
+-         and old["filter_reference_checkpoint_sha256"] == previous_generation_anchor,
+-         "prior filter anchor is distinct from new anchor and original theta0")
+-    for field in ("actual_F32_edit_L2_pass", "actual_domain_and_complete", "all_actual_text_equalities",
+-                  "all_five_actions", "protected_four_blocks_byte_identical",
+-                  "eligible_actual_restoration_point", "fixed_exact_filter_pass"):
+-        need(record[field] is True, "previous half retains its independently received actual gates")
+-    need(len(old["rows"]) == len(baseline_status["rows"]) == 96, "all previous original coordinates")
+-    deficits, pass_count = [], 0
+-    for current, before in zip(old["rows"], baseline_status["rows"]):
+-        coordinate = (before["law"], before["context"], before["modality"])
+-        need(current["available"] is True and current["law"] == coordinate[0]
+-             and current["context"] == coordinate[1] and current["modality"] == coordinate[2],
+-             "same previous coordinate without new media decode")
+-        kappa = assessment.fraction(before["kappa"])
+-        q = assessment.fraction(current["actual_quality"])
+-        need(assessment.fraction(current["original_kappa"]) == kappa
+-             and assessment.fraction(current["baseline_quality"]) == assessment.fraction(before["quality"]),
+-             "same original kappa and original theta0 actual quality")
+-        delta = max(F(0), kappa-q)
+-        need(assessment.pair(delta) == current["deficit"], "prior positive deficit arithmetic")
+-        deficits.append(delta); pass_count += int(q >= kappa)
+-    value = (max(deficits), sum(deficits, F(0)))
+-    need(pass_count == 79 and [assessment.pair(x) for x in value] == record["quality_residual"]
+-         and old["quality_max_deficit"] == assessment.pair(value[0])
+-         and old["quality_total_deficit"] == assessment.pair(value[1]),
+-         "received half79-of96 reference linked to every original row")
+-    return {"schema": "prior-received-anchored-half-train-reference.v1",
+-            "source_records": pins, "checkpoint": record["checkpoint"], "layout": record["layout"],
+-            "received_index": 1, "received_label": "lambda_1_2",
+-            "prior_filter_reference_checkpoint_sha256": previous_generation_anchor,
+-            "new_filter_reference_checkpoint_sha256": EXPECTED_ANCHOR,
+-            "quality_residual": [assessment.pair(x) for x in value], "original_kappa_pass_count": pass_count,
+-            "thetaF": None, "actual_reference_gates_received": True,
+-            "old_models_or_media_reexecuted": False, "new_baseline_or_new_radius_origin": False}
++    """Resolve the ROOT/cold-accepted point from the same frozen RoundContext."""
++    return modules["round_context"].reference(modules["round_state"], baseline_status, need)
+ 
+ def compare_previous_partial(reference, endpoints, decision, modules):
+     """Report new-vs-old progress without replacing old records or changing the filter."""
+@@ -998,8 +929,8 @@
+     return {"schema": "same-theta0-joint-F64-endpoints-vs-prior-anchored-half.v1",
+             "reference": reference, "all_three_new_comparisons": rows,
+             "new_round_selected_restoration_label": chosen,
+-            "historically_retained_progress_origin": "new_joint_F64_proxy_round" if keep_new else "previous_anchored_proxy_round",
+-            "historically_retained_label": chosen if keep_new else "lambda_1_2",
++            "historically_retained_progress_origin": "new_joint_F64_proxy_round" if keep_new else "previous_ROOT_accepted_round",
++            "historically_retained_label": chosen if keep_new else reference["received_label"],
+             "tie_rule_for_historical_progress": "equal exact H,S retains the old point",
+             "formula_unchanged_and_filter_referenced_to_current_anchor": True,
+             "old_decision_modified": False, "old_media_replayed": False,
+@@ -1043,10 +974,10 @@
+     source_input = parse(raw["scientific_input"])
+     result, manifest = parse(raw["scientific_result"]),parse(raw["scientific_manifest"])
+     independent, received_manifest = parse(raw["independent_result"]),parse(raw["independent_manifest"])
+-    need(source_input["checkpoint"]["sha256"] == EXPECTED_ANCHOR
++    need(source_input["checkpoint"]["sha256"] == FUNCTIONAL_SEED
+          and source_input["origin"]["sha256"] == EXPECTED_BASELINE
+          and source_input["thetaF"] is None and source_input["functional_only"] is True,
+-         "same partial checkpoint and original radius origin")
++         "historical functional seed remains distinct from this new proposal anchor")
+     for name in ("joint_ndu_bundle.py","primal32_adjoint64.py","neural_media_model.py",
+                  "neural_media_codecs.py","neural_ndu_bridge.py","recursive_ndu_adjoint.py","worker_helpers.py"):
+         old_pin = source_input["sources"][name]
+@@ -1054,7 +985,7 @@
+              "new quality graph uses the exact functionally checked common chain")
+     need(result["schema"] == "actual-joint-ndu-bundle-f32-primal-f64-adjoint-functional.v2"
+          and result["menu_completed"] is True and result["functional_passed"] is True
+-         and result["checkpoint_sha256"] == EXPECTED_ANCHOR
++         and result["checkpoint_sha256"] == FUNCTIONAL_SEED
+          and result["native_primary_comparison_is_independent_JVP_substitution"] is False
+          and result["original_F32_mismatch_reclassified"] is False
+          and result["thetaF"] is None,
+@@ -1113,35 +1044,30 @@
+         "gradient_arrays_or_VJP_independently_recomputed":False,
+         "this_task_will_preserve_all_fresh_native_F64_gradient_bytes":True,
+         "actual_quality_feasibility_inferred_from_numeric_validation":False,
+-        "functional_reexecution":False,"thetaF":None})
++        "functional_reexecution":False,"thetaF":None,
++        "historical_validation_seed_sha256":FUNCTIONAL_SEED,
++        "new_proposal_anchor_sha256":current_anchor_sha256(),
++        "old_full_containers_used_as_new_anchor_primal_gate":False})
+ 
+ 
+ def validate_current_anchor(spec, baseline, anchor, floors, layout, anchor_layout, raw, original_raw, modules):
+     assessment, finite = modules["actual_ndu_assessment"], modules["anchored_norm_matrix"]
+-    need({**layout, "sha256": EXPECTED_ANCHOR} == anchor_layout
+-         and sha(raw) == EXPECTED_ANCHOR and sha(original_raw) == EXPECTED_BASELINE,
++    need({**layout, "sha256": current_anchor_sha256()} == anchor_layout
++         and sha(raw) == current_anchor_sha256() and sha(original_raw) == EXPECTED_BASELINE,
+          "complete current and original layouts/bytes remain distinct")
+     original_status = quality_status(baseline, baseline, floors, modules)
+     reference = admitted_previous_partial(spec, original_status, modules)
+     status = quality_status(anchor, baseline, floors, modules)
+-    reception = parse(read_pin(spec["previous_partial"]["rational"]))
+-    current = reception["classifications"][1]
+-    need(current["index"] == 1 and current["checkpoint_sha256"] == EXPECTED_ANCHOR
+-         and status["all_laws_available"], "same complete actual retained quality")
+-    for old, row in zip(current["rows"], status["rows"]):
+-        need(old["available"] is True and row["available"] is True
+-             and (old["law"], old["context"], old["modality"]) ==
+-                 (row["law"], row["context"], row["modality"])
+-             and assessment.fraction(old["actual_quality"]) == assessment.fraction(row["quality"])
+-             and assessment.fraction(old["original_kappa"]) == assessment.fraction(row["kappa"]),
+-             "all96 anchor quantities agree with normal independent receipt")
+-    need(len(current["rows"]) == len(status["rows"]) == 96
++    state = modules["round_state"]
++    need(status == state["endpoint"]["quality"]
++         and status["all_laws_available"] is True
++         and len(status["rows"]) == 96
+          and [status["max_deficit"], status["sum_deficit"]] == reference["quality_residual"]
+-         and sum(row["original_kappa_pass"] for row in status["rows"]) == 79,
+-         "retained actual residual/reference, not a newly feasible point")
+-    parameters = parse(read_pin(spec["retained_parameters"]))
++         and sum(row["original_kappa_pass"] for row in status["rows"]) == reference["original_kappa_pass_count"],
++         "all96 current anchor quantities equal the complete cold and ROOT accepted endpoint")
+     with OBSERVATIONS.phase("radius", "received_exact_theta0_to_anchor"):
+-        rho_numerator, radius = finite.remaining_radius(parameters, original_raw, raw, layout)
++        rho_numerator, radius = finite.remaining_radius(
++            state["norm_receipt"], original_raw, raw, layout, state["identity"])
+     radius_pin = WRITER.json("RADIUS_ALLOWANCE.json", radius)
+     need(rho_numerator > 0, "NO_POSITIVE_ALLOWANCE_UNDER_FIXED_RADIUS_RULE")
+     qualities = []
+@@ -1182,7 +1108,7 @@
+          "source_file_cap_bytes": 131072, "no_rlimit_as_override": True}, "same total bounded experiment")
+     source_root = Path(TASK) / "source"
+     expected_sources = set(EXPECTED_SOURCE_PINS) | {"run_anchored_restoration.py"}
+-    need(set(spec["sources"]) == expected_sources, "sixteen complete source files")
++    need(set(spec["sources"]) == expected_sources, "seventeen complete source files including the pure-data RoundContext adapter")
+     for name in sorted(expected_sources):
+         pin = spec["sources"][name]
+         need(pin["path"] == str(source_root / name) and pin["bytes"] <= 131072, "canonical bounded source")
+@@ -1191,46 +1117,25 @@
+         read_pin(pin)
+     need(Path(__file__).resolve() == source_root / "run_anchored_restoration.py", "pinned coordinator")
+     for role in ("bank_manifest", "bank_root_normal", "checkpoint", "original_bundle", "baseline_assessment",
+-                 "anchor_checkpoint", "anchor_layout", "anchor_assessment", "retained_parameters", "retained_manifest"):
++                 "anchor_checkpoint", "anchor_layout", "anchor_assessment", "retained_manifest"):
+         read_pin(spec[role])
+-    current = {
+-        "anchor_checkpoint": (3308492, EXPECTED_ANCHOR),
+-        "anchor_layout": (1234, "78055d91dc2846df63d230ba9b61f9d9a51fa32b94ef1d2841e2be4009a2bd52"),
+-        "anchor_assessment": (1254532, "826094fea13724d208c3c8ac49bb0ab89b9ae860c54383a03a34832397e4aa4a"),
+-        "retained_parameters": (21355, "179423c945080ebdc6eb85402f8a78167234d94566e0d8249023e8f5fa5c7ad3"),
+-        "retained_manifest": (15887, "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0"),
+-    }
+-    for role, value in current.items():
+-        need((spec[role]["bytes"], spec[role]["sha256"]) == value, "preselected complete current anchor input")
+-    manifest = parse(read_pin(spec["retained_manifest"]))
+-    need(manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True,
+-         "normal original anchor producer publication")
+-    saved = {row["name"]: row for row in manifest["files"]}
+-    mapping = {"anchor_checkpoint": "checkpoints/lambda_1_2.f32le",
+-               "anchor_layout": "checkpoints/lambda_1_2.layout.json",
+-               "anchor_assessment": "assessments/lambda_1_2-train.json"}
+-    for role, name in mapping.items():
+-        need((saved[name]["bytes"], saved[name]["sha256"]) == current[role], "same published anchor file")
+-    need(len(spec["anchor_trees"]) == 8, "complete eight original anchor archives")
+-    for c, pin in enumerate(spec["anchor_trees"]):
+-        old_pin = saved[f"trees/lambda_1_2/train/{c:02d}.zip"]
+-        need(pin["bytes"] == old_pin["bytes"] and pin["sha256"] == old_pin["sha256"],
+-             "complete original retained tree identity")
+-        read_pin(pin)
+-    expected_previous = {
+-        "result": (8781, "af14d8a94611572df46a39ea8802ee14446ca6029c0fb010efb1015dc1a31f3f"),
+-        "rational": (1234701, "33023b3a10eb32ff15bbd02063f5612389be22920c46467a7c25feb6e42db5d8"),
+-        "structure": (318818, "d1c47e117329a73e124db13bb61521f04bdfbe67d049a3d722ac1bc615237be1")}
+-    need(set(spec["previous_partial"]) == set(expected_previous), "whole previous independent train reference")
+-    for role, pair in expected_previous.items():
+-        pin = spec["previous_partial"][role]
+-        need((pin["bytes"], pin["sha256"]) == pair, "unchanged independent reference")
++    sys.path.insert(0, str(source_root))
++    need("round_context" not in sys.modules, "no preloaded unpinned RoundContext helper")
++    round_module = importlib.import_module("round_context")
++    need(Path(round_module.__file__).resolve() == source_root / "round_context.py",
++         "actual pure-data RoundContext source")
++    round_state = round_module.admit(spec, read_pin, parse, need)
++    RUNTIME["round_identity"] = dict(round_state["identity"])
++    need(round_state["identity"]["functional_validation_seed_sha256"] == FUNCTIONAL_SEED,
++         "historical implementation validation identity remains fixed")
++    for pin in spec["anchor_trees"]:
+         read_pin(pin)
+-    result = parse(read_pin(spec["previous_partial"]["result"]))
+-    details = {row["name"]: row for row in result["complete_detail_reports"]}
+-    need(details["PARAMETERS.json"]["bytes"] == spec["retained_parameters"]["bytes"]
+-         and details["PARAMETERS.json"]["sha256"] == spec["retained_parameters"]["sha256"],
+-         "exact radius receipt belongs to same normal independent reception")
++    WRITER.json("ROUND_CONTEXT_ADMISSION.json", {
++        "round_context": spec["round_context"], "identity": round_state["identity"],
++        "complete_source_evidence": spec["previous_partial"],
++        "normal_ROOT_and_all_three_cold_received": True,
++        "candidate_generation_RNE_independently_recomputed": False,
++        "old_functional_seed_is_not_the_new_primal_anchor": True, "thetaF": None})
+     admit_functional(spec["functional_acceptance"])
+     need(spec["lp_child"]["source"] == spec["sources"]["solve_anchored_lp.py"]
+          and spec["lp_child"]["python_executable"] ==
+@@ -1299,7 +1204,7 @@
+     need(torch.get_num_threads() == torch.get_num_interop_threads() == 1, "one Torch compute thread")
+     RUNTIME.update(torch_version=torch.__version__, threads=1, interop_threads=1,
+                    deterministic_algorithms=torch.are_deterministic_algorithms_enabled())
+-    modules = {"torch": torch}
++    modules = {"torch": torch, "round_context": round_module, "round_state": round_state}
+     ordered = ("neural_media_codecs", "neural_media_model", "neural_media_tree", "recursive_ndu_adjoint",
+                "neural_ndu_bridge", "worker_helpers", "empirical_entropic_interval",
+                "actual_ndu_assessment", "shared_ndu_step", "anchored_feedback", "primal32_adjoint64",
+@@ -1338,7 +1243,9 @@
+     need(WORK_WALL-(time.monotonic()-START) >= 27 and WORK_CPU-whole_cpu_seconds() >= 17,
+          "reserve whole fixed child envelope before its sole start")
+     lp = spec["lp_child"]
+-    cfg = {"schema": "single-highs-ds-fresh-joint-F64-kappa-child.v1.input", "task_root": TASK,
++    cfg = {"schema": "single-highs-ds-fresh-joint-F64-kappa-child-round-context.v2.input", "task_root": TASK,
++           "round_context_sha256": spec["round_context"]["sha256"],
++           "anchor_checkpoint_sha256": current_anchor_sha256(),
+            "source": {k: lp["source"][k] for k in ("bytes", "sha256", "git_blob")},
+            "model": {"relative_path": "actual_one/" + model_pin["name"], **full_identity(read_created(model_pin))},
+            "method": "highs-ds", "required_scipy_version": "1.17.0",
+@@ -1583,7 +1490,7 @@
+         checkpoint_pin = WRITER.write("checkpoints/" + label + ".f32le", raw)
+         layout_pin = WRITER.json("checkpoints/" + label + ".layout.json", candidate_layout)
+         edit_pin = WRITER.json("checkpoints/" + label + ".edit.json", {
+-            "baseline_sha256": EXPECTED_BASELINE, "proposal_anchor_sha256": EXPECTED_ANCHOR, "candidate_sha256": sha(raw),
++            "baseline_sha256": EXPECTED_BASELINE, "proposal_anchor_sha256": current_anchor_sha256(), "candidate_sha256": sha(raw),
+             "lambda_f64_hex": struct.pack("<d", scale).hex(), "arithmetic": arithmetic,
+             "text_protection": protection, "protected_blocks": protected_records, "edit": edit})
+         saved[label] = {"checkpoint": checkpoint_pin, "layout": layout_pin, "edit_file": edit_pin, "edit": edit}
+@@ -1610,7 +1517,7 @@
+     with OBSERVATIONS.phase("data_load", "train_bank_and_received_anchor_archives"):
+         train, train_inputs = load_training_packets(spec, modules)
+         anchors = load_anchors(spec, train, anchor, modules)
+-        joint_anchors = load_joint_anchors(spec, train, modules)
++        joint_anchors = load_joint_anchors(spec, train, anchor, anchors, modules)
+     reference, anchor_status, quality_pairs, rho_numerator, radius, radius_pin = validate_current_anchor(
+         spec, baseline, anchor, floors, layout, anchor_layout, anchor_raw, original_raw, modules)
+     reference_pin = WRITER.json("PRIOR_PARTIAL_REFERENCE.json", reference)
+@@ -1625,7 +1532,7 @@
+                           "actual_update_protected": name in finite.PROTECTED_NAMES})
+     need(model.checkpoint() == (anchor_raw, anchor_layout), "new trainable factory preserves complete anchor bytes")
+     WRITER.json("TRAINABLE_SHARED_PARAMETERS.json", {
+-        "anchor_sha256": EXPECTED_ANCHOR, "original_theta0_sha256": EXPECTED_BASELINE,
++        "anchor_sha256": current_anchor_sha256(), "original_theta0_sha256": EXPECTED_BASELINE,
+         "blocks": trainable, "parameters": 827123, "policy_parameters": 115,
+         "fresh_graph_not_old_factory_with_hardcoded_theta0": True,
+         "four_protected_blocks_only_differentiated_not_updated": True,
+@@ -1643,7 +1550,7 @@
+     with OBSERVATIONS.phase("proxy", "fresh_shared8_graphs_48_native_VJPs"):
+         gradient_report = proxy.collect_native_gradients(
+             model, train, joint_anchors, quality_pairs, original_raw, write_gradient, write_forward,
+-            RUNTIME["joint_quality_forward_pins"], check, PROPOSAL_PROGRESS)
++            modules["round_state"]["identity"], check, PROPOSAL_PROGRESS)
+     need(gradient_report["totals"]["VJP_entered"] == gradient_report["totals"]["VJP_returned"] == 48
+          and gradient_report["feedback_forward_calls"] == 48
+          and gradient_report["feedback_backward_calls"] == 288
+@@ -1651,7 +1558,7 @@
+     need(gradient_report["totals"]["native_bytes"] == 317615232
+          and gradient_report["totals"]["forward_bytes"] == 29182848
+          and gradient_report["totals"]["forward_segments"] == 1696,
+-         "all native F64 words and original primal forward containers saved")
++         "all fresh native F64 words and complete current primal forward containers saved")
+     gradient_pin = WRITER.json("NATIVE_ANCHORED_GRADIENTS.json", gradient_report)
+     gradient_records = gradient_report["records"]
+     del model
+@@ -1782,7 +1689,7 @@
+             "fixed_input_files": dict(READS), "bank_root": spec["bank_root"],
+             "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
+             "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
+-            "baseline_unchanged": True, "received_anchor_unchanged": sha(read_pin(spec["anchor_checkpoint"])) == EXPECTED_ANCHOR,
++            "baseline_unchanged": True, "received_anchor_unchanged": sha(read_pin(spec["anchor_checkpoint"])) == current_anchor_sha256(),
+             "all16_shared_blocks_present_in_every_checkpoint": True})
+     return {"status": "COMPLETE_FIXED_FRESH_JOINT_F64_ONE_LP_THREE_ENDPOINTS",
+              "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
+@@ -1802,7 +1709,11 @@
+              "all_current_model_rows_use_same_new_anchored_proxy": True,
+              "legacy_anchored_continuous_mass_proxy_does_not_predict_Hamilton_jumps": True,
+              "full_F64_native_gradient_files_preserved": True,
+-             "original_primal_forward_containers_bitwise_equal": True,
++             "original_primal_forward_containers_bitwise_equal": False,
++              "historical_full_container_comparison_performed": False,
++              "current_cold_archive_head_state_policy_commitments_checked": True,
++              "new_quality_intermediate_words_saved_not_independently_reconstructed": True,
++              "round_context": spec["round_context"],
+              "prior_functional_success_does_not_imply_actual_kappa_success": True,
+              "actual_serialized_or_hard_codec_gradient_claimed": False,
+              "signed_original_kappa_with_no_added_baseline_nonregression_gate": True,

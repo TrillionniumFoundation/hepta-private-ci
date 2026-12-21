@@ -1,0 +1,142 @@
+{
+  "schema": "parent-reservation-288-input-v1",
+  "source": {
+    "file": "diagnose_reservation.js",
+    "git_blob": "35c0fa86e376514bc2a7346779bad8f81e31c5be",
+    "bytes": 30330,
+    "sha256": "a49ab62d02222a947cb3d6c885152ad024f603a63e3a566f4fe355fb0da45a0f"
+  },
+  "original_theta0": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "anchor_checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+  "files": [
+    {
+      "file": "PARENT_EXACT_MODEL_CHECK.json",
+      "git_blob": "523fa3bd5a8784dd4aa3aa064ca559a49c771c2c",
+      "bytes": 16658,
+      "sha256": "7f1546fac63a939f6b248fbdcd432fe877931f33dc1608dc89b0ae7bb6597ad3"
+    },
+    {
+      "file": "CURRENT_ANCHOR_STATUS.json",
+      "git_blob": "f4e54b6afb92e928ad339555a60691574f8fed6b",
+      "bytes": 62334,
+      "sha256": "6607229b59ef2527145aa2410cf1db27d82f273fc760f07dc290ab93f27403df"
+    },
+    {
+      "file": "endpoint_lambda_1.json",
+      "git_blob": "bffacdd71a505aceaf874432efdec4bdab6284e9",
+      "bytes": 192976,
+      "sha256": "0d03575e12e46f1d60736e91d981ce851f12299879dac18a9fe9bec76072548c"
+    },
+    {
+      "file": "endpoint_lambda_1_2.json",
+      "git_blob": "5b78a82b664550deb372877476cc7ecc62c4ece8",
+      "bytes": 193858,
+      "sha256": "eac2642a1a245085c3741f30ac85ef37dd0e203c6863b1d15878b9445078f2f6"
+    },
+    {
+      "file": "endpoint_lambda_1_4.json",
+      "git_blob": "dc41b562e053e3fe18d23da0406464e6fd06e602",
+      "bytes": 190836,
+      "sha256": "b853c4bce229543ef15bfff023e5b884caab3fd2f338668c66c0992949f9cd03"
+    },
+    {
+      "file": "TRAIN_DECISION_FROZEN.json",
+      "git_blob": "4a4f0950e9a175405eb07f9f66694a2853404a44",
+      "bytes": 5958,
+      "sha256": "ef0fc2262e9c08149c04a3bb9c102cdf8e484f992ff98fe50b7168b88f9801b3"
+    },
+    {
+      "file": "ROOT_PARENT_ACCEPTANCE.json",
+      "git_blob": "d54a1cd95d4458ca5a66766aa799078bcdf5d7fb",
+      "bytes": 13088,
+      "sha256": "c337f3d73f25b7d3deecbf46a18fe051effadc938568a6cadb29d6d2efcb012b"
+    }
+  ],
+  "menu": {
+    "labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "lambdas": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "laws": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "coordinates": 288,
+    "groups": 84,
+    "common_posthoc_buffers": 96,
+    "checkpoints": [
+      "6c07e7533046d939947c229392700096d749b5cb1584939cb2a5446e8e1bc83e",
+      "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+      "97378ed038ad84acd5ae22c598d6330dfa04a8106e69396f33890b290596d718"
+    ],
+    "quality_source_order": "law, context, modality; identical to the saved 96 represented increments",
+    "grouping": "For each lambda: all 1, law 3, modality 4, context 8, law-by-modality 12; 28 x 3 = 84",
+    "reservations": [
+      "zero E diagnostic, no prior coverage claim",
+      "posthoc point E=max(0,-R)",
+      "posthoc coordinate Ebar=max across the fixed three lambdas"
+    ],
+    "classifications": [
+      "ACTUAL_PASS_MODEL_PASS",
+      "ACTUAL_PASS_DESPITE_MODEL_SHORTFALL",
+      "ACTUAL_FAIL_MODEL_PASS",
+      "ACTUAL_FAIL_MODEL_SHORTFALL"
+    ],
+    "no_coordinate_omission": true,
+    "no_target_changes": true,
+    "no_candidate_generation": true
+  },
+  "limits": {
+    "max_wall_ms": 20000,
+    "max_checks": 250000,
+    "max_rational_products": 10000,
+    "max_rational_additions": 100000,
+    "max_rational_comparisons": 100000,
+    "max_bigint_products": 1000000,
+    "max_gcd_steps": 10000000,
+    "max_integer_bits": 32768,
+    "max_input_bytes": 1048576,
+    "max_input_file_bytes": 262144,
+    "max_output_bytes": 4194304
+  },
+  "authority": "ROOT explicitly authorized one ordinary JS BigInt analysis of already completed and cold-received parent data.",
+  "active_roundcontext_job_excluded": "1a298af1ab5-d253-3902",
+  "inference_scope": {
+    "represented_Ac_not_recomputed": true,
+    "no_new_VJP_Gram_LP_codec": true,
+    "posthoc_error_not_future_bound": true,
+    "no_ref_or_H": true
+  }
+}

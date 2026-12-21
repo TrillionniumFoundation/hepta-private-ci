@@ -1,0 +1,45 @@
+{
+  "schema": "b51-preparation-history-v1",
+  "events": [
+    {
+      "event": "Initialization from normal frozen B50 next scope",
+      "git_blob": "d566d41e1c30160a72adaa8af08dbbcc915a4067",
+      "new_credit": 0
+    },
+    {
+      "event": "Prior metadata inspection accidentally printed large CURRENT_COVERAGE; tool explicitly truncated. No source read or new semantic credit was awarded. Existing frozen B50 evidence unchanged.",
+      "new_credit": 0
+    },
+    {
+      "event": "tool_aborted_before_dispatch",
+      "attempted_reads": [
+        "b51r067",
+        "b51r068"
+      ],
+      "source_credit": 0,
+      "note": "Inbound ROOT R9/status message interrupted the pending tool invocation before dispatch; no source display is claimed."
+    },
+    {
+      "event": "context_display_helper_range_error",
+      "complete_visible_read": "b51c007",
+      "not_dispatched_read": "b51c008",
+      "reason": "Requested end_line 310 exceeded actual source EOF; first 1–160 output was fully visible and retained. Retry uses exact EOF. No unique coverage credit."
+    },
+    {
+      "kind": "context_search_display_truncated",
+      "source": "last pre-compaction tool output",
+      "scope": "metadata search hits and prior followups display",
+      "semantic_credit": 0,
+      "new_source_read_rows": 0,
+      "action": "saved search hits recovered compactly; acknowledged b51c008 was already fully visible in the preceding call"
+    },
+    {
+      "kind": "next_scope_metadata_admission",
+      "result": "rejected",
+      "reason": "context_manager/history.rs already present in prior unique path coverage; no new plan published or credit awarded",
+      "project_execution": false
+    }
+  ],
+  "unexecuted": false,
+  "scope": "Metadata/read preparation only; no project/science/Rust/H/ref execution."
+}

@@ -1,0 +1,56 @@
+--- parent/solve_anchored_lp.py
++++ round2/solve_anchored_lp.py
+@@ -20,7 +20,7 @@
+ import warnings
+ from fractions import Fraction as F
+ 
+-SCHEMA = "single-highs-ds-fresh-joint-F64-kappa-child.v1"
++SCHEMA = "single-highs-ds-fresh-joint-F64-kappa-child-round-context.v2"
+ LAWS = ("continuous_q", "fine64_q", "legacy_hamilton16")
+ FORWARDED = {"threads": 1, "parallel": False, "small_matrix_value": 1e-12}
+ OPTIONS = {
+@@ -228,7 +228,7 @@
+ 
+ def admit(args):
+     global OUTPUT
+-    root = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1")
++    root = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1")
+     input_path = Path(args.input)
+     need(input_path == root / "actual_one" / "lp_request" / "INPUT.json"
+          and input_path.resolve() == input_path, "one current parent-created LP request")
+@@ -273,10 +273,14 @@
+     return cfg, current
+ 
+ 
+-def original_model(p):
+-    need(p["schema"] == "fresh-joint-F64-signed-kappa-LP-data.v1",
++def original_model(p, cfg):
++    need(p["schema"] == "fresh-joint-F64-signed-kappa-LP-data-round-context.v2",
+          "new current anchored represented model")
+-    need(p["anchor_checkpoint_sha256"] == "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
++    need(p["anchor_checkpoint_sha256"] == cfg["anchor_checkpoint_sha256"]
++         and type(cfg["anchor_checkpoint_sha256"]) is str and len(cfg["anchor_checkpoint_sha256"]) == 64
++         and p["round_context_sha256"] == cfg["round_context_sha256"]
++         and type(cfg["round_context_sha256"]) is str and len(cfg["round_context_sha256"]) == 64
++         and p["radius"]["round_context_sha256"] == cfg["round_context_sha256"]
+          and p["original_theta0_sha256"] == "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+          "fixed current anchor and unchanged total-radius origin")
+     need(p["new_VJP_rows"] == 48 and p["new_Gram_contractions"] == 2304
+@@ -695,7 +699,7 @@
+         "heldout_reads": 0, "Torch_imports": 0, "model_VJP_codec_calls": 0,
+         "all48_current_basis_and96_original_kappa_retained": True,
+         "new_Gram_or_native_VJP_or_basis_norm_reconstruction": False,
+-        "old_independently_received_lambda1_79_of_96_remains_partial": True,
++        "ROOT_accepted_anchor_not_promoted_to_thetaF": True,
+         "work": dict(WORK), "input_postimages_match": True}
+     runtime = {"schema": SCHEMA + ".runtime", "cpu_seconds": time.process_time()-START_CPU,
+                "wall_seconds": time.monotonic()-START_WALL,
+@@ -760,7 +764,7 @@
+     signal.setitimer(signal.ITIMER_REAL, CAPS["work_wall_seconds"])
+     try:
+         cfg, data = admit(args)
+-        original = original_model(data)
++        original = original_model(data, cfg)
+         rows, rhs, divisors, gamma = prepare_lp(original)
+         numerical, x, marginals = solve_once(rows, rhs, cfg)
+         available, certificate, exported = certify(original, rows, rhs, divisors, gamma, numerical, x, marginals)

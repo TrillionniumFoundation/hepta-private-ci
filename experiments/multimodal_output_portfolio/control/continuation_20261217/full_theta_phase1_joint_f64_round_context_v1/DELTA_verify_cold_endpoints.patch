@@ -1,0 +1,174 @@
+--- parent/verify_cold_endpoints.py
++++ round_context/verify_cold_endpoints.py
+@@ -26,21 +26,20 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-cold-v1"
+-PRODUCER_ROOT = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1"
+-SCHEMA = "joint-F64-phase-I-three-endpoint-cold-reconstruction.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-cold-v1"
++PRODUCER_ROOT = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1"
++SCHEMA = "joint-F64-phase-I-three-endpoint-cold-reconstruction-round-context.v2"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 90, 140, 99, 150
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 128 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-EXPECTED_ANCHOR = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ BUNDLE_SHA = "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+ TRAIN_IDS = ("P06_02","P09_01","P14_03","P08_25","P15_11","P16_02","P12_05","P22_105")
+ LAMBDAS = (("lambda_1",1.0),("lambda_1_2",0.5),("lambda_1_4",0.25))
+ PROTECTED = ((0,12288,"adapter_w"),(12288,12304,"adapter_b"),
+              (14387,277555,"head0_w"),(277555,294003,"head0_b"))
+-EXPECTED_SOURCE_PINS = {"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"]}
+-PRODUCER_INPUT_PIN = {"bytes":28583,"sha256":"5322cc799926d0b6177f1d8e84d5295d2f1671bc8179320a7f0f601053ac8f86"}
++EXPECTED_SOURCE_PINS = {"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"],"round_context.py":[19362,"918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3"]}
++PRODUCER_INPUT_PIN = {"bytes":36048,"sha256":"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592"}
+ READS, PROGRESS, COUNTS = {}, {"stage":"admission"}, {"checks":0,"actual_trees_entered":0,
+     "actual_trees_returned":0,"cohort_assessments":0,"local_evaluations":0,
+     "inverse_calls":0,"inverse_comparisons":0,"legacy_enclosures":0,
+@@ -63,6 +62,10 @@
+         raise ValueError(reason)
+ 
+ 
++def current_anchor_sha256():
++    return RUNTIME["round_identity"]["anchor_checkpoint_sha256"]
++
++
+ def sha(raw):
+     return hashlib.sha256(raw).hexdigest()
+ 
+@@ -476,7 +479,7 @@
+             record = parse(archive.read("TREE.json"))
+             calls = parse(archive.read("CALLS.json"))
+             need(record["video_id"] == TRAIN_IDS[c] == packet["video_id"]
+-                 and record["checkpoint_sha256"] == EXPECTED_ANCHOR
++                 and record["checkpoint_sha256"] == current_anchor_sha256()
+                  and record["targets_sha256"] == packet["target_sha256"]
+                  and record["inputs_sha256"] == packet["input_sha256"]
+                  and record["decoder_route"] == "text-initial-memory-v1",
+@@ -509,7 +512,8 @@
+                          "every original text emission exactly equals target bytes")
+                     text_checks += 1
+                 payloads.append({"mode": mode, "raw": content, "feedback": list(feedback),
+-                                 "head_sha256": item["head_f32_sha256"]})
++                                 "head_sha256": item["head_f32_sha256"],
++                                  "quality_pair": modules["actual_ndu_assessment"].pair(quality)})
+             need(set(archive.namelist()) == {"TREE.json", "CALLS.json"} | {
+                 row["name"] for row in record["payload_storage"]}, "no hidden old archive members")
+         nodes = [dict(row) for row in record["policy_nodes"]]
+@@ -725,7 +729,7 @@
+     state = ("COMMON_FEASIBLE_CHECKPOINT_PENDING_COLD_AND_ROOT_RECEPTION" if selected_feasible else
+              "PARTIAL_RESTORATION" if selected is not None else "NO_ACCEPTED_RESTORATION_DIRECTION")
+     return {"schema": "actual-train-only-current-anchor-kappa-filter-decision.v1",
+-        "filter_reference_checkpoint_sha256": EXPECTED_ANCHOR,
++        "filter_reference_checkpoint_sha256": current_anchor_sha256(),
+         "norm_reference_checkpoint_sha256": EXPECTED_BASELINE,
+         "anchor_residual": [assessment.pair(v) for v in start], "candidates": rows,
+         "filter_fraction": ["1", "16"], "filter_H_bound": assessment.pair(h_bound),
+@@ -748,7 +752,6 @@
+         "new_contract_allows_actual_validated_cross_cell_retention": True,
+         "no_positive_real_common_feasible_point_claimed_before_actual_assessment": True}
+ 
+-
+ def read_created(pin):
+     raw = read_regular(WRITER.root / pin["name"], pin["bytes"])
+     need(len(raw) == pin["bytes"] and sha(raw) == pin["sha256"], "complete cold file readback")
+@@ -795,7 +798,7 @@
+          "fixed cold budget; no hidden VJP/LP or expanded quality menu")
+     source_root = Path(TASK) / "source"
+     need(set(spec["sources"]) == set(EXPECTED_SOURCE_PINS) | {"verify_cold_endpoints.py"},
+-         "cold entry and nine unchanged actual runtime helpers only")
++         "cold entry, nine unchanged actual runtime helpers and pure-data RoundContext adapter")
+     for name, pin in sorted(spec["sources"].items()):
+         need(pin["path"] == str(source_root / name) and pin["bytes"] <= 131072,
+              "canonical complete cold source")
+@@ -810,13 +813,21 @@
+          and pin["bytes"] == PRODUCER_INPUT_PIN["bytes"]
+          and pin["sha256"] == PRODUCER_INPUT_PIN["sha256"], "frozen producer input")
+     producer_spec = parse(read_pin(pin))
+-    need(producer_spec["schema"] == "neural-media-full-theta-phase1-joint-F64.v1"
++    need(producer_spec["schema"] == "neural-media-full-theta-phase1-joint-F64-round-context.v2"
+          and producer_spec["task_root"] == PRODUCER_ROOT
+          and producer_spec["science_output"] == PRODUCER_ROOT + "/actual_one"
+          and tuple(producer_spec["train_ids"]) == TRAIN_IDS and producer_spec["eval_ids"] == []
+-         and producer_spec["checkpoint"]["sha256"] == EXPECTED_BASELINE
+-         and producer_spec["anchor_checkpoint"]["sha256"] == EXPECTED_ANCHOR,
++         and producer_spec["checkpoint"]["sha256"] == EXPECTED_BASELINE,
+          "same original theta0 and received half, not a rebased problem")
++    sys.path.insert(0, str(source_root))
++    need("round_context" not in sys.modules, "no preloaded unpinned current RoundContext")
++    round_module = importlib.import_module("round_context")
++    need(Path(round_module.__file__).resolve() == source_root / "round_context.py",
++         "same pinned pure-data RoundContext adapter")
++    round_state = round_module.admit(producer_spec, read_pin, parse, need)
++    RUNTIME["round_identity"] = dict(round_state["identity"])
++    need(producer_spec["anchor_checkpoint"]["sha256"] == current_anchor_sha256(),
++         "current generation anchor resolved by the identical frozen RoundContext")
+     need(spec["runtime"] == producer_spec["runtime"], "same frozen actual CPU numeric environment")
+     admitted = spec["producer_actual"]
+     need(set(admitted) == {"job_id","terminal","manifest","result"},
+@@ -867,7 +878,7 @@
+         need((old["bytes"],old["sha256"]) == tuple(EXPECTED_SOURCE_PINS[name]),
+              "same pinned actual computations, no comparison to an alternate model")
+     for role in ("bank_manifest","bank_root_normal","checkpoint","original_bundle","baseline_assessment",
+-                 "anchor_checkpoint","anchor_layout","anchor_assessment","retained_parameters","retained_manifest"):
++                 "anchor_checkpoint","anchor_layout","anchor_assessment","retained_manifest"):
+         read_pin(producer_spec[role])
+     need(producer_spec["bank_manifest"]["sha256"] == BANK_SHA
+          and producer_spec["original_bundle"]["sha256"] == BUNDLE_SHA
+@@ -907,7 +918,7 @@
+     torch.use_deterministic_algorithms(True)
+     need(torch.get_num_threads() == torch.get_num_interop_threads() == 1,
+          "one deterministic cold runtime thread")
+-    modules = {"torch":torch}
++    modules = {"torch":torch, "round_context":round_module, "round_state":round_state}
+     for name in ("neural_media_codecs","neural_media_model","neural_media_tree","recursive_ndu_adjoint",
+                  "neural_ndu_bridge","worker_helpers","empirical_entropic_interval",
+                  "actual_ndu_assessment","shared_ndu_step"):
+@@ -950,7 +961,7 @@
+                      protected_parameter_blocks_byte_identical=True,
+                      protected_parameter_words=291920,free_parameter_words=535203)
+     need(old_edit["baseline_sha256"] == EXPECTED_BASELINE
+-         and old_edit["proposal_anchor_sha256"] == EXPECTED_ANCHOR
++         and old_edit["proposal_anchor_sha256"] == current_anchor_sha256()
+          and old_edit["candidate_sha256"] == sha(raw)
+          and old_edit["lambda_f64_hex"] == struct.pack("<d",dict(LAMBDAS)[label]).hex()
+          and old_edit["edit"] == recomputed and old_edit["protected_blocks"] == protected,
+@@ -966,8 +977,8 @@
+     anchor_raw = read_pin(producer_spec["anchor_checkpoint"])
+     layout, floors, _originals = original_bundle(read_pin(producer_spec["original_bundle"]),assessment)
+     anchor_layout = parse(read_pin(producer_spec["anchor_layout"]))
+-    need(sha(original_raw) == EXPECTED_BASELINE and sha(anchor_raw) == EXPECTED_ANCHOR
+-         and {**layout,"sha256":EXPECTED_ANCHOR} == anchor_layout,
++    need(sha(original_raw) == EXPECTED_BASELINE and sha(anchor_raw) == current_anchor_sha256()
++         and {**layout,"sha256":current_anchor_sha256()} == anchor_layout,
+          "cold original radius origin and generation anchor retain exact distinct identities")
+     for left, right, _name in PROTECTED:
+         need(anchor_raw[4*left:4*right] == original_raw[4*left:4*right],
+@@ -981,10 +992,13 @@
+     train, train_inputs = load_training_packets(producer_spec,modules)
+     anchors = load_anchors(producer_spec,train,anchor,modules)
+     anchor_status = quality_status(anchor,baseline,floors,modules)
+-    need(anchor_status["all_laws_available"] is True
+-         and sum(r["original_kappa_pass"] for r in anchor_status["rows"]) == 79
++    previous = modules["round_context"].reference(
++        modules["round_state"], quality_status(baseline, baseline, floors, modules), need)
++    need(anchor_status == modules["round_state"]["endpoint"]["quality"]
++         and sum(r["original_kappa_pass"] for r in anchor_status["rows"]) ==
++             previous["original_kappa_pass_count"]
+          and anchor_status["all96_original_kappa_pass"] is False,
+-         "cold reference is the same received partial point, never a thetaF placeholder")
++         "cold reference is exactly the received current partial point, never a hardcoded pass count")
+     frozen_raw = producer_file("CANDIDATES_FROZEN.json",files)
+     frozen = parse(frozen_raw)
+     need(frozen["schema"] == "three-anchored-LP-F32-endpoints-before-actual-selection.v1"
+@@ -1089,7 +1103,7 @@
+              decision["selected_common_feasible_label_pending_cold"],
+          "complete selection linkage to original producer result")
+     WRITER.json("COLD_COMPARISONS.json",{"schema":SCHEMA,"all_three":comparisons,
+-        "original_theta0_sha256":EXPECTED_BASELINE,"generation_anchor_sha256":EXPECTED_ANCHOR,
++        "original_theta0_sha256":EXPECTED_BASELINE,"generation_anchor_sha256":current_anchor_sha256(),
+         "model_flags_recomputed_here":False,"model_flags_do_not_veto_actual_cold_menu":True})
+     need(bytes(torch.get_rng_state().tolist()) == initial_rng,"no Torch random draw")
+     modules["worker_helpers"].unchanged(Path(producer_spec["bank_root"]),train_inputs)

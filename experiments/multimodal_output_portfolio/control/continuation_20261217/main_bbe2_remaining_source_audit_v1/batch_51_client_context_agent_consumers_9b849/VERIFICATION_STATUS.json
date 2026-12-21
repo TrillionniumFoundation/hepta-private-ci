@@ -1,0 +1,66 @@
+{
+  "schema": "b51-author-verification-status-v1",
+  "static_source_read_complete": true,
+  "raw_files": 50,
+  "raw_bytes": 623554,
+  "raw_lines": 17535,
+  "original_display_attempts": 129,
+  "complete_displays": 127,
+  "rejected_zero_credit": 2,
+  "exact_replacement_displays": 2,
+  "context_sources": 10,
+  "complete_context_ranges": 16,
+  "context_added_unique_credit": 0,
+  "pure_metadata_attempts": [
+    {
+      "attempt": "01",
+      "status": "UNKNOWN",
+      "observation": {
+        "filename": "METADATA_ATTEMPT_01_UNKNOWN.json",
+        "bytes": 1029,
+        "sha256": "48fd70dcea63053068b860e598b285bca662741b6bd9a0309f22623e182a7a0d",
+        "git_blob": "efe44c2a72175daa5f8eda34d562d3ae04d8cfcb"
+      },
+      "reason": "Connection broke and runtime stores were lost; no original terminal/result fabricated."
+    },
+    {
+      "attempt": "02",
+      "status": "NORMAL",
+      "input": {
+        "filename": "METADATA_INPUT.attempt02.json",
+        "bytes": 32677,
+        "sha256": "6c5bd659bfc657308a30611868a14089553d32a83e558b9f87d1228575e67f91",
+        "git_blob": "9daafb46b1013a8a13dee012e2be922a10645507"
+      },
+      "result": {
+        "filename": "METADATA_RESULT.attempt02.actual.json",
+        "bytes": 1012,
+        "sha256": "213f96d0eebe1dc01ff823b02fcfea594be272850ae0965a45daae7a0daf865f",
+        "git_blob": "c1571623316fc7461d97e6fb37d66b70799f5081"
+      },
+      "checks": 36213,
+      "scope": "Pure author metadata receiver; source text opaque; no independent ROOT acceptance."
+    }
+  ],
+  "recovery": {
+    "filename": "RECOVERY_READBACK_01.json",
+    "bytes": 40086,
+    "sha256": "92296bd44205fccff46c6796cb4b53d632309fc34f69b887a9720630f3480e15",
+    "git_blob": "fa8bee9c6b50a1837529cd6bbf6f36876b11f9d6"
+  },
+  "verifier": {
+    "filename": "VERIFY_METADATA.js",
+    "bytes": 15001,
+    "sha256": "025927dbedc75fbcde1bcdae3c800d04e1991c6aa49fcc4d2d4a9ff4ddeb39a9",
+    "git_blob": "9d582871bd330940b09fe4a8782ac38e74915992"
+  },
+  "all_admitted_input_postimages_verified": true,
+  "final_package_documents_outside_metadata_menu": "Status/snapshot/index/delivery have normal immutable create/fullfetch evidence; not claimed as having been present in the earlier metadata menu.",
+  "ROOT_acceptance": false,
+  "tests_executed": false,
+  "science_executed": false,
+  "project_executed": false,
+  "H_calls": 0,
+  "refs_changed": false,
+  "local_exact": false
+}

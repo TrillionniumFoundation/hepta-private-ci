@@ -8,7 +8,7 @@ version.workspace = true
 name = "codex_agent_extension"
 path = "src/lib.rs"
 doctest = false
-test = false
+test = true
 
 [lints]
 workspace = true
@@ -16,9 +16,12 @@ workspace = true
 [dependencies]
 codex-core = { workspace = true }
 codex-protocol = { workspace = true }
+tokio = { workspace = true, features = ["rt", "time"] }
+tracing = { workspace = true }
 
 [dev-dependencies]
 anyhow = { workspace = true }
+codex-extension-api = { workspace = true }
 core_test_support = { workspace = true }
 pretty_assertions = { workspace = true }
-tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }

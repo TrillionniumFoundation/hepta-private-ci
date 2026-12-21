@@ -1,0 +1,194 @@
+{
+  "schema": "ROOT-independent-round2-receipt-arithmetic.v1",
+  "normal": true,
+  "checks": 10115,
+  "quality_rows_checked": 384,
+  "new_model_solver_VJP_calls": 0,
+  "candidates": [
+    {
+      "label": "lambda_1",
+      "pass": 86,
+      "total": 96,
+      "baseline_nonregression_pass": 92,
+      "H": [
+        "65939",
+        "136367308800"
+      ],
+      "S": [
+        "39163138627910567686411681521577342807856930147720982546029971119610291660715252953916023",
+        "43342571971390566489733206200313054800846529958959415864258257509545427970343434115350528000000"
+      ],
+      "H_decimal": 4.835396443637963e-7,
+      "S_decimal": 9.035720965927277e-7,
+      "by_modality": {
+        "0": {
+          "pass": 24,
+          "total": 24
+        },
+        "1": {
+          "pass": 21,
+          "total": 24
+        },
+        "2": {
+          "pass": 20,
+          "total": 24
+        },
+        "3": {
+          "pass": 21,
+          "total": 24
+        }
+      },
+      "by_law": {
+        "continuous_q": {
+          "pass": 29,
+          "total": 32
+        },
+        "fine64_q": {
+          "pass": 29,
+          "total": 32
+        },
+        "legacy_hamilton16": {
+          "pass": 28,
+          "total": 32
+        }
+      },
+      "worst": [
+        "legacy_hamilton16:2:3"
+      ],
+      "filter_pass": false,
+      "total_original_radius_squared": [
+        "34327541446715710423984487532577735",
+        "1361129467683753853853498429727072845824"
+      ],
+      "L2_decimal": 0.005021941298456719,
+      "changed_Hamilton16_nodes": 46,
+      "algorithm_cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED"
+    },
+    {
+      "label": "lambda_1_2",
+      "pass": 79,
+      "total": 96,
+      "baseline_nonregression_pass": 95,
+      "H": [
+        "137",
+        "283115520"
+      ],
+      "S": [
+        "43634142556027963039479436276222947987118403909633595529725948128460713070577369467371165224052073732032181169654817",
+        "71430572261189607196227212770464999577600829922943364870845460139173331200277952080026335863396411952091093199224832000000"
+      ],
+      "H_decimal": 4.839014123987269e-7,
+      "S_decimal": 6.108608845590296e-7,
+      "by_modality": {
+        "0": {
+          "pass": 24,
+          "total": 24
+        },
+        "1": {
+          "pass": 24,
+          "total": 24
+        },
+        "2": {
+          "pass": 10,
+          "total": 24
+        },
+        "3": {
+          "pass": 21,
+          "total": 24
+        }
+      },
+      "by_law": {
+        "continuous_q": {
+          "pass": 24,
+          "total": 32
+        },
+        "fine64_q": {
+          "pass": 24,
+          "total": 32
+        },
+        "legacy_hamilton16": {
+          "pass": 31,
+          "total": 32
+        }
+      },
+      "worst": [
+        "legacy_hamilton16:2:3"
+      ],
+      "filter_pass": false,
+      "total_original_radius_squared": [
+        "26875572384293197282852365455759443",
+        "1361129467683753853853498429727072845824"
+      ],
+      "L2_decimal": 0.0044435405022946045,
+      "changed_Hamilton16_nodes": 32,
+      "algorithm_cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED"
+    },
+    {
+      "label": "lambda_1_4",
+      "pass": 79,
+      "total": 96,
+      "baseline_nonregression_pass": 95,
+      "H": [
+        "65693",
+        "136367308800"
+      ],
+      "S": [
+        "37880830908268394643066291552753102807689950775643801935101773527335902380598662421168850768985393",
+        "57798091803260739438013415704648740384689436668584876891496679633566425211976020569920349516333056000000"
+      ],
+      "H_decimal": 4.817356929463728e-7,
+      "S_decimal": 6.553993345872244e-7,
+      "by_modality": {
+        "0": {
+          "pass": 24,
+          "total": 24
+        },
+        "1": {
+          "pass": 24,
+          "total": 24
+        },
+        "2": {
+          "pass": 10,
+          "total": 24
+        },
+        "3": {
+          "pass": 21,
+          "total": 24
+        }
+      },
+      "by_law": {
+        "continuous_q": {
+          "pass": 24,
+          "total": 32
+        },
+        "fine64_q": {
+          "pass": 24,
+          "total": 32
+        },
+        "legacy_hamilton16": {
+          "pass": 31,
+          "total": 32
+        }
+      },
+      "worst": [
+        "legacy_hamilton16:2:3"
+      ],
+      "filter_pass": false,
+      "total_original_radius_squared": [
+        "23493580618311532353072601098588867",
+        "1361129467683753853853498429727072845824"
+      ],
+      "L2_decimal": 0.004154558587970958,
+      "changed_Hamilton16_nodes": 29,
+      "algorithm_cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED"
+    }
+  ],
+  "retained_checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+  "retained_pass": 80,
+  "thetaF": null,
+  "cold_data_proof_scope": "Same pinned codec and assessor clean-process reconstruction; ROOT independently checked received full rational row arithmetic and norm receipt sums. No claim to independently reprove full raw gradients, VJP, Gram or candidate F32 RNE.",
+  "all_r2_candidates_rejected": true
+}

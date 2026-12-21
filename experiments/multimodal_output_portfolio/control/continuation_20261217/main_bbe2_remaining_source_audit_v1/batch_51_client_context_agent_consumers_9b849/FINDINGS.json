@@ -1,0 +1,164 @@
+{
+  "schema": "b51-ordinary-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "F51-01",
+      "kind": "ordinary_lifecycle_contract",
+      "status": "confirmed_static_contract_gap_unexecuted",
+      "title_zh": "公开客户端的 bounded shutdown 未覆盖命令入队，任务结束错误也未完整消费",
+      "paths": [
+        "codex-rs/app-server-client/src/lib.rs",
+        "codex-rs/app-server-client/src/remote.rs"
+      ],
+      "source_ranges": [
+        {
+          "path": "codex-rs/app-server-client/src/lib.rs",
+          "ranges": [
+            [
+              327,
+              432
+            ],
+            [
+              583,
+              617
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/app-server-client/src/remote.rs",
+          "ranges": [
+            [
+              1076,
+              1105
+            ],
+            [
+              1506,
+              1532
+            ]
+          ]
+        }
+      ],
+      "cross_context": [
+        "b51c001",
+        "b51c002",
+        "b51c003",
+        "b51c005"
+      ],
+      "claim_zh": "in-process 与 remote 门面均先 await bounded command send，随后才启动原有 response/join timeout。最终 join 分支仅识别 timeout 外层 Err，Ok(Err(JoinError)) 未单独处理。取消 shutdown future 没有本层责任保留 guard。",
+      "prior_relation": "扩展 B50 F50-02 的实际公开消费者证据；不能把同一个 raw shutdown 排队遗漏重复计为独立根缺陷。",
+      "counterevidence_zh": "raw InProcessClientHandle::shutdown 在当前原源中始终返回 Ok，故不把门面 ?? 路径一概描述为已确认活任务泄漏。remote 正常 worker 已退出的现有回归要求 shutdown 成功，应保持。",
+      "minimal_design_zh": "将命令入队纳入既有停机截止时间，先保存结果再完成有界 join；明确非正常 JoinError 的公开错误语义。取消责任须同时覆盖 raw 嵌套 runtime handle，不能只 abort 门面就声称整个服务已停止。保持原 45 秒/5 秒及底层阈值，正常 worker 退出契约不变。",
+      "normal_regressions_zh": [
+        "受控 bounded command 入队等待用原 deadline 结束，保持既有事件保序。",
+        "正常 worker 已退出仍成功；确定性 worker panic 与关闭回执的语义分别验证。",
+        "正常初始化/停机取消只检查声明的 owner/JoinHandle 责任，不扩大到 runtime teardown 全退出保证。"
+      ],
+      "limitations": [
+        "仅静态代码路径；没有网络负载、泄漏、超时或攻击复现。",
+        "不归因 ROOT 历史 timeout/UNKNOWN。",
+        "未修改生产源或测试。"
+      ]
+    },
+    {
+      "id": "F51-02",
+      "kind": "ordinary_capacity_contract",
+      "status": "confirmed_static_contract_gap_unexecuted",
+      "title_zh": "bounded remote 初始化的临时事件缓冲在握手结束之后才验容量",
+      "paths": [
+        "codex-rs/app-server-client/src/remote.rs"
+      ],
+      "source_ranges": [
+        {
+          "path": "codex-rs/app-server-client/src/remote.rs",
+          "ranges": [
+            [
+              563,
+              617
+            ],
+            [
+              1273,
+              1416
+            ]
+          ]
+        }
+      ],
+      "cross_context": [
+        "b51c004",
+        "b51c006"
+      ],
+      "claim_zh": "初始化 helper 不接收 bounded capacity；通知与服务端请求分别无数量门槛 push 到 pending_events Vec。调用方在 helper 成功返回后才检查 len > capacity，所以配置不是初始化期间的事件数量上界。",
+      "prior_relation": "本批新增独立临时缓冲区容量合同问题；与有意使用 unbounded 的普通事件消费模式分开。",
+      "minimal_design_zh": "将 Option<capacity> 传入 helper，两个 pending push 在写入前共享同一准入检查；unbounded connect 保持现有语义，保留最终 postcondition、协议顺序、原身份校验与现有 deadline。",
+      "normal_regressions_zh": [
+        "正常初始化恰好 capacity 件事件成功并保序。",
+        "第 capacity+1 件普通 notification/合法 server request 在写入前返回既有容量错误。",
+        "unbounded 模式与空 pending 队列保持原成功行为。"
+      ],
+      "limitations": [
+        "仅数量合同静态结论，不声称观察到内存峰值、OOM 或历史故障根因。",
+        "initialize 首次发送和 Initialized 发送位于 response timeout 之外是额外计时边界记录，未作为新的重复缺陷计数。",
+        "没有网络/恶意输入复现。"
+      ]
+    },
+    {
+      "id": "F51-03",
+      "kind": "ordinary_model_visible_state_correctness",
+      "status": "confirmed_static_producer_consumer_gap_unexecuted",
+      "title_zh": "子代理清单单独变化会更新持久快照，却不生成模型可见环境差分",
+      "paths": [
+        "codex-rs/core/src/context/world_state/environment.rs"
+      ],
+      "source_ranges": [
+        {
+          "path": "codex-rs/core/src/context/world_state/environment.rs",
+          "ranges": [
+            [
+              47,
+              50
+            ],
+            [
+              89,
+              154
+            ],
+            [
+              250,
+              266
+            ],
+            [
+              306,
+              317
+            ]
+          ]
+        }
+      ],
+      "cross_context": [
+        "b51c007",
+        "b51c008",
+        "b51c009",
+        "b51c010",
+        "b51c011",
+        "b51c012",
+        "b51c013",
+        "b51c014",
+        "b51c015",
+        "b51c016"
+      ],
+      "claim_zh": "AgentControl 从当前 live child 边生成清单，Session 每步重新装入 EnvironmentsState。Snapshot 保存 subagents，但 render_diff 的变更谓词不比较此字段；当环境/cwd/status/date/timezone/network/filesystem 均不变时，不会产生 fragment。实际 record_step_world_state_if_changed 仍保存新 snapshot 与 patch，随后下一次 model request 使用没有该增量的对话历史。",
+      "prior_relation": "本批新增环境显示/持久快照一致性问题；不是 AgentControl 列表权限或持久 child 注册失败。",
+      "minimal_design_zh": "把 subagents 的增删改纳入差分谓词，并为 Some→None 定义明确清空清单的可见表示。只加 compare 不足，因为 renderer 对 None 完全省略 <subagents>。保留已定义环境 shell/legacy diff 和列表可见性。",
+      "normal_regressions_zh": [
+        "同一环境仅清单 None→Some、Some(A)→Some(B)、Some→None 三种正常变化均生成恰当 fragment。",
+        "清单未变不重复注入，原环境矩阵不变。",
+        "producer-consumer 回归同时核 world-state patch 与模型 history 内容一致；不把 mock 清单等同真实多模态模型执行。"
+      ],
+      "limitations": [
+        "已有 list_agents 和工具回复仍可提供清单；不声称所有模型完全无途径知道子代理。",
+        "实际用户可见影响取决于该步仅清单变化的条件；此条件下控制流结论确定。",
+        "0 项目/测试执行。"
+      ]
+    }
+  ],
+  "execution": false,
+  "coverage_credited_from_context": 0
+}

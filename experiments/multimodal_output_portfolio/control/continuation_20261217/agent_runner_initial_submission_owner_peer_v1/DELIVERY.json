@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.agent-runner-initial-submission-owner.independent-peer-delivery.v1",
+  "status": "STATIC_NO_NEW_BLOCKER_WITH_EXPLICIT_LIMITS",
+  "reviewer": "/root/torch_finalize_v3",
+  "candidate_author": "/root/promise_finalize_v3",
+  "independent_peer": true,
+  "intended_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/agent_runner_initial_submission_owner_peer_v1",
+  "local_materialization": false,
+  "existing_git_project_storage": true,
+  "subject_delivery": {
+    "bytes": 16458,
+    "sha256": "62b41ab90ca4dccb52af652ef1a9f09ca080902b05eaf6c1b8e25dc608d98ac8",
+    "git_blob": "972a720e8ae4b5a2dc378383fa4f731642309a34"
+  },
+  "subject_five_targets": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "new_file": false,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/ext/agent/Cargo.toml",
+      "new_file": false,
+      "hunks": 2
+    },
+    {
+      "path": "codex-rs/ext/agent/src/initial_submission_tests.rs",
+      "new_file": true,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/ext/agent/src/lib.rs",
+      "new_file": false,
+      "hunks": 3
+    },
+    {
+      "path": "codex-rs/ext/agent/tests/agent_lifecycle_tests.rs",
+      "new_file": true,
+      "hunks": 1
+    }
+  ],
+  "payloads": [
+    {
+      "name": "REVIEW_ZH.md",
+      "bytes": 8816,
+      "sha256": "80c7781b8d7116b996c14d33eef4a044d887215d4b141ed29604b35f325b4be4",
+      "git_blob": "55433111c4e736c495fd2739ff74b691f3ce63b9",
+      "normal_create": true,
+      "normal_complete_fetch_equal": true
+    },
+    {
+      "name": "READSET.json",
+      "bytes": 14430,
+      "sha256": "5860d6f9aa8a298c9629f012adde3cfb9577b0fff0b10c19a7493c207be5b3d6",
+      "git_blob": "383f48c94f506548b9832d294148708f6e6b2db0",
+      "normal_create": true,
+      "normal_complete_fetch_equal": true
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 50818,
+      "sha256": "0760f6dc5d0fe70c3ae59a58cd9b2a322c6d5da50665ee55ff56d4850366b696",
+      "git_blob": "c5db2f3ea0778a233514f8f34db7333a3f81726f",
+      "normal_create": true,
+      "normal_complete_fetch_equal": true
+    }
+  ],
+  "payload_count": 3,
+  "payload_bytes": 74064,
+  "metadata_checks": 614,
+  "conclusions": [
+    "Ownership is established before the first post-delivery suspension and synchronously transferred on Started",
+    "One detached cleanup task awaits real session-loop termination before exact Arc removal",
+    "Cleanup error/timeout does not authorize removing an unconfirmed live registration",
+    "Tests cover public cancellation and success plus a real private closed-child error stage",
+    "Cargo/lock/test wiring is statically consistent, actual MODULE.bazel.lock and original native gate remain ROOT responsibilities"
+  ],
+  "limits": [
+    "Tokio timer/scheduling/runtime viability; cooperative timeout is not forced termination",
+    "Successful result disposal, app-server later awaits, and general runtime teardown outside this patch",
+    "No public full-chain Err or exhaustive NotSubmitted/timeout/race test claim",
+    "No actual Rust test/compiler pass claimed by reviewer"
+  ],
+  "execution": {
+    "H": 0,
+    "Rust": 0,
+    "project_tests": 0,
+    "science": 0,
+    "AST": 0,
+    "import": 0,
+    "ref_updates": 0
+  },
+  "source_mutation_count": 0,
+  "root_actual_gate_message": "ROOT reported job1a29883f415-d253-3671 dispatched; this packet does not claim or invent its terminal result",
+  "publication": "ROOT alone receives actual generated/formatted artifacts, executes original gates and updates refs"
+}

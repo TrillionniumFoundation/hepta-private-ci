@@ -1,0 +1,10 @@
+# 本轮静态准入修订记录
+
+原新草稿coordinator a2d1954d0e597a0512d03640716546a25285ac4a 曾把 shared_ndu_step.public_skeleton 返回的leaf groups与branch-index groups比较。该函数原源码 bcdbd667b56a6ae5ea01c13283308801ca33bbc1 逐个branch把9个leaf编号扩展到分组，返回的首组是1..18；其余六组每组9个leaf，共覆盖1..72。
+
+作者在具体INPUT冻结前全文复核该函数时发现错误。最终e68e71857d9b02b024f674750c0dcb3efe78b201显式构造leaf groups，前像保留、未执行。精确最小delta为77229b91aec252f3f01709579aebea9ce99a64dc，完整parent→final delta为be5c31441658e37650104a6e5fa96ae1d5af13ae。没有修改原公共filtration、候选quality、source菜单、半径、LP或门槛。
+
+T独立源码/INPUT审阅89f58880cf700d7ba3efcb68542ea91a70efe8f3核了修订与完整已保存endpoint的8×7组相同，未执行模型。该报告不预先代替最终PROCESS/cold合同的独立审阅。
+
+另有准备期纯文本替换断言失败和工具aborted-before-dispatch，均没有科学调用或原件修改；成功冻结身份只取实际normalcreate+fullfetch的后像。模块级名称冲突扫描是有限文本检查，不能宣称是AST、编译或执行验证。本包保留main作用域，不借metadata检查数量推断运行成功。
+

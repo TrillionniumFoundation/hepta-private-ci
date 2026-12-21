@@ -1,0 +1,73 @@
+--- parent/anchored_norm_matrix.py
++++ round2/anchored_norm_matrix.py
+@@ -394,7 +394,7 @@
+         F32_word_image_inclusion_claimed=False)
+ 
+ 
+-def remaining_radius(parameters, original_raw, anchor_raw, layout):
++def remaining_radius(receipt, original_raw, anchor_raw, layout, round_identity):
+     """Consume the existing exact endpoint receipt; do not infer from a bool."""
+     validate_protected_layout(layout)
+     need(type(original_raw) is type(anchor_raw) is bytes
+@@ -402,25 +402,22 @@
+     original_sha = hashlib.sha256(original_raw).hexdigest()
+     anchor_sha = hashlib.sha256(anchor_raw).hexdigest()
+     need(original_sha == "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-         and anchor_sha == "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+-         "same original total-radius origin and preselected historical anchor")
+-    need(parameters["normal"] is True and len(parameters["endpoints"]) == 3,
+-         "complete original independent parameter receipt")
+-    entry = parameters["endpoints"][1]
+-    need(entry["normal"] is True and entry["index"] == 1
+-         and entry["schema"] == "phase-I-anchored-kappa-endpoint-bytes.v1"
+-         and entry["baseline_sha256"] == original_sha
+-         and entry["checkpoint_sha256"] == anchor_sha
+-         and entry["generation_anchor_sha256"] == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
+-         and entry["actual_radius_reference"] == "original_theta0"
+-         and entry["verified_parameter_words"] == P
+-         and entry["protected_words_checked"] == PROTECTED_WORDS
+-         and entry["free_RNE_words_checked"] == FREE_WORDS
+-         and entry["protected_parameter_blocks_byte_identical"] is True,
+-         "same complete retained F32 parameter endpoint")
+-    squared = frac(entry["edit_l2_squared"])
++         == round_identity["original_theta0_sha256"]
++         and anchor_sha == round_identity["anchor_checkpoint_sha256"],
++         "actual current checkpoint and unchanged original total-radius origin")
++    need(receipt["schema"] == "cold-accepted-round-anchor-norm.v1"
++         and receipt["original_theta0_sha256"] == original_sha
++         and receipt["anchor_checkpoint_sha256"] == anchor_sha
++         and receipt["source_index"] == round_identity["source_index"]
++         and receipt["source_label"] == round_identity["source_label"]
++         and receipt["verified_parameter_words"] == P
++         and receipt["protected_words_checked"] == PROTECTED_WORDS
++         and receipt["protected_parameter_blocks_byte_identical"] is True
++         and receipt["candidate_generation_RNE_independently_recomputed"] is False,
++         "complete cold original-origin norm receipt; no invented generation-RNE proof")
++    squared = frac(receipt["actual_L2_squared"])
+     need(0 <= squared <= F(1, 64)
+-         and entry["actual_L2_at_most_one_eighth"] is True, "exact received anchor norm within original radius")
++         and receipt["actual_L2_at_most_one_eighth"] is True, "exact received anchor norm within original radius")
+     protected = []
+     for left, right, name in PROTECTED_RANGES:
+         before, current = original_raw[4*left:4*right], anchor_raw[4*left:4*right]
+@@ -435,7 +432,9 @@
+          and n*n*denominator >= numerator
+          and (n == 0 or (n-1)*(n-1)*denominator < numerator), "exact least dyadic norm upper bound")
+     record = {
+-        "schema": "received-original-theta0-radius-allowance.v1",
++        "schema": "received-original-theta0-radius-allowance-round-context.v2",
++        "round_context_sha256": round_identity["round_context_sha256"],
++        "norm_receipt": receipt,
+         "baseline_sha256": original_sha, "anchor_sha256": anchor_sha,
+         "received_exact_edit_l2_squared": rational(squared),
+         "ceil_1024_times_norm": n, "anchor_norm_upper": [str(n), "1024"],
+@@ -548,7 +547,8 @@
+             "rounded_scaled_basis_norm_is_not_Q": True,
+             "normalization_and_scaling_underflow": source["underflow"],
+             "full_record_in_pinned_basis_report": True})
+-    return {"schema": "fresh-joint-F64-signed-kappa-LP-data.v1",
++    return {"schema": "fresh-joint-F64-signed-kappa-LP-data-round-context.v2",
++        "round_context_sha256": radius_record["round_context_sha256"],
+         "anchor_checkpoint_sha256": radius_record["anchor_sha256"],
+         "original_theta0_sha256": radius_record["baseline_sha256"],
+         "unique_A_f64_hex": hexes(unique.reshape(-1).tolist()),

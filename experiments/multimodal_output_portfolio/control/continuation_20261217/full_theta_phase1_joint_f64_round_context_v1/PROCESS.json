@@ -1,0 +1,386 @@
+{
+  "schema": "ROOT-only-fresh-joint-F64-RoundContext-producer-process.v2",
+  "prepared_only": true,
+  "ROOT_is_unique_launcher": true,
+  "author_scientific_H_AST_import_compile_LP_or_model_calls": 0,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/actual_one",
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/source/run_anchored_restoration.py",
+    "bytes": 118093,
+    "sha256": "9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb",
+    "git_blob": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+    "staging_origin": "normal_immutable_Git_complete_source"
+  },
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/INPUT.json",
+    "bytes": 36048,
+    "sha256": "bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592",
+    "git_blob": "29d8b3fc1eaf8bc5465603af24eeb03904cb918d"
+  },
+  "fixed_menu": {
+    "bytes": 2119,
+    "sha256": "6872e711f402cd23e0dd12f8e4704ecca31dfd050329f3ba5fe46a93d653f328",
+    "git_blob": "8eb79a7c0b8b7f8617bd383d0c0d46cd5116d44b"
+  },
+  "work_budget": {
+    "bytes": 15895,
+    "sha256": "f54beab042d7ea284c31dcc7dc3052c09b2c7e6da6764d998c2735d00e5ea258",
+    "git_blob": "fbe970c44b060da12c6bf97c4aecbcd4210e1bf6"
+  },
+  "method": {
+    "bytes": 12368,
+    "sha256": "ef811aafd273f9ec27d5841e1f6305337d54957ff15e2c70867e3e07d8ebe6dc",
+    "git_blob": "3fd19e1904f2f5e89802eceb12df5165e3ef1078"
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1\")\nsource=root/\"source\"/\"run_anchored_restoration.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\ncheck(source,118093,\"9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb\");cfg=json.loads(check(inputs,36048,\"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592\"))\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-RoundContext-F64-phaseI-bootstrap-v1\",\"contract_nonce\":\"3142b9a417dc30f1c9f948f68b54823e\",\"input_sha256\":\"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592\",\"source_sha256\":\"9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"prior_normal_carrier_job\":\"1a298780242-d253-35bf\",\"old_failed_carriers_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592\"])\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 255,
+    "idempotency_key": "ndu-full-theta-phase1-joint-f64-round2-science-direct-H-v1",
+    "stdin": ""
+  },
+  "prerequisites": [
+    "ROOT reads final full sources, deltas, INPUT/PROCESS, RoundContext, metadata source/closure and independent peer; no unresolved blocker.",
+    "Complete ROOT acceptance d54a1c… and all-three cold original result/comparisons/terminal bind selected 5f668 half by label plus SHA before source_index. It is partial80/96, never thetaF.",
+    "Original 677d remains the radius and protected-word origin. Every old decision residual remains bound to its own earlier generation anchor d082.",
+    "Historical F64 functional216/960/24 plus independentv3 remains a d082 implementation-validation receipt. It is never used as a new5f668 full-primal-container equality gate.",
+    "New exclusive37-file byte-only stage preserves17 full source identities, RoundContext, INPUT and18 complete original JSONs. All21 read-only originals match; no scientific imports or model/codec/LP.",
+    "All new current archives and assessment originate from the accepted parent134-file manifest. No missing originals are regenerated.",
+    "Current literal whole-cohort groups must match the accepted cold endpoint and the present backend support. Unsupported topology is a separate implementation limit, not infeasibility.",
+    "The same original Torch and installed isolated SciPy environments are retained. DirectH1GiB/CPU100/nice15/255s is ROOT-authorized; bootstrap verifiesCPU5/swap0 only for its own newunit.",
+    "Source actual_one, bootstrap, tmp and request key are unused. UNKNOWN requires original-identity reconciliation. No old request replay.",
+    "All48 fresh complete F64 VJPs,2304 fresh contractions,one boundedLP andthree real endpoint cohorts remain mandatory. Neither proxy flag vetoes actual assessment.",
+    "Separate cold reconstruction of allthree checkpoints/24trees and ROOT acceptance remain required before anythetaF; producer thetaF is null."
+  ],
+  "limits": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true,
+    "outer_H_timeout_seconds": 255,
+    "outer_carrier_memory_bytes": 1073741824,
+    "total_parent_and_child_scientific_memory_bytes": 1073741824,
+    "cumulative_parent_and_child_CPU": true,
+    "child_budget_not_additive": true,
+    "source_cpu_guard_uses_max_self_plus_reaped_children_and_full_cgroup_usage": true,
+    "group_usage_charged_before_imports_and_until_after_child_terminal": true,
+    "systemd_RuntimeMaxUSec_not_set": true
+  },
+  "child_contract": {
+    "source": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/source/solve_anchored_lp.py",
+      "bytes": 43064,
+      "sha256": "639573f2eb9421815589eab0ad3084968b52b244e22f9081846b8922ba415a43",
+      "git_blob": "5cd04179a29b7c4705a0ef88f8a9cde17f79b1ee",
+      "staging_origin": "normal_immutable_Git_complete_source"
+    },
+    "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "options": {
+      "maxiter": 10000,
+      "time_limit": 4,
+      "presolve": true,
+      "dual_feasibility_tolerance": 1e-10,
+      "primal_feasibility_tolerance": 1e-10,
+      "simplex_dual_edge_weight_strategy": "steepest-devex",
+      "disp": false,
+      "threads": 1,
+      "parallel": false,
+      "small_matrix_value": 1e-12
+    },
+    "caps": {
+      "work_cpu_seconds": 12,
+      "work_wall_seconds": 20,
+      "publish_cpu_seconds": 15,
+      "publish_wall_seconds": 25,
+      "rlimit_cpu_soft": 15,
+      "rlimit_cpu_hard": 16,
+      "address_space_bytes": 1073741824,
+      "source_bytes": 131072,
+      "input_json_bytes": 65536,
+      "single_input_bytes": 2097152,
+      "input_bytes_two_pass_total": 8388608,
+      "single_output_bytes": 1048576,
+      "total_output_bytes": 4194304,
+      "checks": 500000,
+      "rational_multiply_terms": 32931,
+      "solver_calls": 1
+    },
+    "Python": "3.12.3",
+    "SciPy": "1.17.0",
+    "NumPy": "1.26.4",
+    "same_parent_cgroup": true,
+    "same_frozen_affinity": true,
+    "maximum_dispatches": 1,
+    "work_budget_not_additive_to_parent": true,
+    "same_frozen_CPU_affinity": true,
+    "minimum_remaining_parent_time_before_dispatch": {
+      "CPU_seconds": 17,
+      "wall_seconds": 27
+    },
+    "invocation": [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/source/solve_anchored_lp.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/actual_one/lp_request/INPUT.json",
+      "--input-sha256",
+      "ACTUAL_CREATED_REQUEST_SHA256"
+    ],
+    "request_created_only_after_fresh_model": true,
+    "no_source_template_path_or_anchor_reuse": true,
+    "poll_interval_seconds": 0.125,
+    "maximum_poll_records": 256,
+    "wall_envelope_seconds": 25,
+    "final_stdout_max_bytes": 1048576,
+    "final_stderr_max_bytes": 1048576,
+    "final_caps_checked_after_terminal_even_when_no_next_poll": true,
+    "terminate_wait_collect_partial_files_on_error": true,
+    "native_child_returncode_and_complete_manifest_required": true,
+    "whole_cgroup_snapshot_before_and_after_terminal_required": true,
+    "numerical_solver_success_not_exact_feasibility": true,
+    "no_candidate_preserves_prefix_and_never_fabricates_three_endpoints": true,
+    "request_round_context_and_anchor_exactly_bound": true
+  },
+  "stage": {
+    "metadata_only": true,
+    "ROOT_unique_executor": true,
+    "source": {
+      "bytes": 8752,
+      "sha256": "75c785919b963b93a7f46830792fdbaa1379bf10d5a9541c7e253c1ccf26abe4",
+      "git_blob": "fd867975e68432d1254870b4cd0e72ec555257d2"
+    },
+    "request": {
+      "bytes": 350968,
+      "sha256": "e6ec4be2da615c7f50361b8ca3e8e2bc2f2714a4b63e55ea7ebf9d83c1d426b8",
+      "git_blob": "8cd2df7b65d0abcedd07a8697af0a9183079f308"
+    },
+    "envelope": {
+      "bytes": 314574,
+      "sha256": "42252ee586d57f8e93abeeab725c0744e4f3df71f0a7da03b8ef4eb9744e5237",
+      "git_blob": "63b5ed704fc99f6e14aeb52a6a95cbc3b1ddbe1b"
+    },
+    "files": 37,
+    "bytes": 994713,
+    "source_files": 17,
+    "source_bytes": 495073,
+    "functional_originals": 7,
+    "functional_bytes": 107276,
+    "round_evidence_files": 11,
+    "round_evidence_bytes": 349936,
+    "inline_files": 10,
+    "read_only_copy_files": 27,
+    "serialized_stdin_bytes": 314574,
+    "serialized_stdin_cap_bytes": 524288,
+    "compact_serialized_full_request_bytes": 350888,
+    "read_only_files": 21,
+    "read_only_bytes": 26708511,
+    "exclusive_new_root": true,
+    "actual_one_absent": true,
+    "complete_readback_before_science": true,
+    "no_old_source_or_dir_write": true,
+    "source_interpreter_only_explicit_symlink_resolution": true,
+    "metadata_read_cap_bytes": 67108864,
+    "metadata_read_cap_calls": 256,
+    "work_CPU_seconds": 20,
+    "work_wall_seconds": 60,
+    "H_timeout_seconds": 90,
+    "scientific_program_imports": 0,
+    "model_codec_solver_calls": 0,
+    "original_bank_byte_receipt_read": true,
+    "train_bank_and_full_semantic_closure_checked_by_science": true
+  },
+  "provider_boundary": {
+    "priority": [
+      "colab",
+      "kaggle",
+      "desktop"
+    ],
+    "planned_carrier": "explicit ROOT-authorized desktop fallback",
+    "known_private_protocol": {
+      "CPU_seconds": 45,
+      "wall_seconds": 60,
+      "single_file_bytes": 4194304,
+      "total_inputs_bytes": 8388608
+    },
+    "incompatibility": "This fixed180CPU/240wall workload and one6616984B native F64 row/direction exceed that exact private profile.",
+    "no_claim_that_old_metadata_readiness_proves_new_allocation": true,
+    "ROOT_must_recheck_current_legal_carrier": true,
+    "author_provider_queries": 0,
+    "no_replay_old_unknown_cloud_or_round2": true
+  },
+  "selection": {
+    "rank": [
+      "exact_max_original_kappa_deficit",
+      "exact_sum_original_kappa_deficit",
+      "exact_F32_edit_squared_norm",
+      "fixed_lambda_order"
+    ],
+    "target": "original_kappa",
+    "baseline_nonregression_all96": false,
+    "text_equalities_actual": true,
+    "text_adapter_four_blocks_byte_identical": true,
+    "domain_and_complete_required": true,
+    "actual_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "filter_fraction": [
+      "1",
+      "16"
+    ],
+    "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)",
+    "proxy_exact_and_upper_rhs_checks_reported_separately": true,
+    "proxy_model_pass_required_for_actual_assessment": false,
+    "proxy_model_pass_required_for_actual_selection": false,
+    "cross_cell_actual_validated_candidate_may_be_retained": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": true,
+    "NDU_used_for_restoration_selection": false,
+    "eval_loaded": false,
+    "objective_arms_started": 0,
+    "automatic_adoption": false,
+    "filter_reference": "received_historical_theta_bar",
+    "total_edit_reference": "original_theta0",
+    "heldout_or_NDU_used_for_ranking": false
+  },
+  "result_semantics": {
+    "normal_status": "COMPLETE_FIXED_FRESH_JOINT_F64_ONE_LP_THREE_ENDPOINTS",
+    "all_three_frozen_before_first_actual_tree": true,
+    "all_three_assessed_without_proxy_flag_veto": true,
+    "normal_completion_not96_kappa_feasibility": true,
+    "thetaF_label_always_null_in_producer": true,
+    "selected_common_feasible_label_pending_cold": "Only if selected actual candidate satisfies all96; still not ROOT thetaF.",
+    "independent_24_tree_cold_contract_required": true,
+    "global_NDU_training_or_inference_objective_success_claimed": false,
+    "complete_native_F64_not_rounded_F32_gradients": true,
+    "formal_lift_not_hard_codec_or_machine_derivative": true,
+    "all_protected_signed_zero_bytes_copied": true,
+    "actual_original_theta0_F32_norm_rechecked": true,
+    "unchanged_historical_HS_rule": true,
+    "nonregression_diagnostic_only": true,
+    "canonical_alias_valid_only_at_same_received_half_for_VJP": true,
+    "candidate_public_partition_rebuilt_from_actual_codec": true,
+    "legacy_anchored_continuous_proxy_not_a_Hamilton_jump_derivative": true,
+    "current_literal_alias_admission_required": true,
+    "historical_full_container_used_as_new_primal_gate": false,
+    "new_current_full_intermediates_saved_not_independently_reconstructed": true,
+    "original_primal_forward_containers_bitwise_equal_field_is_false_by_design": true
+  },
+  "failure": {
+    "admission": "Preserve exact prefix and original nonzero status. No substitutions for missing/changed receipts.",
+    "nonfinite": "Reject and preserve available native prefix; no clipping or manufactured zero VJP.",
+    "structurally_unused_zero": "Explicit full zero block, not missing data; zero entire columns retained.",
+    "normalization_underflow": "Save original F64 g and count each nonzero-to-zero stage; no derivative-equivalence claim for rounded basis.",
+    "norm_or_solver_budget": "Keep fixed original resource boundary. No adaptive precision, extra sweep, LP or candidate.",
+    "no_LP_candidate": "Child complete normal no-candidate remains its fact; parent cannot complete three endpoints.",
+    "unavailable_actual_law": "Keep structure andall96 positions with unavailable values; no substitute zero.",
+    "no_candidate_accepted": "Normal complete negative/partial result; thetaF stays null.",
+    "observation": "Incomplete asynchronous trace remains raw, never filled to expected counts.",
+    "publication": "Complete actual prefix only; no false full manifest or changed scientific status.",
+    "unsupported_public_cohort": "Preserve exact unsupported-current-backend admission failure; no infeasibility or derivative result is inferred.",
+    "RoundContext": "Missing, changed, nonnormal, selected-identity or original residual mismatch rejects the new round; no fabricated receiver wrapper."
+  },
+  "observation": {
+    "phase_kinds": 16,
+    "scopes": 215,
+    "boundaries": 430,
+    "snapshots": 432,
+    "event_capacity": 512,
+    "cumulative_inclusive_values": true,
+    "SELF_RSS_not_combined_peak": true,
+    "CPU_group_counter_separate_and_inclusive_of_LP_child": true
+  },
+  "execution_scope_review": {
+    "entrypoint_main_function": true,
+    "no_module_level_trial_loops": true,
+    "known_previous_canonical_shadow_failure_not_replayed": true,
+    "lexical_metadata_check_not_a_substitute_for_full_semantic_source_review": true,
+    "zero_available_quality_counter": "Use get(...,0) so complete all-unavailable laws retain their288 None positions and negative decision rather than KeyError; no numerical gate changed.",
+    "round_context_helper_functions_have_no_module_level_trial_loops": true,
+    "public_skeleton_leaf_group_preexecution_correction": {
+      "bytes": 993,
+      "sha256": "e8247f9b72dde420e33c25b1628742fc988c58141d329bff944d0e24afe7b902",
+      "git_blob": "77229b91aec252f3f01709579aebea9ce99a64dc"
+    }
+  },
+  "next_reception": {
+    "cold_source": {
+      "bytes": 74370,
+      "sha256": "75d41e33f519d69d6c2c08a73d6f1d00513e3c4dfa2b79a94622f8a08e84ce1a",
+      "git_blob": "1ff80f7e1f01898b0a1bde83ddd99839f4fed6c8"
+    },
+    "cold_input_template": {
+      "bytes": 9903,
+      "sha256": "1b6b1e2e47f1fa64f7b59c8a960e4f08c65a822b577e6da41ce4c0ec7e225d02",
+      "git_blob": "963c264a0b84359f4f967f44218fb0523940a7e2"
+    },
+    "future_input_bound_only_after_actual_producer_manifest_result_terminal": true,
+    "no_dynamic_science_menu_edits": true,
+    "all_three_checkpoints_and_24_complete_trees_required": true,
+    "same_RoundContext_and_original_theta0": true,
+    "independent_saved_norm_Gram_VJP_proof_not_implied_by_cold_result": true
+  },
+  "peer_state": "T source/INPUT review89f58880cf700d7ba3efcb68542ea91a70efe8f3 normal; final PROCESS/cold review is a separate later immutable report, must be read byROOT before launch.",
+  "round_context": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/inputs/ROUND_CONTEXT.json",
+    "bytes": 6380,
+    "sha256": "e7ff85f00c21a789c1f14e0e1dcc1cc5a5eb908c7a9a1a44cfceebff6277022f",
+    "git_blob": "da5999b311f62baeecced7018cc80781e1a5f0b8",
+    "staging_origin": "normal_immutable_Git_complete_contract"
+  },
+  "request_file": {
+    "bytes": 4576,
+    "sha256": "61a7099b4adce4e86d14388af5adc2d3353c44b245bcbda65da7113e2d294cf1",
+    "git_blob": "2320cf9ce0f3ea533b4854236cd12619d454052b"
+  },
+  "bootstrap": {
+    "bytes": 3847,
+    "sha256": "de90a276c18d32d8b5319fac3b4fb352d469ab0a2e74d10ea51f0f9ee5b56d10",
+    "git_blob": "cc46ef1d00e1be375636a35f857b697f9ffba679"
+  },
+  "contract_nonce": "3142b9a417dc30f1c9f948f68b54823e",
+  "native_job_nonce": "assigned by ROOT/H at the sole actual launch; not prefilled",
+  "carrier_source": {
+    "prior_successful_bootstrap_git": "2bdd1f296b34ee6d750c6a05a2c3d8caa8a7e60e",
+    "prior_successful_job": "1a298780242-d253-35bf",
+    "minimal_delta": {
+      "bytes": 4296,
+      "sha256": "da02ee7753314718b2d9aea4c6590b775af1eb6e42ce15116b01592a8b980be8",
+      "git_blob": "68f5b2dbe6c407d7045d54146752a0eb5686d275"
+    },
+    "direct_H_unique_unit": true,
+    "only_own_new_unit_property": "MemorySwapMax=0",
+    "systemd_RuntimeMaxSec_set": false,
+    "H_supervisor_seconds": 255
+  }
+}

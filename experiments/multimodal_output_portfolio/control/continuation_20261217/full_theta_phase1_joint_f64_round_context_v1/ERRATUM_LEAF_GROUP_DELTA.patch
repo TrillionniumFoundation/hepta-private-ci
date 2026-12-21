@@ -1,0 +1,15 @@
+--- a2d1954/run_anchored_restoration.py
++++ round_context/run_anchored_restoration.py
+@@ -669,8 +669,10 @@
+     for context, reference in enumerate(anchors):
+         root_members.setdefault(reference["root_key"], []).append(context)
+         groups, _ = modules["shared_ndu_step"].public_skeleton(reference)
+-        need(tuple(tuple(g) for g in groups) == ((0,1),(2,),(3,),(4,),(5,),(6,),(7,)),
+-             "UNSUPPORTED_PUBLIC_COHORT: current joint backend requires the observed seven classes")
++        expected_leaf_groups = (tuple(range(1,19)),) + tuple(
++            tuple(range(1+9*n,10+9*n)) for n in range(2,8))
++        need(tuple(tuple(g) for g in groups) == expected_leaf_groups,
++             "UNSUPPORTED_PUBLIC_COHORT: compare public_skeleton leaf groups, not branch indices")
+         for n, branch in enumerate(reference["branches"]):
+             child_members.setdefault(branch["public_key"], []).extend(
+                 [context, leaf] for leaf in range(1+9*n, 10+9*n))

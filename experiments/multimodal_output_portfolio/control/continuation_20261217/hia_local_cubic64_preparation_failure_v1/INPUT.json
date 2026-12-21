@@ -1,0 +1,146 @@
+{
+  "schema": "hia-Q16-managed-reference-input.v1",
+  "author_execution_count": 0,
+  "execution_authority": "ROOT-only-once-after-review",
+  "source": {
+    "bytes": 21786,
+    "sha256": "9332f22352c7949a4bacd44599136f1afd1af2f81e4edd15ae93985d51df89b9",
+    "git_blob": "f49c8c24a3a071b875a1c5a437d3c8052e984663"
+  },
+  "dependencies": {
+    "CORE.json": {
+      "bytes": 34719,
+      "sha256": "d5b36c8615647af28a97c07f1f0d897be825e4fa466bc9229a4c749ed4c8bdd4",
+      "git_blob": "b30078348c9d168a693dba1440457c2f2a08f727"
+    },
+    "FIXED_MENU.json": {
+      "bytes": 2112,
+      "sha256": "6436990dc3c364443172c952d9daec9507fdd696b31541dd81bf6a2fb2be147f",
+      "git_blob": "d6f0bcd4477ec60c4dae361d652fe49db58215da"
+    },
+    "ACTUAL_LOCAL_MENU.json": {
+      "bytes": 3649,
+      "sha256": "edc87dcc2f74279c4b2ab12982fce31f5217c20d68faafd80274799dcb2fcbf1",
+      "git_blob": "2469da9b51e5e55a05fb3a6a98dc979e56800c5a"
+    },
+    "ASSESSMENT.json": {
+      "bytes": 1254532,
+      "sha256": "826094fea13724d208c3c8ac49bb0ab89b9ae860c54383a03a34832397e4aa4a",
+      "git_blob": "597b3e1505a583a5c0638d0ac4e23f4a35e1c091"
+    },
+    "ROOT_RECEPTION.json": {
+      "bytes": 6812,
+      "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+      "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+    },
+    "PRODUCER_MANIFEST.json": {
+      "bytes": 15887,
+      "sha256": "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
+      "git_blob": "2be88623376e58fc8d0260402ff728e26cc74b46"
+    },
+    "RECEIVER_INPUT.json": {
+      "bytes": 18725,
+      "sha256": "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d",
+      "git_blob": "d990dd7e294ff6f1254d36f19fc1417e7d0f3b10"
+    },
+    "WORKLOAD_SCHEMA.json": {
+      "bytes": 1008,
+      "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+      "git_blob": "a831a35c677ec286e42c3d2e01ee2147c1c6d348"
+    }
+  },
+  "layout": {
+    "source": "source/prepare_workload.py",
+    "dependencies": "inputs/<exact basename>",
+    "input": "INPUT.json",
+    "exclusive_output": "work/reference_v1",
+    "portable_root": "parent of actual INPUT.json"
+  },
+  "work_budget": {
+    "cpu_seconds": 6,
+    "wall_seconds": 10,
+    "check_cap": 20000,
+    "read_cap_bytes": 16777216,
+    "file_cap_bytes": 2097152,
+    "source_cap_bytes": 131072,
+    "input_cap_bytes": 65536
+  },
+  "publication_budget": {
+    "total_cpu_seconds": 8,
+    "total_wall_seconds": 15,
+    "total_output_cap_bytes": 2097152,
+    "RLIMIT_CPU_soft_seconds": 9,
+    "RLIMIT_CPU_hard_seconds": 10,
+    "RLIMIT_AS_bytes": 536870912,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "RLIMIT_CORE_bytes": 0,
+    "ITIMER_REAL_seconds": 15,
+    "existing_stricter_resource_limits_retained": true
+  },
+  "fixed_counts": {
+    "binary_cases": 15,
+    "real_saved_local_records": 3,
+    "local_members_per_record": 18,
+    "reference_cases": 18,
+    "reference_comparisons_per_case": 16,
+    "reference_comparisons": 288,
+    "new_Q80_searches": 0,
+    "source_imports": 0,
+    "HIA_imports": 0,
+    "Core_verifier_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "optimizer_calls": 0,
+    "complete_dependency_hash_passes": 2
+  },
+  "normal_outputs": [
+    "WORKLOAD.json",
+    "RATIONAL_COMPARISON.json",
+    "RUNTIME.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "handled_failure_outputs": [
+    "FAILURE.json",
+    "RUNTIME.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "publication_limits": "Output directory is created exclusively; early rejection before ownership does not write into an existing output directory. Hard termination may leave only an observed prefix.",
+  "current_profile": {
+    "alpha": [
+      "1",
+      "4"
+    ],
+    "linear": [
+      "9",
+      "8"
+    ],
+    "cubic": [
+      "1",
+      "64"
+    ],
+    "domain": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "native_Q": 65536,
+    "native_rounding": "floor on root grid; original Q32 leaf RNE and saved Q80 enclosure remain distinct"
+  },
+  "managed_followup": "Only normal complete reference outputs may be retained as the new 18-case workload; ROOT separately admits the managed context and invokes one evaluate request. This preparation performs no HIA execution.",
+  "history": {
+    "old_failed127_not_replayed": true,
+    "old_UNKNOWN_not_replayed": true,
+    "historical_actual_checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+    "quality_pass": 79,
+    "quality_total": 96,
+    "thetaF": null
+  }
+}

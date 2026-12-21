@@ -1,0 +1,76 @@
+{
+  "schema": "b51-observation-resolution-v1",
+  "original_observations": [
+    {
+      "id": "P51-01",
+      "path": "codex-rs/app-server-client/src/lib.rs",
+      "ranges": [
+        [
+          583,
+          615
+        ]
+      ],
+      "status": "static_followup_pending_underlying_owner_read",
+      "description": "shutdown response errors early-return before joined worker; outer timeout match ignores returned JoinError; cancelled shutdown has no local cleanup owner. Distinguish existing B50 raw in-process shutdown send issue; no reproduction."
+    },
+    {
+      "id": "P51-02",
+      "path": "codex-rs/app-server-client/src/remote.rs",
+      "ranges": [
+        [
+          563,
+          591
+        ],
+        [
+          1273,
+          1415
+        ]
+      ],
+      "status": "static_bounded_initialization_capacity_gap",
+      "description": "connect_with_bounded_events validates pending-event count only after initialization. Existing configured capacity is absent from the two initialization Vec pushes; no execution or load reproduction."
+    },
+    {
+      "id": "P51-03",
+      "status": "static_diff_observation_pending_caller_intent",
+      "path": "codex-rs/core/src/context/world_state/environment.rs",
+      "ranges": [
+        [
+          99,
+          116
+        ],
+        [
+          138,
+          152
+        ],
+        [
+          258,
+          265
+        ],
+        [
+          309,
+          317
+        ]
+      ],
+      "claim": "subagents-only change does not trigger this section's diff; full rendering includes it",
+      "boundary": "Need existing with_subagents consumer before classifying defect; no reproduction and no change."
+    }
+  ],
+  "resolutions": [
+    {
+      "observation": "P51-01",
+      "resolution": "F51-01",
+      "qualifier": "底层源码已读，raw 当前返回 Ok；初始过强早退泄漏解释已收紧，保留原快照中的待核表述作为历史。"
+    },
+    {
+      "observation": "P51-02",
+      "resolution": "F51-02",
+      "qualifier": "两个 pending push 与 post-handshake gate 的具体链均已完整可见。"
+    },
+    {
+      "observation": "P51-03",
+      "resolution": "F51-03",
+      "qualifier": "已补当前 live child producer、每步 builder、差分、baseline/patch保存与实际 sampling request 前调用链。"
+    }
+  ],
+  "retained_snapshot": "14a22cae770eb8dac06b6851c7c69d39db89beda"
+}

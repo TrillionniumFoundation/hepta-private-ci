@@ -1,0 +1,89 @@
+{
+  "schema": "RoundContext-author-static-scope.v1",
+  "author_role": "N implements and reviews own changes; T independent review remains separate",
+  "current_sources": [
+    {
+      "name": "round_context.py",
+      "bytes": 19362,
+      "sha256": "918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3",
+      "git_blob": "85370153210a426ae319f1c15f243a81ab45df21",
+      "content_lines": 291
+    },
+    {
+      "name": "run_anchored_restoration.py",
+      "bytes": 118093,
+      "sha256": "9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb",
+      "git_blob": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+      "content_lines": 1798
+    },
+    {
+      "name": "anchored_restoration_proxy.py",
+      "bytes": 12030,
+      "sha256": "ca94ba7d2bcb8c2ac5bd60741c9e33549566bda7d1ad7a7d077834a8b675b69e",
+      "git_blob": "92a28f7e650d22b60efec96d638f36aa4105a020",
+      "content_lines": 199
+    },
+    {
+      "name": "anchored_norm_matrix.py",
+      "bytes": 31266,
+      "sha256": "cbec3237d64ac2a5bacba4d82fbb8ae64167a8201f2e70fdc6a2c2c7df0e30c7",
+      "git_blob": "0cf087cb9fb7a939aea9b4e82475667a4eb9d8d3",
+      "content_lines": 563
+    },
+    {
+      "name": "solve_anchored_lp.py",
+      "bytes": 43064,
+      "sha256": "639573f2eb9421815589eab0ad3084968b52b244e22f9081846b8922ba415a43",
+      "git_blob": "5cd04179a29b7c4705a0ef88f8a9cde17f79b1ee",
+      "content_lines": 782
+    },
+    {
+      "name": "verify_cold_endpoints.py",
+      "bytes": 74370,
+      "sha256": "75d41e33f519d69d6c2c08a73d6f1d00513e3c4dfa2b79a94622f8a08e84ce1a",
+      "git_blob": "1ff80f7e1f01898b0a1bde83ddd99839f4fed6c8",
+      "content_lines": 1201
+    }
+  ],
+  "read_boundaries": {
+    "round_context": "Full new291-line helper read during construction and after restoration; actual11-record schema bound; CURRENT_ANCHOR_STATUS original is manifest pinned and writer/consumer source checked, full actual body not read by author in this round.",
+    "coordinator": "Full final23-hunk parent-to-new delta read; affected load/admit/validation/composition/publication passages read; unchanged parentd6e2 code inherited from previous complete source review. Do not claim a new1798-line manual reread.",
+    "proxy_norm_child": "All new exact deltas read in full; formulas unchanged except explicit context/anchor metadata and accepted norm adapter. Original full sources and prior independent peer remain the basis for unchanged code.",
+    "cold": "Complete14-hunk diff read; newadmit/full-work anchor path read; identical text blocks in COLD_REUSE_MAP. Not a new full1201-line manual reread of all unchanged functions.",
+    "primitives": "Original shared_ndu_step.public_skeleton full definition and joint_ndu_bundle.admit_archive_context full definition read to disambiguate leaf vs branch groups and leaf-adapter meanings.",
+    "contracts": "All newINPUT,RoundContext,PROCESS,WORK,templates and bootstrap/stager text authored/read; no CLI/native/module execution.",
+    "actual_sources": "ROOT acceptance, coldRESULT/manifest/nativeexit full text read; complete endpoint fetched and relevant schema/quality/structure inspected. No claim every large endpoint line was semantically reread or scientifically recalculated."
+  },
+  "source_identity_and_diff": {
+    "normal_Git_create_and_fullfetch_required": true,
+    "full_delta_roundtrip_metadata": true,
+    "hash_is_not_semantic_review": true
+  },
+  "known_static_error": {
+    "draft_git": "a2d1954d0e597a0512d03640716546a25285ac4a",
+    "final_git": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+    "minimal_delta": {
+      "bytes": 993,
+      "sha256": "e8247f9b72dde420e33c25b1628742fc988c58141d329bff944d0e24afe7b902",
+      "git_blob": "77229b91aec252f3f01709579aebea9ce99a64dc"
+    },
+    "discovered_before_execution": true,
+    "source_semantics": "leaf groups not branch index groups"
+  },
+  "independent_peer": {
+    "source_and_INPUT_report": "89f58880cf700d7ba3efcb68542ea91a70efe8f3",
+    "final_contract_peer": "pending separate immutable report; no source/INPUT self-reference cycle"
+  },
+  "execution_count": {
+    "H": 0,
+    "model": 0,
+    "VJP": 0,
+    "LP": 0,
+    "codec": 0,
+    "receiver": 0,
+    "Python_AST_import_compile": 0,
+    "Git_ref": 0
+  },
+  "local_artifacts": "Not materialized or claimed in this reconnecting environment; exact Git blobs are canonical handoff.",
+  "destination": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_joint_f64_round_context_v1"
+}

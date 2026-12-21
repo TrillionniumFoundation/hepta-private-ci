@@ -1,0 +1,84 @@
+--- parent/anchored_restoration_proxy.py
++++ round2/anchored_restoration_proxy.py
+@@ -16,7 +16,6 @@
+ MODALITIES = (1, 2, 3)
+ FAMILIES = ("continuous_q", "legacy_proxy")
+ ORIGINAL_SHA256 = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-RETAINED_SHA256 = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+ PROTECTED = ((0, 12288, "adapter_w"), (12288, 12304, "adapter_b"),
+              (14387, 277555, "head0_w"), (277555, 294003, "head0_b"))
+ PARAMETERS = 827123
+@@ -35,22 +34,24 @@
+ 
+ def collect_native_gradients(model, packets, anchors, anchor_quality_pairs,
+                              original_checkpoint_raw, write_gradient, write_forward,
+-                             expected_forward, check, progress):
++                             round_identity, check, progress):
+     oldstep.admit_training_packets(packets)
++    anchor_sha = round_identity["anchor_checkpoint_sha256"]
++    need(round_identity["original_theta0_sha256"] == ORIGINAL_SHA256
++         and type(anchor_sha) is str and len(anchor_sha) == 64,
++         "same admitted current RoundContext and original radius origin")
+     need(len(anchors) == len(anchor_quality_pairs) == 8
+          and len({a["root"] for a in anchors}) == 8, "eight distinct received public roots")
+     classes = ((0, 1), (2,), (3,), (4,), (5,), (6,), (7,))
+     need(all(a["classes"] == classes and a["context"] == i
+-             and a["seed_sha"] == RETAINED_SHA256 for i, a in enumerate(anchors)),
+-         "fixed admitted half classes, no extrapolation to a new checkpoint")
+-    need(set(expected_forward) == {f"quality/context_{i:02d}/FORWARD.bin" for i in range(8)},
+-         "all eight prior complete quality forward commitments")
++             and a["seed_sha"] == anchor_sha for i, a in enumerate(anchors)),
++         "current complete archive proves the supported canonical classes")
+     before, layout = model.checkpoint()
+     need(type(original_checkpoint_raw) is bytes and len(original_checkpoint_raw) == 3308492
+          and sha(original_checkpoint_raw) == ORIGINAL_SHA256
+          and oldstep.BASELINE_SHA256 == ORIGINAL_SHA256,
+          "complete original theta0 remains the radius and protected reference")
+-    need(len(before) == 3308492 and sha(before) == RETAINED_SHA256,
++    need(len(before) == 3308492 and sha(before) == anchor_sha,
+          "one fixed previously received partial checkpoint")
+     protected_receipts = []
+     for left, right, name in PROTECTED:
+@@ -91,11 +92,9 @@
+         reference_body = references.body()
+         references.validate(anchor)
+         actual_forward = bytes(container)
+-        old_pin = expected_forward[f"quality/context_{context:02d}/FORWARD.bin"]
+         need(len(segment_names) == len(bundle.report["forward_blobs"]) == FORWARD_SEGMENTS
+-             and len(actual_forward) == FORWARD_BYTES == old_pin["bytes"]
+-             and sha(actual_forward) == old_pin["sha256"],
+-             "all newly observed primal forward bytes equal independently received v2 words")
++             and len(actual_forward) == FORWARD_BYTES,
++             "all new intermediate primal words saved; current archive commitments checked by joint API")
+         forward_pin = write_forward(context, actual_forward)
+         need(forward_pin["bytes"] == FORWARD_BYTES and forward_pin["sha256"] == sha(actual_forward),
+              "writer preserves the complete forward container")
+@@ -119,8 +118,12 @@
+                               soft_references=reference_body,
+                               soft_references_sha256=references.content_sha256,
+                               captured_in_charged_quality_forward=True,
+-                              independent_forward_pin=dict(old_pin),
+-                              forward_file=forward_pin, forward_bitwise_equal_prior_v2=True,
++                              accepted_current_archive=dict(anchor["archive_pin"]),
++                              round_identity=dict(round_identity),
++                              forward_file=forward_pin, forward_bitwise_equal_prior_v2=False,
++                              historical_full_container_comparison_performed=False,
++                              current_archive_head_state_policy_commitments_checked=True,
++                              intermediate_words_independently_reconstructed=False,
+                               native_receipts=[])
+         contexts.append(context_record)
+         del container, actual_forward
+@@ -183,11 +186,11 @@
+                        forward_segments=1696, forward_bytes=29182848, native_bytes=317615232),
+          "complete fixed fresh-F64 quality menu")
+     need(model.checkpoint() == (before, layout), "all VJPs leave original retained bytes unchanged")
+-    return dict(schema="joint-f64-phase-I-native-quality.v1",
++    return dict(schema="joint-f64-phase-I-native-quality-round-context.v2",
+                 records=records, contexts=contexts, totals=total,
+                 feedback_forward_calls=48, feedback_backward_calls=288,
+                 original_checkpoint_sha256=ORIGINAL_SHA256,
+-                retained_checkpoint_sha256=RETAINED_SHA256,
++                retained_checkpoint_sha256=anchor_sha, round_identity=dict(round_identity),
+                 protected_original_receipts=protected_receipts,
+                 full_theta_shared=True, foundation_encoder_calls=0,
+                 original_theta0_radius_still_required=True, objective_graphs=0,
