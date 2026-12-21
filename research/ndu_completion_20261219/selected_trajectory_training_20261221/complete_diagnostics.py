@@ -7,7 +7,7 @@ The numerical lower value is a deterministic same-model comparison, not a
 statistical confidence bound or a guarantee that improving it improves greedy.
 """
 import torch
-from path_math import (ACTOR, BASE, FEE, ROUTE_COSTS, TEXT, PathFailure, Work,
+from path_math import (ACTOR, BASE, FEE, IMAGE, ROUTE_COSTS, TEXT, PathFailure, Work,
                        context, distribution, features, finite, legal_actions,
                        require, score)
 from selected_paths import draft
