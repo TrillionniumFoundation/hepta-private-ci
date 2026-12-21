@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -12,6 +13,7 @@ from unittest.mock import patch
 from scripts.hepta_ci_candidate import candidate_plan
 
 ROOT = Path(__file__).resolve().parents[2]
+CANDIDATE_SCRIPT = ROOT / "scripts/hepta_ci_candidate.py"
 
 
 class CandidatePlanTests(unittest.TestCase):
@@ -30,6 +32,11 @@ class CandidatePlanTests(unittest.TestCase):
             ROOT / "scripts/hepta_ci_candidate.py",
             self.root / "scripts/hepta_ci_candidate.py",
         )
+        shutil.copyfile(
+            ROOT / "scripts/hepta_ci_exec.py",
+            self.root / "scripts/hepta_ci_exec.py",
+        )
+        (self.root / ".gitignore").write_text("__pycache__/\n*.pyc\n")
         (self.root / "source").write_text("base")
         self.git("add", ".")
         self.git("commit", "-qm", "base")
@@ -45,9 +52,12 @@ class CandidatePlanTests(unittest.TestCase):
 
     def merge(self, *, changed=False, reverse_parents=False):
         if changed:
+            self.git("checkout", "-q", "--detach", self.base)
             (self.root / "base-only").write_text("combined tree")
             self.git("add", ".")
-        tree = self.git("write-tree")
+            self.git("commit", "-qm", "base advanced independently")
+            self.base = self.git("rev-parse", "HEAD")
+        tree = self.git("merge-tree", "--write-tree", self.base, self.source)
         parents = [self.base, self.source]
         if reverse_parents:
             parents.reverse()
@@ -130,6 +140,96 @@ class CandidatePlanTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     candidate_plan(**args)
                 git.assert_not_called()
+
+    def test_source_only_dispatch_allows_absent_base_without_claiming_merge(self):
+        plan = candidate_plan(
+            source=self.source, tested=self.source, lane="source-head", base=""
+        )
+        self.assertIsNone(plan["base_sha"])
+        self.assertTrue(plan["native_execution_required"])
+
+    def test_source_lane_cannot_bind_a_tree_object_as_its_base(self):
+        with self.assertRaisesRegex(ValueError, "not a commit object"):
+            candidate_plan(
+                source=self.source,
+                tested=self.source,
+                lane="source-head",
+                base=self.git("rev-parse", "HEAD^{tree}"),
+            )
+
+    def pair_clone(self):
+        # A sibling checkout keeps the primary source clean.
+        pair = self.root.parent / (self.root.name + "-pair")
+        self.git("clone", "-q", "--no-local", str(self.root), str(pair))
+        self.addCleanup(shutil.rmtree, pair)
+        return pair
+
+    def test_pair_cli_binds_both_actual_checkouts_and_rejects_stale_pair(self):
+        pair = self.pair_clone()
+        command = [
+            sys.executable,
+            str(CANDIDATE_SCRIPT),
+            "--source",
+            self.source,
+            "--tested",
+            self.source,
+            "--base",
+            self.base,
+            "--lane",
+            "source-head",
+            "--pair-repository",
+            str(pair),
+            "--pair-source",
+            self.source,
+            "--pair-tested",
+            self.source,
+            "--pair-base",
+            self.base,
+        ]
+        result = subprocess.run(command, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual(plan.pop("paired_candidate"), plan)
+        self.git("-C", str(pair), "reset", "--hard", self.base)
+        result = subprocess.run(command, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("checked-out commit differs", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_pair_cli_rejects_partial_tuple_without_emitting_plan(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(CANDIDATE_SCRIPT),
+                "--source",
+                self.source,
+                "--tested",
+                self.source,
+                "--lane",
+                "source-head",
+                "--pair-source",
+                self.source,
+            ],
+            text=True,
+            capture_output=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("paired checkout requires", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_modified_tracked_source_is_not_a_clean_candidate(self):
+        (self.root / "source").write_text("ordinary source edit")
+        with self.assertRaisesRegex(ValueError, "checkout is dirty"):
+            candidate_plan(
+                source=self.source, tested=self.source, lane="source-head"
+            )
+
+    def test_untracked_source_is_not_a_clean_candidate(self):
+        (self.root / "new-source").write_text("ordinary new source")
+        with self.assertRaisesRegex(ValueError, "checkout is dirty"):
+            candidate_plan(
+                source=self.source, tested=self.source, lane="source-head"
+            )
 
     def run_artifact_binding(
         self, lane, *, event=None, inputs=None, github_sha=None, checkout=None
