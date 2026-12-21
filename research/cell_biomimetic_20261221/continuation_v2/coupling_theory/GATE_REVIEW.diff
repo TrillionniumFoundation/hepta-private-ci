@@ -1,0 +1,65 @@
+--- pre_review/GATED_MEMORY_ROBUSTNESS_ZH.md
++++ frozen/GATED_MEMORY_ROBUSTNESS_ZH.md
+@@ -130,7 +130,7 @@
+ 更强的逐步反例是
+ 
+ \[
+-F(z)=\rho z+(1-\rho)h/2,\qquad z_0^\pm=h/2\pm h/4.
++F(z)=\rho z+(1-\rho)h/2,\qquad z_0^\pm=h/2\pm h/4,\qquad 0<\rho<1.
+ \]
+ 
+ 状态对的距离趋于 0，但所有有限步仍处在量化边界的两侧。观察时才量化的两个输出可以始终不同。因而浮点距离小、显示值相同、误差小于一个 Q24 单位，都不能代替确切的量化规则、边界位置或真实字节比较。
+@@ -169,6 +169,8 @@
+ ### 3.1 完整混合状态、操作语义与顺序
+ 
+ 比较两个版本在同一有限任务上的执行。状态记为 \((x_t,m_t,d_t)\)：\(x_t\) 是快速数值子网络，\(m_t\) 是持久寄存器的 payload，\(d_t\) 是离散控制状态。后者包括 empty/filled、memory epoch、owner epoch、kernel generation、revision、请求次序、迟滞模式，以及影响操作的任何队列/RNG 状态。两个版本初始的这些离散字段必须有明确的一一对应或严格相同；仅连续 payload 接近不够。
++
++若采用对应关系而非逐字段相等，还要求该关系在共同已接纳操作及元数据更新下保持，并保持合法操作集合和 payload 的解释。初始状态之间任意一个双射本身不提供这些性质。
+ 
+ 本节固定以下因果顺序：
+ 
+@@ -289,7 +291,7 @@
+ \tag{12}
+ \]
+ 
+-其中 \(p_t\) 是预先确定的数值，则
++其中 \(p_t\in[0,1]\) 是预先确定的数值；若给出的概率上界超过 1，先截为 1。于是
+ 
+ \[
+ \Pr(S_{t+1})=\Pr(S_t)-\Pr(\tau=t)
+@@ -319,7 +321,7 @@
+ ### 4.2 有界任务损失的耦合界
+ 
+ 两条执行的**整段任务损失**均在 \([0,B_T]\) 内，且成功认证事件 \(S_T\) 上有
+-\(|\widehat L_T-L_T|\leq\Delta_T\leq B_T\)。这里的 \(\Delta_T\) 还需要单独的任务语义：例如同动作/同结果耦合，或共同动作下损失对状态/输入的 Lipschitz 界。只证明 MEM 操作相同，不能自动证明 ACT 相同或任务正确。ACT 若为离散选择，也需纳入其自身 margin 证书。
++\(|\widehat L_T-L_T|\leq\Delta_T\leq B_T\)。本式的 \(B_T,\Delta_T\) 是确定数值，\(\Delta_T\) 是所有成功路径上的统一上界。这里还需要单独的任务语义：例如同动作/同结果耦合，或共同动作下损失对状态/输入的 Lipschitz 界。只证明 MEM 操作相同，不能自动证明 ACT 相同或任务正确。ACT 若为离散选择，也需纳入其自身 margin 证书。
+ 
+ 按成功/失败事件拆分可得
+ 
+@@ -339,7 +341,14 @@
+ 
+ 在共同操作下，若每步任务损失具有明确界
+ \(|\widehat\ell_t-\ell_t|\leq L_{\ell x}X_t+L_{\ell m}M_t+L_{\ell u}U_t+\eta^\ell_t\)，
+-可令 \(\Delta_T\) 为这些项的和与 \(B_T\) 的较小者。环境反馈若由动作改变，需对环境状态/创新建立相应耦合，或在动作首次不同处停止证书。输入误差界不能在两边已经走向不同环境后继续假定成立。
++这些项的和与 \(B_T\) 的较小者给出逐路径预算 \(\widetilde\Delta_T\)。若 \(X_t,M_t,U_t\) 随随机门控历史变化，该预算通常也是随机量，此时直接使用
++
++\[
++\mathbb E|\widehat L_T-L_T|
++\leq \mathbb E[1_{S_T}\widetilde\Delta_T]+B_T\Pr(\tau<T).
++\]
++
++只有先取得成功路径上确定的统一上界 \(\widetilde\Delta_T\leq\Delta_T\)，才可把它代入式 (14)，不能把随机预算直接移到期望外。环境反馈若由动作改变，需对环境状态/创新建立相应耦合，或在动作首次不同处停止证书。输入误差界不能在两边已经走向不同环境后继续假定成立。
+ 
+ ### 4.3 可测结果与置信声明
+ 
+--- pre_review/check_gate_robustness.py
++++ frozen/check_gate_robustness.py
+@@ -135,7 +135,7 @@
+         require(residual == [h / 4, -h / 4], "two-sided residual difference cannot be omitted")
+         require(plus - minus == rho * (old[0] - old[1]) + h / 2, "residual pair bound tight")
+         trace.append(dict(kind="recurrently-quantized-fixed-points", step=step,
+-                          states=[plus, minus], residual=residual, recall_error=Q(0)))
++                          states=[plus, minus], residual=residual))
+ 
+     # A sign decoder preserves a noiseless finite-time bit, but its required
+     # gain on the shrinking two-point set grows without a uniform bound.
