@@ -64,6 +64,34 @@ impl Drop for TestJournal {
     }
 }
 
+// Cargo supplies the package binary at compile time; nextest and the Bazel
+// workspace launcher supply its absolute path for the current execution.
+fn maintenance_fault_child() -> TestResult<PathBuf> {
+    let path = std::env::var_os("CARGO_BIN_EXE_hepta-infer-maintenance-fault-child")
+        .or_else(|| std::env::var_os("CARGO_BIN_EXE_hepta_infer_maintenance_fault_child"))
+        .map(PathBuf::from)
+        .or_else(|| {
+            option_env!("CARGO_BIN_EXE_hepta-infer-maintenance-fault-child").map(PathBuf::from)
+        })
+        .ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "maintenance fault child is missing from the test binary environment",
+            )
+        })?;
+    if !path.is_absolute() || !path.is_file() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            format!(
+                "maintenance fault child is not an absolute existing file: {}",
+                path.display()
+            ),
+        )
+        .into());
+    }
+    Ok(path)
+}
+
 #[test]
 fn sigkill_at_every_maintenance_boundary_recovers_one_complete_generation() -> TestResult<()> {
     let cases = [
@@ -81,14 +109,12 @@ fn sigkill_at_every_maintenance_boundary_recovers_one_complete_generation() -> T
         seed_released_request(&paths.journal, stage)?;
         let marker = paths.directory.join(format!("{stage}.marker"));
         let mut child = OwnedChild(
-            Command::new(
-                codex_utils_cargo_bin::cargo_bin("hepta-infer-maintenance-fault-child").unwrap(),
-            )
-            .arg(&paths.journal)
-            .arg(&marker)
-            .arg(stage)
-            .spawn()
-            .unwrap(),
+            Command::new(maintenance_fault_child()?)
+                .arg(&paths.journal)
+                .arg(&marker)
+                .arg(stage)
+                .spawn()
+                .unwrap(),
         );
         wait_for_marker(&marker, &mut child)?;
         let status = Command::new("kill")
