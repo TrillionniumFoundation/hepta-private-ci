@@ -1,5 +1,7 @@
 //! Exercise the real signed authority across the added request-owner await.
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 struct BoundaryProvider {

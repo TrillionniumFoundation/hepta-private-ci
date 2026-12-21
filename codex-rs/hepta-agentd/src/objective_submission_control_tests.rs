@@ -10,6 +10,8 @@ use crate::ObjectiveMemorySubmissionV1;
 use crate::ObjectiveMemorySubmitOutcomeV1;
 use codex_hepta_cognitive_store::DurableCognitiveStore;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 async fn attach_fixture(fixture: Fixture) -> CandidateFixture {
@@ -91,8 +93,9 @@ async fn reopen(test: CandidateFixture, profile: ServingProfile) -> CandidateFix
     } = fixture;
     let identity = state.identity().clone();
     drop(state);
+    let cognitive = Arc::try_unwrap(cognitive)
+        .unwrap_or_else(|_| panic!("old CognitiveStore still has a live owner"));
     cognitive.close().await;
-    drop(cognitive);
     let state = Arc::new(
         crate::AgentdState::new_with_intuition_profile(identity, registry.clone(), 16, profile)
             .expect("fresh Agentd owner on the same durable files"),
