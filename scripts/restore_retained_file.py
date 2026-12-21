@@ -53,15 +53,33 @@ class RetainedFile:
 
     def __init__(self, root: Path, pin_path: str):
         self.root = root
-        pin_path = relative_path(pin_path)
+        inventory_input = (
+            pin_path == ".github/scripts/rust_consolidation_inventory.retained.json"
+        )
+        pin_path = (
+            PurePosixPath(pin_path) if inventory_input else relative_path(pin_path)
+        )
         pin = json.loads(regular_bytes(root / pin_path, 65536))
         fields = {"schema", "source_commit", "path", "mode", "oid", "bytes", "sha256"}
         if not isinstance(pin, dict) or set(pin) != fields:
             raise RetainedFileError("incomplete or unknown retained file fields")
         if pin["schema"] != "ordinary-evidence-file-local-git-v1":
             raise RetainedFileError("unsupported retained file schema")
-        self.path = relative_path(pin["path"])
-        if pin_path.name != "retained_file.json" or pin_path.parent != self.path.parent:
+        if inventory_input:
+            if (
+                pin["path"]
+                != ".github/scripts/rust_consolidation_inventory_inputs.json.gz"
+            ):
+                raise RetainedFileError("the inventory pin must name its fixed input")
+            self.path = PurePosixPath(pin["path"])
+        else:
+            self.path = relative_path(pin["path"])
+        expected_name = (
+            "rust_consolidation_inventory.retained.json"
+            if inventory_input
+            else "retained_file.json"
+        )
+        if pin_path.name != expected_name or pin_path.parent != self.path.parent:
             raise RetainedFileError("the retained pin must accompany its original file")
         if pin["mode"] != "100644" or type(pin["bytes"]) is not int or pin["bytes"] < 0:
             raise RetainedFileError("invalid retained file mode or byte length")

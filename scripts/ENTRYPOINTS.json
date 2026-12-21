@@ -953,7 +953,11 @@
         "qualification/native-cell-main-20261130/README.md",
         "qualification/test-observation-byte-relation-20261201-fadf/README.md",
         "scripts/test_restore_retained_file.py",
-        "scripts/restore_retained_tree.py"
+        "scripts/restore_retained_tree.py",
+        "qualification/rust-consolidation/historical-diagnostics/cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb/RESTORE.md",
+        "qualification/circuit_heldout_native_20261204_5362/RESTORE.md",
+        ".github/scripts/INVENTORY_INPUT_STORAGE.md",
+        "scripts/test_restore_retained_inventory.py"
       ],
       "entrypointKinds": ["manual", "indirect"],
       "status": "active"
@@ -1037,13 +1041,40 @@
         "qualification/hcsn_continuation_20261205/RESTORE.md",
         "qualification/hcsn_continuation_20261207/RESTORE.md",
         "qualification/hcsn_implicit_control_20261208/RESTORE.md",
-        "qualification/hcsn_continuous_flow_20261209/RESTORE.md"
+        "qualification/hcsn_continuous_flow_20261209/RESTORE.md",
+        "qualification/wsp_physics_factorial_train64_20261205/RESTORE.md",
+        "qualification/decentralized_learning_20261204_3f50/RESTORE.md",
+        "qualification/wsp_qwen_configuration_reanalysis_20261205/RESTORE.md",
+        "qualification/dense-cell-head-main-20261130/RESTORE.md",
+        "qualification/public-digits-krylov-supplement-20261130/RESTORE.md",
+        "qualification/cell_source_set_withdrawal_20261204_3a1d/RESTORE.md",
+        "qualification/frozen-task-patch-adapter-20261201-fadf/RESTORE.md",
+        "qualification/wsp_safe_q_polytope_20261205/RESTORE.md",
+        "qualification/wsp_fit53_fixed64_reference_20261204/RESTORE.md",
+        "qualification/cell_derivative_eligibility_20261208/RESTORE.md",
+        "qualification/pft-anchored-head-20261210/RESTORE.md",
+        "qualification/hf-trajectory-schema-20261201-fadf/RESTORE.md",
+        "qualification/wsp_joint_q91_blind256_20261205/RESTORE.md",
+        "qualification/wsp_safe_q_blind256_20261205/RESTORE.md",
+        "qualification/cell-edge-flat-evidence-20261201-fadf/RESTORE.md",
+        "qualification/decentralized-learning-audit-20261129/RESTORE.md",
+        "qualification/cell-edge-science-proposal-20261201-fadf/RESTORE.md",
+        "qualification/cell_diag_parameter_boundary_20261208/RESTORE.md",
+        "qualification/rust_consolidation_archive_history_20261211/RESTORE.md",
+        "qualification/cell-visible-input-binding-20261201-fadf/RESTORE.md",
+        "qualification/dense-head-update-owner-20261130/RESTORE.md"
       ],
       "entrypointKinds": ["manual", "indirect"],
       "status": "active"
     },
     {
       "script": "scripts/test_restore_retained_tree.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_inventory.py",
       "callers": [".github/workflows/blob-size-policy.yml"],
       "entrypointKinds": ["CI"],
       "status": "active"
