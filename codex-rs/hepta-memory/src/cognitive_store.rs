@@ -1830,6 +1830,10 @@ fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
 #[path = "cognitive_schema_tests.rs"]
 mod schema_tests;
 
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_bootstrap_tests.rs"]
+mod bootstrap_tests;
+
 #[cfg(test)]
 #[path = "cognitive_migration_atomicity_tests.rs"]
 mod migration_atomicity_tests;

@@ -467,6 +467,11 @@ impl LocalCompactExecutor {
         let mut journal = self.load_journal(&mut transaction).await?;
         let before = journal.entries().len();
         let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;
+        if journal.entries().len() > MAX_JOURNAL_EVENTS {
+            return Err(LocalCompactExecutorError::Invalid(format!(
+                "journal exceeds {MAX_JOURNAL_EVENTS} event append limit"
+            )));
+        }
         for entry in &journal.entries()[before..] {
             self.insert_event(&mut transaction, entry).await?;
         }
