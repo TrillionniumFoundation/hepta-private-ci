@@ -33,3 +33,6 @@ fn host_material_requires_original_digest_and_protected_unaliased_file()
 
 #[path = "smollm_runtime_host_input_tests.rs"]
 mod runtime_inputs;
+
+#[path = "smollm_cell_host_input_tests.rs"]
+mod cell_inputs;
