@@ -1,0 +1,9097 @@
+{
+  "schema": "hepta.ndu.signed-q16-native-bridge.v1",
+  "observed_at_utc": "2026-12-21T03:16:31.541507+00:00",
+  "scope": "Known synthetic menus, finite signed-Q encoding, actual native selector ABI; no neural model execution or performance comparison.",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "image": {
+    "bytes": 13712,
+    "sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206"
+  },
+  "checker": {
+    "bytes": 7988,
+    "sha256": "686aa927f2610568031972df6067fffcfbc38d63e377da3bb562dd67d27f44f2"
+  },
+  "adapter": {
+    "bytes": 3030,
+    "sha256": "45c9c0abe12e45f08dd7d1c5cb69fb6f4660fbcf92c186a9fcbdc710a0a9502f"
+  },
+  "plan": {
+    "bytes": 1231,
+    "sha256": "d2cfadc47a43cedc040f8abea08729cd665eaa34d9e663f731b9461b53ea62d6"
+  },
+  "native_calls": 212,
+  "cases_with_nonzero_quantization": 106,
+  "deliberately_suboptimal_quantized_choices": 16,
+  "maximum_observed_true_regret": "1/262144",
+  "strict_quantum": "1/65536",
+  "rejections": [
+    {
+      "case_id": "nan",
+      "rejected_before_native": true,
+      "message": "Action values must be finite int, float or Fraction"
+    },
+    {
+      "case_id": "infinity",
+      "rejected_before_native": true,
+      "message": "Action values must be finite int, float or Fraction"
+    },
+    {
+      "case_id": "spread-overflow",
+      "rejected_before_native": true,
+      "message": "Feasible value spread exceeds Q16/u32 range; no clipping"
+    },
+    {
+      "case_id": "negative-cost",
+      "rejected_before_native": true,
+      "message": "Every cost must be a known nonnegative u32 bound"
+    },
+    {
+      "case_id": "out-of-mask",
+      "rejected_before_native": true,
+      "message": "Allowed mask must have exactly four usable bits"
+    }
+  ],
+  "passed": true,
+  "rows": [
+    {
+      "case_id": "rational-000",
+      "budget": 3,
+      "allowed": 1,
+      "costs": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "true_values": [
+        "3865/11",
+        "1217/100003",
+        "-4715/7",
+        "2155/11"
+      ],
+      "estimates": [
+        "3865/11",
+        "1217/100003",
+        "-4715/7",
+        "2155/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "3865/11",
+      "packed_words_decimal": [
+        "2",
+        "0",
+        "1",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-001",
+      "budget": 3,
+      "allowed": 4,
+      "costs": [
+        8,
+        7,
+        3,
+        0
+      ],
+      "true_values": [
+        "-237/7",
+        "-1034/100003",
+        "-2476/100003",
+        "-3992/7"
+      ],
+      "estimates": [
+        "-237/7",
+        "-1034/100003",
+        "-2476/100003",
+        "-3992/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-2476/100003",
+      "packed_words_decimal": [
+        "8",
+        "7",
+        "3",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-002",
+      "budget": 0,
+      "allowed": 3,
+      "costs": [
+        6,
+        1,
+        6,
+        3
+      ],
+      "true_values": [
+        "4555/7",
+        "1345/11",
+        "-1783/100003",
+        "1334/11"
+      ],
+      "estimates": [
+        "4555/7",
+        "1345/11",
+        "-1783/100003",
+        "1334/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "1",
+        "6",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-003",
+      "budget": 2,
+      "allowed": 8,
+      "costs": [
+        1,
+        3,
+        0,
+        8
+      ],
+      "true_values": [
+        "1102",
+        "1507",
+        "1249/11",
+        "389/3"
+      ],
+      "estimates": [
+        "1102",
+        "1507",
+        "1249/11",
+        "389/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "1",
+        "3",
+        "0",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-004",
+      "budget": 0,
+      "allowed": 9,
+      "costs": [
+        7,
+        3,
+        4,
+        4
+      ],
+      "true_values": [
+        "3812/3",
+        "205",
+        "-101/100003",
+        "-4634/11"
+      ],
+      "estimates": [
+        "3812/3",
+        "205",
+        "-101/100003",
+        "-4634/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "3",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-005",
+      "budget": 5,
+      "allowed": 14,
+      "costs": [
+        3,
+        4,
+        7,
+        0
+      ],
+      "true_values": [
+        "4363/3",
+        "2272/100003",
+        "2212/100003",
+        "-4894/3"
+      ],
+      "estimates": [
+        "4363/3",
+        "2272/100003",
+        "2212/100003",
+        "-4894/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4894/3",
+      "packed_words_decimal": [
+        "3",
+        "459185905781964804",
+        "7",
+        "0"
+      ],
+      "rounding_errors": [
+        "39989/9830694912",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "489421498/300009",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-006",
+      "budget": 5,
+      "allowed": 7,
+      "costs": [
+        7,
+        5,
+        2,
+        1
+      ],
+      "true_values": [
+        "2298/100003",
+        "2957/11",
+        "1798/7",
+        "2635/11"
+      ],
+      "estimates": [
+        "2298/100003",
+        "2957/11",
+        "1798/7",
+        "2635/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "1798/7",
+      "packed_words_decimal": [
+        "7",
+        "3366730374053893",
+        "2",
+        "1"
+      ],
+      "rounding_errors": [
+        "25/2523136",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "921/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-007",
+      "budget": 1,
+      "allowed": 4,
+      "costs": [
+        6,
+        3,
+        7,
+        4
+      ],
+      "true_values": [
+        "-1765/100003",
+        "4849/11",
+        "-100/11",
+        "-4189/100003"
+      ],
+      "estimates": [
+        "-1765/100003",
+        "4849/11",
+        "-100/11",
+        "-4189/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "3",
+        "7",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-008",
+      "budget": 2,
+      "allowed": 2,
+      "costs": [
+        3,
+        1,
+        8,
+        5
+      ],
+      "true_values": [
+        "-2892/7",
+        "1882/11",
+        "163/11",
+        "-4841/7"
+      ],
+      "estimates": [
+        "-2892/7",
+        "1882/11",
+        "163/11",
+        "-4841/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "1882/11",
+      "packed_words_decimal": [
+        "3",
+        "1",
+        "8",
+        "5"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-009",
+      "budget": 3,
+      "allowed": 0,
+      "costs": [
+        7,
+        2,
+        1,
+        8
+      ],
+      "true_values": [
+        "-662",
+        "2704/3",
+        "3533/3",
+        "-4661/100003"
+      ],
+      "estimates": [
+        "-662",
+        "2704/3",
+        "3533/3",
+        "-4661/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "2",
+        "1",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-010",
+      "budget": 5,
+      "allowed": 9,
+      "costs": [
+        5,
+        8,
+        2,
+        0
+      ],
+      "true_values": [
+        "4265/100003",
+        "3308/100003",
+        "2188/3",
+        "-1223"
+      ],
+      "estimates": [
+        "4265/100003",
+        "3308/100003",
+        "2188/3",
+        "-1223"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1223",
+      "packed_words_decimal": [
+        "344255900950724613",
+        "8",
+        "2",
+        "0"
+      ],
+      "rounding_errors": [
+        "2655/6553796608",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "122307934/100003",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-011",
+      "budget": 2,
+      "allowed": 14,
+      "costs": [
+        8,
+        2,
+        4,
+        7
+      ],
+      "true_values": [
+        "485/7",
+        "3413/7",
+        "-3245/7",
+        "4620/100003"
+      ],
+      "estimates": [
+        "485/7",
+        "3413/7",
+        "-3245/7",
+        "4620/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "3413/7",
+      "packed_words_decimal": [
+        "8",
+        "2",
+        "4",
+        "7"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-012",
+      "budget": 5,
+      "allowed": 12,
+      "costs": [
+        5,
+        1,
+        6,
+        1
+      ],
+      "true_values": [
+        "3879/11",
+        "-2091/100003",
+        "-2538/100003",
+        "808/100003"
+      ],
+      "estimates": [
+        "3879/11",
+        "-2091/100003",
+        "-2538/100003",
+        "808/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "808/100003",
+      "packed_words_decimal": [
+        "5",
+        "1",
+        "6",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-013",
+      "budget": 0,
+      "allowed": 14,
+      "costs": [
+        1,
+        7,
+        6,
+        4
+      ],
+      "true_values": [
+        "-3791/11",
+        "870/100003",
+        "-1686/7",
+        "2360/7"
+      ],
+      "estimates": [
+        "-3791/11",
+        "870/100003",
+        "-1686/7",
+        "2360/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "1",
+        "7",
+        "6",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-014",
+      "budget": 1,
+      "allowed": 8,
+      "costs": [
+        3,
+        6,
+        1,
+        2
+      ],
+      "true_values": [
+        "-1726/7",
+        "2331/11",
+        "3254/7",
+        "3274/11"
+      ],
+      "estimates": [
+        "-1726/7",
+        "2331/11",
+        "3254/7",
+        "3274/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "6",
+        "1",
+        "2"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-015",
+      "budget": 3,
+      "allowed": 5,
+      "costs": [
+        4,
+        8,
+        0,
+        2
+      ],
+      "true_values": [
+        "-2729/7",
+        "-1135/3",
+        "1870/3",
+        "-2770/100003"
+      ],
+      "estimates": [
+        "-2729/7",
+        "-1135/3",
+        "1870/3",
+        "-2770/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "1870/3",
+      "packed_words_decimal": [
+        "4",
+        "8",
+        "0",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-016",
+      "budget": 3,
+      "allowed": 1,
+      "costs": [
+        6,
+        7,
+        8,
+        3
+      ],
+      "true_values": [
+        "2275/11",
+        "-4196/11",
+        "3846/11",
+        "3000/100003"
+      ],
+      "estimates": [
+        "2275/11",
+        "-4196/11",
+        "3846/11",
+        "3000/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "7",
+        "8",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-017",
+      "budget": 3,
+      "allowed": 3,
+      "costs": [
+        8,
+        7,
+        0,
+        2
+      ],
+      "true_values": [
+        "4144/3",
+        "1648",
+        "-4291/100003",
+        "-189"
+      ],
+      "estimates": [
+        "4144/3",
+        "1648",
+        "-4291/100003",
+        "-189"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "7",
+        "0",
+        "2"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-018",
+      "budget": 1,
+      "allowed": 11,
+      "costs": [
+        0,
+        2,
+        5,
+        0
+      ],
+      "true_values": [
+        "1306/7",
+        "-1932/100003",
+        "-2351/3",
+        "3436/7"
+      ],
+      "estimates": [
+        "1306/7",
+        "-1932/100003",
+        "-2351/3",
+        "3436/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "1306/7",
+      "packed_words_decimal": [
+        "0",
+        "2",
+        "5",
+        "85648811887689728"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/114688"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "2130/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-019",
+      "budget": 1,
+      "allowed": 5,
+      "costs": [
+        7,
+        5,
+        6,
+        6
+      ],
+      "true_values": [
+        "-4712/11",
+        "2446/100003",
+        "-661/7",
+        "-72"
+      ],
+      "estimates": [
+        "-4712/11",
+        "2446/100003",
+        "-661/7",
+        "-72"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "5",
+        "6",
+        "6"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-020",
+      "budget": 3,
+      "allowed": 14,
+      "costs": [
+        5,
+        3,
+        2,
+        4
+      ],
+      "true_values": [
+        "3589/3",
+        "-1813/11",
+        "-3962/100003",
+        "-257/11"
+      ],
+      "estimates": [
+        "3589/3",
+        "-1813/11",
+        "-3962/100003",
+        "-257/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1813/11",
+      "packed_words_decimal": [
+        "5",
+        "3",
+        "46381038296891394",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "995761/72091762688"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "181261857/1100033",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-021",
+      "budget": 1,
+      "allowed": 0,
+      "costs": [
+        5,
+        0,
+        4,
+        7
+      ],
+      "true_values": [
+        "1418/7",
+        "-27",
+        "-1278/7",
+        "-1271/100003"
+      ],
+      "estimates": [
+        "1418/7",
+        "-27",
+        "-1278/7",
+        "-1271/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "5",
+        "0",
+        "4",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-022",
+      "budget": 2,
+      "allowed": 14,
+      "costs": [
+        6,
+        8,
+        5,
+        2
+      ],
+      "true_values": [
+        "3029/3",
+        "3119/7",
+        "40/7",
+        "-3833/3"
+      ],
+      "estimates": [
+        "3029/3",
+        "3119/7",
+        "40/7",
+        "-3833/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3833/3",
+      "packed_words_decimal": [
+        "6",
+        "8",
+        "5",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-023",
+      "budget": 3,
+      "allowed": 13,
+      "costs": [
+        1,
+        0,
+        1,
+        6
+      ],
+      "true_values": [
+        "2251/100003",
+        "1606/3",
+        "2014/100003",
+        "3965/100003"
+      ],
+      "estimates": [
+        "2251/100003",
+        "1606/3",
+        "2014/100003",
+        "3965/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "2014/100003",
+      "packed_words_decimal": [
+        "665719930881",
+        "0",
+        "1",
+        "6"
+      ],
+      "rounding_errors": [
+        "31567/6553796608",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "237/100003",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-024",
+      "budget": 4,
+      "allowed": 6,
+      "costs": [
+        7,
+        1,
+        7,
+        5
+      ],
+      "true_values": [
+        "-3605/11",
+        "-373/100003",
+        "2565/7",
+        "-3588/100003"
+      ],
+      "estimates": [
+        "-3605/11",
+        "-373/100003",
+        "2565/7",
+        "-3588/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-373/100003",
+      "packed_words_decimal": [
+        "7",
+        "1",
+        "7",
+        "5"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-025",
+      "budget": 3,
+      "allowed": 9,
+      "costs": [
+        8,
+        0,
+        5,
+        1
+      ],
+      "true_values": [
+        "1072/7",
+        "2312/11",
+        "-251/11",
+        "-1641"
+      ],
+      "estimates": [
+        "1072/7",
+        "2312/11",
+        "-251/11",
+        "-1641"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1641",
+      "packed_words_decimal": [
+        "8",
+        "0",
+        "5",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-026",
+      "budget": 2,
+      "allowed": 12,
+      "costs": [
+        8,
+        4,
+        1,
+        6
+      ],
+      "true_values": [
+        "2014/11",
+        "1987/7",
+        "905",
+        "4792/100003"
+      ],
+      "estimates": [
+        "2014/11",
+        "1987/7",
+        "905",
+        "4792/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "905",
+      "packed_words_decimal": [
+        "8",
+        "4",
+        "1",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-027",
+      "budget": 5,
+      "allowed": 2,
+      "costs": [
+        7,
+        2,
+        4,
+        1
+      ],
+      "true_values": [
+        "-4654/3",
+        "2245/100003",
+        "1114/11",
+        "42"
+      ],
+      "estimates": [
+        "-4654/3",
+        "2245/100003",
+        "1114/11",
+        "42"
+      ],
+      "epsilon": "0",
+      "common_offset": "2245/100003",
+      "packed_words_decimal": [
+        "7",
+        "2",
+        "4",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-028",
+      "budget": 1,
+      "allowed": 0,
+      "costs": [
+        8,
+        8,
+        5,
+        6
+      ],
+      "true_values": [
+        "4387/3",
+        "2300/3",
+        "-4955/11",
+        "4742/11"
+      ],
+      "estimates": [
+        "4387/3",
+        "2300/3",
+        "-4955/11",
+        "4742/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "8",
+        "5",
+        "6"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-029",
+      "budget": 4,
+      "allowed": 8,
+      "costs": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "true_values": [
+        "-1901/7",
+        "-291",
+        "-3473/3",
+        "583/7"
+      ],
+      "estimates": [
+        "-1901/7",
+        "-291",
+        "-3473/3",
+        "583/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "583/7",
+      "packed_words_decimal": [
+        "0",
+        "2",
+        "6",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-030",
+      "budget": 2,
+      "allowed": 5,
+      "costs": [
+        1,
+        7,
+        3,
+        0
+      ],
+      "true_values": [
+        "3490/11",
+        "-424",
+        "-4247/100003",
+        "-118"
+      ],
+      "estimates": [
+        "3490/11",
+        "-424",
+        "-4247/100003",
+        "-118"
+      ],
+      "epsilon": "0",
+      "common_offset": "3490/11",
+      "packed_words_decimal": [
+        "1",
+        "7",
+        "3",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-031",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        6,
+        6,
+        7,
+        1
+      ],
+      "true_values": [
+        "-4634/3",
+        "32/11",
+        "4084/100003",
+        "-3684/7"
+      ],
+      "estimates": [
+        "-4634/3",
+        "32/11",
+        "4084/100003",
+        "-3684/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3684/7",
+      "packed_words_decimal": [
+        "6",
+        "6",
+        "7",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-032",
+      "budget": 4,
+      "allowed": 6,
+      "costs": [
+        4,
+        4,
+        5,
+        6
+      ],
+      "true_values": [
+        "3109/7",
+        "2925/100003",
+        "-1564",
+        "-4858/11"
+      ],
+      "estimates": [
+        "3109/7",
+        "2925/100003",
+        "-1564",
+        "-4858/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "2925/100003",
+      "packed_words_decimal": [
+        "4",
+        "4",
+        "5",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-033",
+      "budget": 5,
+      "allowed": 6,
+      "costs": [
+        6,
+        4,
+        3,
+        3
+      ],
+      "true_values": [
+        "4875/100003",
+        "829/3",
+        "3463/100003",
+        "-1200/7"
+      ],
+      "estimates": [
+        "4875/100003",
+        "829/3",
+        "3463/100003",
+        "-1200/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "3463/100003",
+      "packed_words_decimal": [
+        "6",
+        "77771167556960260",
+        "3",
+        "3"
+      ],
+      "rounding_errors": [
+        "266929/19661389824",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "82892098/300009",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-034",
+      "budget": 1,
+      "allowed": 10,
+      "costs": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "true_values": [
+        "273",
+        "1564/100003",
+        "129",
+        "-2267/7"
+      ],
+      "estimates": [
+        "273",
+        "1564/100003",
+        "129",
+        "-2267/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "1564/100003",
+      "packed_words_decimal": [
+        "0",
+        "1",
+        "1",
+        "3"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-035",
+      "budget": 5,
+      "allowed": 4,
+      "costs": [
+        5,
+        1,
+        6,
+        0
+      ],
+      "true_values": [
+        "2190/7",
+        "3852/7",
+        "92/7",
+        "-3382/11"
+      ],
+      "estimates": [
+        "2190/7",
+        "3852/7",
+        "92/7",
+        "-3382/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "5",
+        "1",
+        "6",
+        "0"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-036",
+      "budget": 4,
+      "allowed": 11,
+      "costs": [
+        2,
+        0,
+        5,
+        3
+      ],
+      "true_values": [
+        "4843/11",
+        "-4204/100003",
+        "4810/3",
+        "-3652/100003"
+      ],
+      "estimates": [
+        "4843/11",
+        "-4204/100003",
+        "4810/3",
+        "-3652/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4204/100003",
+      "packed_words_decimal": [
+        "123937586338070530",
+        "0",
+        "5",
+        "1550483193859"
+      ],
+      "rounding_errors": [
+        "138971/18022940672",
+        "0",
+        "74789/6553796608"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "484354701/1100033",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-037",
+      "budget": 2,
+      "allowed": 5,
+      "costs": [
+        5,
+        0,
+        1,
+        4
+      ],
+      "true_values": [
+        "4568/7",
+        "1425/100003",
+        "62",
+        "-1774/3"
+      ],
+      "estimates": [
+        "4568/7",
+        "1425/100003",
+        "62",
+        "-1774/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "62",
+      "packed_words_decimal": [
+        "5",
+        "0",
+        "1",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-038",
+      "budget": 3,
+      "allowed": 4,
+      "costs": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "true_values": [
+        "580/7",
+        "-4924/11",
+        "-1564/3",
+        "-845"
+      ],
+      "estimates": [
+        "580/7",
+        "-4924/11",
+        "-1564/3",
+        "-845"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "2",
+        "3",
+        "5",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-039",
+      "budget": 0,
+      "allowed": 12,
+      "costs": [
+        1,
+        8,
+        0,
+        0
+      ],
+      "true_values": [
+        "3085/7",
+        "4025/100003",
+        "-3897/100003",
+        "3469/7"
+      ],
+      "estimates": [
+        "3085/7",
+        "4025/100003",
+        "-3897/100003",
+        "3469/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3897/100003",
+      "packed_words_decimal": [
+        "1",
+        "8",
+        "0",
+        "139501925048516608"
+      ],
+      "rounding_errors": [
+        "0",
+        "2913/45876576256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "346937686/700021",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-040",
+      "budget": 5,
+      "allowed": 10,
+      "costs": [
+        0,
+        8,
+        0,
+        2
+      ],
+      "true_values": [
+        "-801",
+        "2747/3",
+        "-2265/7",
+        "606"
+      ],
+      "estimates": [
+        "-801",
+        "2747/3",
+        "-2265/7",
+        "606"
+      ],
+      "epsilon": "0",
+      "common_offset": "606",
+      "packed_words_decimal": [
+        "0",
+        "8",
+        "0",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-041",
+      "budget": 5,
+      "allowed": 7,
+      "costs": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "true_values": [
+        "-87/11",
+        "-4458/7",
+        "-1318/100003",
+        "3961/7"
+      ],
+      "estimates": [
+        "-87/11",
+        "-4458/7",
+        "-1318/100003",
+        "3961/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4458/7",
+      "packed_words_decimal": [
+        "177033135987359744",
+        "1",
+        "179255635534151682",
+        "8"
+      ],
+      "rounding_errors": [
+        "41/5046272",
+        "0",
+        "683023/45876576256"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "8685763/1100033",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-042",
+      "budget": 2,
+      "allowed": 4,
+      "costs": [
+        6,
+        8,
+        3,
+        1
+      ],
+      "true_values": [
+        "-553/11",
+        "-1877/11",
+        "1785/11",
+        "3741/7"
+      ],
+      "estimates": [
+        "-553/11",
+        "-1877/11",
+        "1785/11",
+        "3741/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "8",
+        "3",
+        "1"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-043",
+      "budget": 0,
+      "allowed": 10,
+      "costs": [
+        4,
+        0,
+        1,
+        6
+      ],
+      "true_values": [
+        "401/100003",
+        "-1506/100003",
+        "-1268/7",
+        "465"
+      ],
+      "estimates": [
+        "401/100003",
+        "-1506/100003",
+        "-1268/7",
+        "465"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1506/100003",
+      "packed_words_decimal": [
+        "4",
+        "0",
+        "1",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-044",
+      "budget": 0,
+      "allowed": 3,
+      "costs": [
+        7,
+        2,
+        7,
+        0
+      ],
+      "true_values": [
+        "1258/3",
+        "207/7",
+        "-1014/7",
+        "-90/100003"
+      ],
+      "estimates": [
+        "1258/3",
+        "207/7",
+        "-1014/7",
+        "-90/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "2",
+        "7",
+        "0"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-045",
+      "budget": 2,
+      "allowed": 3,
+      "costs": [
+        7,
+        0,
+        6,
+        7
+      ],
+      "true_values": [
+        "391",
+        "2510/100003",
+        "3988/7",
+        "-571"
+      ],
+      "estimates": [
+        "391",
+        "2510/100003",
+        "3988/7",
+        "-571"
+      ],
+      "epsilon": "0",
+      "common_offset": "2510/100003",
+      "packed_words_decimal": [
+        "7",
+        "0",
+        "6",
+        "7"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-046",
+      "budget": 4,
+      "allowed": 3,
+      "costs": [
+        3,
+        3,
+        4,
+        5
+      ],
+      "true_values": [
+        "4552/3",
+        "189/100003",
+        "1019",
+        "-60"
+      ],
+      "estimates": [
+        "4552/3",
+        "189/100003",
+        "1019",
+        "-60"
+      ],
+      "epsilon": "0",
+      "common_offset": "189/100003",
+      "packed_words_decimal": [
+        "427090830654701571",
+        "3",
+        "4",
+        "5"
+      ],
+      "rounding_errors": [
+        "142207/19661389824",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "455213089/300009",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-047",
+      "budget": 3,
+      "allowed": 8,
+      "costs": [
+        3,
+        0,
+        5,
+        7
+      ],
+      "true_values": [
+        "760/3",
+        "-1241/11",
+        "931/3",
+        "-1655"
+      ],
+      "estimates": [
+        "760/3",
+        "-1241/11",
+        "931/3",
+        "-1655"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "0",
+        "5",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-048",
+      "budget": 5,
+      "allowed": 14,
+      "costs": [
+        2,
+        8,
+        1,
+        8
+      ],
+      "true_values": [
+        "296",
+        "-4001/11",
+        "1177",
+        "944/3"
+      ],
+      "estimates": [
+        "296",
+        "-4001/11",
+        "1177",
+        "944/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "1177",
+      "packed_words_decimal": [
+        "2",
+        "8",
+        "1",
+        "8"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-049",
+      "budget": 3,
+      "allowed": 3,
+      "costs": [
+        8,
+        5,
+        2,
+        6
+      ],
+      "true_values": [
+        "-2291/3",
+        "2807/100003",
+        "-2861/3",
+        "2486/100003"
+      ],
+      "estimates": [
+        "-2291/3",
+        "2807/100003",
+        "-2861/3",
+        "2486/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "5",
+        "2",
+        "6"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-050",
+      "budget": 4,
+      "allowed": 2,
+      "costs": [
+        3,
+        4,
+        7,
+        3
+      ],
+      "true_values": [
+        "3421/100003",
+        "202/100003",
+        "4158/100003",
+        "2771/11"
+      ],
+      "estimates": [
+        "3421/100003",
+        "202/100003",
+        "4158/100003",
+        "2771/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "202/100003",
+      "packed_words_decimal": [
+        "3",
+        "4",
+        "7",
+        "3"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-051",
+      "budget": 4,
+      "allowed": 2,
+      "costs": [
+        2,
+        2,
+        3,
+        4
+      ],
+      "true_values": [
+        "4757/11",
+        "969/7",
+        "2812/7",
+        "2487/11"
+      ],
+      "estimates": [
+        "4757/11",
+        "969/7",
+        "2812/7",
+        "2487/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "969/7",
+      "packed_words_decimal": [
+        "2",
+        "2",
+        "3",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-052",
+      "budget": 2,
+      "allowed": 7,
+      "costs": [
+        8,
+        0,
+        7,
+        6
+      ],
+      "true_values": [
+        "-2492/100003",
+        "3295/3",
+        "-1229/11",
+        "1870/100003"
+      ],
+      "estimates": [
+        "-2492/100003",
+        "3295/3",
+        "-1229/11",
+        "1870/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "3295/3",
+      "packed_words_decimal": [
+        "8",
+        "0",
+        "7",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-053",
+      "budget": 2,
+      "allowed": 1,
+      "costs": [
+        2,
+        1,
+        4,
+        0
+      ],
+      "true_values": [
+        "2109/7",
+        "-4457/11",
+        "-1399",
+        "-2596/100003"
+      ],
+      "estimates": [
+        "2109/7",
+        "-4457/11",
+        "-1399",
+        "-2596/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "2109/7",
+      "packed_words_decimal": [
+        "2",
+        "1",
+        "4",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-054",
+      "budget": 1,
+      "allowed": 9,
+      "costs": [
+        8,
+        1,
+        2,
+        8
+      ],
+      "true_values": [
+        "-4460/7",
+        "3892/3",
+        "-4296/7",
+        "1219/100003"
+      ],
+      "estimates": [
+        "-4460/7",
+        "3892/3",
+        "-4296/7",
+        "1219/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "1",
+        "2",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-055",
+      "budget": 5,
+      "allowed": 3,
+      "costs": [
+        2,
+        4,
+        8,
+        3
+      ],
+      "true_values": [
+        "-3615/11",
+        "2405/11",
+        "2551/3",
+        "1714/3"
+      ],
+      "estimates": [
+        "-3615/11",
+        "2405/11",
+        "2551/3",
+        "1714/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3615/11",
+      "packed_words_decimal": [
+        "2",
+        "154043576211210244",
+        "8",
+        "3"
+      ],
+      "rounding_errors": [
+        "0",
+        "5/720896"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "6020/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-056",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        2,
+        6,
+        5,
+        2
+      ],
+      "true_values": [
+        "-382",
+        "4643/7",
+        "1344",
+        "-315"
+      ],
+      "estimates": [
+        "-382",
+        "4643/7",
+        "1344",
+        "-315"
+      ],
+      "epsilon": "0",
+      "common_offset": "-382",
+      "packed_words_decimal": [
+        "2",
+        "6",
+        "5",
+        "18858823439613954"
+      ],
+      "rounding_errors": [
+        "0",
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "67",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-057",
+      "budget": 5,
+      "allowed": 9,
+      "costs": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "true_values": [
+        "-1921/100003",
+        "-3766/11",
+        "-130/7",
+        "-2842/100003"
+      ],
+      "estimates": [
+        "-1921/100003",
+        "-3766/11",
+        "-130/7",
+        "-2842/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "8",
+        "7",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-058",
+      "budget": 5,
+      "allowed": 6,
+      "costs": [
+        0,
+        4,
+        6,
+        4
+      ],
+      "true_values": [
+        "-419",
+        "905/11",
+        "-1826/100003",
+        "-32/100003"
+      ],
+      "estimates": [
+        "-419",
+        "905/11",
+        "-1826/100003",
+        "-32/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "905/11",
+      "packed_words_decimal": [
+        "0",
+        "4",
+        "6",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-059",
+      "budget": 3,
+      "allowed": 14,
+      "costs": [
+        0,
+        5,
+        2,
+        0
+      ],
+      "true_values": [
+        "-595/3",
+        "2479/11",
+        "1078/100003",
+        "-2945/11"
+      ],
+      "estimates": [
+        "-595/3",
+        "2479/11",
+        "1078/100003",
+        "-2945/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-2945/11",
+      "packed_words_decimal": [
+        "0",
+        "5",
+        "75361562054885378",
+        "0"
+      ],
+      "rounding_errors": [
+        "2575/72091762688",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "294520693/1100033",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-060",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        2,
+        6,
+        3
+      ],
+      "true_values": [
+        "-1160/11",
+        "-118",
+        "822/100003",
+        "892/3"
+      ],
+      "estimates": [
+        "-1160/11",
+        "-118",
+        "822/100003",
+        "892/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-118",
+      "packed_words_decimal": [
+        "3531227621490688",
+        "2",
+        "6",
+        "116905938895503363"
+      ],
+      "rounding_errors": [
+        "5/360448",
+        "0",
+        "1/196608"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "13292/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-061",
+      "budget": 4,
+      "allowed": 12,
+      "costs": [
+        7,
+        0,
+        8,
+        2
+      ],
+      "true_values": [
+        "3491/3",
+        "2281/100003",
+        "480",
+        "-4515/11"
+      ],
+      "estimates": [
+        "3491/3",
+        "2281/100003",
+        "480",
+        "-4515/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4515/11",
+      "packed_words_decimal": [
+        "7",
+        "0",
+        "8",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-062",
+      "budget": 3,
+      "allowed": 4,
+      "costs": [
+        0,
+        3,
+        2,
+        0
+      ],
+      "true_values": [
+        "-779",
+        "-295",
+        "4564/3",
+        "-4347/100003"
+      ],
+      "estimates": [
+        "-779",
+        "-295",
+        "4564/3",
+        "-4347/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "4564/3",
+      "packed_words_decimal": [
+        "0",
+        "3",
+        "2",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-063",
+      "budget": 4,
+      "allowed": 4,
+      "costs": [
+        8,
+        4,
+        6,
+        8
+      ],
+      "true_values": [
+        "-757/3",
+        "1937/7",
+        "974/7",
+        "-4171/7"
+      ],
+      "estimates": [
+        "-757/3",
+        "1937/7",
+        "974/7",
+        "-4171/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "4",
+        "6",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-064",
+      "budget": 1,
+      "allowed": 1,
+      "costs": [
+        4,
+        1,
+        0,
+        8
+      ],
+      "true_values": [
+        "-1211/3",
+        "-1949/3",
+        "3946/11",
+        "-2535/100003"
+      ],
+      "estimates": [
+        "-1211/3",
+        "-1949/3",
+        "3946/11",
+        "-2535/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "4",
+        "1",
+        "0",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-065",
+      "budget": 5,
+      "allowed": 1,
+      "costs": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "true_values": [
+        "-590/100003",
+        "-1545/11",
+        "-3202/3",
+        "-3624/11"
+      ],
+      "estimates": [
+        "-590/100003",
+        "-1545/11",
+        "-3202/3",
+        "-3624/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-590/100003",
+      "packed_words_decimal": [
+        "5",
+        "5",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-066",
+      "budget": 0,
+      "allowed": 11,
+      "costs": [
+        8,
+        0,
+        8,
+        2
+      ],
+      "true_values": [
+        "2509/11",
+        "2739/7",
+        "27",
+        "4723/7"
+      ],
+      "estimates": [
+        "2509/11",
+        "2739/7",
+        "27",
+        "4723/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "2739/7",
+      "packed_words_decimal": [
+        "8",
+        "0",
+        "8",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-067",
+      "budget": 5,
+      "allowed": 7,
+      "costs": [
+        6,
+        7,
+        3,
+        0
+      ],
+      "true_values": [
+        "3263/11",
+        "-624/7",
+        "3351/11",
+        "-2533/11"
+      ],
+      "estimates": [
+        "3263/11",
+        "-624/7",
+        "3351/11",
+        "-2533/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "3351/11",
+      "packed_words_decimal": [
+        "6",
+        "7",
+        "3",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-068",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        6,
+        6,
+        0,
+        5
+      ],
+      "true_values": [
+        "-589/11",
+        "-1702/100003",
+        "4372/11",
+        "4029/7"
+      ],
+      "estimates": [
+        "-589/11",
+        "-1702/100003",
+        "4372/11",
+        "4029/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "4372/11",
+      "packed_words_decimal": [
+        "6",
+        "6",
+        "0",
+        "5"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-069",
+      "budget": 3,
+      "allowed": 3,
+      "costs": [
+        4,
+        6,
+        4,
+        2
+      ],
+      "true_values": [
+        "4118/100003",
+        "4679/11",
+        "1985/100003",
+        "2886/7"
+      ],
+      "estimates": [
+        "4118/100003",
+        "4679/11",
+        "1985/100003",
+        "2886/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "4",
+        "6",
+        "4",
+        "2"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-070",
+      "budget": 4,
+      "allowed": 2,
+      "costs": [
+        6,
+        2,
+        5,
+        7
+      ],
+      "true_values": [
+        "-559/11",
+        "3433/3",
+        "-4215/11",
+        "-1955/100003"
+      ],
+      "estimates": [
+        "-559/11",
+        "3433/3",
+        "-4215/11",
+        "-1955/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "3433/3",
+      "packed_words_decimal": [
+        "6",
+        "2",
+        "5",
+        "7"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-071",
+      "budget": 0,
+      "allowed": 1,
+      "costs": [
+        7,
+        0,
+        1,
+        0
+      ],
+      "true_values": [
+        "754/3",
+        "1403/100003",
+        "4005/100003",
+        "2539/11"
+      ],
+      "estimates": [
+        "754/3",
+        "1403/100003",
+        "4005/100003",
+        "2539/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "0",
+        "1",
+        "0"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-072",
+      "budget": 5,
+      "allowed": 6,
+      "costs": [
+        3,
+        0,
+        8,
+        0
+      ],
+      "true_values": [
+        "3596/3",
+        "-891/100003",
+        "909/7",
+        "-1440/11"
+      ],
+      "estimates": [
+        "3596/3",
+        "-891/100003",
+        "909/7",
+        "-1440/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-891/100003",
+      "packed_words_decimal": [
+        "3",
+        "0",
+        "8",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-073",
+      "budget": 5,
+      "allowed": 15,
+      "costs": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "true_values": [
+        "-1040/3",
+        "3047/3",
+        "3354/7",
+        "-3693/100003"
+      ],
+      "estimates": [
+        "-1040/3",
+        "3047/3",
+        "3354/7",
+        "-3693/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1040/3",
+      "packed_words_decimal": [
+        "4",
+        "383462741840494593",
+        "232444712391278593",
+        "97567595242192898"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/196608",
+        "5/344064",
+        "74221/9830694912"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "11267/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-074",
+      "budget": 1,
+      "allowed": 6,
+      "costs": [
+        3,
+        4,
+        2,
+        3
+      ],
+      "true_values": [
+        "337/7",
+        "4786/11",
+        "3083/3",
+        "-2425/7"
+      ],
+      "estimates": [
+        "337/7",
+        "4786/11",
+        "3083/3",
+        "-2425/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "4",
+        "2",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-075",
+      "budget": 5,
+      "allowed": 15,
+      "costs": [
+        1,
+        0,
+        0,
+        7
+      ],
+      "true_values": [
+        "-745/100003",
+        "-754/100003",
+        "4229/3",
+        "-3655/100003"
+      ],
+      "estimates": [
+        "-745/100003",
+        "-754/100003",
+        "4229/3",
+        "-3655/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-754/100003",
+      "packed_words_decimal": [
+        "21474836481",
+        "0",
+        "396788011020320768",
+        "7"
+      ],
+      "rounding_errors": [
+        "89809/6553796608",
+        "0",
+        "29749/2457673728"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "422914922/300009",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-076",
+      "budget": 5,
+      "allowed": 9,
+      "costs": [
+        1,
+        6,
+        7,
+        2
+      ],
+      "true_values": [
+        "-1076/3",
+        "356/7",
+        "-173/3",
+        "2357/7"
+      ],
+      "estimates": [
+        "-1076/3",
+        "356/7",
+        "-173/3",
+        "2357/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1076/3",
+      "packed_words_decimal": [
+        "1",
+        "6",
+        "7",
+        "195732336967417858"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/688128"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "14603/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-077",
+      "budget": 0,
+      "allowed": 11,
+      "costs": [
+        8,
+        1,
+        7,
+        8
+      ],
+      "true_values": [
+        "-3603/100003",
+        "-531",
+        "2210/7",
+        "-4671/100003"
+      ],
+      "estimates": [
+        "-3603/100003",
+        "-531",
+        "2210/7",
+        "-4671/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "1",
+        "7",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-078",
+      "budget": 5,
+      "allowed": 14,
+      "costs": [
+        7,
+        4,
+        7,
+        0
+      ],
+      "true_values": [
+        "2269/3",
+        "-4804/3",
+        "-4612/100003",
+        "-1873/7"
+      ],
+      "estimates": [
+        "2269/3",
+        "-4804/3",
+        "-4612/100003",
+        "-1873/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4804/3",
+      "packed_words_decimal": [
+        "7",
+        "4",
+        "7",
+        "375420600262328320"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/344064"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "28009/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-079",
+      "budget": 1,
+      "allowed": 9,
+      "costs": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "true_values": [
+        "-2819/3",
+        "-3821/3",
+        "-634",
+        "-3408/100003"
+      ],
+      "estimates": [
+        "-2819/3",
+        "-3821/3",
+        "-634",
+        "-3408/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "4",
+        "6",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-080",
+      "budget": 0,
+      "allowed": 8,
+      "costs": [
+        1,
+        7,
+        1,
+        8
+      ],
+      "true_values": [
+        "-1210",
+        "3061/7",
+        "2850/7",
+        "1379/100003"
+      ],
+      "estimates": [
+        "-1210",
+        "3061/7",
+        "2850/7",
+        "1379/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "1",
+        "7",
+        "1",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-081",
+      "budget": 5,
+      "allowed": 11,
+      "costs": [
+        2,
+        8,
+        2,
+        0
+      ],
+      "true_values": [
+        "4094/3",
+        "-2916/11",
+        "-625",
+        "-466/3"
+      ],
+      "estimates": [
+        "4094/3",
+        "-2916/11",
+        "-625",
+        "-466/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-466/3",
+      "packed_words_decimal": [
+        "427841964600197122",
+        "8",
+        "2",
+        "0"
+      ],
+      "rounding_errors": [
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1520",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-082",
+      "budget": 3,
+      "allowed": 4,
+      "costs": [
+        2,
+        5,
+        5,
+        3
+      ],
+      "true_values": [
+        "2751/100003",
+        "2683/7",
+        "3131/100003",
+        "3361/3"
+      ],
+      "estimates": [
+        "2751/100003",
+        "2683/7",
+        "3131/100003",
+        "3361/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "2",
+        "5",
+        "5",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-083",
+      "budget": 5,
+      "allowed": 8,
+      "costs": [
+        1,
+        5,
+        5,
+        3
+      ],
+      "true_values": [
+        "3986/11",
+        "521/100003",
+        "-799/3",
+        "-2147/3"
+      ],
+      "estimates": [
+        "3986/11",
+        "521/100003",
+        "-799/3",
+        "-2147/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-2147/3",
+      "packed_words_decimal": [
+        "1",
+        "5",
+        "5",
+        "3"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-084",
+      "budget": 2,
+      "allowed": 14,
+      "costs": [
+        7,
+        2,
+        6,
+        3
+      ],
+      "true_values": [
+        "-718/100003",
+        "-1336",
+        "406",
+        "4383/100003"
+      ],
+      "estimates": [
+        "-718/100003",
+        "-1336",
+        "406",
+        "4383/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1336",
+      "packed_words_decimal": [
+        "7",
+        "2",
+        "6",
+        "3"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-085",
+      "budget": 4,
+      "allowed": 9,
+      "costs": [
+        4,
+        5,
+        3,
+        5
+      ],
+      "true_values": [
+        "4729/11",
+        "-340/7",
+        "331/100003",
+        "-1157/100003"
+      ],
+      "estimates": [
+        "4729/11",
+        "-340/7",
+        "331/100003",
+        "-1157/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "4729/11",
+      "packed_words_decimal": [
+        "4",
+        "5",
+        "3",
+        "5"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-086",
+      "budget": 0,
+      "allowed": 1,
+      "costs": [
+        8,
+        8,
+        5,
+        1
+      ],
+      "true_values": [
+        "-437/100003",
+        "-2126/100003",
+        "-1597",
+        "1412"
+      ],
+      "estimates": [
+        "-437/100003",
+        "-2126/100003",
+        "-1597",
+        "1412"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "8",
+        "5",
+        "1"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-087",
+      "budget": 2,
+      "allowed": 5,
+      "costs": [
+        6,
+        6,
+        6,
+        7
+      ],
+      "true_values": [
+        "-2131/100003",
+        "-213",
+        "-632/3",
+        "-113/11"
+      ],
+      "estimates": [
+        "-2131/100003",
+        "-213",
+        "-632/3",
+        "-113/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "6",
+        "6",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-088",
+      "budget": 2,
+      "allowed": 14,
+      "costs": [
+        6,
+        7,
+        3,
+        8
+      ],
+      "true_values": [
+        "2164/11",
+        "3004/100003",
+        "-2618/100003",
+        "-3333/7"
+      ],
+      "estimates": [
+        "2164/11",
+        "3004/100003",
+        "-2618/100003",
+        "-3333/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "7",
+        "3",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-089",
+      "budget": 1,
+      "allowed": 1,
+      "costs": [
+        7,
+        6,
+        7,
+        8
+      ],
+      "true_values": [
+        "-962/11",
+        "-4946/3",
+        "307",
+        "73"
+      ],
+      "estimates": [
+        "-962/11",
+        "-4946/3",
+        "307",
+        "73"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "6",
+        "7",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-090",
+      "budget": 5,
+      "allowed": 7,
+      "costs": [
+        8,
+        1,
+        6,
+        8
+      ],
+      "true_values": [
+        "-3331/11",
+        "-3427/7",
+        "956",
+        "-2035/3"
+      ],
+      "estimates": [
+        "-3331/11",
+        "-3427/7",
+        "956",
+        "-2035/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3427/7",
+      "packed_words_decimal": [
+        "8",
+        "1",
+        "6",
+        "8"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-091",
+      "budget": 5,
+      "allowed": 3,
+      "costs": [
+        3,
+        3,
+        0,
+        4
+      ],
+      "true_values": [
+        "-890",
+        "1286/100003",
+        "1962/7",
+        "3262/100003"
+      ],
+      "estimates": [
+        "-890",
+        "1286/100003",
+        "1962/7",
+        "3262/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-890",
+      "packed_words_decimal": [
+        "3",
+        "250516345634947075",
+        "0",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "38385/3276898304"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "89003956/100003",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-092",
+      "budget": 0,
+      "allowed": 11,
+      "costs": [
+        7,
+        6,
+        3,
+        1
+      ],
+      "true_values": [
+        "-546",
+        "4991/11",
+        "1090/100003",
+        "2708/100003"
+      ],
+      "estimates": [
+        "-546",
+        "4991/11",
+        "1090/100003",
+        "2708/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "6",
+        "3",
+        "1"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-093",
+      "budget": 4,
+      "allowed": 15,
+      "costs": [
+        8,
+        5,
+        7,
+        4
+      ],
+      "true_values": [
+        "4638/7",
+        "2144/11",
+        "-80/3",
+        "-1835/100003"
+      ],
+      "estimates": [
+        "4638/7",
+        "2144/11",
+        "-80/3",
+        "-1835/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1835/100003",
+      "packed_words_decimal": [
+        "8",
+        "5",
+        "7",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-094",
+      "budget": 0,
+      "allowed": 3,
+      "costs": [
+        5,
+        7,
+        7,
+        4
+      ],
+      "true_values": [
+        "2590/100003",
+        "-2746/11",
+        "-347",
+        "1888/100003"
+      ],
+      "estimates": [
+        "2590/100003",
+        "-2746/11",
+        "-347",
+        "1888/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "5",
+        "7",
+        "7",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-095",
+      "budget": 3,
+      "allowed": 1,
+      "costs": [
+        2,
+        0,
+        4,
+        6
+      ],
+      "true_values": [
+        "1108/100003",
+        "-3426/11",
+        "-971",
+        "-4329/100003"
+      ],
+      "estimates": [
+        "1108/100003",
+        "-3426/11",
+        "-971",
+        "-4329/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "1108/100003",
+      "packed_words_decimal": [
+        "2",
+        "0",
+        "4",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-096",
+      "budget": 4,
+      "allowed": 15,
+      "costs": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "true_values": [
+        "1560",
+        "1231",
+        "-2547/100003",
+        "-3509/7"
+      ],
+      "estimates": [
+        "1560",
+        "1231",
+        "-2547/100003",
+        "-3509/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3509/7",
+      "packed_words_decimal": [
+        "6",
+        "487595078630506499",
+        "141092213999271938",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/114688",
+        "293717/45876576256",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "123106240/100003",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-097",
+      "budget": 1,
+      "allowed": 15,
+      "costs": [
+        3,
+        5,
+        4,
+        7
+      ],
+      "true_values": [
+        "-443/11",
+        "1542",
+        "4314/100003",
+        "458/100003"
+      ],
+      "estimates": [
+        "-443/11",
+        "1542",
+        "4314/100003",
+        "458/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "5",
+        "4",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-098",
+      "budget": 4,
+      "allowed": 8,
+      "costs": [
+        0,
+        6,
+        7,
+        1
+      ],
+      "true_values": [
+        "3934/100003",
+        "-4201/3",
+        "-2228/7",
+        "-4105/11"
+      ],
+      "estimates": [
+        "3934/100003",
+        "-4201/3",
+        "-2228/7",
+        "-4105/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4105/11",
+      "packed_words_decimal": [
+        "0",
+        "6",
+        "7",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-099",
+      "budget": 4,
+      "allowed": 0,
+      "costs": [
+        4,
+        8,
+        2,
+        4
+      ],
+      "true_values": [
+        "-1801/7",
+        "-378",
+        "-3467/100003",
+        "-4418/3"
+      ],
+      "estimates": [
+        "-1801/7",
+        "-378",
+        "-3467/100003",
+        "-4418/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "4",
+        "8",
+        "2",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-100",
+      "budget": 3,
+      "allowed": 11,
+      "costs": [
+        3,
+        0,
+        3,
+        6
+      ],
+      "true_values": [
+        "614",
+        "-1030/7",
+        "-1988/3",
+        "-3750/11"
+      ],
+      "estimates": [
+        "614",
+        "-1030/7",
+        "-1988/3",
+        "-3750/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1030/7",
+      "packed_words_decimal": [
+        "214242666760634371",
+        "0",
+        "3",
+        "6"
+      ],
+      "rounding_errors": [
+        "1/229376",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "5328/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-101",
+      "budget": 0,
+      "allowed": 7,
+      "costs": [
+        7,
+        5,
+        7,
+        0
+      ],
+      "true_values": [
+        "-377",
+        "-3408/11",
+        "1238/11",
+        "-637/3"
+      ],
+      "estimates": [
+        "-377",
+        "-3408/11",
+        "1238/11",
+        "-637/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "5",
+        "7",
+        "0"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-102",
+      "budget": 1,
+      "allowed": 8,
+      "costs": [
+        8,
+        6,
+        8,
+        5
+      ],
+      "true_values": [
+        "116/3",
+        "1035/7",
+        "-1093/3",
+        "-218/7"
+      ],
+      "estimates": [
+        "116/3",
+        "1035/7",
+        "-1093/3",
+        "-218/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "6",
+        "8",
+        "5"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-103",
+      "budget": 5,
+      "allowed": 14,
+      "costs": [
+        0,
+        8,
+        5,
+        2
+      ],
+      "true_values": [
+        "1730/7",
+        "-54/100003",
+        "-1527/7",
+        "-3633/100003"
+      ],
+      "estimates": [
+        "1730/7",
+        "-54/100003",
+        "-1527/7",
+        "-3633/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1527/7",
+      "packed_words_decimal": [
+        "0",
+        "8",
+        "5",
+        "61391528089616386"
+      ],
+      "rounding_errors": [
+        "0",
+        "303991/45876576256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "152679150/700021",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-104",
+      "budget": 2,
+      "allowed": 10,
+      "costs": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "true_values": [
+        "441",
+        "4539/11",
+        "4662/11",
+        "-2127/7"
+      ],
+      "estimates": [
+        "441",
+        "4539/11",
+        "4662/11",
+        "-2127/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "4",
+        "3",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-105",
+      "budget": 4,
+      "allowed": 11,
+      "costs": [
+        7,
+        0,
+        6,
+        4
+      ],
+      "true_values": [
+        "822/100003",
+        "1278/7",
+        "-4566/7",
+        "2169/100003"
+      ],
+      "estimates": [
+        "822/100003",
+        "1278/7",
+        "-4566/7",
+        "2169/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "2169/100003",
+      "packed_words_decimal": [
+        "7",
+        "51383180548112384",
+        "6",
+        "4"
+      ],
+      "rounding_errors": [
+        "496777/45876576256",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "127788651/700021",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-106",
+      "budget": 5,
+      "allowed": 0,
+      "costs": [
+        1,
+        4,
+        6,
+        3
+      ],
+      "true_values": [
+        "4653/100003",
+        "-155",
+        "-4574/11",
+        "1569"
+      ],
+      "estimates": [
+        "4653/100003",
+        "-155",
+        "-4574/11",
+        "1569"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "1",
+        "4",
+        "6",
+        "3"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-107",
+      "budget": 0,
+      "allowed": 14,
+      "costs": [
+        4,
+        2,
+        5,
+        7
+      ],
+      "true_values": [
+        "-197/11",
+        "-1549/11",
+        "-1640/11",
+        "-784/11"
+      ],
+      "estimates": [
+        "-197/11",
+        "-1549/11",
+        "-1640/11",
+        "-784/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "4",
+        "2",
+        "5",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-108",
+      "budget": 1,
+      "allowed": 15,
+      "costs": [
+        0,
+        5,
+        2,
+        8
+      ],
+      "true_values": [
+        "898/100003",
+        "-1264",
+        "-1802/7",
+        "-4972/7"
+      ],
+      "estimates": [
+        "898/100003",
+        "-1264",
+        "-1802/7",
+        "-4972/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "898/100003",
+      "packed_words_decimal": [
+        "0",
+        "5",
+        "2",
+        "8"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-109",
+      "budget": 0,
+      "allowed": 8,
+      "costs": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "true_values": [
+        "-3741/11",
+        "4809/11",
+        "-137",
+        "481/11"
+      ],
+      "estimates": [
+        "-3741/11",
+        "4809/11",
+        "-137",
+        "481/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "2",
+        "0",
+        "0",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-110",
+      "budget": 0,
+      "allowed": 4,
+      "costs": [
+        8,
+        3,
+        2,
+        6
+      ],
+      "true_values": [
+        "-3468/7",
+        "17",
+        "1634/3",
+        "-1940/100003"
+      ],
+      "estimates": [
+        "-3468/7",
+        "17",
+        "1634/3",
+        "-1940/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "3",
+        "2",
+        "6"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-111",
+      "budget": 4,
+      "allowed": 3,
+      "costs": [
+        8,
+        0,
+        1,
+        2
+      ],
+      "true_values": [
+        "4218/11",
+        "-3155/7",
+        "-3737/7",
+        "-1139/100003"
+      ],
+      "estimates": [
+        "4218/11",
+        "-3155/7",
+        "-3737/7",
+        "-1139/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3155/7",
+      "packed_words_decimal": [
+        "8",
+        "0",
+        "1",
+        "2"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-112",
+      "budget": 4,
+      "allowed": 3,
+      "costs": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "true_values": [
+        "-4425/11",
+        "243",
+        "-4813/11",
+        "-516/7"
+      ],
+      "estimates": [
+        "-4425/11",
+        "243",
+        "-4813/11",
+        "-516/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4425/11",
+      "packed_words_decimal": [
+        "4",
+        "8",
+        "4",
+        "1"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-113",
+      "budget": 0,
+      "allowed": 15,
+      "costs": [
+        3,
+        0,
+        5,
+        3
+      ],
+      "true_values": [
+        "-2255/100003",
+        "-2323/100003",
+        "-4355/100003",
+        "2590/100003"
+      ],
+      "estimates": [
+        "-2255/100003",
+        "-2323/100003",
+        "-4355/100003",
+        "2590/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-2323/100003",
+      "packed_words_decimal": [
+        "3",
+        "0",
+        "5",
+        "3"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-114",
+      "budget": 0,
+      "allowed": 10,
+      "costs": [
+        5,
+        1,
+        1,
+        7
+      ],
+      "true_values": [
+        "1804/100003",
+        "-1264/3",
+        "-3762/100003",
+        "-3154/3"
+      ],
+      "estimates": [
+        "1804/100003",
+        "-1264/3",
+        "-3762/100003",
+        "-3154/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "5",
+        "1",
+        "1",
+        "7"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-115",
+      "budget": 4,
+      "allowed": 5,
+      "costs": [
+        7,
+        3,
+        2,
+        4
+      ],
+      "true_values": [
+        "4943/7",
+        "-1004",
+        "-1604/11",
+        "-401/3"
+      ],
+      "estimates": [
+        "4943/7",
+        "-1004",
+        "-1604/11",
+        "-401/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1604/11",
+      "packed_words_decimal": [
+        "7",
+        "3",
+        "2",
+        "4"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-116",
+      "budget": 1,
+      "allowed": 5,
+      "costs": [
+        6,
+        1,
+        2,
+        4
+      ],
+      "true_values": [
+        "-3682/100003",
+        "-1807/100003",
+        "3120/11",
+        "-2670/11"
+      ],
+      "estimates": [
+        "-3682/100003",
+        "-1807/100003",
+        "3120/11",
+        "-2670/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "6",
+        "1",
+        "2",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-117",
+      "budget": 1,
+      "allowed": 0,
+      "costs": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "true_values": [
+        "-2602/100003",
+        "1027/11",
+        "13",
+        "861"
+      ],
+      "estimates": [
+        "-2602/100003",
+        "1027/11",
+        "13",
+        "861"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "2",
+        "3",
+        "6",
+        "8"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-118",
+      "budget": 0,
+      "allowed": 12,
+      "costs": [
+        2,
+        7,
+        4,
+        2
+      ],
+      "true_values": [
+        "-772",
+        "-3278/100003",
+        "-2243/7",
+        "4525/100003"
+      ],
+      "estimates": [
+        "-772",
+        "-3278/100003",
+        "-2243/7",
+        "4525/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "2",
+        "7",
+        "4",
+        "2"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-119",
+      "budget": 3,
+      "allowed": 5,
+      "costs": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "true_values": [
+        "-1800/7",
+        "883",
+        "1121/100003",
+        "3410/100003"
+      ],
+      "estimates": [
+        "-1800/7",
+        "883",
+        "1121/100003",
+        "3410/100003"
+      ],
+      "epsilon": "0",
+      "common_offset": "-1800/7",
+      "packed_words_decimal": [
+        "1",
+        "0",
+        "72382431004459010",
+        "1"
+      ],
+      "rounding_errors": [
+        "0",
+        "40349/2867286016"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "180013247/700021",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-120",
+      "budget": 5,
+      "allowed": 0,
+      "costs": [
+        3,
+        3,
+        0,
+        5
+      ],
+      "true_values": [
+        "2659/11",
+        "-1365/11",
+        "2225/3",
+        "3922/3"
+      ],
+      "estimates": [
+        "2659/11",
+        "-1365/11",
+        "2225/3",
+        "3922/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "3",
+        "0",
+        "5"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-121",
+      "budget": 2,
+      "allowed": 5,
+      "costs": [
+        3,
+        8,
+        4,
+        4
+      ],
+      "true_values": [
+        "2519/7",
+        "-3706/100003",
+        "2505/100003",
+        "-589/3"
+      ],
+      "estimates": [
+        "2519/7",
+        "-3706/100003",
+        "2505/100003",
+        "-589/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "3",
+        "8",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-122",
+      "budget": 5,
+      "allowed": 14,
+      "costs": [
+        8,
+        8,
+        4,
+        0
+      ],
+      "true_values": [
+        "-4068/7",
+        "4782/100003",
+        "584",
+        "3233/7"
+      ],
+      "estimates": [
+        "-4068/7",
+        "4782/100003",
+        "584",
+        "3233/7"
+      ],
+      "epsilon": "0",
+      "common_offset": "3233/7",
+      "packed_words_decimal": [
+        "8",
+        "8",
+        "34380156642525188",
+        "0"
+      ],
+      "rounding_errors": [
+        "1/229376",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "855/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-123",
+      "budget": 4,
+      "allowed": 13,
+      "costs": [
+        3,
+        8,
+        3,
+        3
+      ],
+      "true_values": [
+        "1604/7",
+        "-4610/11",
+        "2770/11",
+        "903"
+      ],
+      "estimates": [
+        "1604/7",
+        "-4610/11",
+        "2770/11",
+        "903"
+      ],
+      "epsilon": "0",
+      "common_offset": "1604/7",
+      "packed_words_decimal": [
+        "3",
+        "8",
+        "6382536150220803",
+        "189673920524189699"
+      ],
+      "rounding_errors": [
+        "0",
+        "3/2523136",
+        "5/458752"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "7163/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-124",
+      "budget": 2,
+      "allowed": 13,
+      "costs": [
+        5,
+        0,
+        4,
+        0
+      ],
+      "true_values": [
+        "-499/7",
+        "1229/3",
+        "-2852/3",
+        "1087/11"
+      ],
+      "estimates": [
+        "-499/7",
+        "1229/3",
+        "-2852/3",
+        "1087/11"
+      ],
+      "epsilon": "0",
+      "common_offset": "1087/11",
+      "packed_words_decimal": [
+        "5",
+        "0",
+        "4",
+        "0"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-125",
+      "budget": 0,
+      "allowed": 1,
+      "costs": [
+        8,
+        8,
+        4,
+        0
+      ],
+      "true_values": [
+        "-4451/100003",
+        "3483/11",
+        "2194/11",
+        "4433/3"
+      ],
+      "estimates": [
+        "-4451/100003",
+        "3483/11",
+        "2194/11",
+        "4433/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "8",
+        "8",
+        "4",
+        "0"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "rational-126",
+      "budget": 3,
+      "allowed": 6,
+      "costs": [
+        3,
+        0,
+        5,
+        6
+      ],
+      "true_values": [
+        "-1022/3",
+        "-2339/7",
+        "-3625/3",
+        "-213"
+      ],
+      "estimates": [
+        "-1022/3",
+        "-2339/7",
+        "-3625/3",
+        "-213"
+      ],
+      "epsilon": "0",
+      "common_offset": "-2339/7",
+      "packed_words_decimal": [
+        "3",
+        "0",
+        "5",
+        "6"
+      ],
+      "rounding_errors": [
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "rational-127",
+      "budget": 3,
+      "allowed": 1,
+      "costs": [
+        7,
+        5,
+        4,
+        6
+      ],
+      "true_values": [
+        "2221/7",
+        "-2119/100003",
+        "-3927/100003",
+        "4993/3"
+      ],
+      "estimates": [
+        "2221/7",
+        "-2119/100003",
+        "-3927/100003",
+        "4993/3"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-00",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-8388607/262144",
+        "-4194303/131072",
+        "-33",
+        "-34"
+      ],
+      "estimates": [
+        "-8388607/262144",
+        "-4194303/131072",
+        "-33",
+        "-34"
+      ],
+      "epsilon": "0",
+      "common_offset": "-34",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-01",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-8126463/262144",
+        "-4063231/131072",
+        "-32",
+        "-33"
+      ],
+      "estimates": [
+        "-8126463/262144",
+        "-4063231/131072",
+        "-32",
+        "-33"
+      ],
+      "epsilon": "0",
+      "common_offset": "-33",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-02",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-7864319/262144",
+        "-3932159/131072",
+        "-31",
+        "-32"
+      ],
+      "estimates": [
+        "-7864319/262144",
+        "-3932159/131072",
+        "-31",
+        "-32"
+      ],
+      "epsilon": "0",
+      "common_offset": "-32",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-03",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-7602175/262144",
+        "-3801087/131072",
+        "-30",
+        "-31"
+      ],
+      "estimates": [
+        "-7602175/262144",
+        "-3801087/131072",
+        "-30",
+        "-31"
+      ],
+      "epsilon": "0",
+      "common_offset": "-31",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-04",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-7340031/262144",
+        "-3670015/131072",
+        "-29",
+        "-30"
+      ],
+      "estimates": [
+        "-7340031/262144",
+        "-3670015/131072",
+        "-29",
+        "-30"
+      ],
+      "epsilon": "0",
+      "common_offset": "-30",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-05",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-7077887/262144",
+        "-3538943/131072",
+        "-28",
+        "-29"
+      ],
+      "estimates": [
+        "-7077887/262144",
+        "-3538943/131072",
+        "-28",
+        "-29"
+      ],
+      "epsilon": "0",
+      "common_offset": "-29",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-06",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-6815743/262144",
+        "-3407871/131072",
+        "-27",
+        "-28"
+      ],
+      "estimates": [
+        "-6815743/262144",
+        "-3407871/131072",
+        "-27",
+        "-28"
+      ],
+      "epsilon": "0",
+      "common_offset": "-28",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-07",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-6553599/262144",
+        "-3276799/131072",
+        "-26",
+        "-27"
+      ],
+      "estimates": [
+        "-6553599/262144",
+        "-3276799/131072",
+        "-26",
+        "-27"
+      ],
+      "epsilon": "0",
+      "common_offset": "-27",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-08",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-6291455/262144",
+        "-3145727/131072",
+        "-25",
+        "-26"
+      ],
+      "estimates": [
+        "-6291455/262144",
+        "-3145727/131072",
+        "-25",
+        "-26"
+      ],
+      "epsilon": "0",
+      "common_offset": "-26",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-09",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-6029311/262144",
+        "-3014655/131072",
+        "-24",
+        "-25"
+      ],
+      "estimates": [
+        "-6029311/262144",
+        "-3014655/131072",
+        "-24",
+        "-25"
+      ],
+      "epsilon": "0",
+      "common_offset": "-25",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-10",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-5767167/262144",
+        "-2883583/131072",
+        "-23",
+        "-24"
+      ],
+      "estimates": [
+        "-5767167/262144",
+        "-2883583/131072",
+        "-23",
+        "-24"
+      ],
+      "epsilon": "0",
+      "common_offset": "-24",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-11",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-5505023/262144",
+        "-2752511/131072",
+        "-22",
+        "-23"
+      ],
+      "estimates": [
+        "-5505023/262144",
+        "-2752511/131072",
+        "-22",
+        "-23"
+      ],
+      "epsilon": "0",
+      "common_offset": "-23",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-12",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-5242879/262144",
+        "-2621439/131072",
+        "-21",
+        "-22"
+      ],
+      "estimates": [
+        "-5242879/262144",
+        "-2621439/131072",
+        "-21",
+        "-22"
+      ],
+      "epsilon": "0",
+      "common_offset": "-22",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-13",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-4980735/262144",
+        "-2490367/131072",
+        "-20",
+        "-21"
+      ],
+      "estimates": [
+        "-4980735/262144",
+        "-2490367/131072",
+        "-20",
+        "-21"
+      ],
+      "epsilon": "0",
+      "common_offset": "-21",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-14",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-4718591/262144",
+        "-2359295/131072",
+        "-19",
+        "-20"
+      ],
+      "estimates": [
+        "-4718591/262144",
+        "-2359295/131072",
+        "-19",
+        "-20"
+      ],
+      "epsilon": "0",
+      "common_offset": "-20",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "subquantum-tie-15",
+      "budget": 2,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-4456447/262144",
+        "-2228223/131072",
+        "-18",
+        "-19"
+      ],
+      "estimates": [
+        "-4456447/262144",
+        "-2228223/131072",
+        "-18",
+        "-19"
+      ],
+      "epsilon": "0",
+      "common_offset": "-19",
+      "packed_words_decimal": [
+        "562949953421313",
+        "562949953421313",
+        "281474976710657",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/262144",
+        "1/131072",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 1,
+      "true_regret": "1/262144",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1/262144",
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-00",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        4,
+        3,
+        0
+      ],
+      "true_values": [
+        "20/11",
+        "85/3",
+        "-10/7",
+        "43/11"
+      ],
+      "estimates": [
+        "3932149/2162688",
+        "85/3",
+        "-1966073/1376256",
+        "8454133/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1966073/1376256",
+      "packed_words_decimal": [
+        "913874551308291",
+        "4",
+        "3",
+        "1502413919879168"
+      ],
+      "rounding_errors": [
+        "1/118272",
+        "0",
+        "43/7569408"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "23/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-01",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "true_values": [
+        "95/3",
+        "2/3",
+        "4",
+        "31/11"
+      ],
+      "estimates": [
+        "6225919/196608",
+        "2/3",
+        "786433/196608",
+        "6094837/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "2/3",
+      "packed_words_decimal": [
+        "8725719983063043",
+        "0",
+        "938248490713090",
+        "605594683703298"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "1/98304",
+        "1/180224"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "83/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-02",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "true_values": [
+        "-65/7",
+        "37/7",
+        "82/3",
+        "-5/3"
+      ],
+      "estimates": [
+        "-12779527/1376256",
+        "37/7",
+        "5373953/196608",
+        "-109227/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-12779527/1376256",
+      "packed_words_decimal": [
+        "3",
+        "4101491904217088",
+        "10307345984782338",
+        "2144567365206019"
+      ],
+      "rounding_errors": [
+        "0",
+        "5/688128",
+        "1/114688",
+        "19/1376256"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "463/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-03",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "true_values": [
+        "40/7",
+        "10/7",
+        "67/11",
+        "-54/11"
+      ],
+      "estimates": [
+        "7864313/1376256",
+        "10/7",
+        "13172747/2162688",
+        "-10616843/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-10616843/2162688",
+      "packed_words_decimal": [
+        "4",
+        "1783893191557123",
+        "3096224743817216",
+        "0"
+      ],
+      "rounding_errors": [
+        "43/7569408",
+        "1/98304",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "359/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-04",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        4,
+        3,
+        0
+      ],
+      "true_values": [
+        "70/3",
+        "93/11",
+        "-15/7",
+        "-2"
+      ],
+      "estimates": [
+        "1529173/65536",
+        "93/11",
+        "-2949113/1376256",
+        "-393217/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-2949113/1376256",
+      "packed_words_decimal": [
+        "4",
+        "4",
+        "3",
+        "40205188857856"
+      ],
+      "rounding_errors": [
+        "0",
+        "13/1376256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-05",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        1,
+        4,
+        1
+      ],
+      "true_values": [
+        "-31/11",
+        "-86/3",
+        "14/11",
+        "-79/3"
+      ],
+      "estimates": [
+        "-6094859/2162688",
+        "-86/3",
+        "2752523/2162688",
+        "-5177345/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-86/3",
+      "packed_words_decimal": [
+        "7275696074260483",
+        "1",
+        "4",
+        "656773514002433"
+      ],
+      "rounding_errors": [
+        "1/67584",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "776/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-06",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        4,
+        1,
+        0
+      ],
+      "true_values": [
+        "-4/11",
+        "77/3",
+        "74/3",
+        "64/3"
+      ],
+      "estimates": [
+        "-786443/2162688",
+        "77/3",
+        "1616555/65536",
+        "1398101/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-786443/2162688",
+      "packed_words_decimal": [
+        "1",
+        "4",
+        "7045404222816257",
+        "6107151437135872"
+      ],
+      "rounding_errors": [
+        "0",
+        "5/540672",
+        "5/540672"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "10/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-07",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "true_values": [
+        "41/3",
+        "34/3",
+        "4/3",
+        "-6"
+      ],
+      "estimates": [
+        "2686975/196608",
+        "34/3",
+        "262145/196608",
+        "-1179649/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1179649/196608",
+      "packed_words_decimal": [
+        "5535671678664705",
+        "4",
+        "2064152692523008",
+        "0"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "37/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-08",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        3,
+        4,
+        0
+      ],
+      "true_values": [
+        "-36/7",
+        "-18",
+        "90/7",
+        "100/3"
+      ],
+      "estimates": [
+        "-7077895/1376256",
+        "-18",
+        "17694727/1376256",
+        "2184533/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-18",
+      "packed_words_decimal": [
+        "3618960918446083",
+        "3",
+        "4",
+        "14449047372824576"
+      ],
+      "rounding_errors": [
+        "1/172032",
+        "0",
+        "0"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "808/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-09",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-47/3",
+        "82/7",
+        "19/7",
+        "61/3"
+      ],
+      "estimates": [
+        "-1026731/65536",
+        "82/7",
+        "3735559/1376256",
+        "1332565/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "3735559/1376256",
+      "packed_words_decimal": [
+        "4",
+        "2533270495428609",
+        "1",
+        "4959317132312577"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "5/1376256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "181/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-10",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "true_values": [
+        "61/11",
+        "-52/7",
+        "1",
+        "17/11"
+      ],
+      "estimates": [
+        "11993077/2162688",
+        "-52/7",
+        "196609/196608",
+        "3342325/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-52/7",
+      "packed_words_decimal": [
+        "3651860367933441",
+        "1",
+        "2372432560128001",
+        "2525960461090816"
+      ],
+      "rounding_errors": [
+        "25/3784704",
+        "0",
+        "1/344064",
+        "25/3784704"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "4",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-11",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "true_values": [
+        "21/11",
+        "-29/3",
+        "20/11",
+        "-1/11"
+      ],
+      "estimates": [
+        "4128757/2162688",
+        "-29/3",
+        "3932171/2162688",
+        "-196619/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-29/3",
+      "packed_words_decimal": [
+        "3258282449829890",
+        "2",
+        "3232697329647617",
+        "2695332496408579"
+      ],
+      "rounding_errors": [
+        "17/2162688",
+        "0",
+        "1/180224",
+        "17/2162688"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-12",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "true_values": [
+        "-48/11",
+        "48/11",
+        "10/7",
+        "-7"
+      ],
+      "estimates": [
+        "-9437195/2162688",
+        "48/11",
+        "1966087/1376256",
+        "-1376257/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1376257/196608",
+      "packed_words_decimal": [
+        "742067269533697",
+        "3198578109448195",
+        "2372432560128002",
+        "2"
+      ],
+      "rounding_errors": [
+        "1/90112",
+        "5/540672",
+        "11/1376256",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "226/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-13",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        4,
+        3,
+        0
+      ],
+      "true_values": [
+        "-17",
+        "88/7",
+        "-21",
+        "-83/7"
+      ],
+      "estimates": [
+        "-3342337/196608",
+        "88/7",
+        "-4128767/196608",
+        "-16318471/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-4128767/196608",
+      "packed_words_decimal": [
+        "1125895611875329",
+        "4",
+        "3",
+        "2573479979253760"
+      ],
+      "rounding_errors": [
+        "1/196608",
+        "0",
+        "13/1376256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "36/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-14",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        4,
+        1,
+        2
+      ],
+      "true_values": [
+        "-66/7",
+        "38/7",
+        "-46/11",
+        "-26"
+      ],
+      "estimates": [
+        "-12976135/1376256",
+        "38/7",
+        "-9043957/2162688",
+        "-5111809/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-5111809/196608",
+      "packed_words_decimal": [
+        "4664441857638400",
+        "4",
+        "6141274952302593",
+        "2"
+      ],
+      "rounding_errors": [
+        "1/458752",
+        "1/2162688",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "404/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-15",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "true_values": [
+        "74/11",
+        "44/3",
+        "92/3",
+        "-57/11"
+      ],
+      "estimates": [
+        "14548981/2162688",
+        "44/3",
+        "2009771/65536",
+        "-11206667/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-11206667/2162688",
+      "packed_words_decimal": [
+        "3352110305378307",
+        "5586850508963842",
+        "10090450136334337",
+        "3"
+      ],
+      "rounding_errors": [
+        "1/360448",
+        "7/720896",
+        "1/67584",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "16",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-16",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "true_values": [
+        "-57/11",
+        "28/11",
+        "-52/3",
+        "8/11"
+      ],
+      "estimates": [
+        "-11206667/2162688",
+        "28/11",
+        "-1135957/65536",
+        "1572853/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-11206667/2162688",
+      "packed_words_decimal": [
+        "2",
+        "2175031568236547",
+        "4",
+        "1663260445114369"
+      ],
+      "rounding_errors": [
+        "0",
+        "29/2162688",
+        "1/360448"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "20/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-17",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "true_values": [
+        "2/3",
+        "-65/3",
+        "-85/7",
+        "12"
+      ],
+      "estimates": [
+        "131071/196608",
+        "-65/3",
+        "-16711673/1376256",
+        "2359295/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-65/3",
+      "packed_words_decimal": [
+        "6286273048215554",
+        "3",
+        "2680712427732992",
+        "9476321352613891"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "5/458752",
+        "1/196608"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "34/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-18",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        4,
+        0,
+        3
+      ],
+      "true_values": [
+        "79/7",
+        "-29/11",
+        "-76/3",
+        "-46/7"
+      ],
+      "estimates": [
+        "15532025/1376256",
+        "-29/11",
+        "-1660245/65536",
+        "-9043975/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1660245/65536",
+      "packed_words_decimal": [
+        "10307341689815040",
+        "4",
+        "0",
+        "5281001592848387"
+      ],
+      "rounding_errors": [
+        "5/1376256",
+        "0",
+        "11/1376256"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "125/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-19",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "true_values": [
+        "6",
+        "71/7",
+        "-64/7",
+        "-11"
+      ],
+      "estimates": [
+        "1179647/196608",
+        "71/7",
+        "-12582905/1376256",
+        "-2162689/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-2162689/196608",
+      "packed_words_decimal": [
+        "4785074604081152",
+        "5951183994748929",
+        "522740469596162",
+        "0"
+      ],
+      "rounding_errors": [
+        "0",
+        "13/1376256",
+        "1/172032",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "29/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-20",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        2,
+        3,
+        4
+      ],
+      "true_values": [
+        "81/11",
+        "32/11",
+        "-80/7",
+        "-66/7"
+      ],
+      "estimates": [
+        "15925237/2162688",
+        "32/11",
+        "-15728633/1376256",
+        "-12976135/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-15728633/1376256",
+      "packed_words_decimal": [
+        "4",
+        "4035688710275074",
+        "3",
+        "4"
+      ],
+      "rounding_errors": [
+        "163/15138816",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1104/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-21",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "true_values": [
+        "1",
+        "-76/7",
+        "-84/11",
+        "-27"
+      ],
+      "estimates": [
+        "196607/196608",
+        "-76/7",
+        "-16515061/2162688",
+        "-5308417/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-76/7",
+      "packed_words_decimal": [
+        "3337485941735425",
+        "1",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [
+        "1/172032",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "83/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-22",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "true_values": [
+        "-75/7",
+        "47/7",
+        "41/7",
+        "-14/3"
+      ],
+      "estimates": [
+        "-14745607/1376256",
+        "47/7",
+        "8060935/1376256",
+        "-305835/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-14745607/1376256",
+      "packed_words_decimal": [
+        "0",
+        "4905707350523906",
+        "4664441857638402",
+        "1702250158227457"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/344064",
+        "17/1376256",
+        "1/86016"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "6/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-23",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        4,
+        1,
+        2
+      ],
+      "true_values": [
+        "-53/11",
+        "26/3",
+        "8",
+        "28"
+      ],
+      "estimates": [
+        "-10420235/2162688",
+        "26/3",
+        "1572865/196608",
+        "5505023/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-10420235/2162688",
+      "packed_words_decimal": [
+        "0",
+        "4",
+        "3608000161906689",
+        "9237495401152514"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/2162688",
+        "1/180224"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "20",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-24",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "true_values": [
+        "2",
+        "23",
+        "-43/3",
+        "-61/11"
+      ],
+      "estimates": [
+        "393215/196608",
+        "23",
+        "-939349/65536",
+        "-11993099/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-939349/65536",
+      "packed_words_decimal": [
+        "4597418892984322",
+        "10508397698875392",
+        "3",
+        "2473561860079619"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "0",
+        "25/2162688"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-25",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "true_values": [
+        "10",
+        "-1/11",
+        "-93/11",
+        "-78/7"
+      ],
+      "estimates": [
+        "1966079/196608",
+        "-1/11",
+        "-18284533/2162688",
+        "-15335431/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-15335431/1376256",
+      "packed_words_decimal": [
+        "5951183994748928",
+        "3110844812492800",
+        "756691633176578",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/229376",
+        "185/15138816",
+        "199/15138816",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "111/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-26",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "true_values": [
+        "5",
+        "50/3",
+        "-37/3",
+        "34/7"
+      ],
+      "estimates": [
+        "983039/196608",
+        "50/3",
+        "-808277/65536",
+        "6684665/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-808277/65536",
+      "packed_words_decimal": [
+        "4878893869694977",
+        "8162770029641728",
+        "3",
+        "4838684385869826"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "1/98304",
+        "0",
+        "1/172032"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "35/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-27",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "true_values": [
+        "68/11",
+        "82/7",
+        "3",
+        "-64/7"
+      ],
+      "estimates": [
+        "13369333/2162688",
+        "82/7",
+        "589825/196608",
+        "-12582919/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-12582919/1376256",
+      "packed_words_decimal": [
+        "4313508669816833",
+        "5870765027098626",
+        "3417909204353027",
+        "2"
+      ],
+      "rounding_errors": [
+        "71/5046272",
+        "1/1376256",
+        "5/344064",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "426/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-28",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "true_values": [
+        "28",
+        "-66/7",
+        "-10/3",
+        "70/11"
+      ],
+      "estimates": [
+        "5505023/196608",
+        "-66/7",
+        "-218453/65536",
+        "13762549/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-218453/65536",
+      "packed_words_decimal": [
+        "8819543543644160",
+        "4",
+        "3",
+        "2729447421640707"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "31/2162688"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "238/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-29",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        0,
+        4,
+        0
+      ],
+      "true_values": [
+        "100/11",
+        "28",
+        "-55/3",
+        "9/11"
+      ],
+      "estimates": [
+        "19660789/2162688",
+        "28",
+        "-1201493/65536",
+        "1769461/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "1769461/2162688",
+      "packed_words_decimal": [
+        "4",
+        "7650998906519552",
+        "4",
+        "0"
+      ],
+      "rounding_errors": [
+        "1/67584",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "299/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-30",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "true_values": [
+        "3",
+        "19/3",
+        "-74/3",
+        "70/11"
+      ],
+      "estimates": [
+        "589823/196608",
+        "19/3",
+        "-4849663/196608",
+        "13762549/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-4849663/196608",
+      "packed_words_decimal": [
+        "7787471492349952",
+        "8725719983063041",
+        "1",
+        "8734249788112899"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/98304",
+        "0",
+        "3/720896"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-31",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "true_values": [
+        "-49/3",
+        "3",
+        "-67/3",
+        "-70/11"
+      ],
+      "estimates": [
+        "-3211265/196608",
+        "3",
+        "-1463637/65536",
+        "-13762571/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1463637/65536",
+      "packed_words_decimal": [
+        "1688845565296642",
+        "7130697978347520",
+        "0",
+        "4495065527353344"
+      ],
+      "rounding_errors": [
+        "1/196608",
+        "0",
+        "0",
+        "13/2162688"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "103/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-32",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "true_values": [
+        "-7",
+        "-45/11",
+        "92/7",
+        "76/11"
+      ],
+      "estimates": [
+        "-1376257/196608",
+        "-45/11",
+        "18087943/1376256",
+        "14942197/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1376257/196608",
+      "packed_words_decimal": [
+        "3",
+        "818835514982400",
+        "5669709018038274",
+        "3915060258799619"
+      ],
+      "rounding_errors": [
+        "0",
+        "17/2162688",
+        "5/344064",
+        "1/360448"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "480/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-33",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "true_values": [
+        "-19/3",
+        "67/3",
+        "51/11",
+        "-86/3"
+      ],
+      "estimates": [
+        "-1245185/196608",
+        "67/3",
+        "10027019/2162688",
+        "-1878699/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1245185/196608",
+      "packed_words_decimal": [
+        "3",
+        "8068950764027905",
+        "3087694938767362",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "1/90112"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "584/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-34",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "true_values": [
+        "-37/3",
+        "-1",
+        "-15/7",
+        "53/7"
+      ],
+      "estimates": [
+        "-2424833/196608",
+        "-1",
+        "-2949113/1376256",
+        "10420217/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-2424833/196608",
+      "packed_words_decimal": [
+        "3",
+        "3190048304398338",
+        "2868363843862531",
+        "5602690348351488"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/98304",
+        "5/458752",
+        "5/688128"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "60/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-35",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        2,
+        3,
+        2
+      ],
+      "true_values": [
+        "24",
+        "-95/11",
+        "-65/7",
+        "0"
+      ],
+      "estimates": [
+        "4718591/196608",
+        "-95/11",
+        "-12779513/1376256",
+        "-1/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-12779513/1376256",
+      "packed_words_decimal": [
+        "4",
+        "182772333281282",
+        "3",
+        "2613689463078914"
+      ],
+      "rounding_errors": [
+        "59/7569408",
+        "0",
+        "19/1376256"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "95/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-36",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "true_values": [
+        "-64/11",
+        "91/11",
+        "-84/11",
+        "43/7"
+      ],
+      "estimates": [
+        "-12582923/2162688",
+        "91/11",
+        "-16515061/2162688",
+        "8454137/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-16515061/2162688",
+      "packed_words_decimal": [
+        "511766828154881",
+        "4478005917253633",
+        "3",
+        "3878501497176066"
+      ],
+      "rounding_errors": [
+        "23/2162688",
+        "7/540672",
+        "0",
+        "5/946176"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "164/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-37",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "true_values": [
+        "-100/3",
+        "-95/3",
+        "16/3",
+        "5"
+      ],
+      "estimates": [
+        "-6553601/196608",
+        "-95/3",
+        "1048577/196608",
+        "983039/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-6553601/196608",
+      "packed_words_decimal": [
+        "3",
+        "469126392840192",
+        "10883700531134466",
+        "10789872675586050"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "1/196608",
+        "1/196608"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-38",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "true_values": [
+        "11",
+        "-56/11",
+        "10",
+        "-36/7"
+      ],
+      "estimates": [
+        "2162687/196608",
+        "-56/11",
+        "1966081/196608",
+        "-7077895/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-7077895/1376256",
+      "packed_words_decimal": [
+        "4543809111195650",
+        "14620068675584",
+        "4262334134484995",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/229376",
+        "185/15138816",
+        "5/344064",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-39",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        4,
+        2,
+        2
+      ],
+      "true_values": [
+        "7/11",
+        "-89/11",
+        "0",
+        "18/11"
+      ],
+      "estimates": [
+        "1376245/2162688",
+        "-89/11",
+        "1/196608",
+        "3538933/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "1/196608",
+      "packed_words_decimal": [
+        "179117316112386",
+        "4",
+        "2",
+        "460592292823042"
+      ],
+      "rounding_errors": [
+        "1/1081344",
+        "0",
+        "1/1081344"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-40",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "true_values": [
+        "-62/3",
+        "-62/11",
+        "-11/3",
+        "35/3"
+      ],
+      "estimates": [
+        "-1354411/65536",
+        "-62/11",
+        "-720895/196608",
+        "2293759/196608"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1354411/65536",
+      "packed_words_decimal": [
+        "1",
+        "4230654455709699",
+        "4785074604081155",
+        "9101022815322115"
+      ],
+      "rounding_errors": [
+        "0",
+        "3/720896",
+        "1/98304",
+        "1/196608"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "46/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-41",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "true_values": [
+        "12/11",
+        "62/3",
+        "-68/7",
+        "-86/3"
+      ],
+      "estimates": [
+        "2359285/2162688",
+        "62/3",
+        "-13369337/1376256",
+        "-1878699/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-13369337/1376256",
+      "packed_words_decimal": [
+        "3041386601381889",
+        "8551473159864320",
+        "0",
+        "4"
+      ],
+      "rounding_errors": [
+        "67/7569408",
+        "1/86016",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "646/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-42",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "true_values": [
+        "24",
+        "53/3",
+        "-3",
+        "52/3"
+      ],
+      "estimates": [
+        "4718591/196608",
+        "53/3",
+        "-589823/196608",
+        "1135957/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-589823/196608",
+      "packed_words_decimal": [
+        "7599820076220416",
+        "5817146655375362",
+        "0",
+        "5723318799826947"
+      ],
+      "rounding_errors": [
+        "1/196608",
+        "1/196608",
+        "0",
+        "1/98304"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "19/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-43",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "64/11",
+        "-81/7",
+        "-76/7",
+        "-38/3"
+      ],
+      "estimates": [
+        "12582901/2162688",
+        "-81/7",
+        "-14942201/1376256",
+        "-830123/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-830123/65536",
+      "packed_words_decimal": [
+        "5203022166622208",
+        "308279867604993",
+        "509335876665345",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/2162688",
+        "3/229376",
+        "13/1376256",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "1284/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-44",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "true_values": [
+        "-97/7",
+        "-81/11",
+        "27",
+        "16/3"
+      ],
+      "estimates": [
+        "-19070983/1376256",
+        "-81/11",
+        "5308417/196608",
+        "349525/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-19070983/1376256",
+      "packed_words_decimal": [
+        "1",
+        "1827757692551170",
+        "11500264561311744",
+        "5401638634258434"
+      ],
+      "rounding_errors": [
+        "0",
+        "179/15138816",
+        "1/172032",
+        "1/1376256"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "65/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-45",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "true_values": [
+        "-64/7",
+        "2",
+        "-39/7",
+        "86/7"
+      ],
+      "estimates": [
+        "-12582919/1376256",
+        "2",
+        "-7667705/1376256",
+        "16908281/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-12582919/1376256",
+      "packed_words_decimal": [
+        "1",
+        "3136434227642370",
+        "1005267160399872",
+        "6031602962399235"
+      ],
+      "rounding_errors": [
+        "0",
+        "13/1376256",
+        "17/1376256",
+        "3/229376"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "72/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-46",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        4,
+        2
+      ],
+      "true_values": [
+        "-5/3",
+        "-21",
+        "43/3",
+        "-74/3"
+      ],
+      "estimates": [
+        "-109227/65536",
+        "-21",
+        "2818049/196608",
+        "-1616555/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1616555/65536",
+      "packed_words_decimal": [
+        "6473924464345089",
+        "1032076346261505",
+        "4",
+        "2"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "58/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-47",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "true_values": [
+        "-90/7",
+        "-29/7",
+        "64/11",
+        "-79/11"
+      ],
+      "estimates": [
+        "-17694727/1376256",
+        "-29/7",
+        "12582923/2162688",
+        "-15532043/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-17694727/1376256",
+      "packed_words_decimal": [
+        "2",
+        "2452851527778305",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/86016"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "61/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-48",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        4,
+        4,
+        0
+      ],
+      "true_values": [
+        "-31/11",
+        "-19/7",
+        "16/7",
+        "54/7"
+      ],
+      "estimates": [
+        "-6094859/2162688",
+        "-19/7",
+        "3145735/1376256",
+        "10616825/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-6094859/2162688",
+      "packed_words_decimal": [
+        "0",
+        "4",
+        "4",
+        "2964622650900480"
+      ],
+      "rounding_errors": [
+        "0",
+        "61/5046272"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "811/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-49",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "true_values": [
+        "90/7",
+        "-98/3",
+        "90/11",
+        "-84/11"
+      ],
+      "estimates": [
+        "17694713/1376256",
+        "-98/3",
+        "17694731/2162688",
+        "-16515083/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-98/3",
+      "packed_words_decimal": [
+        "12813811589316610",
+        "0",
+        "11497825019887619",
+        "7045399927848961"
+      ],
+      "rounding_errors": [
+        "1/1376256",
+        "0",
+        "7/720896",
+        "5/540672"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "360/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-50",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        4,
+        4,
+        0
+      ],
+      "true_values": [
+        "95/3",
+        "15",
+        "16/7",
+        "19/7"
+      ],
+      "estimates": [
+        "6225919/196608",
+        "15",
+        "3145735/1376256",
+        "3735545/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "3735545/1376256",
+      "packed_words_decimal": [
+        "8149369731678211",
+        "4",
+        "4",
+        "0"
+      ],
+      "rounding_errors": [
+        "5/1376256",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "608/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-51",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "true_values": [
+        "-51/7",
+        "32/7",
+        "23/11",
+        "-40/11"
+      ],
+      "estimates": [
+        "-10027015/1376256",
+        "32/7",
+        "4521995/2162688",
+        "-7864331/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-10027015/1376256",
+      "packed_words_decimal": [
+        "1",
+        "3337490236702720",
+        "2639287468163074",
+        "1027197263413250"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/1376256",
+        "13/15138816",
+        "65/5046272"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "191/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-52",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        1,
+        3,
+        4
+      ],
+      "true_values": [
+        "-12",
+        "-24",
+        "75/11",
+        "-31/7"
+      ],
+      "estimates": [
+        "-2359297/196608",
+        "-24",
+        "14745611/2162688",
+        "-6094855/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-24",
+      "packed_words_decimal": [
+        "3377695425560579",
+        "1",
+        "8674545447731203",
+        "4"
+      ],
+      "rounding_errors": [
+        "1/98304",
+        "0",
+        "23/2162688"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "207/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-53",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        1,
+        3,
+        4
+      ],
+      "true_values": [
+        "65/3",
+        "-12/7",
+        "98/3",
+        "53/7"
+      ],
+      "estimates": [
+        "4259839/196608",
+        "-12/7",
+        "2140843/65536",
+        "10420217/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-12/7",
+      "packed_words_decimal": [
+        "6581148322889731",
+        "1",
+        "9677377361674243",
+        "4"
+      ],
+      "rounding_errors": [
+        "1/86016",
+        "0",
+        "3/458752"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-54",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "true_values": [
+        "-3/11",
+        "26/11",
+        "89/3",
+        "-30/11"
+      ],
+      "estimates": [
+        "-589835/2162688",
+        "26/11",
+        "1944235/65536",
+        "-5898251/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-589835/2162688",
+      "packed_words_decimal": [
+        "3",
+        "742071564500995",
+        "4",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/1081344"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "29/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-55",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        0,
+        4,
+        2
+      ],
+      "true_values": [
+        "-24",
+        "4",
+        "-7",
+        "46/11"
+      ],
+      "estimates": [
+        "-4718593/196608",
+        "4",
+        "-1376255/196608",
+        "9043957/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-4718593/196608",
+      "packed_words_decimal": [
+        "1",
+        "7881299347898368",
+        "4",
+        "7932473883230210"
+      ],
+      "rounding_errors": [
+        "0",
+        "1/196608",
+        "7/720896"
+      ],
+      "native_choice": 3,
+      "integer_reference": 3,
+      "exact_true_choice": 3,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "2/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-56",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "true_values": [
+        "64/11",
+        "-17/3",
+        "-14",
+        "17/7"
+      ],
+      "estimates": [
+        "12582901/2162688",
+        "-17/3",
+        "-2752511/196608",
+        "3342329/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-2752511/196608",
+      "packed_words_decimal": [
+        "5578316408946689",
+        "2345623374266370",
+        "1",
+        "4"
+      ],
+      "rounding_errors": [
+        "23/2162688",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "379/33",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-57",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        4,
+        1,
+        2
+      ],
+      "true_values": [
+        "74/7",
+        "11/3",
+        "-32/7",
+        "-29/3"
+      ],
+      "estimates": [
+        "14548985/1376256",
+        "11/3",
+        "-6291449/1376256",
+        "-633515/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-633515/65536",
+      "packed_words_decimal": [
+        "4",
+        "4",
+        "1434184069414913",
+        "2"
+      ],
+      "rounding_errors": [
+        "1/344064",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "107/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-58",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "true_values": [
+        "71/3",
+        "34/11",
+        "-7/11",
+        "-59/3"
+      ],
+      "estimates": [
+        "4653055/196608",
+        "34/11",
+        "-1376245/2162688",
+        "-1288875/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-1288875/65536",
+      "packed_words_decimal": [
+        "12197247559139330",
+        "4",
+        "4",
+        "1"
+      ],
+      "rounding_errors": [
+        "1/196608",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "130/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-59",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        4,
+        0,
+        4
+      ],
+      "true_values": [
+        "8/7",
+        "-32/7",
+        "18/7",
+        "95/11"
+      ],
+      "estimates": [
+        "1572857/1376256",
+        "-32/7",
+        "3538951/1376256",
+        "18677749/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "1572857/1376256",
+      "packed_words_decimal": [
+        "3",
+        "4",
+        "402107723153408",
+        "4"
+      ],
+      "rounding_errors": [
+        "0",
+        "11/1376256"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "10/7",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-60",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        0,
+        1,
+        4,
+        1
+      ],
+      "true_values": [
+        "-4/3",
+        "8",
+        "23",
+        "-35/11"
+      ],
+      "estimates": [
+        "-262145/196608",
+        "8",
+        "4521985/196608",
+        "-6881291/2162688"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-6881291/2162688",
+      "packed_words_decimal": [
+        "520300928172032",
+        "3147399279149057",
+        "4",
+        "1"
+      ],
+      "rounding_errors": [
+        "5/1081344",
+        "1/67584",
+        "0"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "28/3",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-61",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "true_values": [
+        "-95/11",
+        "58/3",
+        "57/7",
+        "-36/7"
+      ],
+      "estimates": [
+        "-18677771/2162688",
+        "58/3",
+        "11206663/1376256",
+        "-7077895/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-18677771/2162688",
+      "packed_words_decimal": [
+        "3",
+        "7872769542848513",
+        "4722930722275329",
+        "983332762419202"
+      ],
+      "rounding_errors": [
+        "0",
+        "13/2162688",
+        "157/15138816",
+        "17/2523136"
+      ],
+      "native_choice": 1,
+      "integer_reference": 1,
+      "exact_true_choice": 1,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "235/21",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-62",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "true_values": [
+        "52/7",
+        "42/11",
+        "63/11",
+        "-97/7"
+      ],
+      "estimates": [
+        "10223609/1376256",
+        "42/11",
+        "12386315/2162688",
+        "-19070983/1376256"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-19070983/1376256",
+      "packed_words_decimal": [
+        "4",
+        "4975161266667520",
+        "5512521804939266",
+        "0"
+      ],
+      "rounding_errors": [
+        "95/15138816",
+        "107/7569408",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "21/11",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "critic-error-63",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "true_values": [
+        "69/7",
+        "32/11",
+        "-68/11",
+        "-5/3"
+      ],
+      "estimates": [
+        "13565945/1376256",
+        "32/11",
+        "-13369333/2162688",
+        "-109227/65536"
+      ],
+      "epsilon": "1/196608",
+      "common_offset": "-13369333/2162688",
+      "packed_words_decimal": [
+        "4514560383909890",
+        "2558859910578178",
+        "2",
+        "1270898002755585"
+      ],
+      "rounding_errors": [
+        "79/7569408",
+        "1/135168",
+        "0",
+        "5/1081344"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "5/196608",
+      "unique_optimum_gap": "535/77",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "binary-float",
+      "budget": 3,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-3602879701896397/36028797018963968",
+        "-3602879701896397/18014398509481984",
+        "-5404319552844595/18014398509481984",
+        "-3602879701896397/9007199254740992"
+      ],
+      "estimates": [
+        "-3602879701896397/36028797018963968",
+        "-3602879701896397/18014398509481984",
+        "-5404319552844595/18014398509481984",
+        "-3602879701896397/9007199254740992"
+      ],
+      "epsilon": "0",
+      "common_offset": "-3602879701896397/9007199254740992",
+      "packed_words_decimal": [
+        "84439057039361",
+        "56294136348673",
+        "28144920690689",
+        "1"
+      ],
+      "rounding_errors": [
+        "439804651111/36028797018963968",
+        "54975581389/18014398509481984",
+        "164926744167/18014398509481984",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "3602879701896397/36028797018963968",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    },
+    {
+      "case_id": "all-infeasible",
+      "budget": 0,
+      "allowed": 15,
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "-3",
+        "-2",
+        "-1",
+        "0"
+      ],
+      "estimates": [
+        "-3",
+        "-2",
+        "-1",
+        "0"
+      ],
+      "epsilon": "0",
+      "common_offset": "None",
+      "packed_words_decimal": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "rounding_errors": [],
+      "native_choice": 4,
+      "integer_reference": 4,
+      "exact_true_choice": 4,
+      "true_regret": null,
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "equal-negative-free",
+      "budget": 0,
+      "allowed": 15,
+      "costs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "true_values": [
+        "-4",
+        "-4",
+        "-4",
+        "-4"
+      ],
+      "estimates": [
+        "-4",
+        "-4",
+        "-4",
+        "-4"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4",
+      "packed_words_decimal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "native_choice": 0,
+      "integer_reference": 0,
+      "exact_true_choice": 0,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": null,
+      "gap_guarantees_true_choice": false,
+      "passed": true
+    },
+    {
+      "case_id": "high-value-unaffordable",
+      "budget": 1,
+      "allowed": 15,
+      "costs": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "true_values": [
+        "999",
+        "-3",
+        "-2",
+        "-4"
+      ],
+      "estimates": [
+        "999",
+        "-3",
+        "-2",
+        "-4"
+      ],
+      "epsilon": "0",
+      "common_offset": "-4",
+      "packed_words_decimal": [
+        "2",
+        "281474976710657",
+        "562949953421313",
+        "1"
+      ],
+      "rounding_errors": [
+        "0",
+        "0",
+        "0"
+      ],
+      "native_choice": 2,
+      "integer_reference": 2,
+      "exact_true_choice": 2,
+      "true_regret": "0",
+      "strict_regret_bound": "1/65536",
+      "unique_optimum_gap": "1",
+      "gap_guarantees_true_choice": true,
+      "passed": true
+    }
+  ]
+}

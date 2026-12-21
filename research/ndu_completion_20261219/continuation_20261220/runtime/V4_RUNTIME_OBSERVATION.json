@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.ndu.v4.current-runtime-observation.v1",
+  "observed_at_utc": "2026-12-21T03:13:02.794254+00:00",
+  "observed_at_user_timezone": "2026-12-20T22:13:02.794254-05:00",
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "original_provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "helper": {
+    "host": "rog",
+    "job_id": "1a29696768d-d253-1f81",
+    "idempotency_key": "ndu-adapter-v4-inspect-64759356254c-runtime-audit",
+    "command": "hepta-compute inspect --request-id ndu-adapter-train-cbdf-20261219-v4",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "original_stdout": {
+    "bytes": 6170,
+    "sha256": "545c1d1bb3669c5975d466434c4f0db29afd2cb91c7d2810adb9386e288b18d4",
+    "hex_and_text_and_eof_verified": true,
+    "public_representation": "V4_INSPECT_SANITIZED.json",
+    "public_representation_has_operator_home_redaction": true
+  },
+  "current_router_state": "RECONCILIATION_REQUIRED",
+  "original_submit_effect": {
+    "at": "2026-12-20T05:34:10.810176+00:00",
+    "error_code": "DISPATCH_LEDGER_INVALID",
+    "status": "unknown"
+  },
+  "last_error": "DISPATCH_LEDGER_INVALID",
+  "current_observation_error": "FIXED_RUNTIME_NOT_FOUND",
+  "original_submit_lookup": {
+    "absence_verified": true,
+    "found": false,
+    "idempotency_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "ledger_present": true,
+    "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a"
+  },
+  "source_sha256": "e5aaefe5feccaf40b48d37f61f81ae8e3fb18b820c086ccb5026fe33cf9df0d1",
+  "confirmed_new_training_runs": 0,
+  "new_training_dispatch_attempts": 0,
+  "original_historical_training_effect": "unknown",
+  "original_actual_gpu_seconds": null,
+  "original_release_confirmed": false,
+  "original_inventory_helper": {
+    "host": "rog",
+    "job_id": "1a29202e9c3-774e-b690",
+    "status_query_result": "FileNotFoundError",
+    "stream_query_result": "FileNotFoundError",
+    "interpretation": "Missing helper record is not proof of historical nonexecution or provider release"
+  },
+  "new_cloud_allocation": false,
+  "new_collect": false,
+  "replayed_fenced_collector": false,
+  "conclusion": "Current observation recovered successfully; original v4 training and cost history remain unresolved. No result or checkpoint was recovered."
+}

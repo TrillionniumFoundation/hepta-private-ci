@@ -1,0 +1,224 @@
+{
+  "ok": true,
+  "result": {
+    "account": "sunfo",
+    "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "created_at": "2026-12-20T05:32:33.406453+00:00",
+    "digest": "a6487501fc0df6faa0f32576c02257e5ce68c1e46e0db3c3e0d82cdc784f53df",
+    "effects": {
+      "allocate": {
+        "at": "2026-12-20T05:33:34.966102+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-20T05:33:49.519258+00:00",
+        "status": "confirmed"
+      },
+      "submit_local": {
+        "at": "2026-12-20T05:34:10.810176+00:00",
+        "error_code": "DISPATCH_LEDGER_INVALID",
+        "status": "unknown"
+      }
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-20T05:32:33.192235+00:00",
+          "observed_at": "2026-12-20T05:32:16.718479+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 16.474,
+      "observed_at": "2026-12-20T05:32:33.192473+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-20T05:32:33.406481+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-20T05:33:19.198552+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-20T05:33:34.966133+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-20T05:33:49.504292+00:00",
+        "event": "effect_response_received",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-20T05:33:49.519288+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-20T05:34:10.565133+00:00",
+        "event": "effect_response_received",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-20T05:34:10.810205+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-20T05:35:06.534811+00:00",
+        "error_code": "DISPATCH_LEDGER_INVALID",
+        "event": "effect_response_unconfirmed",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-20T05:35:06.562913+00:00",
+        "error_code": "DISPATCH_LEDGER_INVALID",
+        "event": "execution_needs_observation"
+      },
+      {
+        "at": "2026-12-20T05:35:17.598783+00:00",
+        "event": "original_local_submit_key_observed"
+      },
+      {
+        "at": "2026-12-20T05:35:17.644408+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-20T05:39:09.390651+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-21T03:13:02.794277+00:00",
+        "event": "observed_original_binding"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "ndu_adapter_train_v4/ADAPTER_TENSOR_CHECKS.json",
+        "ndu_adapter_train_v4/BINDING_CHECKS.json",
+        "ndu_adapter_train_v4/CHECKPOINTS.json",
+        "ndu_adapter_train_v4/CHECKPOINT_BINDING.json",
+        "ndu_adapter_train_v4/EVENTS.jsonl",
+        "ndu_adapter_train_v4/FEATURE_PATHS.json",
+        "ndu_adapter_train_v4/INPUTS.json",
+        "ndu_adapter_train_v4/MODEL_MANIFEST.json",
+        "ndu_adapter_train_v4/ORIGINAL_ARTIFACTS.tar.gz",
+        "ndu_adapter_train_v4/ORIGINAL_ARTIFACT_MANIFEST.json",
+        "ndu_adapter_train_v4/OUTPUTS.json",
+        "ndu_adapter_train_v4/OUTPUTS_FIXED.json",
+        "ndu_adapter_train_v4/PLAN.json",
+        "ndu_adapter_train_v4/RUN_MANIFEST.json",
+        "ndu_adapter_train_v4/TOKENIZER_ADMISSION.json",
+        "ndu_adapter_train_v4/TRAINING_LOG.json",
+        "ndu_adapter_train_v4/TRAIN_LABELS.json",
+        "ndu_adapter_train_v4/adapter_conditional_nll.safetensors",
+        "ndu_adapter_train_v4/adapter_initial.safetensors",
+        "ndu_adapter_train_v4/adapter_last_observed.safetensors",
+        "ndu_adapter_train_v4/adapter_ndu_self_normalized.safetensors",
+        "ndu_adapter_train_v4/adapter_ndu_unbiased_m.safetensors",
+        "ndu_adapter_train_v4/adapter_warm_frozen.safetensors",
+        "ndu_adapter_train_v4/dependencies.log"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "sunfo",
+      "requested_provider": "colab",
+      "source_sha256": "e5aaefe5feccaf40b48d37f61f81ae8e3fb18b820c086ccb5026fe33cf9df0d1",
+      "timeout": 600
+    },
+    "last_error": "DISPATCH_LEDGER_INVALID",
+    "lease_until": 0,
+    "observation_error": "FIXED_RUNTIME_NOT_FOUND",
+    "provider": "colab",
+    "provider_request_id": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "receipts": {
+      "allocate": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-usw1b3-2mkhbfwwmef5n",
+        "kernel_id": "9003d06c-7aef-4f4c-a205-55cb589d945b",
+        "kernel_submit_attempts": 1,
+        "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-20T05:35:14.236153+00:00"
+      },
+      "bind": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-usw1b3-2mkhbfwwmef5n",
+        "kernel_id": "9003d06c-7aef-4f4c-a205-55cb589d945b",
+        "kernel_submit_attempts": 1,
+        "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-20T05:35:14.236153+00:00"
+      },
+      "provision_observation": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-usw1b3-2mkhbfwwmef5n",
+        "kernel_id": "9003d06c-7aef-4f4c-a205-55cb589d945b",
+        "kernel_submit_attempts": 1,
+        "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-20T05:35:14.236153+00:00"
+      }
+    },
+    "request_id": "ndu-adapter-train-cbdf-20261219-v4",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "<operator-home>/.local/state/hepta-compute/jobs/3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632e6152be92523ae9b619b80e7/source.py",
+    "state": "RECONCILIATION_REQUIRED",
+    "submit_lookup": {
+      "absence_verified": true,
+      "found": false,
+      "idempotency_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+      "ledger_present": true,
+      "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a"
+    },
+    "updated_at": "2026-12-21T03:13:02.794254+00:00"
+  }
+}
