@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming：实际权重、共享修复与 HIA 闭环
 
-本版：V62。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
+本版：V65。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
 
 ## 一、目前最有用的结论
 
@@ -8,17 +8,19 @@
 
 1. 固定 BP4 的 Q147 直接编辑与真实 Adam 训练都修复了同一个 READ→WAIT 决策，161 个设计世界的两条 law 各为 1 根改善、160 根不变、0 根退化。随后独立生成的 128 个世界上，直接编辑根增量全部为零，训练为 1 改善、126 不变、1 退化。[D161]；[D128]
 2. 新增一个 ReLU 残差确实改变了四个目标状态，并保护其余 593 个保存状态；但原世界根到编辑集的首次命中概率严格为零，根价值增量也严格为零。这个扩容例改善条件状态，却为每次执行增加计算。[old]
-3. 本轮将完整 177 世界、76,984 状态的双父联合可达闭包定位为 **1,569 状态**。219 处 R3 恢复目标中，只有 **6 处**位于根可达闭包，且对应六个原退化世界。已证明只在这六处恢复 R3、其余保持 E6 的抽象策略，在两条固定 law 下均严格提高这六个世界相对 E6 的根价值，其余 171 世界根值保持；共享 Q147 权重实现仍需实际求解和验证。[R177]；[SIX]；[MATH]
+3. 本轮将完整 177 世界、76,984 状态的双父联合可达闭包定位为 **1,569 状态**。219 处 R3 恢复目标中，只有 **6 处**位于根可达闭包，且对应六个原退化世界。已证明只在这六处恢复 R3、其余保持 E6 的抽象策略，在两条固定 law 下均严格提高这六个世界相对 E6 的根价值，其余 171 世界根值保持。首次共同 Q147 求解已执行，但唯一存储候选未通过完整约束。[R177]；[SIX]；[MATH]；[Q147ACT]
 
 这把剩余工作缩小为一个具体问题：在原表示、参数域与浮点语义下，能否用同一份权重实现六个目标动作，同时保住其余 1,563 个闭包动作。按状态给出的策略表尚不等于安装到模型的权重修复。
 
-HIA 本轮 **319 状态、957 条读出行**的原生构造与保存参考逐字一致，且接上原 18,117 项 inverse 和 9,093 项 projection 的来源。完整原生规划器、新候选质量和生产采用仍需要各自的结果。[H319]
+V65 已实际求出一份共享 Q147 候选，但 F32 存储后 8 条新动作比较失败，原 46,686 项后验中另有 517 条失败；候选已拒绝。最新表格方法的三臂留下了完整模型和测试输出，直接程序构造的准确率为 77.58%，两条 Adam200 对照为 72.28% 和 70.40%，同时保留原执行收尾资格失败。固定 BP 目标的闭式候选也已精确检查：22,545 个保护行中 1,130 个违反，证明只沿目标特征方向缩放不能满足本次目标和保护。[Q147ACT]；[POSTACT]；[RANKACT]
+
+HIA 的 **319 状态、957 条读出行**已逐字通过；新增中点分子生成与 rank 聚合的 **40 例原生功能验证**也通过，原生与参考各 513,024 B 完全相同。完整模型候选、真实范围组合、全局 NDU 和生产采用仍需独立结果。[H319]；[H40]
 
 ## 二、Pocket4：当前 checkpoint 与真实运行状态
 
 ### 2.1 最新只读观察
 
-本轮 control 与 evaluation 为先后读取，**不是原子快照**。读取结果为 114 completed、2 failed、0 running、0 admitted；设备处于 **HOLD_NEW_TRAINING_FORWARD_WINDOW**。因此这次读取时没有正在执行的训练任务。[P4]
+V65 再次只读取得 control、evaluation 和完整 adapter，**不是原子快照**。控制文件的来源时间是设备记录的 2026-12-21 15:33:57.728 America/New_York，保留来源时钟，不将其改写成用户日历时间。读取结果仍为 114 completed、2 failed、0 running、0 admitted，设备处于 **HOLD_NEW_TRAINING_FORWARD_WINDOW**。[P4]
 
 当前候选 ID 为 8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a。完整 adapter.safetensors 为 9,988 B，SHA256 为 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0，与前次 V60 相同。
 
@@ -38,7 +40,7 @@ HIA 本轮 **319 状态、957 条读出行**的原生构造与保存参考逐字
 
 实际配置为每个 job 从指定父模型开始，job 间重置优化器；episode 内连续保留优化器状态。价格阶段最多 32 条唯一记录、4 epochs、64 次优化步，固定取末次预算点。辅助 ACT 阶段为独立 AdamW，最多 20 对、40 条唯一记录、80 次优化步，encoder 与 price 参数不更新。重复 presentation 不增加独立样本，114 completed 也不代表 114 次累积模型升级。[P4]
 
-当前候选注册为 **NO_FORWARD_TRIAL**，future_observations=0，trial_allocated=false；没有足够连续开放窗口。最新资源记录已无资源 blocker，可用内存约 12.63 GB，但训练与 forward 窗口限制仍在。automatic_trading=false、broker_orders_sent=0、promotion_performed=false。该候选的新端到端收益尚未由 forward 数据建立。[P4]
+当前候选仍注册为 **NO_FORWARD_TRIAL**，future_observations=0，trial_allocated=false。V65 的两个 blocker 是 HOST_FULL_MEMORY_PSI_PRESSURE 和 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；可用内存为 14,135,660,544 B，full-memory PSI avg10=1.47、avg60=0.32。工作负载归因标记为 NOT_ESTABLISHED，不能把压力直接归因到某个应用。评估累计 observed=1,005、censored=3,431、REJECTED=71，active_prediction_workers=0；这些累计统计不能充当当前无 forward 候选的收益。automatic_trading=false、broker_orders_sent=0、promotion_performed=false。[P4]
 
 离线解析修复可以减少权重搜索成本，但不能生成尚未出现的市场观察，也不能用训练损失代替部署后的收益。
 
@@ -80,11 +82,27 @@ HIA 本轮 **319 状态、957 条读出行**的原生构造与保存参考逐字
 | Post-Cutoff Tabular Data，12 月 16 日 | 知识先验与结构贡献需分离；随机切分不等于时序预测 | 固定作者提交，复现结果单列 |
 | [Tool-use sensitivity][TOOLS]，12 月 16 日 | 代理工具与任务选择影响成功率 | 原文审阅 |
 | [HAR 对照][HAR]，12 月 17 日 | 作者四数据集上的训练优于所测 WSP，不能只选成功例 | 原文审阅 |
-| [ASPIRE]；[ASPIRE]，12 月 18 日 | 固定结构补偿提供解析启发，但不是同一种 LLM 权重代理 | 原文审阅 |
+| [ASPIRE]，12 月 18 日 | 固定结构补偿提供解析启发，但不是同一种 LLM 权重代理 | 原文审阅 |
 
 Post-Cutoff 论文使用 32 条训练样本、5 个随机分层切分，9 个真实任务加一个负对照；作者报告 named WSP 平均 0.783、blind 0.736。命名优势未校正 p=0.008，Holm 后为 0.086；没有证明优于所列全部强基线。其若干明日任务使用对应日已观测协变量，不能直接当严格实时预测。复现必须区分发布程序重建、旧 checkpoint 原字重放与重新调用 LLM 设计。[POST]
 
 GPT 的实用角色是读取源码、张量布局、激活及反事实，提出可执行权重程序。当前证据不支持仅凭任意大数组就普遍读懂语义电路。Hepta 的解析状态、首达/重置结构、合法动作和价值目标，可以先把问题缩小到可达状态与共同权重条件，再由实际运行裁决。
+
+### 3.4 Post-Cutoff 的实际三臂：质量结果与执行失败分别保留
+
+已经按作者固定提交 e715f507 的 river_tomorrow、named、seed0 重建程序生成模型，并完成两条真实 Adam200 对照。三臂共同使用 2,204 条原数据、32 条训练和 2,172 条测试、10→18→8→2 ReLU 的 368 参数结构；固定取第 200 步，不用测试集选择中间末点。[POSTACT]
+
+| 实际末点 | 测试正确数 / 2,172 | accuracy | balanced accuracy |
+| --- | ---: | ---: | ---: |
+| A：作者已发布程序生成 | 1,685 | 0.775782689 | 0.650581302 |
+| B：A 初始化＋Adam200 | 1,570 | 0.722836096 | 0.597853153 |
+| C：相同结构随机初始化＋Adam200 | 1,529 | 0.703959484 | 0.523623824 |
+
+B、C 的训练准确率均到 1.0，测试表现下降。该固定任务说明训练拟合改善不等于测试质量改善；它没有证明直接构造普遍胜过充分调参训练。A 是重建公开权重程序，没有新 GPT/LLM 调用，也没有作者未发布的原 NPZ 可供逐字历史重放。末点指标与作者表相符，但保存曲线中的 B 有 42 项、C 有 16 项 loss 值不同，不能声称历史训练逐字重现。原随机切分和当前已曝光测试也不能充当新的时间外检验。[POSTACT]
+
+全部三份 NPZ 的六个数组与对应 368 个 F64 原字一致，62 个归档成员和 61 个保留文件、5,339,727 B 已逐字复核。实际记录包含 400 次 backward/Adam、496 次 Torch forward 共 118,592 行，以及 6 次 NumPy forward 共 13,032 行。原进程仍为 exit 2：三次 `/usr/lib/python312.zip` 读取审计拒绝与 `unindexed_output` 收尾失败均保留，失败瞬间的额外文件集合没有被记录。事后完整保存字节核验不能追认原执行通过。[POSTACT]
+
+child wait4 与父层归档后 CPU 增量合计 13.152104184 秒；逐臂 CPU 未保存。两段事件墙钟包含初始化、训练、保存和测试，不能据此宣称训练加速。此前依赖安装的成本另存，不能省略成零。[POSTACT]
 
 
 ## 四、七个模块：已定位的问题与可编辑边界
@@ -110,6 +128,16 @@ GPT 的实用角色是读取源码、张量布局、激活及反事实，提出�
 已有候选实际改善约 \(1.27837\times10^{-8}\)。还发现并修复一个存储边界问题：旧半径实际为 \(1+2^{-54}\)，向父值移动一次 nextafter 后变成 \(1-2^{-54}\)，全部 48 行改善保持。该实验没有新 body 前向或新 holdout，也不是生产 NDU 提升。[old]
 
 因此，对这一固定表示和保护域，重复换优化器或反复训练同一个 head 无法产生大幅 MSE 改善。要取得更大改善，需要在明确的新合同下改变表示、保护范围或问题本身，不能偷偷放大预算后沿用原结论。
+
+### 4.2 另一个实际结构障碍：全零 ReLU 单元的梯度锁定
+
+River 模型第二隐藏层的单元 7，其 18 个输入权重、一个偏置和两个输出权重共 21 个保存词均为正零。对该单元写成输出增量 `v·ReLU(w·h+b)`：在 w、b、v 同为零，且当前反向传播对零点 ReLU 取零导数时，输入和输出两侧的任务梯度都为零。从零优化器状态出发，当前普通 Adam 更新不能自行激活这个单元。这个结论针对明确的零初始化和更新规则，不排除噪声、不同零点规则或其他结构变更。[ZERO]
+
+由此完成了一次独立直接编辑：只改上述 21 个坐标，另 347 个保存词逐字不变；从原 32 条训练行的首个误分类目标构造一次 20 变量 LP，唯一舍入 19 个 incoming/bias 词到 F32，再精确提升到模型 F64 存储。核心源码已审并发布，实际训练门与精确 LP 存储残差独立报告。[ZEROV2]；[ZEROACT]
+
+实际目标为训练 index21、原 row235，训练正确数由 30/32 增至 31/32，原正确行全部保留。完整执行 exit0、原件和运行环境前后核验通过；只有一次 LP、29 iterations、一次 RN32、一个实际 checkpoint、4 次完整 forward 共 4,408 行，0 backward、0 optimizer step、0 LLM 调用。存储后 LP 行5的保护余量略负，实际训练分类门仍通过，不能把该 margin 失败隐去。[ZEROACT]
+
+候选冻结后，在同一 runtime 对原 A 与候选分别完整测试 2,172 行。A 的所有测试 logits 也恰与旧 ROG 保存结果逐字相同。候选获得 12 条改善、21 条退化，正确数 1,685→1,676，accuracy 0.775782689→0.771639042，balanced accuracy 0.650581302→0.636043312。该候选激活了梯度锁定单元并完成指定训练修复，但没有通过整体质量升级；它作为隔离研究候选保留。下一步需处理保护覆盖及最小 L∞ 解的无约束方向，不能只修一个训练错误就采用。[ZEROACT]
 
 ## 五、从局部修复转到六个根可达修复
 
@@ -186,6 +214,16 @@ Q_a>Q_b\quad(b<a),\qquad Q_a\ge Q_b\quad(b>a).
 
 固定表示与固定 law 下，若 deterministic policy 在一个参数区域内不变，真实价值在该区域也不变。优化 logits 或拟合误差可以不断下降而根值不动，直到跨过有价值的动作边界。因此把“根可达优势”先编译为动作条件，比盲目增加训练步数更贴合当前目标。[old]；[SIX]
 
+### 5.5 第一次共同 Q147 实际求解：为何拒绝、下一方法修什么
+
+唯一 highs-ds 求解返回 status 0、275 iterations，τ=7.442748499641993×10⁻⁵。完整新目标为 5,086 比较：2,506 strict、2,580 weak，其中 1,336 是固定常量。147 个 Q 坐标仅做一次 RN32，原 B49 保持 F64、未做量化；全部非 Q 字段相同。存储后原 P196 的 R4 和向内 F32 外盒都通过，完整 checkpoint 为 162,026 B、SHA256 `99086217f382533758b3bb193ac61a02af25c1b7788ea78d4b925460c80c9845`。[Q147ACT]
+
+拒绝有两个独立原因。第一，新比较中 8 个 weak 行失败，保存松弛约 −5.11×10⁻¹⁰ 至 −9.79×10⁻⁹；其中两行正是 iid31/state20 与 iid55/state116 的目标，其余是 E6 行为保留。求解器对应 residual 都为 +0，但未重算舍入前的精确连续点，所以不能把全部误差单独归因于 RN32。第二，原 46,686 项后验出现 262 个旧比较和 255 个新增比较失败，最小松弛约 −0.368 和 −0.437，明显不能用微小舍入解释。这些旧行为行原本没有放入此次 LP。[Q147ACT]
+
+因此下一共同问题必须把旧 13,165 个活动行为行与新 5,086 个比较放入同一次求解，并对每一条受存储影响的行加入可证明的 F32 误差余量。设精确行系数为 a，坐标盒内 RN32 误差满足 |δⱼ|≤rⱼ，则 `a·RN32(q) ≥ a·q − Σ|aⱼ|rⱼ`。该界只把精确连续可行性传到存储；数值 solver status 不能证明前提，实际完整精确后验仍是必要步骤。六个目标与原 49 世界及 12,650 个保存特征组没有完全相同的特征行，只排除了直接同特征反向矛盾，不能证明共同可行。[Q147ACT]
+
+V1 在模型绑定前缺列 charset_normalizer 来源，0 LP；随后一次正常依赖诊断固定新增 16 件来源。V2 完成一次 LP、候选和全部后验后，收尾因 `/proc/self/maps` 解析为当前 PID 路径而未登记失败。原 `scientific_completed=false` 保留，185 个归档成员和 143 个 work 文件的事后原字核验通过。V2 child＋父层 CPU 为 9.880975805 秒；V1 另为 1.941828708 秒，依赖诊断本体 1.281483515 秒。没有新 Actor、hidden、DP 或训练，也没有为修复收尾重跑 LP。[Q147ACT]
+
 ## 六、直接编辑与传统训练：已经完成的质量比较
 
 ### 6.1 同起点、同 Q147、同设计目标
@@ -225,6 +263,36 @@ Credit-g 的已曝光 667 行、固定 5-fold、46 参数结构中，统计 W-on
 
 固定 177 世界的较早三臂中，原生单轮端点相对 R3 的根为 8/166/3，Adam 为 22/77/78（independent）与 24/77/76（learned）；两候选均拒绝。端点目标与构造预算不完全相同，不能把它们作为等预算胜负表。更新的 E6 均值更高仍有六／五个负根和 446／440 个负状态，本轮六点定位正是针对这些实际损失。[old]
 
+### 6.4 最新根导向三臂与同目标闭式反例
+
+主分支 f53bcaba 中另一项完整研究，在固定 E6 的 85 维特征上新增一条 WAIT 残差单元，86 个可变 F64 参数，输出系数固定为 1。选择依据是保存的根占用率乘动作优势，目标为 iid30/state33；保护集含 22,545 行。LP 与两种 BP 残差均已在原 177 世界全部 76,984 状态上评价。[RA3]
+
+| 相对 E6 的每 law 根结果 | 根改善 / 相同 / 退化 | 全状态相对 E6 退化 | 平均根增量 independent / learned |
+| --- | --- | ---: | --- |
+| 根导向 LP | 4 / 173 / 0 | 0 | +0.005988804 / +0.006210268 |
+| BP ReLU 与 BP linear | 1 / 176 / 0 | 0 | +0.002615204 / +0.002673959 |
+
+LP 改变 11 个动作，两种 BP 各改变 2 个，后两者最终全部策略与价值相同。但原 R3 floor 仍未通过：LP 为 5／4 个负根和 436／430 个负状态，BP 为 6／5 个负根和 446／440 个负状态。LP 优化硬约束下的 L∞，BP 优化带 L2 的软平方 hinge，二者不是同目标、同停止条件的竞速。原 LP 172 iterations、CPU 4.128856 秒；BP ReLU 为 10,000 Adam 加 10,077 次梯度调用、CPU 1.620312 秒，BP linear 为 10,093 次梯度调用、CPU 1.813797 秒。BP 以 ftol 停止，不能把约 4.6／5.4×10⁻⁹ 梯度宣称达到 10⁻¹² 的 gtol。[RA3]
+
+为判断能否去掉这些梯度步骤，本轮另对同一个 BP 目标做解析求解与实际精确检查。令目标特征为 x，所需边际为 ℓ，保护行为 `hᵢ·u≤bᵢ`，原固定 λ=10⁻⁸。忽略保护罚项时，唯一闭式点是
+
+\[
+u_0=\frac{2\ell}{\lambda+2\|x\|^2}x,
+\qquad L_0=\frac{\lambda\ell^2}{\lambda+2\|x\|^2}.
+\]
+
+实际恢复原 H、b 和目标字节后，完成全部 22,545 个有理点积、1,938,870 个精确系数乘积；1,130 行违反保护、21,415 行严格满足、0 等式。L₀≈1.73165×10⁻¹³ 只是忽略保护的下界，完整原目标在 u₀ 处约为 6.39135×10⁻⁶，远高于保存 BP 末点约 7.24×10⁻¹¹。整个检查本体 CPU 10.630499932 秒，含恢复与精确验证，不能当作直接编辑内核与训练的速度对比。[RANKACT]
+
+保存的第一条反例更进一步排除了所有目标方向缩放。其 b>0、C=hᵀx>0 且 b−hᵀu₀<0，所以
+
+\[
+\frac bC<\frac{2\ell}{\lambda+2\|x\|^2}<\frac\ell{\|x\|^2}.
+\]
+
+沿 `u=αx` 达到目标要求 α≥ℓ/||x||²，保护却要求 α≤b/C，两者不相容。该推论直接利用保存反例，没有再运行求解器，排除的是整条目标方向射线，不是全部 86 维编辑。[RANKACT]
+
+原全部 bᵢ>0 还使 ReLU 与 linear 的保护 hinge 完全相同；全局最优点必须满足 xᵀu>0，故两种残差在本次软目标上具有同一个唯一全局最优点。这解释了为什么没有必要把二者当作截然不同的函数类继续重复训练；它不证明两条优化轨迹一致，也不把已停的数值 BP 末点认作精确最优。[RANKTHEORY]
+
 
 ## 七、HeptaRuntime 原生 WSP 子系统
 
@@ -253,7 +321,11 @@ Credit-g 的已曝光 667 行、固定 5-fold、46 参数结构中，统计 W-on
 
 ### 7.2 剩余原生部件
 
-当前最小剩余部件是将阈值与 prefix 转成有符号中点分子 N，以及将局部 rank 区间做全局交集。逆加法与投影本身已实际运行，但 N 生成和聚合仍有宿主计算；源码准备不等于实际原生通过。
+中点分子 N 与 rank 区间聚合已推进到实际原生功能验证。V2 复用同一 71,696 B ELF，0 新编译／汇编／emit／verify，完成 24 次 cut 和 16 次 aggregate；23 次成功、17 次预定拒绝均与参考一致。实际和参考完整 frame 各 513,024 B，SHA256 `69258339238ef603b76a5826a1352bf73a5e4646f5863442fd79ac35489028d7`，全 u64 词和浮点环境逐项通过；120 个 mapping 全关闭。[H40]
+
+V1 的导入集合失败保留，V1＋V2 累计 parent＋wait4 CPU 为 3.401802687 秒；V2 自身为 1.310407590 秒。局部 target CPU 记录 0 是计时分辨率限制，不能写成计算免费。全部 230 件输入、33 件公开结果及原始完整归档已保全并推送 runtime d6d04c5277e16ae1167211bf3bfe19a3d3addbe5。[H40]
+
+当前剩余的是把实际 9,093 条投影输入的完整 q 范围、边界与这两个原生入口接起来，并实际生成一个完整、可回滚的模型候选。40 例功能通过不自动覆盖真实范围、全输入机器证明、全规划器或生产 MCP。
 
 单坐标区间聚合与高维共同 Q147 求解也不是一件事。某坐标在其余参数固定时的完整可行区间，可以支持有限编辑原语；不能把许多这样的区间直接拼成独立盒，宣称共同修改仍成立。
 
@@ -281,7 +353,18 @@ REA 模型检查与权重 patch/restore 工具提供部分工件能力，但张�
 
 ## 八、NDU：能力改善、风险和费用
 
-设部署初态分布为 μ、候选策略为 π，固定评价 law 下可写
+### 8.1 以仓库原始递归目标为准
+
+已读主分支 NDU_FBSDE_SPEC 的对象不是任意一个“平均回报减费用”的标量 head。原过程包含输出／价值状态 P 与递归效用 U：
+
+\[
+dP_t=b_\theta(t,P_t,O_t,\mathrm{COST}_t,R_t,A_t)dt+\sigma_\theta dM_t^P,
+\quad dU_t=-f_\phi(t,\ldots,U_t,Z_t)dt+Z_t\,dM_t^U,
+\]
+
+并以 `G(P_T,Y_T,J)` 给出终值。相关噪声回归满足 `ZΣ=B`，只有 Σ=Δt·I 时才可直接写 B/Δt。直接权重编辑需要把模型参数、物理状态、hidden、Belief 和成本状态共同放入增广状态，用动作 a 与权重控制 v 共同影响过程；固定 Q 的 LP 只解了其中一个受限控制片段。[NDUSPEC]
+
+在明确采用固定评价 law 和相应标量效用的子任务时，设部署初态分布为 μ、候选策略为 π，可以专门定义
 
 \[
 J(\pi)=\mathbb E_\mu[V_\pi]
@@ -291,7 +374,9 @@ J(\pi)=\mathbb E_\mu[V_\pi]
 -\frac{C_{\rm synthesis}+C_{\rm verification}}{m}.
 \]
 
-系数、风险定义和复用次数 m 必须来自实际任务合同；这只是明确成本如何进入目标，不是已经选择系数或完成全局优化。LLM 生成费用、失败候选和验证成本不能填零，也不能与嵌套子计时重复计费。
+系数、风险定义和复用次数 m 必须来自实际任务合同；这一特定记账式不替代原 FBSDE，也不代表已经选定系数或完成全局优化。LLM 生成费用、失败候选和验证成本不能填零，也不能与嵌套子计时重复计费；同一成本若已进入递归状态，不再另扣一次。[NDUSPEC]
+
+### 8.2 根收益、尾部风险与每次调用费用
 
 固定 law 下，令编辑集 B 的首次命中概率为 p。两策略在首次进入 B 前可耦合；范围 R 的有界路径指标期望差不超过 Rp，首达/重置事件概率差不超过 p。原 p=0 时，局部价值修复不能改变原根分布。新残差每次调用都运行时，其执行成本不能乘以零而消失。[old]
 
@@ -305,19 +390,25 @@ V_{\pi'}-V_\pi=(I-K_{\pi'})^{-1}A_\pi^{\pi'}.
 
 本轮六点定理提高了有限、已曝光环境中的根价值可行性；仍需共同参数、旧门、费用和未见环境，才可能构成净 NDU 提升。当前没有全参数、全架构、全环境的全局最优性结论。
 
+仓库的固定有限世界还保存了一个直接反例：在 old33_00_old_00 的 368 个状态中，E6→联合控制 C 把 independent 均值从约 0.23607 提高到 0.47737，失败概率从约 0.35697 降至 0.17631，但固定费用从 0.05 升到 0.17，两者仍为 7 次调用。两种失败概率均超过 5%，最差 5% 损失完全落在失败尾部，因此 CVaR95 从 1.05 增至 1.17。均值改善与尾部风险恶化同时成立。[CVAR]
+
+在该例按 episode 抛硬币混合两策略，任意正的 C 权重仍增加这项 CVaR；不能对两条最终回报直接作线性插值来代替混合分布的尾部计算。有限 DAG 上，若完整增广状态的条件回报分布满足一阶随机占优，才可用反向归纳保护相应单调效用／风险指标；只保护均值的 Bellman 残差不够。[CVAR]；[NDUTHEORY]
+
+根导向三臂还给出费用边界：按保存的平均收益与调用数，LP 对两个 law 的每次调用盈亏平衡增量约为 0.00134673／0.00139651，BP 约为 0.00058957／0.00060280；若要求每个根都不退化，则存在“根收益零、仍增加调用”的世界，统一正额外单价的容许上界就是 0。这些条件性界没有把实际 LLM 成本、部署延迟或价格系数填成已测值。[RA3]；[NDUTHEORY]
+
 ## 九、资源与剩余 blocker
 
-已优先通过 HeptaRuntime 正常接口检查 Colab/Kaggle：Colab authenticated=true、resource_eligible=true，有一个既存 runtime，但 ready=false，原因 EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING；Kaggle 返回 HTTP_ERROR、ready=false，不能据此断言凭据失效。本轮没有云资源分配或云端科学提交；小规模有界 CPU 工作使用当前执行环境。[CLOUD]
+V65 再次通过 HeptaRuntime 正常接口检查 Colab/Kaggle：Colab 当前 authenticated=true、resource_eligible=true、ready=true，活动 runtime=0，已没有先前 EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING；Kaggle 仍为 HTTP_ERROR、ready=false，不能据此断言凭据失效。已读取正常 plan／execute／collect 及私有输入协议，下一项适合的实际实验优先使用 Colab。此次刷新本身没有分配云资源或提交科学任务；ready 不保证后续成功分配。来源观察时间按设备原样保存。[CLOUD]
 
 | 原目标 | 当前状态 | 关闭所需的实质结果 |
 | --- | --- | --- |
 | Pocket4 权重与训练谱系 | 原件及当前只读状态已核 | 新 forward 窗口、成熟观察、同候选端到端收益 |
-| 最新方法复现 | SCAN 九臂完成；新论文代码数据固定 | 新论文实际重建及匹配训练 |
-| 六世界根修复 | 闭包和抽象严格改善已证明；常量门通过 | 共同权重、存储及实际执行通过 |
+| 最新方法复现 | SCAN 九臂、Post-Cutoff 三臂和零单元单次编辑已完成；训练与测试结果分列 | 修复保护覆盖、强基线及独立未见检验 |
+| 六世界根修复 | 抽象严格改善已证明；首次 Q147 唯一候选因 8 新行和 517 旧行失败拒绝 | 舍入稳健共同求解、原旧门与实际 Actor／价值通过 |
 | 全状态价值保护 | 三处一步包络冲突实际确认，当前根不可达 | 新全域构造或明确可行域，保留原失败 |
 | 状态／首达／Reset 编辑 | 语义与部分表示上界建立 | 动态候选及闭环质量，不能用 head 资格替代 |
-| HIA 原生规划 | 行、逆像、投影及有限消费者实测 | N 生成、全局聚合、完整候选来源链 |
-| NDU 全局目标 | 根暴露、风险、费用条件已推导 | 实际部署合同、成本、未见环境及净目标改善 |
+| HIA 原生规划 | 行、逆像、投影及 N／聚合 40 例实测 | 实际 9,093 条范围组合、完整候选来源链 |
+| NDU 全局目标 | 原 FBSDE 合同、根暴露、费用界和实际 CVaR 反例已核 | 共同动态控制、实际成本、未见环境及完整净目标改善 |
 | 生产自主采用与回滚 | 研究事务有实际成功和失败恢复 | 独立生产采用合同及实际验收 |
 
 这些条目只在有真实结果时关闭。没有创建每小时续研任务，也没有用空转或单一长实验代替推导。后续按固定输入、唯一候选、完整结果和失败保留推进，不把执行时长或源码审阅当作成功。
@@ -339,9 +430,21 @@ V_{\pi'}-V_\pi=(I-K_{\pi'})^{-1}A_\pi^{\pi'}.
 [HAR]: https://arxiv.org/abs/2612.29121v1
 [TOOLS]: https://arxiv.org/abs/2612.27474v1
 [ASPIRE]: https://arxiv.org/abs/2612.29914v1
-[P4]: https://chatgpt.com/library?file_id=libfile_fde3_f-7882ac157aec8191bc0f1ce5e6b41344_8da960a3c0b48191a74898256d846263&account_id=personal
+[P4]: https://chatgpt.com/library?file_id=libfile_fde3_f-4a2eb96e3f308191a2bfcd3bcb51749e_8da960a3c0b48191a74898256d846263&account_id=personal
 [P4G]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11ce5c38852a9186db80ffa31c2b8f8c23655600/research/wsp_pocket4_effective_geometry_20261221_0b80/README_ZH.md
 [C3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_research_continuation_20261220_v62_6016/three_conflict_all_legal_actual/REPORT_ZH.md
 [H319]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/e96704e0de51df0eaaba0cda6de7935071136dc8/experiments/weight/hia_fixed_rows_real319_byte_composition_source_20261221_v1/actual_v3/ACTUAL_REPORT_ZH.md
-[CLOUD]: https://chatgpt.com/library?file_id=libfile_fde3_f-e5f8de0be88c81918c6eba096020c874_8da960a3c0b48191a74898256d846263&account_id=personal
+[CLOUD]: https://chatgpt.com/library?file_id=libfile_fde3_f-1058840113488191a99fdbb68abcbef8_8da960a3c0b48191a74898256d846263&account_id=personal
 [CONST]: https://chatgpt.com/library?file_id=libfile_fde3_f-09f18173314c81919d93c9bb8434c305_8da960a3c0b48191a74898256d846263&account_id=personal
+[POSTACT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d07ab11c093e93f689898b181f6562ba9d91ae9/qualification/wsp_research_continuation_20261220_v65_6016/postcutoff_three_arm_actual/Hepta_PostCutoff_River_Three_Arm_Actual_And_Qualification_Failure_ZH.md
+[Q147ACT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d8a6f13b957c22c22551d48fd5240d8ef8048145/qualification/wsp_research_continuation_20261220_v63_6016/q147_single_lp_negative_actual/afteronly/REPORT_Q147_SINGLE_LP_NEGATIVE_ZH.md
+[ZERO]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c5c63403176439f56c49a4ef8b4aef5c3dc5b449/qualification/wsp_research_continuation_20261220_v64_6016/unused_unit_one_edit/Unused_Unit_Gradient_Lock_And_One_Edit_ZH.md
+[ZEROV2]: https://github.com/TrillionniumFoundation/hepta-runtime/tree/d18c6d7547a4a3ee8957b799ecee88a29b1c4df6/experiments/weight/unused_unit_single_edit_source_20261221/v2
+[ZEROACT]: https://chatgpt.com/library?file_id=libfile_fde3_f-5ef121884c488191bc9fbff052742b97_8da960a3c0b48191a74898256d846263&account_id=personal
+[RA3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/README.zh.md
+[RANKACT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d07ab11c093e93f689898b181f6562ba9d91ae9/qualification/wsp_research_continuation_20261220_v65_6016/same_objective_rank_one/Rank_One_Same_Objective_Actual_ZH.md
+[RANKTHEORY]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d07ab11c093e93f689898b181f6562ba9d91ae9/qualification/wsp_research_continuation_20261220_v65_6016/same_objective_rank_one/Rank_One_Same_Objective_Theory_ZH.md
+[H40]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/d6d04c5277e16ae1167211bf3bfe19a3d3addbe5/experiments/weight/hia_midpoint_rank_aggregate_qualification_20261221_v1/retained_elf_v2/ACTUAL_REPORT_ZH.md
+[NDUSPEC]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95/docs/learning/NDU_FBSDE_SPEC.md
+[CVAR]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95/research/wsp_risk_control_planning_20261221_0b80/Case_Report_ZH.md
+[NDUTHEORY]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d07ab11c093e93f689898b181f6562ba9d91ae9/qualification/wsp_research_continuation_20261220_v63_6016/ndu_and_storage_theory/NDU_Distribution_Action_Gates_And_First_Passage_ZH.md
