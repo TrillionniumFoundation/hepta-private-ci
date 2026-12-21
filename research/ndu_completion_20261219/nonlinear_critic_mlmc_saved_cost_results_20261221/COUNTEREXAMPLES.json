@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "case": "counterexample:plugin_gradient",
+      "kind": "counterexample",
+      "plugin": "2",
+      "target": "1"
+    },
+    {
+      "cap": 2,
+      "case": "counterexample:missing_level_weight",
+      "infinite_target": "1",
+      "kind": "counterexample",
+      "proper_capped": "5/4",
+      "wrong": "2275/2048"
+    },
+    {
+      "cap": 1,
+      "case": "counterexample:renormalized_old_denominator",
+      "infinite_target": "1",
+      "kind": "counterexample",
+      "original_head_mass": "55/64",
+      "proper_capped": "3/2",
+      "wrong": "96/55"
+    },
+    {
+      "atoms": 25,
+      "case": "counterexample:uncoupled_linear_variance",
+      "coarse_draws": 4,
+      "coupled_linear_second": "0",
+      "fine_draws": 4,
+      "independent_mean": "0",
+      "independent_second": "1/8",
+      "kind": "counterexample",
+      "scope": "coupled comparison is a same-sample linear identity; no RNG"
+    }
+  ],
+  "saved_checks": [
+    {
+      "actual": [
+        "2",
+        "1"
+      ],
+      "case": "counterexample:plugin_gradient",
+      "check": "exact_values",
+      "expected": [
+        "2",
+        "1"
+      ],
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": true,
+      "case": "counterexample:plugin_gradient",
+      "check": "nonzero_bias",
+      "expected": true,
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": [
+        "2275/2048",
+        "5/4"
+      ],
+      "case": "counterexample:missing_level_weight",
+      "check": "exact_values",
+      "expected": [
+        "2275/2048",
+        "5/4"
+      ],
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": true,
+      "case": "counterexample:missing_level_weight",
+      "check": "nonzero_error",
+      "expected": true,
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": [
+        "96/55",
+        "3/2"
+      ],
+      "case": "counterexample:renormalized_old_denominator",
+      "check": "exact_values",
+      "expected": [
+        "96/55",
+        "3/2"
+      ],
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": true,
+      "case": "counterexample:renormalized_old_denominator",
+      "check": "nonzero_error",
+      "expected": true,
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": "1",
+      "case": "counterexample:uncoupled_linear_variance",
+      "check": "mass",
+      "expected": "1",
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": "0",
+      "case": "counterexample:uncoupled_linear_variance",
+      "check": "mean_correction",
+      "expected": "0",
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": "1/8",
+      "case": "counterexample:uncoupled_linear_variance",
+      "check": "second_moment",
+      "expected": "1/8",
+      "passed": true,
+      "relation": "eq"
+    },
+    {
+      "actual": "0",
+      "case": "counterexample:uncoupled_linear_variance",
+      "check": "same_sample_linear_identity",
+      "expected": "0",
+      "passed": true,
+      "relation": "eq"
+    }
+  ],
+  "scope": "Unmodified saved values; the wrong old denominator is not the conditioned estimator."
+}
