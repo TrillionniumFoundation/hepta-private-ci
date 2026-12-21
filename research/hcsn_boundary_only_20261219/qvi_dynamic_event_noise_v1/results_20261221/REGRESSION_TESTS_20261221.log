@@ -1,0 +1,74 @@
+
+=== qvi_dynamic_event_noise_v1 ===
+test_correlated_propagation_by_hand_and_psd (test_noise_geometry.GeometryTests.test_correlated_propagation_by_hand_and_psd) ... ok
+test_hand_computed_correlated_gls (test_noise_geometry.GeometryTests.test_hand_computed_correlated_gls) ... ok
+test_invalid_or_singular_fusion_inputs (test_noise_geometry.GeometryTests.test_invalid_or_singular_fusion_inputs) ... ok
+test_invalid_propagation_inputs (test_noise_geometry.GeometryTests.test_invalid_propagation_inputs) ... ok
+test_scale_and_unit_equivariance (test_noise_geometry.GeometryTests.test_scale_and_unit_equivariance) ... ok
+test_all_singular_or_malformed_groups_rejected (test_noise_geometry.PairwiseTests.test_all_singular_or_malformed_groups_rejected) ... ok
+test_disjoint_pair_fusion (test_noise_geometry.PairwiseTests.test_disjoint_pair_fusion) ... ok
+test_fused_bounds_rejection_without_clipping (test_noise_geometry.PairwiseTests.test_fused_bounds_rejection_without_clipping) ... ok
+test_fusion_overflow_keeps_attempted_solve_costs (test_noise_geometry.PairwiseTests.test_fusion_overflow_keeps_attempted_solve_costs) ... ok
+test_input_contract_before_identifier_calls (test_noise_geometry.PairwiseTests.test_input_contract_before_identifier_calls) ... ok
+test_noisy_consistency_diagnostic_and_missing_status_keep_evidence_and_costs (test_noise_geometry.PairwiseTests.test_noisy_consistency_diagnostic_and_missing_status_keep_evidence_and_costs) ... ok
+test_out_of_bounds_groups_rejected_before_propagation (test_noise_geometry.PairwiseTests.test_out_of_bounds_groups_rejected_before_propagation) ... ok
+test_real_identifier_rejections_keep_zero_reverse_counts (test_noise_geometry.PairwiseTests.test_real_identifier_rejections_keep_zero_reverse_counts) ... ok
+test_sixty_four_trajectory_limit_is_inclusive (test_noise_geometry.PairwiseTests.test_sixty_four_trajectory_limit_is_inclusive) ... ok
+test_bp_gradient_check_failure_retains_counts_without_optimizer (test_noise_runner.NoiseRunnerTests.test_bp_gradient_check_failure_retains_counts_without_optimizer) ... ok
+test_forward_initialization_is_charged_and_training_only (test_noise_runner.NoiseRunnerTests.test_forward_initialization_is_charged_and_training_only) ... ok
+test_generation_failure_is_persisted_without_fitting (test_noise_runner.NoiseRunnerTests.test_generation_failure_is_persisted_without_fitting) ... {"seed": 1, "level": 0, "status": "generation_failed", "message": "synthetic generator failure"}
+ok
+test_persistence_is_create_only_and_rejects_nonfinite_json (test_noise_runner.NoiseRunnerTests.test_persistence_is_create_only_and_rejects_nonfinite_json) ... ok
+test_prefix_rejection_never_falls_back_to_forward_or_bp (test_noise_runner.NoiseRunnerTests.test_prefix_rejection_never_falls_back_to_forward_or_bp) ... ok
+test_quality_failure_suppresses_time_ratio (test_noise_runner.NoiseRunnerTests.test_quality_failure_suppresses_time_ratio) ... ok
+test_replay_error_keeps_completed_counts_and_partial_trace (test_noise_runner.NoiseRunnerTests.test_replay_error_keeps_completed_counts_and_partial_trace) ... ok
+test_source_commit_refuses_implicit_or_malformed_ref (test_noise_runner.NoiseRunnerTests.test_source_commit_refuses_implicit_or_malformed_ref) ... ok
+test_unknown_method_cannot_silently_become_prefix (test_noise_runner.NoiseRunnerTests.test_unknown_method_cannot_silently_become_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.045s
+
+OK
+
+=== qvi_dynamic_forward_fit_v1 ===
+test_analytic_jacobian_finite_difference_and_shared_cache (test_forward_fit.ForwardFitTests.test_analytic_jacobian_finite_difference_and_shared_cache) ... ok
+test_bounds_options_and_observation_contracts (test_forward_fit.ForwardFitTests.test_bounds_options_and_observation_contracts) ... ok
+test_duplicate_starts_have_independent_caches (test_forward_fit.ForwardFitTests.test_duplicate_starts_have_independent_caches) ... ok
+test_finite_extreme_targets_reject_loss_overflow_with_costs (test_forward_fit.ForwardFitTests.test_finite_extreme_targets_reject_loss_overflow_with_costs) ... ok
+test_invalid_starts_are_retained_and_later_start_runs (test_forward_fit.ForwardFitTests.test_invalid_starts_are_retained_and_later_start_runs) ... ok
+test_model_failure_keeps_counts_partial_trace_and_next_start (test_forward_fit.ForwardFitTests.test_model_failure_keeps_counts_partial_trace_and_next_start) ... ok
+test_small_noise_fit_is_reproducible_and_all_starts_charged (test_forward_fit.ForwardFitTests.test_small_noise_fit_is_reproducible_and_all_starts_charged) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.112s
+
+OK
+
+=== audit ===
+test_recomputes_all_gates_and_reproducibly_archives_every_byte (test_noise_evidence.EvidenceTests.test_recomputes_all_gates_and_reproducibly_archives_every_byte) ... ok
+test_rejects_candidate_change_after_selection (test_noise_evidence.EvidenceTests.test_rejects_candidate_change_after_selection) ... ok
+test_rejects_changed_normalized_noise_and_unpaired_observations (test_noise_evidence.EvidenceTests.test_rejects_changed_normalized_noise_and_unpaired_observations) ... ok
+test_rejects_missing_case_and_duplicate_run_names (test_noise_evidence.EvidenceTests.test_rejects_missing_case_and_duplicate_run_names) ... ok
+test_rejects_speed_ratio_when_quality_failed (test_noise_evidence.EvidenceTests.test_rejects_speed_ratio_when_quality_failed) ... ok
+test_rejects_stale_rmse_and_unfunded_inclusive_time (test_noise_evidence.EvidenceTests.test_rejects_stale_rmse_and_unfunded_inclusive_time) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.063s
+
+OK
+
+=== qvi_dynamic_v1 ===
+test_rank_failure_is_rejected (test_identify_dynamic.DynamicIdentificationTests.test_rank_failure_is_rejected) ... ok
+test_thirty_parameters_and_heldout_rollout (test_identify_dynamic.DynamicIdentificationTests.test_thirty_parameters_and_heldout_rollout) ... ok
+test_zero_occupancy_and_queue_inconsistency_are_rejected (test_identify_dynamic.DynamicIdentificationTests.test_zero_occupancy_and_queue_inconsistency_are_rejected) ... ok
+test_actual_qvi_roots_both_regimes_and_arbitrary_width (test_qvi_dynamic.DynamicQviTests.test_actual_qvi_roots_both_regimes_and_arbitrary_width) ... ok
+test_inadmissible_probability_and_partial_failure (test_qvi_dynamic.DynamicQviTests.test_inadmissible_probability_and_partial_failure) ... ok
+test_locality_is_enforced_in_value_and_tangent (test_qvi_dynamic.DynamicQviTests.test_locality_is_enforced_in_value_and_tangent) ... ok
+test_mass_queue_update_order_and_restart (test_qvi_dynamic.DynamicQviTests.test_mass_queue_update_order_and_restart) ... ok
+test_three_cell_chain_causality_and_cut (test_qvi_dynamic.DynamicQviTests.test_three_cell_chain_causality_and_cut) ... ok
+test_vjp_jvp_and_full_parameter_finite_differences (test_qvi_dynamic.DynamicQviTests.test_vjp_jvp_and_full_parameter_finite_differences) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.374s
+
+OK
