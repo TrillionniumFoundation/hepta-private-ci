@@ -762,6 +762,9 @@ class NduValidationTests(unittest.TestCase):
 from test_ndu_original_evidence import NduOriginalEvidenceTests
 from test_ndu_abi_report import NduExecutionRecordTests
 
+# Lifecycle unit controls inject fake process and signal APIs.
+from test_validation_stage_ownership import StageOwnershipTests
+
 
 if __name__ == "__main__":
     unittest.main()

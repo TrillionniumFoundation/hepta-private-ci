@@ -403,7 +403,15 @@ class Run:
                                             item["reap_error"] = f"{type(error).__name__}: {error}"
                                         # No second blocking wait or extra execution
                                         # window after the one cancellation interval.
-                                        if process.poll() is None:
+                                        kill_group = process.poll() is None
+                                        if not kill_group:
+                                            try:
+                                                os.killpg(process.pid, 0)
+                                            except ProcessLookupError:
+                                                pass
+                                            else:
+                                                kill_group = True
+                                        if kill_group:
                                             item["outer_group_kill_attempts"] = 1
                                             try:
                                                 os.killpg(process.pid, signal.SIGKILL)
