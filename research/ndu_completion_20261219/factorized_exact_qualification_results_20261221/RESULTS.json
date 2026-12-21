@@ -1,0 +1,213 @@
+{
+  "actual_terminal": {
+    "cancelled": false,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "all_signed_difference_pairs_retained": true,
+  "archive": {
+    "bytes": 1650500,
+    "sha256": "435308ea94267da3a149bde35d89c689741b08770d111e46b61d257c02b4f06c"
+  },
+  "array_payloads_decoded_by_summary": false,
+  "checks": {
+    "condition": 2089,
+    "failed": 0,
+    "numeric": 1359,
+    "total": 3448
+  },
+  "cleanup": {
+    "complete": true,
+    "final_waitid": "ECHILD",
+    "live_polls": 0,
+    "observed": []
+  },
+  "counts": {
+    "actual_forward_macs": 72386880,
+    "anchor_forwards": 9,
+    "backward_macs": null,
+    "categorical_draws": 0,
+    "difference_comparisons": 216,
+    "gradient_tensor_comparisons": 324,
+    "optimizer_updates": 0,
+    "perturbed_forwards": 216,
+    "validation_or_test_arrays_opened": false
+  },
+  "derived_public_projection": true,
+  "difference_maximum_recomputed_absolute_error": 2.31330338565372e-10,
+  "driver_exit_code": 0,
+  "elapsed_seconds": {
+    "outer_before_final_seal": 8.227261485066265,
+    "science": 7.443084314931184
+  },
+  "events": [
+    "owner_prepared",
+    "leader_created",
+    "leader_observed_unreaped",
+    "group_signal_precondition",
+    "group_signal_attempt",
+    "group_signal_result",
+    "leader_reaped",
+    "adopted_final",
+    "execution_close_attempt"
+  ],
+  "gradient_maximum_saved_error": 2.2985086056692694e-16,
+  "identity_before_after_equal": true,
+  "inner_exit_code": 0,
+  "journal_complete": true,
+  "negative_analytic_directional_derivatives": 104,
+  "negative_finite_difference_derivatives": 104,
+  "passed": true,
+  "plan": {
+    "anchor_forwards": 9,
+    "budget": 18000,
+    "categorical_draws": 0,
+    "difference_atol": 5e-09,
+    "difference_comparisons": 216,
+    "difference_rtol": 2e-05,
+    "difference_steps": [
+      1e-05,
+      3e-06
+    ],
+    "direction_seed_offset": 1300000,
+    "dtype": "float64",
+    "feature_atol": 2e-11,
+    "fee": 5e-06,
+    "forward_macs": 72386880,
+    "forward_macs_per_input": {
+      "complete": 202912,
+      "dense": 646432,
+      "shared": 153632
+    },
+    "gradient_atol": 2e-09,
+    "gradient_rtol": 2e-08,
+    "gradient_tensor_comparisons": 324,
+    "ids": [
+      1059,
+      205
+    ],
+    "instances": [
+      "dense",
+      "complete",
+      "shared"
+    ],
+    "interop_threads": 1,
+    "intraop_threads": 2,
+    "mass_atol": 2e-13,
+    "objective_atol": 2e-10,
+    "objectives": [
+      "utility",
+      "h",
+      "lower"
+    ],
+    "optimizer_updates": 0,
+    "parameters": 18,
+    "perturbed_forwards": 216,
+    "probability_atol": 2e-10,
+    "qualification_wait_seconds": 900,
+    "reward_atol": 2e-12,
+    "rows": [
+      0,
+      1
+    ],
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "span": 1.04208
+  },
+  "raw_identity": {
+    "DRIVER_WAIT.json": {
+      "bytes": 1241,
+      "sha256": "9a09fcde11a0c792cbef13ea4a96fb50b9de62d8c9d1be0f4ed8a2f86bfb9653"
+    },
+    "EXIT_RECEIPT.json": {
+      "bytes": 1011,
+      "sha256": "247f02d34b458852f62a90589d5af923714a8df25b652ec080baf129c3d6629d"
+    },
+    "MANIFEST.json": {
+      "bytes": 3606,
+      "sha256": "49b3186d2683d97627aca96ab3b4ae224d0baac7db54aef1be420b68b7de3511"
+    },
+    "RESULT.json": {
+      "bytes": 28183,
+      "sha256": "d87252f68f56e32bd73ec13a872a0606a43fc3915820e6bad9436e93ba2698de"
+    },
+    "events.jsonl": {
+      "bytes": 1636,
+      "sha256": "1663db31ba9f4d5f280e424d3a48c1fc56cead00c8bb59a9703a0415d531ce2d"
+    },
+    "qualification/MANIFEST.json": {
+      "bytes": 2340,
+      "sha256": "f3c521bb620603b988027d80fdb1359622c40a2534688b537294070330bd7904"
+    },
+    "qualification/RESULT.json": {
+      "bytes": 16924,
+      "sha256": "8873ca8ae5348f9d974f060e32795e602a974fe4bfe17941c4b118b4798630a3"
+    },
+    "qualification/checks.jsonl": {
+      "bytes": 530707,
+      "sha256": "16d54d1fe86f714fb4a977a1043ab07257460938dbee13345bc3d55c03a07f54"
+    }
+  },
+  "schema": "hepta.factorized-exact-qualification.public-projection.v1",
+  "scientific_rerun": false,
+  "seeds": [
+    {
+      "artifact": {
+        "bytes": 484051,
+        "sha256": "a48ea1761bc55fcc5b461e1787a14d94f905a5344c4174ae4dcaddc2be0f1cfb"
+      },
+      "difference_comparisons": 72,
+      "difference_seconds": 1.1337379650212824,
+      "forward_macs": 24128960,
+      "gradient_seconds": 0.12957277614623308,
+      "gradient_tensor_comparisons": 108,
+      "perturbed_forwards": 72,
+      "seed": 1103
+    },
+    {
+      "artifact": {
+        "bytes": 484071,
+        "sha256": "9392220e06c0948cd1a05837d08a3a3194989c6b323a5853f8dfd0f01e282050"
+      },
+      "difference_comparisons": 72,
+      "difference_seconds": 1.127875731093809,
+      "forward_macs": 24128960,
+      "gradient_seconds": 0.1371224159374833,
+      "gradient_tensor_comparisons": 108,
+      "perturbed_forwards": 72,
+      "seed": 2207
+    },
+    {
+      "artifact": {
+        "bytes": 484065,
+        "sha256": "3f0302bc18da6f28e1b05aa8e5ffb37fe986996681ef985d5da91e9ecb848575"
+      },
+      "difference_comparisons": 72,
+      "difference_seconds": 1.0671606839168817,
+      "forward_macs": 24128960,
+      "gradient_seconds": 0.11805820208974183,
+      "gradient_tensor_comparisons": 108,
+      "perturbed_forwards": 72,
+      "seed": 3301
+    }
+  ],
+  "source_identity": {
+    "execution_freeze": {
+      "bytes": 743,
+      "sha256": "61a9dee548fcbed5740fd6854c1db65c053db0cfc4987abbcf81f53d8bafb02f"
+    },
+    "science_freeze": {
+      "bytes": 3467,
+      "sha256": "3d002001cfea467b18ad5435a7680b9faed87d40a429fd9b5cdae154c4313a3e"
+    }
+  },
+  "source_publication": "fa71c67c61f57515b15ff844db4c22d0ef4c49b4",
+  "timing_scope": "Qualification and evidence persistence; not a paired training throughput benchmark."
+}
