@@ -1,0 +1,36 @@
+{
+  "schema": "representation_compatibility_protocol_v1",
+  "source_freeze_required": true,
+  "runs": 1,
+  "timeout_seconds": 60,
+  "threads": 1,
+  "model_calls": 0,
+  "fit_calls": 0,
+  "inputs": {
+    "field_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "only_arrays": [
+      "centers",
+      "labels"
+    ],
+    "vocabulary": 50304,
+    "threshold": {
+      "numerator": 951,
+      "denominator": 1000
+    }
+  },
+  "tests": [
+    "six exact rational fixtures",
+    "finite-logit equality boundary",
+    "signed zero and invalid input",
+    "independent rational 120-grid simplex maximum",
+    "pair Lipschitz bound for fixed 5 differences by 9 offsets",
+    "existing 33 cached F32 centers only"
+  ],
+  "forbidden": [
+    "new corpus or IID arrays",
+    "fitting or model forward",
+    "write existing fields",
+    "retry unknown effect"
+  ],
+  "output": "run_v1/RESULTS.json"
+}
