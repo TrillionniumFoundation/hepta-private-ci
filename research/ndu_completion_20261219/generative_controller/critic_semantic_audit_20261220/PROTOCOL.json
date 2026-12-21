@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.ndu.retrospective-critic-semantic-audit.v1",
+  "analysis_status": "retrospective; prior cohort outcomes and constant-stop proof are known",
+  "original_source_commit": "5030a5af",
+  "new_model_calls": 0,
+  "retraining_or_policy_selection": false,
+  "original_candidates": 36,
+  "original_selected_families": 12,
+  "original_frozen_test_policies": 23,
+  "paired_contexts": 96,
+  "paired_model_calls": 192,
+  "groups": "all 96; three original splits; all twelve original participants",
+  "diagnostic_metrics": ["legacy byte-edit quality", "missing-character accuracy", "known-character accuracy", "exact caption"],
+  "rates": ["0", "1/256", "1/64"],
+  "risk_coefficient": "1",
+  "critic_validation": "Compare predicted exponential moments with observed exp(cost-quality), not log(observation) as a conditional-log-moment target; compare against training-only constant mean. Report aggregate residual, RMSE, Poisson deviance, clipping and realized action ranking.",
+  "information_limit": "One realized path per action and input cannot identify pointwise conditional moments or prove conditional calibration.",
+  "oracle_scope": "Realized paired hindsight envelope using observed targets and both outputs. Infeasible online; not an estimator of the optimal expected conditional policy value.",
+  "cost_scope": "Reuse actual recorded generation costs; every hypothetical selected prefix is replay, not a new online execution. Include initial tokens in each complete prefix.",
+  "evaluation_scope": "Diagnostic reanalysis of already revealed public annotation text. No independent new test, population significance, natural audio/video/image claim, or new NDU training gain.",
+  "source_license": "CC BY-NC 4.0 for EPIC-KITCHENS-100 annotations"
+}
