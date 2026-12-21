@@ -43,7 +43,7 @@ SOURCE_HASHES = {
     "codex-rs/app-server/tests/suite/v2/turn_start_zsh_fork.rs":
         "148c89c2a4531f3a374bc0cc439090f794187b2856ad86c6f9b3b03d61242408",
     "codex-rs/core/tests/common/lib.rs":
-        "1f38d34357b3c5542f8178a69ec316c11c2c758afaa0aeef76fb24908fe4d1b5",
+        "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/app-server/tests/suite/zsh":
         "6f94e90693a7c6dcdc57bd8044786a7cdd0ccaa32f1815d5a1e47c3ce8a49d81",
 }
