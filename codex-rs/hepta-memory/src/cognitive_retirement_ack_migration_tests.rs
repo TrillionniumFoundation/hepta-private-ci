@@ -181,12 +181,13 @@ async fn retirement_migration_preserves_existing_restrict_children_and_immutable
     let schema = schema_inventory(&pool).await;
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR
-        .run_direct(None, &mut *transaction, false)
+        .run_direct(/*target*/ Some(20), &mut *transaction, /*skip*/ false)
         .await
         .unwrap();
     transaction.commit().await.unwrap();
     assert_eq!(retained_rows(&pool).await, rows);
-    assert_complete_compiled_ledger(&pool).await;
+    let target_ledger = migration_ledger(&pool).await;
+    assert_eq!(target_ledger.len(), 20);
     assert_eq!(&migration_ledger(&pool).await[..19], ledger.as_slice());
     let next_schema = schema_inventory(&pool).await;
     let unchanged = |entries: &Vec<(String, String, String, Option<String>)>| {
@@ -231,6 +232,19 @@ async fn retirement_migration_preserves_existing_restrict_children_and_immutable
     .unwrap_err();
     assert!(orphan.to_string().contains("FOREIGN KEY constraint failed"));
     assert_eq!(retained_rows(&pool).await, rows);
+
+    // The schema comparison above is specific to migration 20. Also keep
+    // this populated database covered through the full current migration set.
+    let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
+    MIGRATOR
+        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+        .await
+        .unwrap();
+    transaction.commit().await.unwrap();
+    assert_complete_compiled_ledger(&pool).await;
+    assert_eq!(&migration_ledger(&pool).await[..20], target_ledger.as_slice());
+    assert_eq!(retained_rows(&pool).await, rows);
+    assert_settled_foreign_keys(&pool).await;
     pool.close().await;
 }
 

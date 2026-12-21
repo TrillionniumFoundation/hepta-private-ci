@@ -111,13 +111,14 @@ async fn notes_fence_migration_preserves_v20_ack_rows_restrict_children_and_sche
 
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR
-        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+        .run_direct(/*target*/ Some(21), &mut *transaction, /*skip*/ false)
         .await
         .unwrap();
     transaction.commit().await.unwrap();
     assert_eq!(retained_rows(&pool).await, rows);
     assert_eq!(foreign_key_graph(&pool).await, foreign_keys);
-    assert_complete_compiled_ledger(&pool).await;
+    let target_ledger = migration_ledger(&pool).await;
+    assert_eq!(target_ledger.len(), 21);
     assert_eq!(&migration_ledger(&pool).await[..20], ledger.as_slice());
     let after_columns: Vec<String> = sqlx::query_scalar(
         "SELECT name FROM pragma_table_info('cognitive_local_events') ORDER BY cid",
@@ -190,6 +191,20 @@ async fn notes_fence_migration_preserves_v20_ack_rows_restrict_children_and_sche
     .unwrap();
     probe.rollback().await.unwrap();
     assert_eq!(retained_rows(&pool).await, rows);
+    assert_no_fence_guard(&pool).await;
+
+    // The schema comparison above is specific to migration 21. Also keep
+    // this populated database covered through the full current migration set.
+    let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
+    MIGRATOR
+        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+        .await
+        .unwrap();
+    transaction.commit().await.unwrap();
+    assert_complete_compiled_ledger(&pool).await;
+    assert_eq!(&migration_ledger(&pool).await[..21], target_ledger.as_slice());
+    assert_eq!(retained_rows(&pool).await, rows);
+    assert_eq!(foreign_key_graph(&pool).await, foreign_keys);
     assert_no_fence_guard(&pool).await;
     pool.close().await;
 }
