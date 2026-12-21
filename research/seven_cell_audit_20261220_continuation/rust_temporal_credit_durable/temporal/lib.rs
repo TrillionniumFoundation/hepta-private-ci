@@ -36,4 +36,8 @@ pub use training_types::*;
 mod training_authority_fixture;
 #[cfg(test)]
 mod training_fixture;
+#[cfg(test)]
+mod training_tests;
 
+#[cfg(test)]
+mod training_cold_tests;
