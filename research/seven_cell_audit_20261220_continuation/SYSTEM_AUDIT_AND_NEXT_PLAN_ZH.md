@@ -8,23 +8,24 @@
 
 下一步应保留 owner、请求固定、journal、工件版本和共享执行基础，重构计算后端、状态与学习接口。七个谱系已有可执行组合，但成熟度差异很大；现有研究分支还包含 main 没有的真实 Rust learner 和持久训练／发布代码。
 
-本轮已经做出原生 HIA backward 和真实 temporal-credit→head 更新适配器，并完成预先冻结的正则化实验。实验取得了明确的局部改善，同时显示普通线性基线仍领先。应依据这些结果调整学习方法和计算模板。
+本轮已经完成原生 HIA backward、有界共享 drive 学习、真实 temporal-credit→head 更新及受控持久 attempt，并选择性接入多 cell runner。统一七 crate 功能门禁取得 774 项通过与另一次独立冷恢复 1 项通过。预先冻结的正则化实验取得局部改善，同时显示普通线性基线仍领先；后续学习方法和计算模板依据这些结果调整。
 
 ## 2. 审计覆盖与分支事实
 
 | 对象 | 固定版本 | 本轮核对 |
 |---|---|---|
-| main | dd25ea192c1be82044066706d38d894f74865ee6 | 12,636 个跟踪文件，239 份 Cargo manifest 全部解析 |
-| 七细胞研究 | 83250cb3ff8fdf7ed0d9eb7a190a1cd7b2af6b9a | 15,142 个跟踪文件，236 份 Cargo manifest 全部解析 |
+| main 原审计树 | dd25ea192c1be82044066706d38d894f74865ee6 | 原始全树审计：12,636 个跟踪文件，239 份 Cargo manifest 全部解析 |
+| main 增量截止 | 7e6060e2290d126527565933ba74a50836990ed0 | 仅 4 个测试/fixture 文件净变化；6 个 Sparse 核心、角色契约、4 个 population 及 14 个学习/发布入口均未变，见 [CURRENT_MAIN_READBACK_ZH.md](CURRENT_MAIN_READBACK_ZH.md) |
+| 七细胞研究原审计树 | 83250cb3ff8fdf7ed0d9eb7a190a1cd7b2af6b9a | 原始全树审计：15,142 个跟踪文件，236 份 Cargo manifest 全部解析 |
 | HIA product | e20ab931d1ebe5c4facf218a1e08df998b90c58c | 原生模块及调用资格清单 |
 | HIA rewrite | ec0748d4165d2accc613dcdc8bb95deb31195d60 | 相对上述 product ahead 111、behind 0，已包含其历史 |
 | HIA compiler | ef784f65c50bcc3c72ffffbb715caadcf0f96b44 | 固定 B3 实际构建执行，编译器未修改 |
 
-完整枚举 5,831 个远端 heads，对应 5,806 个不同 tip；完整读取并索引上述 main 与研究树的全部 blob。main 跟踪内容为 176,528,579 bytes，研究树为 366,117,222 bytes。语义精读集中在愿景、学习、七细胞、owner、状态/版本迁移、HIA 和实际实验调用链。
+原审计时完整枚举 5,831 个远端 heads，对应 5,806 个不同 tip；完整读取并索引 dd25ea1 与 83250cb 两棵原始固定树的全部 blob。main 跟踪内容为 176,528,579 bytes，研究树为 366,117,222 bytes。语义精读集中在愿景、学习、七细胞、owner、状态/版本迁移、HIA 和实际实验调用链。
 
 覆盖是**全树结构审计与关键链路深审**，没有声称逐行完成所有源码、全部分支或整个工作区测试。结构化摘要见 [COVERAGE_SUMMARY.json](audit_20261220/COVERAGE_SUMMARY.json)。完整本地内容清单在执行环境离线前已生成；原逐 blob SHA-256 归档尚不可访问。已从上述两个固定 Git 树恢复并同步 [完整结构索引](audit_20261220/structure_recovery/README_ZH.md)：两次 API 均 truncated=false，分别 12,636/15,142 个 blob。恢复件保留 path、mode、Git object SHA、size 和树归属，不能替代原逐文件内容 SHA-256 清单，也不构成一次新的全仓语义审计。
 
-main 与研究实际分叉：研究 ahead 502、behind 15,792，merge base 为 da959a4f229bf042310cef10e2827edfb453464a。GitHub compare 返回的 300 项文件是截断列表，不能用于声称完整文件差异。
+在原始固定比较 dd25ea1 与 83250cb 中，研究 ahead 502、behind 15,792，merge base 为 da959a4f229bf042310cef10e2827edfb453464a。GitHub compare 返回的 300 项文件是截断列表，不能用于声称完整文件差异。这些数值属于当时的固定比较，不是后续研究提交或 main 7e6060e 的重新计数。
 
 不能把 5,831 个分支全部直接合到 main：main 有大量当前产品增量，研究也有独有实现。应按接口、调用链与测试依赖吸收有效增量。相同 tip 的额外引用只有 25 个；大量分支的核心问题是分叉与集成成本，而非这些引用本身占用很多磁盘。
 
@@ -117,7 +118,7 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。进一步定向核查表明，prepare、encoder 状态视图、decide 的 sparse_tick、校准、proposal、完整 owner snapshot CAS、journal 解码/重算以及 witnessed 导出都含具体 Sparse 类型。六个核心文件在固定 main 与研究分支逐 blob 相同；换一个定义标签不足以支持另一种可恢复私有状态。
 
-main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 描述／身份合同，真实 CellPopulationRunV1 也已串起 enter→infer→decide→commit 与恢复；这些文件和模块在本次固定研究起点中尚不存在。本轮已选择性接入 main 原字节的四个 runner 文件，并在保留 A4 导出的 lib 中注册。[runner 集成证据](cell_population_integration/README_ZH.md)记录原仓 Rust 1.96、原 just/nextest 和三 crate 缩减环境中的9项定向测试，以及包含这9项的456通过、2跳过包回归。原配置不适配缩减成员的失败前缀和显式投影均保留。此阶段没有接入 cell_role.rs/V2 实际 kernel 分派，尚不等于第二私有内核或完整 learner→采用→新run生产链；最终A4组合资格另行记录。
+main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 描述／身份合同，真实 CellPopulationRunV1 也已串起 enter→infer→decide→commit 与恢复；这些文件和模块在本次固定研究起点中尚不存在。本轮已选择性接入 main 原字节的四个 runner 文件，并在保留 A4 导出的 lib 中注册。[runner 集成证据](cell_population_integration/README_ZH.md)记录原仓 Rust 1.96、原 just/nextest 和三 crate 缩减环境中的9项定向测试，以及包含这9项的456通过、2跳过包回归。原配置不适配缩减成员的失败前缀和显式投影均保留。此阶段没有接入 cell_role.rs/V2 实际 kernel 分派，尚不等于第二私有内核或完整 learner→采用→新run生产链；后续统一组合门禁已完成 774 项通过及单独冷恢复 1 项通过，结果按独立执行记录，不与本阶段 9 项或 456 项累加为独立样本；第二 kernel 分派和完整采用链仍未由该组合测试完成。
 
 完整来源与依赖见 [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md)。现成 PopulationSparseV2 的同宽范围是验证第二种 owned state 的较小切片；若要求实际连续时间 HIA，则应接已资格的二维 backward-Euler，同时实现 Q24 状态与时钟原子保存、原生调用 readback、Q24/Q12 转换及精确时间网格。两者验收目标不同，前者通过不能替后者销项。需要补充的执行合同如下：
 
@@ -134,9 +135,9 @@ HIA product/rewrite 清单分别约 83/111 个模块，其中 78/106 被标为 c
 
 本轮 live HIA 描述接口能返回 manifest，但一个执行路径因配置的 Python 不存在而失败。因此新增原生数值资格使用固定 B3 直接构建，未把 manifest 可读写成整个服务可用。最终 HIA 化还需每个产品消费者的真实调用、状态恢复和同语义比较；源码扩展名本身不足以支持完成度判断。
 
-持久训练进一步审计发现底层 Store<P,W>/Profile 已共享帧、锁、同步写入及恢复；限制在上层 Raw/Strict profile 的dense head、onehot supervision、ridge求解和retention完成语义。temporal-credit需新增独立版本的typed profile并复用存储，保留旧validator/wire。详见 [A4_DURABLE_COUPLING_ZH.md](A4_DURABLE_COUPLING_ZH.md)。
+持久训练审计发现底层 Store<P,W>/Profile 已共享帧、锁、同步写入及恢复；原限制在上层 Raw/Strict profile 的 dense head、one-hot supervision、ridge 求解和 retention 完成语义。本轮 A4b 已新增独立版本的 typed temporal profile，复用原存储并保留旧 validator/wire，完成受控来源接纳、一次原 A2 attempt 与冷恢复；生产数据权限、独立评价和采用仍需继续接线。原耦合分析见 [A4_DURABLE_COUPLING_ZH.md](A4_DURABLE_COUPLING_ZH.md)，已实现范围见下述 Stage1–3。
 
-[来源到采用的实际调用映射](SOURCE_TO_ADOPTION_GAPS_ZH.md)进一步确认：Agentd 原本已有完成记录发布、独立selection、授权cold-start和真实head评分消费者。A4b的缺口是连接现有strict source类型及消费合同，不是从零重写发布系统。HEPTACH1与native CellHeadArtifactV1需要分别保留payload digest和共同semantic head；现有held-out helper绑定ridge fit，不能用伪造fit接temporal候选。Agentd policy消费者与population runner仍是两条类型链，下一最小切片是原完成记录到native head的明确交接及独立评价输入绑定。
+[来源到采用的实际调用映射](SOURCE_TO_ADOPTION_GAPS_ZH.md)核对的是固定研究提交 98035e9f82585b6232e99837406a3ee26dc5c69a：该提交中的 Agentd 已有 strict 完成记录发布、独立 selection、授权 cold-start 和真实 head 评分消费者。它们不应写成当前 main 的同名能力；main 7e6060e 另有既有 tabular/shared-terminal 训练、发布和只读预测链，详见 [main 截止回读](CURRENT_MAIN_READBACK_ZH.md)。A4b 尚缺的是 temporal completion 与研究分支既有 strict source 类型及消费合同的接线。HEPTACH1 与 native CellHeadArtifactV1 必须分别保留 payload digest 和共同 semantic head；现有 held-out helper 绑定 ridge fit，不能用伪造 fit 接入 temporal 候选。Agentd policy 消费者与 population runner 仍是两条类型链，下一最小切片是原完成记录到 native head 的明确交接及独立评价输入绑定。
 
 ## 7. 最新研究对七谱系的具体启发
 
@@ -238,40 +239,40 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 两套真实依赖均通过 17/17：
 
-- A1 固定 9b849ab60cb26677831b3fcac409317093e9585e 的 174 个产品输入；它们与当前 main dd25 的同域三 crate 逐 blob 相同。
+- A1 固定 9b849ab60cb26677831b3fcac409317093e9585e 的 174 个产品输入；它们与原审计 main dd25 的同域三 crate 逐 blob 相同。
 - 当前研究 83250 的精确 233 个产品输入；无产品源码改写，Cargo manifests 不变。
 
 外层测试使用公开 CellPartitionOwnerV1，真实执行 admit→propose_cell_update→候选冷解码→head 前向；源 snapshot 不变。真实 frontier 改变后，旧请求在信用计算前返回 StaleSource。保留初次编译失败、后续通过记录和格式化前后 pins。实际测试在 ROG 独立目录运行。
 
-这只支持相应 CPU 三库与适配器的兼容性。父 head/payload 与已接纳 bundle 的真实关联、durable attempt、独立评价、选择、采用及新 run 消费，仍须走既有产品 owner。适配器不替代这些路径，HIA native 调用仍为 0。
+这两套 A2 阶段测试支持相应 CPU 三库与适配器的兼容性。后续 A3 已补充已接纳 bundle 与真实 head/payload 的关联，A4b Stage3 已补充受控来源下的 durable attempt 与冷恢复，最终组合资格另行记录。独立评价、选择、采用及下一 run 消费仍未由这些适配器完成；真实用户权限与生产来源接线也仍开放。上述 Rust 适配器测试的 HIA native 调用为 0。
 
 ### 已接纳 head 来源到 scalar-credit 的产品接线
 
 新增独立 [rust_cell_source_admission](rust_cell_source_admission/README_ZH.md)。真实工件owner发布、文件回读、bundle接纳及CURRENT复核后，适配器在同一回读边界严格解码实际head，再构建A2端口。payload、semantic head、bundle owner head、registry receipt及调用者声明的cell frontier分别记录。四份产品crate的285个固定输入和原A2八源码不变，新A3定向测试3/3通过；受控实例权重1→1.25，真实head输出1→1.125，源bundle/registry不变。保留依赖缓存不足、正常locked fetch、测试及最终格式化前后证据。
 
-关闭范围是head来源关联。shared-base/encoder真实语义、训练rows和cell frontier仍待各自owner接纳；A3直接调用port.propose，不能与A2外层owner测试拼成整条部署入口已通过。工件service重开回读也不等于A2 attempt持久化或下一run采用。
+A3 的关闭范围是 head 来源关联；shared-base/encoder 的真实语义及实际 CellPartition frontier 证明仍开放。A3 当时直接调用 port.propose，不能与 A2 外层 owner 测试拼成整条部署入口已通过；工件 service 重开回读也不等于 attempt 持久化或下一 run 采用。后续 A4b Stage3 已用受控管理员接纳其实际创建的 rows/payload，并验证 typed attempt 与冷恢复，但不代表真实用户 Memory/轨迹授权，也不把调用者声明的 cell frontier 变成产品 owner 证明。
 
 ### 持久训练接口改造与旧格式兼容
 
-[A4a 已接入产品源码](rust_raw_profile_learner_port/README_ZH.md)：现有 raw action-only profile 内部使用62行私有 learner port，五项方法委托真实 ridge learner。公开API、permit具体类型、授权consumer-entry、validators及原wire保持一致。产品共237行diff，最长受影响文件419行。
+[A4a 已接入研究分支的产品 crate](rust_raw_profile_learner_port/README_ZH.md)：现有 raw action-only profile 内部使用62行私有 learner port，五项方法委托真实 ridge learner。公开API、permit具体类型、授权consumer-entry、validators及原wire保持一致。产品共237行diff，最长受影响文件419行。
 
-原版本实际训练并导出8份admission/completion/artifact/journal/witness文件；新版本直接冷读同一字节，两个显式资格probe各1/1通过。新委托路径的17项原有生命周期gates全部通过，另列的2 ignored即上述两个已显式执行probe，不重复计数。三轮source drift为空；最后scoped just fmt，保留实测和最终源码pins，之后未重跑。冷读本身不创建learner或permit，不能与live gates混称同一次执行。
+原版本实际训练并导出8份admission/completion/artifact/journal/witness文件；新版本直接冷读同一字节，两个显式资格probe各1/1通过。新委托路径的17项原有生命周期gates全部通过，另列的2 ignored即上述两个已显式执行probe，不重复计数。三轮source drift为空；最后scoped just fmt，保留实测和最终源码 pins；该 A4a 阶段在最后格式化后未追加测试，后续统一组合门禁单列记录。冷读本身不创建learner或permit，不能与live gates混称同一次执行。
 
-[独立复核](audit_20261220/a4a_raw_profile_independent_review/REVIEW_ZH.md)通过：233份产品来源、两版246/247源条目、31文件交付与8份旧记录一致，19个关键profile文件字节不变。该改动复用现有存储并保留raw格式，不支持A2 temporal-credit durable attempt；typed temporal profile及其来源/权限/完成语义继续单独接线。受控FixtureAuthority也不代表真实用户训练权限。
+[独立复核](audit_20261220/a4a_raw_profile_independent_review/REVIEW_ZH.md)通过：233份产品来源、两版246/247源条目、31文件交付与8份旧记录一致，19个关键profile文件字节不变。该改动复用现有存储并保留raw格式，不支持A2 temporal-credit durable attempt；typed temporal profile 及受控来源、权限观测和完成语义已由后续 A4b 独立阶段接通；该结果不回写为 A4a 自身支持 temporal-credit。受控FixtureAuthority也不代表真实用户训练权限。
 
 ### typed持久训练的共用数据入口
 
-[A4b Stage1数据facade](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)已在产品新增CellTrainingDataProfileV1/CellTrainingDataJournalV1，复用原两帧Store、锁、witness、fsync及恢复。新profile固定独立文件域，绑定profile/schema/cap/owner，帧上限1MiB、owner bytes上限64KiB；只提供数据操作，受信profile的纯度是实现合同，Rust trait本身不证明任意第三方代码纯度。
+[A4b Stage1数据facade](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)已在研究分支的 hepta-neuron crate 新增 CellTrainingDataProfileV1/CellTrainingDataJournalV1，复用原两帧Store、锁、witness、fsync及恢复。新profile固定独立文件域，绑定profile/schema/cap/owner，帧上限1MiB、owner bytes上限64KiB；只提供数据操作，受信profile的纯度是实现合同，Rust trait本身不证明任意第三方代码纯度。
 
 新facade三项功能测试、原历史字节冷读一项、原raw生命周期17项通过；原writer没有重跑，2 ignored不重复计数。保留初次测试类型推断编译错误及修正前源码。新数据测试的临时二进制按原Temp生命周期删除，证据为真实断言及完整日志；旧raw八份文件仍可回读。原Store/raw/strict代码未改，未新增产品Cargo依赖，Stage1的temporal-credit调用为0。
 
-原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。typed temporal材料、真实A2 attempt及冷恢复整链仍在独立阶段接线。 [独立Stage1复核](audit_20261220/a4b_data_facade_independent_review/REVIEW_ZH.md)已通过其功能及来源绑定范围：303份基线、306份实测输入、32文件交付和8份旧fixture一致，369份审阅文件未变；同样保留全部上述限制。
+原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。Stage1 本身不覆盖 typed temporal 材料、真实 A2 attempt 或冷恢复整链；这些范围已由后续 Stage2–3 的独立实现和资格补充。 [独立Stage1复核](audit_20261220/a4b_data_facade_independent_review/REVIEW_ZH.md)已通过其功能及来源绑定范围：303份基线、306份实测输入、32文件交付和8份旧fixture一致，369份审阅文件未变；同样保留全部上述限制。
 
 ### typed材料及无执行的输入身份检查
 
 [A4b Stage2a](rust_temporal_credit_durable/stage2a_material/README_ZH.md)新增完整历史材料：从真实A3 CURRENT入口取得源head、各自来源身份、request、单坐标与全部rows，冷读采用相同A2纯输入检查及canonical往返。A2新增inspect_inputs/borrowed_inputs，原propose实现逐字不变。
 
-材料3项与原A2/A1/outer 17项定向测试均首轮通过，使用313项固定输入的隔离缩减workspace；公开justfile是cargo test --offline --locked的包装入口，不是完整monorepo/nextest资格。Stage2a没有typed completion或live permit。原不确定封存任务未被记为成功，另从匹配实测manifest的源建立独立sealed目录并完成fmt；最终格式化后未重测。完整26文件证据、失败/unknown口径及锁文件均已保存。 [独立Stage2a复核](audit_20261220/a4b_material_independent_review/REVIEW_ZH.md)核对全部313输入、26文件及301份未改来源，643份审阅文件保持不变；确认原身份块与完整propose尾段逐字一致，保留隔离workspace、格式化及尚未durable的范围。
+材料3项与原A2/A1/outer 17项定向测试均首轮通过，使用313项固定输入的隔离缩减workspace；公开justfile是cargo test --offline --locked的包装入口，不是完整monorepo/nextest资格。Stage2a没有typed completion或live permit。原不确定封存任务未被记为成功，另从匹配实测manifest的源建立独立sealed目录并完成fmt；该 Stage2a 阶段最终格式化后未重测。完整26文件证据、失败/unknown口径及锁文件均已保存。 [独立Stage2a复核](audit_20261220/a4b_material_independent_review/REVIEW_ZH.md)核对全部313输入、26文件及301份未改来源，643份审阅文件保持不变；确认原身份块与完整propose尾段逐字一致，保留隔离 workspace、格式化及该阶段仅覆盖材料、不覆盖 durable attempt 的范围。
 
 ### 原temporal completion的冷数据编码
 
@@ -285,9 +286,19 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 live阶段6项覆盖9个实际案例，总计4次原credit；另外独立进程cold probe读取同9组原journal/witness，未创建learner或authority，404个输入文件前后逐字一致。这个零新增credit是限定probe路径结论，并非额外全局插桩。precheck-current实际停在A3的ManifestTimeWindow检查，不能扩称已执行signed CURRENT/cache过期分支。
 
-全部404原文件、18快照、实际材料/完成记录/候选及45文件交付均已保留。[独立Stage3复核](audit_20261220/a4b_durable_independent_review/REVIEW_ZH.md)核对1,117份读取文件、316项未改旧来源和1,405行增量；没有功能阻断。此前隔离环境为Rust1.100和自定义just→cargo test，全部10个改动文件最终经格式化而未在该阶段重测，final manifest明确记录此事实。原仓Rust1.96、原锁及实际组合测试另作独立资格，不回写历史记录。
+全部404原文件、18快照、实际材料/完成记录/候选及45文件交付均已保留。[独立Stage3复核](audit_20261220/a4b_durable_independent_review/REVIEW_ZH.md)核对1,117份读取文件、316项未改旧来源和1,405行增量；没有功能阻断。此前隔离环境为Rust1.100和自定义just→cargo test，全部10个改动文件最终经格式化而未在该阶段重测，final manifest明确记录此事实。后续已在原仓 Rust 1.96、原锁依赖版本及有来源 pin 的缩减组合工作区完成新的统一资格：774 项通过，另一次独立冷恢复 1 项通过。该执行不把早期 Rust 1.100、隔离锁或自定义 just 阶段改记成原仓环境通过，也不是全 monorepo 测试。
 
 受控管理员审核其自己创建的rows/payload和原用途，不能视作真实用户Memory/轨迹权限。跨owner原子采用、生产数据接线、独立评价和下一run采用仍为后续完成判据；本阶段取得的是可恢复学习事实，未新增学习收益或RSI证据。
+
+### 原仓工具链下的统一组合资格与最终格式化
+
+[完整组合交付](combined_rust_qualification/tested/README_ZH.md)保存 473 个冻结源码/配置 payload、两条原 just/nextest 命令、完整日志、各自 JUnit 和 404 个实际保留文件。实际 Rust/Cargo 为 1.96.0，just 为 1.58.0，nextest 为 0.9.154；缩减为七 crate，显式投影了对缺失成员不适用的九条 nextest override，原配置与失败前缀均保留。50 个解析包的原版本、来源和校验身份完成核对，四项共享 feature 差异另行记录；这不是原完整 workspace 或整份原锁的字节等同声明。
+
+常规门禁 **774 passed、6 skipped**，命令墙钟 **63.103344106 秒**；随后独立进程的指定 cold probe **1 passed、13 filtered/skipped**，墙钟 **0.240479450 秒**。整个 driver 为 **64.017531061 秒、exit 0**。常规结束、cold 前后及封包回读的 404 个文件身份完全一致；两份 JUnit 分别含 774 与 1 个实际执行项且无 failure/error。两轮跳过数不相加；这些是功能测试项，不是独立学习样本。
+
+测试期间所有 473 个输入保持原字节。[最终 fix/fmt 交付](combined_rust_qualification/finalization/README_ZH.md)单独保留：原 scoped fix 首次因本地 synthetic Git 排除配置退出 101，修正本地 Git 范围后 FIX2 退出 0、源码零改动，日志仍有 4 条 Clippy warning。原 just fmt 退出 0，对 42 个活跃 Rust 文件中的 29 个进行了格式整理，其余受清单管理源码与 14 个原 formatter 上下文文件保持不变。没有在最终 fix/fmt 后追加测试。 [独立格式差异复核](audit_20261220/combined_format_independent_review/REVIEW_ZH.md)已确认 29 项仅为 use/pub use 拆分与排序，import 绑定相等，区段外源码字节相等；它是只读差异核验，不增加格式化后的测试执行。
+
+因此，774+1 绑定完整的 **combined_sources.zip 实测输入**；最终发布源码另有完整 manifest 与格式差异，不能声称与实测源码逐字相同或最终 fmt 后重新通过。该组合资格关闭同源、同工具链和依赖下的七 crate 功能兼容性，不替代第二 kernel 分派、生产权限、独立评价、模型采用或未来任务收益。
 
 ### 强线性基线已完成的原生数值资格
 
@@ -331,7 +342,9 @@ F(\theta-\eta(g+e))
 |---|---|---|
 | 已完成 | 完整固定协议复现及干净目录重建交付 | 全部源码/模型/预测/输入及独立审阅可回读；原历史字节仍未恢复 |
 | 已完成（受控功能） | A3→typed temporal持久接纳→一次原A2→冷恢复 | 9案例、4原credit、独立cold与404原文件；真实用户权限另行接线 |
-| P0 | 真实数据/轨迹权限、独立评价、发布与下一run采用 | 沿已有消费者采用实际候选，并在真实任务中读取新版本、核对收益和成本 |
+| 已完成（组合功能） | 原仓工具链/锁版本下的研究增量与 population 组合资格 | 774 项通过与独立冷恢复 1 项；FIX2 零源码改动；最后 fmt 成功，29 文件格式差异单独保留、未重测 |
+| P0 | A5a：temporal 完成记录到 native head 交接及独立评价输入绑定 | 保留 HEPTACH1/native 双 payload digest 和同一 semantic head；严格读取原 Completed，不重建许可，不冒充 ridge fit |
+| P0 | 真实数据/轨迹权限、独立评价、发布与下一 run 采用 | 接入固定研究分支已有 strict 消费者及真实授权；精确候选经新 run 的实际 inference/control 执行，核对收益和完整成本 |
 | 已完成（数值） | 强普通线性基线的 HIA 数值资格 | 6,144行实际native、逐行精确误差及符号、完整trace/build；产品owner接入另行验收 |
 | 已完成（有限组件） | HIA共享drive的有界累加和Q12学习更新 | 固定32轮、325科学native调用、完整误差递推、18实际下降及14平台 |
 | P1 | PRED 的完整参数学习、优化器及时间状态版本 | 更多参数/真实任务，重启一致，未来任务损失和旧任务保持 |
@@ -347,10 +360,11 @@ F(\theta-\eta(g+e))
 
 主线应保持当前产品行为，按契约和调用依赖吸收研究有效增量；HIA rewrite 已包含上述 product 历史，按具体差异推进即可。分支删除前核对可达性、补丁等价、有效独有源码和最终验收，不能仅因名称老旧或路径重复就删除。重复 fixtures、oracle、失败证据与迁移材料有不同用途。
 
-本轮已通过授权GitHub接口把源码、推导、实验、原生构建和独立审阅分批写入原研究分支 research/seven-cell-numerics-20261213-3f9c。每次更新ref核对预期父提交，没有强制覆盖main。主要交付入口如下：
+本轮已通过授权GitHub接口把源码、推导、实验、原生构建和独立审阅分批写入原研究分支 research/seven-cell-numerics-20261213-3f9c。每次更新ref核对预期父提交，没有修改 main；main 期间由其他工作推进至上述增量截止。主要交付入口如下：
 
 | 内容 | 入口 |
 |---|---|
+| main 最新固定增量 | [CURRENT_MAIN_READBACK_ZH.md](CURRENT_MAIN_READBACK_ZH.md) |
 | 固定两树完整结构 | [README_ZH.md](audit_20261220/structure_recovery/README_ZH.md) |
 | 正式实验、完整数组与干净目录重建 | [README.md](learning_regularization_evidence/formal_v2_reproduction/README.md) |
 | 全部事后组件诊断 | [README_ZH.md](learning_regularization_evidence/component_reproduction/README_ZH.md) |
@@ -362,6 +376,8 @@ F(\theta-\eta(g+e))
 | A4b原completion与独立复核 | [README_ZH.md](rust_temporal_credit_durable/stage2b_completion/README_ZH.md)、[REVIEW_ZH.md](audit_20261220/a4b_completion_independent_review/REVIEW_ZH.md) |
 | 受控temporal持久链与冷读 | [README_ZH.md](rust_temporal_credit_durable/stage3_durable/README_ZH.md)、[REVIEW_ZH.md](audit_20261220/a4b_durable_independent_review/REVIEW_ZH.md) |
 | 真实多cell runner集成 | [README_ZH.md](cell_population_integration/README_ZH.md) |
+| 七 crate 原工具链组合与最终格式化 | [README_ZH.md](combined_rust_qualification/tested/README_ZH.md)、[README_ZH.md](combined_rust_qualification/finalization/README_ZH.md) |
+| 实际来源、工件及采用消费者 | [SOURCE_TO_ADOPTION_GAPS_ZH.md](SOURCE_TO_ADOPTION_GAPS_ZH.md) |
 | 实际kernel/state接线 | [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md) |
 | 分化与联合更新推导 | [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md)、[CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md) |
 

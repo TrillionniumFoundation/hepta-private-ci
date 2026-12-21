@@ -62,7 +62,7 @@ HIA 负责 typed 参数、状态转换和结果处理，继续复用现有工具
 
 ### LEARN：完成可采用、可在下一 run 使用的局部改进
 
-当前已有真实 ridge/readout learner、A2 单坐标 temporal-credit 候选、A3 当前来源接纳以及 A4 分阶段持久数据工作。第一优先级是沿原 learner/Store/工件 owner 连接完整生命周期：来源→冻结材料→一次实际计算→保存原 attempt→独立评价→候选发布→选择与采用→下一 run 固定版本表。
+固定研究分支已有真实 ridge/readout learner、A2 单坐标 temporal-credit 候选、A3 当前来源接纳及 A4b 受控持久 attempt/冷恢复；统一七 crate 门禁已完成 774 项与独立 cold 1 项。下一最小切片是从原 Completed 交接 native head 并绑定独立评价输入，然后沿研究分支既有工件消费者推进发布、选择、授权采用和下一 run 固定版本表。生产数据/轨迹权限仍需真实来源接线；组合测试没有把这条完整采用链变成已完成。
 
 下一项 HIA 工作将已资格 VJP、梯度累加和有界更新接入同一学习 profile，同时保留模型参数、优化器、成本和旧任务评价。局部向量信用应依据真实轨迹和 eligibility 逐组计算，不能只给所有 cell 广播同一标量后假定一致。
 
@@ -72,14 +72,14 @@ HIA 负责 typed 参数、状态转换和结果处理，继续复用现有工具
 
 | 阶段 | 交付 | 完成判据 |
 |---|---|---|
-| I | 多 cell 执行器与 typed temporal 持久记录同源组合 | 同一冻结源码、同一工具链/依赖，原请求与原 attempt 可回读；真实调用和冷读分别计数 |
+| I：组合功能已完成 | 多 cell 执行器与 typed temporal 持久记录同源组合 | 原仓工具链下 774 项与独立 cold 1 项通过；测试原源码与最终格式化差异分别保留，尚非同一次任务中的训练采用闭环 |
 | II | 独立评价、候选工件、已有采用与下一 run | 选定的新权重确实改变后续真实任务输出，正在执行的旧 run 继续使用旧表 |
 | III | 第二种可恢复私有内核 | 同一 runner 实际消费两类 kernel/state，状态/时钟/优化器版本及旧请求解释可核对 |
 | IV | 七谱系共同完成真实任务 | 相同基础模型和预算下与固定 agent、固定 cell 组织逐层比较收益 |
 | V | 分化、split/merge 与路由学习 | 当前函数、未来优化轨迹及在途请求迁移分别验证；结构收益超过迁移和评价成本 |
 | VI | 多代改进器比较 | M′ 在未参与搜索的新任务族上提高后续改进效率，重复多代且计入全部成本 |
 
-阶段 II 优先复用现有真实发布、selection、adoption 入口。若缺少实际消费者，就补最小消费者并验证其任务结果；增加字段或产生候选文件本身不完成该阶段。
+阶段 II 的消费者定位固定于研究提交 98035e9，见 [SOURCE_TO_ADOPTION_GAPS_ZH.md](SOURCE_TO_ADOPTION_GAPS_ZH.md)。先补 temporal 完成记录到 native head 的明确交接，保留不同 payload digest 与同一 semantic head，再绑定独立评价输入；已有 ridge-fit held-out helper 不可伪造 fit 复用。main 7e6060e 的 tabular/shared-terminal 链与研究分支 dense-head 链分别登记。最终验收要求新 run 的真实消费与任务效果，增加字段或产生候选文件本身不完成该阶段。
 
 分化时保存当前输出与保持后续学习轨迹是两个不同验收。凸加权复制可保持当前加性贡献；SGD 的步长、Adam 的历史矩与 epsilon、正则项分配需要按推导变换。见 [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md)。组织切换同时冻结其版本表，旧 run 继续原表；新 run 只有在采用完成后取得新表。
 
