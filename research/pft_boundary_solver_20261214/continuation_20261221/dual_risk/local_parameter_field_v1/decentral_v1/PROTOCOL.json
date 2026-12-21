@@ -1,0 +1,102 @@
+{
+  "schema": "pft.local-field.two-owner-protocol.v1",
+  "experiment": "localfield-dual-two-owner-95e8-v1",
+  "scientific_scope": "Fixed 33-cell coefficient convex problem only. Diagnostic coefficients are never installed or substituted for the frozen actual candidate.",
+  "input_field_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "input_fit_sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+  "input_members": {
+    "FIELD": [
+      "norms2",
+      "margins"
+    ],
+    "RESULTS": [
+      "alpha"
+    ]
+  },
+  "owners": [
+    {
+      "id": 0,
+      "host_alias": "rog",
+      "cell_ids": "even 0..32",
+      "cells": 17
+    },
+    {
+      "id": 1,
+      "host_alias": "ai395",
+      "cell_ids": "odd 1..31",
+      "cells": 16
+    }
+  ],
+  "algorithm": {
+    "objective": "sum_i a_i^2/(2 q_i)",
+    "constraint": "sum_i softplus(s_i-a_i) <= alpha; a_i >= 0",
+    "local_root": "a_i/q_i = lambda * sigmoid(s_i-a_i)",
+    "local_initial_bracket": "[0, lambda*q_i]",
+    "local_bisection_iterations": 80,
+    "local_answer": "midpoint of final floating bracket",
+    "outer_initial_bracket": [
+      0,
+      1
+    ],
+    "bracket_admission": "sum loss at 0 > alpha and sum loss at 1 <= alpha; otherwise terminal failure without expansion",
+    "refinement_rounds": 8,
+    "uniform_intervals_per_round": 64,
+    "multipliers_per_refinement_round": 65,
+    "grid": "Endpoints exactly low/high; interior low+(high-low)*(j/64), j=1..63",
+    "selection": "First sorted grid index with summed loss <= alpha; retain preceding infeasible point and selected feasible point",
+    "final_diagnostic_rounds": 1,
+    "multipliers_final_round": 1,
+    "final_point": "final feasible high endpoint",
+    "aggregate": "Each owner uses math.fsum local loss; coordinator rounds the sum of the two finite scalar partials.",
+    "zero_solution_case": "Not admitted by this fixed-instance bracket protocol; fail rather than change the predeclared schedule",
+    "maximum_owner_process_invocations": 18,
+    "central_reference": "Identical functions, owner partition order, local iterations, grid and 8+1 schedule on one CPU",
+    "wire_numbers": "Binary64 encoded as float.hex; each owner's multiplier list is identical",
+    "loss_monotonicity_tolerance": 1e-12
+  },
+  "gates": {
+    "final_loss_must_be_at_most_alpha": true,
+    "final_lambda_bracket_width_max": 1e-13,
+    "max_local_stationarity_abs": 1e-11,
+    "distributed_vs_central_max_coefficient_abs": 1e-9,
+    "distributed_vs_central_loss_abs": 1e-11,
+    "distributed_vs_central_energy_abs": 1e-10,
+    "floating_primal_dual_gap_abs_max": 1e-10,
+    "all_cell_ids_exactly_once": true,
+    "all_input_source_hashes_unchanged": true,
+    "no_candidate_installation": true
+  },
+  "resources": {
+    "executable": "/usr/bin/python3",
+    "minimum_python": "3.10",
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "owner_timeout_seconds": 30,
+    "controller_budget_seconds": 1800,
+    "maximum_status_wait_calls_per_job": 3,
+    "status_wait_seconds": 30,
+    "automatic_compute_retries": 0
+  },
+  "accounting": {
+    "include_all_round_inputs_outputs": true,
+    "retain_failures": true,
+    "include_source_deployment_payload": true,
+    "worker_wall_cpu": true,
+    "controller_tool_call_wall": true,
+    "H_metadata_payload_bytes": true,
+    "scalar_payload_bytes": true,
+    "transport_wire_bytes_measured": false,
+    "SSH_roundtrip_is_not_pure_network_latency": true
+  },
+  "boundaries": {
+    "third_panel_reads": 0,
+    "model_calls": 0,
+    "autodiff_calls": 0,
+    "actual_candidate_changes": 0,
+    "future_holdout_selection": false,
+    "privacy_or_secure_aggregation_claim": false,
+    "physical_model_training_claim": false,
+    "speedup_claim": false
+  }
+}
