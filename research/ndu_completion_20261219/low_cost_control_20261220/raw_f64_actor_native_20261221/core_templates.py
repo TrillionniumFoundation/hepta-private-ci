@@ -138,6 +138,8 @@ def validation_blocks(arm, output_bytes):
     blocks.append(block("remaining", [("rs", "readbuf"), ("rd", "mutbuf")], ops.ops,
                         branch(valid, ("compute", "rs", "rd"), ("reject_16",))))
     for status in range(10, 17):
+        if arm == "blind" and status == 15:
+            continue
         ops = Ops("err" + str(status) + "_")
         result = ops.constant("u32", status)
         blocks.append(block("reject_" + str(status), [], ops.ops, ret(result)))
