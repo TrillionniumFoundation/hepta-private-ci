@@ -182,7 +182,7 @@ MEM only 使用联合训练后的 MEM；它不是独立训练基线。PRED resid
 
 正式训练共 5,790,411,072 dense MAC、3,293,184 梯度行访问；唯一训练/校准/确认标签为 2,112 / 3,072 / 6,144。神经与普通模型共享输入和梯度行预算，MAC 不相等；校准、确认和 alpha 搜索另计。
 
-在环境离线前，独立审阅已从保存 checkpoint 另写前向，重算全部 1,536 个评分键、168 个 alpha、seed 对比及成本。评分最大偏差 8.88e−16，checkpoint 前向最大偏差 3.55e−15。组件诊断另经静态审阅，但其逐键/hash 独立回读被环境离线中断，不能套用正式实验的 PASS。
+在环境离线前，独立审阅已从保存 checkpoint 另写前向，重算全部 1,536 个评分键、168 个 alpha、seed 对比及成本。评分最大偏差 8.88e−16，checkpoint 前向最大偏差 3.55e−15。原组件诊断的逐键/hash 独立回读曾被环境离线中断。现另以新写脚本在已交付 ROG 固定复现数据上重建完整事后诊断；它不恢复原历史脚本/字节，不增加独立样本。完整7项payload、原始分量数组、逐面板与逐seed值见 [组件诊断复算包](learning_regularization_evidence/component_reproduction/README_ZH.md)，ZIP为817,044 bytes、SHA-256 af4173fe4c712bd8d89c96d1c4aab50960bcba981ded3578954e6678b5eadd48；独立回读状态单独记录。
 
 执行环境为本地 CPU、NumPy 2.3.5，HIA native 调用为 0。本轮没有把它写成 Colab/Kaggle 或原生 HIA 训练。完成收据摘要及原始 pin 见 [FORMAL_V2_EXECUTION_SUMMARY.json](audit_20261220/FORMAL_V2_EXECUTION_SUMMARY.json)。原完整 ZIP 已在本地创建并校验，为 9,529,874 bytes、1,159 个文件；本地环境离线发生在同步前，原 ZIP 当前尚未上传，摘要不能替代全部原始数组。ROG 固定协议完整复现与干净目录重建现已交付，详见以下补充；原历史字节仍未恢复。
 
