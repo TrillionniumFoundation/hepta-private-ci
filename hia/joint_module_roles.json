@@ -743,7 +743,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; Objective adapt_evidence_requirement and encode_objective_function_v1 use operation 3 for their original confidence PPM bounds. The raw ratio computes floor(ppm * 2^32 / 1_000_000) without overflow across all u32 PPM values; admission retains its prior 1_000_000 limit. Mapping/range/identifier and projection error order, source bindings, canonical bytes, complete-call budgets and all writers stay with their existing owners. Native rejection follows the existing arithmetic or projection error, without a Rust fallback.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",

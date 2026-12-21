@@ -47,7 +47,6 @@ const MAX_PROFILE_SOURCES: usize = 32;
 const MAX_SOURCE_TEXT_BYTES: usize = 128;
 #[cfg(any(not(feature = "hia-native"), test))]
 const MICROS_PER_SECOND: u64 = 1_000_000;
-const Q32_ONE_RAW: i128 = 1_i128 << 32;
 const MAX_PROFILE_CONSTRAINTS: usize = 256;
 const MAX_PROFILE_PREDICATES: usize = 128;
 const MAX_PROFILE_ACTIONS: usize = 128;
@@ -801,15 +800,13 @@ fn adapt_evidence_requirement(
             "minimumConfidencePpm",
         ));
     }
-    let raw = (i128::from(source.minimum_confidence_ppm) * Q32_ONE_RAW) / 1_000_000_i128;
     Ok(SuccessPredicate {
         id: stable_id(&source.requirement_id, "requirementId")?,
         axis: mapping.axis.clone(),
         relation: ConstraintRelation::AtLeast,
-        bound: FixedQ32::from_raw(
-            i64::try_from(raw)
-                .map_err(|_| ObjectiveAdmissionError::ResourceOverflow("minimumConfidencePpm"))?,
-        ),
+        bound: FixedQ32::from_raw(i64::from(source.minimum_confidence_ppm))
+            .checked_div_toward_zero(FixedQ32::from_raw(/*raw*/ 1_000_000))
+            .map_err(|_| ObjectiveAdmissionError::ResourceOverflow("minimumConfidencePpm"))?,
         evidence_source: stable_id(&source.evidence_source_id, "requirement.evidenceSourceId")?,
         terminality: if source.terminal {
             PredicateTerminality::Terminal
