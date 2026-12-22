@@ -2,6 +2,7 @@
 //! fixture, not a deployed inference worker or learned-capability experiment.
 
 use super::*;
+use crate::FileAnchorWitnessStore;
 use crate::InferenceControlModelPort;
 use crate::NeuronInferenceControlPort;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
@@ -308,4 +309,106 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 3);
     assert_eq!(control.calls, 1);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
+}
+
+#[test]
+fn full_file_witness_rejects_before_model_and_journal_then_reopens_same_history() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let witness = checked(FileAnchorWitnessStore::open(
+        fixture.named_file("witness"),
+        scope(),
+        native.generation,
+        /*max_records*/ 1,
+    ));
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 16,
+        runtime_config(&native),
+        witness,
+    ));
+    let mut control = FeatureControl::default();
+    let first = checked(runtime.tick_with_inference_control(
+        &mut InferenceControlModelPort::new(&mut control),
+        input(1, Digest32::ZERO),
+    ));
+    let anchor = JournalAnchor {
+        sequence: 1,
+        checkpoint_digest: first.tick.checkpoint_after,
+    };
+    let before = (
+        checked(runtime.journal.snapshot_bytes()),
+        checked(runtime.witness.snapshot_bytes()),
+        checked(runtime.current_anchor()),
+        checked(runtime.witness.current()),
+        control.calls,
+    );
+    let next = input(2, anchor.checkpoint_digest);
+    assert!(matches!(
+        runtime.prepare_with_inference_control(
+            &mut InferenceControlModelPort::new(&mut control),
+            next.clone(),
+        ),
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Capacity))
+    ));
+    assert_eq!(
+        (
+            checked(runtime.journal.snapshot_bytes()),
+            checked(runtime.witness.snapshot_bytes()),
+            checked(runtime.current_anchor()),
+            checked(runtime.witness.current()),
+            control.calls,
+        ),
+        before
+    );
+    assert!(runtime.pending.is_none());
+    drop(runtime);
+
+    // A larger already-supported finite configuration preserves the same
+    // generation and original files. This is a fixture reopen, not a process
+    // restart or an independently retained production recovery anchor.
+    let witness = checked(FileAnchorWitnessStore::open(
+        fixture.named_file("witness"),
+        scope(),
+        native.generation,
+        /*max_records*/ 2,
+    ));
+    let mut reopened = checked(NeuronRuntime::recover(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 16,
+        runtime_config(&native),
+        anchor,
+        witness,
+    ));
+    assert_eq!(
+        (
+            checked(reopened.journal.snapshot_bytes()),
+            checked(reopened.witness.snapshot_bytes()),
+            checked(reopened.current_anchor()),
+            checked(reopened.witness.current()),
+            control.calls,
+        ),
+        before
+    );
+    let second = checked(
+        reopened
+            .tick_with_inference_control(&mut InferenceControlModelPort::new(&mut control), next),
+    );
+    let next_anchor = JournalAnchor {
+        sequence: 2,
+        checkpoint_digest: second.tick.checkpoint_after,
+    };
+    assert_eq!(
+        (
+            checked(reopened.current_anchor()),
+            checked(reopened.witness.current()),
+            control.calls,
+        ),
+        (Some(next_anchor), Some(next_anchor), 2)
+    );
+    assert!(checked(reopened.witness.snapshot_bytes()).starts_with(&before.1));
 }

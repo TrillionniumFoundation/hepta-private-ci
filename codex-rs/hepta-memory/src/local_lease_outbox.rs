@@ -3860,7 +3860,24 @@ pub(crate) async fn append_lease(
     previous: Option<&LocalLease>,
     binding: Option<&LocalLeaseBinding>,
 ) -> Result<LocalLease, LocalLeaseOutboxError> {
-    let sequence = previous.map_or(1, |lease| lease.lease_sequence + 1);
+    let previous_sequence = previous.map_or(/*default*/ 0, |lease| lease.lease_sequence);
+    // An Active append also owes one terminal row. Terminal transitions
+    // consume that reserved row without reserving another acquisition.
+    let required_rows = match state {
+        LocalLeaseState::Active => 2,
+        LocalLeaseState::Released | LocalLeaseState::RolledBack => 1,
+    };
+    if usize::try_from(previous_sequence)
+        .ok()
+        .and_then(|rows| rows.checked_add(required_rows))
+        .is_none_or(|rows| rows > MAX_LEASE_ROWS)
+    {
+        return Err(LocalLeaseOutboxError::CapacityExceeded {
+            resource: "local lease journal",
+            maximum: MAX_LEASE_ROWS,
+        });
+    }
+    let sequence = previous_sequence + 1;
     let previous_sha256 = previous
         .map(|lease| lease.lease_sha256.clone())
         .unwrap_or_else(|| Sha256Digest::for_bytes(GENESIS_LEASE_SHA256));
@@ -5989,3 +6006,7 @@ pub(crate) async fn verify_local_lease_outbox(
 
 #[path = "local_scope_frontier.rs"]
 mod scope_frontier;
+
+#[cfg(test)]
+#[path = "local_lease_capacity_tests.rs"]
+mod capacity_tests;

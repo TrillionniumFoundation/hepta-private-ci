@@ -183,6 +183,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             self.config.generation,
             input,
         )?;
+        self.witness.check_append_capacity()?;
         Ok((request, expected_anchor))
     }
 }

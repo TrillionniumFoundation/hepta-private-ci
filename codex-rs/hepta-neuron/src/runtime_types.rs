@@ -304,6 +304,14 @@ impl From<io::Error> for WitnessStoreError {
 pub trait AnchorWitnessStore {
     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError>;
 
+    /// Reject a known inability to append before computing or publishing a tick.
+    /// This read-only check neither reserves a record nor guarantees a later
+    /// CAS. Stores without a known configured limit may keep the default;
+    /// compare-and-swap remains authoritative for all publication failures.
+    fn check_append_capacity(&self) -> Result<(), WitnessStoreError> {
+        Ok(())
+    }
+
     fn compare_and_swap(
         &mut self,
         expected: Option<JournalAnchor>,
