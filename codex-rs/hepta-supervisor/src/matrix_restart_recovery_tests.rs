@@ -475,7 +475,9 @@ fn matrix_budget_restore_preserves_main_pending_claim() -> Result<(), Supervisor
     assert_eq!(report, TickReport::default());
     let state = recovered.snapshot(&fleet.first).expect("recovered");
     assert_eq!(state.restart_attempt, 1);
-    assert!(!state.restart_pending);
+    // This exact live process predates the pending replacement. Matrix budget
+    // recovery must not mistake that predecessor for a completed replacement.
+    assert!(state.restart_pending);
     assert_eq!(state.matrix.restart_attempt, 1);
     assert_eq!(
         crate::restart_journal::read_main_restart_budget(record.layout.run_root())?,

@@ -453,7 +453,11 @@ fn live_recovery_cancels_restart_before_restoring_the_pending_claim() -> Result<
     pending(record.layout.run_root())?;
     fixture.stop_intent(false)?;
     fixture.slot.restart_pending = true;
-    fixture.supervisor.recover_restart_budget(&agent(), &mut fixture.slot, fixture.now)?;
+    assert!(
+        fixture.supervisor
+            .recover_restart_budget(&agent(), &mut fixture.slot, fixture.now)?
+            .is_none()
+    );
     assert!(!fixture.slot.restart_pending);
     assert!(fixture.slot.restart_not_before.is_none());
     assert!(pending_restart(record.layout.run_root(), 3)?.is_none());

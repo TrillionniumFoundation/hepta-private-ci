@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::time::Duration;
@@ -531,5 +532,254 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
         );
         assert_eq!(control.spawn_count(&agent_id), 4);
     }
+    Ok(())
+}
+
+struct LineageFixture {
+    _temp: tempfile::TempDir,
+    registry: FleetRegistry,
+    agent_id: AgentId,
+    run_root: PathBuf,
+    release: AgentRelease,
+    control: FakeControl,
+}
+
+impl LineageFixture {
+    fn new() -> Result<Self, SupervisorError> {
+        let temp = tempfile::tempdir()?;
+        let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        let registry = FleetRegistry::initialize(root.clone())?;
+        let workspace = temp.path().join("workspace");
+        std::fs::create_dir(&workspace)?;
+        let agent_id = AgentId::parse(AGENT_ID)
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        registry.register(AgentManifest::new(
+            agent_id.clone(),
+            WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
+            ResourceBudget::local_default(),
+        )?)?;
+        let run_root = registry
+            .load()?
+            .agent(&agent_id)
+            .expect("registered agent")
+            .layout
+            .run_root()
+            .to_path_buf();
+        let release_id = ReleaseId::parse("lineage-recovery-release")?;
+        let release_source = temp.path().join("lineage-recovery-release");
+        std::fs::write(&release_source, b"#!/bin/sh\nexit 0\n")?;
+        registry.install_release(release_id.clone(), &release_source, Vec::new())?;
+        registry.allow_release(&agent_id, &release_id)?;
+        let release = AgentRelease::try_from(registry.resolve_release(&agent_id, &release_id)?)?;
+        Ok(Self {
+            _temp: temp,
+            registry,
+            agent_id,
+            run_root,
+            release,
+            control: FakeControl::default(),
+        })
+    }
+}
+
+#[test]
+fn recovered_live_predecessor_cannot_complete_its_queued_replacement()
+-> Result<(), SupervisorError> {
+    let fixture = LineageFixture::new()?;
+    let agent = &fixture.agent_id;
+    let control = &fixture.control;
+    let now = Instant::now();
+    let (mut supervisor, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    supervisor.start_release(agent, fixture.release.clone(), now)?;
+    control.healthy(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let predecessor = supervisor.snapshot(agent).expect("predecessor").process_system_id;
+    supervisor.restart(agent, now)?;
+    let budget_path = fixture.run_root.join("supervisor-restart-budget.json");
+    let lineage_path = fixture.run_root.join("supervisor-restart-lineage.json");
+    let pending_budget = std::fs::read(&budget_path)?;
+    let predecessor_lineage = std::fs::read(&lineage_path)?;
+    drop(supervisor);
+
+    let (mut recovered, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    let snapshot = recovered.snapshot(agent).expect("recovered predecessor");
+    assert_eq!(
+        (snapshot.active, snapshot.restart_pending(), snapshot.restart_attempt(),
+            snapshot.process_system_id),
+        (true, true, 1, predecessor),
+    );
+    assert_eq!(
+        recovered.tick(now + Duration::from_millis(/*millis*/ 249)),
+        TickReport::default(),
+    );
+    assert_eq!(control.spawn_count(agent), 1);
+    assert_eq!(std::fs::read(&budget_path)?, pending_budget);
+    assert_eq!(std::fs::read(&lineage_path)?, predecessor_lineage);
+
+    control.crash(agent);
+    let eligible = now + Duration::from_secs(/*secs*/ 10);
+    assert_eq!(recovered.tick(eligible), TickReport::default());
+    assert_eq!(control.spawn_count(agent), 2);
+    assert_ne!(
+        recovered.snapshot(agent).expect("replacement").process_system_id,
+        predecessor,
+    );
+    assert_eq!(
+        persisted_restart_budget(&fixture.run_root)?,
+        RestartBudgetProjection { attempts: 1, pending: true },
+    );
+    control.healthy(agent);
+    assert_eq!(recovered.tick(eligible), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&fixture.run_root)?,
+        RestartBudgetProjection { attempts: 1, pending: false },
+    );
+    Ok(())
+}
+
+#[test]
+fn recovered_exact_replacement_waits_for_health_without_spawning_again()
+-> Result<(), SupervisorError> {
+    let fixture = LineageFixture::new()?;
+    let agent = &fixture.agent_id;
+    let control = &fixture.control;
+    let now = Instant::now();
+    let (mut supervisor, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    supervisor.start_release(agent, fixture.release.clone(), now)?;
+    control.healthy(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    control.crash(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let eligible = now + Duration::from_secs(/*secs*/ 1);
+    assert_eq!(supervisor.tick(eligible), TickReport::default());
+    assert_eq!(control.spawn_count(agent), 2);
+    let replacement = supervisor.snapshot(agent).expect("replacement").process_system_id;
+    let budget_path = fixture.run_root.join("supervisor-restart-budget.json");
+    let pending_bytes = std::fs::read(&budget_path)?;
+    drop(supervisor);
+
+    let (mut recovered, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), eligible)?;
+    assert_eq!(report, TickReport::default());
+    let snapshot = recovered.snapshot(agent).expect("adopted replacement");
+    assert_eq!(
+        (snapshot.active, snapshot.restart_pending(), snapshot.restart_attempt(),
+            snapshot.process_system_id),
+        (true, false, 1, replacement),
+    );
+    assert_eq!(recovered.tick(eligible), TickReport::default());
+    assert_eq!(control.spawn_count(agent), 2);
+    assert_eq!(std::fs::read(&budget_path)?, pending_bytes);
+    control.healthy(agent);
+    assert_eq!(recovered.tick(eligible), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&fixture.run_root)?,
+        RestartBudgetProjection { attempts: 1, pending: false },
+    );
+    control.crash(agent);
+    assert_eq!(recovered.tick(eligible), TickReport::default());
+    assert_eq!(control.spawn_count(agent), 2);
+    assert_eq!(
+        persisted_restart_budget(&fixture.run_root)?,
+        RestartBudgetProjection { attempts: 2, pending: true },
+    );
+    Ok(())
+}
+
+#[test]
+fn an_exact_replacement_exit_before_health_consumes_its_original_attempt()
+-> Result<(), SupervisorError> {
+    let fixture = LineageFixture::new()?;
+    let agent = &fixture.agent_id;
+    let control = &fixture.control;
+    let now = Instant::now();
+    let (mut supervisor, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    supervisor.start_release(agent, fixture.release.clone(), now)?;
+    control.healthy(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    control.crash(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let eligible = now + Duration::from_secs(/*secs*/ 1);
+    assert_eq!(supervisor.tick(eligible), TickReport::default());
+    assert_eq!(control.spawn_count(agent), 2);
+    control.crash(agent);
+    assert_eq!(supervisor.tick(eligible), TickReport::default());
+    assert!(!supervisor.snapshot(agent).expect("exited replacement").active);
+    assert_eq!(
+        persisted_restart_budget(&fixture.run_root)?,
+        RestartBudgetProjection { attempts: 1, pending: false },
+    );
+    let budget_path = fixture.run_root.join("supervisor-restart-budget.json");
+    let consumed_bytes = std::fs::read(&budget_path)?;
+    drop(supervisor);
+
+    let (mut recovered, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), eligible)?;
+    assert_eq!(report, TickReport::default());
+    let snapshot = recovered.snapshot(agent).expect("consumed restart");
+    assert_eq!(
+        (snapshot.active, snapshot.restart_pending(), snapshot.restart_attempt()),
+        (false, false, 1),
+    );
+    assert_eq!(
+        recovered.tick(eligible + Duration::from_secs(/*secs*/ 10)),
+        TickReport::default(),
+    );
+    assert_eq!(control.spawn_count(agent), 2);
+    assert_eq!(std::fs::read(&budget_path)?, consumed_bytes);
+    Ok(())
+}
+
+#[test]
+fn corrupt_lineage_reports_a_fault_without_losing_the_exact_live_owner()
+-> Result<(), SupervisorError> {
+    let fixture = LineageFixture::new()?;
+    let agent = &fixture.agent_id;
+    let control = &fixture.control;
+    let now = Instant::now();
+    let (mut supervisor, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    supervisor.start_release(agent, fixture.release.clone(), now)?;
+    control.healthy(agent);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    supervisor.restart(agent, now)?;
+    let owner = supervisor.snapshot(agent).expect("original owner").process_system_id;
+    let lineage_path = fixture.run_root.join("supervisor-restart-lineage.json");
+    let corrupt = b"{not valid lineage";
+    std::fs::write(&lineage_path, corrupt)?;
+    drop(supervisor);
+
+    let (mut recovered, report) =
+        Supervisor::recover(fixture.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report.faults.len(), 1);
+    assert_eq!(report.faults[0].agent_id, *agent);
+    assert!(!report.faults[0].message.is_empty());
+    let snapshot = recovered.snapshot(agent).expect("retained owner");
+    assert_eq!(
+        (snapshot.active, snapshot.healthy, snapshot.restart_pending(), snapshot.process_system_id),
+        (true, false, false, owner),
+    );
+    assert!(snapshot.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::DriverFault(message) if message == &report.faults[0].message
+    )));
+    assert_eq!(std::fs::read(&lineage_path)?, corrupt);
+    assert_eq!(
+        recovered.tick(now + Duration::from_secs(/*secs*/ 1)),
+        TickReport::default(),
+    );
+    assert_eq!(control.spawn_count(agent), 1);
+    assert!(recovered.snapshot(agent).expect("still owned").active);
+    assert_eq!(std::fs::read(&lineage_path)?, corrupt);
     Ok(())
 }

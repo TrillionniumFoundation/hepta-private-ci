@@ -71,53 +71,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
     }
 
-    pub(crate) fn recover_restart_budget(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-        now: Instant,
-    ) -> Result<(), SupervisorError> {
-        let record = self.record(agent_id)?;
-        if control_intent::cancel_restart_if_unresolved(record.layout.run_root(), agent_id)
-            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-        {
-            slot.restart_pending = false;
-            slot.restart_not_before = None;
-            if slot.runtime.is_none()
-                && matches!(record.lifecycle.lifecycle, AgentLifecycle::Stopped | AgentLifecycle::Failed)
-                && read_lease(record.layout.run_root())?.is_none()
-            {
-                // Complete the override only after the current exit/launch
-                // protocols permit this terminal, unowned state.
-                process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
-                    .map_err(exit_witness_fault)?;
-                #[cfg(unix)]
-                crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
-                control_intent::reconcile_absent(
-                    record.layout.run_root(), agent_id, record.lifecycle.lifecycle,
-                )
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            }
-            return Ok(());
-        }
-        let Some(budget) = crate::restart_budget::recover_restart_budget(
-            record.layout.run_root(),
-            self.config.restart_max_attempts,
-        )
-        .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-        else {
-            return Ok(());
-        };
-        slot.restart_attempt = budget.attempts;
-        if let Some(claim) = budget.pending {
-            slot.restart_not_before = Some(deadline(now, claim.backoff)?);
-            // An adopted replacement is already satisfying this durable
-            // restart. Only a missing runtime needs the replacement queued.
-            slot.restart_pending = slot.runtime.is_none();
-        }
-        Ok(())
-    }
-
     pub(crate) fn start_slot(
         &mut self,
         agent_id: &AgentId,

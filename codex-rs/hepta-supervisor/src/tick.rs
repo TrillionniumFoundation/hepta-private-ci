@@ -19,7 +19,9 @@ use crate::process_exit_witness::ExitCleanup;
 use crate::process_exit_witness::ProcessExitObservationKind;
 use crate::process_exit_witness::ProcessExitWitnessPhase;
 use crate::process_exit_witness::{self};
-use crate::restart_budget::RestartBudgetError;
+use crate::restart_lineage;
+use crate::restart_lineage_runtime::lineage_error;
+use crate::restart_lineage_runtime::process_witness;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
 use crate::runtime::RuntimePhase;
@@ -28,6 +30,7 @@ use crate::runtime::driver_error;
 
 enum RuntimeTickOutcome {
     Keep,
+    ResumeRestart,
     Exited {
         restart_fault: Option<SupervisorError>,
     },
@@ -78,6 +81,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             };
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
+                RuntimeTickOutcome::ResumeRestart => {
+                    // The exact owner was polled before this resumed signal.
+                    // Its live predecessor cannot satisfy its replacement.
+                    slot.runtime = Some(runtime);
+                    self.drain_slot(agent_id, slot, now)?;
+                }
                 RuntimeTickOutcome::Exited { restart_fault } => {
                     // Keep the fault owned until it is actually reported, including
                     // when a later release or companion operation fails.
@@ -121,6 +130,14 @@ impl<D: ProcessDriver> Supervisor<D> {
                     "pending restart differs from its canonical claim".to_owned(),
                 ));
             }
+            if !matches!(
+                self.reconcile_restart_lineage(agent_id, &claim, /*runtime*/ None)?,
+                restart_lineage::RestartRecoveryRole::ReplacementPending
+            ) {
+                return Err(SupervisorError::Invalid(
+                    "pending restart is not awaiting an unowned replacement".to_string(),
+                ));
+            }
             if let Err(error) = self.start_release_slot(agent_id, slot, release, now) {
                 if let Some(runtime) = slot.runtime.as_ref() {
                     // The slot was empty immediately before this synchronous
@@ -148,10 +165,49 @@ impl<D: ProcessDriver> Supervisor<D> {
                 )? {
                     return Err(error);
                 }
+                restart_lineage::cancel(record.layout.run_root(), agent_id)
+                    .map_err(lineage_error)?;
                 crate::restart_budget::complete_restart(record.layout.run_root())
                     .map_err(|persist| SupervisorError::Invalid(persist.to_string()))?;
                 slot.restart_pending = false;
                 slot.restart_not_before = None;
+                return Err(error);
+            }
+            let runtime = slot.runtime.as_ref().ok_or_else(|| {
+                SupervisorError::Invalid("restart launch did not retain its child".to_string())
+            })?;
+            let replacement = process_witness(runtime)?;
+            if let Err(error) = restart_lineage::bind_replacement(
+                record.layout.run_root(),
+                agent_id,
+                claim.window_started_unix_ms,
+                claim.attempt,
+                replacement,
+            )
+            .map_err(lineage_error)
+            {
+                slot.owned_restart_completion = Some(crate::runtime::OwnedRestartCompletion {
+                    lease: ProcessLease {
+                        schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+                        agent_id: agent_id.clone(),
+                        spawn_generation: runtime.spawn_generation,
+                        release_id: runtime.release_id.clone(),
+                        identity: runtime.identity.clone(),
+                    },
+                    attempt: claim.attempt,
+                    window_started_unix_ms: claim.window_started_unix_ms,
+                });
+                self.contain_restart_lineage_fault(agent_id, slot, now, &error);
+                // The returned owner consumed this attempt even if the new
+                // sidecar cannot acknowledge it. Keep current canonical ACKs.
+                if let Err(completion) = self.finish_owned_restart_completion(agent_id, slot) {
+                    slot.event(
+                        record.lifecycle.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            completion.to_string(),
+                        )),
+                    );
+                }
                 return Err(error);
             }
             slot.restart_pending = false;
@@ -161,104 +217,6 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(error);
         }
         Ok(())
-    }
-
-    fn finish_owned_restart_completion(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-    ) -> Result<(), SupervisorError> {
-        let Some(pending) = slot.owned_restart_completion.as_ref() else {
-            return Ok(());
-        };
-        let runtime = slot.runtime.as_ref().ok_or_else(|| {
-            SupervisorError::Invalid("restart completion lost its owned child".to_owned())
-        })?;
-        let exact_owner = ProcessLease {
-            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
-            agent_id: agent_id.clone(),
-            spawn_generation: runtime.spawn_generation,
-            release_id: runtime.release_id.clone(),
-            identity: runtime.identity.clone(),
-        };
-        let record = self.record(agent_id)?;
-        let current = crate::restart_journal::read_main_restart_budget(record.layout.run_root())?
-            .ok_or_else(|| {
-            SupervisorError::Invalid("restart completion lost its canonical claim".to_owned())
-        })?;
-        if pending.lease != exact_owner
-            || pending.attempt != slot.restart_attempt
-            || current.attempts != pending.attempt
-            || current.window_started_unix_ms != pending.window_started_unix_ms
-        {
-            return Err(SupervisorError::Invalid(
-                "restart completion differs from its exact owner or canonical operation".to_owned(),
-            ));
-        }
-        // Retain both the owner and operation identity on any ACK failure.
-        // A visible completed write still needs this invocation's durable ACK.
-        crate::restart_budget::complete_restart(record.layout.run_root())
-            .map_err(|persist| SupervisorError::Invalid(persist.to_string()))?;
-        slot.owned_restart_completion = None;
-        slot.restart_pending = false;
-        slot.restart_not_before = None;
-        Ok(())
-    }
-
-    fn queue_automatic_restart_before_exit(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-        now: Instant,
-    ) -> Option<SupervisorError> {
-        let record = match self.record(agent_id) {
-            Ok(record) => record,
-            Err(error) => return Some(error),
-        };
-        match crate::restart_budget::claim_restart(
-            record.layout.run_root(),
-            self.config.restart_max_attempts,
-            self.config.restart_window,
-            self.config.restart_backoff_base,
-        ) {
-            Ok(claim) => {
-                slot.restart_attempt = claim.attempt;
-                slot.restart_not_before = match deadline(now, claim.backoff) {
-                    Ok(value) => Some(value),
-                    Err(error) => return Some(error),
-                };
-                slot.restart_pending = true;
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::RestartQueued,
-                );
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::AutomaticRestartQueued {
-                        attempt: claim.attempt,
-                    },
-                );
-                None
-            }
-            Err(RestartBudgetError::Exhausted) => {
-                slot.restart_pending = false;
-                slot.restart_not_before = None;
-                slot.restart_attempt = self.config.restart_max_attempts;
-                slot.restart_exhausted = true;
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::AutomaticRestartBudgetExhausted {
-                        attempts: self.config.restart_max_attempts,
-                    },
-                );
-                Some(SupervisorError::RestartBudgetExhausted(agent_id.clone()))
-            }
-            Err(error) => {
-                slot.restart_pending = false;
-                slot.restart_not_before = None;
-                Some(SupervisorError::Invalid(error.to_string()))
-            }
-        }
     }
 
     fn tick_runtime(
@@ -273,7 +231,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Some(exit) = slot.observed_exit {
             // The retained owner already proved this exact terminal outcome.
             // Retry only durable cleanup, never a signal or another driver poll.
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            self.finalize_exit(agent_id, slot, runtime, exit, now)?;
             slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
@@ -335,7 +293,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 && !slot.restart_pending
                 && !retrying_control
             {
-                self.queue_automatic_restart_before_exit(agent_id, slot, now)
+                self.queue_automatic_restart_before_exit(agent_id, slot, runtime, now)
             } else {
                 None
             };
@@ -350,7 +308,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             slot.observed_exit = Some(exit);
             slot.observed_exit_restart_fault = restart_fault;
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            self.finalize_exit(agent_id, slot, runtime, exit, now)?;
             slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
@@ -392,6 +350,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         let ProcessState::Running { healthy, drained } = observation.state else {
             unreachable!("exited state returned above")
         };
+        if slot.restart_pending
+            && slot.deferred_agent_action.is_none()
+            && matches!(runtime.phase, RuntimePhase::Running)
+        {
+            return Ok(RuntimeTickOutcome::ResumeRestart);
+        }
         runtime.healthy = healthy;
         match runtime.phase {
             RuntimePhase::AwaitingHealth { .. } if healthy => {
@@ -412,9 +376,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // to stop. Health from this original owner cannot complete the
                 // replacement's durable claim or erase its eligibility bound.
                 if !slot.restart_pending {
-                    let record = self.record(agent_id)?;
-                    crate::restart_budget::complete_restart(record.layout.run_root())
-                        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                    if let Err(error) = self.complete_exact_restart_replacement(agent_id, runtime) {
+                        runtime.healthy = false;
+                        return Err(error);
+                    }
                     slot.restart_not_before = None;
                 }
             }
@@ -486,9 +451,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             RuntimePhase::Running
                 if healthy && !slot.restart_pending && slot.restart_not_before.is_some() =>
             {
-                let record = self.record(agent_id)?;
-                crate::restart_budget::complete_restart(record.layout.run_root())
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                if let Err(error) = self.complete_exact_restart_replacement(agent_id, runtime) {
+                    runtime.healthy = false;
+                    return Err(error);
+                }
                 slot.restart_not_before = None;
             }
             RuntimePhase::AwaitingHealth { .. }
@@ -506,6 +472,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         runtime: &mut AgentRuntime<D::Process>,
         exit: crate::ProcessExit,
+        now: Instant,
     ) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
         let fenced = runtime.fenced || record.lifecycle.generation != runtime.generation;
@@ -670,6 +637,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .map_err(exit_witness_fault)?;
         #[cfg(unix)]
         self.retire_completed_exit_launch(agent_id)?;
+        self.finish_exact_restart_exit(agent_id, slot, runtime, now)?;
         // Use the original complete pre-state after a publication retry, not
         // the successor just committed by this same cleanup operation.
         let observed_generation = witness

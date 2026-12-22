@@ -117,7 +117,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                         .recover_matrix_companion(&agent_id, slot, &record, now)
                         .err();
                 }
-                supervisor.recover_restart_budget(&agent_id, slot, now)?;
+                let restart_fault = supervisor.recover_restart_budget(&agent_id, slot, now)?;
+                process_fault = process_fault.or(restart_fault);
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
                 supervisor.recover_signed_intent(&agent_id, slot, &record)?;
                 #[cfg(unix)]

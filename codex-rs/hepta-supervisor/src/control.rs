@@ -12,6 +12,9 @@ use crate::SupervisorEventKind;
 use crate::control_intent;
 use crate::restart_budget::RestartBudgetError;
 use crate::restart_budget::claim_restart;
+use crate::restart_lineage;
+use crate::restart_lineage_runtime::lineage_error;
+use crate::restart_lineage_runtime::process_witness;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
 use crate::runtime::DeferredAgentActionKind;
@@ -247,8 +250,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         let record = self.record(agent_id)?;
         // This clears only pending work. It does not erase attempts or claim
         // that the retained process has exited or its launch ACK completed.
-        crate::restart_budget::cancel_restart(record.layout.run_root())
-            .map_err(|error| SupervisorError::Invalid(error.to_string()))
+        let canonical = crate::restart_budget::cancel_restart(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()));
+        let lineage = restart_lineage::cancel(record.layout.run_root(), agent_id)
+            .map_err(lineage_error);
+        canonical.and(lineage)
     }
 
     pub(crate) fn kill_slot(
@@ -362,6 +368,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         if slot.active_release.is_none() && slot.last_command.is_none() {
             return Err(SupervisorError::NoPreviousCommand(agent_id.clone()));
         }
+        self.retire_restart_lineage_without_claim(agent_id)?;
         let claim = claim_restart(
             record.layout.run_root(),
             self.config.restart_max_attempts,
@@ -374,6 +381,20 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             other => SupervisorError::Invalid(other.to_string()),
         })?;
+        if let Some(runtime) = slot.runtime.as_ref() {
+            restart_lineage::begin(
+                record.layout.run_root(),
+                agent_id,
+                claim.window_started_unix_ms,
+                claim.attempt,
+                Some(process_witness(runtime)?),
+            )
+            .map_err(lineage_error)?;
+        } else {
+            // The original absent-predecessor transition needs the current
+            // lease, portable exit and Unix launch/exit proofs first.
+            self.reconcile_restart_lineage(agent_id, &claim, /*runtime*/ None)?;
+        }
         slot.restart_attempt = claim.attempt;
         slot.restart_not_before = Some(deadline(now, claim.backoff)?);
         if slot.runtime.is_none() {

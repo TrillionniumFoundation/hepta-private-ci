@@ -48,6 +48,8 @@ pub(crate) fn is_new_empty_owner(
     }
     if crate::control_intent::has_record(run_root)
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        || crate::restart_lineage::has_record(run_root)
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
         || crate::restart_journal::restart_record_is_present(run_root)?
         || crate::release_transaction::read_release_transaction(run_root)
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?

@@ -186,6 +186,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             )?
         {
             // Resume the same refused claim; never invoke its driver a second time.
+            crate::restart_lineage::cancel(current.layout.run_root(), agent_id)
+                .map_err(crate::restart_lineage_runtime::lineage_error)?;
             crate::restart_budget::complete_restart(current.layout.run_root())
                 .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
             slot.restart_pending = false;
