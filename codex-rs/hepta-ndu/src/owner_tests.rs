@@ -296,3 +296,28 @@ fn live_revocation_frontier_blocks_previously_signed_write() {
         ))
     ));
 }
+
+#[test]
+fn current_evaluation_keeps_original_policy_and_retires_with_exact_owner() {
+    let fixture = fixture();
+    let context = fixture.owner.context().clone();
+    let expected = must(fixture.owner.evaluate(contributions()));
+    let current = must(fixture.owner.evaluate_current(contributions()));
+    assert_eq!(current.receipt(), &expected);
+    must(current.require_current());
+    drop(fixture.owner);
+    assert!(matches!(
+        current.require_current(),
+        Err(NduOwnerError::InvalidContext("evaluation owner retired"))
+    ));
+    // A weak result cannot retain the writer lock, and a new owner over the
+    // same files/context must not revive an earlier incarnation's result.
+    let reopened = must(NduAuthenticatedOwnerV1::open(
+        fixture._store_dir.path(), fixture.authority, context, policy(),
+    ));
+    assert_eq!(must(reopened.evaluate(contributions())), expected);
+    assert!(matches!(
+        current.require_current(),
+        Err(NduOwnerError::InvalidContext("evaluation owner retired"))
+    ));
+}

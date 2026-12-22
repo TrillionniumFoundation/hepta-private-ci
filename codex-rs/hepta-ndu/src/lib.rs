@@ -157,6 +157,7 @@ pub use model::SubjectClass;
 pub use model::UtilityContribution;
 pub use model::UtilityProfile;
 pub use owner::NduAuthenticatedOwnerV1;
+pub use owner::NduCurrentEvaluationV1;
 pub use owner::NduOwnerContextV1;
 pub use owner::NduOwnerError;
 pub use owner::NduOwnerMutationV1;

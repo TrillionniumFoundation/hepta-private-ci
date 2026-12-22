@@ -277,3 +277,7 @@ async fn canonical_memory_final_witness_fence_blocks_prepared_result_without_wri
 
 #[path = "intelligence_memory_budget_tests.rs"]
 mod budget_tests;
+
+#[cfg(unix)]
+#[path = "intelligence_ndu_owner_tests.rs"]
+mod ndu_owner_tests;

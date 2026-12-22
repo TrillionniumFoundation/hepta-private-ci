@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// Six unchanged owner inputs plus a read capability from a real local model
+/// Explicit owner inputs plus a read capability from a real local model
 /// owner. There are no placeholder SparseConfig, drive or prediction fields.
 /// The host must still obtain legal actions, utility, Context and evaluation
 /// material from their original authoritative owners.
@@ -10,16 +10,26 @@ pub struct AgentdIntelligenceMemoryInputsV1 {
     pub objective_envelope: ObjectiveSourceEnvelopeV1,
     pub objective_profile: ObjectiveAdmissionProfileV1,
     pub objective_context: ObjectiveAdmissionContextV1,
-    pub utility_contributions: ContributionSet,
-    pub utility_profile: UtilityProfile,
-    pub utility_scalarization: Option<ScalarizationProfile>,
-    pub utility_policy: EvaluationPolicyV1,
+    pub utility: AgentdMemoryUtilityInputsV1,
     pub neural_source: AgentdCurrentMemoryNeuronV1,
     pub prompt_request: OptimizationRequest,
     pub intuition_request: CalibratedDecisionRequestV1,
     pub context_request: CompilationRequest,
     pub evaluation_request: EvaluationRequest,
     pub signed_evaluation: Option<AgentdSignedEvaluationV1>,
+}
+
+/// Select the original registered-profile computation or read an evaluation
+/// already made by the live authenticated NDU owner. CurrentOwner needs no
+/// placeholder policy, scalarization, or caller-supplied receipt.
+pub enum AgentdMemoryUtilityInputsV1 {
+    Registered {
+        contributions: ContributionSet,
+        profile: UtilityProfile,
+        scalarization: Option<ScalarizationProfile>,
+        policy: EvaluationPolicyV1,
+    },
+    CurrentOwner(AgentdCurrentNduEvaluationV1),
 }
 
 /// Host-selected source route. Existing providers retain their V1 numerical
@@ -51,14 +61,27 @@ impl AgentdOwnerPortsV1 {
         body_generation: u64,
         deadline_ms: u64,
     ) -> Self {
+        let (contributions, profile, scalarization, policy, current_utility) = match value.utility {
+            AgentdMemoryUtilityInputsV1::Registered {
+                contributions,
+                profile,
+                scalarization,
+                policy,
+            } => (Some(contributions), Some(profile), Some(scalarization), Some(policy), None),
+            AgentdMemoryUtilityInputsV1::CurrentOwner(current) => {
+                (None, None, None, None, Some((current, deadline_ms)))
+            }
+        };
         Self {
             objective_envelope: Some(value.objective_envelope),
             objective_profile: Some(value.objective_profile),
             objective_context: Some(value.objective_context),
-            utility_contributions: Some(value.utility_contributions),
-            utility_profile: Some(value.utility_profile),
-            utility_scalarization: Some(value.utility_scalarization),
-            utility_policy: Some(value.utility_policy),
+            utility_contributions: contributions,
+            utility_profile: profile,
+            utility_scalarization: scalarization,
+            utility_policy: policy,
+            current_utility,
+            utility_observation: None,
             neural_config: None,
             neural_tick: None,
             neural_previous: None,

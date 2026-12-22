@@ -99,6 +99,11 @@ use serde::Deserialize;
 use serde::Serialize;
 use tokio::time::timeout;
 
+#[path = "intelligence_ndu_owner.rs"]
+mod ndu_owner;
+pub use ndu_owner::AgentdCurrentNduEvaluationV1;
+pub use ndu_owner::AgentdNduOwnerErrorV1;
+
 #[path = "intelligence_memory_neuron.rs"]
 mod memory_neuron;
 pub use memory_neuron::AgentdCurrentMemoryNeuronV1;
@@ -109,6 +114,7 @@ use memory_neuron::MemoryNeuronObservation;
 #[path = "intelligence_memory_inputs.rs"]
 mod memory_inputs;
 pub use memory_inputs::AgentdIntelligenceMemoryInputsV1;
+pub use memory_inputs::AgentdMemoryUtilityInputsV1;
 pub(crate) use memory_inputs::AgentdIntelligenceOwnerInputsV2;
 use memory_inputs::CurrentMemoryStage;
 
@@ -249,6 +255,8 @@ struct AgentdOwnerPortsV1 {
     neural_config: Option<SparseConfig>,
     neural_tick: Option<SparseTick>,
     neural_previous: Option<Option<SparseCheckpoint>>,
+    current_utility: Option<(AgentdCurrentNduEvaluationV1, u64)>,
+    utility_observation: Option<AgentdCurrentNduEvaluationV1>,
     current_memory: Option<CurrentMemoryStage>,
     memory_observation: Option<MemoryNeuronObservation>,
     prompt_request: Option<OptimizationRequest>,
@@ -275,6 +283,8 @@ impl AgentdOwnerPortsV1 {
             neural_config: Some(value.neural_config),
             neural_tick: Some(value.neural_tick),
             neural_previous: Some(value.neural_previous),
+            current_utility: None,
+            utility_observation: None,
             current_memory: None,
             memory_observation: None,
             prompt_request: Some(value.prompt_request),
@@ -392,6 +402,19 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some((current, deadline_ms)) = self.current_utility.take() {
+            let (observed, digest) = current
+                .observe(input, deadline_ms)
+                .map_err(|_| Self::reject(input.stage, "current utility owner"))?;
+            let receipt = Self::receipt(
+                input,
+                "utility.ndu",
+                digest,
+                CanonicalPortDecisionV1::Continue,
+            )?;
+            self.utility_observation = Some(observed);
+            return Ok(receipt);
+        }
         let set = Self::take(
             &mut self.utility_contributions,
             input.stage,
@@ -624,6 +647,7 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     CurrentNeuron(AgentdMemoryNeuronErrorV1),
+    CurrentUtility(AgentdNduOwnerErrorV1),
     Run(crate::AgentRunError),
 }
 

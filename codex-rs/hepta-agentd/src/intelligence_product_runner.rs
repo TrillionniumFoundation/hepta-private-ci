@@ -233,6 +233,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             )),
         };
         let memory_route = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemory(_));
+        let current_utility = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs)
+            if matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)));
         let body_generation = snapshot.body_generation().get();
         let work = move |permit| {
             let evaluation_session = match signed_evaluation {
@@ -273,13 +275,15 @@ impl AgentdIntelligenceProductRunnerV1 {
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)
                 .map_err(AgentdIntelligenceProductError::Canonical)?;
-            Ok::<_, AgentdIntelligenceProductError>((outcome, ports.memory_observation, permit))
+            Ok::<_, AgentdIntelligenceProductError>((
+                outcome, ports.memory_observation, ports.utility_observation, permit,
+            ))
         };
         let worker = match invocation_budget {
             Some(budget) => tokio::task::spawn_blocking(move || work(budget.permit)),
             None => self.spawn_owner_work(work)?,
         };
-        let (outcome, memory_observation, permit) =
+        let (outcome, memory_observation, utility_observation, permit) =
             Self::await_owner_work(deadline, worker).await??;
 
         match outcome {
@@ -301,6 +305,15 @@ impl AgentdIntelligenceProductRunnerV1 {
                             ))?
                             .revalidate()
                             .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
+                    }
+                    if current_utility {
+                        utility_observation
+                            .as_ref()
+                            .ok_or(AgentdIntelligenceProductError::CurrentUtility(
+                                AgentdNduOwnerErrorV1::MissingObservation,
+                            ))?
+                            .revalidate()
+                            .map_err(AgentdIntelligenceProductError::CurrentUtility)?;
                     }
                     Ok::<(), AgentdIntelligenceProductError>(())
                 });
