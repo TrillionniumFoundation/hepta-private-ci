@@ -41,17 +41,6 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
-      - name: Fetch exact qualification history
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          args=(--full-history --commit "$SOURCE_SHA")
-          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
-            args+=(--commit "$BASE_SHA")
-          fi
-          python3 scripts/hepta_ci_history.py "${args[@]}"
       - name: Verify GitHub prospective merge ref matches this exact candidate
         if: matrix.lane == 'base-merge'
         env:
@@ -90,18 +79,38 @@ jobs:
             exit 1
           fi
           actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
+          printf 'merge_identity_snapshot=true\n' >> "$identity_log"
+          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
+          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
+      - name: Fetch exact qualification history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--full-history --commit "$SOURCE_SHA")
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            args+=(--commit "$BASE_SHA")
+          fi
+          python3 scripts/hepta_ci_history.py "${args[@]}"
+      - name: Verify captured prospective merge tree
+        if: matrix.lane == 'base-merge'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GITHUB_PROSPECTIVE_MERGE_SHA"
+          test -n "$GITHUB_PROSPECTIVE_MERGE_TREE"
+          identity_log="$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.txt"
           if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
             echo "::error title=Architecture merge tree computation failed::Cannot construct the frozen source/base merge; keep this gate failed"
             exit 1
           fi
-          printf 'actual_tree=%s\nexpected_tree=%s\n' "$actual_tree" "$expected_tree" >> "$identity_log"
-          if ! test "$actual_tree" = "$expected_tree"; then
+          printf 'actual_tree=%s\nexpected_tree=%s\n' "$GITHUB_PROSPECTIVE_MERGE_TREE" "$expected_tree" >> "$identity_log"
+          if ! test "$GITHUB_PROSPECTIVE_MERGE_TREE" = "$expected_tree"; then
             echo "::error title=Architecture merge tree mismatch::GitHub merge tree is not the deterministic frozen source/base merge; keep this gate failed"
             exit 1
           fi
           printf 'exact_merge_identity_match=true\n' >> "$identity_log"
-          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
-          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
       - name: Construct the canonical prospective merge
         id: synthetic
         if: matrix.lane == 'base-merge'
@@ -156,7 +165,7 @@ jobs:
       - name: Repository-control rejection regressions
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_prospective_merge_identity
       - name: Original CellSplit measurement and observation regressions
         if: matrix.suite == 'boundaries'
         run: |
