@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.hcsn.frozen-source.static-closure.v1",
+  "scope": "Declared Rust mod-path and Python local-import presence; no import execution, Rust type check or compilation",
+  "edges": [
+    {
+      "language": "Rust",
+      "from": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "line": 2,
+      "to": "tools/hcsn/inverse_force_20261221/force_collocation.rs",
+      "present": true
+    },
+    {
+      "language": "Rust",
+      "from": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "line": 4,
+      "to": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "present": true
+    },
+    {
+      "language": "Rust",
+      "from": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "line": 6,
+      "to": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "present": true
+    },
+    {
+      "language": "Rust",
+      "from": "tools/hcsn/reachable_inverse_20261221/reachability.rs",
+      "line": 3,
+      "to": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "present": true
+    },
+    {
+      "language": "Rust",
+      "from": "tools/hcsn/reachable_inverse_20261221/reachability.rs",
+      "line": 5,
+      "to": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "present": true
+    },
+    {
+      "language": "Python",
+      "from": "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+      "line": 24,
+      "to": "tools/hcsn/inverse_force_20261221/force_solver.py",
+      "present": true
+    },
+    {
+      "language": "Python",
+      "from": "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+      "line": 25,
+      "to": "tools/hcsn/reachable_inverse_20261221/reachable_targets.py",
+      "present": true
+    },
+    {
+      "language": "Python",
+      "from": "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "line": 20,
+      "to": "tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "present": true
+    },
+    {
+      "language": "Python",
+      "from": "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "line": 57,
+      "to": "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+      "present": true
+    },
+    {
+      "language": "Python",
+      "from": "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "line": 58,
+      "to": "tools/hcsn/inverse_force_20261221/force_solver.py",
+      "present": true
+    }
+  ],
+  "external_dependencies": [
+    "Rust standard library; edition2024",
+    "Python standard library",
+    "NumPy for scientific owners, not the restore program"
+  ],
+  "new_scientific_runs": 0
+}

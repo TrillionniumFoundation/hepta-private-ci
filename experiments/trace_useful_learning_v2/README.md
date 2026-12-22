@@ -92,3 +92,4 @@
 
 [主分支功能与研究修复的实际组合](main_combination_20261221/README.md)：69个源码路径已安装，保留原26个修复；Mac同一源码213个去重Rust用例和4个真实population CLI用例通过，完整日志、原失败与root逐项核验已封存。Linux成功路径另行验收。
 [已发布父模型与唯一 Decision 行（§9A）](published_parent_9a_20261221/README.md)：9个实际源码/测试文件已安装；37项Agentd、129项Ledger回归通过，8个新增真实owner用例、全10,461项codex源码身份与精确格式转换已独立核验。
+[最新主分支6fb41fd研究增量与HCSN源码恢复](latest_main_6fb41fd_20261221/README.md)：完整根树/递归增量、真实MLP BP与新64环境、HCSN共享逆解与反向成本、WeightCode/WeightLoop等原始结果已核验；131文件完整封包保留原始正负结果并修复冻结源码复现入口。
