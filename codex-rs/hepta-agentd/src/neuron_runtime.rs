@@ -15,6 +15,7 @@ use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_neuron::PreparedNeuronTickV1;
 
 pub struct AgentdNeuronOwner<W, P>
 where
@@ -43,6 +44,26 @@ where
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
+    }
+
+    /// Prepare using this owner's inference-control port without publishing.
+    /// Dropping the token leaves the neuron journal and witness unchanged.
+    pub fn prepare(
+        &mut self,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        self.runtime
+            .prepare_with_inference_control(&mut model, input)
+    }
+
+    /// Publish one preparation after the host's current-request checks.
+    /// The native owner rechecks incarnation, request, frontier and witness.
+    pub fn commit_prepared(
+        &mut self,
+        prepared: PreparedNeuronTickV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.runtime.commit_prepared(prepared)
     }
 
     /// Inspect the runtime without providing another way to invoke a model.
