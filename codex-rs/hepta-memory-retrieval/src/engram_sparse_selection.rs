@@ -48,12 +48,9 @@ pub(super) fn select(
 
     let mut output = vec![0_u8; 16 + 8 * count];
     let mut workspace = vec![0_u8; 56 + 16 * count];
-    let written = codex_utils_hia_native::memory_engram_sparse_select(
-        &source,
-        &mut output,
-        &mut workspace,
-    )
-    .map_err(|_| EngramErrorV1::Arithmetic)?;
+    let written =
+        codex_utils_hia_native::memory_engram_sparse_select(&source, &mut output, &mut workspace)
+            .map_err(|_| EngramErrorV1::Arithmetic)?;
     if usize::try_from(written).map_err(|_| EngramErrorV1::Arithmetic)? != output.len()
         || word(&output[..8])? != 1
         || word(&output[8..16])? != count_word
@@ -68,9 +65,8 @@ pub(super) fn select(
         }
     }
     for (target, chunk) in activation.iter_mut().zip(output[16..].chunks_exact(8)) {
-        *target = FixedQ32::from_raw(
-            i64::try_from(word(chunk)?).map_err(|_| EngramErrorV1::Arithmetic)?,
-        );
+        *target =
+            FixedQ32::from_raw(i64::try_from(word(chunk)?).map_err(|_| EngramErrorV1::Arithmetic)?);
     }
     Ok(())
 }

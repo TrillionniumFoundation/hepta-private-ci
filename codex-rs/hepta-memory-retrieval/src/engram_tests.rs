@@ -2256,16 +2256,18 @@ fn sparse_selection_widened_reference(
             .zip(raw)
             .enumerate()
             .filter_map(|(ordinal, (node, value))| {
-                (node.population == population && value.raw() > 0)
-                    .then_some((ordinal, value.raw()))
+                (node.population == population && value.raw() > 0).then_some((ordinal, value.raw()))
             })
             .collect::<Vec<_>>();
         group.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| left.0.cmp(&right.0)));
-        group.truncate(usize::try_from(policy.maximum_active_per_population).expect("bounded limit"));
+        group.truncate(
+            usize::try_from(policy.maximum_active_per_population).expect("bounded limit"),
+        );
         for (rank, (ordinal, value)) in group.into_iter().enumerate() {
             let inhibition = i128::from(policy.lateral_inhibition.raw())
                 * i128::try_from(rank).expect("bounded rank");
-            let activation = (i128::from(value) - inhibition).clamp(0, i128::from(FixedQ32::ONE.raw()));
+            let activation =
+                (i128::from(value) - inhibition).clamp(0, i128::from(FixedQ32::ONE.raw()));
             selected.push((ordinal, i64::try_from(activation).expect("unit activation")));
         }
     }
@@ -2281,7 +2283,17 @@ fn sparse_selection_widened_reference(
 #[test]
 fn sparse_selection_matches_widened_reference_at_all_cutoffs() {
     let unit = FixedQ32::ONE.raw();
-    let values = [i64::MIN, -unit, -1, 0, 1, unit - 1, unit, unit + 1, i64::MAX];
+    let values = [
+        i64::MIN,
+        -unit,
+        -1,
+        0,
+        1,
+        unit - 1,
+        unit,
+        unit + 1,
+        i64::MAX,
+    ];
     for count in [0, 1, 7, 63, 64, 65, 447, 448, 449, MAX_ENGRAM_NODES] {
         let nodes = (0..count)
             .map(|ordinal| {
@@ -2321,9 +2333,24 @@ fn sparse_selection_matches_widened_reference_at_all_cutoffs() {
 fn sparse_selection_preserves_pre_clamp_rank_and_post_inhibition_global_order() {
     let unit = FixedQ32::ONE.raw();
     let nodes = [
-        node("sparse:0", EngramPopulationV1::SensoryTrace, Vec::new(), FixedQ32::ZERO),
-        node("sparse:1", EngramPopulationV1::SensoryTrace, Vec::new(), FixedQ32::ZERO),
-        node("sparse:2", EngramPopulationV1::EpisodicBinding, Vec::new(), FixedQ32::ZERO),
+        node(
+            "sparse:0",
+            EngramPopulationV1::SensoryTrace,
+            Vec::new(),
+            FixedQ32::ZERO,
+        ),
+        node(
+            "sparse:1",
+            EngramPopulationV1::SensoryTrace,
+            Vec::new(),
+            FixedQ32::ZERO,
+        ),
+        node(
+            "sparse:2",
+            EngramPopulationV1::EpisodicBinding,
+            Vec::new(),
+            FixedQ32::ZERO,
+        ),
     ];
     for (raw, per_population, active_limit, inhibition, expected) in [
         ([unit + 1, unit + 2, unit], 1, 1, 0, [0, unit, 0]),
@@ -2358,7 +2385,9 @@ fn sparse_selection_flows_through_complete_settling_receipt_and_recall() {
             node(
                 &format!("sparse:{ordinal:04}"),
                 EngramPopulationV1::ALL[ordinal % 7],
-                vec![support(u64::try_from(ordinal + 1).expect("bounded support"))],
+                vec![support(
+                    u64::try_from(ordinal + 1).expect("bounded support"),
+                )],
                 FixedQ32::ZERO,
             )
         })
@@ -2378,9 +2407,13 @@ fn sparse_selection_flows_through_complete_settling_receipt_and_recall() {
         policy.leak = FixedQ32::ZERO;
         policy.lateral_inhibition = FixedQ32::ZERO;
         let actual = settle_engram(&cue, &union, &snapshot, &policy).expect("settling");
-        let expected = reference::settle_engram(&cue, &union, &snapshot, &policy).expect("reference");
+        let expected =
+            reference::settle_engram(&cue, &union, &snapshot, &policy).expect("reference");
         assert_eq!(actual, expected);
-        assert_eq!(actual.active_nodes.len(), usize::try_from(maximum_active).expect("bounded count"));
+        assert_eq!(
+            actual.active_nodes.len(),
+            usize::try_from(maximum_active).expect("bounded count")
+        );
         assert_eq!(
             recall_with_engram(&cue, &retrieval, candidates.clone(), &snapshot, &policy),
             reference::recall_with_engram(&cue, &retrieval, candidates.clone(), &snapshot, &policy)
