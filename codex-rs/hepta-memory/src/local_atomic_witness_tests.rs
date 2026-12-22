@@ -248,3 +248,10 @@ async fn witness_receipt_validation_rejects_tampered_digest_and_identity() {
     invalid_identity.journal_id.push('\0');
     assert!(invalid_identity.validate().is_err());
 }
+
+#[path = "local_witness_settlement_tests.rs"]
+mod settlement_tests;
+
+#[cfg(target_os = "linux")]
+#[path = "local_witness_close_tests.rs"]
+mod close_tests;
