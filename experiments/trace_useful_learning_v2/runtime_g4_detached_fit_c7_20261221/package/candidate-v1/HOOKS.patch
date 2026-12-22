@@ -1,0 +1,41 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 21236e0..c1703f6 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -379,6 +379,9 @@ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+ 
+ mod shared_ridge_readout;
+ pub use shared_ridge_readout::ComputedRidgeReadoutFitV1;
++pub use shared_ridge_readout::ComputedRidgeReadoutG4FitV1;
++pub use shared_ridge_readout::DetachedRidgeReadoutG4FitV1;
++pub use shared_ridge_readout::RidgeReadoutG4FittedCandidateV1;
+ pub use shared_ridge_readout::DetachedRidgeReadoutFitV1;
+ pub use shared_ridge_readout::FixedAnchorRidgeTargetV3;
+ pub use shared_ridge_readout::LoadedSharedRidgeReadoutCandidateV3;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+index 8afaaee..a5ea386 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+@@ -17,6 +17,11 @@ use tracing::Instrument;
+ mod cold;
+ #[path = "shared_ridge_readout_detached.rs"]
+ mod detached;
++#[path = "shared_ridge_readout_g4_detached.rs"]
++mod g4_detached;
++pub use g4_detached::ComputedRidgeReadoutG4FitV1;
++pub use g4_detached::DetachedRidgeReadoutG4FitV1;
++pub use g4_detached::RidgeReadoutG4FittedCandidateV1;
+ #[path = "shared_ridge_readout_files.rs"]
+ mod files;
+ #[path = "shared_ridge_readout_fit.rs"]
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
+index 19fed7d..a522a10 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
+@@ -138,3 +138,6 @@ async fn g4_three_scopes_preserve_g1_moments_and_continue_after_reclaim() {
+ mod failures;
+ #[path = "shared_ridge_g4_source_cancellation.rs"]
+ mod cancellation;
++
++#[path = "shared_ridge_g4_detached_fit.rs"]
++mod detached_fit;

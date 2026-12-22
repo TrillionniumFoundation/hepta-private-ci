@@ -1,0 +1,2493 @@
+{
+  "schema": "hepta.c7c.test-case-ledger.v1",
+  "native_junit_sha256": "9069ed5a9e21483ad96c6bad2ce404d0517b512f41bb7d394c74eb3885f7de08",
+  "native_junit_bytes": 27249,
+  "native_root_attributes": {
+    "name": "nextest-run",
+    "tests": "102",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "uuid": "48b2816a-4b43-4801-820f-0d5f2fffbae9",
+    "timestamp": "2026-12-22T18:18:30.936+08:00",
+    "time": "136.233"
+  },
+  "log_sha256": "7b3ff838d3a24afdd95d26da0a7ee88e10853a09dd058d3acec69d7aafc2025a",
+  "summary": [
+    "     Summary [ 136.233s] 102 tests run: 102 passed, 4 skipped"
+  ],
+  "active_cases": 102,
+  "default_skipped_helpers_reported_by_nextest": 4,
+  "native_xml_is_not_derived": true,
+  "log_passes": [
+    {
+      "seconds": "0.178",
+      "ordinal": 1,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "actual_replay_revision_scope_consumer_and_owner_are_exact"
+    },
+    {
+      "seconds": "0.110",
+      "ordinal": 2,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "dataset_records_and_original_decision_support_cannot_be_substituted"
+    },
+    {
+      "seconds": "0.104",
+      "ordinal": 3,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "incomplete_duplicate_extra_and_other_dataset_relations_are_rejected"
+    },
+    {
+      "seconds": "0.103",
+      "ordinal": 4,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "real_owner_relation_preserves_distinct_commitments_and_canonical_order"
+    },
+    {
+      "seconds": "1.094",
+      "ordinal": 5,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack"
+    },
+    {
+      "seconds": "1.097",
+      "ordinal": 6,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame"
+    },
+    {
+      "seconds": "1.107",
+      "ordinal": 7,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original"
+    },
+    {
+      "seconds": "1.140",
+      "ordinal": 8,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt"
+    },
+    {
+      "seconds": "1.204",
+      "ordinal": 9,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide"
+    },
+    {
+      "seconds": "1.055",
+      "ordinal": 10,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame"
+    },
+    {
+      "seconds": "1.311",
+      "ordinal": 11,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback"
+    },
+    {
+      "seconds": "2.847",
+      "ordinal": 12,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit"
+    },
+    {
+      "seconds": "1.459",
+      "ordinal": 13,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child"
+    },
+    {
+      "seconds": "1.545",
+      "ordinal": 14,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child"
+    },
+    {
+      "seconds": "1.275",
+      "ordinal": 15,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit"
+    },
+    {
+      "seconds": "3.007",
+      "ordinal": 16,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound"
+    },
+    {
+      "seconds": "1.126",
+      "ordinal": 17,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack"
+    },
+    {
+      "seconds": "0.450",
+      "ordinal": 18,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke"
+    },
+    {
+      "seconds": "0.656",
+      "ordinal": 19,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required"
+    },
+    {
+      "seconds": "0.335",
+      "ordinal": 20,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack"
+    },
+    {
+      "seconds": "0.173",
+      "ordinal": 21,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes"
+    },
+    {
+      "seconds": "0.373",
+      "ordinal": 22,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current"
+    },
+    {
+      "seconds": "0.341",
+      "ordinal": 23,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required"
+    },
+    {
+      "seconds": "0.304",
+      "ordinal": 24,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer"
+    },
+    {
+      "seconds": "0.359",
+      "ordinal": 25,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_ancestor_expiry_after_valid_preparation_closes_both_consumers"
+    },
+    {
+      "seconds": "0.332",
+      "ordinal": 26,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared"
+    },
+    {
+      "seconds": "0.536",
+      "ordinal": 27,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants"
+    },
+    {
+      "seconds": "0.337",
+      "ordinal": 28,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition"
+    },
+    {
+      "seconds": "0.311",
+      "ordinal": 29,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective"
+    },
+    {
+      "seconds": "0.633",
+      "ordinal": 30,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations"
+    },
+    {
+      "seconds": "0.386",
+      "ordinal": 31,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient"
+    },
+    {
+      "seconds": "0.747",
+      "ordinal": 32,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail"
+    },
+    {
+      "seconds": "1.849",
+      "ordinal": 33,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::loaded_readout_closes_on_either_source_revocation_without_erasing_ack"
+    },
+    {
+      "seconds": "2.753",
+      "ordinal": 34,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::published_g3_readout_restores_in_new_process_with_original_signed_owner_files"
+    },
+    {
+      "seconds": "2.204",
+      "ordinal": 35,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::published_readout_accepts_new_log_tail_but_rejects_epoch_and_reopen_aba"
+    },
+    {
+      "seconds": "1.747",
+      "ordinal": 36,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::adopted_owner_rechecks_both_source_scopes_and_retains_original_commit"
+    },
+    {
+      "seconds": "2.345",
+      "ordinal": 37,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation::cancelled_adoption_keeps_commit_and_cancelled_g3_forward_recovers_as_aborted"
+    },
+    {
+      "seconds": "0.858",
+      "ordinal": 38,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::actual_g3_adoption_while_worker_pending_invalidates_old_completion"
+    },
+    {
+      "seconds": "0.749",
+      "ordinal": 39,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::cancelled_started_worker_keeps_quota_until_exit_and_no_change_keeps_members"
+    },
+    {
+      "seconds": "2.752",
+      "ordinal": 40,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner"
+    },
+    {
+      "seconds": "2.941",
+      "ordinal": 41,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_elapsed_budget_is_not_reset_by_worker_or_completion_time"
+    },
+    {
+      "seconds": "0.691",
+      "ordinal": 42,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_prepare_and_complete_cancellation_close_without_new_history"
+    },
+    {
+      "seconds": "0.942",
+      "ordinal": 43,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::entered_detached_worker_allows_actual_execute_then_publish_and_adopt_g3"
+    },
+    {
+      "seconds": "0.958",
+      "ordinal": 44,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_actual_source_future_cancellation_closes_but_unpolled_future_does_not"
+    },
+    {
+      "seconds": "2.668",
+      "ordinal": 45,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner"
+    },
+    {
+      "seconds": "3.137",
+      "ordinal": 46,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_rechecks_old_new_and_expired_sources_without_erasing_adoption"
+    },
+    {
+      "seconds": "1.593",
+      "ordinal": 47,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_requires_actual_g3_and_preserves_scope_across_tail_epoch_and_reopen"
+    },
+    {
+      "seconds": "2.125",
+      "ordinal": 48,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_actual_new_scope_future_cancel_closes_input_and_runtime"
+    },
+    {
+      "seconds": "1.414",
+      "ordinal": 49,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_pending_forward_does_not_authorize_training_and_cold_recovery_fences_input"
+    },
+    {
+      "seconds": "2.542",
+      "ordinal": 50,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::cancelled_entered_g4_worker_keeps_quota_across_real_owner_reopen"
+    },
+    {
+      "seconds": "2.207",
+      "ordinal": 51,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::entered_g2_worker_across_actual_g3_adoption_blocks_g4_on_the_same_quota"
+    },
+    {
+      "seconds": "12.504",
+      "ordinal": 52,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_completion_rejects_changed_sources_epoch_reopen_and_real_artifact_domain"
+    },
+    {
+      "seconds": "7.263",
+      "ordinal": 53,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_original_deadline_covers_late_owner_error_and_held_computed_result"
+    },
+    {
+      "seconds": "2.880",
+      "ordinal": 54,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_outer_cancel_after_successful_inner_revalidation_closes_the_consumer"
+    },
+    {
+      "seconds": "1.888",
+      "ordinal": 55,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::g4_entered_worker_allows_real_inference_then_exact_completion_without_install"
+    },
+    {
+      "seconds": "2.768",
+      "ordinal": 56,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::g4_no_action_change_retains_new_member_and_can_reprepare_an_actual_retry"
+    },
+    {
+      "seconds": "4.422",
+      "ordinal": 57,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_old_epoch_and_another_actual_memory_namespace_cannot_revalidate_input"
+    },
+    {
+      "seconds": "5.605",
+      "ordinal": 58,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rechecks_each_authorization_layer_and_ancestor_expiry"
+    },
+    {
+      "seconds": "6.376",
+      "ordinal": 59,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rejects_old_authorization_missing_conflicting_and_dropped_members"
+    },
+    {
+      "seconds": "1.793",
+      "ordinal": 60,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::g4_three_scopes_preserve_g1_moments_and_continue_after_reclaim"
+    },
+    {
+      "seconds": "1.311",
+      "ordinal": 61,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_preserves_g2_header_and_accepts_inference_tail_then_reopens_g3"
+    },
+    {
+      "seconds": "2.398",
+      "ordinal": 62,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_rejects_bad_signature_changed_epoch_and_another_actual_file_pair"
+    },
+    {
+      "seconds": "3.795",
+      "ordinal": 63,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::registered_g3_recovers_in_independent_process_without_refit_resign_or_republication"
+    },
+    {
+      "seconds": "0.419",
+      "ordinal": 64,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::registered_g2_training_returns_full_no_change_input_without_adopting"
+    },
+    {
+      "seconds": "0.423",
+      "ordinal": 65,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_budget_and_elapsed_owner_checks_fail_without_a_candidate"
+    },
+    {
+      "seconds": "0.489",
+      "ordinal": 66,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_cancellation_in_real_descendant_read_closes_the_slot"
+    },
+    {
+      "seconds": "0.514",
+      "ordinal": 67,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_other_slot_stale_epoch_and_pending_do_not_mutate_the_current_slot"
+    },
+    {
+      "seconds": "0.557",
+      "ordinal": 68,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_real_slot_uses_original_anchor_and_does_not_adopt_the_candidate"
+    },
+    {
+      "seconds": "0.746",
+      "ordinal": 69,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_rechecks_both_old_and_explicit_descendant_grants"
+    },
+    {
+      "seconds": "0.415",
+      "ordinal": 70,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::fit_same_receipts_in_a_different_real_memory_owner_are_not_a_capability"
+    },
+    {
+      "seconds": "0.598",
+      "ordinal": 71,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::no_parameter_change_returns_new_unique_rows_for_real_extension_and_retry"
+    },
+    {
+      "seconds": "0.447",
+      "ordinal": 72,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::descendant::readout_fit::recovered_input_after_unchanged_fit_cannot_outlive_original_source_grant"
+    },
+    {
+      "seconds": "0.579",
+      "ordinal": 73,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical"
+    },
+    {
+      "seconds": "0.781",
+      "ordinal": 74,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source"
+    },
+    {
+      "seconds": "0.397",
+      "ordinal": 75,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected"
+    },
+    {
+      "seconds": "0.484",
+      "ordinal": 76,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments"
+    },
+    {
+      "seconds": "0.391",
+      "ordinal": 77,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state"
+    },
+    {
+      "seconds": "0.427",
+      "ordinal": 78,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current"
+    },
+    {
+      "seconds": "0.593",
+      "ordinal": 79,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor"
+    },
+    {
+      "seconds": "0.503",
+      "ordinal": 80,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state"
+    },
+    {
+      "seconds": "0.435",
+      "ordinal": 81,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore"
+    },
+    {
+      "seconds": "1.803",
+      "ordinal": 82,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent"
+    },
+    {
+      "seconds": "0.323",
+      "ordinal": 83,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent"
+    },
+    {
+      "seconds": "0.384",
+      "ordinal": 84,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows"
+    },
+    {
+      "seconds": "0.378",
+      "ordinal": 85,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending"
+    },
+    {
+      "seconds": "0.558",
+      "ordinal": 86,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion"
+    },
+    {
+      "seconds": "0.558",
+      "ordinal": 87,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner"
+    },
+    {
+      "seconds": "1.078",
+      "ordinal": 88,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use"
+    },
+    {
+      "seconds": "0.411",
+      "ordinal": 89,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix"
+    },
+    {
+      "seconds": "0.633",
+      "ordinal": 90,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch"
+    },
+    {
+      "seconds": "0.494",
+      "ordinal": 91,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba"
+    },
+    {
+      "seconds": "0.403",
+      "ordinal": 92,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history"
+    },
+    {
+      "seconds": "0.444",
+      "ordinal": 93,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail"
+    },
+    {
+      "seconds": "0.516",
+      "ordinal": 94,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail"
+    },
+    {
+      "seconds": "0.111",
+      "ordinal": 95,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples"
+    },
+    {
+      "seconds": "0.351",
+      "ordinal": 96,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart"
+    },
+    {
+      "seconds": "0.289",
+      "ordinal": 97,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct"
+    },
+    {
+      "seconds": "0.094",
+      "ordinal": 98,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier"
+    },
+    {
+      "seconds": "2.290",
+      "ordinal": 99,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners"
+    },
+    {
+      "seconds": "0.092",
+      "ordinal": 100,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "signatures_roles_and_validity_windows_are_checked_by_existing_verifier"
+    },
+    {
+      "seconds": "0.204",
+      "ordinal": 101,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry"
+    },
+    {
+      "seconds": "0.100",
+      "ordinal": 102,
+      "total": 102,
+      "binary": "codex-hepta-agentd::decision_replay_binding",
+      "name": "valid_signatures_cannot_borrow_a_changed_generator_identity"
+    }
+  ],
+  "native_cases": [
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "actual_replay_revision_scope_consumer_and_owner_are_exact",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:30.937+08:00",
+        "time": "0.178"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "dataset_records_and_original_decision_support_cannot_be_substituted",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:31.116+08:00",
+        "time": "0.110"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "incomplete_duplicate_extra_and_other_dataset_relations_are_rejected",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:31.226+08:00",
+        "time": "0.104"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "real_owner_relation_preserves_distinct_commitments_and_canonical_order",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:31.330+08:00",
+        "time": "0.103"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:31.433+08:00",
+        "time": "1.094"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:32.527+08:00",
+        "time": "1.097"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:33.623+08:00",
+        "time": "1.107"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:34.731+08:00",
+        "time": "1.140"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:35.871+08:00",
+        "time": "1.204"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:37.076+08:00",
+        "time": "1.055"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:38.131+08:00",
+        "time": "1.311"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:39.442+08:00",
+        "time": "2.847"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:42.289+08:00",
+        "time": "1.459"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:43.748+08:00",
+        "time": "1.545"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:45.294+08:00",
+        "time": "1.275"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:46.568+08:00",
+        "time": "3.007"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:49.576+08:00",
+        "time": "1.126"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:50.702+08:00",
+        "time": "0.450"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:51.152+08:00",
+        "time": "0.656"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:51.807+08:00",
+        "time": "0.335"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:52.142+08:00",
+        "time": "0.173"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:52.315+08:00",
+        "time": "0.373"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:52.687+08:00",
+        "time": "0.341"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:53.029+08:00",
+        "time": "0.304"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_ancestor_expiry_after_valid_preparation_closes_both_consumers",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:53.333+08:00",
+        "time": "0.359"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:53.692+08:00",
+        "time": "0.332"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:54.024+08:00",
+        "time": "0.536"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:54.560+08:00",
+        "time": "0.337"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:54.897+08:00",
+        "time": "0.311"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:55.208+08:00",
+        "time": "0.633"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:55.841+08:00",
+        "time": "0.386"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:56.228+08:00",
+        "time": "0.747"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::loaded_readout_closes_on_either_source_revocation_without_erasing_ack",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:56.975+08:00",
+        "time": "1.849"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::published_g3_readout_restores_in_new_process_with_original_signed_owner_files",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:18:58.824+08:00",
+        "time": "2.753"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::published_readout_accepts_new_log_tail_but_rejects_epoch_and_reopen_aba",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:01.577+08:00",
+        "time": "2.204"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::adopted_owner_rechecks_both_source_scopes_and_retains_original_commit",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:03.781+08:00",
+        "time": "1.747"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation::cancelled_adoption_keeps_commit_and_cancelled_g3_forward_recovers_as_aborted",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:05.528+08:00",
+        "time": "2.345"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::actual_g3_adoption_while_worker_pending_invalidates_old_completion",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:07.873+08:00",
+        "time": "0.858"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::cancelled_started_worker_keeps_quota_until_exit_and_no_change_keeps_members",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:08.730+08:00",
+        "time": "0.749"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:09.479+08:00",
+        "time": "2.752"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_elapsed_budget_is_not_reset_by_worker_or_completion_time",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:12.231+08:00",
+        "time": "2.941"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_prepare_and_complete_cancellation_close_without_new_history",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:15.172+08:00",
+        "time": "0.691"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::entered_detached_worker_allows_actual_execute_then_publish_and_adopt_g3",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:15.863+08:00",
+        "time": "0.942"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_actual_source_future_cancellation_closes_but_unpolled_future_does_not",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:16.806+08:00",
+        "time": "0.958"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:17.763+08:00",
+        "time": "2.668"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_rechecks_old_new_and_expired_sources_without_erasing_adoption",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:20.432+08:00",
+        "time": "3.137"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_requires_actual_g3_and_preserves_scope_across_tail_epoch_and_reopen",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:23.569+08:00",
+        "time": "1.593"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_actual_new_scope_future_cancel_closes_input_and_runtime",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:25.163+08:00",
+        "time": "2.125"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_pending_forward_does_not_authorize_training_and_cold_recovery_fences_input",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:27.288+08:00",
+        "time": "1.414"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::cancelled_entered_g4_worker_keeps_quota_across_real_owner_reopen",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:28.702+08:00",
+        "time": "2.542"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::entered_g2_worker_across_actual_g3_adoption_blocks_g4_on_the_same_quota",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:31.244+08:00",
+        "time": "2.207"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_completion_rejects_changed_sources_epoch_reopen_and_real_artifact_domain",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:33.583+08:00",
+        "time": "12.504"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_original_deadline_covers_late_owner_error_and_held_computed_result",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:46.087+08:00",
+        "time": "7.263"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_outer_cancel_after_successful_inner_revalidation_closes_the_consumer",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:53.350+08:00",
+        "time": "2.880"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::g4_entered_worker_allows_real_inference_then_exact_completion_without_install",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:56.230+08:00",
+        "time": "1.888"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::g4_no_action_change_retains_new_member_and_can_reprepare_an_actual_retry",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:19:58.118+08:00",
+        "time": "2.768"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_old_epoch_and_another_actual_memory_namespace_cannot_revalidate_input",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:00.887+08:00",
+        "time": "4.422"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rechecks_each_authorization_layer_and_ancestor_expiry",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:05.309+08:00",
+        "time": "5.605"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rejects_old_authorization_missing_conflicting_and_dropped_members",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:10.914+08:00",
+        "time": "6.376"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::g4_three_scopes_preserve_g1_moments_and_continue_after_reclaim",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:17.290+08:00",
+        "time": "1.793"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_preserves_g2_header_and_accepts_inference_tail_then_reopens_g3",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:19.083+08:00",
+        "time": "1.311"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_rejects_bad_signature_changed_epoch_and_another_actual_file_pair",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:20.395+08:00",
+        "time": "2.398"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::registered_g3_recovers_in_independent_process_without_refit_resign_or_republication",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:22.793+08:00",
+        "time": "3.795"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::registered_g2_training_returns_full_no_change_input_without_adopting",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:26.588+08:00",
+        "time": "0.419"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_budget_and_elapsed_owner_checks_fail_without_a_candidate",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:27.007+08:00",
+        "time": "0.423"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_cancellation_in_real_descendant_read_closes_the_slot",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:27.430+08:00",
+        "time": "0.489"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_other_slot_stale_epoch_and_pending_do_not_mutate_the_current_slot",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:27.919+08:00",
+        "time": "0.514"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_real_slot_uses_original_anchor_and_does_not_adopt_the_candidate",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:28.433+08:00",
+        "time": "0.557"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_rechecks_both_old_and_explicit_descendant_grants",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:28.990+08:00",
+        "time": "0.746"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::fit_same_receipts_in_a_different_real_memory_owner_are_not_a_capability",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:29.737+08:00",
+        "time": "0.415"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::no_parameter_change_returns_new_unique_rows_for_real_extension_and_retry",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:30.152+08:00",
+        "time": "0.598"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::descendant::readout_fit::recovered_input_after_unchanged_fit_cannot_outlive_original_source_grant",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:30.749+08:00",
+        "time": "0.447"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:31.196+08:00",
+        "time": "0.579"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:31.775+08:00",
+        "time": "0.781"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:32.556+08:00",
+        "time": "0.397"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:32.953+08:00",
+        "time": "0.484"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:33.437+08:00",
+        "time": "0.391"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:33.828+08:00",
+        "time": "0.427"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:34.255+08:00",
+        "time": "0.593"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:34.848+08:00",
+        "time": "0.503"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:35.351+08:00",
+        "time": "0.435"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:35.787+08:00",
+        "time": "1.803"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:37.590+08:00",
+        "time": "0.323"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:37.913+08:00",
+        "time": "0.384"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:38.297+08:00",
+        "time": "0.378"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:38.674+08:00",
+        "time": "0.558"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:39.233+08:00",
+        "time": "0.558"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:39.791+08:00",
+        "time": "1.078"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:40.869+08:00",
+        "time": "0.411"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:41.280+08:00",
+        "time": "0.633"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:41.914+08:00",
+        "time": "0.494"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:42.407+08:00",
+        "time": "0.403"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:42.811+08:00",
+        "time": "0.444"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:43.255+08:00",
+        "time": "0.516"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:43.771+08:00",
+        "time": "0.111"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:43.882+08:00",
+        "time": "0.351"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:44.233+08:00",
+        "time": "0.289"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:44.522+08:00",
+        "time": "0.094"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:44.616+08:00",
+        "time": "2.290"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "signatures_roles_and_validity_windows_are_checked_by_existing_verifier",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:46.906+08:00",
+        "time": "0.092"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:46.998+08:00",
+        "time": "0.204"
+      },
+      "children": [],
+      "status": "passed"
+    },
+    {
+      "suite": {
+        "name": "codex-hepta-agentd::decision_replay_binding",
+        "tests": "102",
+        "skipped": "0",
+        "errors": "0",
+        "failures": "0"
+      },
+      "attributes": {
+        "name": "valid_signatures_cannot_borrow_a_changed_generator_identity",
+        "classname": "codex-hepta-agentd::decision_replay_binding",
+        "timestamp": "2026-12-22T18:20:47.202+08:00",
+        "time": "0.100"
+      },
+      "children": [],
+      "status": "passed"
+    }
+  ],
+  "skip_lines": [],
+  "new_c7c_names": [
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::cancelled_entered_g4_worker_keeps_quota_across_real_owner_reopen",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::entered_g2_worker_across_actual_g3_adoption_blocks_g4_on_the_same_quota",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_completion_rejects_changed_sources_epoch_reopen_and_real_artifact_domain",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_original_deadline_covers_late_owner_error_and_held_computed_result",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures::g4_outer_cancel_after_successful_inner_revalidation_closes_the_consumer",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::g4_entered_worker_allows_real_inference_then_exact_completion_without_install",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::g4_no_action_change_retains_new_member_and_can_reprepare_an_actual_retry"
+  ],
+  "same_run_c7b_names": [
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_actual_new_scope_future_cancel_closes_input_and_runtime",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation::g4_pending_forward_does_not_authorize_training_and_cold_recovery_fences_input",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_old_epoch_and_another_actual_memory_namespace_cannot_revalidate_input",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rechecks_each_authorization_layer_and_ancestor_expiry",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures::g4_rejects_old_authorization_missing_conflicting_and_dropped_members",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::g4_three_scopes_preserve_g1_moments_and_continue_after_reclaim"
+  ],
+  "new_training_or_model_experiment": false
+}

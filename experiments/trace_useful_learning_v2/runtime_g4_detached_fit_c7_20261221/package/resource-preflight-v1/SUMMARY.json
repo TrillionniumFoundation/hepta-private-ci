@@ -1,0 +1,156 @@
+{
+  "original_bytes": 226603,
+  "original_sha256": "d3188eaecd0d2e73df5b508f8f5b8e6e3024f635854efe93b8c346fef08314eb",
+  "observed_utc": "2026-12-22T09:52:16.581114+00:00",
+  "checks": [
+    {
+      "args": [
+        "/bin/df",
+        "-k",
+        "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity  iused      ifree %iused  Mounted on\n/dev/disk3s5   971298980 652685500 288221916    70% 22709268 2882219160    1%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/sbin/sysctl",
+        "hw.memsize",
+        "vm.swapusage"
+      ],
+      "exit": 0,
+      "stdout": "hw.memsize: 34359738368\nvm.swapusage: total = 5120.00M  used = 3420.31M  free = 1699.69M  (encrypted)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/vm_stat"
+      ],
+      "exit": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     9128.\nPages active:                                 616099.\nPages inactive:                               554450.\nPages speculative:                             62944.\nPages throttled:                                   0.\nPages wired down:                             282994.\nPages purgeable:                                4058.\n\"Translation faults\":                    24244558067.\nPages copy-on-write:                      1745550688.\nPages zero filled:                       10325819258.\nPages reactivated:                         271445846.\nPages purged:                               16663069.\nFile-backed pages:                            578720.\nAnonymous pages:                              654773.\nPages stored in compressor:                  1824475.\nPages occupied by compressor:                 515565.\nDecompressions:                            261339184.\nCompressions:                              301319646.\nPageins:                                   887964474.\nPageouts:                                    6990023.\nSwapins:                                     2041067.\nSwapouts:                                    3096541.\nPages tagged:                                 276354.\nPages tagged resident:                        159266.\nPages tagged compressed:                      117088.\nPages tag-storage:                             65536.\nPages tag-storage holding tags:                 9728.\nPages tag-storage free:                          205.\nPages tag-storage non-tag pageable:            55442.\nPages tag-storage non-tag wired:                 161.\nBytes of compressed tags:                   17180352.\nTagged compressions:                        12077053.\nTagged decompressions:                      11606043.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/opt/homebrew/bin/just",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "just 1.58.0\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/Users/qianqi/.cargo/bin/cargo-nextest",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cargo-nextest 0.9.143 (60fa45f63 2026-08-04)\nrelease: 0.9.143\ncommit-hash: 60fa45f638ffc3f35e74afa65737f45fcd32db2a\ncommit-date: 2026-08-04\nhost: aarch64-apple-darwin\n",
+      "stderr": ""
+    }
+  ],
+  "rust_processes": [
+    "20081 13583 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+    "36621 20081 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+    "37205 20081 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc"
+  ],
+  "locations": [
+    {
+      "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1",
+      "items": [
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/CACHE_CLONE_RESULT_V1.json",
+          "directory": false,
+          "bytes": 651
+        },
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/CACHE_CLONE_START_V1.json",
+          "directory": false,
+          "bytes": 618
+        },
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/CACHE_LOCK_DIAGNOSTIC_V1.json",
+          "directory": false,
+          "bytes": 1056
+        },
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_523.json",
+          "directory": false,
+          "bytes": 534
+        },
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/gate-attempt1",
+          "directory": true,
+          "bytes": 192
+        },
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/gate-attempt2",
+          "directory": true,
+          "bytes": 224
+        }
+      ],
+      "markers": [
+        {
+          "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_523.json",
+          "bytes": 534,
+          "sha256": "0c02cf274dc22b1502f3d4f6746aa3376459fcaf85f5a9a07015a044c669bb32",
+          "text": "{\n  \"operation\": \"batch104_closed_mac_rust_targets523\",\n  \"retired\": \"/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/target-c6-rust196-main\",\n  \"reason\": \"User requested direct retirement of completed, reproducible Cargo build cache; source inputs, actual Git refs, all command drivers, fixtures, logs and true results remain. This action does not mark unfinished or failed tests as passed.\",\n  \"epoch\": 1797926277.38357,\n  \"proof\": \"/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets523/proof.json\"\n}"
+        }
+      ]
+    },
+    {
+      "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1",
+      "items": [
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GATE_ATTEMPT1.py",
+          "directory": false,
+          "bytes": 5288
+        },
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GATE_ATTEMPT2.py",
+          "directory": false,
+          "bytes": 6078
+        },
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_587.json",
+          "directory": false,
+          "bytes": 729
+        },
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/gate-attempt1",
+          "directory": true,
+          "bytes": 160
+        },
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/gate-attempt2",
+          "directory": true,
+          "bytes": 192
+        }
+      ],
+      "markers": [
+        {
+          "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_587.json",
+          "bytes": 729,
+          "sha256": "9ebe9f6d31bf52c431f6cfa8bc090cfd91976bf98e1c08ae2c277d54989f3a0e",
+          "text": "{\n  \"operation\": \"batch104_closed_mac_rust_targets587\",\n  \"retired\": \"/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main\",\n  \"reason\": \"User requested direct retirement of closed reproducible Cargo build cache. The fixed C7b gate was normally cancelled for disk cleanup; it did not pass. C7a and C7 historical outcomes remain as recorded. All ordinary source including staged changes, actual Git refs/index, source inputs, drivers, fixtures, and true logs remain. Retired target is intentional, not accidental loss; no restoration is requested by this marker.\",\n  \"epoch\": 1797932021.3753002,\n  \"proof\": \"/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets587/proof.json\"\n}"
+        }
+      ]
+    },
+    {
+      "path": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1",
+      "items": [],
+      "markers": []
+    }
+  ],
+  "target_exists": false
+}

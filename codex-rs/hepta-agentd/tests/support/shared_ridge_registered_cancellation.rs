@@ -5,10 +5,10 @@ use tracing::instrument::WithSubscriber;
 use tracing_subscriber::prelude::*;
 
 #[derive(Clone)]
-struct AfterAppend {
-    inner: WorkerPhaseObserver,
-    journal: PathBuf,
-    previous_bytes: u64,
+pub(super) struct AfterAppend {
+    pub(super) inner: WorkerPhaseObserver,
+    pub(super) journal: PathBuf,
+    pub(super) previous_bytes: u64,
 }
 impl<S> tracing_subscriber::Layer<S> for AfterAppend
 where

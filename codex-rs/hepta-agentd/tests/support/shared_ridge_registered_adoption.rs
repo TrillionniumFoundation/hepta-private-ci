@@ -474,3 +474,6 @@ async fn registered_g2_training_returns_full_no_change_input_without_adopting() 
 
 #[path = "shared_ridge_detached_fit.rs"]
 mod detached_fit;
+
+#[path = "shared_ridge_g4_target.rs"]
+mod g4_target;

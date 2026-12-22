@@ -1,0 +1,73 @@
+{
+  "all_process_cpu_percent_sum": 283.4,
+  "all_process_rss_kib_sum": 30874276,
+  "disk": {
+    "command": [
+      "/bin/df",
+      "-k",
+      "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Filesystem   1024-blocks      Used Available Capacity  iused      ifree %iused  Mounted on\n/dev/disk3s5   971298980 635143876 305763540    68% 22232106 3057635400    1%   /System/Volumes/Data\n"
+  },
+  "memory_pressure": {
+    "command": [
+      "/usr/bin/memory_pressure",
+      "-Q"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 63%\n"
+  },
+  "never_signalled_external_processes": true,
+  "rss_sum_limit": "process RSS sum can double-count shared pages; not private working memory",
+  "rust_processes": [
+    {
+      "command_name": "/Users/qianqi/HeptaRuntimeTasks/hepta-ci-f649-20261221/native-macos-136-v1/tools/bin/cargo-nextest",
+      "cpu_percent": 0.0,
+      "pid": 43744,
+      "rss_kib": 17120
+    },
+    {
+      "command_name": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+      "cpu_percent": 0.1,
+      "pid": 43749,
+      "rss_kib": 400816
+    },
+    {
+      "command_name": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+      "cpu_percent": 72.5,
+      "pid": 52532,
+      "rss_kib": 737536
+    },
+    {
+      "command_name": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+      "cpu_percent": 37.7,
+      "pid": 52578,
+      "rss_kib": 236448
+    }
+  ],
+  "sampled_unix_ns": 1797930944954260000,
+  "schema": "hepta.c7b.actual-resource-observation.v1",
+  "sysctl": {
+    "command": [
+      "/usr/sbin/sysctl",
+      "hw.logicalcpu",
+      "hw.physicalcpu",
+      "hw.memsize",
+      "vm.loadavg"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "hw.logicalcpu: 10\nhw.physicalcpu: 10\nhw.memsize: 34359738368\nvm.loadavg: { 9.73 13.78 18.75 }\n"
+  },
+  "vm_stat": {
+    "command": [
+      "/usr/bin/vm_stat"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    12053.\nPages active:                                 648188.\nPages inactive:                               628418.\nPages speculative:                             19274.\nPages throttled:                                   0.\nPages wired down:                             283434.\nPages purgeable:                                4431.\n\"Translation faults\":                    24136414587.\nPages copy-on-write:                      1740827179.\nPages zero filled:                       10267475712.\nPages reactivated:                         270412267.\nPages purged:                               16608260.\nFile-backed pages:                            614237.\nAnonymous pages:                              681643.\nPages stored in compressor:                  1694905.\nPages occupied by compressor:                 449889.\nDecompressions:                            260929072.\nCompressions:                              300664599.\nPageins:                                   885005617.\nPageouts:                                    6710726.\nSwapins:                                     2040760.\nSwapouts:                                    3096541.\nPages tagged:                                 278273.\nPages tagged resident:                        167126.\nPages tagged compressed:                      111147.\nPages tag-storage:                             65536.\nPages tag-storage holding tags:                 9852.\nPages tag-storage free:                          116.\nPages tag-storage non-tag pageable:            55407.\nPages tag-storage non-tag wired:                 161.\nBytes of compressed tags:                   15976896.\nTagged compressions:                        12032495.\nTagged decompressions:                      11567634.\n"
+  }
+}

@@ -134,3 +134,7 @@
 ## S49：C6 精确最终源码的原生 Linux 门槛
 
 [完整原始记录与独立核对](runtime_detached_fit_c6_linux_20261221/README.md)：单次正常 Agentd 门槛 85 PASS、0 FAIL、4 helper 默认忽略；codex `41ad1330a70f779c4076d122af4e04ab439872fb`，13,632 路径运行前后相同。完整保存准备失败、恢复、日志、原生 JUnit 和 root 检查；本次仅补充 Linux 证据。
+
+## S50：实际 g3 → g4 后台拟合与来源复验
+
+[完整实现与证据](runtime_g4_detached_fit_c7_20261221/README.md) 安装经独立核对的 21 个源码文件。最终 codex tree 为 `586a6dcace5e36fe877adb8c8a649fb1c49b9364`。单次正常 Agentd 门槛完成 102 PASS，另有 4 个默认忽略的 helper；全部六项 C7B 和七项 C7.3 新案例在同一运行中完成。测试后的十项标准格式化变更逐文件重现，四条安装补丁均重建到同一最终源码树。235 个原始交付文件保留完整历史。该终点返回 fitted g4 candidate，实际运行模型仍为 g3；发布、采用与冷恢复分别在后续阶段验证。

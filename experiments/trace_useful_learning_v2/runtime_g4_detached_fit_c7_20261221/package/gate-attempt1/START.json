@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.c7c.gate-start.v1",
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/opt/homebrew/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "decision_replay_binding",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "1"
+  ],
+  "cwd": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/source/codex-rs",
+  "env_overrides": {
+    "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/target-c7c-rust196-main",
+    "TMPDIR": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/tmp-c7c",
+    "TMP": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/tmp-c7c",
+    "TEMP": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/tmp-c7c",
+    "GIT_NO_LAZY_FETCH": "1",
+    "CARGO_NET_OFFLINE": "true"
+  },
+  "inherited_build_environment": {
+    "CARGO_HOME": null,
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_INCREMENTAL": null
+  },
+  "versions": {
+    "rustc": {
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    "cargo": {
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    "just": {
+      "command": [
+        "/opt/homebrew/bin/just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "just 1.58.0\n",
+      "stderr": ""
+    },
+    "nextest": {
+      "command": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.146\nrelease: 0.9.146\nhost: aarch64-apple-darwin\n",
+      "stderr": ""
+    }
+  },
+  "tree": "78df3b5822e940f13915b94207893fc962990307",
+  "codex_tree": "5e9c14e4d69af3fada3145310e8d8f8656501aec",
+  "source_manifest_sha256": "19a3948b94b6d226ae0342f8414e2624b374e8a0e58282a0a2c7d5eb5e9bb861",
+  "source_count": 13645,
+  "source_bytes": 216400687,
+  "cpu_count": 10,
+  "memory_pressure": {
+    "command": [
+      "/usr/bin/memory_pressure",
+      "-Q"
+    ],
+    "exit_code": 0,
+    "stdout": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 63%\n",
+    "stderr": ""
+  },
+  "memory_free_percentage": 63,
+  "disk_free_bytes": 321273171968,
+  "rust_processes": [],
+  "new_target": "/private/tmp/hepta-g4-detached-fit-d01ae8c518bc-v1/target-c7c-rust196-main",
+  "new_target_preexisted": false,
+  "new_source_retirement_markers": [],
+  "retired_history": [
+    {
+      "path": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_523.json",
+      "sha256": "0c02cf274dc22b1502f3d4f6746aa3376459fcaf85f5a9a07015a044c669bb32",
+      "observed": {
+        "operation": "batch104_closed_mac_rust_targets523",
+        "retired": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/target-c6-rust196-main",
+        "reason": "User requested direct retirement of completed, reproducible Cargo build cache; source inputs, actual Git refs, all command drivers, fixtures, logs and true results remain. This action does not mark unfinished or failed tests as passed.",
+        "epoch": 1797926277.38357,
+        "proof": "/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets523/proof.json"
+      }
+    },
+    {
+      "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_CLEANUP795_587.json",
+      "sha256": "9ebe9f6d31bf52c431f6cfa8bc090cfd91976bf98e1c08ae2c277d54989f3a0e",
+      "observed": {
+        "operation": "batch104_closed_mac_rust_targets587",
+        "retired": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main",
+        "reason": "User requested direct retirement of closed reproducible Cargo build cache. The fixed C7b gate was normally cancelled for disk cleanup; it did not pass. C7a and C7 historical outcomes remain as recorded. All ordinary source including staged changes, actual Git refs/index, source inputs, drivers, fixtures, and true logs remain. Retired target is intentional, not accidental loss; no restoration is requested by this marker.",
+        "epoch": 1797932021.3753002,
+        "proof": "/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets587/proof.json"
+      }
+    }
+  ],
+  "prior_c7b_complete_pass": false,
+  "start_unix_ns": 1797933898498690000
+}

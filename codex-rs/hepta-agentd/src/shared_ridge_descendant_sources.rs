@@ -389,3 +389,9 @@ impl DescendantRidgeReplayHostV2 {
         })
     }
 }
+
+#[path = "shared_ridge_g4_sources.rs"]
+mod g4_sources;
+pub use g4_sources::PreparedRidgeG4InputV1;
+pub use g4_sources::RidgeG4InputOriginV1;
+pub use g4_sources::RidgeG4InputSummaryV1;

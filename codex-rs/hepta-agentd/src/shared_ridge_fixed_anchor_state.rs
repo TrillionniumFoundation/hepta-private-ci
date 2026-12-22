@@ -360,3 +360,7 @@ impl AgentdSharedReplayHostV1 {
         })
     }
 }
+
+pub use descendant_sources::PreparedRidgeG4InputV1;
+pub use descendant_sources::RidgeG4InputOriginV1;
+pub use descendant_sources::RidgeG4InputSummaryV1;

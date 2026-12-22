@@ -1,0 +1,2469 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 21236e0a..3f28c5fe 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -379,7 +379,9 @@ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+ 
+ mod shared_ridge_readout;
+ pub use shared_ridge_readout::ComputedRidgeReadoutFitV1;
++pub use shared_ridge_readout::ComputedRidgeReadoutG4FitV1;
+ pub use shared_ridge_readout::DetachedRidgeReadoutFitV1;
++pub use shared_ridge_readout::DetachedRidgeReadoutG4FitV1;
+ pub use shared_ridge_readout::FixedAnchorRidgeTargetV3;
+ pub use shared_ridge_readout::LoadedSharedRidgeReadoutCandidateV3;
+ pub use shared_ridge_readout::PendingRidgeReadoutV1;
+@@ -394,6 +396,7 @@ pub use shared_ridge_readout::RidgeReadoutFitBudgetV1;
+ pub use shared_ridge_readout::RidgeReadoutFitCostV1;
+ pub use shared_ridge_readout::RidgeReadoutFitErrorV1;
+ pub use shared_ridge_readout::RidgeReadoutFittedCandidateV1;
++pub use shared_ridge_readout::RidgeReadoutG4FittedCandidateV1;
+ pub use shared_ridge_readout::RidgeReadoutHistoryV1;
+ pub use shared_ridge_readout::RidgeReadoutPublicationErrorV3;
+ pub use shared_ridge_readout::RidgeReadoutReceiptV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs
+index 0a634540..c4afe8b1 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs
+@@ -1,21 +1,11 @@
+ //! Current original/g3/g4 source obligations, with a fixed g1 numerical anchor.
+ //! This child can move numerical state without exposing a loaded model capability.
+-use std::collections::BTreeMap;
+-use std::collections::BTreeSet;
+-use std::sync::Arc;
+-use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+-use codex_hepta_learning_ledger::LedgerWriter;
+-use codex_hepta_memory::CognitiveStore;
+-use codex_hepta_memory::SharedExperiencePurposeV1;
+-use codex_hepta_memory::SharedExperienceUseV1;
+-use codex_hepta_neuron::HeadStatisticsV1;
+-use codex_hepta_types::Digest32;
++use super::super::super::row_index_digest;
+ use super::FixedAnchorRidgeSnapshotV1;
+ use super::FixedAnchorRidgeStateV1;
+ use super::FixedAnchorStateInnerV1;
+ use super::MAX_ROWS;
+ use super::MAX_SOURCES;
+-use super::super::super::row_index_digest;
+ use crate::AgentdSharedReplayHostV1;
+ use crate::CurrentPublishedRidgeParent;
+ use crate::DescendantRidgeReplayHostV2;
+@@ -26,6 +16,16 @@ use crate::SharedRidgeCellErrorV1 as Error;
+ use crate::SharedRidgeSourceBatchV2;
+ use crate::shared_ridge_rows::compile_rows;
+ use crate::verify_decision_replay_bindings_v1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_types::Digest32;
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++use std::sync::Arc;
+ 
+ /// Numerical input choice. Pending data is reread, never a copied runtime owner.
+ pub enum RidgeG4InputOriginV1 {
+@@ -61,27 +61,51 @@ pub struct PreparedRidgeG4InputV1 {
+     inner: Option<G4SourceInner>,
+ }
+ impl PreparedRidgeG4InputV1 {
+-    pub fn summary(&self) -> &RidgeG4InputSummaryV1 { &self.summary }
++    pub fn summary(&self) -> &RidgeG4InputSummaryV1 {
++        &self.summary
++    }
+     pub fn snapshot(&self) -> Result<&FixedAnchorRidgeSnapshotV1, Error> {
+-        self.inner.as_ref().ok_or(Error::Binding("g4 input closed"))?.original.snapshot()
++        self.inner
++            .as_ref()
++            .ok_or(Error::Binding("g4 input closed"))?
++            .original
++            .snapshot()
+     }
+     /// Transfer every admitted member. Subsequent use must recheck all owners.
+     pub fn into_fixed_anchor_state(mut self) -> Result<FixedAnchorRidgeStateV1, Error> {
+-        Ok(self.inner.take().ok_or(Error::Binding("g4 input closed"))?.original)
++        Ok(self
++            .inner
++            .take()
++            .ok_or(Error::Binding("g4 input closed"))?
++            .original)
+     }
+     pub(crate) fn take_revalidation(
+         &mut self,
+         expected: &RegisteredRidgeReadoutVersionV1,
+         memory: &Arc<CognitiveStore>,
+-    ) -> Result<(FixedAnchorRidgeTargetV3, Box<FixedAnchorRidgeStateV1>, Vec<SharedRidgeSourceBatchV2>), Error> {
++    ) -> Result<
++        (
++            FixedAnchorRidgeTargetV3,
++            Box<FixedAnchorRidgeStateV1>,
++            Vec<SharedRidgeSourceBatchV2>,
++        ),
++        Error,
++    > {
+         let previous = self.inner.take().ok_or(Error::Binding("g4 input closed"))?;
+         if &self.version != expected || !Arc::ptr_eq(&previous.memory, memory) {
+             return Err(Error::Binding("g4 request epoch/Memory"));
+         }
+-        Ok((self.target.clone(), Box::new(previous.original), previous.batches))
++        Ok((
++            self.target.clone(),
++            Box::new(previous.original),
++            previous.batches,
++        ))
+     }
+ 
+-    #[allow(clippy::too_many_arguments, reason = "actual g3 and separately authorized numerical inputs")]
++    #[allow(
++        clippy::too_many_arguments,
++        reason = "actual g3 and separately authorized numerical inputs"
++    )]
+     pub(crate) async fn collect(
+         model: &mut LoadedSharedRidgeReadoutCandidateV3,
+         host: &DescendantRidgeReplayHostV2,
+@@ -94,34 +118,54 @@ impl PreparedRidgeG4InputV1 {
+         owner: &LearningArtifactOwnerService,
+         now: u64,
+     ) -> Result<Self, Error> {
+-        let inherited = model.prepared.inner.as_ref().ok_or(Error::Binding("g3 input closed"))?;
++        let inherited = model
++            .prepared
++            .inner
++            .as_ref()
++            .ok_or(Error::Binding("g3 input closed"))?;
+         if !Arc::ptr_eq(&inherited.memory_owner, host.original.ridge_memory_owner()) {
+             return Err(Error::Binding("g4 inherited Memory"));
+         }
+         let base = &inherited.original;
+         let previous = match origin {
+             RidgeG4InputOriginV1::CurrentG3Members => FixedAnchorStateInnerV1 {
+-                snapshot: base.snapshot.clone(), rows: base.rows.clone(), batches: base.batches.clone(),
++                snapshot: base.snapshot.clone(),
++                rows: base.rows.clone(),
++                batches: base.batches.clone(),
+             },
+-            RidgeG4InputOriginV1::Pending(mut state) =>
+-                state.inner.take().ok_or(Error::Binding("fixed-anchor state closed"))?,
++            RidgeG4InputOriginV1::Pending(mut state) => state
++                .inner
++                .take()
++                .ok_or(Error::Binding("fixed-anchor state closed"))?,
+         };
+-        let parent = model.parent.as_mut().ok_or(Error::Binding("g3 parent closed"))?;
++        let parent = model
++            .parent
++            .as_mut()
++            .ok_or(Error::Binding("g3 parent closed"))?;
+         if previous.snapshot.parent_artifact_id != base.snapshot.parent_artifact_id
+             || previous.snapshot.parent_manifest_digest != base.snapshot.parent_manifest_digest
+             || previous.snapshot.parent_head_digest != base.snapshot.parent_head_digest
+             || previous.snapshot.anchor != base.snapshot.anchor
+             || previous.snapshot.member_index_digest != row_index_digest(parent, &previous.rows)
+-            || base.rows.iter().any(|(key, row)| previous.rows.get(key) != Some(row))
++            || base
++                .rows
++                .iter()
++                .any(|(key, row)| previous.rows.get(key) != Some(row))
+         {
+             return Err(Error::Binding("g4 inherited original members"));
+         }
+         // Retained declarations across all layers, including overlap. Each
+         // actual compiler separately enforces its one-MiB source bound.
+         let groups: [&[SharedRidgeSourceBatchV2]; 5] = [
+-            &base.batches, &inherited.batches, &previous.batches, new_original, g4_batches,
++            &base.batches,
++            &inherited.batches,
++            &previous.batches,
++            new_original,
++            g4_batches,
+         ];
+-        let count = groups.iter().try_fold(2_usize, |n, group| n.checked_add(group.len()));
++        let count = groups
++            .iter()
++            .try_fold(2_usize, |n, group| n.checked_add(group.len()));
+         if g4_batches.is_empty() || count.is_none_or(|n| n > MAX_SOURCES) {
+             return Err(Error::Binding("g4 total source requests"));
+         }
+@@ -132,7 +176,8 @@ impl PreparedRidgeG4InputV1 {
+             {
+                 return Err(Error::Binding("g4 source record/relation bound"));
+             }
+-            record_count = record_count.checked_add(batch.dataset.snapshot.source_record_digests.len())
++            record_count = record_count
++                .checked_add(batch.dataset.snapshot.source_record_digests.len())
+                 .ok_or(Error::Binding("g4 total record bound"))?;
+             if record_count > MAX_ROWS {
+                 return Err(Error::Binding("g4 total record bound"));
+@@ -140,18 +185,36 @@ impl PreparedRidgeG4InputV1 {
+         }
+         let inherited_count = base.rows.len();
+         let inherited_frontier = model.prepared.summary.training_closure_frontier;
+-        let mut dependencies: BTreeSet<_> = model.loaded.as_ref()
+-            .ok_or(Error::Binding("g3 model closed"))?.manifest().manifest
+-            .source_dataset_digests.iter().copied().collect();
+-        let mut state = FixedAnchorRidgeStateV1 { inner: Some(previous) };
+-        host.original.extend_fixed_anchor_ridge_state_v1(
+-            &mut state, parent, ledger, owner, new_original, now,
+-        ).await?;
+-        let g4_host = host.original.ridge_host_with_scope(target.parameter_scope().to_owned())?;
++        let mut dependencies: BTreeSet<_> = model
++            .loaded
++            .as_ref()
++            .ok_or(Error::Binding("g3 model closed"))?
++            .manifest()
++            .manifest
++            .source_dataset_digests
++            .iter()
++            .copied()
++            .collect();
++        let mut state = FixedAnchorRidgeStateV1 {
++            inner: Some(previous),
++        };
++        host.original
++            .extend_fixed_anchor_ridge_state_v1(
++                &mut state,
++                parent,
++                ledger,
++                owner,
++                new_original,
++                now,
++            )
++            .await?;
++        let g4_host = host
++            .original
++            .ridge_host_with_scope(target.parameter_scope().to_owned())?;
+         let before = authorized(&g4_host, target, parent, &state, g4_batches, ledger, now).await?;
+-        host.original.extend_fixed_anchor_ridge_state_v1(
+-            &mut state, parent, ledger, owner, &[], now,
+-        ).await?;
++        host.original
++            .extend_fixed_anchor_ridge_state_v1(&mut state, parent, ledger, owner, &[], now)
++            .await?;
+         let after = authorized(&g4_host, target, parent, &state, g4_batches, ledger, now).await?;
+         if after != before {
+             return Err(Error::Binding("g4 current grant changed"));
+@@ -170,7 +233,9 @@ impl PreparedRidgeG4InputV1 {
+             &dependencies.iter().copied().collect::<Vec<_>>(),
+         ] {
+             closure.extend_from_slice(&(values.len() as u64).to_be_bytes());
+-            for value in values { closure.extend_from_slice(value.as_array()); }
++            for value in values {
++                closure.extend_from_slice(value.as_array());
++            }
+         }
+         let summary = RidgeG4InputSummaryV1 {
+             target_digest: target.digest(),
+@@ -179,8 +244,11 @@ impl PreparedRidgeG4InputV1 {
+             numerical_snapshot_digest,
+             training_closure_frontier: Digest32::of_parts(&[
+                 b"hepta.shared-ridge.original-g3-g4-source-closure.v1",
+-                target.digest().as_array(), inherited_frontier.as_array(),
+-                snapshot.member_index_digest.as_array(), numerical_snapshot_digest.as_array(), &closure,
++                target.digest().as_array(),
++                inherited_frontier.as_array(),
++                snapshot.member_index_digest.as_array(),
++                numerical_snapshot_digest.as_array(),
++                &closure,
+             ]),
+             member_count: snapshot.members.len(),
+             additional_members_vs_g3: snapshot.members.len() - inherited_count,
+@@ -188,9 +256,12 @@ impl PreparedRidgeG4InputV1 {
+             source_dataset_digests: dependencies.into_iter().collect(),
+         };
+         Ok(Self {
+-            summary, version: version.clone(), target: target.clone(),
++            summary,
++            version: version.clone(),
++            target: target.clone(),
+             inner: Some(G4SourceInner {
+-                memory: Arc::clone(host.original.ridge_memory_owner()), original: state,
++                memory: Arc::clone(host.original.ridge_memory_owner()),
++                original: state,
+                 batches: g4_batches.to_vec(),
+             }),
+         })
+@@ -214,12 +285,22 @@ async fn authorized(
+     ledger: &LedgerWriter,
+     now: u64,
+ ) -> Result<Observed, Error> {
+-    let original = state.inner.as_ref().ok_or(Error::Binding("g4 input closed"))?;
++    let original = state
++        .inner
++        .as_ref()
++        .ok_or(Error::Binding("g4 input closed"))?;
+     let mut rows = BTreeMap::new();
+-    let mut observed = Observed { uses: Vec::new(), entries: BTreeSet::new(), dependencies: BTreeSet::new() };
++    let mut observed = Observed {
++        uses: Vec::new(),
++        entries: BTreeSet::new(),
++        dependencies: BTreeSet::new(),
++    };
+     for batch in batches {
+         let current = host.read_source(&batch.policy_id).await?;
+-        let SharedExperiencePurposeV1::Replay { parameter_scope, .. } = current.purpose() else {
++        let SharedExperiencePurposeV1::Replay {
++            parameter_scope, ..
++        } = current.purpose()
++        else {
+             return Err(Error::Binding("g4 Replay purpose"));
+         };
+         if parameter_scope != target.parameter_scope()
+@@ -230,24 +311,45 @@ async fn authorized(
+         }
+         let records = ledger.read_dataset_records(&batch.dataset, now)?;
+         let relation = verify_decision_replay_bindings_v1(
+-            &current, current.consumer(), &batch.dataset, &records, ledger.verifier(), &batch.relations, now,
++            &current,
++            current.consumer(),
++            &batch.dataset,
++            &records,
++            ledger.verifier(),
++            &batch.relations,
++            now,
++        )?;
++        let compiled = compile_rows(
++            &current,
++            &batch.dataset,
++            &parent.source.profile,
++            &records,
++            relation,
+         )?;
+-        let compiled = compile_rows(&current, &batch.dataset, &parent.source.profile, &records, relation)?;
+         for row in compiled.rows {
+-            if let Some(old) = rows.get(&row.member) && old != &row {
++            if let Some(old) = rows.get(&row.member)
++                && old != &row
++            {
+                 return Err(Error::Binding("conflicting g4 Decision row"));
+             }
+             rows.insert(row.member.clone(), row);
+         }
+         observed.entries.insert(compiled.row_sources.digest());
+-        observed.dependencies.extend(compiled.row_sources.source_dataset_digests());
++        observed
++            .dependencies
++            .extend(compiled.row_sources.source_dataset_digests());
+         observed.uses.push(current);
+     }
+     if rows != original.rows {
+         return Err(Error::Binding("g4 exact member coverage"));
+     }
+-    let numerical: Vec<_> = rows.values().map(crate::shared_ridge_rows::AuthenticatedRidgeRowV1::training_row).collect();
+-    if HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)? != original.snapshot.statistics {
++    let numerical: Vec<_> = rows
++        .values()
++        .map(crate::shared_ridge_rows::AuthenticatedRidgeRowV1::training_row)
++        .collect();
++    if HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)?
++        != original.snapshot.statistics
++    {
+         return Err(Error::Binding("g4 fixed-anchor moments"));
+     }
+     Ok(observed)
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+index 8afaaee7..a5ea386f 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+@@ -17,6 +17,11 @@ use tracing::Instrument;
+ mod cold;
+ #[path = "shared_ridge_readout_detached.rs"]
+ mod detached;
++#[path = "shared_ridge_readout_g4_detached.rs"]
++mod g4_detached;
++pub use g4_detached::ComputedRidgeReadoutG4FitV1;
++pub use g4_detached::DetachedRidgeReadoutG4FitV1;
++pub use g4_detached::RidgeReadoutG4FittedCandidateV1;
+ #[path = "shared_ridge_readout_files.rs"]
+ mod files;
+ #[path = "shared_ridge_readout_fit.rs"]
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs
+new file mode 100644
+index 00000000..d5c1a1e8
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs
+@@ -0,0 +1,405 @@
++//! Detached g3 -> g4 numerics from the actual registered readout owner.
++//! All inherited and successor sources remain current-owner obligations.
++//! Completed numerics are neither a publication nor an installed model.
++use std::time::Instant;
++
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::FixedAnchorReadoutG4FitV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::fit_fixed_anchor_readout_g4_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use tokio::sync::OwnedSemaphorePermit;
++
++use super::RegisteredRidgeReadoutErrorV1 as Error;
++use super::RegisteredRidgeReadoutOwnerV1;
++use super::RegisteredRidgeReadoutVersionV1;
++use super::RidgeReadoutErrorV1;
++use super::RidgeReadoutFitBudgetV1;
++use super::RidgeReadoutFitCostV1;
++use super::RidgeReadoutFitErrorV1;
++use super::RidgeReadoutRegistrationIdentityV1;
++use super::detached::acquire_numeric_permit;
++use super::fit::RESERVED_NUMERIC_WORKING_BYTES;
++use super::fit::micros;
++use crate::FixedAnchorRidgeStateV1;
++use crate::FixedAnchorRidgeTargetV3;
++use crate::NumericObservationRidgeProfileV1;
++use crate::PreparedRidgeG4InputV1;
++use crate::RidgeG4InputSummaryV1;
++use crate::SharedRidgeCellErrorV1;
++
++#[derive(PartialEq)]
++struct Prefix {
++    binding: Digest32,
++    epoch: u64,
++    sequence: u64,
++    checkpoint: Digest32,
++}
++#[derive(PartialEq)]
++struct Observation {
++    target: FixedAnchorRidgeTargetV3,
++    input: RidgeG4InputSummaryV1,
++    profile: NumericObservationRidgeProfileV1,
++    genesis_manifest: ValidatedArtifactManifestV2,
++    original_parent_manifest: ValidatedArtifactManifestV2,
++    deployed_manifest: ValidatedArtifactManifestV2,
++    anchor: CellHeadV1,
++    deployed: CellHeadV1,
++    snapshot_bytes: u64,
++}
++struct Capture {
++    registration: RidgeReadoutRegistrationIdentityV1,
++    version: RegisteredRidgeReadoutVersionV1,
++    prefix: Prefix,
++    observation: Observation,
++    prepared: PreparedRidgeG4InputV1,
++    proposal_id: StableId,
++    budget: RidgeReadoutFitBudgetV1,
++    started: Instant,
++}
++
++/// One-shot work. Dropping an unstarted value releases its reservation.
++/// No owner borrow or loaded model capability enters the blocking closure.
++pub struct DetachedRidgeReadoutG4FitV1 {
++    capture: Capture,
++    statistics: HeadStatisticsV1,
++    permit: OwnedSemaphorePermit,
++}
++/// Numerical completion only. The CPU permit is already released; completing
++/// this value still requires actual current owners, original epoch and sources.
++pub struct ComputedRidgeReadoutG4FitV1 {
++    capture: Capture,
++    fit: FixedAnchorReadoutG4FitV1,
++    numeric_elapsed_micros: u64,
++}
++/// Only a real registered owner completes this private three-scope candidate.
++/// It does not publish or adopt g4, including when the numerical action changed.
++pub struct RidgeReadoutG4FittedCandidateV1 {
++    capture: Capture,
++    fit: FixedAnchorReadoutG4FitV1,
++    cost: RidgeReadoutFitCostV1,
++}
++impl RidgeReadoutG4FittedCandidateV1 {
++    pub fn numerical(&self) -> &FixedAnchorReadoutG4FitV1 {
++        &self.fit
++    }
++    pub fn cost(&self) -> &RidgeReadoutFitCostV1 {
++        &self.cost
++    }
++    pub fn proposal_id(&self) -> &StableId {
++        &self.capture.proposal_id
++    }
++    pub fn source_summary(&self) -> &RidgeG4InputSummaryV1 {
++        self.capture.prepared.summary()
++    }
++    pub fn has_action_change(&self) -> bool {
++        self.fit.has_action_change()
++    }
++    /// Recover every unique original member and moment, without retaining g4
++    /// admission. Later preparation must reread all actual source owners.
++    pub fn into_fixed_anchor_state(
++        self,
++    ) -> Result<FixedAnchorRidgeStateV1, SharedRidgeCellErrorV1> {
++        self.capture.prepared.into_fixed_anchor_state()
++    }
++}
++
++impl DetachedRidgeReadoutG4FitV1 {
++    /// Uses the existing namespace quota shared with both C6 fit APIs.
++    /// Queue/caller delay consumes the original timer. Dropping this Future
++    /// does not preempt CPU: the real closure owns its permit until exit.
++    pub async fn compute(self) -> Result<ComputedRidgeReadoutG4FitV1, RidgeReadoutFitErrorV1> {
++        let Self {
++            capture,
++            statistics,
++            permit,
++        } = self;
++        let started = capture.started;
++        let limit = capture.budget.maximum_elapsed_micros;
++        if micros(started)? > limit {
++            return Err(RidgeReadoutFitErrorV1::Deadline);
++        }
++        let anchor = capture.observation.anchor.clone();
++        let deployed = capture.observation.deployed.clone();
++        let lambda = capture.observation.profile.regularization_q24();
++        let dispatch = tracing::dispatcher::get_default(Clone::clone);
++        let (fit, numeric_elapsed_micros) = tokio::task::spawn_blocking(move || {
++            tracing::dispatcher::with_default(&dispatch, || {
++                let _stage = tracing::info_span!("hepta.ridge.g4.detached.compute").entered();
++                let _permit = permit;
++                if micros(started)? > limit {
++                    return Err(RidgeReadoutFitErrorV1::Deadline);
++                }
++                let numerical_started = Instant::now();
++                let fit = fit_fixed_anchor_readout_g4_v1(&statistics, &anchor, &deployed, lambda)?;
++                let elapsed = micros(numerical_started)?;
++                if micros(started)? > limit {
++                    return Err(RidgeReadoutFitErrorV1::Deadline);
++                }
++                Ok::<_, RidgeReadoutFitErrorV1>((fit, elapsed))
++            })
++        })
++        .await??;
++        Ok(ComputedRidgeReadoutG4FitV1 {
++            capture,
++            fit,
++            numeric_elapsed_micros,
++        })
++    }
++}
++
++// Inner source checks temporarily take and successfully restore g3. This guard
++// also closes a restored consumer on a later outer Err or Future cancellation.
++struct Guard<'owner, 'ledger> {
++    owner: &'owner mut RegisteredRidgeReadoutOwnerV1<'ledger>,
++    armed: bool,
++}
++impl Drop for Guard<'_, '_> {
++    fn drop(&mut self) {
++        if self.armed {
++            self.owner.g3 = None;
++        }
++    }
++}
++
++impl RegisteredRidgeReadoutOwnerV1<'_> {
++    fn require_g4_fit_owner(
++        &mut self,
++        expected: &RegisteredRidgeReadoutVersionV1,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<(), Error> {
++        self.require_version(expected)?;
++        self.require_native_scope(owner, now)?;
++        if self.slot.journal.state.pending.is_some() {
++            return Err(RidgeReadoutErrorV1::Pending.into());
++        }
++        if self.slot.parent.is_some()
++            || self.g3.is_none()
++            || self.slot.journal.state.adoption.is_none()
++        {
++            return Err(Error::Binding("g4 fit requires actual adopted g3"));
++        }
++        Ok(())
++    }
++
++    fn g4_fit_prefix(&self) -> Result<Prefix, Error> {
++        self.slot.journal.reserve(0)?;
++        let anchor = self
++            .slot
++            .journal
++            .anchor
++            .ok_or(RidgeReadoutErrorV1::Binding("g4 fit journal"))?;
++        Ok(Prefix {
++            binding: self.slot.journal.binding_digest,
++            epoch: self.slot.journal.state.epoch,
++            sequence: anchor.sequence,
++            checkpoint: anchor.checkpoint_digest,
++        })
++    }
++
++    #[tracing::instrument(name = "hepta.ridge.g4.detached.current", skip_all)]
++    async fn g4_fit_observation(
++        &mut self,
++        expected: &RegisteredRidgeReadoutVersionV1,
++        prepared: &PreparedRidgeG4InputV1,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<Observation, Error> {
++        self.require_g4_fit_owner(expected, owner, now)?;
++        let (descendant, mut model) = self.g3.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let head = descendant
++            .revalidate_loaded_readout_candidate_v3(&mut model, self.ledger, owner, now)
++            .await?;
++        let target = self.exact_g4_target(expected, &model, &head)?;
++        let parent = model.parent.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let loaded = model.loaded.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let snapshot = prepared.snapshot()?;
++        let (digest, bytes) = snapshot
++            .statistics
++            .snapshot_binding()
++            .map_err(SharedRidgeCellErrorV1::from)?;
++        if prepared.summary().target_digest != target.digest()
++            || snapshot.parent_artifact_id != *parent.artifact_id()
++            || snapshot.parent_manifest_digest != parent.manifest.manifest_digest
++            || snapshot.parent_head_digest != parent.head_digest()
++            || snapshot.anchor != parent.source.profile.prior_head()?
++            || snapshot.statistics.contract() != &parent.source.profile.contract()?
++            || snapshot.member_index_digest != prepared.summary().original_member_index_digest
++            || snapshot.members.len() != prepared.summary().member_count
++            || digest != prepared.summary().numerical_snapshot_digest
++        {
++            return Err(Error::Binding("g4 fit original numerical source domain"));
++        }
++        let observed = Observation {
++            target,
++            input: prepared.summary().clone(),
++            profile: parent.source.profile.clone(),
++            genesis_manifest: parent.genesis_manifest.clone(),
++            original_parent_manifest: parent.manifest.clone(),
++            deployed_manifest: loaded.manifest().clone(),
++            anchor: snapshot.anchor.clone(),
++            deployed: head,
++            snapshot_bytes: bytes,
++        };
++        self.require_native_scope(owner, now)?;
++        self.g3 = Some((descendant, model));
++        Ok(observed)
++    }
++
++    /// Capture a real g3 and the complete authorized fixed-g1 input, then release
++    /// the owner borrow. The timer covers this prepare, queue, solve, result hold
++    /// and completion; pre-existing C7B preparation is revalidated here.
++    #[allow(
++        clippy::too_many_arguments,
++        reason = "actual owner, three-scope input, CAS and budget"
++    )]
++    pub async fn prepare_detached_readout_g4_fit_v1(
++        &mut self,
++        expected: &RegisteredRidgeReadoutVersionV1,
++        proposal_id: StableId,
++        mut prepared: PreparedRidgeG4InputV1,
++        owner: &LearningArtifactOwnerService,
++        budget: RidgeReadoutFitBudgetV1,
++        now: u64,
++    ) -> Result<DetachedRidgeReadoutG4FitV1, Error> {
++        if budget.maximum_elapsed_micros == 0
++            || budget.maximum_numeric_working_bytes < RESERVED_NUMERIC_WORKING_BYTES
++        {
++            return Err(RidgeReadoutFitErrorV1::Budget.into());
++        }
++        let started = Instant::now();
++        self.require_g4_fit_owner(expected, owner, now)?;
++        // The exact same map as C6, including an older g2 worker still running
++        // after actual adoption. This is a process-local resource limit.
++        let permit = acquire_numeric_permit(self.identity.namespace_digest)?;
++        let prefix = self.g4_fit_prefix()?;
++        let mut guard = Guard {
++            owner: self,
++            armed: true,
++        };
++        guard
++            .owner
++            .revalidate_ridge_g4_sources_v1(expected, &mut prepared, owner, now)
++            .await?;
++        let observation = guard
++            .owner
++            .g4_fit_observation(expected, &prepared, owner, now)
++            .await?;
++        let statistics = prepared.snapshot()?.statistics.clone();
++        guard
++            .owner
++            .revalidate_ridge_g4_sources_v1(expected, &mut prepared, owner, now)
++            .await?;
++        let after = guard
++            .owner
++            .g4_fit_observation(expected, &prepared, owner, now)
++            .await?;
++        if after != observation || guard.owner.g4_fit_prefix()? != prefix {
++            return Err(Error::Binding("g4 fit prepare current capture changed"));
++        }
++        if micros(started)? > budget.maximum_elapsed_micros {
++            return Err(RidgeReadoutFitErrorV1::Deadline.into());
++        }
++        let capture = Capture {
++            registration: guard.owner.identity.clone(),
++            version: expected.clone(),
++            prefix,
++            observation,
++            prepared,
++            proposal_id,
++            budget,
++            started,
++        };
++        guard.armed = false;
++        Ok(DetachedRidgeReadoutG4FitV1 {
++            capture,
++            statistics,
++            permit,
++        })
++    }
++
++    /// An old inference prefix is allowed; changed model/epoch/native owner,
++    /// pending calls or changed inherited/successor sources are not. The guard
++    /// covers errors and cancellation after inner checks restore the consumer.
++    pub async fn complete_detached_readout_g4_fit_v1(
++        &mut self,
++        expected: &RegisteredRidgeReadoutVersionV1,
++        computed: ComputedRidgeReadoutG4FitV1,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<RidgeReadoutG4FittedCandidateV1, Error> {
++        let ComputedRidgeReadoutG4FitV1 {
++            mut capture,
++            fit,
++            numeric_elapsed_micros,
++        } = computed;
++        self.require_g4_fit_owner(expected, owner, now)?;
++        let current = self.g4_fit_prefix()?;
++        if self.identity != capture.registration
++            || *expected != capture.version
++            || current.binding != capture.prefix.binding
++            || current.epoch != capture.prefix.epoch
++            || !self.slot.journal.state.receipts.iter().any(|receipt| {
++                receipt.sequence == capture.prefix.sequence
++                    && receipt.checkpoint_digest == capture.prefix.checkpoint
++                    && receipt.epoch == capture.prefix.epoch
++            })
++        {
++            return Err(Error::Binding("g4 fit registered model/prefix capture"));
++        }
++        if micros(capture.started)? > capture.budget.maximum_elapsed_micros {
++            return Err(RidgeReadoutFitErrorV1::Deadline.into());
++        }
++        let mut guard = Guard {
++            owner: self,
++            armed: true,
++        };
++        guard
++            .owner
++            .revalidate_ridge_g4_sources_v1(expected, &mut capture.prepared, owner, now)
++            .await?;
++        let observed = guard
++            .owner
++            .g4_fit_observation(expected, &capture.prepared, owner, now)
++            .await?;
++        if observed != capture.observation
++            || fit.deployed_head_digest() != observed.deployed.head_digest()
++            || fit.anchor_head_digest() != observed.anchor.head_digest()
++            || fit.numeric_snapshot_digest() != observed.input.numerical_snapshot_digest
++            || fit.numeric_snapshot_bytes() != observed.snapshot_bytes
++            || fit.regularization_q24() != observed.profile.regularization_q24()
++            || fit.head().generation().get() != 4
++        {
++            return Err(Error::Binding("g4 fit completed numerical identity"));
++        }
++        guard
++            .owner
++            .revalidate_ridge_g4_sources_v1(expected, &mut capture.prepared, owner, now)
++            .await?;
++        let after = guard
++            .owner
++            .g4_fit_observation(expected, &capture.prepared, owner, now)
++            .await?;
++        if after != capture.observation || guard.owner.g4_fit_prefix()? != current {
++            return Err(Error::Binding("g4 fit complete current capture changed"));
++        }
++        let validated_operation_elapsed_micros = micros(capture.started)?;
++        if validated_operation_elapsed_micros > capture.budget.maximum_elapsed_micros {
++            return Err(RidgeReadoutFitErrorV1::Deadline.into());
++        }
++        guard.armed = false;
++        Ok(RidgeReadoutG4FittedCandidateV1 {
++            capture,
++            fit,
++            cost: RidgeReadoutFitCostV1 {
++                numeric_elapsed_micros,
++                validated_operation_elapsed_micros,
++                reserved_numeric_working_bytes: RESERVED_NUMERIC_WORKING_BYTES,
++            },
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs
+index 84809734..87b4dd81 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs
+@@ -1,6 +1,5 @@
+ //! Real g3 owner entry points for original/g3/g4 source admission.
+ //! These operations neither fit nor mutate the durable runtime history.
+-use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+ use super::RegisteredRidgeReadoutErrorV1 as Error;
+ use super::RegisteredRidgeReadoutOwnerV1;
+ use super::RegisteredRidgeReadoutVersionV1;
+@@ -9,11 +8,15 @@ use crate::FixedAnchorRidgeTargetV3;
+ use crate::PreparedRidgeG4InputV1;
+ use crate::RidgeG4InputOriginV1;
+ use crate::SharedRidgeSourceBatchV2;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+ 
+ impl RegisteredRidgeReadoutOwnerV1<'_> {
+     /// Explicit grants and original Generator relations are required for every
+     /// R4 member. The existing g3 still retains its own R3 source obligations.
+-    #[allow(clippy::too_many_arguments, reason = "independent runtime and exact source request")]
++    #[allow(
++        clippy::too_many_arguments,
++        reason = "independent runtime and exact source request"
++    )]
+     pub async fn prepare_ridge_g4_sources_v1(
+         &mut self,
+         expected: &RegisteredRidgeReadoutVersionV1,
+@@ -35,15 +38,28 @@ impl RegisteredRidgeReadoutOwnerV1<'_> {
+         // No live g3 remains in self across any await. Cancellation cannot
+         // skip an Err handler and restore an unchecked consumer.
+         let (descendant, mut model) = self.g3.take().ok_or(RidgeReadoutErrorV1::Closed)?;
+-        let head = descendant.revalidate_loaded_readout_candidate_v3(&mut model, self.ledger, owner, now).await?;
++        let head = descendant
++            .revalidate_loaded_readout_candidate_v3(&mut model, self.ledger, owner, now)
++            .await?;
+         if &self.exact_g4_target(expected, &model, &head)? != target {
+             return Err(Error::Binding("g4 exact current target"));
+         }
+         let prepared = PreparedRidgeG4InputV1::collect(
+-            &mut model, &descendant, expected, target, origin,
+-            new_original_batches, exact_g4_batches, self.ledger, owner, now,
+-        ).await?;
+-        let after = descendant.revalidate_loaded_readout_candidate_v3(&mut model, self.ledger, owner, now).await?;
++            &mut model,
++            &descendant,
++            expected,
++            target,
++            origin,
++            new_original_batches,
++            exact_g4_batches,
++            self.ledger,
++            owner,
++            now,
++        )
++        .await?;
++        let after = descendant
++            .revalidate_loaded_readout_candidate_v3(&mut model, self.ledger, owner, now)
++            .await?;
+         self.require_native_scope(owner, now)?;
+         if after != head || &self.exact_g4_target(expected, &model, &after)? != target {
+             return Err(Error::Binding("g4 sources current owner changed"));
+@@ -61,12 +77,19 @@ impl RegisteredRidgeReadoutOwnerV1<'_> {
+         owner: &LearningArtifactOwnerService,
+         now: u64,
+     ) -> Result<(), Error> {
+-        let (target, state, batches) = prepared.take_revalidation(
+-            expected, self.slot.host.ridge_memory_owner(),
+-        )?;
+-        let next = self.prepare_ridge_g4_sources_v1(
+-            expected, &target, RidgeG4InputOriginV1::Pending(state), &[], &batches, owner, now,
+-        ).await?;
++        let (target, state, batches) =
++            prepared.take_revalidation(expected, self.slot.host.ridge_memory_owner())?;
++        let next = self
++            .prepare_ridge_g4_sources_v1(
++                expected,
++                &target,
++                RidgeG4InputOriginV1::Pending(state),
++                &[],
++                &batches,
++                owner,
++                now,
++            )
++            .await?;
+         if next.summary() != prepared.summary() {
+             self.g3 = None;
+             return Err(Error::Binding("g4 source closure changed"));
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_failures.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_failures.rs
+new file mode 100644
+index 00000000..ef9e2fe7
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_failures.rs
+@@ -0,0 +1,278 @@
++//! Real current-owner changes and outer completion failure/cancellation.
++use super::*;
++
++fn foreign_artifact_owner(
++    s: &Setup,
++) -> (
++    publication::PublicationFixture,
++    LearningArtifactOwnerService,
++) {
++    let mut publisher = publication::PublicationFixture::new(id("ridge-trainer"));
++    publisher.config.storage_binding = digest("g4-detached-foreign-artifact-storage");
++    let mut owner = LearningArtifactOwnerService::open(publisher.config.clone()).unwrap();
++    let genesis = publisher.parameter_request(
++        &owner,
++        s.r.pin.artifact.numerical.parent_manifest.manifest.clone(),
++        codex_hepta_neuron::encode_cell_head_payload_v1(&fixture::profile().prior_head().unwrap()),
++        1,
++    );
++    owner.publish(genesis).unwrap();
++    for (sequence, original) in [(2, &s.r.request), (3, &s.publish)] {
++        let request = publisher.parameter_request(
++            &owner,
++            original.admission.validated_manifest.manifest.clone(),
++            original.payload.clone(),
++            sequence,
++        );
++        owner.publish(request).unwrap();
++    }
++    let view = owner.current_registry_view(50).unwrap();
++    owner.revalidate_current_registry_view(&view, 50).unwrap();
++    assert_eq!(view.receipt().binding, publisher.config.storage_binding);
++    assert_ne!(
++        view.receipt().binding,
++        s.r.publication.config.storage_binding
++    );
++    assert_eq!(
++        owner.registry().manifest(&s.publish.operation_id),
++        s.r.owner.registry().manifest(&s.publish.operation_id)
++    );
++    (publisher, owner)
++}
++
++#[tokio::test]
++async fn g4_completion_rejects_changed_sources_epoch_reopen_and_real_artifact_domain() {
++    for scenario in [
++        "genesis_source",
++        "new_original",
++        "g3_source",
++        "g4_source",
++        "expiry",
++        "epoch",
++        "reopen",
++        "foreign_artifact",
++    ] {
++        let mut s = Setup::new().await;
++        let slot = s.slot.take().unwrap();
++        let mut owner = s.registered(slot).await;
++        let version = owner.version().unwrap();
++        let registration = owner.registration_identity().clone();
++        let (input, g4_source, _) = prepared(&s, &mut owner).await;
++        let foreign = (scenario == "foreign_artifact").then(|| foreign_artifact_owner(&s));
++        let task = owner
++            .prepare_detached_readout_g4_fit_v1(
++                &version,
++                id("g4-reject-current-change"),
++                input,
++                &s.r.owner,
++                budget(),
++                50,
++            )
++            .await
++            .unwrap();
++        let (future, release, observer) = running(task.compute(), G4_PHASE).await;
++        match scenario {
++            "genesis_source" | "new_original" | "g3_source" | "g4_source" => {
++                let source = match scenario {
++                    "genesis_source" => &s.r.current,
++                    "new_original" => &s.original4,
++                    "g3_source" => &s.g3_source,
++                    _ => &g4_source,
++                };
++                s.r.store
++                    .revoke_shared_experience(&s.r.memory_owner, source)
++                    .await
++                    .unwrap();
++            }
++            "epoch" => {
++                owner.advance_epoch(&version, &s.r.owner, 50).await.unwrap();
++            }
++            "reopen" => {
++                drop(owner);
++                owner = reopen(&s, &registration).await;
++            }
++            _ => {}
++        }
++        drop(release);
++        let computed = future.await.unwrap();
++        observer.phase.assert_observed();
++        let current = owner.version().unwrap();
++        let history = owner.history();
++        let registry = s.r.owner.registry().snapshot();
++        let result = owner
++            .complete_detached_readout_g4_fit_v1(
++                &current,
++                computed,
++                foreign.as_ref().map_or(&s.r.owner, |(_, actual)| actual),
++                if scenario == "expiry" { 61 } else { 50 },
++            )
++            .await;
++        assert!(result.is_err(), "{scenario}");
++        if matches!(
++            scenario,
++            "genesis_source" | "new_original" | "g3_source" | "g4_source" | "expiry"
++        ) {
++            assert!(
++                owner.version().is_err(),
++                "{scenario} must close the consumer"
++            );
++        }
++        assert_eq!(owner.history(), history);
++        assert_eq!(s.r.owner.registry().snapshot(), registry);
++        assert!(
++            owner
++                .adoption_receipt(&id("g4-target-parent-adoption"))
++                .is_some()
++        );
++    }
++}
++
++#[tokio::test]
++async fn g4_outer_cancel_after_successful_inner_revalidation_closes_the_consumer() {
++    for completing in [false, true] {
++        let mut s = Setup::new().await;
++        let slot = s.slot.take().unwrap();
++        let mut owner = s.registered(slot).await;
++        let version = owner.version().unwrap();
++        let (input, _, _) = prepared(&s, &mut owner).await;
++        let mut input = Some(input);
++        let computed = if completing {
++            Some(
++                owner
++                    .prepare_detached_readout_g4_fit_v1(
++                        &version,
++                        id("g4-late-cancel"),
++                        input.take().unwrap(),
++                        &s.r.owner,
++                        budget(),
++                        50,
++                    )
++                    .await
++                    .unwrap()
++                    .compute()
++                    .await
++                    .unwrap(),
++            )
++        } else {
++            None
++        };
++        let history = owner.history();
++        // This outer observation starts only after inner C7B revalidation
++        // succeeded and returned its actual g3 consumer.
++        let observer = WorkerPhaseObserver::new("hepta.ridge.g4.detached.current");
++        let release = observer.release_guard();
++        {
++            let future = async {
++                if let Some(computed) = computed {
++                    owner
++                        .complete_detached_readout_g4_fit_v1(&version, computed, &s.r.owner, 50)
++                        .await
++                        .map(|_| ())
++                } else {
++                    owner
++                        .prepare_detached_readout_g4_fit_v1(
++                            &version,
++                            id("g4-late-cancel"),
++                            input.take().unwrap(),
++                            &s.r.owner,
++                            budget(),
++                            50,
++                        )
++                        .await
++                        .map(|_| ())
++                }
++            }
++            .with_subscriber(observer.subscriber());
++            tokio::pin!(future);
++            tokio::select! {
++                biased;
++                _ = observer.notify.notified() => {},
++                result = &mut future => panic!("must cancel in the real outer owner observation: {}", result.is_ok()),
++            }
++        }
++        observer.assert_observed();
++        drop(release);
++        assert!(owner.version().is_err());
++        assert_eq!(owner.history(), history);
++        assert_eq!(s.r.owner.registry().records().len(), 3);
++    }
++}
++
++#[tokio::test]
++async fn g4_original_deadline_covers_late_owner_error_and_held_computed_result() {
++    for held_result in [false, true] {
++        let mut s = Setup::new().await;
++        let slot = s.slot.take().unwrap();
++        let mut owner = s.registered(slot).await;
++        let version = owner.version().unwrap();
++        let (input, _, _) = prepared(&s, &mut owner).await;
++        let history = owner.history();
++        let mut short = budget();
++        short.maximum_elapsed_micros = 2_000_000;
++        if held_result {
++            let task = owner
++                .prepare_detached_readout_g4_fit_v1(
++                    &version,
++                    id("g4-held-result"),
++                    input,
++                    &s.r.owner,
++                    short,
++                    50,
++                )
++                .await
++                .unwrap();
++            let computed = task.compute().await.unwrap();
++            tokio::time::sleep(Duration::from_millis(2100)).await;
++            assert!(matches!(
++                owner
++                    .complete_detached_readout_g4_fit_v1(&version, computed, &s.r.owner, 51,)
++                    .await,
++                Err(RegisteredRidgeReadoutErrorV1::Fit(
++                    RidgeReadoutFitErrorV1::Deadline
++                ))
++            ));
++            assert_eq!(
++                owner.version().unwrap(),
++                version,
++                "expired result does not replace a healthy model"
++            );
++        } else {
++            let observer = WorkerPhaseObserver::new("hepta.ridge.g4.detached.current");
++            let release = observer.release_guard();
++            let result = {
++                let future = owner
++                    .prepare_detached_readout_g4_fit_v1(
++                        &version,
++                        id("g4-late-deadline"),
++                        input,
++                        &s.r.owner,
++                        short,
++                        50,
++                    )
++                    .with_subscriber(observer.subscriber());
++                tokio::pin!(future);
++                tokio::select! {
++                    biased;
++                    _ = observer.notify.notified() => {},
++                    result = &mut future => panic!("must enter actual outer current owner read: {}", result.is_ok()),
++                }
++                tokio::time::sleep(Duration::from_millis(2100)).await;
++                observer.assert_observed();
++                drop(release);
++                future.await
++            };
++            assert!(matches!(
++                result,
++                Err(RegisteredRidgeReadoutErrorV1::Fit(
++                    RidgeReadoutFitErrorV1::Deadline
++                ))
++            ));
++            assert!(
++                owner.version().is_err(),
++                "outer deadline error closes the restored g3"
++            );
++        }
++        assert_eq!(owner.history(), history);
++        assert_eq!(s.r.owner.registry().records().len(), 3);
++    }
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs
+new file mode 100644
+index 00000000..7f40994f
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs
+@@ -0,0 +1,321 @@
++//! Real detached g4 computation and the shared C6/C7.3 namespace quota.
++use super::*;
++use codex_hepta_agentd::DetachedRidgeReadoutG4FitV1;
++use codex_hepta_agentd::RidgeReadoutFitErrorV1;
++use std::assert_eq;
++use std::future::Future;
++use std::pin::Pin;
++use std::time::Duration;
++use tracing::instrument::WithSubscriber;
++use tracing_subscriber::prelude::*;
++
++const G2_PHASE: &str = "hepta.ridge.detached.compute";
++const G4_PHASE: &str = "hepta.ridge.g4.detached.compute";
++type Computing<T> = Pin<Box<dyn Future<Output = Result<T, RidgeReadoutFitErrorV1>>>>;
++#[derive(Clone)]
++struct ComputeObserver {
++    phase: WorkerPhaseObserver,
++    name: &'static str,
++    exited: Arc<tokio::sync::Notify>,
++}
++impl<S> tracing_subscriber::Layer<S> for ComputeObserver
++where
++    S: tracing::Subscriber + for<'a> tracing_subscriber::registry::LookupSpan<'a>,
++{
++    fn on_enter(&self, id: &tracing::span::Id, context: tracing_subscriber::layer::Context<'_, S>) {
++        self.phase.on_enter(id, context);
++    }
++    fn on_exit(&self, id: &tracing::span::Id, context: tracing_subscriber::layer::Context<'_, S>) {
++        if context.metadata(id).is_some_and(|m| m.name() == self.name) {
++            self.exited.notify_one();
++        }
++    }
++}
++async fn running<T: 'static>(
++    compute: impl Future<Output = Result<T, RidgeReadoutFitErrorV1>> + 'static,
++    name: &'static str,
++) -> (Computing<T>, WorkerPhaseRelease, ComputeObserver) {
++    let observer = ComputeObserver {
++        phase: WorkerPhaseObserver::new(name),
++        name,
++        exited: Arc::new(tokio::sync::Notify::new()),
++    };
++    let release = observer.phase.release_guard();
++    let mut future: Computing<T> =
++        Box::pin(compute.with_subscriber(tracing_subscriber::registry().with(observer.clone())));
++    tokio::select! {
++        biased;
++        _ = observer.phase.notify.notified() => {},
++        result = &mut future => panic!("actual worker must enter before release: {}", result.is_ok()),
++    }
++    observer.phase.assert_observed();
++    (future, release, observer)
++}
++fn budget() -> RidgeReadoutFitBudgetV1 {
++    RidgeReadoutFitBudgetV1 {
++        maximum_elapsed_micros: 60_000_000,
++        maximum_numeric_working_bytes: 2 << 20,
++    }
++}
++async fn work(
++    s: &Setup,
++    owner: &mut RegisteredRidgeReadoutOwnerV1<'_>,
++    tag: &str,
++) -> DetachedRidgeReadoutG4FitV1 {
++    let (input, _, _) = prepared(s, owner).await;
++    owner
++        .prepare_detached_readout_g4_fit_v1(
++            &owner.version().unwrap(),
++            id(tag),
++            input,
++            &s.r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap()
++}
++async fn reopen<'a>(
++    s: &'a Setup,
++    identity: &RidgeReadoutRegistrationIdentityV1,
++) -> RegisteredRidgeReadoutOwnerV1<'a> {
++    s.r.host
++        .reopen_registered_ridge_readout_g3_v1(
++            identity,
++            cold(&s.r, &s.files, &s.identity, &s.publish).await,
++            s.files.handles(),
++            &s.r.experiment.owner,
++            native::selector(&s.r.publication.config.trust, native::selector_key()),
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap()
++}
++
++#[tokio::test]
++async fn g4_entered_worker_allows_real_inference_then_exact_completion_without_install() {
++    let mut s = Setup::new().await;
++    let slot = s.slot.take().unwrap();
++    let mut owner = s.registered(slot).await;
++    let version = owner.version().unwrap();
++    let registry = s.r.owner.registry().snapshot();
++    let (input, _, _) = prepared(&s, &mut owner).await;
++    let snapshot = input.snapshot().unwrap().clone();
++    let summary = input.summary().clone();
++    let history = owner.history();
++    let task = owner
++        .prepare_detached_readout_g4_fit_v1(
++            &version,
++            id("g4-overlap"),
++            input,
++            &s.r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap();
++    let (future, release, observer) = running(task.compute(), G4_PHASE).await;
++    let output = owner
++        .execute_v1(
++            &version,
++            id("g4-overlap-call"),
++            id("g4-overlap-query"),
++            &[-fixture::Q, 0, 0],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
++    assert_eq!(output.output.head_digest, version.head_digest());
++    assert_eq!(owner.version().unwrap(), version);
++    assert_ne!(owner.history(), history);
++    let after_inference = owner.history();
++    drop(release);
++    let computed = future.await.unwrap();
++    observer.phase.assert_observed();
++    let candidate = owner
++        .complete_detached_readout_g4_fit_v1(&version, computed, &s.r.owner, 50)
++        .await
++        .unwrap();
++    let fit = candidate.numerical();
++    assert!(candidate.has_action_change());
++    assert_eq!(candidate.proposal_id(), &id("g4-overlap"));
++    assert_eq!(candidate.source_summary(), &summary);
++    assert_eq!(summary.member_count, 4);
++    assert_eq!(summary.additional_members_vs_g3, 1);
++    assert_eq!(
++        (
++            fit.anchor_head_digest(),
++            fit.deployed_head_digest(),
++            fit.numeric_snapshot_digest(),
++            fit.numeric_snapshot_bytes(),
++            fit.regularization_q24()
++        ),
++        (
++            snapshot.anchor.head_digest(),
++            version.head_digest(),
++            snapshot.statistics.snapshot_binding().unwrap().0,
++            snapshot.statistics.snapshot_binding().unwrap().1,
++            fixture::Q as u64
++        ),
++    );
++    assert_eq!(
++        (
++            fit.training_fit().head.generation().get(),
++            fit.head().generation().get()
++        ),
++        (1, 4)
++    );
++    assert!(
++        candidate.cost().numeric_elapsed_micros
++            <= candidate.cost().validated_operation_elapsed_micros
++    );
++    assert_eq!(owner.version().unwrap(), version, "a fit does not adopt g4");
++    assert_eq!(owner.history(), after_inference);
++    assert_eq!(s.r.owner.registry().snapshot(), registry);
++    assert_eq!(
++        candidate
++            .into_fixed_anchor_state()
++            .unwrap()
++            .snapshot()
++            .unwrap(),
++        &snapshot
++    );
++}
++
++#[tokio::test]
++async fn entered_g2_worker_across_actual_g3_adoption_blocks_g4_on_the_same_quota() {
++    let mut s = Setup::new().await;
++    let slot = s.slot.take().unwrap();
++    let mut owner = register(&s.r, slot).await;
++    let g2 = owner.version().unwrap();
++    let (_, descendant, input, _) = authorized(&s.r).await;
++    let old = owner
++        .prepare_detached_descendant_readout_fit_v1(
++            &g2,
++            id("g2-across-g3-adoption"),
++            &descendant,
++            input,
++            &s.r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap();
++    let (future, release, observer) = running(old.compute(), G2_PHASE).await;
++    let namespace = owner.registration_identity().namespace_digest;
++    adopt(&s.r, &s.files, &s.identity, &s.publish, &mut owner).await;
++    let g3 = owner.version().unwrap();
++    assert_eq!(owner.registration_identity().namespace_digest, namespace);
++    assert!(g3.epoch() > g2.epoch());
++    let (input, _, _) = prepared(&s, &mut owner).await;
++    assert!(matches!(
++        owner
++            .prepare_detached_readout_g4_fit_v1(
++                &g3,
++                id("g4-blocked-by-entered-g2"),
++                input,
++                &s.r.owner,
++                budget(),
++                50,
++            )
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::Fit(
++            RidgeReadoutFitErrorV1::Busy
++        ))
++    ));
++    assert_eq!(owner.version().unwrap(), g3);
++    drop(release);
++    let old_result = future.await.unwrap();
++    observer.phase.assert_observed();
++    assert!(matches!(
++        owner
++            .complete_detached_descendant_readout_fit_v1(
++                &g3,
++                old_result,
++                &descendant,
++                &s.r.owner,
++                50,
++            )
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::RetiredG2)
++    ));
++    let next = work(&s, &mut owner, "g4-after-g2-worker-exit")
++        .await
++        .compute()
++        .await
++        .unwrap();
++    let candidate = owner
++        .complete_detached_readout_g4_fit_v1(&g3, next, &s.r.owner, 50)
++        .await
++        .unwrap();
++    assert_eq!(candidate.numerical().head().generation().get(), 4);
++    assert_eq!(owner.version().unwrap(), g3);
++    assert_eq!(s.r.owner.registry().records().len(), 3);
++}
++
++#[tokio::test]
++async fn cancelled_entered_g4_worker_keeps_quota_across_real_owner_reopen() {
++    let mut s = Setup::new().await;
++    let slot = s.slot.take().unwrap();
++    let mut owner = s.registered(slot).await;
++    let version = owner.version().unwrap();
++    let identity = owner.registration_identity().clone();
++    let task = work(&s, &mut owner, "g4-cancel-entered").await;
++    let (future, release, observer) = running(task.compute(), G4_PHASE).await;
++    drop(future);
++    let history = owner.history();
++    assert_eq!(owner.version().unwrap(), version);
++    drop(owner);
++    let mut owner = reopen(&s, &identity).await;
++    let current = owner.version().unwrap();
++    assert!(current.epoch() > version.epoch());
++    assert!(owner.history().records.len() > history.records.len());
++    let (input, _, _) = prepared(&s, &mut owner).await;
++    assert!(matches!(
++        owner
++            .prepare_detached_readout_g4_fit_v1(
++                &current,
++                id("g4-busy-after-reopen"),
++                input,
++                &s.r.owner,
++                budget(),
++                50,
++            )
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::Fit(
++            RidgeReadoutFitErrorV1::Busy
++        ))
++    ));
++    assert_eq!(owner.version().unwrap(), current);
++    drop(release);
++    tokio::time::timeout(Duration::from_secs(5), observer.exited.notified())
++        .await
++        .unwrap();
++    observer.phase.assert_observed();
++    let computed = work(&s, &mut owner, "g4-after-cancelled-worker-exit")
++        .await
++        .compute()
++        .await
++        .unwrap();
++    let candidate = owner
++        .complete_detached_readout_g4_fit_v1(&current, computed, &s.r.owner, 50)
++        .await
++        .unwrap();
++    assert_eq!(
++        candidate.proposal_id(),
++        &id("g4-after-cancelled-worker-exit")
++    );
++    assert_eq!(owner.version().unwrap(), current);
++    assert_eq!(
++        s.r.owner.registry().records().len(),
++        3,
++        "cancellation emitted no artifact"
++    );
++}
++
++#[path = "shared_ridge_g4_detached_failures.rs"]
++mod failures;
++#[path = "shared_ridge_g4_detached_retention.rs"]
++mod retention;
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs
+new file mode 100644
+index 00000000..3c38efce
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs
+@@ -0,0 +1,225 @@
++//! Newly admitted zero-residual rows remain available after a NoActionChange fit.
++use super::*;
++
++async fn zero_residual_setup() -> Setup {
++    let mut r = Ready::new(60).await;
++    let files = Files::new();
++    let mut body = fixture::content();
++    r.append_equal_decision("g4-zero-third", &mut body);
++    body["observations"][2]["features_q24"] = serde_json::json!([0, fixture::Q, 0]);
++    let (original3, _) = r.wrapper("g4-zero-original-three", &body).await;
++    let dataset3 = freeze(&r.experiment.owner, "g4-zero-dataset-three");
++    let mut parent = r.parent().await;
++    let state = r
++        .host
++        .prepare_fixed_anchor_ridge_state_v1(
++            &mut parent,
++            &r.experiment.owner,
++            &r.owner,
++            &[r.batch(&original3, dataset3.clone())],
++            50,
++        )
++        .await
++        .unwrap();
++    let descendant = r
++        .host
++        .ridge_descendant_target_v2(&mut parent, &r.experiment.owner, &r.owner, 50)
++        .await
++        .unwrap();
++    let g3_source = grant(&r, &original3, &descendant).await;
++    let input = descendant
++        .prepare_descendant_ridge_sources_v2(
++            state,
++            &mut parent,
++            &r.experiment.owner,
++            &r.owner,
++            &[r.batch(&g3_source, dataset3)],
++            50,
++        )
++        .await
++        .unwrap();
++    let mut slot = r
++        .host
++        .open_ridge_readout_slot_v1(
++            id("g3-publication-slot"),
++            parent,
++            files.handles(),
++            &r.experiment.owner,
++            &r.owner,
++            50,
++        )
++        .await
++        .unwrap();
++    let fitted = slot
++        .fit_descendant_readout_v1(
++            &slot.version().unwrap(),
++            id("g3-zero-residual-parent"),
++            &descendant,
++            input,
++            &r.experiment.owner,
++            &r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap();
++    assert!(fitted.has_action_change());
++    let SharedRidgeReadoutBuildOutcomeV3::Candidate(mut candidate) = slot
++        .build_descendant_readout_artifact_v3(
++            &slot.version().unwrap(),
++            fitted,
++            &descendant,
++            &r.experiment.owner,
++            &r.owner,
++            50,
++        )
++        .await
++        .unwrap()
++    else {
++        panic!("third row changes the actual g3 parent");
++    };
++    saved::staged(&files.root.path().join("g2.restore"), |file| {
++        write_shared_ridge_restore_v1(file, &r.pin, &r.request).unwrap()
++    });
++    let publish = request(&r, &candidate);
++    let identity = saved::staged(&files.root.path().join("g3.restore"), |file| {
++        write_shared_ridge_readout_restore_v3(file, &candidate, &publish).unwrap()
++    });
++    slot.publish_descendant_readout_artifact_v3(
++        &slot.version().unwrap(),
++        &mut candidate,
++        &descendant,
++        &r.experiment.owner,
++        &mut r.owner,
++        publish.clone(),
++    )
++    .await
++    .unwrap();
++    r.append_equal_decision("g4-zero-fourth", &mut body);
++    body["observations"][3]["features_q24"] = serde_json::json!([0, 2 * fixture::Q, 0]);
++    // With lambda=1 and original rows (-1,0)->read, (1,0)->abstain,
++    // the third read row (0,1) gives read coefficients (-1/3,2/7,3/7)
++    // and abstain (1/3,-1/7,2/7), including the bias. Thus (0,2)->read
++    // has zero exact residual. It still adds a nonzero Gram/bias contribution.
++    let (original4, _) = r.wrapper("g4-zero-original-four", &body).await;
++    let dataset4 = freeze(&r.experiment.owner, "g4-zero-dataset-four");
++    Setup {
++        r,
++        files,
++        slot: Some(slot),
++        identity,
++        publish,
++        g3_source,
++        original4,
++        dataset4,
++    }
++}
++
++#[tokio::test]
++async fn g4_no_action_change_retains_new_member_and_can_reprepare_an_actual_retry() {
++    let mut s = zero_residual_setup().await;
++    let slot = s.slot.take().unwrap();
++    let mut owner = s.registered(slot).await;
++    let version = owner.version().unwrap();
++    let registration = owner.registration_identity().clone();
++    let (input, _, _) = prepared(&s, &mut owner).await;
++    let snapshot = input.snapshot().unwrap().clone();
++    assert_eq!(input.summary().member_count, 4);
++    assert_eq!(input.summary().additional_members_vs_g3, 1);
++    let history = owner.history();
++    let computed = owner
++        .prepare_detached_readout_g4_fit_v1(
++            &version,
++            id("g4-no-change-four"),
++            input,
++            &s.r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap()
++        .compute()
++        .await
++        .unwrap();
++    let candidate = owner
++        .complete_detached_readout_g4_fit_v1(&version, computed, &s.r.owner, 50)
++        .await
++        .unwrap();
++    assert!(!candidate.has_action_change());
++    assert_eq!(candidate.numerical().training_fit().sample_count, 4);
++    let pending = candidate.into_fixed_anchor_state().unwrap();
++    assert_eq!(pending.snapshot().unwrap(), &snapshot);
++    assert_eq!(owner.history(), history);
++    assert_eq!(owner.version().unwrap(), version);
++    assert_eq!(s.r.owner.registry().records().len(), 3);
++    drop(owner);
++    let mut body = serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
++    s.r.append_equal_decision("g4-after-retained-fifth", &mut body);
++    let (original5, _) = s.r.wrapper("g4-after-retained-five", &body).await;
++    let dataset5 = freeze(&s.r.experiment.owner, "g4-after-retained-dataset-five");
++    let mut owner = reopen(&s, &registration).await;
++    let current = owner.version().unwrap();
++    let target = owner
++        .ridge_g4_target_v1(&current, &s.r.owner, 50)
++        .await
++        .unwrap();
++    let source5 = grant_g4(&s.r, &original5, &target).await;
++    let input5 = owner
++        .prepare_ridge_g4_sources_v1(
++            &current,
++            &target,
++            RidgeG4InputOriginV1::Pending(Box::new(pending)),
++            &[s.r.batch(&original5, dataset5.clone())],
++            &[s.r.batch(&source5, dataset5)],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
++    let after = input5.snapshot().unwrap().clone();
++    assert_eq!(input5.summary().member_count, 5);
++    assert_eq!(input5.summary().additional_members_vs_g3, 2);
++    assert!(
++        snapshot
++            .members
++            .iter()
++            .all(|member| after.members.contains(member))
++    );
++    assert_ne!(
++        snapshot.statistics.snapshot_binding().unwrap(),
++        after.statistics.snapshot_binding().unwrap()
++    );
++    let next = owner
++        .prepare_detached_readout_g4_fit_v1(
++            &current,
++            id("g4-after-retained-retry"),
++            input5,
++            &s.r.owner,
++            budget(),
++            50,
++        )
++        .await
++        .unwrap()
++        .compute()
++        .await
++        .unwrap();
++    let retried = owner
++        .complete_detached_readout_g4_fit_v1(&current, next, &s.r.owner, 50)
++        .await
++        .unwrap();
++    assert!(retried.has_action_change());
++    assert_eq!(
++        retried.numerical().numeric_snapshot_digest(),
++        after.statistics.snapshot_binding().unwrap().0
++    );
++    assert_eq!(
++        retried
++            .into_fixed_anchor_state()
++            .unwrap()
++            .snapshot()
++            .unwrap(),
++        &after
++    );
++    assert_eq!(owner.version().unwrap(), current);
++    assert_eq!(s.r.owner.registry().records().len(), 3);
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs
+index 9c489e40..5183f013 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs
+@@ -1,6 +1,6 @@
+ //! Actual SQLx worker cancellation: future drop is not a simulated owner flag.
+-use super::*;
+ use super::super::super::cancellation::AfterAppend;
++use super::*;
+ use tracing_subscriber::prelude::*;
+ 
+ #[tokio::test]
+@@ -10,24 +10,47 @@ async fn g4_actual_new_scope_future_cancel_closes_input_and_runtime() {
+         let slot = s.slot.take().unwrap();
+         let mut owner = s.registered(slot).await;
+         let version = owner.version().unwrap();
+-        let target = owner.ridge_g4_target_v1(&version, &s.r.owner, 50).await.unwrap();
++        let target = owner
++            .ridge_g4_target_v1(&version, &s.r.owner, 50)
++            .await
++            .unwrap();
+         let source = grant_g4(&s.r, &s.original4, &target).await;
+         let old = [s.original_batch()];
+         let new = [s.r.batch(&source, s.dataset4.clone())];
+         let mut input = if revalidate {
+-            Some(owner.prepare_ridge_g4_sources_v1(
+-                &version, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-                &old, &new, &s.r.owner, 50,
+-            ).await.unwrap())
+-        } else { None };
++            Some(
++                owner
++                    .prepare_ridge_g4_sources_v1(
++                        &version,
++                        &target,
++                        RidgeG4InputOriginV1::CurrentG3Members,
++                        &old,
++                        &new,
++                        &s.r.owner,
++                        50,
++                    )
++                    .await
++                    .unwrap(),
++            )
++        } else {
++            None
++        };
+         let history = owner.history();
+         if let Some(input) = input.as_mut() {
+             drop(owner.revalidate_ridge_g4_sources_v1(&version, input, &s.r.owner, 50));
+-            assert!(input.snapshot().is_ok(), "unpolled async method has not taken input");
++            assert!(
++                input.snapshot().is_ok(),
++                "unpolled async method has not taken input"
++            );
+         } else {
+             drop(owner.prepare_ridge_g4_sources_v1(
+-                &version, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-                &old, &new, &s.r.owner, 50,
++                &version,
++                &target,
++                RidgeG4InputOriginV1::CurrentG3Members,
++                &old,
++                &new,
++                &s.r.owner,
++                50,
+             ));
+         }
+         assert_eq!(owner.version().unwrap(), version);
+@@ -36,14 +59,25 @@ async fn g4_actual_new_scope_future_cancel_closes_input_and_runtime() {
+         {
+             let future = async {
+                 if let Some(input) = input.as_mut() {
+-                    owner.revalidate_ridge_g4_sources_v1(&version, input, &s.r.owner, 50).await
++                    owner
++                        .revalidate_ridge_g4_sources_v1(&version, input, &s.r.owner, 50)
++                        .await
+                 } else {
+-                    owner.prepare_ridge_g4_sources_v1(
+-                        &version, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-                        &old, &new, &s.r.owner, 50,
+-                    ).await.map(|_| ())
++                    owner
++                        .prepare_ridge_g4_sources_v1(
++                            &version,
++                            &target,
++                            RidgeG4InputOriginV1::CurrentG3Members,
++                            &old,
++                            &new,
++                            &s.r.owner,
++                            50,
++                        )
++                        .await
++                        .map(|_| ())
+                 }
+-            }.with_subscriber(observer.subscriber());
++            }
++            .with_subscriber(observer.subscriber());
+             tokio::pin!(future);
+             tokio::select! {
+                 biased;
+@@ -54,9 +88,15 @@ async fn g4_actual_new_scope_future_cancel_closes_input_and_runtime() {
+         observer.assert_observed();
+         drop(release);
+         assert!(owner.version().is_err());
+-        if let Some(input) = input { assert!(input.snapshot().is_err()); }
++        if let Some(input) = input {
++            assert!(input.snapshot().is_err());
++        }
+         assert_eq!(owner.history(), history);
+-        assert!(owner.adoption_receipt(&id("g4-target-parent-adoption")).is_some());
++        assert!(
++            owner
++                .adoption_receipt(&id("g4-target-parent-adoption"))
++                .is_some()
++        );
+     }
+ }
+ 
+@@ -73,12 +113,21 @@ async fn g4_pending_forward_does_not_authorize_training_and_cold_recovery_fences
+     let observer = WorkerPhaseObserver::new("hepta.ridge.descendant.authorized_source");
+     let release = observer.release_guard();
+     let subscriber = tracing_subscriber::registry().with(AfterAppend {
+-        inner: observer.clone(), journal, previous_bytes,
++        inner: observer.clone(),
++        journal,
++        previous_bytes,
+     });
+     {
+-        let future = owner.execute_v1(
+-            &version, id("g4-pending-forward"), id("g4-pending-query"), &[0, 0, 0], &s.r.owner, 50,
+-        ).with_subscriber(subscriber);
++        let future = owner
++            .execute_v1(
++                &version,
++                id("g4-pending-forward"),
++                id("g4-pending-query"),
++                &[0, 0, 0],
++                &s.r.owner,
++                50,
++            )
++            .with_subscriber(subscriber);
+         tokio::pin!(future);
+         tokio::select! {
+             biased;
+@@ -89,36 +138,80 @@ async fn g4_pending_forward_does_not_authorize_training_and_cold_recovery_fences
+     observer.assert_observed();
+     drop(release);
+     let pending_history = owner.history();
+-    assert_eq!(pending_history.records.last().unwrap().kind, RidgeReadoutRecordKindV1::Begin);
+-    assert!(matches!(owner.prepare_ridge_g4_sources_v1(
+-        &version, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-        &[s.original_batch()], &[s.r.batch(&source, s.dataset4.clone())], &s.r.owner, 50,
+-    ).await, Err(RegisteredRidgeReadoutErrorV1::Readout(RidgeReadoutErrorV1::Closed))));
++    assert_eq!(
++        pending_history.records.last().unwrap().kind,
++        RidgeReadoutRecordKindV1::Begin
++    );
++    assert!(matches!(
++        owner
++            .prepare_ridge_g4_sources_v1(
++                &version,
++                &target,
++                RidgeG4InputOriginV1::CurrentG3Members,
++                &[s.original_batch()],
++                &[s.r.batch(&source, s.dataset4.clone())],
++                &s.r.owner,
++                50,
++            )
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::Readout(
++            RidgeReadoutErrorV1::Closed
++        ))
++    ));
+     assert_eq!(owner.history(), pending_history);
+-    assert!(input.snapshot().is_ok(), "a separate prepared request has not been consumed");
++    assert!(
++        input.snapshot().is_ok(),
++        "a separate prepared request has not been consumed"
++    );
+     drop(owner);
+-    let mut reopened = s.r.host.reopen_registered_ridge_readout_g3_v1(
+-        &registration, cold(&s.r, &s.files, &s.identity, &s.publish).await, s.files.handles(),
+-        &s.r.experiment.owner, native::selector(&s.r.publication.config.trust, native::selector_key()),
+-        &s.r.owner, 50,
+-    ).await.unwrap();
++    let mut reopened =
++        s.r.host
++            .reopen_registered_ridge_readout_g3_v1(
++                &registration,
++                cold(&s.r, &s.files, &s.identity, &s.publish).await,
++                s.files.handles(),
++                &s.r.experiment.owner,
++                native::selector(&s.r.publication.config.trust, native::selector_key()),
++                &s.r.owner,
++                50,
++            )
++            .await
++            .unwrap();
+     let fresh = reopened.version().unwrap();
+     assert!(fresh.epoch() > version.epoch());
+     let history = reopened.history();
+-    assert_eq!(history.records[pending_history.records.len()..].iter()
+-        .map(|record| record.kind.clone()).collect::<Vec<_>>(),
+-        vec![RidgeReadoutRecordKindV1::Aborted, RidgeReadoutRecordKindV1::EpochAdvance]);
+-    assert!(matches!(reopened.revalidate_ridge_g4_sources_v1(
+-        &fresh, &mut input, &s.r.owner, 50,
+-    ).await, Err(RegisteredRidgeReadoutErrorV1::Source(
+-        SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
+-    ))));
++    assert_eq!(
++        history.records[pending_history.records.len()..]
++            .iter()
++            .map(|record| record.kind.clone())
++            .collect::<Vec<_>>(),
++        vec![
++            RidgeReadoutRecordKindV1::Aborted,
++            RidgeReadoutRecordKindV1::EpochAdvance
++        ]
++    );
++    assert!(matches!(
++        reopened
++            .revalidate_ridge_g4_sources_v1(&fresh, &mut input, &s.r.owner, 50,)
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::Source(
++            SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
++        ))
++    ));
+     assert!(input.snapshot().is_err());
+     assert_eq!(reopened.version().unwrap(), fresh);
+-    let next = reopened.prepare_ridge_g4_sources_v1(
+-        &fresh, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-        &[s.original_batch()], &[s.r.batch(&source, s.dataset4.clone())], &s.r.owner, 50,
+-    ).await.unwrap();
++    let next = reopened
++        .prepare_ridge_g4_sources_v1(
++            &fresh,
++            &target,
++            RidgeG4InputOriginV1::CurrentG3Members,
++            &[s.original_batch()],
++            &[s.r.batch(&source, s.dataset4.clone())],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
+     assert_eq!(next.summary().member_count, 4);
+     assert_eq!(reopened.history(), history);
+     assert_eq!(s.r.owner.registry().records().len(), 3);
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs
+index 60ff0c01..95324ad1 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs
+@@ -3,12 +3,22 @@ use super::*;
+ 
+ #[tokio::test]
+ async fn g4_rejects_old_authorization_missing_conflicting_and_dropped_members() {
+-    for scenario in ["old_scope", "old_relation", "missing", "conflict", "bound", "dropped"] {
++    for scenario in [
++        "old_scope",
++        "old_relation",
++        "missing",
++        "conflict",
++        "bound",
++        "dropped",
++    ] {
+         let mut s = Setup::new().await;
+         let slot = s.slot.take().unwrap();
+         let mut owner = s.registered(slot).await;
+         let version = owner.version().unwrap();
+-        let target = owner.ridge_g4_target_v1(&version, &s.r.owner, 50).await.unwrap();
++        let target = owner
++            .ridge_g4_target_v1(&version, &s.r.owner, 50)
++            .await
++            .unwrap();
+         let source = grant_g4(&s.r, &s.original4, &target).await;
+         let mut batches = vec![s.r.batch(&source, s.dataset4.clone())];
+         let mut origin = RidgeG4InputOriginV1::CurrentG3Members;
+@@ -18,30 +28,47 @@ async fn g4_rejects_old_authorization_missing_conflicting_and_dropped_members()
+             "missing" => {
+                 let only_old = grant_g4(&s.r, &s.r.current, &target).await;
+                 batches = vec![s.r.batch(&only_old, s.r.experiment.dataset.clone())];
+-            },
++            }
+             "conflict" => {
+-                let mut body: serde_json::Value = serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
++                let mut body: serde_json::Value =
++                    serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
+                 body["observations"][0]["features_q24"][0] = serde_json::json!(fixture::Q);
+                 let (changed, _) = s.r.wrapper("g4-changed-row", &body).await;
+                 let changed = grant_g4(&s.r, &changed, &target).await;
+                 batches.push(s.r.batch(&changed, s.dataset4.clone()));
+-            },
++            }
+             "bound" => batches = vec![batches[0].clone(); 64],
+             "dropped" => {
+                 let mut parent = s.r.parent().await;
+-                let only_g2 = s.r.host.prepare_fixed_anchor_ridge_state_v1(
+-                    &mut parent, &s.r.experiment.owner, &s.r.owner, &[], 50,
+-                ).await.unwrap();
++                let only_g2 =
++                    s.r.host
++                        .prepare_fixed_anchor_ridge_state_v1(
++                            &mut parent,
++                            &s.r.experiment.owner,
++                            &s.r.owner,
++                            &[],
++                            50,
++                        )
++                        .await
++                        .unwrap();
+                 assert_eq!(only_g2.snapshot().unwrap().members.len(), 2);
+                 origin = RidgeG4InputOriginV1::Pending(Box::new(only_g2));
+-            },
++            }
+             _ => unreachable!(),
+         }
+         let history = owner.history();
+         let registry = s.r.owner.registry().snapshot();
+-        let result = owner.prepare_ridge_g4_sources_v1(
+-            &version, &target, origin, &[s.original_batch()], &batches, &s.r.owner, 50,
+-        ).await;
++        let result = owner
++            .prepare_ridge_g4_sources_v1(
++                &version,
++                &target,
++                origin,
++                &[s.original_batch()],
++                &batches,
++                &s.r.owner,
++                50,
++            )
++            .await;
+         assert!(result.is_err(), "{scenario}");
+         if matches!(scenario, "missing" | "conflict" | "bound" | "dropped") {
+             let expected = match scenario {
+@@ -51,14 +78,21 @@ async fn g4_rejects_old_authorization_missing_conflicting_and_dropped_members()
+                 "dropped" => "g4 inherited original members",
+                 _ => unreachable!(),
+             };
+-            assert!(matches!(result, Err(RegisteredRidgeReadoutErrorV1::Source(
++            assert!(
++                matches!(result, Err(RegisteredRidgeReadoutErrorV1::Source(
+                 SharedRidgeCellErrorV1::Binding(message)
+-            )) if message == expected), "{scenario}");
++            )) if message == expected),
++                "{scenario}"
++            );
+         }
+         assert!(owner.version().is_err(), "{scenario}");
+         assert_eq!(owner.history(), history, "{scenario}");
+         assert_eq!(s.r.owner.registry().snapshot(), registry, "{scenario}");
+-        assert!(owner.adoption_receipt(&id("g4-target-parent-adoption")).is_some());
++        assert!(
++            owner
++                .adoption_receipt(&id("g4-target-parent-adoption"))
++                .is_some()
++        );
+     }
+ }
+ 
+@@ -80,21 +114,42 @@ async fn g4_rechecks_each_authorization_layer_and_ancestor_expiry() {
+                 "new_g4" => &source,
+                 _ => unreachable!(),
+             };
+-            s.r.store.revoke_shared_experience(&s.r.memory_owner, revoked).await.unwrap();
++            s.r.store
++                .revoke_shared_experience(&s.r.memory_owner, revoked)
++                .await
++                .unwrap();
+             if scenario == "new_original" {
+-                s.r.store.revalidate_shared_experience(&source).await.unwrap();
++                s.r.store
++                    .revalidate_shared_experience(&source)
++                    .await
++                    .unwrap();
+             }
+             if scenario == "new_g4" {
+-                s.r.store.revalidate_shared_experience(&s.original4).await.unwrap();
++                s.r.store
++                    .revalidate_shared_experience(&s.original4)
++                    .await
++                    .unwrap();
+             }
+         }
+-        assert!(owner.revalidate_ridge_g4_sources_v1(
+-            &version, &mut input, &s.r.owner, if scenario == "expiry" { 61 } else { 50 },
+-        ).await.is_err(), "{scenario}");
++        assert!(
++            owner
++                .revalidate_ridge_g4_sources_v1(
++                    &version,
++                    &mut input,
++                    &s.r.owner,
++                    if scenario == "expiry" { 61 } else { 50 },
++                )
++                .await
++                .is_err(),
++            "{scenario}"
++        );
+         assert!(input.snapshot().is_err(), "{scenario}");
+         assert!(owner.version().is_err(), "{scenario}");
+         assert_eq!(owner.history(), history, "{scenario}");
+-        assert_eq!(owner.adoption_receipt(&id("g4-target-parent-adoption")), adoption);
++        assert_eq!(
++            owner.adoption_receipt(&id("g4-target-parent-adoption")),
++            adoption
++        );
+         assert!(adoption.is_some());
+     }
+ }
+@@ -109,17 +164,28 @@ async fn g4_old_epoch_and_another_actual_memory_namespace_cannot_revalidate_inpu
+         let (mut input, _, _) = prepared(&s, &mut owner).await;
+         let fresh = owner.advance_epoch(&old, &s.r.owner, 50).await.unwrap();
+         let history = owner.history();
+-        let result = owner.revalidate_ridge_g4_sources_v1(
+-            if fresh_argument { &fresh } else { &old }, &mut input, &s.r.owner, 50,
+-        ).await;
++        let result = owner
++            .revalidate_ridge_g4_sources_v1(
++                if fresh_argument { &fresh } else { &old },
++                &mut input,
++                &s.r.owner,
++                50,
++            )
++            .await;
+         if fresh_argument {
+-            assert!(matches!(result, Err(RegisteredRidgeReadoutErrorV1::Source(
+-                SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
+-            ))));
++            assert!(matches!(
++                result,
++                Err(RegisteredRidgeReadoutErrorV1::Source(
++                    SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
++                ))
++            ));
+         } else {
+-            assert!(matches!(result, Err(RegisteredRidgeReadoutErrorV1::Readout(
+-                RidgeReadoutErrorV1::Conflict
+-            ))));
++            assert!(matches!(
++                result,
++                Err(RegisteredRidgeReadoutErrorV1::Readout(
++                    RidgeReadoutErrorV1::Conflict
++                ))
++            ));
+         }
+         assert!(input.snapshot().is_err());
+         assert_eq!(owner.version().unwrap(), fresh);
+@@ -133,14 +199,23 @@ async fn g4_old_epoch_and_another_actual_memory_namespace_cannot_revalidate_inpu
+     let slot_b = b.slot.take().unwrap();
+     let mut owner_b = b.registered(slot_b).await;
+     let version_b = owner_b.version().unwrap();
+-    assert_eq!(owner_a.version().unwrap().head_digest(), version_b.head_digest());
+-    assert_ne!(owner_a.version().unwrap().namespace_digest(), version_b.namespace_digest());
++    assert_eq!(
++        owner_a.version().unwrap().head_digest(),
++        version_b.head_digest()
++    );
++    assert_ne!(
++        owner_a.version().unwrap().namespace_digest(),
++        version_b.namespace_digest()
++    );
+     let history = owner_b.history();
+-    assert!(matches!(owner_b.revalidate_ridge_g4_sources_v1(
+-        &version_b, &mut input, &b.r.owner, 50,
+-    ).await, Err(RegisteredRidgeReadoutErrorV1::Source(
+-        SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
+-    ))));
++    assert!(matches!(
++        owner_b
++            .revalidate_ridge_g4_sources_v1(&version_b, &mut input, &b.r.owner, 50,)
++            .await,
++        Err(RegisteredRidgeReadoutErrorV1::Source(
++            SharedRidgeCellErrorV1::Binding("g4 request epoch/Memory")
++        ))
++    ));
+     assert!(input.snapshot().is_err());
+     assert_eq!(owner_b.version().unwrap(), version_b);
+     assert_eq!(owner_b.history(), history);
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
+index 19fed7df..3d815a71 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs
+@@ -26,44 +26,82 @@ impl Setup {
+         r.append_equal_decision("g4-fourth", &mut body);
+         let (original4, _) = r.wrapper("g4-original-four", &body).await;
+         let dataset4 = freeze(&r.experiment.owner, "g4-dataset-four");
+-        Self { r, files, slot: Some(slot), identity, publish, g3_source, original4, dataset4 }
++        Self {
++            r,
++            files,
++            slot: Some(slot),
++            identity,
++            publish,
++            g3_source,
++            original4,
++            dataset4,
++        }
+     }
+     async fn registered(&self, slot: RidgeReadoutSlotV1) -> RegisteredRidgeReadoutOwnerV1<'_> {
+         let mut owner = register(&self.r, slot).await;
+-        adopt(&self.r, &self.files, &self.identity, &self.publish, &mut owner).await;
++        adopt(
++            &self.r,
++            &self.files,
++            &self.identity,
++            &self.publish,
++            &mut owner,
++        )
++        .await;
+         owner
+     }
+     fn original_batch(&self) -> SharedRidgeSourceBatchV2 {
+         self.r.batch(&self.original4, self.dataset4.clone())
+     }
+ }
+-async fn grant_g4(r: &Ready, source: &SharedExperienceUseV1, target: &FixedAnchorRidgeTargetV3) -> SharedExperienceUseV1 {
+-    r.store.grant_shared_experience(
+-        &r.memory_owner,
+-        &SharedExperienceGrantV1 {
+-            memory_id: source.memory().id.memory_id.clone(),
+-            memory_revision: source.memory().id.revision,
+-            consumer: source.consumer().clone(),
+-            purpose: SharedExperiencePurposeV1::Replay {
+-                parameter_scope: target.parameter_scope().to_owned(),
+-                artifact_consumer: source.consumer().agent_id().clone(),
++async fn grant_g4(
++    r: &Ready,
++    source: &SharedExperienceUseV1,
++    target: &FixedAnchorRidgeTargetV3,
++) -> SharedExperienceUseV1 {
++    r.store
++        .grant_shared_experience(
++            &r.memory_owner,
++            &SharedExperienceGrantV1 {
++                memory_id: source.memory().id.memory_id.clone(),
++                memory_revision: source.memory().id.revision,
++                consumer: source.consumer().clone(),
++                purpose: SharedExperiencePurposeV1::Replay {
++                    parameter_scope: target.parameter_scope().to_owned(),
++                    artifact_consumer: source.consumer().agent_id().clone(),
++                },
++                expires_at_unix_seconds: source.expires_at_unix_seconds(),
+             },
+-            expires_at_unix_seconds: source.expires_at_unix_seconds(),
+-        },
+-        0,
+-    ).await.unwrap()
++            0,
++        )
++        .await
++        .unwrap()
+ }
+ async fn prepared(
+     s: &Setup,
+     owner: &mut RegisteredRidgeReadoutOwnerV1<'_>,
+-) -> (PreparedRidgeG4InputV1, SharedExperienceUseV1, FixedAnchorRidgeTargetV3) {
++) -> (
++    PreparedRidgeG4InputV1,
++    SharedExperienceUseV1,
++    FixedAnchorRidgeTargetV3,
++) {
+     let version = owner.version().unwrap();
+-    let target = owner.ridge_g4_target_v1(&version, &s.r.owner, 50).await.unwrap();
++    let target = owner
++        .ridge_g4_target_v1(&version, &s.r.owner, 50)
++        .await
++        .unwrap();
+     let source = grant_g4(&s.r, &s.original4, &target).await;
+-    let input = owner.prepare_ridge_g4_sources_v1(
+-        &version, &target, RidgeG4InputOriginV1::CurrentG3Members,
+-        &[s.original_batch()], &[s.r.batch(&source, s.dataset4.clone())], &s.r.owner, 50,
+-    ).await.unwrap();
++    let input = owner
++        .prepare_ridge_g4_sources_v1(
++            &version,
++            &target,
++            RidgeG4InputOriginV1::CurrentG3Members,
++            &[s.original_batch()],
++            &[s.r.batch(&source, s.dataset4.clone())],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
+     (input, source, target)
+ }
+ 
+@@ -81,60 +119,132 @@ async fn g4_three_scopes_preserve_g1_moments_and_continue_after_reclaim() {
+     assert_eq!(input.summary().member_count, 4);
+     assert_eq!(input.summary().additional_members_vs_g3, 1);
+     let mut parent = s.r.parent().await;
+-    let whole = s.r.host.prepare_fixed_anchor_ridge_state_v1(
+-        &mut parent, &s.r.experiment.owner, &s.r.owner, &[s.original_batch()], 50,
+-    ).await.unwrap();
+-    assert_eq!(input.snapshot().unwrap().statistics, whole.snapshot().unwrap().statistics);
+-    assert_eq!(input.snapshot().unwrap().members, whole.snapshot().unwrap().members);
+-    assert_eq!(input.snapshot().unwrap().member_index_digest, whole.snapshot().unwrap().member_index_digest);
++    let whole =
++        s.r.host
++            .prepare_fixed_anchor_ridge_state_v1(
++                &mut parent,
++                &s.r.experiment.owner,
++                &s.r.owner,
++                &[s.original_batch()],
++                50,
++            )
++            .await
++            .unwrap();
++    assert_eq!(
++        input.snapshot().unwrap().statistics,
++        whole.snapshot().unwrap().statistics
++    );
++    assert_eq!(
++        input.snapshot().unwrap().members,
++        whole.snapshot().unwrap().members
++    );
++    assert_eq!(
++        input.snapshot().unwrap().member_index_digest,
++        whole.snapshot().unwrap().member_index_digest
++    );
+     assert_eq!(input.snapshot().unwrap().anchor.generation().get(), 1);
+     assert_eq!(owner.history(), history);
+     assert_eq!(owner.version().unwrap(), version);
+     assert_eq!(s.r.owner.registry().snapshot(), registry);
+     assert_eq!(s.r.experiment.owner.witness_frontier().unwrap(), ledger);
+-    owner.execute_v1(&version, id("g4-input-tail"), id("g4-input-query"), &[0, 0, 0], &s.r.owner, 50).await.unwrap();
++    owner
++        .execute_v1(
++            &version,
++            id("g4-input-tail"),
++            id("g4-input-query"),
++            &[0, 0, 0],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
+     let after_inference = owner.history();
+     let snapshot = input.snapshot().unwrap().clone();
+-    owner.revalidate_ridge_g4_sources_v1(&version, &mut input, &s.r.owner, 50).await.unwrap();
++    owner
++        .revalidate_ridge_g4_sources_v1(&version, &mut input, &s.r.owner, 50)
++        .await
++        .unwrap();
+     assert_eq!(input.snapshot().unwrap(), &snapshot);
+     assert_eq!(owner.history(), after_inference);
+     let pending = input.into_fixed_anchor_state().unwrap();
+-    let body: serde_json::Value = serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
++    let body: serde_json::Value =
++        serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
+     let (wrapper, _) = s.r.wrapper("g4-authorized-wrapper", &body).await;
+     let wrapper = grant_g4(&s.r, &wrapper, &target).await;
+-    let input = owner.prepare_ridge_g4_sources_v1(
+-        &version, &target, RidgeG4InputOriginV1::Pending(Box::new(pending)),
+-        &[s.original_batch()], &[s.r.batch(&source, s.dataset4.clone()), s.r.batch(&wrapper, s.dataset4.clone())], &s.r.owner, 50,
+-    ).await.unwrap();
++    let input = owner
++        .prepare_ridge_g4_sources_v1(
++            &version,
++            &target,
++            RidgeG4InputOriginV1::Pending(Box::new(pending)),
++            &[s.original_batch()],
++            &[
++                s.r.batch(&source, s.dataset4.clone()),
++                s.r.batch(&wrapper, s.dataset4.clone()),
++            ],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
+     assert_eq!(input.summary().new_authorization_count, 2);
+-    assert_eq!(input.snapshot().unwrap(), &snapshot, "same semantic members are not counted twice");
++    assert_eq!(
++        input.snapshot().unwrap(),
++        &snapshot,
++        "same semantic members are not counted twice"
++    );
+     let pending = input.into_fixed_anchor_state().unwrap();
+     drop(owner);
+     let mut body = serde_json::from_str(s.original4.memory().content.as_str()).unwrap();
+     s.r.append_equal_decision("g4-fifth", &mut body);
+     let (original5, _) = s.r.wrapper("g4-original-five", &body).await;
+     let dataset5 = freeze(&s.r.experiment.owner, "g4-dataset-five");
+-    let mut owner = s.r.host.reopen_registered_ridge_readout_g3_v1(
+-        &registration, cold(&s.r, &s.files, &s.identity, &s.publish).await, s.files.handles(),
+-        &s.r.experiment.owner, native::selector(&s.r.publication.config.trust, native::selector_key()),
+-        &s.r.owner, 50,
+-    ).await.unwrap();
++    let mut owner =
++        s.r.host
++            .reopen_registered_ridge_readout_g3_v1(
++                &registration,
++                cold(&s.r, &s.files, &s.identity, &s.publish).await,
++                s.files.handles(),
++                &s.r.experiment.owner,
++                native::selector(&s.r.publication.config.trust, native::selector_key()),
++                &s.r.owner,
++                50,
++            )
++            .await
++            .unwrap();
+     let version5 = owner.version().unwrap();
+     assert!(version5.epoch() > version.epoch());
+-    let target5 = owner.ridge_g4_target_v1(&version5, &s.r.owner, 50).await.unwrap();
++    let target5 = owner
++        .ridge_g4_target_v1(&version5, &s.r.owner, 50)
++        .await
++        .unwrap();
+     assert_eq!(target5, target);
+     let source5 = grant_g4(&s.r, &original5, &target5).await;
+-    let input5 = owner.prepare_ridge_g4_sources_v1(
+-        &version5, &target5, RidgeG4InputOriginV1::Pending(Box::new(pending)),
+-        &[s.r.batch(&original5, dataset5.clone())], &[s.r.batch(&source5, dataset5)], &s.r.owner, 50,
+-    ).await.unwrap();
++    let input5 = owner
++        .prepare_ridge_g4_sources_v1(
++            &version5,
++            &target5,
++            RidgeG4InputOriginV1::Pending(Box::new(pending)),
++            &[s.r.batch(&original5, dataset5.clone())],
++            &[s.r.batch(&source5, dataset5)],
++            &s.r.owner,
++            50,
++        )
++        .await
++        .unwrap();
+     assert_eq!(input5.summary().member_count, 5);
+     assert_eq!(input5.summary().additional_members_vs_g3, 2);
+     assert_eq!(owner.version().unwrap(), version5);
+-    assert_eq!(s.r.owner.registry().records().len(), 3, "no g4 fit or publication");
++    assert_eq!(
++        s.r.owner.registry().records().len(),
++        3,
++        "no g4 fit or publication"
++    );
+ }
+ 
+-#[path = "shared_ridge_g4_source_failures.rs"]
+-mod failures;
+ #[path = "shared_ridge_g4_source_cancellation.rs"]
+ mod cancellation;
++#[path = "shared_ridge_g4_source_failures.rs"]
++mod failures;
++
++#[path = "shared_ridge_g4_detached_fit.rs"]
++mod detached_fit;

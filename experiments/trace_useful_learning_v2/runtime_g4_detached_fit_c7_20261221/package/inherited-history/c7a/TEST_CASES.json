@@ -1,0 +1,758 @@
+{
+  "filtered_skips_second": 92,
+  "first": {
+    "last_outcome_by_case": {
+      "actual_replay_revision_scope_consumer_and_owner_are_exact": "PASS",
+      "dataset_records_and_original_decision_support_cannot_be_substituted": "PASS",
+      "incomplete_duplicate_extra_and_other_dataset_relations_are_rejected": "PASS",
+      "real_owner_relation_preserves_distinct_commitments_and_canonical_order": "PASS",
+      "ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack": "PASS",
+      "ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame": "PASS",
+      "ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original": "PASS",
+      "ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt": "PASS",
+      "ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide": "PASS",
+      "ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame": "PASS",
+      "ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback": "PASS",
+      "ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit": "PASS",
+      "ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child": "PASS",
+      "ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child": "PASS",
+      "ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit": "PASS",
+      "ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound": "PASS",
+      "ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack": "PASS",
+      "ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke": "PASS",
+      "ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required": "PASS",
+      "ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack": "PASS",
+      "ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes": "PASS",
+      "ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current": "PASS",
+      "ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required": "PASS",
+      "ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer": "PASS",
+      "ridge_training::published_parent::descendant::descendant_ancestor_expiry_after_valid_preparation_closes_both_consumers": "PASS",
+      "ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared": "PASS",
+      "ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants": "PASS",
+      "ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition": "PASS",
+      "ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective": "PASS",
+      "ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations": "PASS",
+      "ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient": "PASS",
+      "ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::loaded_readout_closes_on_either_source_revocation_without_erasing_ack": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::published_g3_readout_restores_in_new_process_with_original_signed_owner_files": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::published_readout_accepts_new_log_tail_but_rejects_epoch_and_reopen_aba": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::adopted_owner_rechecks_both_source_scopes_and_retains_original_commit": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation::cancelled_adoption_keeps_commit_and_cancelled_g3_forward_recovers_as_aborted": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::actual_g3_adoption_while_worker_pending_invalidates_old_completion": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::cancelled_started_worker_keeps_quota_until_exit_and_no_change_keeps_members": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_elapsed_budget_is_not_reset_by_worker_or_completion_time": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_prepare_and_complete_cancellation_close_without_new_history": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::entered_detached_worker_allows_actual_execute_then_publish_and_adopt_g3": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_actual_source_future_cancellation_closes_but_unpolled_future_does_not": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner": "FAIL",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_rechecks_old_new_and_expired_sources_without_erasing_adoption": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_requires_actual_g3_and_preserves_scope_across_tail_epoch_and_reopen": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_preserves_g2_header_and_accepts_inference_tail_then_reopens_g3": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_rejects_bad_signature_changed_epoch_and_another_actual_file_pair": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::registered_g3_recovers_in_independent_process_without_refit_resign_or_republication": "PASS",
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::registered_g2_training_returns_full_no_change_input_without_adopting": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_budget_and_elapsed_owner_checks_fail_without_a_candidate": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_cancellation_in_real_descendant_read_closes_the_slot": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_other_slot_stale_epoch_and_pending_do_not_mutate_the_current_slot": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_real_slot_uses_original_anchor_and_does_not_adopt_the_candidate": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_rechecks_both_old_and_explicit_descendant_grants": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::fit_same_receipts_in_a_different_real_memory_owner_are_not_a_capability": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::no_parameter_change_returns_new_unique_rows_for_real_extension_and_retry": "PASS",
+      "ridge_training::published_parent::descendant::readout_fit::recovered_input_after_unchanged_fit_cannot_outlive_original_source_grant": "PASS",
+      "ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical": "PASS",
+      "ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source": "PASS",
+      "ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected": "PASS",
+      "ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments": "PASS",
+      "ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state": "PASS",
+      "ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current": "PASS",
+      "ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor": "PASS",
+      "ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state": "PASS",
+      "ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore": "PASS",
+      "ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent": "PASS",
+      "ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent": "PASS",
+      "ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows": "PASS",
+      "ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending": "PASS",
+      "ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion": "PASS",
+      "ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner": "PASS",
+      "ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use": "PASS",
+      "ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix": "PASS",
+      "ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch": "PASS",
+      "ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba": "PASS",
+      "ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history": "PASS",
+      "ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail": "PASS",
+      "ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail": "PASS",
+      "ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples": "PASS",
+      "ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart": "PASS",
+      "ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct": "PASS",
+      "ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier": "PASS",
+      "shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners": "PASS",
+      "signatures_roles_and_validity_windows_are_checked_by_existing_verifier": "PASS",
+      "training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry": "PASS",
+      "valid_signatures_cannot_borrow_a_changed_generator_identity": "PASS"
+    },
+    "log_sha256": "9d7a6280a233447a577a2c673447abce44edea33083766436cc08fd49a0b5594",
+    "nextest_run_id": "94026e7b-60b4-42fd-ba12-14e1c65ebc93",
+    "records": [
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "dataset_records_and_original_decision_support_cannot_be_substituted",
+        "line": 1700,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "actual_replay_revision_scope_consumer_and_owner_are_exact",
+        "line": 1701,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "incomplete_duplicate_extra_and_other_dataset_relations_are_rejected",
+        "line": 1702,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "real_owner_relation_preserves_distinct_commitments_and_canonical_order",
+        "line": 1703,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack",
+        "line": 1704,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame",
+        "line": 1705,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original",
+        "line": 1706,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt",
+        "line": 1707,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide",
+        "line": 1708,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame",
+        "line": 1709,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback",
+        "line": 1710,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child",
+        "line": 1711,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit",
+        "line": 1712,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child",
+        "line": 1713,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit",
+        "line": 1714,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack",
+        "line": 1715,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound",
+        "line": 1716,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke",
+        "line": 1717,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack",
+        "line": 1718,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes",
+        "line": 1719,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required",
+        "line": 1720,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current",
+        "line": 1721,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required",
+        "line": 1722,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer",
+        "line": 1723,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_ancestor_expiry_after_valid_preparation_closes_both_consumers",
+        "line": 1724,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared",
+        "line": 1725,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition",
+        "line": 1726,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants",
+        "line": 1727,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective",
+        "line": 1728,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient",
+        "line": 1729,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations",
+        "line": 1730,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail",
+        "line": 1731,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::loaded_readout_closes_on_either_source_revocation_without_erasing_ack",
+        "line": 1732,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::published_readout_accepts_new_log_tail_but_rejects_epoch_and_reopen_aba",
+        "line": 1733,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::published_g3_readout_restores_in_new_process_with_original_signed_owner_files",
+        "line": 1734,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::adopted_owner_rechecks_both_source_scopes_and_retains_original_commit",
+        "line": 1735,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation::cancelled_adoption_keeps_commit_and_cancelled_g3_forward_recovers_as_aborted",
+        "line": 1736,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::actual_g3_adoption_while_worker_pending_invalidates_old_completion",
+        "line": 1737,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::cancelled_started_worker_keeps_quota_until_exit_and_no_change_keeps_members",
+        "line": 1738,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_elapsed_budget_is_not_reset_by_worker_or_completion_time",
+        "line": 1739,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner",
+        "line": 1740,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::detached_prepare_and_complete_cancellation_close_without_new_history",
+        "line": 1741,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit::entered_detached_worker_allows_actual_execute_then_publish_and_adopt_g3",
+        "line": 1742,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_actual_source_future_cancellation_closes_but_unpolled_future_does_not",
+        "line": 1743,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner",
+        "line": 1744,
+        "outcome": "FAIL",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner",
+        "line": 1763,
+        "outcome": "FAIL",
+        "try": 2
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_rechecks_old_new_and_expired_sources_without_erasing_adoption",
+        "line": 1782,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_requires_actual_g3_and_preserves_scope_across_tail_epoch_and_reopen",
+        "line": 1783,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_preserves_g2_header_and_accepts_inference_tail_then_reopens_g3",
+        "line": 1784,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_rejects_bad_signature_changed_epoch_and_another_actual_file_pair",
+        "line": 1785,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::registered_g2_training_returns_full_no_change_input_without_adopting",
+        "line": 1786,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_budget_and_elapsed_owner_checks_fail_without_a_candidate",
+        "line": 1787,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_cancellation_in_real_descendant_read_closes_the_slot",
+        "line": 1788,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_other_slot_stale_epoch_and_pending_do_not_mutate_the_current_slot",
+        "line": 1789,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_real_slot_uses_original_anchor_and_does_not_adopt_the_candidate",
+        "line": 1790,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::registered_g3_recovers_in_independent_process_without_refit_resign_or_republication",
+        "line": 1791,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_rechecks_both_old_and_explicit_descendant_grants",
+        "line": 1792,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::fit_same_receipts_in_a_different_real_memory_owner_are_not_a_capability",
+        "line": 1793,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::no_parameter_change_returns_new_unique_rows_for_real_extension_and_retry",
+        "line": 1794,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_fit::recovered_input_after_unchanged_fit_cannot_outlive_original_source_grant",
+        "line": 1795,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical",
+        "line": 1796,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source",
+        "line": 1797,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected",
+        "line": 1798,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments",
+        "line": 1799,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state",
+        "line": 1800,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current",
+        "line": 1801,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor",
+        "line": 1802,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state",
+        "line": 1803,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore",
+        "line": 1804,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent",
+        "line": 1805,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows",
+        "line": 1806,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending",
+        "line": 1807,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent",
+        "line": 1808,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion",
+        "line": 1809,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner",
+        "line": 1810,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix",
+        "line": 1811,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use",
+        "line": 1812,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch",
+        "line": 1813,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba",
+        "line": 1814,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history",
+        "line": 1815,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail",
+        "line": 1816,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples",
+        "line": 1817,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail",
+        "line": 1818,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart",
+        "line": 1819,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier",
+        "line": 1820,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct",
+        "line": 1821,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "signatures_roles_and_validity_windows_are_checked_by_existing_verifier",
+        "line": 1822,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry",
+        "line": 1823,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "valid_signatures_cannot_borrow_a_changed_generator_identity",
+        "line": 1824,
+        "outcome": "PASS",
+        "try": 1
+      },
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners",
+        "line": 1825,
+        "outcome": "PASS",
+        "try": 1
+      }
+    ],
+    "summary_line": "     Summary [  57.068s] 89 tests run: 88 passed, 1 failed, 4 skipped"
+  },
+  "helper_skips_first": 4,
+  "last_pass_coverage": 89,
+  "new_cases": [
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_actual_source_future_cancellation_closes_but_unpolled_future_does_not",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_rechecks_old_new_and_expired_sources_without_erasing_adoption",
+    "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_requires_actual_g3_and_preserves_scope_across_tail_epoch_and_reopen"
+  ],
+  "not_one_all_pass_run": true,
+  "schema": "hepta.c7a.raw-log-index.v1",
+  "second": {
+    "last_outcome_by_case": {
+      "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner": "PASS"
+    },
+    "log_sha256": "76c0a252e525b968aa0f6a74bcfc654e4e7bb212d43b4d523d11f9ea8d43acf6",
+    "nextest_run_id": "9f2dc036-4127-490d-9f76-c96eb0e407e0",
+    "records": [
+      {
+        "binary": "codex-hepta-agentd::decision_replay_binding",
+        "case": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::g4_target_binds_actual_namespace_and_rejects_another_actual_artifact_owner",
+        "line": 711,
+        "outcome": "PASS",
+        "try": 1
+      }
+    ],
+    "summary_line": "     Summary [   2.697s] 1 test run: 1 passed, 92 skipped"
+  }
+}

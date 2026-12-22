@@ -1,0 +1,108 @@
+{
+  "codex_tree": "42b005128face48debb33dfed01975191b859116",
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/opt/homebrew/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "decision_replay_binding",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "1"
+  ],
+  "current_source_retirement_markers": [],
+  "cwd": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/source/codex-rs",
+  "disk_free_bytes": 307568300032,
+  "env_overrides": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main",
+    "GIT_NO_LAZY_FETCH": "1",
+    "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "TEMP": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/tmp-c7b-resumed",
+    "TMP": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/tmp-c7b-resumed",
+    "TMPDIR": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/tmp-c7b-resumed"
+  },
+  "inherited_build_environment": {
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTFLAGS": null
+  },
+  "memory_free_percentage": 63,
+  "memory_pressure": {
+    "command": [
+      "/usr/bin/memory_pressure",
+      "-Q"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 63%\n"
+  },
+  "new_target": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main",
+  "previous_preflight_only_job": "1a29d06f48d-d253-91ee",
+  "resource_recovery_protocol_sha256": "ab5d1b45b661b1c817985139515dd6bae0e871566055d1b3cc192c4c15c80d4d",
+  "retired_target_not_reused": true,
+  "retirement_marker_sha256": "0c02cf274dc22b1502f3d4f6746aa3376459fcaf85f5a9a07015a044c669bb32",
+  "rust_process_names": [
+    "43744 /Users/qianqi/HeptaRuntimeTasks/hepta-ci-f649-20261221/native-macos-136-v1/tools/bin/cargo-nextest",
+    "43749 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+    "54619 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+    "54625 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc"
+  ],
+  "schema": "hepta.c7b.gate-start.v1",
+  "source_bytes": 216341116,
+  "source_count": 13639,
+  "source_manifest_sha256": "04ae84f8d979d78de913f02ffb2012ed4f273980a96147eafd88db07a8d7f09f",
+  "start_unix_ns": 1797931043581296000,
+  "tree": "dd31f65e5225448e9ae16717793f01d17f5c2360",
+  "versions": {
+    "cargo": {
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n"
+    },
+    "just": {
+      "command": [
+        "/opt/homebrew/bin/just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "just 1.58.0\n"
+    },
+    "nextest": {
+      "command": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "cargo-nextest 0.9.146\nrelease: 0.9.146\nhost: aarch64-apple-darwin\n"
+    },
+    "rustc": {
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+    }
+  }
+}

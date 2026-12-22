@@ -17,10 +17,18 @@ use tracing::Instrument;
 mod cold;
 #[path = "shared_ridge_readout_detached.rs"]
 mod detached;
+#[path = "shared_ridge_readout_g4_detached.rs"]
+mod g4_detached;
+pub use g4_detached::ComputedRidgeReadoutG4FitV1;
+pub use g4_detached::DetachedRidgeReadoutG4FitV1;
+pub use g4_detached::RidgeReadoutG4FittedCandidateV1;
 #[path = "shared_ridge_readout_files.rs"]
 mod files;
 #[path = "shared_ridge_readout_fit.rs"]
 mod fit;
+#[path = "shared_ridge_readout_g4_target.rs"]
+mod g4_target;
+pub use g4_target::FixedAnchorRidgeTargetV3;
 #[path = "shared_ridge_readout_journal.rs"]
 mod journal;
 #[path = "shared_ridge_readout_publication.rs"]
@@ -382,3 +390,6 @@ pub use registration_types::RegisteredRidgeReadoutErrorV1;
 pub use registration_types::RegisteredRidgeReadoutOwnerV1;
 pub use registration_types::RegisteredRidgeReadoutVersionV1;
 pub use registration_types::RidgeReadoutRegistrationIdentityV1;
+
+#[path = "shared_ridge_readout_g4_sources.rs"]
+mod g4_sources;

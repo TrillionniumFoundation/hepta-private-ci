@@ -379,7 +379,10 @@ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
 
 mod shared_ridge_readout;
 pub use shared_ridge_readout::ComputedRidgeReadoutFitV1;
+pub use shared_ridge_readout::ComputedRidgeReadoutG4FitV1;
 pub use shared_ridge_readout::DetachedRidgeReadoutFitV1;
+pub use shared_ridge_readout::DetachedRidgeReadoutG4FitV1;
+pub use shared_ridge_readout::FixedAnchorRidgeTargetV3;
 pub use shared_ridge_readout::LoadedSharedRidgeReadoutCandidateV3;
 pub use shared_ridge_readout::PendingRidgeReadoutV1;
 pub use shared_ridge_readout::RegisteredRidgeReadoutErrorV1;
@@ -393,6 +396,7 @@ pub use shared_ridge_readout::RidgeReadoutFitBudgetV1;
 pub use shared_ridge_readout::RidgeReadoutFitCostV1;
 pub use shared_ridge_readout::RidgeReadoutFitErrorV1;
 pub use shared_ridge_readout::RidgeReadoutFittedCandidateV1;
+pub use shared_ridge_readout::RidgeReadoutG4FittedCandidateV1;
 pub use shared_ridge_readout::RidgeReadoutHistoryV1;
 pub use shared_ridge_readout::RidgeReadoutPublicationErrorV3;
 pub use shared_ridge_readout::RidgeReadoutReceiptV1;
@@ -403,3 +407,7 @@ pub use shared_ridge_readout::RidgeReadoutSlotV1;
 pub use shared_ridge_readout::RidgeReadoutVersionV1;
 pub use shared_ridge_readout::SharedRidgeReadoutBuildOutcomeV3;
 pub use shared_ridge_readout::SharedRidgeReadoutCandidateV3;
+
+pub use shared_ridge_continuation_sources::PreparedRidgeG4InputV1;
+pub use shared_ridge_continuation_sources::RidgeG4InputOriginV1;
+pub use shared_ridge_continuation_sources::RidgeG4InputSummaryV1;

@@ -338,3 +338,7 @@ fn row_index_digest(
         &bytes,
     ])
 }
+
+pub use fixed_anchor::PreparedRidgeG4InputV1;
+pub use fixed_anchor::RidgeG4InputOriginV1;
+pub use fixed_anchor::RidgeG4InputSummaryV1;

@@ -1,0 +1,155 @@
+{
+  "selection": "operation + cases[1] + matching removed[] + cancelled_fixed_gate + preflight_sources_and_terminal.cancelled_original; only this C7B target/job",
+  "source_bytes": 62132,
+  "source_path": "/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets587/proof.json",
+  "source_sha256": "b797aaa6d8c83a13dadb89fd335b0d93fbe5710f4f4452b197de383321380177",
+  "value": {
+    "cancelled_fixed_gate": {
+      "bound_host": "main",
+      "job_id": "1a29d0a8499-d253-9241",
+      "launch_nonce": "4879ab87014073a4fbcf94544ecb68b5",
+      "request_digest": "8b830d85a77486c7ba820048cc361236d97b44defd648149e7bf8e707f71c879",
+      "terminal": {
+        "at_unix_ms": 1797931797596,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a29d0a8499-d253-9241",
+        "launch_nonce": "4879ab87014073a4fbcf94544ecb68b5",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 102143,
+            "stored": 102143
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "case": {
+      "allocated_nominal": 14165401600,
+      "final_guard": {
+        "active_root_jobs": [],
+        "command_matches": [],
+        "epoch": 1797932016.1730309,
+        "target_open": []
+      },
+      "root": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1",
+      "source": {
+        "file_count": 13639,
+        "head": {
+          "rc": 0,
+          "stderr": "",
+          "stdout": "f7162525989ee215fa4ba4c62c38a6691bef83f8\n"
+        },
+        "manifest": "/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets587/source-1-full-manifest.json.gz",
+        "manifest_sha256": "cb1ac33db54eb2e189cf89337c51bf5d18330f9ab231546cf6a7b0bf90df93fc",
+        "patch": "/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-rust-targets587/source-1.patch",
+        "refs": {
+          "rc": 0,
+          "stderr": "",
+          "stdout": "f7162525989ee215fa4ba4c62c38a6691bef83f8 refs/heads/main\n"
+        },
+        "source": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/source",
+        "status": {
+          "rc": 0,
+          "stderr": "",
+          "stdout": "M  codex-rs/hepta-agentd/src/lib.rs\u0000M  codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs\u0000M  codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs\u0000M  codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs\u0000A  codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs\u0000M  codex-rs/hepta-agentd/src/shared_ridge_readout.rs\u0000A  codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs\u0000M  codex-rs/hepta-agentd/src/shared_ridge_readout_g4_target.rs\u0000A  codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs\u0000A  codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs\u0000A  codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs\u0000M  codex-rs/hepta-agentd/tests/support/shared_ridge_g4_target.rs\u0000M  codex-rs/hepta-agentd/tests/support/shared_ridge_registered_cancellation.rs\u0000"
+        }
+      },
+      "target": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main",
+      "target_pin": [
+        16777232,
+        829850140,
+        "1797931734778684207"
+      ]
+    },
+    "operation": "batch104_closed_mac_rust_targets587",
+    "preflight_cancelled_original": {
+      "bound_host": "main",
+      "exit": {
+        "at_unix_ms": 1797931797596,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a29d0a8499-d253-9241",
+        "launch_nonce": "4879ab87014073a4fbcf94544ecb68b5",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 102143,
+            "stored": 102143
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "job_id": "1a29d0a8499-d253-9241",
+      "request": {
+        "allow_detached_fallback": true,
+        "allow_job_network": true,
+        "args": [
+          "-c",
+          "/opt/homebrew/bin/python3 /private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/GATE_ATTEMPT2.py"
+        ],
+        "cpu_quota_percent": null,
+        "cwd": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1",
+        "default_cwd": "/Users/qianqi",
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29d0a8499-d253-9241",
+        "job_id": "1a29d0a8499-d253-9241",
+        "launch_nonce": "4879ab87014073a4fbcf94544ecb68b5",
+        "memory_max_bytes": null,
+        "nice": 0,
+        "platform": "macos",
+        "request_digest": "8b830d85a77486c7ba820048cc361236d97b44defd648149e7bf8e707f71c879",
+        "request_fingerprint": "8b830d85a77486c7ba820048cc361236d97b44defd648149e7bf8e707f71c879",
+        "terminal_publication_protocol": 1,
+        "timeout_seconds": 7200,
+        "unit": "hepta-runtime-job-1a29d0a8499-d253-9241"
+      }
+    },
+    "removed": [
+      {
+        "available_after": 311588884480,
+        "available_before": 298082054144,
+        "path": "/private/tmp/hepta-readout-g4-authorization-d01ae8c518bc-v1/target-c7b-rust196-main",
+        "source_still_present": true
+      }
+    ]
+  }
+}
