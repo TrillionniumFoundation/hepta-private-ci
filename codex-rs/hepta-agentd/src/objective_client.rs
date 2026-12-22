@@ -2,6 +2,7 @@
 //! This Linux composition never creates a writer, issuer, checkpoint or retry grant.
 
 use super::*;
+use crate::AgentdResponse;
 use codex_hepta_memory::ObjectiveSenderCheckpoint;
 use codex_hepta_memory::ObjectiveSenderError;
 use codex_hepta_memory::ObjectiveSenderObservation;

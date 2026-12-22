@@ -16,7 +16,7 @@ use super::REQUIRED_SCHEMA_OBJECTS;
 use super::REQUIRED_SCHEMA_ORACLE_SHA256;
 use super::unavailable;
 
-static LEGACY_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
+static LEGACY_MIGRATOR: LazyLock<Result<Migrator, &'static str>> = LazyLock::new(|| {
     let mut migrations = MIGRATOR
         .iter()
         .take_while(|migration| migration.version <= 17)
@@ -63,10 +63,10 @@ static LEGACY_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
         MIGRATOR
             .iter()
             .find(|migration| migration.version == 23)
-            .expect("compiled current migration 23 is missing")
+            .ok_or("compiled current migration 23 is missing")?
             .clone(),
     );
-    Migrator::with_migrations(migrations)
+    Ok(Migrator::with_migrations(migrations))
 });
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -159,8 +159,10 @@ impl LegacyPrefix {
     }
 }
 
-pub(super) fn migrator() -> &'static Migrator {
-    &LEGACY_MIGRATOR
+pub(super) fn migrator() -> Result<&'static Migrator, CognitiveStoreError> {
+    LEGACY_MIGRATOR
+        .as_ref()
+        .map_err(|message| CognitiveStoreError::Corrupt((*message).to_string()))
 }
 
 /// Recognizes only an exact successful original prefix or its approved append.
@@ -186,7 +188,8 @@ pub(super) async fn recognize(
     .fetch_all(&mut *connection)
     .await
     .map_err(unavailable)?;
-    let original18 = migrator()
+    let legacy_migrator = migrator()?;
+    let original18 = legacy_migrator
         .iter()
         .find(|migration| migration.version == 18)
         .ok_or_else(|| {
@@ -203,7 +206,7 @@ pub(super) async fn recognize(
             "original ARM migration 18 lineage is incomplete or has unknown entries".to_string(),
         )
     })?;
-    for (row, expected) in rows.iter().zip(migrator().iter()) {
+    for (row, expected) in rows.iter().zip(legacy_migrator.iter()) {
         if row.0 != expected.version
             || row.1 != expected.description
             || row.2 != expected.description.len() as i64
@@ -225,7 +228,7 @@ pub(super) async fn normal_migrator(
     connection: &mut SqliteConnection,
 ) -> Result<&'static Migrator, CognitiveStoreError> {
     match recognize(connection).await? {
-        Some(prefix) if prefix.is_complete() => Ok(migrator()),
+        Some(prefix) if prefix.is_complete() => migrator(),
         Some(prefix) => Err(CognitiveStoreError::Corrupt(format!(
             "migration 18 begins an original ARM lineage at prefix {}; explicit independently authenticated Current transition is required",
             prefix.version()

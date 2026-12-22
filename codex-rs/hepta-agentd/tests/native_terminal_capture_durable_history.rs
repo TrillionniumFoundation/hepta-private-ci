@@ -145,20 +145,15 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
-        host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
-        client,
-        Duration::from_secs(5),
-    )?;
+    let recovery =
+        NativeDurableCaptureRecoveryV1::new(host.handle.clone(), client, Duration::from_secs(5))?;
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
     // receipt. It cannot be mistaken for KnownCommit from capture admission.
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
         attempt_id,
         recovery,
-    } = learning
+    } = recovery
         .reconcile_capture(&mut control, &request_id, &CancellationToken::new())
         .await
     else {

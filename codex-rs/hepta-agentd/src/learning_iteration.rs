@@ -53,7 +53,7 @@ pub enum LearningIterationRuntimeErrorV1 {
     DeadlineExceeded,
     OwnerUnavailable(&'static str),
     CommitUncertain,
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     Checkpoint(crate::LearningIterationCheckpointErrorV1),
     Evidence(SignedEvidenceError),
     Proposal(PlasticityRuntimeCallErrorV1),

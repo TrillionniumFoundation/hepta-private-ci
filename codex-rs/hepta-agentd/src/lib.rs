@@ -128,7 +128,6 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
-#[cfg(target_os = "linux")]
 mod learning_iteration;
 #[cfg(target_os = "linux")]
 mod learning_iteration_checkpoint;
@@ -610,7 +609,6 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
-#[cfg(target_os = "linux")]
 pub use learning_iteration::LearningIterationRuntimeErrorV1;
 #[cfg(target_os = "linux")]
 pub use learning_iteration_checkpoint::AgentdLearningCheckpointClientV1;

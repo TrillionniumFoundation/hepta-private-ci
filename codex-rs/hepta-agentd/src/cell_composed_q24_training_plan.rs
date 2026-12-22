@@ -25,6 +25,8 @@ mod training;
 pub use owner::CellQ24TrainingObservationV2;
 pub use owner::CellQ24TrainingOwnerErrorV1;
 pub use owner::CellQ24TrainingOwnerV1;
+pub(crate) use owner::OriginalQ24TrainingWorkDataV1;
+pub(crate) use owner::OriginalQ24TrainingWorkObservedV1;
 pub use training::CellQ24DatasetErrorV1;
 pub use training::CellQ24DatasetProjectionV1;
 pub use training::CellQ24DatasetTaskV1;
@@ -38,6 +40,7 @@ pub use training::CellQ24TrainingSampleV1;
 pub(crate) use training::OriginalQ24DatasetReadV1;
 pub(crate) use training::OriginalQ24OwnerReadV1;
 pub use training::cell_q24_dataset_run_snapshot_digest_v1;
+pub(crate) use training::project_original_q24_dataset_v1;
 
 #[cfg(target_os = "linux")]
 pub use training::CellQ24DatasetFreezePreparationV1;

@@ -1,4 +1,3 @@
-#[cfg(not(windows))]
 use std::io::ErrorKind;
 #[cfg(not(windows))]
 use std::path::Path;

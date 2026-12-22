@@ -189,6 +189,7 @@ impl CognitiveStore {
                 .map_err(indeterminate)?;
             if !prefix.is_complete() {
                 legacy_lineage::migrator()
+                    .map_err(indeterminate)?
                     .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
                     .await
                     .map_err(indeterminate)?;

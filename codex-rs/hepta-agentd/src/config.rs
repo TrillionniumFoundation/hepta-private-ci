@@ -220,9 +220,6 @@ pub struct AgentdConfig {
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
     episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
-    #[cfg(target_os = "linux")]
-    native_memory_process_host:
-        Option<std::sync::Arc<crate::native_memory_host_bootstrap::NativeMemoryProcessHost>>,
     learning_iteration_bootstrap: Option<crate::LearningIterationRuntimeBootstrapV1>,
     #[cfg(target_os = "linux")]
     root_learning_inputs: Option<crate::AgentdRootLearningInputsV1>,
@@ -415,8 +412,6 @@ impl AgentdConfig {
             circuit_task_bootstrap: None,
             circuit_task_invocation: None,
             episodic_snapshot_import: None,
-            #[cfg(target_os = "linux")]
-            native_memory_process_host: None,
             learning_iteration_bootstrap: None,
             #[cfg(target_os = "linux")]
             root_learning_inputs: None,

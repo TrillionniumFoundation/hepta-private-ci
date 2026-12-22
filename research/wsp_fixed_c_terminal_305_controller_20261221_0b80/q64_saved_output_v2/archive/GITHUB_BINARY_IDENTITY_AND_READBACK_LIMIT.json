@@ -1,0 +1,33 @@
+{
+  "local_git_blob_sha": "940c86e3ad3951a474c93e00ca253688ed77fcfe",
+  "create_blob_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "940c86e3ad3951a474c93e00ca253688ed77fcfe"
+    },
+    "isError": false
+  },
+  "UTF8_only_reader_rejection": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "full_binary_readback_performed": false,
+  "binary_identity_basis": "local Git blob SHA equals create_blob response; full ZIP/member local readback separately verified"
+}
