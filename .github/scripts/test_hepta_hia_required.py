@@ -4,6 +4,7 @@
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import tempfile
 import textwrap
@@ -28,7 +29,70 @@ def job(source: str, name: str) -> str:
     return match[1]
 
 
+def controller_files(root: Path, workflow: str) -> list[Path]:
+    section = re.search(
+        r"^      - name: Test validation orchestration\n.*?^        run: \|\n(.*?)(?=^      - |\Z)",
+        workflow,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        raise ValueError("missing HIA orchestration step")
+    paths = []
+    for line in textwrap.dedent(section[1]).splitlines():
+        if not line.strip():
+            continue
+        args = shlex.split(line)
+        if args and args[0] == 'CODEX_REPO_ROOT=$PWD':
+            args = args[1:]
+        if len(args) != 2 or args[0] != "python3":
+            raise ValueError("unrecognized HIA controller command: " + line)
+        relative = Path(args[1])
+        if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".py":
+            raise ValueError("invalid HIA controller path: " + str(relative))
+        path = root / relative
+        if not path.is_file():
+            raise ValueError("missing HIA controller file: " + str(relative))
+        paths.append(relative)
+    if not paths or len(paths) != len(set(paths)):
+        raise ValueError("empty or repeated HIA controller inventory")
+    return paths
+
+
 class RequiredHiaTests(unittest.TestCase):
+    def test_all_declared_hia_orchestration_controllers_exist(self):
+        paths = controller_files(WORKFLOWS.parents[1], HIA)
+        self.assertGreaterEqual(len(paths), 29)
+        self.assertIn(Path("hia/tests/test_ndu_pareto_consumer_oracle.py"), paths)
+        self.assertIn(Path("scripts/codex_package/test_hia.py"), paths)
+
+    def test_controller_inventory_refuses_missing_nonfile_and_hidden_entries(self):
+        workflow = (
+            "      - name: Test validation orchestration\n"
+            "        working-directory: source\n"
+            "        run: |\n"
+            "          python3 hia/tests/present.py\n"
+            "          python3 hia/tests/required.py\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="hia-controller-inventory-") as temporary:
+            root = Path(temporary)
+            tests = root / "hia/tests"
+            tests.mkdir(parents=True)
+            (tests / "present.py").write_text("# fixture\n")
+            with self.assertRaisesRegex(ValueError, "missing HIA controller file: hia/tests/required.py"):
+                controller_files(root, workflow)
+            (tests / "required.py").mkdir()
+            with self.assertRaisesRegex(ValueError, "missing HIA controller file"):
+                controller_files(root, workflow)
+            (tests / "required.py").rmdir()
+            (tests / "required.py").write_text("# fixture\n")
+            self.assertEqual(controller_files(root, workflow), [
+                Path("hia/tests/present.py"), Path("hia/tests/required.py"),
+            ])
+            with self.assertRaisesRegex(ValueError, "unrecognized HIA controller command"):
+                controller_files(root, workflow.replace("python3 hia/tests/required.py", "true"))
+            with self.assertRaisesRegex(ValueError, "repeated HIA controller inventory"):
+                controller_files(root, workflow.replace("required.py", "present.py"))
+
     def test_native_and_full_scopes_require_hia_success(self):
         for scope in (
             ("true", "false", "false"),
