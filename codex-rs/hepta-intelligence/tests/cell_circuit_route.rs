@@ -377,3 +377,6 @@ fn route_definition_rejects_duplicate_ids_and_incompatible_children() {
         reversed.candidate_set_digest()
     );
 }
+
+#[path = "support/cell_circuit_learned_abstain.rs"]
+mod learned_abstain;

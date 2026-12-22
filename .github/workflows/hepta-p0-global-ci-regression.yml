@@ -1,0 +1,72 @@
+name: Hepta P0 Global CI Regression Conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/tests/test_hepta_ci_dependencies.py'
+      - 'scripts/hepta_ci_dependencies.py'
+      - 'codex-rs/core/src/client.rs'
+      - 'codex-rs/core/src/client_tests.rs'
+      - 'codex-rs/core/src/client_provider_policy_tests.rs'
+      - '.github/workflows/hepta-p0-global-ci-regression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  git-fixture-dependency-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Exact dependency scope regression unit tests
+        run: python3 -m unittest scripts.tests.test_hepta_ci_dependencies -v
+      - name: Repeat Git teardown regression to catch intermittent ENOTEMPTY
+        run: |
+          for repeat in 1 2 3 4 5; do
+            python3 -m unittest \
+              scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_workspace_alias_optional_target_and_build_dependencies \
+              scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_git_fixture_cleanup_retries_only_enotempty -v
+          done
+
+  codex-core-response-map-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: codex-rs
+    env:
+      CARGO_INCREMENTAL: '0'
+      RUSTUP_TOOLCHAIN: '1.99.0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned Rust source toolchain
+        run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt,clippy
+      - name: Install existing native build prerequisites
+        run: |
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev
+      - name: Install repository test entrypoint tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.111
+      - name: Configure verified sandbox V8 artifacts
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-unknown-linux-gnu
+      - name: Verify exact repository-wide Rust formatting
+        run: cargo +1.99.0 fmt --all -- --check
+      - name: Compile actual codex-core lib tests, including both former eight-argument callers
+        run: cargo +1.99.0 nextest list --locked -p codex-core --lib --message-format json > "$RUNNER_TEMP/hepta-core-response-map-tests.json"
+      - name: Exercise provider lifecycle policy tests
+        run: |
+          just test --locked -p codex-core --lib -E 'test(client::provider_policy_tests::)' --no-tests=fail --retries 0
+      - name: Run Strict Clippy for the core tests
+        run: cargo +1.99.0 clippy --locked -p codex-core --tests -- -D warnings

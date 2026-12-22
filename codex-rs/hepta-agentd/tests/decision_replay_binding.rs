@@ -621,3 +621,8 @@ async fn current_memory_replay_does_not_turn_a_reservation_into_a_decision() {
 
 #[path = "support/shared_ridge_replay.rs"]
 mod ridge_training;
+
+#[path = "support/shared_ridge_restore.rs"]
+mod shared_ridge_restore;
+#[path = "support/shared_ridge_circuit.rs"]
+mod ridge_circuit;

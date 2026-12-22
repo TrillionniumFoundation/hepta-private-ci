@@ -2268,3 +2268,21 @@ pub use shared_ridge_readout::SharedRidgeReadoutCandidateV3;
 pub use shared_ridge_continuation_sources::PreparedRidgeG4InputV1;
 pub use shared_ridge_continuation_sources::RidgeG4InputOriginV1;
 pub use shared_ridge_continuation_sources::RidgeG4InputSummaryV1;
+
+// Original source-aware read-only Ridge Circuit.
+mod shared_ridge_circuit;
+mod shared_ridge_circuit_binding;
+mod shared_ridge_circuit_error;
+mod shared_ridge_circuit_execution;
+mod shared_ridge_circuit_receipt;
+pub use shared_ridge_circuit::LoadedSharedRidgeCircuitV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitBranchV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitConfigV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitInputV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitMemberV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitOwnersV1;
+pub use shared_ridge_circuit::SharedRidgeCircuitTimeV1;
+pub use shared_ridge_circuit_error::SharedRidgeCircuitErrorV1;
+pub use shared_ridge_circuit_execution::CommittedSharedRidgeCircuitV1;
+pub use shared_ridge_circuit_execution::SharedRidgeCircuitAdvisoryV1;
+pub use shared_ridge_circuit_receipt::SharedRidgeCircuitDecisionAttemptV1;
