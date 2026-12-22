@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.reflected-comparison.plot-process.v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/da8d4b2df479/hepta-private-ci/tools/hcsn/reflected_comparison_20261221/plot_comparison_results.py",
+    "--records-audit",
+    "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_records_audit_v1/RESULTS.json",
+    "--direct-audit",
+    "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_direct_audit_v1/REPORT.json",
+    "--paired",
+    "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_records_audit_v1/PAIRED.csv",
+    "--execution",
+    "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_v1/execution",
+    "--output",
+    "/workspace/scratch/da8d4b2df479/hepta-private-ci/research/hcsn_audit_20261221/reflected_comparison_figures"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 7.665278974998728,
+  "child_user_cpu_seconds": 5.760133,
+  "child_system_cpu_seconds": 1.869402,
+  "scope": "One subprocess including interpreter startup through termination; excludes parent receipt/stdout/stderr writes",
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_training_updates": 0,
+  "threads": 1,
+  "stdout": {
+    "bytes": 179,
+    "sha256": "2dfbab56020411ba129b2977a1fdccb5e2b6b434e739871b82c38fa8021a3e0b"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "manifest_sha256": "b871621bdc9213782686f31e24f4d26db0a90097fd58c142320ea19ff8ed5b46"
+}

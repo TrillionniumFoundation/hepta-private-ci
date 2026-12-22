@@ -37,6 +37,12 @@ assert optimality of this learned moving-boundary network.
 cost/threshold monotonicity and a differentiable inverse when the physical
 upper wall is fixed. That parameterization differs from this fixed-L network.
 
+[GLOBAL_COST_RANGE.md](GLOBAL_COST_RANGE.md) identifies the complete compatible
+cost range: the fixed-wall cost function is a smooth decreasing bijection from
+thresholds below reset onto `(K_min,infinity)`. When the reset is nonnegative,
+every positive intervention cost has a unique compatible threshold. It also
+derives the large-cost inverse and its derivative limit without a numerical run.
+
 ## Explicit initializer and parameter layout
 
 `Network::from_research_initializer([f64;166])` is the only construction

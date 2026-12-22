@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.reflected-comparison.run-plan.v1",
+  "status": "UNSEALED_TEMPLATE_DO_NOT_EXECUTE",
+  "attempt_identity": "ROOT_ASSIGNED_UNIQUE_RUNTIME_REQUEST",
+  "protocol_sha256": null,
+  "package_manifest_sha256": null,
+  "parent_archive": {
+    "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/cd981842febc806f6476a5677068ee63e95d2afa/tools/hcsn/reflected_network_20261221/RAW_RESULTS.zip",
+    "bytes": 1541073,
+    "sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd"
+  },
+  "source_bundle": {
+    "url": "ROOT_SEALS_PUBLIC_FULL_COMMIT_URL_AFTER_PUBLISHING_CLOUD_INPUTS.zip",
+    "bytes": null,
+    "sha256": null
+  },
+  "resources": {
+    "outer_wall_seconds": 600,
+    "cpu_affinity_count": 1,
+    "address_space_bytes": 2147483648,
+    "address_space_scope": "RLIMIT_AS per process inherited by children, not a cgroup total",
+    "resource_limit_interpretation": "Requested maxima reduced to any lower inherited hard limit; actual before/after values retained",
+    "artifact_limit_bytes": 33554432,
+    "archive_reserve_seconds": 45
+  },
+  "route": {
+    "preferred": "hepta-runtime task-owned Colab CPU",
+    "owner": "root performs plan,execute,inspect,collect and release",
+    "unknown_request_policy": "Preserve original request ID and reconcile; never resubmit unknown science automatically"
+  }
+}
