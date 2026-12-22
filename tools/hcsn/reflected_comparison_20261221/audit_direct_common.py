@@ -116,7 +116,10 @@ class Audit:
             raise ValueError("CE label/row mismatch")
         self.operations["ce_rows"] += len(values)
         maximum = values.max(axis=1)
-        return maximum + np.log(np.exp(values-maximum[:, None]).sum(axis=1)) - values[np.arange(len(values)), labels]
+        # Cancel the common logit offset before adding the small log-sum term.
+        return np.log(np.exp(values-maximum[:, None]).sum(axis=1)) - (
+            values[np.arange(len(values)), labels] - maximum
+        )
 
     def softmax(self, logits):
         values = np.asarray(logits, dtype=float).reshape(-1, 10)
