@@ -76,6 +76,17 @@ pub(super) struct RelationFixture {
     pub learning_files: Fixture,
 }
 
+pub(super) fn recover_readonly_append_witness(files: &Fixture) -> LedgerWitnessStore {
+    // Recovery must sync through the writable owner before injecting the real
+    // read-only append failure. Keep the original exclusive owner lock alive.
+    let mut witness = must(LedgerWitnessStore::recover(
+        files.file("witness"),
+        binding(),
+    ));
+    witness.use_append_file_for_test(must(File::open(files.root.join("witness"))));
+    witness
+}
+
 pub(super) fn owner_writer(files: &Fixture, binding: Digest32, reopen: bool) -> LedgerWriter {
     let witness = if reopen {
         must(LedgerWitnessStore::recover(files.file("witness"), binding))
@@ -275,12 +286,18 @@ impl RelationFixture {
         )
     }
 
-    pub fn bytes(&self) -> [Vec<u8>; 4] {
+    pub fn bytes(&mut self) -> [Vec<u8>; 4] {
+        let LedgerBackend::Durable(retrieval) = &mut self.retrieval.backend else {
+            panic!("relation fixture requires a durable retrieval ledger");
+        };
+        let LedgerBackend::Durable(learning) = &mut self.learning.backend else {
+            panic!("relation fixture requires a durable learning ledger");
+        };
         [
-            must(fs::read(self.retrieval_files.root.join("ledger"))),
-            must(fs::read(self.retrieval_files.root.join("witness"))),
-            must(fs::read(self.learning_files.root.join("ledger"))),
-            must(fs::read(self.learning_files.root.join("witness"))),
+            must(retrieval.bytes_for_test()),
+            must(self.retrieval.witness.bytes_for_test()),
+            must(learning.bytes_for_test()),
+            must(self.learning.witness.bytes_for_test()),
         ]
     }
 

@@ -21,8 +21,9 @@ use crate::PreparedNativeRetrievalTerminalCaptureV2;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 use crate::SignedNativeTerminalOutcomeV1;
+use crate::cognitive_retrieval_learning::tests::LedgerFileProbes;
 use crate::cognitive_retrieval_learning::tests::observation;
-use crate::cognitive_retrieval_learning::tests::sink_with_binding;
+use crate::cognitive_retrieval_learning::tests::sink_with_binding_and_file_probes;
 use crate::native_retrieval_terminal_outcome_relation_payload_v2;
 
 use super::super::support::Capture;
@@ -89,6 +90,7 @@ pub(super) fn rebind(input: &mut NativeRetrievalTerminalInputV1) {
 }
 
 pub(super) struct RetrievalCapture {
+    pub retrieval_file_probes: LedgerFileProbes,
     pub capture: Capture,
     pub retrieval_root: tempfile::TempDir,
     pub sink: Arc<CognitiveRetrievalLearningSink>,
@@ -98,8 +100,10 @@ pub(super) struct RetrievalCapture {
 impl RetrievalCapture {
     pub async fn new(exposed: bool) -> Self {
         let capture = Capture::new().await;
-        let (retrieval_root, sink) =
-            sink_with_binding(64, digest("retrieval-ledger-distinct-from-learning"));
+        let (retrieval_root, sink, retrieval_file_probes) = sink_with_binding_and_file_probes(
+            64,
+            digest("retrieval-ledger-distinct-from-learning"),
+        );
         let sink = Arc::new(sink);
         let owner = &capture.fixture.identity.agent_id;
         let generation = capture.fixture.identity.spawn_generation;
@@ -131,6 +135,7 @@ impl RetrievalCapture {
             .map_err(|_| ())
             .expect("one configured retrieval owner");
         Self {
+            retrieval_file_probes,
             capture,
             retrieval_root,
             sink,
@@ -189,12 +194,14 @@ impl RetrievalCapture {
     /// A real failing append poisons the original witness. Merely changing an
     /// external file is not claimed to invalidate the owner's cached frontier.
     pub fn fail_retrieval_witness_with_real_append(&self) {
-        std::fs::OpenOptions::new()
-            .write(true)
-            .open(self.retrieval_root.path().join("learning.witness"))
-            .expect("open actual witness fault target")
-            .set_len(0)
-            .expect("inject short witness");
+        self.sink
+            .with_readonly_writer(|_writer| {
+                self.retrieval_file_probes
+                    .witness
+                    .set_len(0)
+                    .expect("inject short witness");
+            })
+            .expect("serialize the real witness fault with the original owner");
         let fact = assignment_fact(
             &self.capture.fixture.identity.agent_id,
             self.capture.fixture.identity.spawn_generation,
@@ -214,14 +221,19 @@ impl RetrievalCapture {
     }
 
     pub fn bytes(&self) -> Vec<Vec<u8>> {
-        [
-            self.retrieval_root.path().join("learning.ledger"),
-            self.retrieval_root.path().join("learning.witness"),
-            self.capture.fixture.root.path().join("learning/ledger"),
-            self.capture.fixture.root.path().join("learning/witness"),
-        ]
-        .iter()
-        .map(|path| std::fs::read(path).expect("actual durable owner bytes"))
-        .collect()
+        let (retrieval, retrieval_witness) = self.retrieval_file_probes.bytes(&self.sink);
+        let (learning, learning_witness) = self
+            .capture
+            .fixture
+            .learning
+            .with_writer(|_writer| {
+                let probes = &self.capture.fixture.learning_file_probes;
+                (
+                    LedgerFileProbes::file_bytes(&probes.ledger),
+                    LedgerFileProbes::file_bytes(&probes.witness),
+                )
+            })
+            .expect("serialize the full read with the original learning owner");
+        vec![retrieval, retrieval_witness, learning, learning_witness]
     }
 }

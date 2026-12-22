@@ -201,7 +201,7 @@ pub(crate) fn sink_with_file_probes(
     sink_with_binding_and_file_probes(max_records, digest("agentd-retrieval-learning"))
 }
 
-fn sink_with_binding_and_file_probes(
+pub(crate) fn sink_with_binding_and_file_probes(
     max_records: usize,
     binding: Digest32,
 ) -> (
@@ -244,8 +244,8 @@ fn sink_with_binding_and_file_probes(
 }
 
 pub(crate) struct LedgerFileProbes {
-    ledger: File,
-    witness: File,
+    pub(crate) ledger: File,
+    pub(crate) witness: File,
 }
 
 impl LedgerFileProbes {
@@ -259,7 +259,7 @@ impl LedgerFileProbes {
         )
     }
 
-    fn file_bytes(mut file: &File) -> Vec<u8> {
+    pub(crate) fn file_bytes(mut file: &File) -> Vec<u8> {
         use std::io::Read;
         use std::io::Seek;
         use std::io::SeekFrom;

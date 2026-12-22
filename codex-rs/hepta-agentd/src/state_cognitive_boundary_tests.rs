@@ -288,8 +288,25 @@ async fn owner_engram_receipt_corruption_keeps_the_original_storage_dispatch() {
 
     // Test-only disk damage, not a second production writer. Restore the exact
     // original trigger so the observed failure is the receipt, not schema drift.
+    // Preserve the full canonical filename as SQLite URL data. In particular,
+    // a Windows verbatim prefix contains '?' rather than a query delimiter.
+    let database_path = store
+        .path()
+        .to_str()
+        .expect("fixture database path is UTF-8")
+        .bytes()
+        .map(|byte| format!("%{byte:02X}"))
+        .collect::<String>();
+    let fault_url = format!("sqlite://{database_path}");
+    assert_eq!(
+        fault_url
+            .parse::<sqlx::sqlite::SqliteConnectOptions>()
+            .expect("encoded existing filename")
+            .get_filename(),
+        store.path(),
+    );
     let fault = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
-        &format!("sqlite://{}", store.path().display()),
+        &fault_url,
         sqlx::sqlite::SqlitePoolOptions::new().max_connections(/*max*/ 1),
     )
     .expect("existing actual SQLite file");

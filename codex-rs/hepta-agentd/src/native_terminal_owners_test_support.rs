@@ -148,6 +148,18 @@ pub(crate) fn learning_with_objective(
     binding: Digest32,
     objective_digest: Digest32,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    let (writer, signing, _probes) =
+        learning_with_objective_and_file_probes(path, mode, now, binding, objective_digest)?;
+    Ok((writer, signing))
+}
+
+pub(crate) fn learning_with_objective_and_file_probes(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    binding: Digest32,
+    objective_digest: Digest32,
+) -> TestResult<(LedgerWriter, Signing, [File; 2])> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -225,19 +237,28 @@ pub(crate) fn learning_with_objective(
             .write(true)
             .open(path.join(name))
     };
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
+    let ledger_file = create("ledger")?;
+    let ledger_probe = ledger_file.try_clone()?;
+    let ledger = DurableLedger::create(ledger_file, binding, 64)?;
+    let witness_file = create("witness")?;
+    let witness_probe = witness_file.try_clone()?;
+    let writable = LedgerWitnessStore::create(witness_file, binding)?;
+    let (witness, witness_probe) = match mode {
+        WitnessMode::Writable => (writable, witness_probe),
         WitnessMode::ReadOnly => {
             drop(writable);
+            drop(witness_probe);
             let readonly = File::open(path.join("witness"))?;
             let recovery_file = OpenOptions::new()
                 .read(true)
                 .write(true)
                 .open(path.join("witness"))?;
-            LedgerWitnessStore::recover(recovery_file, binding)?
-                .with_append_file_for_qualification(readonly)
+            let witness_probe = recovery_file.try_clone()?;
+            (
+                LedgerWitnessStore::recover(recovery_file, binding)?
+                    .with_append_file_for_qualification(readonly),
+                witness_probe,
+            )
         }
     };
     let parent = open_directory(path)?;
@@ -253,6 +274,7 @@ pub(crate) fn learning_with_objective(
             principals,
             keys,
         },
+        [ledger_probe, witness_probe],
     ))
 }
 
