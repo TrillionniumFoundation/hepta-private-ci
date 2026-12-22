@@ -19,6 +19,8 @@ from urllib.parse import unquote
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
+import exec_server_resume_guard as resume_guard
+
 
 PACKAGE = "codex-exec-server"
 BINARY = PACKAGE + "::relay"
@@ -492,6 +494,8 @@ def run_owner(run, repo, native, config, environment, dependencies, owner_comman
         # Posthash is independent of the test's success, including failed JUnit.
         post = run.stage(name + "-binary-posthash", depends=(admitted,),
                          check=lambda _, bound=records: recheck(bound))
+        if qualification is not None and not native and layer == "minimum":
+            resume_guard.run_stage(run, repo, config, env, full, tested, post, retained)
         results[layer] = {"test_stage": tested["name"], "status": tested["status"],
                           "posthash_status": post["status"],
                           "current": layer_env.get(CURRENT_ENV), "peer": layer_env.get(RELEASED_ENV),

@@ -146,6 +146,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         names += ["current-source-retention", "original-full-crate-obligations",
                   "native-artifacts-before-consumers",
                   "current-source-native-and-retained-ELFs-final", transport.STAGE]
+        if "default" in modes and exec_support.PACKAGE in packages:
+            names.append(exec_support.resume_guard.STAGE)
         if "objective_timestamp" in data["lock"].get("modules", []):
             reports["objective-timestamp-receipt"] = "checks"
         if "default" in modes:
@@ -357,6 +359,9 @@ def check_evidence(repo, root, summary):
     if complete and "codex-cli" in expected["owner_packages"]:
         for mode in expected["consumer_modes"]:
             hepta_cli_support.replay(repo, root, summary, transported, mode == "native")
+    if complete and "default" in expected["consumer_modes"] and exec_support.PACKAGE in expected["owner_packages"]:
+        exec_support.resume_guard.replay(repo, root, summary, transported,
+                                        stages[exec_support.resume_guard.STAGE])
     for name, key in expected["reports"].items():
         recorded = stages[name]["result"]
         report = (root / "runtime-fsync/probe.json" if name == "runtime-fsync-probe"

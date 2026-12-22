@@ -840,5 +840,24 @@ class NduSharedReferencePlanTests(unittest.TestCase):
                 matrix.coverage(changed, plan)
 
 
+class ResumeGuardPlanControls(unittest.TestCase):
+    def test_original_matrix_requires_guard_only_after_complete_default_exec(self):
+        data = {"lock": {"revision": "a" * 40}, "domain_abi_modules": [],
+                "platform_components": [], "platform_count": 0, "link_owners": [],
+                "owners": [{"package": "codex-exec-server", "modules": []},
+                           {"package": matrix.fixtures.artifact_fixture_policy.PACKAGE, "modules": []}]}
+        name = matrix.exec_support.resume_guard.STAGE
+        for mode in ("default", "native", "all"):
+            for complete in (False, True):
+                with self.subTest(mode=mode, complete=complete):
+                    plan = matrix.plan(data, mode, True, complete_consumers=complete)
+                    self.assertEqual(name in plan["stages"], complete and mode != "native")
+                    for selected in matrix.consumer_modes(mode):
+                        prefix = selected + "-codex-exec-server"
+                        self.assertIn(prefix, plan["junit"])
+                        self.assertIn(prefix + "-current-smoke", plan["junit"])
+                        self.assertIn(prefix + "-latest", plan["junit"])
+
+
 if __name__ == "__main__":
     unittest.main()
