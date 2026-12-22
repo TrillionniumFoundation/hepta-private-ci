@@ -1,0 +1,111 @@
+{
+  "derivation": "Read original retained complete JSONL bytes; enumerate direction=request and method=tools/call. No RPC or scientific replay.",
+  "original_trace": {
+    "bytes": 807200,
+    "fully_recovered_and_hash_verified": true,
+    "jsonl_rows": 39,
+    "raw_trace_publication": false,
+    "sha256": "af78339f7bde10f7ea1ee36b4b75a59f4dd6fb3be3676980302c79867f282a94"
+  },
+  "result_call_attempts_preserved": {
+    "completed_hia_reobserve": 4,
+    "hia_artifact": 4,
+    "hia_candidate": 1,
+    "hia_context": 1,
+    "original_job_read": 1,
+    "original_job_wait": 5,
+    "worker_namespace_start": 1
+  },
+  "schema": "hepta.owned-hia-one-word.trace-public-counts.v86-v4",
+  "scope": "Eight hia_artifact calls comprise four original artifact admissions plus four completed-result observations. Candidate was admitted, never verified/emitted/evaluated. No patch or reverse artifact was attempted.",
+  "tool_call_counts": {
+    "hia_artifact": 8,
+    "hia_candidate": 1,
+    "hia_context": 1,
+    "process_read": 1,
+    "process_start": 1,
+    "process_wait": 5
+  },
+  "tool_calls": [
+    {
+      "rpc_id": 3,
+      "tool": "process_start"
+    },
+    {
+      "rpc_id": 4,
+      "tool": "process_wait"
+    },
+    {
+      "rpc_id": 5,
+      "tool": "process_read"
+    },
+    {
+      "rpc_id": 6,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 7,
+      "tool": "process_wait"
+    },
+    {
+      "rpc_id": 8,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 9,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 10,
+      "tool": "process_wait"
+    },
+    {
+      "rpc_id": 11,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 12,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 13,
+      "tool": "process_wait"
+    },
+    {
+      "rpc_id": 14,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 15,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 16,
+      "tool": "process_wait"
+    },
+    {
+      "rpc_id": 17,
+      "tool": "hia_artifact"
+    },
+    {
+      "rpc_id": 18,
+      "tool": "hia_context"
+    },
+    {
+      "rpc_id": 19,
+      "tool": "hia_candidate"
+    }
+  ],
+  "zero_model_and_gradient_from_original_result": {
+    "gradient_steps": 0,
+    "model_forwards": 0
+  },
+  "zero_tool_call_families": [
+    "hia_verify",
+    "hia_emit",
+    "hia_evaluate",
+    "hia_evaluate_owned",
+    "weight_tensor_cohort3072_patch",
+    "weight_tensor_cohort3072_restore"
+  ]
+}

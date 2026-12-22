@@ -1,0 +1,80 @@
+{
+  "budgets": {
+    "AS_bytes": 134217728,
+    "B_AX_product_terms": 32,
+    "CPU_hard_seconds": 5,
+    "CPU_soft_seconds": 4,
+    "FSIZE_bytes": 1048576,
+    "alarm_seconds": 10,
+    "candidates": 0,
+    "gradient_steps": 0,
+    "model_forwards": 0,
+    "network_calls": 0,
+    "parameter_writes": 0,
+    "target_dots": 8,
+    "target_integer_product_terms": 6144
+  },
+  "inputs": {
+    "SCORER1_72_ORIGINAL.f32le": {
+      "bytes": 1548288,
+      "sha256": "eeb36a25f751bccd1b42afd0102d9c202f82546fc738eb2f4bf8032fb1086902"
+    },
+    "common_source.py": {
+      "bytes": 49542,
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+    },
+    "current_adapter.safetensors": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "model_source.py": {
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+    },
+    "parent_adapter.safetensors": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    "prior_factor_rank.json": {
+      "bytes": 2428,
+      "sha256": "b4a352b3aae7bdfdded356536688cbbc437a0ba558b338b50feec2af0b82c147"
+    },
+    "resident_model_source.py": {
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    "tap_worklist.json": {
+      "bytes": 196169,
+      "sha256": "75efd104f27f2084e693109500b21fd831c71f1fea7f53de4444a56c57843986"
+    }
+  },
+  "interpretation": "Failure of real-arithmetic exact layer matching is not impossibility of approximate matching, F32 rounded semantics, downstream labels, NDU, or other architecture changes. Prior fullcol-rank K result supplies separate rank4 existence; no refactorization here.",
+  "method": "decode each finite F32 x as exact integer 2^149 x; compute Ap G2, Ac N2, Bjoin and selected Y; independent permutation determinants must agree via product identity; report weak rank-two squared residual lower bound 54 det(Y)^2 / ||Y||_F^6",
+  "schema": "wsp.saved-four-column-rank.protocol.v1",
+  "scope": "ONE fixed four-column real-arithmetic rank diagnosis from saved F32 values, no learned model execution",
+  "selected_columns": [
+    {
+      "group": "ACT",
+      "marker": 0,
+      "sample": 32
+    },
+    {
+      "group": "ACT",
+      "marker": 1,
+      "sample": 32
+    },
+    {
+      "group": "PRICE",
+      "marker": 0,
+      "sample": 0
+    },
+    {
+      "group": "PRICE",
+      "marker": 1,
+      "sample": 0
+    }
+  ],
+  "selection_rule": "first two stored markers of first ACT and first PRICE sample; fixed before target dot products; no alternate minor if zero",
+  "source_execution": "local configured workspace CPython standard library, not a cloud lease or host GPU job",
+  "worker_sha256": "e72c1873f56c45f62b37d45c430c01505da1d92eb64a543d937124c95203c2ae"
+}

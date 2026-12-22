@@ -1,0 +1,27 @@
+{
+  "schema": "wsp-D8-before-run-offline-audit-plan-v1",
+  "scope": "Only retained output verification and reporting after the one diagnostic run; zero model, editor, graph, gradient or cloud calls.",
+  "chronology": "Declared after B was observed and after D8 source freeze, before D8 source staging, allocation or target execution.",
+  "science_source_freeze_sha256": "43c7fd6807906ec13a27b91fe22a9263881d5a2c3f19da6f8eaf31fd109a8d34",
+  "source_mutation": false,
+  "checks": [
+    "Match all 32 original scientific artifact names, complete adapter logs, actual output index hashes and sizes; missing markers are not original outputs.",
+    "Match embedded exact scientific source, eight unchanged input objects, protocol and candidate/program/binding identities.",
+    "Verify 33 complete generation conditions, 114 unique rows per condition, 3762 rows total; preserve raw strings, suffix tokens, prompt tokens and masks.",
+    "Independently recompute the original author primary score, strict first-line exact score and strict whole-generation exact score from all saved rows; do not replace the frozen primary rule.",
+    "For each mask, rebuild its expected 10752 bytes solely by whole original/candidate slice selection; compare all 24 saved before/candidate/restored support snapshots and their offsets/hashes.",
+    "Recompute exact represented-F32 per-mask norms and changed-word counts; do not modify or rescale any candidate words.",
+    "Verify the 18 complete parameter manifest records and eight restoration reports. Whole-model live tensor hashes remain original run evidence, not a claim that missing complete tensor images were rehashed locally.",
+    "Require final restored train-template114 token lists and strings equal this run's 000/train rows; preserve every discrepancy instead of retrying.",
+    "Independently derive all seven nonempty Mobius coefficients for each score, sample and format; check exact row-to-aggregate sums and endpoint reconstruction.",
+    "Read all 192 WikiText window losses and original float encodings. Recompute the frozen aggregation, and distinguish rational interactions of saved mean losses from interactions of saved rounded-F32 PPL.",
+    "Account for every actual forward BEGIN/RETURN or exceptional prefix, input/mask slots, generation batch, model load, full and support hashes, runtime manifests, downloads, timings and memory scope.",
+    "Compare the saved D8 000 and 111 generation/input/PPL endpoints with original B baseline and candidate endpoints as an explicit reproducibility diagnostic. This comparison adds no model calls and cannot revise B's failed gate or select a mask.",
+    "Publish all eight masks, all four formats, strict scores, PPL and all seven interactions. A failed or incomplete run remains incomplete with preserved partial evidence; no imputation or best-mask replacement."
+  ],
+  "original_B_gate_remains_failed": true,
+  "no_C_quality_read_or_selection": true,
+  "additional_target_calls": 0,
+  "additional_candidate_selection": false,
+  "new_method_tuning_after_results": false
+}
