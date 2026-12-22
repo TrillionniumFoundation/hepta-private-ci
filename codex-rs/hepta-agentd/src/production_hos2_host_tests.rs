@@ -2,6 +2,8 @@
 //! issuer and destination. No source writer, grant provider or native process
 //! is installed in default Agentd configuration by these fixtures.
 
+#![cfg(test)]
+
 use super::run_production_operation_reconciler;
 use crate::AgentdConfig;
 use crate::AgentdError;

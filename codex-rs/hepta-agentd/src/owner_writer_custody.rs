@@ -42,6 +42,11 @@ impl ProductionAuthorityVerifier for RegisteredWriterVerifier {
 }
 
 impl AgentdConfig {
+    /// Extend custody of the original registered File through the store close.
+    pub(crate) fn retain_registered_writer(&self) -> Arc<File> {
+        Arc::clone(&self._writer_lock)
+    }
+
     #[cfg(target_os = "linux")]
     pub(crate) fn retain_root_session(
         &self,

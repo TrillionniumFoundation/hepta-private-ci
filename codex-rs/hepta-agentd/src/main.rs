@@ -14,12 +14,24 @@ use std::sync::Arc;
 fn main() -> anyhow::Result<()> {
     codex_arg0::arg0_dispatch_or_else_with_preflight(|| {
         // Dispatch helpers before reading daemon configuration or setting its home.
-        let mut config = AgentdConfig::from_process_environment()?;
-        let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
-        codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
+        let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
+        let prepare_image = arguments
+            .first()
+            .is_some_and(|arg| arg == "--prepare-evidence-recovery-image");
+        let config = if prepare_image {
+            None
+        } else {
+            let config = AgentdConfig::from_process_environment()?;
+            let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
+            codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
+            Some(config)
+        };
         Ok(move |arg0_paths| async move {
+            let Some(mut config) = config else {
+                return prepare_evidence_image(&arguments).await;
+            };
             // Helper re-execs must reach arg0 dispatch before daemon-only flags.
-            let mut args = std::env::args_os().skip(1);
+            let mut args = arguments.into_iter();
             let mut authbus_trust = None;
             let mut intelligence_authority_file = None;
             let mut intelligence_authority_signer = None;
@@ -174,6 +186,37 @@ fn main() -> anyhow::Result<()> {
                     anyhow::bail!("unknown Agentd argument {flag:?}");
                 }
             }
+            anyhow::ensure!(
+                authbus_trust.is_some() == authbus_checkpoint.is_some(),
+                "--authbus-trust-file and --authbus-checkpoint-file must be configured together"
+            );
+            if let (Some(trust), Some(checkpoint)) = (authbus_trust, authbus_checkpoint) {
+                config = config
+                    .with_authbus_trust_file(trust.into())
+                    .with_authbus_checkpoint_file(checkpoint.into());
+            }
+            if let Some(path) = automation_effect_host {
+                config = config.with_automation_effect_host_file(path.into());
+            }
+            if let Some(path) = objective_profile {
+                config = config.with_objective_profile_file(path.into());
+            }
+            if let Some(path) = evidence_trust {
+                config = config.with_evidence_trust_file(path.into());
+            }
+            match (evidence_recovery_frontier, evidence_recovery_frontier_trust) {
+                (Some(frontier), Some(trust)) => {
+                    config =
+                        config.with_evidence_recovery_frontier_files(frontier.into(), trust.into());
+                }
+                (None, None) => {}
+                _ => anyhow::bail!(
+                    "--evidence-recovery-frontier-file and --evidence-recovery-frontier-trust-file must be supplied together"
+                ),
+            }
+
+            codex_hepta_agentd::preflight_evidence_recovery(&config).await?;
+
             match (
                 intelligence_authority_file,
                 intelligence_authority_signer,
@@ -217,34 +260,6 @@ fn main() -> anyhow::Result<()> {
                     ));
                 }
             }
-            anyhow::ensure!(
-                authbus_trust.is_some() == authbus_checkpoint.is_some(),
-                "--authbus-trust-file and --authbus-checkpoint-file must be configured together"
-            );
-            if let (Some(trust), Some(checkpoint)) = (authbus_trust, authbus_checkpoint) {
-                config = config
-                    .with_authbus_trust_file(trust.into())
-                    .with_authbus_checkpoint_file(checkpoint.into());
-            }
-            if let Some(path) = automation_effect_host {
-                config = config.with_automation_effect_host_file(path.into());
-            }
-            if let Some(path) = objective_profile {
-                config = config.with_objective_profile_file(path.into());
-            }
-            if let Some(path) = evidence_trust {
-                config = config.with_evidence_trust_file(path.into());
-            }
-            match (evidence_recovery_frontier, evidence_recovery_frontier_trust) {
-                (Some(frontier), Some(trust)) => {
-                    config =
-                        config.with_evidence_recovery_frontier_files(frontier.into(), trust.into());
-                }
-                (None, None) => {}
-                _ => anyhow::bail!(
-                    "--evidence-recovery-frontier-file and --evidence-recovery-frontier-trust-file must be supplied together"
-                ),
-            }
 
             match (
                 plasticity_bootstrap_descriptor,
@@ -286,6 +301,51 @@ fn main() -> anyhow::Result<()> {
             Ok(())
         })
     })
+}
+
+async fn prepare_evidence_image(arguments: &[OsString]) -> anyhow::Result<()> {
+    anyhow::ensure!(
+        arguments.len() == 8
+            && arguments[0] == "--prepare-evidence-recovery-image"
+            && arguments[2] == "--fleet-root"
+            && arguments[4] == "--agent-id"
+            && arguments[6] == "--generation",
+        "usage: --prepare-evidence-recovery-image initialize|migrate --fleet-root PATH --agent-id ID --generation N"
+    );
+    let mode = if arguments[1] == "initialize" {
+        codex_hepta_agentd::EvidenceRecoveryImageMode::Initialize
+    } else if arguments[1] == "migrate" {
+        codex_hepta_agentd::EvidenceRecoveryImageMode::Migrate
+    } else {
+        anyhow::bail!("image preparation mode must be initialize or migrate")
+    };
+    let fleet_root = PathBuf::from(&arguments[3]);
+    let agent_id = codex_hepta_contracts::AgentId::parse(
+        arguments[5]
+            .to_str()
+            .ok_or_else(|| anyhow::anyhow!("image Agent id must be UTF-8"))?,
+    )
+    .map_err(anyhow::Error::msg)?;
+    let generation = arguments[7]
+        .to_str()
+        .ok_or_else(|| anyhow::anyhow!("image generation must be UTF-8"))?
+        .parse::<u64>()?;
+    let prepared = codex_hepta_agentd::prepare_evidence_recovery_image(
+        &fleet_root,
+        &agent_id,
+        generation,
+        mode,
+    )
+    .await?;
+    // The owner API has already closed its exact pool and rechecked Registry.
+    // No signing key or frontier is generated or installed by this command.
+    let bytes = serde_json::to_vec(&prepared)?;
+    use std::io::Write as _;
+    let mut output = std::io::stdout().lock();
+    output.write_all(&bytes)?;
+    output.write_all(b"\n")?;
+    output.flush()?;
+    Ok(())
 }
 
 fn parse_verifying_key_hex(value: OsString) -> anyhow::Result<[u8; 32]> {

@@ -69,10 +69,35 @@ async fn run_composed(
 }
 
 async fn run_composed_with_shutdown(
+    config: AgentdConfig,
+    arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
+    memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
+) -> Result<(), AgentdError> {
+    // Governance uses this lineage even without evidence API or AuthBus flags.
+    // Retain the same registered File until the admitted pool has closed.
+    let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
+    let result = run_with_admitted_evidence_store(
+        config,
+        arg0_paths,
+        shutdown,
+        memory_bootstrap,
+        evidence_owner.store(),
+    )
+    .await;
+    let closed = evidence_owner.close().await;
+    match (result, closed) {
+        (Err(error), _) => Err(error),
+        (Ok(()), closed) => closed,
+    }
+}
+
+async fn run_with_admitted_evidence_store(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     mut memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
+    recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
 ) -> Result<(), AgentdError> {
     let notes_objective = config.notes_objective();
     let desktop_objective = config.desktop_objective();
@@ -145,9 +170,6 @@ async fn run_composed_with_shutdown(
     let evidence_trust_file = config
         .evidence_trust_file()
         .map(std::path::Path::to_path_buf);
-    let evidence_recovery_frontier = config
-        .evidence_recovery_frontier_files()
-        .map(|(frontier, trust)| (frontier.to_path_buf(), trust.to_path_buf()));
     let automation_effect_host_file = config
         .automation_effect_host_file()
         .map(std::path::Path::to_path_buf);
@@ -344,8 +366,13 @@ async fn run_composed_with_shutdown(
     match (trust_file, checkpoint_file) {
         (Some(trust), Some(checkpoint)) => {
             state.refresh_generation()?;
-            let host =
-                crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?;
+            let host = crate::authbus_ingress::TextIngress::open_with_admitted_store(
+                &identity,
+                trust,
+                checkpoint,
+                recovered_evidence_store.clone(),
+            )
+            .await?;
             state.refresh_generation()?;
             state
                 .authbus
@@ -362,17 +389,15 @@ async fn run_composed_with_shutdown(
     }
     if let Some(path) = evidence_trust_file {
         state.refresh_generation()?;
-        let host =
-            crate::evidence_host::EvidenceHost::open(&identity, path, evidence_recovery_frontier)
-                .await?;
+        let host = crate::evidence_host::EvidenceHost::open(
+            &identity,
+            path,
+            recovered_evidence_store.clone(),
+        )?;
         state.refresh_generation()?;
         state.evidence.set(Arc::new(host)).map_err(|_| {
             AgentdError::Protocol("kernel evidence host already attached".to_string())
         })?;
-    } else if evidence_recovery_frontier.is_some() {
-        return Err(AgentdError::Invalid(
-            "kernel evidence recovery frontier requires --evidence-trust-file".to_string(),
-        ));
     }
     if let Some(path) = objective_profile_file {
         state.refresh_generation()?;

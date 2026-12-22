@@ -213,7 +213,7 @@ impl AgentdConfig {
             || self.objective_profile_file.is_none()
             || self.evidence_trust_file.is_some()
             || self.evidence_recovery_frontier_file.is_some()
-            || self.evidence_recovery_frontier_trust_file.is_some()
+                != self.evidence_recovery_frontier_trust_file.is_some()
             || self.automation_effect_host_file.is_some()
             || self.cognitive_ranker.is_some()
             || self.cognitive_retrieval_mode != CognitiveRetrievalMode::Compatibility

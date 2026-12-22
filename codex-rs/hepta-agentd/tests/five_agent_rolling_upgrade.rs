@@ -124,12 +124,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
     for (index, agent) in agents.iter().enumerate() {
         observe_fleet_phase(scenario_started, "release-install-begin");
         eprintln!("FLEET_STAGE install agent={index}");
-        let initial = release(
-            &fleet.registry,
-            &agent.agent_id,
-            &format!("initial-{index}"),
-            &v1,
-        )?;
+        let initial = release(&fleet.registry, agent, &format!("initial-{index}"), &v1)?;
         observe_fleet_phase(scenario_started, "release-install-done");
         eprintln!("FLEET_STAGE start agent={index}");
         fleet.start_release(agent, initial)?;
@@ -301,7 +296,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
 
     fleet.supervisor.upgrade(
         &agents[0].agent_id,
-        release(&fleet.registry, &agents[0].agent_id, "agent-a-v2", &v2)?,
+        release(&fleet.registry, &agents[0], "agent-a-v2", &v2)?,
         Instant::now(),
     )?;
     eprintln!(
@@ -333,12 +328,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
 
     fleet.supervisor.upgrade(
         &agents[0].agent_id,
-        release(
-            &fleet.registry,
-            &agents[0].agent_id,
-            "agent-a-failing",
-            &failing,
-        )?,
+        release(&fleet.registry, &agents[0], "agent-a-failing", &failing)?,
         Instant::now(),
     )?;
     let (_, auto_rollback_health) = wait_release(&mut fleet, &agents[0], "agent-a-v2").await?;
@@ -429,12 +419,7 @@ async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()>
     // and repeatedly hash a gigabyte debug binary once per isolated peer.
     for (index, agent) in agents.iter().enumerate() {
         eprintln!("FLEET_STAGE install agent={index}");
-        let initial = release(
-            &fleet.registry,
-            &agent.agent_id,
-            &format!("six-initial-{index}"),
-            &v1,
-        )?;
+        let initial = release(&fleet.registry, agent, &format!("six-initial-{index}"), &v1)?;
         eprintln!("FLEET_STAGE start agent={index}");
         fleet.start_release(agent, initial)?;
         let (control, health) = fleet
@@ -522,9 +507,22 @@ async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()>
         .map(|agent| agent.agent_id.clone())
         .collect();
     let target_peer_baseline = peer_snapshots(&fleet, &target_peer_ids)?;
+    // The peer turn advanced this owner's evidence image. Checkpoint it only
+    // after an explicit stop, then exercise the original live upgrade/rollback.
+    fleet.supervisor.stop(&agents[5].agent_id, Instant::now())?;
+    wait_inactive(&mut fleet, &agents[5].agent_id).await?;
+    assert_peers_healthy_and_unchanged(&fleet, target_peers, &target_peer_baseline).await?;
+    fleet.checkpoint_stopped(&agents[5])?;
+    fleet
+        .supervisor
+        .restart(&agents[5].agent_id, Instant::now())?;
+    wait_release(&mut fleet, &agents[5], "six-initial-5")
+        .await
+        .context("six-agent Agent 5 stopped checkpoint restart readiness")?;
+    assert_peers_healthy_and_unchanged(&fleet, target_peers, &target_peer_baseline).await?;
     fleet.supervisor.upgrade(
         &agents[5].agent_id,
-        release(&fleet.registry, &agents[5].agent_id, "six-agent-5-v2", &v2)?,
+        release(&fleet.registry, &agents[5], "six-agent-5-v2", &v2)?,
         Instant::now(),
     )?;
     let (_, upgraded) = wait_release(&mut fleet, &agents[5], "six-agent-5-v2")
@@ -675,13 +673,22 @@ fn assert_distinct_agent_roots_count(agents: &[AgentFixture], expected: usize) -
 
 fn release(
     registry: &FleetRegistry,
-    agent_id: &AgentId,
+    agent: &AgentFixture,
     identity: &str,
     program: &Path,
 ) -> Result<AgentRelease> {
     let release_id = ReleaseId::parse(identity)?;
-    let installed = registry.install_release(release_id.clone(), program, Vec::new())?;
-    registry.allow_release(agent_id, &release_id)?;
+    let args = agent
+        .recovery_args()
+        .into_iter()
+        .map(|argument| {
+            argument
+                .into_string()
+                .map_err(|_| anyhow::anyhow!("release recovery argument is not UTF-8"))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let installed = registry.install_release(release_id.clone(), program, args)?;
+    registry.allow_release(&agent.agent_id, &release_id)?;
     Ok(AgentRelease::try_from(installed)?)
 }
 

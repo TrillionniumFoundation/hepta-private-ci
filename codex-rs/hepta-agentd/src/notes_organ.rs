@@ -42,9 +42,25 @@ pub async fn run_notes_organ_with_previous_recovery(
 }
 
 async fn run_notes_organ_inner(
+    config: AgentdConfig,
+    root: Arc<AgentdRootAuthoritySession>,
+    previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
+) -> Result<(), AgentdError> {
+    let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
+    let result =
+        run_notes_organ_with_admitted_store(config, root, previous, evidence_owner.store()).await;
+    let closed = evidence_owner.close().await;
+    match (result, closed) {
+        (Err(error), _) => Err(error),
+        (Ok(()), closed) => closed,
+    }
+}
+
+async fn run_notes_organ_with_admitted_store(
     mut config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
+    recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
 ) -> Result<(), AgentdError> {
     let runtime_handle = tokio::runtime::Handle::current();
     if runtime_handle.runtime_flavor() != tokio::runtime::RuntimeFlavor::MultiThread
@@ -135,7 +151,13 @@ async fn run_notes_organ_inner(
     }
     state.check_notes_organ_authority()?;
     state.refresh_generation()?;
-    let authbus = crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?;
+    let authbus = crate::authbus_ingress::TextIngress::open_with_admitted_store(
+        &identity,
+        trust,
+        checkpoint,
+        recovered_evidence_store,
+    )
+    .await?;
     state.refresh_generation()?;
     state.check_notes_organ_authority()?;
     state.authbus.set(Arc::new(authbus)).map_err(|_| {

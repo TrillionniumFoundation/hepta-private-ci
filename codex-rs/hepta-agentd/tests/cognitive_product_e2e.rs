@@ -685,6 +685,7 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     product.shutdown().await?;
     fleet.supervisor.kill(&agent.agent_id)?;
     wait_inactive(&mut fleet, &agent.agent_id).await?;
+    fleet.checkpoint_stopped(&agent)?;
     let previous_generation = agent_generation(&fleet, &agent.agent_id)?;
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (restarted_control, restarted_health) =
@@ -919,6 +920,7 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
 
     fleet.supervisor.kill(&agent.agent_id)?;
     wait_inactive(&mut fleet, &agent.agent_id).await?;
+    fleet.checkpoint_stopped(&agent)?;
     let previous_generation = agent_generation(&fleet, &agent.agent_id)?;
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (restarted_control, _) = fleet.wait_new_spawn(&agent, previous_generation).await?;
