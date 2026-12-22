@@ -58,6 +58,8 @@ pub mod local_candidate;
 pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "native_candidate_completion.rs"]
+pub mod native_candidate;
 #[path = "neuron_control.rs"]
 pub mod neuron;
 pub use feature::request::NeuronFeatureJournalRecordV1;
@@ -265,6 +267,7 @@ pub struct DurableInferenceControl {
     features: feature::NeuronFeatureJournal,
     generation: generation::GenerationJournal,
     local_candidate: local_candidate::LocalCandidateJournalV1,
+    native_candidate: native_candidate::NativeCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
     // Legacy/native liabilities; the optional families retain their own reserves.
@@ -492,6 +495,7 @@ impl DurableInferenceControl {
             features,
             generation,
             local_candidate,
+            native_candidate,
             journal_bytes,
             ..
         } = replayed;
@@ -507,6 +511,7 @@ impl DurableInferenceControl {
             features,
             generation,
             local_candidate,
+            native_candidate,
             capacity,
             journal_bytes,
             reserved_headroom_bytes,
@@ -1194,3 +1199,7 @@ mod scaling_tests;
 #[cfg(test)]
 #[path = "durable_metrics_panic_tests.rs"]
 mod metrics_panic_tests;
+
+#[cfg(test)]
+#[path = "journal_reservation_merge_tests.rs"]
+mod reservation_merge_tests;

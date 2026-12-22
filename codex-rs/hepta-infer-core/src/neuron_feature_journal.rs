@@ -429,3 +429,16 @@ fn validate_dispatch(
 #[cfg(test)]
 #[path = "neuron_feature_journal_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+impl NeuronFeatureJournal {
+    pub(super) fn request_records_for_test(
+        &self,
+    ) -> &BTreeMap<String, request::NeuronFeatureJournalRecordV1> {
+        &self.requests.records
+    }
+
+    pub(super) fn pending_request_receipt_bytes_for_test(&self) -> u64 {
+        self.requests.pending_receipt_bytes()
+    }
+}

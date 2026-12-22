@@ -38,6 +38,15 @@ mod source_set;
 #[path = "cell_head_update_source_retention.rs"]
 mod source_retention;
 
+#[path = "cell_head_update_observations.rs"]
+pub(crate) mod observations;
+
+#[path = "cell_head_update_request.rs"]
+pub(crate) mod request;
+
+#[path = "cell_head_source_rows.rs"]
+pub(crate) mod source_rows;
+
 pub use action_head::CellActionHeadTrainingSpecV1;
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
@@ -45,6 +54,9 @@ pub use data::CellHeadUpdateObjectiveV1;
 pub use data::CellHeadUpdatePlanV1;
 pub use source_retention::CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1;
 pub use source_retention::CellHeadSourceRetentionGroupV1;
+pub use source_rows::CellHeadSourceRowObservationV1;
+pub use source_rows::CellHeadSourceRowsViewV1;
+pub use source_rows::DecodedCellHeadSourceRowsV1;
 pub use source_set::CELL_HEAD_ACTION_ONLY_SOURCE_SET_UPDATE_PROFILE_V1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
 
@@ -144,7 +156,7 @@ impl CellHeadUpdateLearnerV1<'_> {
         self.attempt.as_ref()
     }
 
-    fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
+    pub(crate) fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
         let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
         for parameter in &self.parameters {
             mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());

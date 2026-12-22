@@ -55,7 +55,7 @@ pub(super) struct SourceRetentionPartition {
     pub(super) source_count: usize,
 }
 
-fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecutionError> {
+pub(super) fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecutionError> {
     let before = &row.parent_features;
     let after = &row.candidate_features;
     if row.row_id.is_zero()

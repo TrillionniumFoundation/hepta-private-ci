@@ -27,6 +27,58 @@ pub struct NativeGenerationProfileV1 {
     digest: Digest32,
 }
 
+/// Explicit local completion semantics; this is not a provider dispatch grant.
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NativeGenerationCompletionModeV2 {
+    SealObservedNativeCandidate,
+}
+
+/// V2 values the most recent successful refinement, rather than a fresh Emit
+/// draw. The nested V1 contract retains its structural and numerical bounds.
+#[derive(Debug)]
+pub struct NativeGenerationProfileV2 {
+    pub(super) profile: NativeGenerationProfileV1,
+    pub(super) completion_mode: NativeGenerationCompletionModeV2,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ProfileEnvelopeV2 {
+    schema_version: u16,
+    completion_mode: NativeGenerationCompletionModeV2,
+    profile: ProfileData,
+}
+
+impl NativeGenerationProfileV2 {
+    pub fn from_json(bytes: &[u8]) -> Result<Self> {
+        if bytes.is_empty() || bytes.len() > 128 * 1024 {
+            return Err("generation profile must contain 1..131072 bytes".into());
+        }
+        let envelope: ProfileEnvelopeV2 = serde_json::from_slice(bytes)?;
+        if envelope.schema_version != 2 {
+            return Err("native candidate completion requires schema_version 2".into());
+        }
+        let mut profile =
+            NativeGenerationProfileV1::from_json(&serde_json::to_vec(&envelope.profile)?)?;
+        // Replace the prompt-visible digest as well as the completion binding.
+        // The stable request key stays unchanged, so V1/V2 or changed-profile
+        // reuse conflicts before any new provider dispatch.
+        profile.digest = Digest32::of_parts(&[
+            b"hepta.native-json-generation-profile.v2\0",
+            &serde_json::to_vec(&envelope)?,
+        ]);
+        Ok(Self {
+            profile,
+            completion_mode: envelope.completion_mode,
+        })
+    }
+
+    pub fn digest(&self) -> Digest32 {
+        self.profile.digest()
+    }
+}
+
 #[derive(Clone, Copy)]
 struct PromptStep {
     session_id: u64,

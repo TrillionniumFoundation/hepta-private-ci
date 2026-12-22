@@ -22,7 +22,7 @@ impl DurableInferenceControl {
 
     /// Compact a replaceable prefix without changing any retained identity,
     /// live incarnation or current budget obligation. Once Capture, Material
-    /// Neuron or local-candidate history begins, the complete original event suffix
+    /// Neuron, local-candidate or native-candidate history begins, the complete original event suffix
     /// is retained byte for byte, including subsequent Native events.
     ///
     /// A prefix whose checkpoint would grow cannot be reclaimed in that case.
@@ -60,6 +60,7 @@ impl DurableInferenceControl {
             self.material
                 .pending_completion_bytes()
                 .checked_add(self.local_candidate.pending_commit_bytes())
+                .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
                 .ok_or(Error::ArithmeticOverflow)?,
             self.neuron.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
@@ -188,6 +189,7 @@ impl DurableInferenceControl {
                 || !self.neuron.records.is_empty()
                 || !self.features.is_empty()
                 || !self.local_candidate.records.is_empty()
+                || !self.native_candidate.records.is_empty()
             {
                 self.poisoned = true;
                 return Err(Error::CorruptJournal(
@@ -236,6 +238,9 @@ impl DurableInferenceControl {
             && self.neuron.reservation_owners == replayed.neuron.reservation_owners
             && self.neuron.pending_completion_bytes() == replayed.neuron.pending_completion_bytes()
             && self.local_candidate == replayed.local_candidate
+            && self.native_candidate.records == replayed.native_candidate.records
+            && self.native_candidate.pending_commit_bytes()
+                == replayed.native_candidate.pending_commit_bytes()
             && self.generation.records == replayed.generation.records
             && self.generation.reserved_bytes()? == replayed.generation.reserved_bytes()?
             && self.reserved_headroom_bytes

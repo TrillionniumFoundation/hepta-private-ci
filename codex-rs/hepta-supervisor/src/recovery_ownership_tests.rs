@@ -530,3 +530,76 @@ fn public_recovery_rejects_corrupt_budget_after_containment_attempts() -> Result
     f.assert_no_spawn();
     Ok(())
 }
+
+#[test]
+fn companion_termination_failure_cannot_hide_a_generation_fenced_main_exit() -> Result<()> {
+    let mut f = Fixture::new()?;
+    f.publish_main("unversioned")?;
+    let running = f.record()?.lifecycle;
+    let matrix = f.publish_matrix(running.generation)?;
+    f.driver.matrix.lock().expect("Matrix state").fail_kill = true;
+    assert!(f.recover().is_err());
+    assert!(f.slot.runtime.is_some());
+    f.assert_matrix_retained(&matrix)?;
+
+    let newer = f.registry.compare_and_transition(
+        &f.agent, running.generation, AgentLifecycle::Draining,
+    )?;
+    f.driver.main.lock().expect("main state").exited = true;
+    assert!(f.supervisor.tick_slot(&f.agent, &mut f.slot, f.now).is_err());
+
+    // The companion fault is still reported, after the exact main exit has
+    // completed its own durable cleanup without sending another main signal.
+    assert!(f.slot.runtime.is_none());
+    assert!(read_lease(f.record()?.layout.run_root())?.is_none());
+    assert_eq!(f.record()?.lifecycle, newer);
+    assert_eq!(f.driver.main.lock().expect("main state").signals, 0);
+    assert_eq!(f.driver.main.lock().expect("main state").drops, 1);
+    f.assert_matrix_retained(&matrix)?;
+    Ok(())
+}
+
+#[test]
+fn companion_termination_failure_keeps_the_exact_main_kill_retry_owned() -> Result<()> {
+    let mut f = Fixture::new()?;
+    let main = f.publish_main("unversioned")?;
+    let running = f.record()?.lifecycle;
+    let matrix = f.publish_matrix(running.generation)?;
+    f.driver.matrix.lock().expect("Matrix state").fail_kill = true;
+    assert!(f.recover().is_err());
+    let newer = f.registry.compare_and_transition(
+        &f.agent, running.generation, AgentLifecycle::Draining,
+    )?;
+    f.driver.main.lock().expect("main state").fail_kill = true;
+
+    assert!(f.supervisor.tick_slot(&f.agent, &mut f.slot, f.now).is_err());
+    let runtime = f.slot.runtime.as_ref().expect("main owner after both failures");
+    assert!(runtime.fenced && !runtime.healthy);
+    assert!(!matches!(runtime.phase, crate::runtime::RuntimePhase::Killing));
+    assert!(matches!(f.slot.pending_control, Some(crate::control::pending::PendingControl::Kill { .. })));
+    assert_eq!(read_lease(f.record()?.layout.run_root())?, Some(main.clone()));
+    assert_eq!(f.driver.main.lock().expect("main state").signals, 1);
+    assert_eq!(f.driver.main.lock().expect("main state").drops, 0);
+    f.assert_matrix_retained(&matrix)?;
+
+    f.driver.main.lock().expect("main state").fail_kill = false;
+    assert!(f.supervisor.tick_slot(&f.agent, &mut f.slot, f.now).is_err());
+    assert!(matches!(
+        f.slot.runtime.as_ref().expect("same main owner").phase,
+        crate::runtime::RuntimePhase::Killing
+    ));
+    assert!(f.slot.pending_control.is_none());
+    assert!(f.supervisor.tick_slot(&f.agent, &mut f.slot, f.now).is_err());
+    assert_eq!(f.driver.main.lock().expect("main state").signals, 2);
+    assert_eq!(read_lease(f.record()?.layout.run_root())?, Some(main));
+    f.assert_matrix_retained(&matrix)?;
+
+    f.driver.main.lock().expect("main state").exited = true;
+    assert!(f.supervisor.tick_slot(&f.agent, &mut f.slot, f.now).is_err());
+    assert!(f.slot.runtime.is_none());
+    assert!(read_lease(f.record()?.layout.run_root())?.is_none());
+    assert_eq!(f.record()?.lifecycle, newer);
+    assert_eq!(f.driver.main.lock().expect("main state").drops, 1);
+    f.assert_matrix_retained(&matrix)?;
+    Ok(())
+}

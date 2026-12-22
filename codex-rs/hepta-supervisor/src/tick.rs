@@ -239,20 +239,37 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
         let observed_record = self.record(agent_id)?;
         let registry_generation = observed_record.lifecycle.generation;
-        if registry_generation != runtime.generation && !runtime.fenced {
-            self.kill_matrix_now(agent_id, slot)?;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
+        let needs_companion_fence = registry_generation != runtime.generation;
+        if needs_companion_fence && !runtime.fenced {
+            // Generation revocation is immediate; a failed signal cannot
+            // restore serving or discard the exact owned Kill request.
             runtime.fenced = true;
-            runtime.phase = RuntimePhase::Killing;
+            slot.pending_control = if matches!(runtime.phase, RuntimePhase::Killing) {
+                None
+            } else {
+                Some(pending::PendingControl::Kill {
+                    spawn_generation: runtime.spawn_generation,
+                })
+            };
             slot.event(
                 runtime.generation,
                 SupervisorEventKind::GenerationFenced {
                     runtime: runtime.generation,
                     registry: registry_generation,
                 },
+            );
+        }
+        // Keep independent companion containment, but never let its failure
+        // suppress polling/finalization of an already exited exact main owner.
+        let companion_fault = if needs_companion_fence {
+            self.kill_matrix_now(agent_id, slot).err()
+        } else {
+            None
+        };
+        if let Some(error) = &companion_fault {
+            slot.event(
+                runtime.generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(error.to_string())),
             );
         }
         let retrying_control = slot
@@ -280,6 +297,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         self.push_logs(slot, observation.logs);
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
             runtime.healthy = false;
+            if let Some(error) = companion_fault {
+                return Err(error);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         if let ProcessState::Exited(exit) = observation.state {
@@ -307,7 +327,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 });
             }
             slot.observed_exit = Some(exit);
-            slot.observed_exit_restart_fault = restart_fault;
+            slot.observed_exit_restart_fault = restart_fault.or(companion_fault);
             self.finalize_exit(agent_id, slot, runtime, exit, now)?;
             slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
@@ -331,6 +351,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 self.config.stop_grace,
             )? {
                 slot.events.push(event);
+            }
+            if let Some(error) = companion_fault {
+                return Err(error);
             }
             return Ok(RuntimeTickOutcome::Keep);
         }

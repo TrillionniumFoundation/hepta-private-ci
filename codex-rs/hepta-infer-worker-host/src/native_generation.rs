@@ -20,7 +20,14 @@ use super::Result;
 
 #[path = "native_generation_profile.rs"]
 mod profile;
+pub use profile::NativeGenerationCompletionModeV2;
 pub use profile::NativeGenerationProfileV1;
+pub use profile::NativeGenerationProfileV2;
+
+#[path = "native_generation_exact_candidate.rs"]
+mod exact_candidate;
+pub use exact_candidate::NativeGenerationRunOutputV2;
+pub use exact_candidate::NativeGenerationStepV2;
 
 /// Session identity is explicit. The existing request identity owns the stable
 /// step namespace, so changing a profile cannot silently dispatch a new run.

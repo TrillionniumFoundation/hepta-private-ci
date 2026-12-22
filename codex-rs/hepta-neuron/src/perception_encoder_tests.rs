@@ -2,6 +2,8 @@ use super::*;
 use crate::cell_test_support::*;
 use crate::perception_test_support::*;
 use crate::*;
+use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+use codex_hepta_infer_core::NeuronFeatureRequestV1;
 use pretty_assertions::assert_eq;
 
 #[derive(Default)]

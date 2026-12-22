@@ -18,6 +18,7 @@ pub(super) struct ReplayState {
     pub(super) features: feature::NeuronFeatureJournal,
     pub(super) generation: generation::GenerationJournal,
     pub(super) local_candidate: local_candidate::LocalCandidateJournalV1,
+    pub(super) native_candidate: native_candidate::NativeCandidateJournalV1,
     pub(super) journal_bytes: u64,
     pub(super) dependency_cut: Option<DependencyCut>,
     #[cfg(test)]
@@ -139,6 +140,7 @@ pub(super) fn read(
     let mut features = feature::NeuronFeatureJournal::default();
     let mut generation = generation::GenerationJournal::default();
     let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
+    let mut native_candidate = native_candidate::NativeCandidateJournalV1::default();
     let mut reader = BufReader::new(input);
     let mut journal_bytes = 0_u64;
     let mut line = Vec::new();
@@ -195,7 +197,8 @@ pub(super) fn read(
             && (line.starts_with(capture::JOURNAL_PREFIX)
                 || line.starts_with(material::JOURNAL_PREFIX)
                 || line.starts_with(neuron::JOURNAL_PREFIX)
-                || line.starts_with(local_candidate::JOURNAL_PREFIX))
+                || line.starts_with(local_candidate::JOURNAL_PREFIX)
+                || line.starts_with(native_candidate::JOURNAL_PREFIX))
         {
             let prefix = maintenance::checkpoint_state_image(&records, &native, &generation, &local_candidate)?;
             dependency_cut = Some(DependencyCut {
@@ -274,6 +277,9 @@ pub(super) fn read(
             } else {
                 Some((ReplayFamily::Neuron, neuron.replay(json)?))
             }
+        } else if let Some(json) = line.strip_prefix(native_candidate::JOURNAL_PREFIX) {
+            native_candidate.replay(json, &native.records)?;
+            None
         } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
             local_candidate.replay(json, &records)?;
             None
@@ -294,6 +300,7 @@ pub(super) fn read(
             || capture.records.len() > capacity
             || material.records.len() > capacity
             || local_candidate.records.len() > capacity
+            || native_candidate.records.len() > capacity
         {
             return Err(Error::CapacityExceeded);
         }
@@ -303,6 +310,7 @@ pub(super) fn read(
         if !features.is_empty()
             || !generation.records.is_empty()
             || !local_candidate.records.is_empty()
+            || !native_candidate.records.is_empty()
         {
             let committed_and_reserved = budget_io::combined_bytes(
                 journal_bytes,
@@ -313,6 +321,7 @@ pub(super) fn read(
                 material
                     .pending_completion_bytes()
                     .checked_add(local_candidate.pending_commit_bytes())
+                    .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
                     .ok_or(Error::ArithmeticOverflow)?,
                 neuron.pending_completion_bytes(),
                 generation.reserved_bytes()?,
@@ -326,6 +335,7 @@ pub(super) fn read(
         || !neuron.records.is_empty()
         || !generation.records.is_empty()
         || !local_candidate.records.is_empty()
+        || !native_candidate.records.is_empty()
     {
         let committed_and_reserved = budget_io::combined_bytes(
             journal_bytes,
@@ -336,6 +346,7 @@ pub(super) fn read(
             material
                 .pending_completion_bytes()
                 .checked_add(local_candidate.pending_commit_bytes())
+                .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
                 .ok_or(Error::ArithmeticOverflow)?,
             neuron.pending_completion_bytes(),
             generation.reserved_bytes()?,
@@ -354,6 +365,7 @@ pub(super) fn read(
         features,
         generation,
         local_candidate,
+        native_candidate,
         journal_bytes,
         dependency_cut,
         #[cfg(test)]
@@ -364,3 +376,18 @@ pub(super) fn read(
 #[cfg(test)]
 #[path = "journal_checkpoint_replay_tests.rs"]
 mod tests;
+
+/// Compatibility entry for the original map-overlap cases. Production replay
+/// checks each changed identity through this same counted membership predicate.
+#[cfg(test)]
+pub(super) fn request_ids_overlap_for_test<L, R>(
+    left: &BTreeMap<String, L>,
+    right: &BTreeMap<String, R>,
+) -> bool {
+    let mut index = ReplayConflictIndex::default();
+    if left.len() <= right.len() {
+        left.keys().any(|id| index.contains(right, id))
+    } else {
+        right.keys().any(|id| index.contains(left, id))
+    }
+}

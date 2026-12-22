@@ -43,6 +43,14 @@ pub(crate) use ownership::process_ownership_ready;
 #[path = "recovery_ownership_tests.rs"]
 mod ownership_tests;
 
+#[cfg(test)]
+#[path = "recovery_admission_tests.rs"]
+mod admission_tests;
+
+#[cfg(test)]
+#[path = "recovery_control_tests.rs"]
+mod control_tests;
+
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn restore_release_state(
         &self,
@@ -294,6 +302,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        // A retained handle remains the sole owner until its exact exit.
+        if slot.runtime.is_some() {
+            return Err(SupervisorError::AlreadyActive(agent_id.clone()));
+        }
         #[cfg(unix)]
         {
             self.retire_completed_exit_launch(agent_id)?;
@@ -385,6 +397,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     pending_launch_ack: false,
                 });
                 let mut recovered_control = None;
+                let mut recovered_lifecycle_control = None;
                 let admission = (|| -> Result<RuntimePhase, SupervisorError> {
                     process_exit_witness::ensure_bound_owner(
                         record.layout.run_root(),
@@ -421,9 +434,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                             deadline: deadline(now, self.config.health_timeout)?,
                         },
                         AgentLifecycle::Running => RuntimePhase::Running,
-                        AgentLifecycle::Draining => RuntimePhase::Draining {
-                            deadline: deadline(now, self.config.drain_timeout)?,
-                        },
+                        AgentLifecycle::Draining => {
+                            // Persisted lifecycle is not a Drain acknowledgement
+                            // from this exact adopted process.
+                            recovered_lifecycle_control =
+                                Some(crate::control::pending::PendingControl::Drain {
+                                    spawn_generation: lease.spawn_generation,
+                                    deadline: deadline(now, self.config.drain_timeout)?,
+                                });
+                            RuntimePhase::Running
+                        }
                         AgentLifecycle::Failed => {
                             runtime
                                 .process
@@ -434,11 +454,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                             }
                         }
                         AgentLifecycle::Stopped => {
-                            runtime
-                                .process
-                                .kill()
-                                .map_err(|error| driver_error(agent_id, error))?;
-                            RuntimePhase::Killing
+                            recovered_lifecycle_control =
+                                Some(crate::control::pending::PendingControl::Kill {
+                                    spawn_generation: lease.spawn_generation,
+                                });
+                            RuntimePhase::Stopping { deadline: now }
                         }
                     })
                 })();
@@ -454,8 +474,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                             spawn_generation: runtime.spawn_generation,
                         });
                         if runtime.process.kill().is_ok() {
+                            let generation = runtime.generation;
                             runtime.phase = RuntimePhase::Killing;
                             slot.pending_control = None;
+                            slot.event(generation, SupervisorEventKind::KillRequested);
                         }
                         if is_live_lifecycle(record.lifecycle.lifecycle) {
                             let generation = self.transition_without_runtime(
@@ -480,12 +502,28 @@ impl<D: ProcessDriver> Supervisor<D> {
                     SupervisorError::Invalid("admitted process owner was not retained".to_string())
                 })?;
                 runtime.phase = phase;
-                runtime.fenced = false;
+                runtime.fenced = matches!(
+                    recovered_lifecycle_control,
+                    Some(crate::control::pending::PendingControl::Kill { .. })
+                );
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::OrphanAdopted,
                 );
-                if recovered_control.is_some() {
+                if let Some(control) = recovered_lifecycle_control {
+                    // A failed Drain or Kill keeps its exact pending signal.
+                    // Only the existing ACK path may publish the next phase.
+                    control_fault = crate::control::pending::stage(agent_id, slot, control)
+                        .and_then(|()| {
+                            crate::control::pending::apply_to_slot(
+                                agent_id,
+                                slot,
+                                now,
+                                self.config.stop_grace,
+                            )
+                        })
+                        .err();
+                } else if recovered_control.is_some() {
                     // Use the actual current control path: it preserves the
                     // original deadline, fences lifecycle races and owns retries.
                     control_fault = self.stop_runtime_slot(agent_id, slot, now).err();
