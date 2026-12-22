@@ -81,7 +81,7 @@ impl Fixture {
     async fn new() -> FixtureResult<Self> {
         let temp = TempDir::new()?;
         let fleet_root = temp.path().join("fleet");
-        std::fs::create_dir(&fleet_root)?;
+        crate::cognitive_test_support::create_private_fleet_root(&fleet_root)?;
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize()?)?;
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee")?;
         let store = CognitiveStore::open(&fleet.layout().agent(&agent)).await?;
@@ -103,6 +103,9 @@ impl Fixture {
         )
         .await?;
         let directory = temp.path().join("final-use");
+        #[cfg(windows)]
+        let _private_directory = codex_utils_path::create_private_state_directory(&directory)?;
+        #[cfg(not(windows))]
         std::fs::create_dir(&directory)?;
         #[cfg(unix)]
         {

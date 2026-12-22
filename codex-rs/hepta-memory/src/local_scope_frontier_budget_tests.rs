@@ -7,7 +7,7 @@ async fn original_sql_budget_counts_utf8_bytes_and_rejects_each_complete_read_li
 -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let home = tempfile::TempDir::new()?;
     let fleet_path = home.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee")?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;

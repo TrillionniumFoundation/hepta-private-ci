@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.hcsn.inverse-force.static-review.20261221.v2",
+  "client_date": "2026-12-21",
+  "client_timezone": "America/New_York",
+  "status": "no execution blocker identified in the frozen code/protocol scope; static review only",
+  "base_primal_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+  "reviewer_execution": {
+    "model_runs": 0,
+    "training_runs": 0,
+    "owner_runs": 0,
+    "solver_runs": 0,
+    "compiler_invocations": 0,
+    "python_ast_read_and_source_identity_checks_only": true,
+    "official_test_opened": false
+  },
+  "source_files": [
+    {
+      "path": "tools/hcsn/inverse_force_20261221/PROTOCOL.json",
+      "bytes": 7828,
+      "sha256": "ab052311814c8dadefea996b0bf5af6b47ea78e908f9b49ad4371375615f4925"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_solver.py",
+      "bytes": 9279,
+      "sha256": "cb1d6ba33ebe6a10fb88ed4a991d3b4b7612faa98a4525a8d41d69d7045cae29"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/run_inverse_force.py",
+      "bytes": 18574,
+      "sha256": "3329878dac5b13c8303b8e4736520404c6b33c2511b5a6cc9ed5ff4edcc620c6"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "bytes": 6494,
+      "sha256": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_collocation.rs",
+      "bytes": 10029,
+      "sha256": "ca2a0402c0bc5b0e457e611b00ff07ee885d062a7fd971c9b2888f3f6ab0aa8b"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/baseline_reverse.rs",
+      "bytes": 10095,
+      "sha256": "386953ae833bba49b0e328e124e229950d44cff7617147bf547119c7d800df02"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/baseline_common.rs",
+      "bytes": 3672,
+      "sha256": "80e4996acae5ce971ef09aef4d5979876fdf6763b3489070def931d64ff09757"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/METHOD.md",
+      "bytes": 14771,
+      "sha256": "ae9d9d7336538c2ed175ea97c0d994dc51d48cd62c003ced2c62a3908f105fb2"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/README.md",
+      "bytes": 5528,
+      "sha256": "2330d264c4d9f7f05cd2e3b82f63a18cc240796f9411cb1bd8190177ff0b97f6"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/PROTOCOL_HISTORY.md",
+      "bytes": 2800,
+      "sha256": "9e13ec90fcb8544b6530775f3bef26ae654a086802ba6ccdc73644b9c07a5675"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/PROTOCOL.json",
+      "bytes": 6945,
+      "sha256": "1aa96eee34bf1a2987b5968b27a3c0a59ac892d6cab0dbcdcff9792056de7563"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/force_solver.py",
+      "bytes": 7202,
+      "sha256": "7b78f472731640b084ce98f858b374afd0b9af6231c0b686dd3762f14176afc6"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/SNAPSHOT.json",
+      "bytes": 335,
+      "sha256": "96a6d1ac335f808f229341e6fcc666db3fd2598554266a1a261c6727ae111294"
+    }
+  ],
+  "dependency_identities": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "bytes": 5014,
+      "sha256": "701577d4b2c9bed77c6112132d1ddfbe99dfe38ed78d47bf601230af495671d8"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+      "bytes": 12608,
+      "sha256": "618abd3048da6e51add46d6fb889d51caaaae2888c958224e1159ef65ca0b88b"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+      "bytes": 9699,
+      "sha256": "e8b7be38c839fd025127cd6f1d5a07c8c7ce4ae35d154fde7bc33984b090f93f"
+    }
+  ],
+  "dependency_review_scope": "Dependencies were already present and separately qualified/reviewed; this review examines their invocation and support contract, not a new full audit or rerun of every dependency.",
+  "rust_formatting": "Root ran just fmt; Rust identities here are the resulting bytes. Formatting is not counted as model execution or qualification.",
+  "protocol_revision": {
+    "from": "v1",
+    "to": "v2",
+    "reason": "analytic rank-one counterexample to margin-target CE descent",
+    "outcome_used_to_choose_revision": false,
+    "unexecuted_v1_protocol_and_target_source_preserved": true,
+    "v1_snapshot_hashes_independently_checked": true,
+    "baseline_and_inverse_unexecuted_at_amendment": "as recorded by protocol history and task-owner messages; no experiment outputs were used in this review",
+    "changed_algorithm": "output target r=e_y-softmax(logits), plus corresponding fixed-head diagnostics; other registered choices unchanged"
+  },
+  "checks": [
+    {
+      "id": "fixed_inputs_and_panel",
+      "static_status": "consistent",
+      "finding": "Pinned raw, original fit5999, frozen development1495; 256 fit indices (37*p+17)%1000; no official-test path."
+    },
+    {
+      "id": "mutable32_frozen134",
+      "static_status": "consistent",
+      "finding": "Half-open raw slices 24:28, 36:44, 48:68; positive gains use inverse softplus; per-patch and final bitwise frozen-coordinate checks."
+    },
+    {
+      "id": "v2_output_target",
+      "static_status": "consistent",
+      "finding": "Stable softmax e_y-p; W shape 8x10; (WW^T+I) solve; uniform infinity cap; registered scales only; analytic output derivative but no body BP/JVP/VJP."
+    },
+    {
+      "id": "finite_head_ce_bound",
+      "static_status": "consistent",
+      "finding": "Covariance <= I/2; exact-arithmetic finite-step descent bound; signed +alpha*e^T*d computed against uncentered CE error; floating diagnostics are not interval certificates."
+    },
+    {
+      "id": "forced_trajectory",
+      "static_status": "consistent",
+      "finding": "Same 80 post-step head observations; phi mean1/final0, psi mean0/final1; zero initial perturbation."
+    },
+    {
+      "id": "current_forced_law",
+      "static_status": "consistent",
+      "finding": "Inverse sigmoid strict feasibility without clipping; current forced pre-step phase rows; original law_step; independent lower path checked."
+    },
+    {
+      "id": "standardized_regression",
+      "static_status": "consistent",
+      "finding": "Positive RMS scaling beta=s*c; fixed raw anchor; mean-square normalization and lambda_drive=1 in standardized coordinates."
+    },
+    {
+      "id": "gain_kkt",
+      "static_status": "consistent",
+      "finding": "Four active sets; primal gain bounds, free stationarity and nonnegative active gradient; minimum same quadratic objective."
+    },
+    {
+      "id": "fit_only_selection",
+      "static_status": "consistent",
+      "finding": "Fresh free fit rollout for each feasible fit; CE decrease >1e-10 and correct nondecrease; fixed scales, fixed tie order, maximum three rounds."
+    },
+    {
+      "id": "final_dev_once_per_route",
+      "static_status": "consistent",
+      "finding": "One final development evaluation in inverse owner and one in independent reverse reference; no development candidate selection."
+    },
+    {
+      "id": "failure_receipts",
+      "static_status": "consistent",
+      "finding": "Started receipt before launch; raw output/return code/wall before JSON parsing; finally records; numeric regression failures rejected with time; unexpected failures retain incomplete candidate and unknown worker counts."
+    },
+    {
+      "id": "timing_scope",
+      "static_status": "consistent",
+      "finding": "RESULTS stops before its write; later TIMING includes result write and declares exclusions; complete external process and compile/transfer/orchestration costs remain separate."
+    },
+    {
+      "id": "same_support_reverse_reference",
+      "static_status": "consistent",
+      "finding": "Same 32 raw coordinates, frozen134, 24x32 SGD at .01; reusable full VJP does extra frozen/input work; parameter metrics and query budgets differ."
+    }
+  ],
+  "closed_review_findings": [
+    {
+      "id": "worker-parse-failure-missing-ledger",
+      "status": "closed by code inspection",
+      "resolution": "Started and returned-unparsed receipts precede parsing; failures preserve JSON/JSONL and unknown counters."
+    },
+    {
+      "id": "solver-numerical-failure-missing-candidate",
+      "status": "closed by code inspection",
+      "resolution": "ValueError/LinAlgError/ArithmeticError produce rejected regression records with solver time; unexpected errors produce incomplete experiment and candidate receipts."
+    },
+    {
+      "id": "owner-time-ended-before-summary-write",
+      "status": "closed by explicit accounting",
+      "resolution": "Post-RESULTS TIMING records its included work and exclusions; full outer process wall remains required."
+    }
+  ],
+  "baseline_expected_budget_not_measurement": {
+    "mutable_parameters": 32,
+    "frozen_parameters": 134,
+    "steps": 24,
+    "batch_size": 32,
+    "retained_forward_examples": 768,
+    "vjp_calls": 768,
+    "omitted_evaluation_forward_examples": 2007
+  },
+  "gates": {
+    "static_protocol_consistency": true,
+    "runtime_correctness_measured_by_this_review": null,
+    "candidate_fit_quality_measured_by_this_review": null,
+    "development_quality_measured_by_this_review": null,
+    "equal_quality_speed_advantage_established": false,
+    "production_activation_authorized_by_this_review": false
+  },
+  "limitations": [
+    "No dynamic failure injection, model execution or compiler validation by this reviewer.",
+    "Known output CE derivative means the complete algorithm is not derivative-free.",
+    "Fixed-head feature descent does not certify the fitted autonomous body.",
+    "Standardized effective-coordinate regression and raw-coordinate SGD have different geometry and work budgets.",
+    "Development1495 was previously exposed and is not an independent test.",
+    "Unknown externally running or terminated jobs require their own executor receipts.",
+    "No from-scratch, multimodal foundation-model or universal BP-replacement claim follows."
+  ],
+  "review_document": {
+    "path": "research/hcsn_audit_20261221/INVERSE_FORCE_STATIC_REVIEW.md",
+    "bytes": 7797,
+    "sha256": "b19532b8d22037daaab6b1ef0229dc37486dc0a54d8f8f48492025a6fb453000"
+  }
+}

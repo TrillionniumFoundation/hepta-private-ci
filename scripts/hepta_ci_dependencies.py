@@ -49,6 +49,12 @@ SHARED = {
     "MODULE.bazel.lock",
 }
 
+# Source-owned non-Rust inputs to the preserved NDU native qualification lane.
+# These are reviewed package bindings, not filename-derived ownership guesses.
+NATIVE_CONTRACT_OWNERS = {
+    "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json": {"codex-hepta-ndu"},
+}
+
 
 def git(root: Path, *args: str) -> bytes:
     return subprocess.run(
@@ -586,6 +592,11 @@ def select_packages(paths: Iterable[str], before: Graph, after: Graph) -> dict:
             continue
         consumers = input_owners.get(path, set())
         changed.update(consumers)
+        for package in NATIVE_CONTRACT_OWNERS.get(path, ()):
+            if package not in after.targets:
+                reasons.add(f"native contract owner missing: {path} -> {package}")
+            else:
+                changed.add(package)
         if presentation_input(path):
             continue
         owned = bool(consumers)

@@ -174,6 +174,9 @@ impl DecisionCellOwnerV1 {
         if request.policy_digest != self.profile.policy_digest {
             return Err(DecisionCellOwnerErrorV1::PolicyBinding);
         }
+        if self.state.history.len() >= DECISION_CHECKPOINT_MAX_HISTORY_V1 {
+            return Err(DecisionCellOwnerErrorV1::InvalidCheckpoint);
+        }
         let intuition = decide_calibrated_v3(request.clone(), &self.profile)?;
         let successor = Digest32::of_parts(&[
             DECISION_CELL_OWNER_SCHEMA_V1.as_bytes(),
@@ -585,131 +588,5 @@ impl From<codex_hepta_types::CellRoleContractErrorV1> for DecisionCellOwnerError
 mod checkpoint_tests;
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use codex_hepta_intuition::CanonicalRiskRuleV1;
-    use codex_hepta_intuition::LearnedScorerContractV1;
-    use codex_hepta_types::AuthorityPosture;
-    use codex_hepta_types::CellCapabilityProfileV1;
-    use codex_hepta_types::CellPersistenceClassV1;
-    use codex_hepta_types::CellUpdateModeV1;
-    use codex_hepta_types::Generation;
-    use codex_hepta_types::ProbabilityQ32;
-
-    fn id(value: &str) -> StableId {
-        StableId::new(value).expect("id")
-    }
-
-    fn digest(value: u8) -> Digest32 {
-        Digest32::of_bytes(&[value])
-    }
-
-    pub(super) fn profile() -> CanonicalPolicyProfileV1 {
-        CanonicalPolicyProfileV1 {
-            profile_id: id("profile.decision"),
-            policy_digest: digest(/*value*/ 1),
-            objective_class_digest: digest(/*value*/ 2),
-            generation: 1,
-            valid_from_sequence: 1,
-            expires_after_sequence: 100,
-            minimum_confidence: ProbabilityQ32::from_raw(/*raw*/ 1).expect("probability"),
-            maximum_ece_ppm: 10_000,
-            maximum_ood_false_acceptance_ppm: 10_000,
-            maximum_in_domain_score: ProbabilityQ32::from_raw(/*raw*/ 1).expect("probability"),
-            risk_rule: CanonicalRiskRuleV1::HighOnlySlowPath,
-            scorer: LearnedScorerContractV1 {
-                model_digest: digest(/*value*/ 3),
-                feature_schema_digest: digest(/*value*/ 4),
-                output_schema_digest: digest(/*value*/ 5),
-                score_semantics_digest: digest(/*value*/ 6),
-                scorer_contract_digest: digest(/*value*/ 7),
-            },
-            calibration_dataset_digest: digest(/*value*/ 8),
-            ood_dataset_digest: digest(/*value*/ 9),
-            calibration_artifact_digest: digest(/*value*/ 10),
-            ood_artifact_digest: digest(/*value*/ 11),
-        }
-    }
-
-    pub(super) fn definition(parameter_bundle_digest: Digest32) -> CellDefinitionV2 {
-        let role = CellRoleV1::Decision;
-        let state = digest(/*value*/ 13);
-        CellDefinitionV2 {
-            cell_id: id("cell.decision.owner"),
-            generation: Generation::new(/*value*/ 1).expect("generation"),
-            scope_digest: digest(/*value*/ 14),
-            lineage_digest: digest(/*value*/ 15),
-            role,
-            capability_profile: CellCapabilityProfileV1 {
-                role,
-                observation_schema_digest: digest(/*value*/ 16),
-                output_schema_digest: digest(/*value*/ 17),
-                state_schema_digest: state,
-                input_port_digest: digest(/*value*/ 18),
-                output_port_digest: digest(/*value*/ 19),
-                termination_port_digest: digest(/*value*/ 20),
-                owner_module: id("hepta-intuition::decide_calibrated_v3"),
-                persistence_class: CellPersistenceClassV1::Durable,
-                update_mode: CellUpdateModeV1::InferenceOnly,
-                fallback_role: None,
-                objective_digest: digest(/*value*/ 21),
-                resource_budget_digest: digest(/*value*/ 22),
-                evaluation_profile_digest: digest(/*value*/ 23),
-                authority: AuthorityPosture::DENY_ALL,
-            },
-            parameter_bundle_digest,
-            state_schema_digest: state,
-            port_abi_digest: digest(/*value*/ 24),
-            owner_module: id("hepta-intuition::decide_calibrated_v3"),
-            objective_digest: digest(/*value*/ 21),
-            fallback_role: None,
-            evidence_owner: id("hepta.learning.eval"),
-            authority: AuthorityPosture::DENY_ALL,
-        }
-    }
-
-    #[test]
-    fn checkpoint_round_trip_binds_definition_profile_and_artifact() {
-        let profile = profile();
-        let artifact = digest(/*value*/ 25);
-        let mut owner = DecisionCellOwnerV1::load_committed(
-            definition(artifact),
-            profile.clone(),
-            artifact,
-            digest(/*value*/ 26),
-        )
-        .expect("owner");
-        owner.state.sequence = 4;
-        owner.state.current_state_digest = digest(/*value*/ 27);
-        owner.state.history.push(digest(/*value*/ 27));
-        let path = std::env::temp_dir().join(format!(
-            "hepta-decision-checkpoint-{}-{}.bin",
-            std::process::id(),
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .expect("clock")
-                .as_nanos()
-        ));
-        let checksum = owner.save_checkpoint(&path).expect("save");
-        let mut restored = DecisionCellOwnerV1::load_committed(
-            definition(artifact),
-            profile,
-            artifact,
-            digest(/*value*/ 99),
-        )
-        .expect("restored owner");
-        assert_eq!(
-            restored.restore_checkpoint(&path).expect("restore"),
-            checksum
-        );
-        assert_eq!(restored.state().current_state_digest, digest(/*value*/ 27));
-        let mut bytes = std::fs::read(&path).expect("read");
-        *bytes.last_mut().expect("bytes") ^= 0x20;
-        std::fs::write(&path, bytes).expect("tamper");
-        assert_eq!(
-            restored.restore_checkpoint(&path),
-            Err(DecisionCellOwnerErrorV1::InvalidCheckpoint)
-        );
-        let _ = std::fs::remove_file(path);
-    }
-}
+#[path = "decision_owner_tests.rs"]
+mod tests;

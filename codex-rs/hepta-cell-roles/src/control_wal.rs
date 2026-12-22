@@ -383,6 +383,19 @@ impl ScopedControlWalOwnerV1 {
         cell_id: StableId,
         scope_digest: Digest32,
     ) -> Result<Self, ControlOwnerErrorV1> {
+        Self::open_with_directory_sync(directory, cell_id, scope_digest, |path| {
+            File::open(path).and_then(|directory| directory.sync_all())
+        })
+    }
+
+    fn open_with_directory_sync(
+        directory: impl AsRef<Path>,
+        cell_id: StableId,
+        scope_digest: Digest32,
+        sync_directory: impl Fn(&Path) -> std::io::Result<()>,
+    ) -> Result<Self, ControlOwnerErrorV1> {
+        #[cfg(not(unix))]
+        let _ = &sync_directory;
         if cell_id.as_str().is_empty() || scope_digest.is_zero() {
             return Err(ControlOwnerErrorV1::InvalidDurableSnapshot);
         }
@@ -480,10 +493,17 @@ impl ScopedControlWalOwnerV1 {
                 .write_all(&header)
                 .and_then(|()| writer.sync_all())
                 .map_err(|_| ControlOwnerErrorV1::DurableIo)?;
-            #[cfg(unix)]
-            File::open(directory)
-                .and_then(|parent| parent.sync_all())
-                .map_err(|_| ControlOwnerErrorV1::DurableIo)?;
+        }
+        #[cfg(unix)]
+        {
+            // An existing header may remain after failed initialization. Repeat
+            // the directory barrier, including parents naming newly created
+            // directories; their existence alone does not prove durability.
+            let canonical =
+                fs::canonicalize(directory).map_err(|_| ControlOwnerErrorV1::DurableIo)?;
+            for parent in canonical.ancestors() {
+                sync_directory(parent).map_err(|_| ControlOwnerErrorV1::DurableIo)?;
+            }
         }
         // Read via the locked writer handle. Windows enforces file locks against
         // a separate fs::read handle, even when this process owns the lock.
@@ -571,7 +591,7 @@ impl ScopedControlWalOwnerV1 {
         &mut self,
         event: ControlWalEventV1,
     ) -> Result<ControlWalOutputV1, ControlOwnerErrorV1> {
-        if self.poisoned || self.sequence >= MAX_WAL_EVENTS {
+        if self.poisoned {
             return Err(ControlOwnerErrorV1::InvalidDurableSnapshot);
         }
         self.verify_live_writer_path()?;
@@ -589,6 +609,9 @@ impl ScopedControlWalOwnerV1 {
             return Ok(output);
         }
         let candidate = (|| {
+            if self.sequence >= MAX_WAL_EVENTS {
+                return Err(ControlOwnerErrorV1::InvalidDurableSnapshot);
+            }
             let next_sequence = self.sequence + 1;
             let (frame, head) =
                 wal_frame(next_sequence, self.head, output.digest()?, &event.encode()?)?;
@@ -719,285 +742,8 @@ impl ControlRoleOwnerV1 for ScopedControlWalOwnerV1 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn id(name: &str) -> StableId {
-        StableId::new(name).expect("id")
-    }
-
-    fn digest(name: &str) -> Digest32 {
-        Digest32::of_bytes(name.as_bytes())
-    }
-
-    fn root() -> PathBuf {
-        root_at(
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .expect("clock")
-                .as_nanos(),
-        )
-    }
-
-    fn root_at(tick: u128) -> PathBuf {
-        super::control_test_directory_at("hepta-control-scope-wal", tick)
-    }
-
-    #[test]
-    fn scope_wal_same_clock_fixtures_have_independent_writers() {
-        // Coarse platform clocks may return the same tick to concurrent tests.
-        // Both fixtures must own independent lanes, even with identical IDs.
-        let first_directory = root_at(/*tick*/ 0);
-        let second_directory = root_at(/*tick*/ 0);
-        let scope = digest("same-clock-scope");
-        let mut first = ScopedControlWalOwnerV1::open(&first_directory, id("cell-one"), scope)
-            .expect("first fixture writer");
-        let mut second = ScopedControlWalOwnerV1::open(&second_directory, id("cell-one"), scope)
-            .expect("independent same-clock fixture writer");
-        assert_ne!(first.path(), second.path());
-        first.set_now_ms(/*now*/ 10).expect("first clock");
-        second.set_now_ms(/*now*/ 20).expect("second clock");
-        drop(first);
-        drop(second);
-        let first = ScopedControlWalOwnerV1::open(&first_directory, id("cell-one"), scope)
-            .expect("reopen first fixture");
-        let second = ScopedControlWalOwnerV1::open(&second_directory, id("cell-one"), scope)
-            .expect("reopen second fixture");
-        assert_eq!(first.inner.now_ms, 10);
-        assert_eq!(second.inner.now_ms, 20);
-        drop(first);
-        drop(second);
-        fs::remove_dir_all(first_directory).expect("cleanup first fixture");
-        fs::remove_dir_all(second_directory).expect("cleanup second fixture");
-    }
-
-    fn intent(scope: Digest32) -> ControlDispatchIntentV1 {
-        ControlDispatchIntentV1 {
-            dispatch_id: id("dispatch-one"),
-            cell_id: id("cell-one"),
-            generation: Generation::new(/*value*/ 3).expect("generation"),
-            scope_digest: scope,
-            operation: ControlOperationKindV1::Router,
-            request_digest: digest("request"),
-            route_fence_digest: digest("fence"),
-            idempotency_key_digest: digest("idempotency"),
-            payload_digest: digest("payload"),
-            precondition_digest: digest("precondition"),
-            effect_class_digest: digest("effect-class"),
-            deadline_ms: 500,
-            expiry_ms: 700,
-            authority: AuthorityPosture::DENY_ALL,
-        }
-    }
-
-    #[test]
-    fn scope_wal_reopens_exact_committed_terminal_and_rejects_second_writer() {
-        let directory = root();
-        let scope = digest("scope-one");
-        let receipt;
-        let path;
-        {
-            let mut owner =
-                ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("open");
-            path = owner.path().to_path_buf();
-            assert!(matches!(
-                ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope),
-                Err(ControlOwnerErrorV1::WriterUnavailable)
-            ));
-            owner
-                .activate_generation(Generation::new(/*value*/ 3).unwrap(), digest("fence"))
-                .unwrap();
-            owner.set_now_ms(/*now*/ 1).unwrap();
-            let prepared = owner.prepare(intent(scope)).unwrap();
-            owner.forward(&prepared.dispatch_id).unwrap();
-            receipt = owner
-                .record_terminal(&prepared.dispatch_id, digest("terminal"))
-                .unwrap();
-            assert_eq!(owner.committed_events(), 5);
-        }
-        let mut restored =
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("reopen");
-        assert_eq!(
-            restored.dispatch_receipt(&receipt.dispatch_id),
-            Some(&receipt)
-        );
-        assert_eq!(
-            restored
-                .record_terminal(&receipt.dispatch_id, digest("terminal"))
-                .unwrap(),
-            receipt
-        );
-        assert_eq!(restored.committed_events(), 5);
-        assert_eq!(
-            restored
-                .reconcile_restart(&receipt.dispatch_id)
-                .unwrap()
-                .status,
-            ControlDispatchStatusV1::Reconciled
-        );
-        drop(restored);
-        let mut bytes = fs::read(&path).unwrap();
-        let tamper_at = bytes.len() / 2;
-        bytes[tamper_at] ^= 1;
-        fs::write(&path, bytes).unwrap();
-        assert!(matches!(
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        fs::remove_dir_all(directory).unwrap();
-    }
-
-    #[cfg(unix)]
-    #[test]
-    fn scope_wal_refuses_to_write_after_live_path_replacement() {
-        let directory = root();
-        let scope = digest("scope-live-path");
-        let mut owner =
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("open");
-        owner
-            .activate_generation(Generation::new(/*value*/ 3).unwrap(), digest("fence"))
-            .unwrap();
-        let previous_head = owner.head();
-        let previous_count = owner.committed_events();
-        let path = owner.path().to_path_buf();
-        let orphaned = path.with_extension("orphaned");
-        fs::rename(&path, &orphaned).expect("rename locked inode");
-        fs::copy(&orphaned, &path).expect("replace with original WAL bytes");
-
-        // flock remains held on the orphaned inode, but cannot authorize
-        // a second writer's replacement pathname.
-        assert!(matches!(
-            owner.set_now_ms(/*now*/ 1),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        assert_eq!(owner.head(), previous_head);
-        assert_eq!(owner.committed_events(), previous_count);
-        assert!(matches!(
-            owner.set_now_ms(/*now*/ 2),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        drop(owner);
-        fs::remove_dir_all(directory).expect("cleanup");
-    }
-
-    #[cfg(unix)]
-    #[test]
-    fn scope_wal_refuses_out_of_band_tail_growth_while_writer_is_live() {
-        let directory = root();
-        let scope = digest("scope-external-append");
-        let mut owner =
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("open");
-        let before = owner.committed_events();
-        let mut other = fs::OpenOptions::new()
-            .append(true)
-            .open(owner.path())
-            .expect("rogue append handle");
-        other.write_all(b"unexpected").expect("append");
-        other.sync_all().expect("sync");
-        assert!(matches!(
-            owner.set_now_ms(/*now*/ 10),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        assert_eq!(owner.committed_events(), before);
-        drop(other);
-        drop(owner);
-        assert!(matches!(
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        fs::remove_dir_all(directory).expect("cleanup");
-    }
-
-    #[test]
-    fn scope_wal_failed_mutations_restore_only_the_local_delta() {
-        let directory = root();
-        let scope = digest("scope-one");
-        let mut owner =
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("open");
-        owner
-            .activate_generation(
-                Generation::new(/*value*/ 3).expect("generation"),
-                digest("fence"),
-            )
-            .expect("activate");
-        owner.set_now_ms(/*now*/ 10).expect("clock");
-        let old = owner.inner.clone();
-        let head = owner.head();
-        let sequence = owner.committed_events();
-
-        let mut expired = intent(scope);
-        expired.deadline_ms = 9;
-        expired.expiry_ms = 10;
-        assert!(matches!(
-            owner.prepare(expired),
-            Err(ControlOwnerErrorV1::Expired)
-        ));
-        assert!(matches!(
-            owner.forward(&id("not-present")),
-            Err(ControlOwnerErrorV1::MissingDispatch)
-        ));
-        assert_eq!(owner.inner, old);
-        assert_eq!(owner.head(), head);
-        assert_eq!(owner.committed_events(), sequence);
-
-        let receipt = owner.prepare(intent(scope)).expect("prepare");
-        let prepared_sequence = owner.committed_events();
-        assert_eq!(owner.prepare(intent(scope)).expect("idempotent"), receipt);
-        assert_eq!(owner.committed_events(), prepared_sequence);
-        assert_eq!(
-            owner
-                .forward(&receipt.dispatch_id)
-                .expect("forward")
-                .sequence,
-            1
-        );
-        drop(owner);
-
-        let recovered =
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), scope).expect("replay");
-        assert_eq!(recovered.committed_events(), prepared_sequence + 1);
-        assert_eq!(
-            recovered
-                .dispatch_receipt(&receipt.dispatch_id)
-                .expect("forwarded")
-                .status,
-            ControlDispatchStatusV1::Forwarded
-        );
-        drop(recovered);
-        fs::remove_dir_all(directory).expect("remove");
-    }
-
-    #[test]
-    fn scope_wal_isolates_lanes_and_rejects_truncated_tail() {
-        let directory = root();
-        let first = digest("scope-one");
-        let second = digest("scope-two");
-        let mut lane_a = ScopedControlWalOwnerV1::open(&directory, id("cell-one"), first).unwrap();
-        let mut lane_b = ScopedControlWalOwnerV1::open(&directory, id("cell-one"), second).unwrap();
-        lane_a
-            .activate_generation(Generation::new(/*value*/ 3).unwrap(), digest("fence"))
-            .unwrap();
-        lane_b
-            .activate_generation(Generation::new(/*value*/ 3).unwrap(), digest("fence"))
-            .unwrap();
-        assert!(matches!(
-            lane_a.prepare(intent(second)),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        assert_eq!(lane_b.prepare(intent(second)).unwrap().sequence, 1);
-        let wal = lane_b.path().to_path_buf();
-        drop(lane_a);
-        drop(lane_b);
-        let mut append = fs::OpenOptions::new().append(true).open(&wal).unwrap();
-        append.write_all(b"torn").unwrap();
-        append.sync_all().unwrap();
-        assert!(matches!(
-            ScopedControlWalOwnerV1::open(&directory, id("cell-one"), second),
-            Err(ControlOwnerErrorV1::InvalidDurableSnapshot)
-        ));
-        fs::remove_dir_all(directory).unwrap();
-    }
-}
+#[path = "control_wal_tests.rs"]
+mod tests;
 
 #[cfg(test)]
 #[path = "control_wal_read_tests.rs"]

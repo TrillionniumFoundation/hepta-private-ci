@@ -96,6 +96,8 @@ WINDOWS_WAL_INPUTS = frozenset(
 
 
 CANONICAL_DOC_GROUPS = {
+    # P5 benchmark metrics are an input to the exact NDU qualification contract.
+    "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json": {"objective", "learning"},
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
     "docs/data/DATA_AUTHORITY.json": set(GROUPS),

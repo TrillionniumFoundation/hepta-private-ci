@@ -45,6 +45,7 @@ pub struct ControlBackendSubmissionReceiptV1 {
     pub intent_digest: Digest32,
     pub route_fence_digest: Digest32,
     pub backend_receipt_digest: Digest32,
+    /// Attempt metadata; it does not change the durable acceptance identity.
     pub already_submitted: bool,
 }
 
@@ -95,7 +96,8 @@ impl ControlBackendSubmissionReceiptV1 {
                 self.intent_digest.as_array(),
                 self.route_fence_digest.as_array(),
                 self.backend_receipt_digest.as_array(),
-                &[u8::from(self.already_submitted)],
+                // Preserve the original V1 first-acceptance encoding on retries.
+                &[0],
             ],
         )
     }

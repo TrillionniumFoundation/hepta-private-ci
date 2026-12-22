@@ -4,6 +4,7 @@ use crate::ControlRoleOwnerV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 
 fn digest(label: &str) -> Digest32 {
     Digest32::of_bytes(label.as_bytes())
@@ -220,4 +221,81 @@ fn backend_receipt_mismatch_cannot_close_forwarded_record() {
         ControlDispatchStatusV1::Forwarded
     );
     let _ = std::fs::remove_file(path);
+}
+
+#[test]
+fn backend_retry_recovers_the_original_terminal_after_a_lost_acknowledgement() {
+    for terminal_already_committed in [false, true] {
+        let path = owner_path(if terminal_already_committed {
+            "lost-terminal-ack"
+        } else {
+            "lost-submission-ack"
+        });
+        let (mut owner, intent) = setup(
+            &path,
+            ControlOperationKindV1::Router,
+            "dispatch.backend.lost-ack",
+        );
+        let mut backend = AcceptingBackend { calls: 0 };
+        let first = owner
+            .submit_to_backend(&intent.dispatch_id, &mut backend)
+            .expect("first submission");
+        let ControlBackendDispatchOutcomeV1::Submitted(submission) = first.outcome else {
+            panic!("backend must accept the dispatch");
+        };
+        assert!(!submission.already_submitted);
+        let terminal = ControlBackendTerminalReceiptV1 {
+            dispatch_id: intent.dispatch_id.clone(),
+            cell_id: intent.cell_id.clone(),
+            generation: intent.generation,
+            operation: intent.operation,
+            intent_digest: intent.content_digest().expect("intent digest"),
+            route_fence_digest: intent.route_fence_digest,
+            submission_receipt_digest: submission.content_digest(),
+            terminal_receipt_digest: digest("cached-terminal"),
+        };
+        let committed = terminal_already_committed.then(|| {
+            owner
+                .record_backend_terminal(&intent.dispatch_id, &submission, &terminal)
+                .expect("terminal before acknowledgement was lost")
+        });
+        drop(owner);
+
+        let mut reopened = DurableControlRoleOwnerV1::open(&path).expect("restart");
+        let retry = reopened
+            .submit_to_backend(&intent.dispatch_id, &mut backend)
+            .expect("retry submission");
+        let ControlBackendDispatchOutcomeV1::Submitted(retried_submission) = retry.outcome else {
+            panic!("backend must remember the durable acceptance");
+        };
+        assert!(retried_submission.already_submitted);
+        let recovered = reopened
+            .record_backend_terminal(&intent.dispatch_id, &retried_submission, &terminal)
+            .expect("cached original terminal remains admissible");
+        if let Some(committed) = committed {
+            assert_eq!(recovered, committed);
+        }
+        assert_eq!(recovered.status, ControlDispatchStatusV1::Terminal);
+        assert_eq!(
+            reopened
+                .record_backend_terminal(&intent.dispatch_id, &retried_submission, &terminal)
+                .expect("terminal retry"),
+            recovered
+        );
+        let mut wrong_backend = retried_submission;
+        wrong_backend.backend_receipt_digest = digest("another-backend-acceptance");
+        assert_eq!(
+            reopened.record_backend_terminal(&intent.dispatch_id, &wrong_backend, &terminal),
+            Err(ControlOwnerErrorV1::BackendReceiptMismatch)
+        );
+        drop(reopened);
+        let restored = DurableControlRoleOwnerV1::open(&path).expect("reopen recovered terminal");
+        assert_eq!(
+            restored.dispatch_receipt(&intent.dispatch_id),
+            Some(&recovered)
+        );
+        drop(restored);
+        std::fs::remove_file(&path).expect("remove snapshot");
+        std::fs::remove_file(path.with_extension("control.writer.lock")).expect("remove lock");
+    }
 }

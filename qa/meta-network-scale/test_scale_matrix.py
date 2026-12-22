@@ -100,7 +100,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -162,7 +163,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -238,7 +240,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -479,6 +482,279 @@ class ScaleMatrixTests(unittest.TestCase):
         for stream in (io.BytesIO(text.encode("utf-8")), io.StringIO(text)):
             with self.subTest(stream=type(stream).__name__):
                 self.assertEqual(scale_matrix.load_strict_json(stream), record)
+
+
+    def test_p5_exact_source_workflow_covers_input_metric_and_ndu_contracts(self):
+        # A change to an imported benchmark spec or the P3 selector must not
+        # leave the P5 evidence contract silently untested at the new source SHA.
+        workflow = (
+            pathlib.Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "hepta-p5-scale-evidence-exact.yml"
+        ).read_text(encoding="utf-8")
+        pull_request_paths = workflow.partition("  workflow_dispatch:")[0]
+        expected = (
+            "qa/meta-network-scale/**",
+            "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json",
+            "codex-rs/hepta-ndu/src/output_portfolio.rs",
+            "codex-rs/hepta-ndu/src/output_portfolio_tests.rs",
+            "codex-rs/hepta-ndu/src/output_portfolio_types.rs",
+            ".github/workflows/hepta-p5-scale-evidence-exact.yml",
+            ".github/workflows/hepta-ndu-portfolio-exact.yml",
+            "scripts/test_hepta_ndu_portfolio_ci.py",
+            ".github/workflows/blocking-ci.yml",
+            "scripts/hepta_ci_scope.py",
+            "scripts/hepta_ci_dependencies.py",
+        )
+        for path in expected:
+            with self.subTest(path=path):
+                self.assertIn(f'      - "{path}"', pull_request_paths)
+
+    def test_one_result_rejects_reused_receipt_for_different_claims(self):
+        record = self.make_record(64, "shared_encoder")
+        record["evidence_receipts"]["rollback"] = record["evidence_receipts"][
+            "future_window"
+        ]
+        self.assertIn(
+            "evidence_receipts.rollback reuses the future_window claim receipt",
+            scale_matrix.validate_result(record),
+        )
+
+    def test_matrix_rejects_cross_row_cross_claim_receipt_replay(self):
+        matrix = self.matrix()
+        self.assertEqual(scale_matrix.validate_matrix(matrix), [])
+        matrix["results"][1]["evidence_receipts"]["rollback"] = matrix["results"][0][
+            "evidence_receipts"
+        ]["future_window"]
+        self.assertIn(
+            "results[1].evidence_receipts.rollback reused for a different evidence claim",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_metrics_receipt_must_not_reuse_an_evidence_claim(self):
+        record = self.make_record(64, "shared_encoder")
+        record["metrics_receipt"] = record["evidence_receipts"]["future_window"]
+        self.assertIn(
+            "metrics_receipt cannot reuse an evidence claim receipt",
+            scale_matrix.validate_result(record),
+        )
+
+    def test_matrix_rejects_cross_category_receipt_replay_in_both_orders(self):
+        matrix = self.matrix()
+        matrix["results"][1]["metrics_receipt"] = matrix["results"][0][
+            "evidence_receipts"
+        ]["future_window"]
+        self.assertIn(
+            "results[1].metrics_receipt reused as an evidence claim receipt",
+            scale_matrix.validate_matrix(matrix),
+        )
+        matrix = self.matrix()
+        matrix["results"][1]["evidence_receipts"]["rollback"] = matrix[
+            "results"
+        ][0]["metrics_receipt"]
+        self.assertIn(
+            "results[1].evidence_receipts.rollback reused as a metrics receipt",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_measurement_digest_cannot_double_as_metrics_or_evidence_receipt(self):
+        for role in ("metrics", "future_window", "rollback"):
+            with self.subTest(role=role):
+                record = self.make_record(64, "shared_encoder")
+                if role == "metrics":
+                    record["provenance"]["measurement_digest"] = record["metrics_receipt"]
+                    expected = "metrics_receipt cannot reuse provenance measurement digest"
+                else:
+                    record["provenance"]["measurement_digest"] = record["evidence_receipts"][role]
+                    expected = (
+                        f"evidence_receipts.{role} cannot reuse provenance measurement digest"
+                    )
+                self.assertIn(expected, scale_matrix.validate_result(record))
+
+    def test_matrix_rejects_measurement_digest_replay_across_proof_roles(self):
+        # Both orderings must be rejected: measurement followed by a receipt,
+        # or receipt followed by a later relabelled measurement digest.
+        for proof_role in ("metrics", "evidence"):
+            for direction in ("measurement_first", "receipt_first"):
+                with self.subTest(role=proof_role, direction=direction):
+                    matrix = self.matrix()
+                    first, second = matrix["results"][:2]
+                    if proof_role == "metrics":
+                        if direction == "measurement_first":
+                            second["metrics_receipt"] = first["provenance"]["measurement_digest"]
+                            expected = (
+                                "results[1].metrics_receipt "
+                                "reused as a provenance measurement digest"
+                            )
+                        else:
+                            second["provenance"]["measurement_digest"] = first["metrics_receipt"]
+                            expected = (
+                                "results[1].provenance.measurement_digest "
+                                "reused as a metrics receipt"
+                            )
+                    else:
+                        if direction == "measurement_first":
+                            second["evidence_receipts"]["rollback"] = first["provenance"][
+                                "measurement_digest"
+                            ]
+                            expected = (
+                                "results[1].evidence_receipts.rollback "
+                                "reused as a provenance measurement digest"
+                            )
+                        else:
+                            second["provenance"]["measurement_digest"] = first[
+                                "evidence_receipts"
+                            ]["future_window"]
+                            expected = (
+                                "results[1].provenance.measurement_digest "
+                                "reused as an evidence claim receipt"
+                            )
+                    self.assertIn(expected, scale_matrix.validate_matrix(matrix))
+
+    def test_identity_roles_cannot_be_relabelled_as_single_row_evidence(self):
+        for identity in ("target_host_digest", "runtime_digest"):
+            for proof in ("measurement", "metrics", "rollback"):
+                with self.subTest(identity=identity, proof=proof):
+                    row = self.make_record(64, "shared_encoder")
+                    digest = row["provenance"][identity]
+                    if proof == "measurement":
+                        row["provenance"]["measurement_digest"] = digest
+                        expected = (
+                            f"provenance.{identity} cannot reuse measurement digest"
+                        )
+                    elif proof == "metrics":
+                        row["metrics_receipt"] = digest
+                        expected = f"metrics_receipt cannot reuse provenance {identity}"
+                    else:
+                        row["evidence_receipts"]["rollback"] = digest
+                        expected = (
+                            "evidence_receipts.rollback cannot reuse provenance "
+                            f"{identity}"
+                        )
+                    self.assertIn(expected, scale_matrix.validate_result(row))
+        row = self.make_record(64, "shared_encoder")
+        row["provenance"]["runtime_digest"] = row["provenance"]["target_host_digest"]
+        self.assertIn(
+            "provenance.runtime_digest cannot reuse target_host_digest",
+            scale_matrix.validate_result(row),
+        )
+
+    def test_matrix_denies_cross_row_identity_evidence_aliases_in_both_orders(self):
+        for proof in ("measurement", "metrics", "rollback"):
+            for direction in ("identity_first", "evidence_first"):
+                with self.subTest(proof=proof, direction=direction):
+                    matrix = self.matrix()
+                    first, second = matrix["results"][:2]
+                    if proof == "measurement":
+                        parent, key, label = (
+                            "provenance",
+                            "measurement_digest",
+                            "provenance.measurement_digest",
+                        )
+                    elif proof == "metrics":
+                        parent, key, label = None, "metrics_receipt", "metrics_receipt"
+                    else:
+                        parent, key, label = (
+                            "evidence_receipts",
+                            "rollback",
+                            "evidence_receipts.rollback",
+                        )
+                    first_value = first[parent][key] if parent else first[key]
+                    if direction == "identity_first":
+                        # The unmodified fixture shares one runtime identity
+                        # across rows. Give the first row a unique digest, so
+                        # second-row validation alone cannot reject the alias.
+                        first["provenance"]["runtime_digest"] = "f" * 64
+                        value = first["provenance"]["runtime_digest"]
+                        if parent:
+                            second[parent][key] = value
+                        else:
+                            second[key] = value
+                        affected = f"results[1].{label}"
+                    else:
+                        second["provenance"]["runtime_digest"] = first_value
+                        affected = f"results[0].{label}"
+                    # Both individual records remain shape-valid: only the
+                    # independent matrix-wide identity/proof census detects
+                    # this cross-row role replay.
+                    self.assertEqual(scale_matrix.validate_result(first), [])
+                    self.assertEqual(scale_matrix.validate_result(second), [])
+                    self.assertIn(
+                        f"{affected} reused as a runtime_digest identity digest",
+                        scale_matrix.validate_matrix(matrix),
+                    )
+
+    def test_matrix_denies_cross_row_host_runtime_identity_alias(self):
+        matrix = self.matrix()
+        matrix["results"][1]["provenance"]["runtime_digest"] = matrix["results"][0][
+            "provenance"
+        ]["target_host_digest"]
+        self.assertIn(
+            "results[1].provenance.runtime_digest "
+            "reused as a target_host_digest identity digest",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_identity_digests_cannot_relabel_proof_roles(self):
+        for identity_role in ("target_host_digest", "runtime_digest"):
+            for proof_role in ("measurement", "metrics", "future_window", "rollback"):
+                with self.subTest(identity=identity_role, role=proof_role):
+                    record = self.make_record(64, "shared_encoder")
+                    identity_digest = record["provenance"][identity_role]
+                    if proof_role == "measurement":
+                        record["provenance"]["measurement_digest"] = identity_digest
+                        expected = (
+                            f"provenance.{identity_role} cannot reuse "
+                            "measurement digest"
+                        )
+                    elif proof_role == "metrics":
+                        record["metrics_receipt"] = identity_digest
+                        expected = f"metrics_receipt cannot reuse provenance {identity_role}"
+                    else:
+                        record["evidence_receipts"][proof_role] = identity_digest
+                        expected = (
+                            f"evidence_receipts.{proof_role} cannot reuse provenance "
+                            f"{identity_role}"
+                        )
+                    self.assertIn(expected, scale_matrix.validate_result(record))
+        record = self.make_record(64, "shared_encoder")
+        record["provenance"]["runtime_digest"] = record["provenance"]["target_host_digest"]
+        self.assertIn(
+            "provenance.runtime_digest cannot reuse target_host_digest",
+            scale_matrix.validate_result(record),
+        )
+
+    def test_identity_role_replay_across_rows_is_rejected_in_both_orders(self):
+        for proof_role in ("measurement", "metrics", "evidence"):
+            for direction in ("identity_first", "identity_second"):
+                with self.subTest(proof=proof_role, direction=direction):
+                    matrix = self.matrix()
+                    first, second = matrix["results"][:2]
+                    identity_row, receipt_row = (
+                        (first, second)
+                        if direction == "identity_first"
+                        else (second, first)
+                    )
+                    # Unique runtime identity for exactly one row: a
+                    # cross-row alias cannot be caught by per-row validation.
+                    identity_digest = "f" * 64
+                    identity_row["provenance"]["runtime_digest"] = identity_digest
+                    if proof_role == "measurement":
+                        receipt_row["provenance"]["measurement_digest"] = identity_digest
+                        receipt_label = "provenance.measurement_digest"
+                    elif proof_role == "metrics":
+                        receipt_row["metrics_receipt"] = identity_digest
+                        receipt_label = "metrics_receipt"
+                    else:
+                        receipt_row["evidence_receipts"]["rollback"] = identity_digest
+                        receipt_label = "evidence_receipts.rollback"
+                    receipt_index = 1 if direction == "identity_first" else 0
+                    self.assertIn(
+                        f"results[{receipt_index}].{receipt_label} "
+                        "reused as a runtime_digest identity digest",
+                        scale_matrix.validate_matrix(matrix),
+                    )
 
 
 if __name__ == "__main__":
