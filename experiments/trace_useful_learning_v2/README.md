@@ -196,3 +196,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [完整三方整合候选](main_merge_preview_20261221/README.md) 已在独立索引重放并独立核对全仓路径，保留研究增量与主线功能。它尚未应用到生产源码；随后 main95db28a 的完整根树核查只发现 research 子树推进，新增研究内容另行审阅。
 
 [Source-aware Circuit 候选与中断证据](circuit_pending_evidence_20261221/README.md) 保存12文件完整增量、编译与实际取消日志。完整行为门槛尚未通过，联合新进程恢复路径另行验收；本快照未替换生产源码。
+
+[最新 main 研究增量审计](latest_main_research_20261221/README.md) 固定95db28a，核对新增1233条路径和52份README全文，保留现有SCAN局部成功、head196七臂质量拒绝与HIA功能结果的实际边界；包内原始来源和完整研究树可核验。
