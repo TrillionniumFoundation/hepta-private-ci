@@ -3311,7 +3311,12 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
-          "via_package": "codex-hepta-memory"
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_production_lease_head_abi.py",
@@ -3389,7 +3394,16 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
-          "via_package": "codex-hepta-operations",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ],
           "feature_activation_via": "codex-hepta-agentd/hia-native -> codex-hepta-memory/hia-native -> codex-hepta-operations/hia-native"
         }
       ],
