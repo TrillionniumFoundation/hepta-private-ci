@@ -530,3 +530,16 @@ def dispatch(
         if method is None:
             continue
         try:
+            if lock is not None:
+                with lock:
+                    _call_hook(method, ctx, timeout)
+            else:
+                _call_hook(method, ctx, timeout)
+        except Exception as exc:  # noqa: BLE001 -- policy depends on raise_errors
+            if raise_errors:
+                raise
+            warnings.warn(
+                "laya: hook %s.%s failed: %s" % (type(hook).__name__, event, exc),
+                RuntimeWarning,
+                stacklevel=2,
+            )
