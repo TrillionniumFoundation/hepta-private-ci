@@ -1060,7 +1060,7 @@ mod tests {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(windows)))]
 #[path = "control_socket_tests.rs"]
 mod socket_tests;
 

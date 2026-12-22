@@ -3,9 +3,9 @@ use super::ExecExpiration;
 use super::ExecParams;
 use super::SandboxPermissions;
 use super::exec_windows_sandbox;
-use codex_protocol::error::CodexErr;
 use anyhow::Result;
 use codex_protocol::config_types::WindowsSandboxLevel;
+use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::models::PermissionProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_windows_sandbox::LegacyWindowsSandboxIsolationUnavailable;
@@ -57,7 +57,7 @@ async fn restricted_capture_refuses_before_automatic_elevation() -> Result<()> {
             Ok(_) => anyhow::bail!("legacy capture unexpectedly admitted the command"),
             Err(error) => error,
         };
-        let CodexErr::Io(source) = error else {
+        let CodexErrorDetails::Io(source) = error.details() else {
             anyhow::bail!("unexpected capture failure: {error}");
         };
         assert!(
@@ -94,7 +94,7 @@ async fn disabled_capture_refuses_before_backend_provisioning() -> Result<()> {
             Ok(_) => anyhow::bail!("Disabled capture unexpectedly admitted the command"),
             Err(error) => error,
         };
-        let CodexErr::Io(source) = error else {
+        let CodexErrorDetails::Io(source) = error.details() else {
             anyhow::bail!("unexpected capture failure: {error}");
         };
         assert_eq!(

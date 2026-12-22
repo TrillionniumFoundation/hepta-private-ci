@@ -54,14 +54,14 @@ fn learning_evidence_signature_context_isolates_requests_and_later_child_poll() 
 
     // Creating an independent child future does not capture the parent's TLS.
     // Poll it separately only after the parent poll has returned Ready.
-    let mut parent = Box::pin(first.run_future(async move {
+    let mut parent = Box::pin(first.run_future(poll_fn(move |_| {
         assert_eq!(verify_exact(&public, message, &signature), Ok(()));
-        async move {
+        Poll::Ready(async move {
             assert_eq!(active_size(), None);
             assert_eq!(verify_exact(&public, message, &signature), Ok(()));
             assert_eq!(active_size(), None);
-        }
-    }));
+        })
+    })));
     let child = match poll_once(parent.as_mut()) {
         Poll::Ready(child) => child,
         Poll::Pending => panic!("the parent only creates the child future"),

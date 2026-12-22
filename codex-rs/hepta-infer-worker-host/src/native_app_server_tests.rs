@@ -1171,6 +1171,7 @@ fn completed_message_without_streamed_deltas_is_retained() {
     use codex_app_server_protocol::ThreadItem;
 
     let mut output = output();
+    let mut output_agent_output = AgentOutput::default();
     let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
         item: ThreadItem::AgentMessage {
             id: "item-1".to_string(),
@@ -1184,7 +1185,7 @@ fn completed_message_without_streamed_deltas_is_retained() {
         completed_at_ms: 2,
     });
 
-    assert!(!observe_for_test(&mut output, message).unwrap());
+    assert!(!observe_for_test(&mut output, &mut output_agent_output, message).unwrap());
     assert!(!output.terminal_observed);
     assert_eq!(output.output, "Completed response");
 }

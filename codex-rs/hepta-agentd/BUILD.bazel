@@ -191,6 +191,14 @@ codex_rust_crate(
         "src/native_terminal_owners_test_support.rs",
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
     ],
+    integration_test_dependency_replacements = {
+        "hepta-agentd-decision_replay_binding-test": _UNIT_TEST_DEPENDENCIES | {
+            "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+        },
+    },
+    integration_test_library_targets = {
+        "hepta-agentd-decision_replay_binding-test": ":hepta-agentd-test-lib",
+    },
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
@@ -200,6 +208,7 @@ codex_rust_crate(
     ] + _NATIVE_MEMORY_TEST_DATA,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
     unit_test_extra_binaries = _UNIT_TEST_EXTRA_BINARIES,
+    unit_test_features = ["qualification-owned-file-read"],
     unit_test_runfile_env = select({
         ":pon-native-linux-x86_64": _PON_UNIT_TEST_RUNFILE_ENV,
         ":pon-native-linux-aarch64": _PON_UNIT_TEST_RUNFILE_ENV,

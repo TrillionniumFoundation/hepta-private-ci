@@ -15,6 +15,7 @@ use codex_hepta_learning_ledger::*;
 use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
@@ -37,6 +38,14 @@ struct Source {
 }
 
 async fn source(owner_id: &str) -> Source {
+    source_with_content(owner_id, "qualified observation fixture").await
+}
+
+async fn source_with_content(owner_id: &str, content: &str) -> Source {
+    source_with_scope(owner_id, content, "terminal.qualification").await
+}
+
+async fn source_with_scope(owner_id: &str, content: &str, parameter_scope: &str) -> Source {
     let root = tempfile::tempdir().unwrap();
     let fleet_root = root.path().join("fleet");
     #[cfg(windows)]
@@ -58,7 +67,7 @@ async fn source(owner_id: &str) -> Source {
                 scope: CognitiveScope::AgentPrivate,
                 kind: LedgerSourceKind::PersistedToolResult,
                 event_key: "binding.qualification.source".into(),
-                content: b"qualified observation fixture".to_vec(),
+                content: content.as_bytes().to_vec(),
                 observed_at_unix_seconds: 100,
             },
         )
@@ -71,7 +80,7 @@ async fn source(owner_id: &str) -> Source {
                 stable_key: "binding.qualification.memory".into(),
                 revision: MemoryRevisionDraft {
                     scope: CognitiveScope::AgentPrivate,
-                    content: "qualified observation fixture".into(),
+                    content: content.into(),
                     verification: MemoryVerification::Verified,
                     lifecycle: MemoryLifecycleState::Active,
                     valid_from_unix_seconds: 100,
@@ -95,7 +104,7 @@ async fn source(owner_id: &str) -> Source {
             Sha256Digest::for_bytes(b"workspace"),
         ),
         purpose: SharedExperiencePurposeV1::Replay {
-            parameter_scope: "terminal.qualification".into(),
+            parameter_scope: parameter_scope.into(),
             artifact_consumer: consumer,
         },
         expires_at_unix_seconds: now + 3600,
@@ -139,12 +148,35 @@ struct Experiment {
 
 impl Experiment {
     fn new(source: &SharedExperienceUseV1) -> Self {
+        Self::new_with_actions(source, ["read", "read"])
+    }
+
+    fn new_with_actions(source: &SharedExperienceUseV1, actions: [&str; 2]) -> Self {
+        Self::new_with_candidates(source, actions, &[id("read"), id("abstain")])
+    }
+
+    fn new_with_candidates<const N: usize>(
+        source: &SharedExperienceUseV1,
+        actions: [&str; N],
+        candidates: &[StableId],
+    ) -> Self {
         let files = Fixture::new();
         let mut owner = files.writer();
-        for label in ["first", "second"] {
+        for (index, action) in actions.into_iter().enumerate() {
+            let label = match index {
+                0 => "first".to_owned(),
+                1 => "second".to_owned(),
+                2 => "third".to_owned(),
+                _ => format!("additional-{index}"),
+            };
             let mut request = decision();
             request.record_id = id(&format!("{label}.decision"));
             request.episode_id = id(&format!("{label}.episode"));
+            request.selected_candidate_id = id(action);
+            request.candidate_ids = candidates.to_vec();
+            request.completeness.candidates_digest = candidate_ids_digest_v2(candidates);
+            request.completeness.candidate_count = candidates.len().try_into().unwrap();
+            request.completeness.canonical_order_digest = candidate_order_digest_v2(candidates);
             let evidence = sign(
                 owner.verifier(),
                 "generator",
@@ -586,3 +618,6 @@ async fn current_memory_replay_does_not_turn_a_reservation_into_a_decision() {
         .await
         .unwrap();
 }
+
+#[path = "support/shared_ridge_replay.rs"]
+mod ridge_training;

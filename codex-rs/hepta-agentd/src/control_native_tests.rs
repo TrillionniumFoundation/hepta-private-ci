@@ -184,3 +184,104 @@ async fn windows_control_bind_and_drop_preserve_the_logical_endpoint_file() -> T
     assert_eq!(std::fs::read(&socket_path)?, original);
     Ok(())
 }
+
+#[cfg(windows)]
+#[tokio::test]
+async fn windows_missing_control_endpoint_binds_without_a_filesystem_entry() -> TestResult {
+    let (_directory, state) = state_fixture()?;
+    let identity = state.identity().clone();
+    assert!(identity.control_socket.parent().expect("endpoint parent").is_dir());
+    assert!(!identity.control_socket.try_exists()?);
+    let cancellation = CancellationToken::new();
+    let _cancel_on_drop = cancellation.clone().drop_guard();
+    let server =
+        AgentdControlServer::bind(identity.control_socket.clone(), state, cancellation.clone())
+            .await?;
+    assert!(!identity.control_socket.try_exists()?);
+    let task = tokio::spawn(server.run());
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id,
+        identity.spawn_generation,
+    )?;
+    assert_eq!(client.health().await?.process_id, std::process::id());
+    cancellation.cancel();
+    task.await??;
+    assert!(!identity.control_socket.try_exists()?);
+    Ok(())
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn windows_stopped_control_endpoint_rebinds_without_removing_owned_file() -> TestResult {
+    let (_directory, state) = state_fixture()?;
+    let identity = state.identity().clone();
+    let original = b"owned logical endpoint survives restart";
+    std::fs::write(&identity.control_socket, original)?;
+    let predecessor = AgentdControlServer::bind(
+        identity.control_socket.clone(),
+        Arc::clone(&state),
+        CancellationToken::new(),
+    )
+    .await?;
+    drop(predecessor);
+    assert_eq!(std::fs::read(&identity.control_socket)?, original);
+
+    let cancellation = CancellationToken::new();
+    let _cancel_on_drop = cancellation.clone().drop_guard();
+    let replacement =
+        AgentdControlServer::bind(identity.control_socket.clone(), state, cancellation.clone())
+            .await?;
+    assert_eq!(std::fs::read(&identity.control_socket)?, original);
+    let task = tokio::spawn(replacement.run());
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id,
+        identity.spawn_generation,
+    )?;
+    assert_eq!(client.health().await?.process_id, std::process::id());
+    cancellation.cancel();
+    task.await??;
+    assert_eq!(std::fs::read(&identity.control_socket)?, original);
+    Ok(())
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn windows_live_control_endpoint_rejects_a_second_owner_and_remains_usable() -> TestResult {
+    let (_directory, state) = state_fixture()?;
+    let identity = state.identity().clone();
+    let original = b"owned logical endpoint remains with first listener";
+    std::fs::write(&identity.control_socket, original)?;
+    let cancellation = CancellationToken::new();
+    let _cancel_on_drop = cancellation.clone().drop_guard();
+    let server = AgentdControlServer::bind(
+        identity.control_socket.clone(),
+        Arc::clone(&state),
+        cancellation.clone(),
+    )
+    .await?;
+    let rejected = AgentdControlServer::bind(
+        identity.control_socket.clone(),
+        state,
+        CancellationToken::new(),
+    )
+    .await;
+    assert!(matches!(
+        rejected,
+        Err(AgentdError::Io(error)) if error.kind() == std::io::ErrorKind::PermissionDenied
+    ));
+    assert_eq!(std::fs::read(&identity.control_socket)?, original);
+
+    let task = tokio::spawn(server.run());
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id,
+        identity.spawn_generation,
+    )?;
+    assert_eq!(client.health().await?.process_id, std::process::id());
+    cancellation.cancel();
+    task.await??;
+    assert_eq!(std::fs::read(&identity.control_socket)?, original);
+    Ok(())
+}
