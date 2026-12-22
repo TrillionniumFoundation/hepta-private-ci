@@ -1,0 +1,51 @@
+{
+  "schema": "H3-archive-qualification-and-plans-v1",
+  "cloud": {
+    "bytes": 261953,
+    "sha256": "6938bae423f878505f8f592291fd34e3b2260205d24ad857d2e2e48fb5829023"
+  },
+  "qualification": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "source_unchanged": true,
+    "own_cpu_seconds": 0.010819860999999997,
+    "wall_before_summary_fsync_seconds": 0.015353245893493295
+  },
+  "science": {
+    "entities": 32,
+    "endpoints": 3,
+    "formats": 6,
+    "forward_max": 224,
+    "provider_seconds": 600
+  },
+  "attempts": [
+    {
+      "candidate": "original configured Colab account",
+      "evaluate_ready": true,
+      "active_runtime_count": 0,
+      "evaluate_seconds": 13.41,
+      "plan_exit": 2,
+      "plan_reassessment_seconds": 11.323
+    },
+    {
+      "candidate": "one explicitly amended Colab account",
+      "evaluate_ready": true,
+      "active_runtime_count": 0,
+      "evaluate_seconds": 13.508,
+      "plan_exit": 2,
+      "plan_reassessment_seconds": 11.277
+    }
+  ],
+  "plan_error": "NO_READY_ACCOUNT",
+  "blocker": "BOOTSTRAP_OPERATION_FAILED",
+  "new_plan_records": 0,
+  "model_calls": 0,
+  "training_editor_DAG_calls": 0,
+  "new_GPU_allocations": 0,
+  "root_cause_unproven": true,
+  "original_stderr_details_unretained": true,
+  "no_auth_registry_or_lease_changes": true,
+  "H2_success_and_incomplete_retention_preserved": true
+}
