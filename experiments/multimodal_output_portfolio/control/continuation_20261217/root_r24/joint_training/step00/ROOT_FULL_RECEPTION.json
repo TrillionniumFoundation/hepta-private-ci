@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.j1.root-full-original-reception.v1",
+  "slot_index": 0,
+  "H_job": "1a29d2be9db-d253-950f",
+  "passed": true,
+  "scientific_status": "HOLD",
+  "training_accepted": false,
+  "original_output_files": 10,
+  "original_output_bytes": 4569195,
+  "all_original_outputs_received": true,
+  "method": "Complete reversibly encoded originals: native zlib frame; candidate XOR against whole pinned CURRENT and four byte planes; ROOT independently restores all original bytes and verifies each whole original size, SHA256 and Git blob identity.",
+  "transport_source": {
+    "bytes": 4175,
+    "sha256": "b8a432138932c7ee954adbc85709aaa1e6a8fc3c2455b4064a99aca889108a0d",
+    "git_blob": "21d094f039c9e0b1edac3ab1197359d77fae776d"
+  },
+  "lossless_receipt": {
+    "bytes": 9545,
+    "sha256": "2635111801b4e4b099e1cc1ae578bb5dc87b13e65308e3ab40524c0fcdad60fc",
+    "git_blob": "7f50c1fe05ae499d68e4bc44a087d2b681be68a0"
+  },
+  "lossless_H_job": "1a29d3971a1-d253-961c",
+  "source_reception": {
+    "direct_complete_native_reads": [
+      "source/ROG_OUTER.py",
+      "inputs/J1_REQUEST.json"
+    ],
+    "envelope": "Complete submitted original already retained by ROOT; fresh native whole-file SHA256/size matches it and original completed carrier postimage is equal.",
+    "envelope_native_info": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/source/ENVELOPE.json",
+      "sha256": "d03f94890fb3df84c867fef07cd93aa4cc81bcf14a88756efacf7432a31de53b",
+      "size": 254018,
+      "version": "66306:53904849:254018:1797933232344708595:1797933232344708595"
+    }
+  },
+  "actual_native_evidence": {
+    "launch": {
+      "bytes": 44343,
+      "sha256": "c7849b1b3fe8913090a792fdcb096f155f7676bf7fc99a6d24e98a0cd536332b",
+      "git_blob": "142237b223e9f3adcc7310619ff7f7ab4163d768"
+    },
+    "status": {
+      "bytes": 559,
+      "sha256": "e0ceaa330aa984a4ad675a2bc7c2735a671040f857522e629ed047b1726edf39",
+      "git_blob": "fc51e6bf17af6ceec4256ef54b967eb0abf207ea"
+    },
+    "output": {
+      "bytes": 2206,
+      "sha256": "08bc0269a33f1d472a42105a40454831f5a971a9c9d07dda647186ea96aa6678",
+      "git_blob": "96b596241506c06cf2cee929ad89634283c6eff1"
+    },
+    "representation": "Original parsed tool-result objects serialized as JSON; retained channel bytes_hex independently match text. No wire-byte identity is claimed."
+  },
+  "independent_actual_validation": {
+    "bytes": 9413,
+    "sha256": "cea939dfec6de1433c48d30374f460f1fd76741c088435de2296199b378ba8b1",
+    "git_blob": "5d39b4fca992994af6dd551a89340d61d5be39f9"
+  },
+  "files": {
+    "work/hepta-input-attestation.json": {
+      "bytes": 3825,
+      "sha256": "6824403aef8c6a277e3a41a331e3222b1a8f9f503c7dfa76939383424e5bbdee",
+      "git_blob": "1302e413744107b5be3d1922f0c478e6c81d1659"
+    },
+    "work/hepta-process-resources.json": {
+      "bytes": 2823,
+      "sha256": "b0d60c004b9c4346e34e0113b32ea51d3e16749f21fcdac55934c545c51ba7ed",
+      "git_blob": "489d21fe1682525f9bf49f7b2a71749580d7e351"
+    },
+    "work/J1_BASELINE.json.gz": {
+      "bytes": 22070,
+      "sha256": "fa1c21f81e9192ff33981d7277b57bb7e876e34c6942a535438b4f7a6d9dc4a2",
+      "git_blob": "5752ab66b4d00d0f1f5d111677150bfa1d269b73"
+    },
+    "work/J1_AUDIT.json.gz": {
+      "bytes": 567053,
+      "sha256": "e04c287ceadd9b6b8935740ff64e6acc731355cb355b8967ed642769dc4b264c",
+      "git_blob": "081169e5758666f53e0771b411bea22c7bd802f3"
+    },
+    "work/J1_RESULT.json": {
+      "bytes": 633369,
+      "sha256": "ffac9d6effb74e09cd1e82161cbe5b5f086929bd7110091878bf1131bf89bfd4",
+      "git_blob": "cba546208438730a8d38cce732611ab9b6b89289"
+    },
+    "J1_TRAIN_CHILD.stdout": {
+      "bytes": 896,
+      "sha256": "c35193e031846fdbc011f72839ff5132d4b2b9ca754be6586121ee809b0a0653",
+      "git_blob": "9a38b280366543409e7d901f4d630baba038710d"
+    },
+    "J1_TRAIN_CHILD.stderr": {
+      "bytes": 426,
+      "sha256": "909e8d537f67c914bfbf72cad68dc745f6745e7075576f3e8c68e9d9e340c06a",
+      "git_blob": "fd91a747603a6bd4d4b03c9cbf53f135ff32aa6c"
+    },
+    "work/J1_CANDIDATE.f32": {
+      "bytes": 3308492,
+      "sha256": "1bed8ed50ad907d30ab857a6e9afe7f3bc46474746b3776262171a51ac2b6e40",
+      "git_blob": "4e4b8d02f9303bc3096fa4a4d7f096572a0e952e"
+    },
+    "ROG_RESULT.json": {
+      "bytes": 27364,
+      "sha256": "39f0f1380674f0d48bc957eb7f82d5862269278d19026cc36dabfa978631a2d6",
+      "git_blob": "f2138d4ed2eacb00ad98534eebbf74f9583b35ec"
+    },
+    "ROG_MANIFEST.json": {
+      "bytes": 2877,
+      "sha256": "400a157471a808e1d8ec01dc870478ab5c7a7e1a42aa535c71a9de19f05c737f",
+      "git_blob": "900a750b658aae7120ce0453544b0f9fc708263e"
+    },
+    "source/ROG_OUTER.py": {
+      "bytes": 40466,
+      "sha256": "a0e0165e9cce5cd25eb17c2ed5e0597a9826ebdacca2d5454d8d49a370fc9fe3",
+      "git_blob": "d4ecfb94942a71c2bb8bd4244da810ddcd1ff299"
+    },
+    "inputs/J1_REQUEST.json": {
+      "bytes": 897,
+      "sha256": "3da47e1e84759443ef34b2592b7f06da422ad1cd4732a4a3633e1682c3b3e209",
+      "git_blob": "95fa870a95f6b791c37d399bc891fe4a6a0164f0"
+    },
+    "source/ENVELOPE.json": {
+      "bytes": 254018,
+      "sha256": "d03f94890fb3df84c867fef07cd93aa4cc81bcf14a88756efacf7432a31de53b",
+      "git_blob": "5ee5a71fb245095d3cfeda917c9ae58480f7748a"
+    }
+  },
+  "next_anchor": {
+    "current_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+    "baseline_bytes": 21861,
+    "baseline_sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+    "producer_receipt_sha256": "7e1d9c8e044b46c0981c4b40dc733b6e561780321c8730b2de6a755410a3eb34"
+  },
+  "scope": "Full original reception and actual completed-slot validation. No new encoder execution, independent gradient recomputation or full generated-media cold replay claimed."
+}
