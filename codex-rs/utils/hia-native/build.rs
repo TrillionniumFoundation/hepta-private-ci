@@ -5,6 +5,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_PRODUCTION_FINAL_USE_DISPATCH_BINDING").is_some() {
         link_native("production_final_use_dispatch_binding");
     }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_RECONCILIATION_BATCH").is_some() {
+        link_native("production_reconciliation_batch");
+    }
     if std::env::var_os("CARGO_FEATURE_PRODUCTION_LEASE_HEAD").is_some() {
         link_native("production_lease_head");
     }

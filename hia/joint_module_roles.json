@@ -3413,6 +3413,40 @@
       "integration_parent": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
       "abi_contract": "hia/operations_owner_handoff.buffer_contract.json",
       "source_origin": "New SOURCE_ONLY handoff decision route; no prior build, native ABI, SQLx or Agentd result transfers."
+    },
+    {
+      "module": "production_reconciliation_batch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_reconciliation_batch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Agentd run_production_operation_reconciler -> AgentdProductionWriterHost::reconcile -> ProductionFinalUseOutboxDispatcher::reconcile -> ProductionDurableWriter::reconcile_target_batch_with_cursor. Under hia-native, HIA chooses every next original authority/cursor/request/observer/settlement/release effect, bounded reservation count, duplicate/no-item stop and completed count. Original services own all SQLx/CAS, full String membership, live verification, terminal journal, transaction errors and cancellation cleanup. Default retains the complete original for-loop. This does not replace the unique durable writer, shared SQLx pool, external host scheduler or compiler.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_reconciliation_batch_abi.py",
+      "source_git_blob": "211f183197b324868ec30f4adbff8436116198af",
+      "source_sha256": "e757215a689c1dee078fdd44a37876c2d911fa42eef45a3ead477748eb53e8a9",
+      "integration_parent": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+      "abi_contract": "hia/production_reconciliation_batch.buffer_contract.json",
+      "source_origin": "New SOURCE_ONLY production loop source based on the fixed actual 29407 method. V3 closes effect-reply limit permissions; v4 adds observer-time authority revocation coverage. No native, Rust consumer, whole owner or earlier isolated result transfers."
     }
   ],
   "platform_components": [

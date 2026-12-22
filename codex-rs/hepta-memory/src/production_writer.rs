@@ -85,6 +85,10 @@ mod queued_receipt_binding;
 #[path = "production_final_use_dispatch_binding.rs"]
 mod final_use_dispatch_binding;
 
+#[cfg(feature = "hia-native")]
+#[path = "production_reconciliation_batch.rs"]
+mod reconciliation_batch;
+
 #[path = "production_writer_lock.rs"]
 mod writer_lock;
 use writer_lock::DurableWriterLock;
@@ -927,6 +931,20 @@ impl ProductionDurableWriter {
         .await
     }
 
+    #[cfg(feature = "hia-native")]
+    async fn reconcile_target_batch_with_cursor<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
+        reconciliation_batch::run(self, target, limit, cursor).await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     async fn reconcile_target_batch_with_cursor<T>(
         &self,
         target: &T,
