@@ -111,6 +111,10 @@ impl CandidateFixture {
     }
 
     async fn seed(&self, text: &str) {
+        self.seed_with_key("forward-candidate-lemon", text).await;
+    }
+
+    async fn seed_with_key(&self, stable_key: &str, text: &str) {
         let access = CognitiveAccess::agent_private(self.fixture.state.identity().agent_id.clone());
         let now = i64::try_from(now_ms().expect("clock") / 1000).expect("seconds");
         let cut = self
@@ -128,12 +132,12 @@ impl CandidateFixture {
                     source: &SourceDraft {
                         scope: CognitiveScope::AgentPrivate,
                         kind: LedgerSourceKind::ExplicitMemoryDirective,
-                        event_key: "forward-candidate-lemon".to_string(),
+                        event_key: stable_key.to_string(),
                         content: text.as_bytes().to_vec(),
                         observed_at_unix_seconds: now,
                     },
                     draft: &MemoryDraft {
-                        stable_key: "forward-candidate-lemon".to_string(),
+                        stable_key: stable_key.to_string(),
                         revision: MemoryRevisionDraft {
                             scope: CognitiveScope::AgentPrivate,
                             content: text.to_string(),

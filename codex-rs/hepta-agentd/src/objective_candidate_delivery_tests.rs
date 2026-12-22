@@ -166,3 +166,92 @@ async fn objective_candidate_delivery_rechecks_real_publication_after_planning()
     );
     test.stop().await;
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn objective_candidate_delivery_orders_the_complete_sqlite_cut_before_output_limit() {
+    let test = CandidateFixture::new(/*unprepared*/ true).await;
+    for index in 0..7 {
+        test.seed_with_key(
+            &format!("forward-candidate-order-{index}"),
+            &format!("lemon ordered evidence record {index}"),
+        )
+        .await;
+    }
+    let published = test
+        .publish(request(&test.fixture, /*sequence*/ 1, &["read"]))
+        .await;
+    let before = test.cut_digest().await;
+    let access = CognitiveAccess::agent_private(test.fixture.state.identity().agent_id.clone());
+    let now = i64::try_from(now_ms().expect("clock") / 1000).expect("seconds");
+    let observation = test
+        .fixture
+        .cognitive
+        .observe_memory_retrieval(
+            &access,
+            &codex_hepta_memory::RetrievalRequest::new("lemon", now),
+        )
+        .await
+        .expect("complete real SQLite observation");
+    let mut expected = observation.candidates().to_vec();
+    expected.sort_by(|left, right| {
+        right
+            .reciprocal_rank_score
+            .cmp(&left.reciprocal_rank_score)
+            .then_with(|| {
+                left.revalidation
+                    .memory
+                    .memory_id
+                    .cmp(&right.revalidation.memory.memory_id)
+            })
+            .then_with(|| {
+                left.revalidation
+                    .memory
+                    .revision
+                    .cmp(&right.revalidation.memory.revision)
+            })
+    });
+    assert_eq!(expected.len(), 7);
+    let expected = expected
+        .into_iter()
+        .take(codex_hepta_memory::MAX_RETRIEVAL_RESULTS)
+        .map(|candidate| {
+            let binding = candidate.revalidation;
+            (
+                binding.memory.memory_id.as_str().to_string(),
+                binding.memory.revision,
+                binding.content_sha256.as_str().to_string(),
+            )
+        })
+        .collect::<Vec<_>>();
+    let found = test
+        .client
+        .cognitive_candidates_for_objective_v1(
+            "capture.1".to_string(),
+            /*objective_revision*/ 1,
+            Some(published.record_digest().to_string()),
+            "lemon".to_string(),
+            /*limit*/ 4,
+        )
+        .await
+        .expect("real candidate route before response truncation");
+    let actual = found
+        .candidates
+        .iter()
+        .map(|candidate| {
+            (
+                candidate.memory_id.clone(),
+                candidate.revision,
+                candidate.content_sha256.clone(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(actual, expected);
+    assert_eq!(found.observed_candidates, 7);
+    assert_eq!(found.omitted_observed_candidates, 3);
+    assert_eq!(
+        found.candidate_receipt_digest,
+        found.recompute_candidate_receipt().expect("original receipt binding")
+    );
+    assert_eq!(test.cut_digest().await, before);
+    test.stop().await;
+}

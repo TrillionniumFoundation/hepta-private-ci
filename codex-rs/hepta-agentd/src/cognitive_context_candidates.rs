@@ -9,6 +9,10 @@ use std::sync::Arc;
 #[path = "cognitive_candidate_delivery.rs"]
 mod delivery;
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_candidate_order_native.rs"]
+mod order_native;
+
 use codex_hepta_cognitive_read::MAX_ENCODED_READ_RESULT_BYTES_V2;
 use codex_hepta_cognitive_read::ReadFieldV1;
 use codex_hepta_cognitive_read::ReadIdsRequestV1;
@@ -113,7 +117,9 @@ where
             maximum_encoded_bytes: MAX_ENCODED_READ_RESULT_BYTES_V2,
         })
         .map_err(map_read_ids_error)?;
+    #[cfg(not(feature = "hia-native"))]
     let mut observed = observation.candidates().to_vec();
+    #[cfg(not(feature = "hia-native"))]
     observed.sort_by(|left, right| {
         right
             .reciprocal_rank_score
@@ -131,6 +137,10 @@ where
                     .cmp(&right.revalidation.memory.revision)
             })
     });
+    #[cfg(feature = "hia-native")]
+    let observed = order_native::order(observation.candidates().to_vec()).map_err(|error| {
+        CognitiveStoreError::Corrupt(format!("native objective candidate ordering: {error}"))
+    })?;
     let mut bindings = BTreeMap::new();
     let mut items = Vec::new();
     for candidate in observed {

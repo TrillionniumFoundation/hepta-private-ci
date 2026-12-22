@@ -43,6 +43,9 @@ pub use evaluation::cognitive_rank_evaluation_semantics_v1;
 mod learned_order_native;
 
 #[cfg(feature = "hia-native")]
+pub(crate) use learned_order_native::order as order_cognitive_scores;
+
+#[cfg(feature = "hia-native")]
 #[path = "cognitive_rank_batch_native.rs"]
 mod rank_batch_native;
 
