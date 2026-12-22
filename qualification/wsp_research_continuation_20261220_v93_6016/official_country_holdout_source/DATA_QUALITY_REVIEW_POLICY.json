@@ -1,0 +1,19 @@
+{
+  "schema":"official-holdout-source-review-policy-v1",
+  "timing":"Source-quality review after reading official data and before any new target/editor/candidate/quality call. This is not a prior-to-data preregistration.",
+  "original_api_bytes_are_never_rewritten":true,
+  "source_only_count_question":"How many member-country entities are outside the retained author's complete 160-entity source set?",
+  "conservative_raw_table_question":"Can the raw English capital record be used without a known temporal, spatial-granularity, or capital-versus-administrative-centre qualification?",
+  "unresolved_or_amendment_rows":[
+    {"m49":"226","city_id":62,"reason":"temporal_conflict","raw_name":"Malabo","primary":"raw/EQ_GUINEA_20260102_DECREE.html","proposal":"Ciudad de la Paz","proposal_status":"Separate data amendment possible; 2026-01-02 official decree names a new capital. Do not silently replace the source row or add Malabo as an equivalent current city."},
+    {"m49":"296","city_id":131,"reason":"spatial_granularity","raw_name":"Bairiki","primary":"raw/KIRIBATI_MCIA_TUC.html","proposal":"South Tarawa","proposal_status":"Separate data amendment possible; ministry identifies Tarawa Teinainano/South Tarawa as the capital and lists Bairiki as a ward. These are not simple spelling aliases."},
+    {"m49":"520","city_id":243,"reason":"capital_role_and_country_name","raw_name":"Yaren","primary":"BROWSER_PRIMARY_VIEWS.json","proposal":null,"proposal_status":"Conservatively exclude from unqualified capital-city questions; official Australian profile distinguishes no capital city from government offices in Yaren, and M49 now labels entity 520 Naoero. Local HTML fetch failed 403; only the clearly labelled browser retrieval is retained for this corroborating source."},
+    {"m49":"585","city_id":126,"reason":"spatial_granularity","raw_name":"Melekeok","primary":"raw/PALAU_GOV_ABOUT.html","proposal":"Ngerulmud","proposal_status":"Separate data amendment possible; official Palau page names Ngerulmud. Do not assert a new UNGEGN city ID or treat a state and its capital as identical aliases."},
+    {"m49":"798","city_id":120,"reason":"spatial_granularity_and_conflicting_english_labels","raw_name":"Fongafale","primary":"raw/TUVALU_AIRPORT_PESMP_JUL2026.pdf","proposal":"Funafuti","proposal_status":"Separate data amendment possible; government document distinguishes the entire capital atoll from Fongafale islet. UNGEGN itself retains English endonym Funafuti/nameId5221 and variant Fongafale/nameId3243; keeping both as unconditional correct answers would hide this distinction."}
+  ],
+  "additional_role_note":{"m49":"748","raw_name":"Mbabane","status":"No contradictory country-capital label established here. Official government profile calls it the capital, while parliament is in Lobamba. Keep the role distinction in documentation; do not infer that every parliamentary seat is an alternative capital.","corroboration":"BROWSER_PRIMARY_VIEWS.json; both local HTML GETs failed 503 and are retained as failures."},
+  "conditional_curated_proposal":"Use the four explicit primary-source label amendments above and exclude 520, producing a proposed 34-entity corpus before any larger exposure-union reconciliation. This is our synthesis, not an official UN table or an executable test set.",
+  "selection_preview_rule":"Sort proposed eligible M49 IDs as three-digit strings, take first32; derived preview only, no tokenizer/model calls or new prediction-based choices.",
+  "ready_for_science":false,
+  "remaining_gates":["Root-owned full endpoint/exposure-union pins and historical prompt check","Explicit adoption of the data amendment and its answer semantics before any evaluation","Dataset-specific reuse/redistribution status; no explicit license in OpenAPI info","Frozen exact aliases, tokenizer/length admission, final scientific source and normal resource plan"]
+}
