@@ -716,12 +716,7 @@ fn framed_sha256_hex(domain: &[u8], parts: &[&[u8]]) -> String {
 }
 
 fn framed_digest32(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
-    let mut hasher = Sha256::new();
-    frame_part(&mut hasher, domain);
-    for part in parts {
-        frame_part(&mut hasher, part);
-    }
-    let output = hasher.finalize();
+    let output = crate::cognitive_intelligence_writer::framed_digest_memo::expected(domain, parts);
     let mut bytes = [0_u8; 32];
     bytes.copy_from_slice(&output);
     Digest32::from_array(bytes)

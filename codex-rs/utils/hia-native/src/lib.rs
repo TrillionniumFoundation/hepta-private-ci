@@ -85,7 +85,9 @@ impl Error for NativeAbiError {}
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
     feature = "memory-outcome-transition",
+    feature = "production-queued-receipt-binding",
     feature = "memory-compact-replay",
+    feature = "production-lease-head",
     feature = "sqlite-reconcile-transaction",
     feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
@@ -491,3 +493,13 @@ pub mod sqlite_error_capture;
 mod memory_compact_replay;
 #[cfg(feature = "memory-compact-replay")]
 pub use memory_compact_replay::memory_compact_replay;
+
+#[cfg(feature = "production-lease-head")]
+mod production_lease_head;
+#[cfg(feature = "production-lease-head")]
+pub use production_lease_head::production_lease_head;
+
+#[cfg(feature = "production-queued-receipt-binding")]
+mod production_queued_receipt_binding;
+#[cfg(feature = "production-queued-receipt-binding")]
+pub use production_queued_receipt_binding::production_queued_receipt_binding;

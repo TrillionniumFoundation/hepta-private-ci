@@ -2,6 +2,12 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_LEASE_HEAD").is_some() {
+        link_native("production_lease_head");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_QUEUED_RECEIPT_BINDING").is_some() {
+        link_native("production_queued_receipt_binding");
+    }
     if std::env::var_os("CARGO_FEATURE_MEMORY_COMPACT_REPLAY").is_some() {
         link_native("memory_compact_replay");
     }

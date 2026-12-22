@@ -73,6 +73,14 @@ mod terminal_journal;
 
 use terminal_journal::TerminalObservation;
 
+#[cfg(feature = "hia-native")]
+#[path = "production_lease_head_native.rs"]
+mod lease_head_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_queued_receipt_binding.rs"]
+mod queued_receipt_binding;
+
 #[path = "production_writer_lock.rs"]
 mod writer_lock;
 use writer_lock::DurableWriterLock;
@@ -477,6 +485,21 @@ impl ProductionDurableWriter {
     /// Open a writer only after external authority verification and a WAL/FULL
     /// durability check. Acquisition/reopen is CAS-protected by the
     /// append-only lease chain.
+    #[cfg(feature = "hia-native")]
+    pub async fn open<V>(
+        store: CognitiveStore,
+        authority: ProductionAuthorityLease,
+        verifier: &V,
+        lease_id: impl Into<String>,
+        generation: u64,
+    ) -> Result<Self, ProductionWriterError>
+    where
+        V: ProductionAuthorityVerifier + ?Sized,
+    {
+        lease_head_native::open(store, authority, verifier, lease_id, generation).await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub async fn open<V>(
         store: CognitiveStore,
         authority: ProductionAuthorityLease,
@@ -1103,6 +1126,7 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn validate_queued_receipt(
         &self,
         receipt: &ProductionQueuedReceipt,
@@ -1126,6 +1150,14 @@ impl ProductionDurableWriter {
             return Err(ProductionWriterError::StaleReceipt);
         }
         Ok(())
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn validate_queued_receipt(
+        &self,
+        receipt: &ProductionQueuedReceipt,
+    ) -> Result<(), ProductionWriterError> {
+        queued_receipt_binding::validate(self, receipt)
     }
 
     #[cfg(test)]
