@@ -1,0 +1,542 @@
+{
+  "schema": "hepta.finite-policy-alignment.v1",
+  "completed": true,
+  "source_sha256": "dcfdbd6a97069886492d9eb97d74212859e24e379afa4228ff8c7f11b90e492c",
+  "mathematical_examples": 1,
+  "states": 3,
+  "legal_deterministic_policies": 12,
+  "exact_C_regret_identities": 12,
+  "exact_parent_advantage_identities": 12,
+  "pointwise_safe_policies": 3,
+  "new_model_calls": 0,
+  "head196_worlds_recomputed": 0,
+  "production_changes": false,
+  "baseline": {
+    "policy": [
+      "left",
+      "take",
+      "zero"
+    ],
+    "root": {
+      "exact": "9/10",
+      "display": 0.9
+    },
+    "occupancy": [
+      "1",
+      "1",
+      "0"
+    ],
+    "C_gaps": [
+      "1/10",
+      "0",
+      "1"
+    ],
+    "A_parent": [
+      "0",
+      "0",
+      "0"
+    ],
+    "regret": {
+      "exact": "1/10",
+      "display": 0.1
+    },
+    "gain": {
+      "exact": "0",
+      "display": 0.0
+    },
+    "pointwise_safe": true
+  },
+  "local_gap_counterexample": {
+    "policy": [
+      "right",
+      "take",
+      "tiny"
+    ],
+    "root": {
+      "exact": "1/100",
+      "display": 0.01
+    },
+    "occupancy": [
+      "1",
+      "0",
+      "1"
+    ],
+    "C_gaps": [
+      "0",
+      "0",
+      "99/100"
+    ],
+    "A_parent": [
+      "-9/10",
+      "0",
+      "1/100"
+    ],
+    "regret": {
+      "exact": "99/100",
+      "display": 0.99
+    },
+    "gain": {
+      "exact": "-89/100",
+      "display": -0.89
+    },
+    "pointwise_safe": false
+  },
+  "coordinated_improvement": {
+    "policy": [
+      "right",
+      "take",
+      "take"
+    ],
+    "root": {
+      "exact": "1",
+      "display": 1.0
+    },
+    "occupancy": [
+      "1",
+      "0",
+      "1"
+    ],
+    "C_gaps": [
+      "0",
+      "0",
+      "0"
+    ],
+    "A_parent": [
+      "-9/10",
+      "0",
+      "1"
+    ],
+    "regret": {
+      "exact": "0",
+      "display": 0.0
+    },
+    "gain": {
+      "exact": "1/10",
+      "display": 0.1
+    },
+    "pointwise_safe": false
+  },
+  "all_policies": [
+    {
+      "policy": [
+        "left",
+        "take",
+        "take"
+      ],
+      "root": {
+        "exact": "9/10",
+        "display": 0.9
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "0",
+        "0"
+      ],
+      "A_parent": [
+        "0",
+        "0",
+        "1"
+      ],
+      "regret": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "gain": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "pointwise_safe": true
+    },
+    {
+      "policy": [
+        "left",
+        "take",
+        "tiny"
+      ],
+      "root": {
+        "exact": "9/10",
+        "display": 0.9
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "0",
+        "99/100"
+      ],
+      "A_parent": [
+        "0",
+        "0",
+        "1/100"
+      ],
+      "regret": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "gain": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "pointwise_safe": true
+    },
+    {
+      "policy": [
+        "left",
+        "take",
+        "zero"
+      ],
+      "root": {
+        "exact": "9/10",
+        "display": 0.9
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "0",
+        "1"
+      ],
+      "A_parent": [
+        "0",
+        "0",
+        "0"
+      ],
+      "regret": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "gain": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "pointwise_safe": true
+    },
+    {
+      "policy": [
+        "left",
+        "zero",
+        "take"
+      ],
+      "root": {
+        "exact": "-1/10",
+        "display": -0.1
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "1",
+        "0"
+      ],
+      "A_parent": [
+        "0",
+        "-1",
+        "1"
+      ],
+      "regret": {
+        "exact": "11/10",
+        "display": 1.1
+      },
+      "gain": {
+        "exact": "-1",
+        "display": -1.0
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "left",
+        "zero",
+        "tiny"
+      ],
+      "root": {
+        "exact": "-1/10",
+        "display": -0.1
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "1",
+        "99/100"
+      ],
+      "A_parent": [
+        "0",
+        "-1",
+        "1/100"
+      ],
+      "regret": {
+        "exact": "11/10",
+        "display": 1.1
+      },
+      "gain": {
+        "exact": "-1",
+        "display": -1.0
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "left",
+        "zero",
+        "zero"
+      ],
+      "root": {
+        "exact": "-1/10",
+        "display": -0.1
+      },
+      "occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "C_gaps": [
+        "1/10",
+        "1",
+        "1"
+      ],
+      "A_parent": [
+        "0",
+        "-1",
+        "0"
+      ],
+      "regret": {
+        "exact": "11/10",
+        "display": 1.1
+      },
+      "gain": {
+        "exact": "-1",
+        "display": -1.0
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "take",
+        "take"
+      ],
+      "root": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "0",
+        "0"
+      ],
+      "A_parent": [
+        "-9/10",
+        "0",
+        "1"
+      ],
+      "regret": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "gain": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "take",
+        "tiny"
+      ],
+      "root": {
+        "exact": "1/100",
+        "display": 0.01
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "0",
+        "99/100"
+      ],
+      "A_parent": [
+        "-9/10",
+        "0",
+        "1/100"
+      ],
+      "regret": {
+        "exact": "99/100",
+        "display": 0.99
+      },
+      "gain": {
+        "exact": "-89/100",
+        "display": -0.89
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "take",
+        "zero"
+      ],
+      "root": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "0",
+        "1"
+      ],
+      "A_parent": [
+        "-9/10",
+        "0",
+        "0"
+      ],
+      "regret": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "gain": {
+        "exact": "-9/10",
+        "display": -0.9
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "zero",
+        "take"
+      ],
+      "root": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "1",
+        "0"
+      ],
+      "A_parent": [
+        "-9/10",
+        "-1",
+        "1"
+      ],
+      "regret": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "gain": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "zero",
+        "tiny"
+      ],
+      "root": {
+        "exact": "1/100",
+        "display": 0.01
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "1",
+        "99/100"
+      ],
+      "A_parent": [
+        "-9/10",
+        "-1",
+        "1/100"
+      ],
+      "regret": {
+        "exact": "99/100",
+        "display": 0.99
+      },
+      "gain": {
+        "exact": "-89/100",
+        "display": -0.89
+      },
+      "pointwise_safe": false
+    },
+    {
+      "policy": [
+        "right",
+        "zero",
+        "zero"
+      ],
+      "root": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "C_gaps": [
+        "0",
+        "1",
+        "1"
+      ],
+      "A_parent": [
+        "-9/10",
+        "-1",
+        "0"
+      ],
+      "regret": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "gain": {
+        "exact": "-9/10",
+        "display": -0.9
+      },
+      "pointwise_safe": false
+    }
+  ],
+  "scope": "Exact mathematical finite-DAG example, independent of the exposed head196 data; no learned policy or risk guarantee."
+}

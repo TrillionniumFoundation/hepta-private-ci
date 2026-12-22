@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.policy-alignment-static-review-source-observation.v1",
+  "reviewer": "/root/source_checkpoint",
+  "new_numerical_runs_by_reviewer": 0,
+  "scope": "Static full-file review plus read of existing authoritative job state/output. Original results not modified.",
+  "file_observations": [
+    {
+      "path": "/private/tmp/hepta-policy-alignment-d01ae8c518bc/THEORY.md",
+      "bytes": 8768,
+      "sha256": "cfde099ddfd37a0cb87a6f45f3469dd8ed4ef53770150a2dac8176c44abaaa6b"
+    },
+    {
+      "path": "/private/tmp/hepta-policy-alignment-d01ae8c518bc/verify.py",
+      "bytes": 5718,
+      "sha256": "dcfdbd6a97069886492d9eb97d74212859e24e379afa4228ff8c7f11b90e492c"
+    },
+    {
+      "path": "/private/tmp/hepta-policy-alignment-d01ae8c518bc/README.md",
+      "bytes": 974,
+      "sha256": "8963d8b0e85e7aefc7c2ead9ab2280a5ac051185f0b7c7f1bab9082b1c885901"
+    },
+    {
+      "path": "/private/tmp/hepta-policy-alignment-d01ae8c518bc/run-normal/RESULTS.json",
+      "bytes": 8629,
+      "sha256": "61f14760a34866d3e80218ad5e0e14d5ab3ad07cfd3a1a56a266b500d67d682b"
+    }
+  ],
+  "existing_run_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797902207668,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29b5288e2-d253-6f28\",\n  \"launch_nonce\": \"e4c7fc43355872ab6f3d30ee0acc60a2\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 885,\n      \"stored\": 885\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "existing_run_streams": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b5288e2-d253-6f28\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b0a202022636f6d6d616e64223a205b0a2020202022707974686f6e33222c0a20202020227665726966792e7079222c0a20202020222d2d6f7574707574222c0a202020202272756e2d6e6f726d616c220a20205d2c0a202022657869745f636f6465223a20302c0a20202277616c6c5f7365636f6e6473223a20302e30343030323933373439393839393431372c0a202022736f757263655f66696c6573223a207b0a20202020225448454f52592e6d64223a207b0a202020202020226279746573223a20383736382c0a20202020202022736861323536223a202263666465303939646466643337613063623837613666343566333436396464386564346566353337373031353061326461633831373663343461626161613662220a202020207d2c0a2020202022524541444d452e6d64223a207b0a202020202020226279746573223a203937342c0a20202020202022736861323536223a202238393633643862306538356537616566633763326561643961623232383061356163303531313835663062376337663162616239303832623163383835393031220a202020207d2c0a20202020227665726966792e7079223a207b0a202020202020226279746573223a20353731382c0a20202020202022736861323536223a202264636664626436613937303639383836343932643965623937643734323132383539653234653337396166613432323866663863376631316239306534393263220a202020207d0a20207d2c0a202022726573756c74223a20227b5c22636f6d706c657465645c223a20747275652c205c226f75747075745c223a205c222f707269766174652f746d702f68657074612d706f6c6963792d616c69676e6d656e742d6430316165386335313862632f72756e2d6e6f726d616c2f524553554c54532e6a736f6e5c222c205c2262797465735c223a20383632392c205c227368613235365c223a205c22363166313437363061333438363664336538303231386164356530653134643561623361643037636664336131613536613236366235303064363764363832625c222c205c22706f6c69636965735c223a2031322c205c226c6f63616c5f6761705f6761696e5c223a205c222d38392f3130305c222c205c22636f6f7264696e617465645f6761696e5c223a205c22312f31305c227d5c6e222c0a202022737464657272223a2022220a7d0a\",\n    \"eof\": true,\n    \"next_offset\": 885,\n    \"offset\": 0,\n    \"size\": 885,\n    \"text\": \"{\\n  \\\"command\\\": [\\n    \\\"python3\\\",\\n    \\\"verify.py\\\",\\n    \\\"--output\\\",\\n    \\\"run-normal\\\"\\n  ],\\n  \\\"exit_code\\\": 0,\\n  \\\"wall_seconds\\\": 0.04002937499899417,\\n  \\\"source_files\\\": {\\n    \\\"THEORY.md\\\": {\\n      \\\"bytes\\\": 8768,\\n      \\\"sha256\\\": \\\"cfde099ddfd37a0cb87a6f45f3469dd8ed4ef53770150a2dac8176c44abaaa6b\\\"\\n    },\\n    \\\"README.md\\\": {\\n      \\\"bytes\\\": 974,\\n      \\\"sha256\\\": \\\"8963d8b0e85e7aefc7c2ead9ab2280a5ac051185f0b7c7f1bab9082b1c885901\\\"\\n    },\\n    \\\"verify.py\\\": {\\n      \\\"bytes\\\": 5718,\\n      \\\"sha256\\\": \\\"dcfdbd6a97069886492d9eb97d74212859e24e379afa4228ff8c7f11b90e492c\\\"\\n    }\\n  },\\n  \\\"result\\\": \\\"{\\\\\\\"completed\\\\\\\": true, \\\\\\\"output\\\\\\\": \\\\\\\"/private/tmp/hepta-policy-alignment-d01ae8c518bc/run-normal/RESULTS.json\\\\\\\", \\\\\\\"bytes\\\\\\\": 8629, \\\\\\\"sha256\\\\\\\": \\\\\\\"61f14760a34866d3e80218ad5e0e14d5ab3ad07cfd3a1a56a266b500d67d682b\\\\\\\", \\\\\\\"policies\\\\\\\": 12, \\\\\\\"local_gap_gain\\\\\\\": \\\\\\\"-89/100\\\\\\\", \\\\\\\"coordinated_gain\\\\\\\": \\\\\\\"1/10\\\\\\\"}\\\\n\\\",\\n  \\\"stderr\\\": \\\"\\\"\\n}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "review_write_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"edec19588eb0171e299b8ea29bcddcb4eb6fc0aba7285b33dc7b108e7ed6bdc3\",\"size\":9467,\"version\":\"16777232:823537406:9467:1797902503683306016:1797902503683692432\",\"written\":9467}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
