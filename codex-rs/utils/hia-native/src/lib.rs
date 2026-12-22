@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "ledger-validation",
     feature = "tabular-grid-lookup",
     feature = "cognitive-learned-order",
     feature = "memory-engram-active-confidence",
@@ -461,3 +462,8 @@ pub use ndu_aggregation::ndu_aggregation;
 mod artifact_lifecycle;
 #[cfg(feature = "artifact-lifecycle")]
 pub use artifact_lifecycle::artifact_lifecycle;
+
+#[cfg(feature = "ledger-validation")]
+mod ledger_validation;
+#[cfg(feature = "ledger-validation")]
+pub use ledger_validation::ledger_validation;

@@ -37,6 +37,9 @@ pub(crate) fn validate(assignment: &RetrievalAssignmentFact) -> Result<(), Ledge
     control[..8].copy_from_slice(&1_u64.to_le_bytes());
     let before = control;
     let mut output = [0_u8; 8];
+    #[cfg(test)]
+    crate::validation_native_test_support::check_transport()
+        .map_err(|_| LedgerError::InternalInvariant)?;
     let written =
         codex_utils_hia_native::learning_ledger_retrieval(&source, &mut output, &mut control)
             .map_err(|_| LedgerError::InternalInvariant)?;

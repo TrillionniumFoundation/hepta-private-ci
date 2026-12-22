@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_LEDGER_VALIDATION").is_some() {
+        link_native("ledger_validation");
+    }
     if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
         link_native("artifact_lifecycle");
     }

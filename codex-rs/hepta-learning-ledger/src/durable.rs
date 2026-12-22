@@ -74,6 +74,15 @@ pub enum DurableLedgerError {
     Semantic(LedgerError),
 }
 
+impl DurableLedgerError {
+    pub(crate) fn replayed_semantic(error: LedgerError) -> Self {
+        match error {
+            LedgerError::NativeBoundary => Self::Semantic(error),
+            _ => Self::Corrupt,
+        }
+    }
+}
+
 impl fmt::Display for DurableLedgerError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{self:?}")
@@ -395,14 +404,14 @@ fn replay_frames(
         let event = decode_event(&frame[48..48 + size as usize])?;
         let prepared = core
             .prepare(event)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         if prepared.disposition != AppendDisposition::Appended
             || encode_frame(&prepared.record)? != frame
         {
             return Err(DurableLedgerError::Corrupt);
         }
         core.apply(prepared)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         cursor += total as u64;
     }
     if let LedgerRecovery::Acknowledged(anchor) = recovery {
