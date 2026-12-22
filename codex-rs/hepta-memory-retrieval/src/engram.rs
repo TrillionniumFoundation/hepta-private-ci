@@ -679,6 +679,7 @@ impl EngramRecallReceiptV1 {
         Ok(())
     }
 
+    #[cfg(any(not(feature = "hia-native"), test))]
     pub(crate) fn support_strength(
         &self,
         record_id: &StableId,

@@ -1092,3 +1092,6 @@ fn generation_union_order_preserves_full_input_error_priority() {
 
 #[path = "generation_bound_channel_order_tests.rs"]
 mod channel_order_tests;
+
+#[path = "generation_bound_support_lookup_tests.rs"]
+mod support_lookup_tests;

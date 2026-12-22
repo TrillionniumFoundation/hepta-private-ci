@@ -174,8 +174,8 @@
     },
     {
       "path": "hia/tests/test_ndu_aggregation_abi.py",
-      "bytes": 2652,
-      "sha256": "e0372164eea6a5744889be01f409f8290d47f6c2e98e6f4d1f4421891706bdd3"
+      "bytes": 2955,
+      "sha256": "b918436c24580281f9ccf9366c89763fc07331c1625791f0ea47582655c0eaa6"
     },
     {
       "path": "codex-rs/hepta-ndu/src/owner.rs",
@@ -194,8 +194,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 63352,
-      "sha256": "3b79185487fbcf59a8f93f7d4c1d444cb9b510c0ab354a27a3d9b216e16d72a4"
+      "bytes": 63403,
+      "sha256": "05eed103b8b84a099f3fc88ba04b048f346ae95ebe0bb9cf9ef2a2ca6275f1d5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
@@ -224,8 +224,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-      "bytes": 48753,
-      "sha256": "38ae784e80e81301f5d4bf922f9a23f7e5b068de54409f8141aa2d6c41474d98"
+      "bytes": 49079,
+      "sha256": "92f19613ffb011d6e089666cc31858a13818f864d8850d82c36ba8beb7b36646"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -304,8 +304,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 163799,
-      "sha256": "1e4395e7cc037f920748cb889a8b1e825d4fbe6f28f81e60909f3ab66247c485"
+      "bytes": 164033,
+      "sha256": "4a9de3616baf2186e240cb86ef19c58ce28342d5204d70054c5a1c934c11e106"
     },
     {
       "path": "hia/consumer_manifest.py",
@@ -321,6 +321,26 @@
       "path": "bazel/rules/hia_gnu_consumers.bzl",
       "bytes": 7536,
       "sha256": "a4b6eb27669ae68991de10d36ba37ff861e56b743db7512739acf73ba7bbeb02"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+      "bytes": 38807,
+      "sha256": "2c5f69646643e053c67632be20b796c002a2ad4749319aa039f563aa913e49e7"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs",
+      "bytes": 4238,
+      "sha256": "5d73f2960aad0b92353a4810b9fb24206d0d77366393a707b38b80e1e400e5f7"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs",
+      "bytes": 15593,
+      "sha256": "1eab999cb32f0fea28b59ea5a040036adfa76c1225fbbef1930a80f8e2b95fed"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs",
+      "bytes": 8248,
+      "sha256": "dd495bf010ec83809e964424a8b878c16bef0729f53ad18b7343a2fd8786f312"
     },
     {
       "path": "hia/tests/ndu_original_runtime.py",
@@ -451,5 +471,76 @@
     "current_native_owner_qualification": "NOT_RUN",
     "planned_owner_method_count": 168,
     "historical_qualification_transferred": false
+  },
+  "memory_support_lookup_consumer": {
+    "integration_base": {
+      "commit": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "tree": "4256a9f6b7df55acca95f32feb9ffc784bca27b6"
+    },
+    "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "function": "RecallPacketV1::validate_with_support_lookup",
+    "adapter": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs",
+    "selected_operation": "Existing ndu_aggregation operator 2 SignedMaximum, one initially vacant slot. No new kernel, opcode, ABI, feature, platform, or pin.",
+    "production_routes": [
+      "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum",
+      "GeneratedRecallV1::validate -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum",
+      "Memory execute_owner_observation -> observe_retrieval_assignment -> GeneratedRecallV1::validate -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum"
+    ],
+    "public_domain": "The original packet validator admits the complete Engram receipt first: at most 448 active nodes, each with at most 512 canonically sorted unique full (StableId, Revision) support entries and activation in 1..=ONE. The unchanged selection loop has at most 16 records. The first record is queried once; each subsequent record queries previous then current, at most 31 calls.",
+    "identity": "Host binary_search_by retains the full original StableId comparator and complete u64 Revision. No ID bytes, hashes, ranks, or compressed identifiers enter the numerical frame.",
+    "initial_state": "Operator 2, present=0, value=0. No match returns None. The first matching update makes the slot present, including raw zero or i64::MIN. Subsequent updates use full signed comparison. Unlike the existing batched positive-map consumer, this helper never initializes a present zero or clamps values.",
+    "private_domain": "The original unbounded Rust Option maximum method and complete frozen reference remain available without hia-native and under cfg(test). The new codec admits full i64 activation bits within its explicit 448/512 transport bounds; it does not replace the old helper on oversized private collections.",
+    "buffer_bounds": {
+      "slots": 1,
+      "updates_max": 448,
+      "source_max_bytes": 7224,
+      "output_bytes": 64,
+      "workspace_bytes": 16,
+      "calls_per_packet_max": 31
+    },
+    "reply_checks": [
+      "Exact returned byte count 64",
+      "Six header words exactly [1,1,0,updates,u64::MAX,0]",
+      "No updates requires present=0,value=0",
+      "With updates, require present=1 and value bitwise equal to one matched input; signed maximum computation remains in the locked kernel"
+    ],
+    "error_order": "Original packet digests/disposition/bounds/authority and full receipt validation precede every query. Original selection digest/score/collections/duplicate/support-membership checks remain before that selection query. Queries retain first, previous, current positions. Native or protocol failure propagates RecallErrorV1::Arithmetic at that position with no fallback; original missing-support, ordering, channel-count and final packet-digest errors retain their original positions.",
+    "atomicity": "The complete packet, receipt, nodes and supports stay immutably borrowed. All frame and reply data remain local; late-field or bridge errors expose no partial change.",
+    "default_feature": "Default maximum delegates to the untouched wide support_strength method and wraps its Option in Ok. The public result and public API are unchanged.",
+    "semantic_reference": {
+      "revision": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 63352,
+      "sha256": "3b79185487fbcf59a8f93f7d4c1d444cb9b510c0ab354a27a3d9b216e16d72a4",
+      "git_blob": "d03e842d7d65c025bb4feec69526007e841b893d",
+      "function": "EngramRecallReceiptV1::support_strength",
+      "function_bytes": 726,
+      "function_sha256": "832c846771ecd96704fa071ef6db898a44560de80fb6dbcf1d392ee3cfc5b4c6",
+      "function_git_blob": "926fde90d1217d93a4a8654dfe6c878e6fdee679"
+    },
+    "validator_reference": {
+      "revision": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 48753,
+      "sha256": "38ae784e80e81301f5d4bf922f9a23f7e5b068de54409f8141aa2d6c41474d98",
+      "git_blob": "ca2eab50a4a8065be77b4f065bc4b2911e2df585",
+      "function": "RecallPacketV1::validate",
+      "function_bytes": 8142,
+      "function_sha256": "40ac402ccd484c9df31aa9639e2093a7edfc53975d7f12c183a497276116de73",
+      "function_git_blob": "ff103337bae2f5749327e8f105ca6870cd019180"
+    },
+    "reference_scope": "Frozen full validator and maximum bodies are copied with receiver/callee spelling changes only. Frozen maximum never calls the new adapter or production maximum. The existing receipt validator and digest calculation remain shared and are not claimed as an independent whole-product oracle.",
+    "ordinary_tests": {
+      "paths": [
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs"
+      ],
+      "new_methods": 4,
+      "prior_owner_methods": 168,
+      "planned_owner_methods": 172,
+      "qualification": "NOT_RUN",
+      "injected_reply_qualification": "TRANSPORT_ONLY_NOT_NATIVE"
+    },
+    "native_qualification": "NOT_RUN for this candidate; existing NDU2704, learned3372, default168, native168, Bazel168 and CI results do not transfer."
   }
 }
