@@ -20,7 +20,7 @@ use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
 use crate::lease::read_lease;
-use crate::lease::remove_lease;
+use crate::lease::read_matrix_lease;
 use crate::lease::validate_lease;
 use crate::lease::write_lease;
 use crate::process_exit_recovery::WitnessRecovery;
@@ -32,6 +32,16 @@ use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
 use crate::runtime::is_live_lifecycle;
+
+#[path = "recovery_ownership.rs"]
+mod ownership;
+
+#[cfg(any(unix, test))]
+pub(crate) use ownership::process_ownership_ready;
+
+#[cfg(test)]
+#[path = "recovery_ownership_tests.rs"]
+mod ownership_tests;
 
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn restore_release_state(
@@ -93,6 +103,13 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        // Neither a rejected companion identity nor a retained terminating
+        // companion authorizes a new main generation.
+        if slot.matrix.runtime.is_some()
+            || read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
+        {
+            return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
+        }
         #[cfg(unix)]
         crate::observed_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
         #[cfg(unix)]
@@ -484,12 +501,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 self.recover_exact_missing(agent_id, slot, record, &lease)?;
             }
             Adoption::Rejected => {
-                let unresolved_control = control_evidence?.is_some();
-                // Rejected identity is not absence for an outstanding exact
-                // termination intent. Retain its lease and deny replacement.
-                if !unresolved_control {
-                    remove_lease(record.layout.run_root(), &lease)?;
-                }
+                control_evidence?;
+                // Rejected identity is not proof that the process is absent.
+                // Keep its lease even without a pending control request.
                 let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
                     self.transition_without_runtime(
                         agent_id,

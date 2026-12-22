@@ -34,6 +34,14 @@ pub struct NeuronFeatureJournalRecordV1 {
 #[derive(Clone, Debug, Default)]
 pub(super) struct NeuronFeatureRequestJournal {
     pub(super) records: BTreeMap<String, NeuronFeatureJournalRecordV1>,
+    // Install the validated record and its exact pending liability together.
+    pending_receipt_bytes: u64,
+}
+
+struct NeuronFeatureRequestUpdate {
+    request_id: String,
+    record: NeuronFeatureJournalRecordV1,
+    pending_receipt_bytes: u64,
 }
 
 impl DurableInferenceControl {
@@ -158,29 +166,24 @@ impl DurableInferenceControl {
         if self.features.records.contains_key(event.request_id()) {
             return Err(Error::Conflict);
         }
-        let mut next = self.features.requests.clone();
-        next.apply(event, &self.records)?;
+        let next = self.features.requests.prepare(event, &self.records)?;
         // Replace only this profile's pending liability. The shared append
         // preserves every other feature/capture/material/Neuron/generation reserve.
         let reserved = self
             .features
             .pending_response_bytes()
             .checked_sub(self.features.requests.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(next.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(next.pending_receipt_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         self.append_with_legacy_feature_budget(&encoded, reserved)?;
-        self.features.requests = next;
+        self.features.requests.install(next);
         Ok(())
     }
 }
 
 impl NeuronFeatureRequestJournal {
     pub(super) fn pending_receipt_bytes(&self) -> u64 {
-        self.records
-            .values()
-            .filter(|r| r.receipt.is_none())
-            .count() as u64
-            * MAX_EVENT_BYTES as u64
+        self.pending_receipt_bytes
     }
 
     pub(super) fn replay(
@@ -197,14 +200,16 @@ impl NeuronFeatureRequestJournal {
         if legacy.contains_key(event.request_id()) {
             return Err(Error::Conflict);
         }
-        self.apply(event, owners)
+        let next = self.prepare(event, owners)?;
+        self.install(next);
+        Ok(())
     }
 
-    fn apply(
-        &mut self,
+    fn prepare(
+        &self,
         event: Event,
         owners: &BTreeMap<String, RequestRecord>,
-    ) -> Result<(), Error> {
+    ) -> Result<NeuronFeatureRequestUpdate, Error> {
         match event {
             Event::Begin { frozen } => {
                 let record = frozen.decode()?;
@@ -214,7 +219,15 @@ impl NeuronFeatureRequestJournal {
                 if owner.state != RequestState::Assigned || self.records.contains_key(id) {
                     return Err(Error::Conflict);
                 }
-                self.records.insert(id.to_string(), record);
+                let pending_receipt_bytes = self
+                    .pending_receipt_bytes
+                    .checked_add(MAX_EVENT_BYTES as u64)
+                    .ok_or(Error::ArithmeticOverflow)?;
+                Ok(NeuronFeatureRequestUpdate {
+                    request_id: id.to_string(),
+                    record,
+                    pending_receipt_bytes,
+                })
             }
             Event::Observation {
                 request_id,
@@ -222,16 +235,30 @@ impl NeuronFeatureRequestJournal {
             } => {
                 let record = self
                     .records
-                    .get_mut(&request_id)
+                    .get(&request_id)
                     .ok_or(Error::RequestNotFound)?;
                 let receipt = observed.decode(record)?;
                 if record.receipt.is_some() {
                     return Err(Error::Conflict);
                 }
-                record.receipt = Some(receipt);
+                let pending_receipt_bytes = self
+                    .pending_receipt_bytes
+                    .checked_sub(MAX_EVENT_BYTES as u64)
+                    .ok_or(Error::ArithmeticOverflow)?;
+                let mut next = record.clone();
+                next.receipt = Some(receipt);
+                Ok(NeuronFeatureRequestUpdate {
+                    request_id,
+                    record: next,
+                    pending_receipt_bytes,
+                })
             }
         }
-        Ok(())
+    }
+
+    fn install(&mut self, next: NeuronFeatureRequestUpdate) {
+        self.records.insert(next.request_id, next.record);
+        self.pending_receipt_bytes = next.pending_receipt_bytes;
     }
 }
 

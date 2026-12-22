@@ -105,18 +105,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // reports a per-Agent fault. Otherwise an adoption error could
                 // hide a recovery-required signed intent or restart/release
                 // fence and incorrectly make the daemon appear ready.
-                supervisor.restore_release_state(&agent_id, slot, &record)?;
                 let mut process_fault =
-                    supervisor.recover_slot(&agent_id, slot, &record, now).err();
-                // Exact main-process adoption may resolve a newer active release.
-                // Restore that release's Matrix window before orphan recovery can
-                // charge and persist another companion failure.
-                supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
-                if process_fault.is_none() {
-                    process_fault = supervisor
-                        .recover_matrix_companion(&agent_id, slot, &record, now)
-                        .err();
-                }
+                    supervisor.recover_ownership_and_hydration(&agent_id, slot, &record, now)?;
                 let restart_fault = supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 process_fault = process_fault.or(restart_fault);
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
@@ -339,7 +329,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         if slot.runtime.is_some() {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
-        if crate::lease::read_lease(record.layout.run_root())?.is_some() {
+        if crate::lease::read_lease(record.layout.run_root())?.is_some()
+            || slot.matrix.runtime.is_some()
+            || crate::lease::read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
+        {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
         if !matches!(
