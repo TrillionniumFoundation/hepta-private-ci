@@ -120,6 +120,8 @@ runtime 已有状态迁移、旧 writer fence、在途消息检查及回滚；le
 
 后续在 Pocket4 独立完整 checkout 上使用仓库要求的 Rust 1.96.0 修正格式，实际 `just fmt --base …`、`just fmt --check --base …` 和 `git diff --check` 均 exit 0；新提交的两个源文件与该检查产物逐字节一致。新 head 最初查询为 queued；后续架构 CI 的 base-merge lane 在 prospective merge 身份校验处 failure、未运行后面的 native 步骤，source-head lane 仍在执行。旧 head 的两个 lane 后来在第 21 步被取消，但第 19 步已完成的成功记录保留。原生测试、scoped lint 和完整 CI 继续按提交身份分别核验，PR 保持 draft。详见 [CANARY_NATIVE_VALIDATION_ZH.md](CANARY_NATIVE_VALIDATION_ZH.md) 及 [CANARY_FORMATTED_HEAD_CI.json](CANARY_FORMATTED_HEAD_CI.json)。已有 71 项 Python readiness/audit 工具测试单独记账，它们不代替 native canary 测试或模型收益实验。
 
+失败日志进一步确认：事件 base `2d265df…` 与 GitHub prospective merge 第一父 `c5f660f…` 不同，source 同为 `f20712c…`；该失败发生在身份检查，不能写成 native 测试失败或代码冲突。随后已将当时 main `fb2dadf20d79ed579c9047da993c1f9ab5f3519e` 正常合入修复分支，双亲提交为 `bec173c5d5378d00ac06a0056fe4a3243c19b981`。回读确认相对该 main 仅保留两处 canary 文件修改，两个源文件 blob 与此前已格式检查的版本一致。没有修改 CI gate 或重跑旧冻结事件；新事件的最终状态单列，见 [CANARY_MAIN_REFRESH.json](CANARY_MAIN_REFRESH.json) 与 [CANARY_NEW_HEAD_FAILURE_ZH.md](CANARY_NEW_HEAD_FAILURE_ZH.md)。这次同步不意味着已全面审查初始基线之后的全部 main 增量。
+
 ## 八、下一轮闭合顺序与成功标准
 
 | 待闭合问题 | 最小可复现交付与验收 |
@@ -136,7 +138,7 @@ RSI 的关键观测是“改进器的改进能力”发生可重复提高，而�
 
 为避免把不同进度混在一起，后续应分别报告三种能力：固定学习规则能否改进任务模型；系统能否提出并选出更有效的更新规则或结构；更新后的改进器能否在未见任务与同预算下，继续产生质量更高的下一代改进。第一项已有具体研究基础，后两项需要独立的代际证据。某次通过编译、数值一致或冷恢复，解决的是相应工程前提；某个候选获得一次更高分，也还不足以证明改进能力可以递归保持。
 
-本轮按用户优先级尝试 heptaruntime 的 Colab/Kaggle 资源。desktop、rog、ai395及原HIA路径未确认可达；后续main/Mac与pocket4认证SSH探测成功，pocket4还确认存在Rust/just工具链，继续用于原生验证。可用主机的已核查路径未发现hepta-compute适配器，未启动新的Colab/Kaggle任务。连续功能资格使用本机可用的**原已构建 HIA 库**，并明确记录执行环境；这不是新的 HIA 构建或大规模训练。后续需要训练及扩展统计单元的工作继续优先使用可实际访问的 Colab/Kaggle。持续工作应由具体推导、实现、实验、独立核验和下一片修正构成；不能用固定每小时两项任务或单个拉长到二十小时的实验代替阻断清单的闭合。每个已闭合项都要说明来源、执行、核验与范围；未闭合项继续保留，运行时间本身不提升证据等级。
+本轮按用户优先级尝试 heptaruntime 的 Colab/Kaggle 资源。desktop、rog、ai395及原HIA路径未确认可达；后续main/Mac与pocket4认证SSH探测成功，pocket4还实际完成了原生工程格式检查。虽然主shell PATH未发现hepta-compute，已知pocket4 runtime checkout的文件定位返回过cloud-compute router入口；进一步获取其CLI和worker状态时SSH及文件读取未完成，因此可用性仍未决，不能推断资源不存在。新main只读调查job `1a29b5f6c15-d253-704c` 为launch_unknown，保留原身份，未重派；详见 [COMPUTE_ACCESS_ZH.md](COMPUTE_ACCESS_ZH.md)。未启动新的Colab/Kaggle任务。连续功能资格使用本机可用的**原已构建 HIA 库**，并明确记录执行环境；这不是新的 HIA 构建或大规模训练。后续需要训练及扩展统计单元的工作继续优先使用可实际访问的 Colab/Kaggle。持续工作应由具体推导、实现、实验、独立核验和下一片修正构成；不能用固定每小时两项任务或单个拉长到二十小时的实验代替阻断清单的闭合。每个已闭合项都要说明来源、执行、核验与范围；未闭合项继续保留，运行时间本身不提升证据等级。
 
 ## 固定来源索引
 
