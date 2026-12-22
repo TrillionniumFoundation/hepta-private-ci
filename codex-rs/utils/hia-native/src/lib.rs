@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "cognitive-revalidation",
     feature = "ledger-validation",
     feature = "tabular-grid-lookup",
     feature = "cognitive-learned-order",
@@ -473,3 +474,8 @@ pub use ledger_validation::ledger_validation;
 mod intuition_routing;
 #[cfg(feature = "intuition-routing")]
 pub use intuition_routing::intuition_routing;
+
+#[cfg(feature = "cognitive-revalidation")]
+mod revalidation;
+#[cfg(feature = "cognitive-revalidation")]
+pub use revalidation::cognitive_revalidation;

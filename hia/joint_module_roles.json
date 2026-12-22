@@ -3359,6 +3359,42 @@
       "abi_contract": "hia/intuition_routing.buffer_contract.json",
       "source_sha256": "7650a0d104d7b732e3f27fd53932bc03171fce0b93fd3ca8703d93958dfbce0e",
       "source_git_blob": "4a8f01361ff4f9f2b53ae9ec472f9edd94b076ea"
+    },
+    {
+      "module": "cognitive_revalidation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revalidation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing revalidate_memory_candidate_tx after unchanged scope authorization, same-transaction head revision lookup and complete explanation decoding. HIA compares the full ordered original scope, content hash, verification, lifecycle reason, signed validity, citation IDs and source hashes, KG generation and digest; eligibility remains last. Bounded borrowed frames stream all original lengths without truncation or a new String/Vec bound. NativeBoundary is propagated without Rust decision fallback. SQL, one read snapshot, authoritative writers and recovery remain with their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "link_feature": "cognitive-revalidation"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ],
+          "link_feature": "cognitive-revalidation"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revalidation_abi.py",
+      "source_git_blob": "9e6f1f6dd6ce155728a9734021dd67f8ef694516",
+      "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
+      "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8",
+      "authored_from_revision": "8ac08058580e8546e7aa8433dbaf05cec4c57db6",
+      "abi_contract": "hia/cognitive_revalidation.buffer_contract.json"
     }
   ],
   "platform_components": [
