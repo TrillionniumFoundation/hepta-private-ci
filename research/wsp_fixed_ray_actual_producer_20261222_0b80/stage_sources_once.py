@@ -2,7 +2,7 @@
 import base64,hashlib,json,os,resource,signal,stat,sys,time
 from pathlib import Path
 
-ROOT=Path('/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v1')
+ROOT=Path('/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v2')
 NAMES={'SOURCE_ORIGINS.json', 'affine_regions.py', 'PROTOCOL_FROZEN.json', 'run_once.py', 'cached_program.py', 'numeric_profile.py', 'ray_pipeline.py', 'joint_deploy.original.py', 'PROPOSAL_H_LOG.json', 'prepare_protocol.py', 'PROPOSAL_H_STATUS.json', 'dyadic_direction.py', 'ORIGINAL_NUMERIC_PROFILE.json', 'producer_pipeline.py', 'input_io.py', 'METHOD_ZH.md'}
 
 def need(ok,message):

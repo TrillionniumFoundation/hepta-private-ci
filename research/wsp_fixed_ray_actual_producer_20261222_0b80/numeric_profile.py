@@ -47,8 +47,15 @@ def profile(np, expected):
     need(all(os.environ.get(k) == '1' for k in THREADS), 'all numerical threads fixed1')
     fd = os.open('/proc/self/maps', os.O_RDONLY | os.O_CLOEXEC)
     try:
-        raw = os.read(fd, (1 << 20) + 1)
-        need(len(raw) <= 1 << 20 and not os.read(fd, 1), 'bounded complete process maps')
+        chunks, total = [], 0
+        while True:
+            part = os.read(fd, min(65536, (1 << 20) + 1 - total))
+            if not part:
+                break
+            total += len(part)
+            need(total <= 1 << 20, 'bounded complete process maps')
+            chunks.append(part)
+        raw = b''.join(chunks)
     finally:
         os.close(fd)
     libraries = sorted({line.split()[-1] for line in raw.decode().splitlines()
