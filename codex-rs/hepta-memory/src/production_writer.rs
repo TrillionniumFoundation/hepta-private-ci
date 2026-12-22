@@ -74,6 +74,14 @@ mod terminal_journal;
 use terminal_journal::TerminalObservation;
 
 #[cfg(feature = "hia-native")]
+#[path = "production_authority_validation.rs"]
+mod authority_validation;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_cognitive_receipt_validation.rs"]
+mod cognitive_receipt_validation;
+
+#[cfg(feature = "hia-native")]
 #[path = "production_lease_head_native.rs"]
 mod lease_head_native;
 
@@ -279,6 +287,15 @@ impl ProductionAuthorityLease {
         now_unix_seconds >= self.lease_expires_at_unix_seconds
     }
 
+    #[cfg(feature = "hia-native")]
+    pub(crate) fn validate_for_agent(
+        &self,
+        agent_id: &AgentId,
+    ) -> Result<(), ProductionWriterError> {
+        authority_validation::validate(self, agent_id)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub(crate) fn validate_for_agent(
         &self,
         agent_id: &AgentId,
@@ -364,6 +381,12 @@ impl ProductionCognitiveMutationReceiptV1 {
         production_cognitive_receipt_digest(self)
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn validate(&self) -> Result<(), ProductionWriterError> {
+        cognitive_receipt_validation::validate(self)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn validate(&self) -> Result<(), ProductionWriterError> {
         if self.schema_version != PRODUCTION_COGNITIVE_MUTATION_SCHEMA_VERSION
             || self.namespace != PRODUCTION_COGNITIVE_MUTATION_NAMESPACE

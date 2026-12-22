@@ -3447,6 +3447,76 @@
       "integration_parent": "29407e419a4d802d2439e802e81feb8e0d66d36a",
       "abi_contract": "hia/production_reconciliation_batch.buffer_contract.json",
       "source_origin": "New SOURCE_ONLY production loop source based on the fixed actual 29407 method. V3 closes effect-reply limit permissions; v4 adds observer-time authority revocation coverage. No native, Rust consumer, whole owner or earlier isolated result transfers."
+    },
+    {
+      "module": "production_authority_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_authority_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionAuthorityLease::validate_for_agent, called by ProductionDurableWriter::open and verify_authority and CognitiveStore::open_with_recovery; AgentdProductionWriterHost retains the same store and original sole writer. HIA compares full AgentIds before the original single clock read and full unsigned expiry before the original token digest.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_authority_validation_abi.py",
+      "source_git_blob": "dab4569839be027863a4bcf6965da60aaa2b1e2b",
+      "source_sha256": "fd3362c07384320cbdd10aa9c15d59e8bcf86bd63b12ca71206e5a5556ddc6da",
+      "integration_parent": "3a6e23c320916bc4feaa4095375543ca4422d2bd",
+      "source_comparison_tree": "8a6c61bd3fb6acf434134573adbc3eec13ae1041",
+      "abi_contract": "hia/production_authority_validation.buffer_contract.json",
+      "source_origin": "SOURCE_ONLY on the exact actual published120 commit and clean physical source; the new121 candidate itself has not been executed. The independent original function remains test-only; no native, consumer or authority qualification transfers."
+    },
+    {
+      "module": "production_cognitive_receipt_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_cognitive_receipt_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionCognitiveMutationReceiptV1::validate. The original remember_with_kg/correct_with_kg/forget_with_kg production methods call it after their existing transaction commit. HIA owns schema/namespace/external-effect short circuits and the two complete digest comparisons. The original fallible write serialization/hash and original receipt hash retain their exact positions and error objects.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_cognitive_receipt_validation_abi.py",
+      "source_git_blob": "0fb2ab775d366eab43da476775423d4c3c615f15",
+      "source_sha256": "266eb0b1c131574044368c0574091540cd065716bc6d6d6d6c8a4db78b93cd2e",
+      "integration_parent": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+      "source_comparison_tree": "9e60283946421b063d8cea82f128fc96a749e445",
+      "abi_contract": "hia/production_cognitive_receipt_validation.buffer_contract.json",
+      "source_origin": "SOURCE_ONLY on the exact published and clean route-policy120 source. No compiler, raw ABI, Rust consumer, database or whole writer qualification transfers from that parent."
     }
   ],
   "platform_components": [

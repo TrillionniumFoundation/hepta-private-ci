@@ -90,6 +90,8 @@ impl Error for NativeAbiError {}
     feature = "production-reconciliation-batch",
     feature = "memory-compact-replay",
     feature = "production-lease-head",
+    feature = "production-authority-validation",
+    feature = "production-cognitive-receipt-validation",
     feature = "sqlite-reconcile-transaction",
     feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
@@ -516,6 +518,16 @@ pub use production_queued_receipt_binding::production_queued_receipt_binding;
 mod production_final_use_dispatch_binding;
 #[cfg(feature = "production-final-use-dispatch-binding")]
 pub use production_final_use_dispatch_binding::production_final_use_dispatch_binding;
+
+#[cfg(feature = "production-authority-validation")]
+mod production_authority_validation;
+#[cfg(feature = "production-authority-validation")]
+pub use production_authority_validation::production_authority_validation;
+
+#[cfg(feature = "production-cognitive-receipt-validation")]
+mod production_cognitive_receipt_validation;
+#[cfg(feature = "production-cognitive-receipt-validation")]
+pub use production_cognitive_receipt_validation::production_cognitive_receipt_validation;
 
 #[cfg(feature = "production-reconciliation-batch")]
 mod production_reconciliation_batch;

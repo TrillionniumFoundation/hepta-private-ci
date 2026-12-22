@@ -2,6 +2,12 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_AUTHORITY_VALIDATION").is_some() {
+        link_native("production_authority_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_COGNITIVE_RECEIPT_VALIDATION").is_some() {
+        link_native("production_cognitive_receipt_validation");
+    }
     if std::env::var_os("CARGO_FEATURE_PRODUCTION_FINAL_USE_DISPATCH_BINDING").is_some() {
         link_native("production_final_use_dispatch_binding");
     }
