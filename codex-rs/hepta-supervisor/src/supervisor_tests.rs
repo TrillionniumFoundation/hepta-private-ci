@@ -786,20 +786,14 @@ fn recovered_running_restart_settles_pending_budget_before_next_claim()
     let now = Instant::now();
     let (mut supervisor, _) =
         Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
-    supervisor.start_release(
-        &fleet.first,
-        admitted_release(&fleet, &fleet.first, "recoverable-v1")?,
-        now,
-    )?;
-    control.set_healthy(&fleet.first);
-    assert_eq!(supervisor.tick(now), TickReport::default());
-
     let record = fleet
         .registry
         .load()?
         .agent(&fleet.first)
         .expect("registered agent")
         .clone();
+    // This fixture needs a genuine replacement: claim its operation while no
+    // process is owned, then bind the exact child that is acquired afterwards.
     let first_claim = crate::restart_budget::claim_restart(
         record.layout.run_root(),
         config().restart_max_attempts,
@@ -808,6 +802,43 @@ fn recovered_running_restart_settles_pending_budget_before_next_claim()
     )
     .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     assert_eq!(first_claim.attempt, 1);
+    crate::restart_lineage::begin(
+        record.layout.run_root(),
+        &fleet.first,
+        first_claim.window_started_unix_ms,
+        first_claim.attempt,
+        /*predecessor*/ None,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    supervisor.start_release(
+        &fleet.first,
+        admitted_release(&fleet, &fleet.first, "recoverable-v1")?,
+        now,
+    )?;
+    let lease = crate::lease::read_lease(record.layout.run_root())?
+        .expect("exact returned replacement lease");
+    let replacement = crate::restart_lineage::RestartProcessWitness::new(
+        lease.spawn_generation,
+        lease.identity,
+        lease.release_id,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    crate::restart_lineage::bind_replacement(
+        record.layout.run_root(),
+        &fleet.first,
+        first_claim.window_started_unix_ms,
+        first_claim.attempt,
+        replacement,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    control.set_healthy(&fleet.first);
+    // Model Running becoming durable before the former owner completes the
+    // canonical restart. Do not run its healthy tick before this crash cut.
+    fleet.registry.compare_and_transition(
+        &fleet.first,
+        lease.spawn_generation,
+        AgentLifecycle::Running,
+    )?;
     drop(supervisor);
 
     let (mut recovered, report) =
@@ -817,11 +848,22 @@ fn recovered_running_restart_settles_pending_budget_before_next_claim()
         .snapshot(&fleet.first)
         .expect("adopted replacement");
     assert!(adopted.active);
+    assert!(!adopted.restart_pending);
     assert_eq!(adopted.restart_attempt, 1);
+    assert!(
+        crate::restart_journal::read_main_restart_budget(record.layout.run_root())?
+            .expect("canonical replacement claim")
+            .pending
+    );
 
     // Exact adoption is not enough to settle the attempt; a fresh ready
     // observation of the running replacement is required.
     assert_eq!(recovered.tick(now), TickReport::default());
+    assert!(
+        !crate::restart_journal::read_main_restart_budget(record.layout.run_root())?
+            .expect("completed replacement claim")
+            .pending
+    );
     recovered.restart(&fleet.first, now)?;
     assert_eq!(
         recovered
