@@ -203,8 +203,8 @@ impl MatrixSdkClient {
         #[cfg(test)]
         startup_diagnostics::event("finish_startup", diagnostic_started, "start");
         // Local persistence can finish after its deadline. Reject an expired
-        // client before event-cache activation, without pretending that an
-        // already completed session/store write has been rolled back.
+        // client before exposing it to sync/send callers. SDK 0.20 initializes
+        // its event cache during build; completed store writes are not rolled back.
         if tokio::time::Instant::now() >= startup_deadline {
             #[cfg(test)]
             startup_diagnostics::event(
@@ -219,7 +219,7 @@ impl MatrixSdkClient {
         startup_diagnostics::event("finish_startup_identity", diagnostic_started, "ready");
         #[cfg(test)]
         startup_diagnostics::event("finish_startup_event_cache", diagnostic_started, "start");
-        self.enable_event_cache()?;
+        self.require_event_cache()?;
         #[cfg(test)]
         startup_diagnostics::event("finish_startup_event_cache", diagnostic_started, "ready");
         if tokio::time::Instant::now() >= startup_deadline {
@@ -345,6 +345,7 @@ impl MatrixSdkClient {
         let client = Client::builder()
             .homeserver_url(config.binding.homeserver.as_str())
             .sqlite_store_with_cache_path(paths.state(), paths.cache(), store_passphrase)
+            .with_event_cache(/*enable*/ true)
             .handle_refresh_tokens()
             .build()
             .await
@@ -574,18 +575,21 @@ impl MatrixSdkClient {
         result
     }
 
-    fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
+    // SDK 0.20 initializes an enabled cache before ClientBuilder::build returns.
+    // A missing cache must still reject readiness; there is no subscribe call.
+    fn require_event_cache(&self) -> Result<(), MatrixSdkError> {
         #[cfg(test)]
         let diagnostic_started = std::time::Instant::now();
-        self.client.event_cache().subscribe().map_err(|_| {
+        if self.client.event_cache().is_none() {
             #[cfg(test)]
             startup_diagnostics::event(
-                "enable_event_cache",
+                "require_event_cache",
                 diagnostic_started,
-                "subscription_error",
+                "cache_unavailable",
             );
-            MatrixSdkError::Initialization
-        })
+            return Err(MatrixSdkError::Initialization);
+        }
+        Ok(())
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
