@@ -3,7 +3,7 @@ use super::ExecExpiration;
 use super::ExecParams;
 use super::SandboxPermissions;
 use super::exec_windows_sandbox;
-use crate::error::CodexErr;
+use codex_protocol::error::CodexErr;
 use anyhow::Result;
 use codex_protocol::config_types::WindowsSandboxLevel;
 use codex_protocol::models::PermissionProfile;

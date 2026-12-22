@@ -28,6 +28,7 @@ mod shadow;
 #[path = "runtime_transaction.rs"]
 mod transaction;
 
+pub use prepared::PreparedNeuronTickV1;
 pub use shadow::NeuronShadowRuntime;
 pub use shadow::NeuronShadowRuntimeV1;
 
@@ -402,6 +403,19 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             tick,
             expires_unix_ms,
         )
+    }
+
+    /// Read bounded physical journal and witness bytes for qualification.
+    /// Both reads use the live owner's handles and retain their locks and cursors.
+    /// This does not reconcile pending publication or create a reusable reader.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<[Vec<u8>; 2], NeuronRuntimeError> {
+        let journal = self.journal.qualification_file_bytes(max_bytes)?;
+        let witness = self.witness.qualification_file_bytes(max_bytes)?;
+        Ok([journal, witness])
     }
 
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {

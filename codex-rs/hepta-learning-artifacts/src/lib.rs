@@ -13,6 +13,7 @@ mod cell_definition_owner;
 mod cell_parameter_bundle;
 mod cell_parameter_bundle_owner;
 mod cell_parameter_bundle_wire;
+mod cell_parameter_bytes;
 mod closure_v2;
 mod dataset_revocation;
 mod durability;
@@ -146,6 +147,10 @@ pub use cell_parameter_bundle_wire::decode_cell_parameter_bundle_owner_snapshot_
 pub use cell_parameter_bundle_wire::decode_cell_parameter_bundle_wire_v1;
 pub use cell_parameter_bundle_wire::encode_cell_parameter_bundle_owner_snapshot_v1;
 pub use cell_parameter_bundle_wire::encode_cell_parameter_bundle_wire_v1;
+pub use cell_parameter_bytes::CellParameterBytesErrorV1;
+pub use cell_parameter_bytes::CellParameterFilesV1;
+pub use cell_parameter_bytes::LoadedCellParameterBytesV1;
+pub use cell_parameter_bytes::load_cell_parameter_bytes_v1;
 pub use closure_v2::ArtifactClosureError;
 pub use closure_v2::ArtifactLifecycleEventV1;
 pub use closure_v2::ArtifactLifecycleStateV1;

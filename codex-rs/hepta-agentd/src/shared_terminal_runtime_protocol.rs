@@ -6,6 +6,8 @@ use std::sync::Arc;
 use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_intelligence::OutcomeCreditClosureRequestV2;
+use codex_hepta_intelligence::OutcomeCreditHistoryReceiptV1;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
@@ -69,6 +71,14 @@ pub enum SharedTerminalRuntimeRequestV1 {
         outcome: Box<AuthenticatedOutcomeV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    /// Inspect the complete retained original request on the existing owner.
+    /// This process-local message is not durable request storage or new authority.
+    HistoricalOutcomeCredit {
+        decision_predecessor: Digest32,
+        decision: Box<ProductionDecisionV2>,
+        decision_evidence: Box<SignedLearningEvidenceV1>,
+        closure: Box<OutcomeCreditClosureRequestV2>,
+    },
     Freeze {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
@@ -122,6 +132,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
+    HistoricalOutcomeCredit(Box<OutcomeCreditHistoryReceiptV1>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
     Candidate(Box<SharedTerminalCandidateV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
@@ -139,6 +150,7 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
     LedgerCommittedUnacknowledged(AppendReceipt),
     PublicationAcknowledged(ArtifactPublicationReceiptV1),
     HistoricalAppend(HistoricalAppendReceiptV1),
+    HistoricalOutcomeCredit(OutcomeCreditHistoryReceiptV1),
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -241,6 +253,16 @@ impl SharedTerminalRuntimeHandleV1 {
                     "native Decision candidate bounds",
                 ));
             }
+        }
+        if let SharedTerminalRuntimeRequestV1::HistoricalOutcomeCredit {
+            decision, closure, ..
+        } = &request
+            && (!(1..=128).contains(&decision.candidate_ids.len())
+                || !(1..=256).contains(&closure.credit.allocations.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "historical Outcome/Credit request bounds",
+            ));
         }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and

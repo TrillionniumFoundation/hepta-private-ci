@@ -679,6 +679,7 @@ pub use neuron_cell_learning_evaluation::CellLearningEvaluationErrorV1;
 pub use neuron_cell_learning_evaluation::prepare_cell_learning_evaluation_v1;
 pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
 pub use neuron_runtime::AgentdNeuronOwner;
+pub use neuron_runtime::PreparedAgentdNeuronTickV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
 pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;

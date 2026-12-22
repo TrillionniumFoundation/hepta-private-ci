@@ -96,6 +96,7 @@ pub(super) fn handler_error_class(error: &AgentdError) -> &'static str {
     match error {
         AgentdError::Invalid(_) => "invalid",
         AgentdError::GenerationFenced(_) => "generation_fenced",
+        AgentdError::ProductionOwnerShutdown { .. } => "production_owner_shutdown",
         AgentdError::CognitiveWriteRuntimeUnavailable => "cognitive_unavailable",
         AgentdError::Protocol(_) => "protocol",
         AgentdError::Compaction(_) | AgentdError::CompactionSourceUse(_) => "compaction",

@@ -15,11 +15,33 @@ use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_neuron::PreparedNeuronTickV1;
 
 use crate::neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 use crate::neuron_selected_artifact::NeuronCandidateModelArtifactV1;
 use crate::neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
 use crate::neuron_selected_artifact::read_owner_neuron_model_descriptor_v1;
+
+/// Unpublished work created by one live Agentd Neuron owner.
+/// Only that owner can commit it. There is no checkpoint import, public
+/// constructor or serialization path. Dropping it leaves the journal and
+/// witness unchanged, but the preparation's model work has already occurred.
+pub struct PreparedAgentdNeuronTickV1 {
+    prepared: PreparedNeuronTickV1,
+}
+
+impl PreparedAgentdNeuronTickV1 {
+    /// Inspect the input bound to this preparation.
+    pub fn input(&self) -> &NeuronTickInputV1 {
+        self.prepared.input()
+    }
+
+    /// Inspect provisional output without a durable acknowledgement or grant
+    /// to use the model, signal or checkpoint. Journal sizes remain projected.
+    pub fn preview(&self) -> &NeuronRuntimeOutputV1 {
+        self.prepared.preview()
+    }
+}
 
 pub struct AgentdNeuronOwner<W, P>
 where
@@ -48,6 +70,30 @@ where
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
+    }
+
+    /// Execute through this owner's inference-control port without publishing.
+    /// Model work executes during preparation; dropping the token does not
+    /// undo it. The host still owns model-use and publication authorization.
+    pub fn prepare(
+        &mut self,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedAgentdNeuronTickV1, NeuronRuntimeError> {
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        let prepared = self
+            .runtime
+            .prepare_with_inference_control(&mut model, input)?;
+        Ok(PreparedAgentdNeuronTickV1 { prepared })
+    }
+
+    /// Consume this live owner's token after rechecking its input, journal
+    /// frontier and witness. No model runs again. The Ready wait retains the
+    /// runtime's existing accounting; pending publication uses `tick` recovery.
+    pub fn commit(
+        &mut self,
+        prepared: PreparedAgentdNeuronTickV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.runtime.commit_prepared(prepared.prepared)
     }
 
     /// Read the actual bound Neuron owner's current diagnostic checkpoint.

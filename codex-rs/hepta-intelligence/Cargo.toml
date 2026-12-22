@@ -34,6 +34,7 @@ serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-state-observation"] }
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-neuron = { path = "../hepta-neuron" }

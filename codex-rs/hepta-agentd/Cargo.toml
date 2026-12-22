@@ -155,6 +155,7 @@ windows-sys = { version = "0.52", features = [
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
+codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read"] }
 codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
 insta = { workspace = true }
 codex-hepta-operations = { workspace = true }
