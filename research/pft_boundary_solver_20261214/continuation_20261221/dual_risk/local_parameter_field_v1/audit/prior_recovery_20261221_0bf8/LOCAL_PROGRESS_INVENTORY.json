@@ -1,0 +1,126 @@
+{
+  "schema": "pft_preexisting_host_evidence_inventory_0bf8_v1",
+  "baseline_commit": "5a2bee2f68a8856541198d034a680ea313cf9aad",
+  "baseline_branch": "research/pft-dual-risk-20261221-95e8",
+  "inventory_scope": "Named research directories on the already used execution host; this is not a whole-host scan and is not a claim about later Git commits.",
+  "items": [
+    {
+      "path": "theory/dense_actual_v1/run_v1",
+      "status": "preexisting_completed_success",
+      "original_job": "1a29a123444-d253-55b9",
+      "result_sha256": "008b1ff2a22e5e0258771057c9e234bbe4f6bd2fffbf59766a95a47180732835",
+      "result_bytes": 135785,
+      "checks": 27,
+      "raw_json_exactly_recovered": true,
+      "raw_arrays_transferred": false,
+      "scope": "Frozen dense_mixed field actual Pythia-14m validation, not a new fit and not a change to failed dense_stored primary result."
+    },
+    {
+      "path": "theory/shared_kernel_field_v2/run_v1/RESULTS.json",
+      "status": "preexisting_reported_executed",
+      "result_bytes": 73590,
+      "result_sha256": "d9da17da42b3bfd8f30e8cf8bd0d72f142d253c05ea483135b29972a95f9f6bb",
+      "producer_checks": 337,
+      "evidence": "audit/shared_kernel_field_review_v1/RESULT_DELIVERABLE_MANIFEST.json and INDEPENDENT_RESULT_REVIEW_ZH.md, read in full",
+      "raw_result_recovered": false,
+      "independent_reexecution_by_this_audit": false
+    },
+    {
+      "path": "audit/shared_kernel_field_review_v1",
+      "status": "preexisting_independent_replay",
+      "checks_passed": 713,
+      "checks_total": 713,
+      "replay_bytes": 81331,
+      "replay_sha256": "0f7b7c4a544f5fbc3ac8a244ed55067431e1fdd1c512ee96eda4e66014bd4483",
+      "original_job": "1a29a057886-d253-54a3",
+      "read_and_recovered": [
+        "RESULT_DELIVERABLE_MANIFEST.json",
+        "INDEPENDENT_RESULT_REVIEW_ZH.md"
+      ],
+      "replay_raw_result_recovered": false,
+      "scope": "F64 saved-solution diagnostics, no outward rounding, no model, optimizer or new sample."
+    },
+    {
+      "path": "theory/matched_noise_fbsde_v1",
+      "status": "proof_protocol_checker_only_in_successful_directory_listing",
+      "files": [
+        {
+          "name": "PROOF_ZH.md",
+          "bytes": 14986,
+          "sha256": "0cce785eb2a0c18a6e981aa985dbf2b9b76ca4844c40038cade715d7323f662e"
+        },
+        {
+          "name": "check_synthetic.py",
+          "bytes": 20548,
+          "sha256": "9744e4357fe7461ebf3b4188d48e98f59e1f78918de53bdf4ce542250c7b93ba"
+        },
+        {
+          "name": "PROTOCOL.json",
+          "bytes": 2767,
+          "sha256": "a006e6295d45237d986c59afae5c37d5d5eb2028e5ab8745580b4789f9ea565e"
+        }
+      ],
+      "formal_run_result_seen": false,
+      "read_and_recovered_review": "audit/matched_noise_fbsde_review_v1/INDEPENDENT_REVIEW_ZH.md",
+      "scope": "Already existing matched-noise HJB/Cole-Hopf/Gibbs/FBSDE derivation and synthetic protocol; do not attribute core theory as newly invented by the later matched_diffusion supplement.",
+      "original_three_files_recovered": true,
+      "recovery_executed_checker": false
+    },
+    {
+      "path": "native/shared_backbone_batch_v1",
+      "status": "preexisting_completed_success_recovered",
+      "git_baseline_has_formal_run_result": false,
+      "host_directory_listing_succeeded": true,
+      "no_model_run_started_by_this_audit": true,
+      "scope": "Fixed 64 exposed 128-token prefixes, CPU F32/eager, B=1/8/32, three full rounds. Original saved results and reviews recovered; no new model execution, no array transfer and no claim arrays are in Git.",
+      "host_access_restored": true,
+      "original_model_job": "1a299f7095d-d253-536d",
+      "original_source_commit": "810eb5528b144e3744cc5ba4d6510e7946f3b856",
+      "result_bytes": 8049,
+      "result_sha256": "ece063a9d1051e1f8fcc7aaa9099736b06d2bdd546037268990f21798b5b4223",
+      "original_independent_checks": 1434,
+      "original_independent_replay_sha256": "2c8f0ce64dab9f2937e860c1998349e2ff44c4187acc1a6126e20c824db051f1",
+      "original_independent_replay_bytes": 664519,
+      "previous_host_access_error": "SSH original deadline expired / multiplexed session refused"
+    }
+  ],
+  "recovered_reviews": [
+    {
+      "path": "audit/matched_noise_fbsde_review_v1/INDEPENDENT_REVIEW_ZH.md",
+      "sha256": "799d5e23bd8d0aed145eabc1011fa6c73d7b2b7d0cb684343c53e5490588f08e",
+      "bytes": 5982,
+      "version": "66306:45627248:5982:1797881250351036110:1797881250351036110"
+    },
+    {
+      "path": "audit/shared_kernel_field_review_v1/RESULT_DELIVERABLE_MANIFEST.json",
+      "sha256": "5ab3815bdc181bf6f0c96ff26c35e518a790e1d576638bb60987dcada7f03a7b",
+      "bytes": 2844,
+      "version": "66306:45532918:2844:1797880497498580728:1797880497501580717"
+    },
+    {
+      "path": "audit/shared_kernel_field_review_v1/INDEPENDENT_RESULT_REVIEW_ZH.md",
+      "sha256": "343a0bdaf4798b0c68f82dac577456c4977e3a2b15f4437b5f3d4c38389881c0",
+      "bytes": 3187,
+      "version": "66306:45532917:3187:1797880469299692709:1797880469301692701"
+    }
+  ],
+  "latest_readonly_inventory_attempt": {
+    "job_id": "1a29b3d6e87-d253-6d29",
+    "purpose": "Shallow directory metadata inventory only",
+    "launch_outcome": "unknown",
+    "status_query_failed_transport": true,
+    "timeout_seconds": 30,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "nice": 19,
+    "no_automatic_retry": true,
+    "no_model_import_or_invocation": true,
+    "subsequent_status_query": "Remote private job directory missing after transport recovered; no success claimed and no resubmission."
+  },
+  "limitations": [
+    "The earlier directory scan itself was not obtained. A later successful exact native/shared_backbone_batch_v1 listing plus immutable file reads establish that experiment and its analysis already existed.",
+    "This audit did not reproduce already finished training, fit, model observation or random sampling.",
+    "Recovery receipts establish byte identity and process provenance; full-array independent verification is separate work."
+  ],
+  "additional_recovery_receipt": "ADDITIONAL_RECOVERY_RECEIPT.json"
+}

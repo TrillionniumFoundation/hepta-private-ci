@@ -1,0 +1,157 @@
+{
+  "schema": "pft.shared-backbone-batch.actual-process-receipt.v1",
+  "frozen_commit": "810eb5528b144e3744cc5ba4d6510e7946f3b856",
+  "source_manifest": {
+    "bytes": 873,
+    "sha256": "2ca70bc3a88f8fc2b4aed6ebd4924066bc1a71c993ace1dd55c9fa822ad6586c"
+  },
+  "host_role": "authorized existing ROG CPU operator host",
+  "job_id": "1a299f7095d-d253-536d",
+  "idempotency_key": "pft-shared-backbone-batch-95e8-v1",
+  "request_digest": "a7d15cda411d968b1a6ea4cac84e090d14762e5646f1706aaa91f753ff089526",
+  "reused": false,
+  "launch_state": "launched",
+  "created_unix_ms": 1797879433565,
+  "terminal": {
+    "at_unix_ms": 1797879440274,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a299f7095d-d253-536d",
+    "launch_nonce": "6920e3dbe75a28c46ef5ac23ee6a8de5",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 123,
+        "stored": 123
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "requested_resources": {
+    "external_timeout_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 200,
+    "nice": 15
+  },
+  "effective_resources": {
+    "affinity_cpu_count": 32,
+    "cpu_period": 100000,
+    "cpu_quota": 200000,
+    "loadavg": [
+      0.58203125,
+      1.10888671875,
+      1.03515625
+    ],
+    "memory_max_bytes": 1073741824
+  },
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.3",
+    "thread_environment": {
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "torch_execution": {
+    "attention": "eager",
+    "deterministic": true,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "interop_threads": 1,
+    "threads": 2
+  },
+  "child_launches": 1,
+  "model_loads": 1,
+  "model_counts": {
+    "backbone_completed": 225,
+    "backbone_started": 225,
+    "head_completed": 225,
+    "head_started": 225,
+    "prefixes_completed": 617,
+    "prefixes_started": 617,
+    "tokens_completed": 78976,
+    "tokens_started": 78976
+  },
+  "completed": true,
+  "all_checks_passed": true,
+  "all_numerical_gates_passed": true,
+  "worker_timing": {
+    "cpu_ns": 7201369810,
+    "wall_ns": 5582114245
+  },
+  "supervisor_wall_seconds": 6.128853143192828,
+  "maximum_rss_kib": 549128,
+  "automatic_retries": 0,
+  "model_hooks_installed": 0,
+  "new_unseen_inputs": 0,
+  "fitting_calls": 0,
+  "sys_setprofile_used": false,
+  "parent_preserved": true,
+  "input": {
+    "bytes": 13991,
+    "sha256": "29497774028ab7e7ec2d42878fd4c4af6c79037d31ef53dedfd38985a63f5309"
+  },
+  "original_artifacts": {
+    "RESULTS.json": {
+      "bytes": 8049,
+      "sha256": "ece063a9d1051e1f8fcc7aaa9099736b06d2bdd546037268990f21798b5b4223"
+    },
+    "WORKER_RESULTS.json": {
+      "bytes": 41375,
+      "sha256": "5ba4e7375a9c91c77627f7a9ab37c279f2cd6b82b99ea97479aa3b211459851b"
+    },
+    "STDOUT.txt": {
+      "bytes": 410,
+      "sha256": "51b4bac65e7e8576ebe81a00c8e0258f340a58580f97be139dab54dc259b08c6"
+    },
+    "STDERR.txt": {
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    }
+  },
+  "original_run": {
+    "files": 41,
+    "bytes": 116780625,
+    "npy_files": 18,
+    "npy_bytes": 116197632
+  },
+  "monetary_cost": {
+    "value": null,
+    "reason": "No monetary billing data supplied by the self-hosted ROG execution receipt; not inferred from elapsed time."
+  },
+  "prior_failed_runs_removed": false,
+  "postprocessing_scope": "Saved-output analysis and independent verification only; no additional model forward, warm-up or timed group."
+}
