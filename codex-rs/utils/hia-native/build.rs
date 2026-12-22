@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_MEMORY_COMPACT_REPLAY").is_some() {
+        link_native("memory_compact_replay");
+    }
     if std::env::var_os("CARGO_FEATURE_SQLITE_RECONCILE_TRANSACTION").is_some() {
         link_native("sqlite_reconcile_transaction");
     }

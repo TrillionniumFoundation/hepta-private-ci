@@ -501,7 +501,7 @@ impl LocalCompactExecutor {
             )));
         }
         let mut entries = Vec::with_capacity(rows.len());
-        for row in rows {
+        for (row_index, row) in rows.into_iter().enumerate() {
             let sequence: i64 = row
                 .try_get("sequence")
                 .map_err(crate::cognitive_store::unavailable)?;
@@ -565,8 +565,9 @@ impl LocalCompactExecutor {
                     "event owner or fence does not match executor".to_string(),
                 ));
             }
-            let entry: CompactPersistenceEvent = serde_json::from_str(event_json)
-                .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
+            let entry: CompactPersistenceEvent =
+                crate::compact_persistence::decode_compact_event_at(event_json, row_index)
+                    .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
             if sequence != i64::try_from(entry.sequence).unwrap_or(i64::MAX)
                 || authority_epoch != entry.authority_epoch
                 || owner_epoch != entry.owner_epoch
@@ -1214,3 +1215,7 @@ fn validate_text(
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "local_compact_metadata_tests.rs"]
+mod metadata_tests;
