@@ -1,5 +1,7 @@
 """Validate route metadata without compiling or executing fixture build scripts."""
 from copy import deepcopy
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -166,6 +168,53 @@ class ConsumerManifestRoutes(unittest.TestCase):
         self.replace("codex-rs/ext/skills/Cargo.toml", ", optional = true", "")
         with self.assertRaisesRegex(ValueError, "optional domain dependency"):
             self.select()
+
+
+class CurrentBufferContractInputs(unittest.TestCase):
+    def test_current_qualification_inputs_match_repository_sources(self):
+        contracts = sorted((ROOT / "hia").rglob("*buffer_contract.json"))
+        self.assertTrue(contracts, "no buffer contracts were discovered")
+        checked = 0
+        for contract_path in contracts:
+            contract = json.loads(contract_path.read_bytes())
+            for field in ("qualification_inputs", "qualification_sources"):
+                if field not in contract:
+                    continue
+                declared = contract[field]
+                # Operations has an existing path -> SHA256 map. Other
+                # contracts declare full current-input identity records.
+                if isinstance(declared, dict):
+                    rows = [{"path": path, "sha256": sha256}
+                            for path, sha256 in declared.items()]
+                else:
+                    self.assertIsInstance(declared, list, str(contract_path))
+                    rows = declared
+                self.assertTrue(rows, f"empty {field}: {contract_path}")
+                seen = set()
+                for row in rows:
+                    with self.subTest(contract=contract_path.relative_to(ROOT).as_posix(),
+                                      field=field, path=row["path"]):
+                        relative = Path(row["path"])
+                        self.assertTrue(relative.parts and not relative.is_absolute()
+                                        and ".." not in relative.parts
+                                        and relative.as_posix() == row["path"],
+                                        "qualification path must be canonical and relative")
+                        self.assertNotIn(row["path"], seen, "duplicate qualification input")
+                        seen.add(row["path"])
+                        path = (ROOT / relative).resolve(strict=True)
+                        self.assertTrue(path.is_relative_to(ROOT.resolve()) and path.is_file(),
+                                        "qualification input must be a repository file")
+                        raw = path.read_bytes()
+                        if not isinstance(declared, dict):
+                            self.assertEqual(len(raw), row["bytes"], row["path"])
+                        self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"],
+                                         row["path"])
+                        if "git_blob" in row:
+                            framed = b"blob " + str(len(raw)).encode() + b"\0" + raw
+                            self.assertEqual(hashlib.sha1(framed).hexdigest(), row["git_blob"],
+                                             row["path"])
+                        checked += 1
+        self.assertGreater(checked, 0, "no current qualification inputs were checked")
 
 
 if __name__ == "__main__":
