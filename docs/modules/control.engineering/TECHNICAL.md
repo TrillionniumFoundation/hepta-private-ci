@@ -66,9 +66,9 @@ The bounded V8 engineering-control source and execution claims above apply only 
 
 | Planned delivery | Exact member roots | Current boundary |
 |---|---|---|
-| `HIA-DELIVERY-INSTALL-PROVENANCE` | `codex-rs/install-context`; `codex-rs/utils/build-identity` | Ownership partitions remain open for `codex-rs/utils/build-identity`; other listed assignments are maintenance only. |
+| `HIA-DELIVERY-INSTALL-PROVENANCE` | `codex-rs/install-context`; `codex-rs/utils/build-identity` | Install-context runtime maintenance and build-identity engineering package maintenance are explicitly registered; execution qualification remains pending. |
 | `HIA-DELIVERY-SCHEMA-TOOLS` | `codex-rs/app-server-protocol-noop-macros`; `codex-rs/codex-backend-openapi-models` | Maintenance is registered; language migration and execution qualification remain pending. |
-| `HIA-DELIVERY-QUALIFICATION-TOOLS` | `codex-rs/app-server/tests/common`; `codex-rs/cloud-tasks-mock-client`; `codex-rs/core/tests/common`; `codex-rs/exec-server/tests/support`; `codex-rs/mcp-server/tests/common`; `codex-rs/test-binary-support`; `codex-rs/utils/cargo-bin` | Ownership partitions remain open for `codex-rs/test-binary-support`, `codex-rs/utils/cargo-bin`; other listed assignments are maintenance only. |
+| `HIA-DELIVERY-QUALIFICATION-TOOLS` | `codex-rs/app-server/tests/common`; `codex-rs/cloud-tasks-mock-client`; `codex-rs/core/tests/common`; `codex-rs/exec-server/tests/support`; `codex-rs/mcp-server/tests/common`; `codex-rs/test-binary-support`; `codex-rs/utils/cargo-bin` | Owner-specific fixtures retain their runtime/UI maintenance; the shared executable-dispatch and Cargo/Bazel locator packages have explicit engineering maintenance only. |
 | `HIA-DELIVERY-HOST-UTILITIES` | `codex-rs/async-utils`; `codex-rs/file-watcher`; `codex-rs/process-hardening`; `codex-rs/uds`; `codex-rs/utils/cache`; `codex-rs/utils/path-uri`; `codex-rs/utils/pty`; `codex-rs/utils/readiness`; `codex-rs/utils/rustls-provider`; `codex-rs/utils/sleep-inhibitor`; `codex-rs/utils/string` | Ownership partitions remain open for `codex-rs/utils/readiness`; other listed assignments are maintenance only. |
 | `HIA-DELIVERY-NETWORK-UTILITIES` | `codex-rs/http-client`; `codex-rs/websocket-client` | Maintenance is registered; language migration and execution qualification remain pending. |
 | `HIA-DELIVERY-OBSERVABILITY` | `codex-rs/diagnostics`; `codex-rs/otel` | Maintenance is registered; language migration and execution qualification remain pending. |
@@ -76,6 +76,18 @@ The bounded V8 engineering-control source and execution claims above apply only 
 | `HIA-DELIVERY-REPRESENTATION-UTILITIES` | `codex-rs/utils/redacted-string`; `codex-rs/utils/yaml` | Maintenance is registered; language migration and execution qualification remain pending. |
 
 The backend model generator input, version and reproducible recipe remain open. Any unassigned host or qualification partition requires an explicit maintenance decision; a package name, dependency, source alias or HIA link role is insufficient. Shared helpers preserve each caller's content, state and effect boundary. Original test inventory, parent/child custody, deadlines and frozen oracle provenance remain mandatory. The original engineering source-closure verifier still covers its bounded V8 root and is not widened by this ledger.
+
+### Shared build and qualification package maintenance
+
+`CARGO_BINDINGS.json` explicitly assigns the three packages below to `control.engineering` for maintenance. This package assignment is separate from the exclusive target-root and write-envelope registries: `MODULES.json` and `PATH_OWNERSHIP.json` still declare only `tools/hepta-engineering-control` for this module. The existing install and qualification deliveries remain planned, `sourceMutationAllowed=false` and `allowedWritePaths=[]`. Future source edits require a separately bounded, reviewed envelope; this registration neither supplies one nor reuses the old bounded V8 source/execution receipt.
+
+| Package | Actual caller and responsibility | Boundary to preserve |
+|---|---|---|
+| `codex-rs/utils/build-identity` | The CLI build dependency is called by `codex-rs/cli/build.rs` to validate explicit build inputs and emit `CODEX_BUILD_SOURCE_IDENTITY`. The `hepta --version` command reports that compiled value through `HEPTA_VERSION` in `cli/src/main_impl.rs`; ordinary `codex` retains its existing version behavior. | The helper validates SHA syntax and explicit clean/dirty markers; it does not read Git or independently prove checkout cleanliness. Keep unbound local builds and the separate release/package source admission. |
+| `codex-rs/test-binary-support` | Core and Exec Server integration-test constructors select helper dispatch or retain a temporary home and arg0 alias guard for their test process. | Preserve setup before test threads, environment restoration, exact helper dispatch, owned temporary resources and existing target limits. Runtime maintainers review caller semantics; test support gains no production writer or execution authority. |
+| `codex-rs/utils/cargo-bin` | Integration tests and shared test-support crates resolve executable/resource paths in Cargo and Bazel. The Bazel Wine runner and Exec Server foreign-OS adapter also use this locator. | Preserve declared runfile requirements, rejection of undeclared Bazel fallback, absolute executable/resource behavior and caller-owned process cleanup. Ordinary dependency declarations in protocol/test-support crates do not turn their test-only use into production qualification. |
+
+The current readiness member stays explicitly open in the host-utilities delivery. It has an implemented synchronization API and its own behavioral tests; no production caller has been established by this review. Its no-subscriber transition, subscription token handling, lock timeout and waiter notification are behavioral obligations if it is retained or migrated. A reference search does not establish safe deletion or assign a runtime owner.
 
 ## 3. Boundary, responsibilities and non-goals
 

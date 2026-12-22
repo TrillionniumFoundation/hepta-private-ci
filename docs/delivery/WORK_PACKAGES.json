@@ -11395,7 +11395,7 @@
             "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
             "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
             "codex-rs/install-context: maintenance registered to runtime.codex; Preserve host paths, OnceLock, environment overrides, optional failures and supported package/update compatibility; engineering and UI review do not transfer runtime authority.",
-            "codex-rs/utils/build-identity: ownership partition remains open; Proposed control.engineering maintenance requires a separately reviewed namespace/source-closure treatment preserving the old bounded V8 receipt; no namespace or write scope is inferred. Keep exact/clean admission and unbound local builds."
+            "codex-rs/utils/build-identity: explicit Cargo-package maintenance belongs to control.engineering. The CLI build.rs consumes this build dependency to validate supplied source SHA and clean/dirty markers and emit CODEX_BUILD_SOURCE_IDENTITY; the helper does not inspect Git or independently attest the checkout. Preserve unbound local builds, exact/clean input validation and separate source/package admission. This registration does not extend the bounded V8 engineering namespace or authorize source mutation."
           ],
           "existingPackageStateDoesNotCertifyExtension": true,
           "authorityDelta": "none"
@@ -11643,8 +11643,8 @@
           "requirements": [
             "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
             "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
-            "codex-rs/test-binary-support: ownership partition remains open; Proposed control.engineering test-tool maintenance requires a separately reviewed namespace/source-closure treatment that preserves old V8 evidence. Keep executable/resource identity, lifecycle and undeclared-runfile rejection; no ownership is inferred from test dependencies.",
-            "codex-rs/utils/cargo-bin: ownership partition remains open; Proposed control.engineering test-tool maintenance requires a separately reviewed namespace/source-closure treatment that preserves old V8 evidence. Keep executable/resource identity, lifecycle and undeclared-runfile rejection; no ownership is inferred from test dependencies."
+            "codex-rs/test-binary-support: explicit Cargo-package maintenance belongs to control.engineering with runtime.codex review of Core and Exec Server test dispatch. The existing test constructors use temporary CODEX_HOME and an owned arg0 alias guard; preserve pre-thread setup, environment restoration, helper dispatch and resource lifetime. This is test-host infrastructure, not a product fact writer, and does not extend the bounded V8 engineering namespace or authorize source mutation.",
+            "codex-rs/utils/cargo-bin: explicit Cargo-package maintenance belongs to control.engineering with runtime.codex and ui.native review of actual test consumers. Preserve Cargo executable lookup, declared Bazel runfiles, resource and repository-root lookup, and rejection of an undeclared Bazel sibling fallback. Bazel Wine and Exec Server foreign-OS adapters remain qualification tools; resolving a path is not evidence that the executable ran or passed. This registration does not extend the bounded V8 engineering namespace or authorize source mutation."
           ],
           "existingPackageStateDoesNotCertifyExtension": true,
           "authorityDelta": "none"
