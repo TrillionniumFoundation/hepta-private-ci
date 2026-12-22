@@ -429,3 +429,6 @@ mod replay;
 
 #[path = "memory_request_control_tests.rs"]
 mod memory_request;
+
+#[path = "objective_canonical_input_tests.rs"]
+mod canonical_inputs;

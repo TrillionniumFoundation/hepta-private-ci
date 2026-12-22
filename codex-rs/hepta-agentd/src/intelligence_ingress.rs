@@ -131,4 +131,21 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Called by the signed ObjectiveStart route after publication and current
+    /// trust revalidation. The source and selected profile come from that real
+    /// owner, so implementations can derive their Objective stage without
+    /// reconstructing either from a run ID or a later ContextPlan.
+    ///
+    /// Other stage inputs still require their own authoritative producers.
+    /// This view supplies no legal action support, task utility, model state,
+    /// Context profile or use authority. Existing providers retain their exact
+    /// `build` behavior until they explicitly consume the published material.
+    fn build_from_published_objective(
+        &self,
+        identity: &AgentdIdentity,
+        objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, objective.record())
+    }
 }

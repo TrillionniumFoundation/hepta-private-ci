@@ -29,6 +29,8 @@ pub(crate) enum ObjectivePublicationResult {
 pub(crate) struct PublishedObjectiveStart {
     pub(crate) published: PublishedObjectiveRunV1,
     pub(crate) record: RunStartRecordV1,
+    pub(super) source: codex_hepta_objective::ObjectiveSourceEnvelopeV1,
+    pub(super) context: ObjectiveAdmissionContextV1,
     frozen_credit_preview_v1:
         Option<codex_hepta_agent_protocol::frozen_credit::FrozenCreditPreviewV1>,
 }
@@ -260,6 +262,8 @@ impl ObjectiveRuntimeHost {
             PublishedObjectiveStart {
                 published,
                 record,
+                source,
+                context,
                 frozen_credit_preview_v1,
             },
         )))

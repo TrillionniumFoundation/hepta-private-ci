@@ -50,6 +50,10 @@ pub use input::AgentdObjectiveInputOwnerV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
 
+#[path = "objective_canonical_input.rs"]
+mod canonical_input;
+pub use canonical_input::AgentdPublishedObjectiveInputV1;
+
 #[path = "objective_publication.rs"]
 mod publication;
 pub(crate) use publication::ObjectivePublicationResult;
@@ -168,7 +172,13 @@ impl ObjectiveRuntimeHost {
         let disposition = match publication.record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd
-                    .start_canonical_intelligence(&publication.record)
+                    .start_canonical_intelligence(&AgentdPublishedObjectiveInputV1 {
+                        record: &publication.record,
+                        source: &publication.source,
+                        profile: &self.profile,
+                        context: &publication.context,
+                        publication: &publication.published.publication,
+                    })
                     .await?
                 {
                     Some(admission) => {

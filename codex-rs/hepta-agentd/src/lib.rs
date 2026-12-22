@@ -301,6 +301,7 @@ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
 pub use objective_memory_command::run_objective_memory_command_v1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
+pub use objective_runtime::AgentdPublishedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
 pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
