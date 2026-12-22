@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Compare the canonical module registry with Hepta Cargo packages.
+"""Compare the canonical registry with Hepta and explicitly bound Cargo packages.
 
 ``docs/modules/MODULES.json`` is the source of module identity.  Cargo is the
 source of compiled package identity, and ``CARGO_BINDINGS.json`` is the single
 explicit package-to-module ownership registry.  This module deliberately does
 not infer module IDs from package names: ownership must be declared in the
 package registry or a module ``rootBindings[].path`` entry.
+Non-Hepta bindings additionally require an effective member of the selected
+workspace. Unbound ordinary packages remain open in the whole-workspace report;
+this check never assigns them an owner from their name or dependencies.
 """
 
 from __future__ import annotations
@@ -26,7 +29,7 @@ DEFAULT_CARGO_ROOT = Path("codex-rs")
 
 @dataclass(frozen=True, order=True)
 class CargoCrate:
-    """A compiled Hepta package and its workspace-relative source root."""
+    """A local Cargo package and its repository-relative source root."""
 
     package: str
     path: str
@@ -72,6 +75,14 @@ def discover_cargo_hepta_crates(
     excluded by the default ``codex-rs`` root.  Pass a different root when a
     separate workspace needs auditing.
     """
+    return [
+        crate
+        for crate in _discover_cargo_crates(root, cargo_root)
+        if crate.package.startswith("codex-hepta-")
+    ]
+
+
+def _discover_cargo_crates(root: Path, cargo_root: Path) -> list[CargoCrate]:
     base = root / cargo_root
     if not base.is_dir():
         raise ValueError(f"Cargo root does not exist: {cargo_root}")
@@ -82,7 +93,7 @@ def discover_cargo_hepta_crates(
         except (OSError, tomllib.TOMLDecodeError) as error:
             raise ValueError(f"cannot parse {manifest}: {error}") from error
         package = document.get("package", {}).get("name")
-        if isinstance(package, str) and package.startswith("codex-hepta-"):
+        if isinstance(package, str) and package:
             crates.append(
                 CargoCrate(package=package, path=_relative(manifest.parent, root))
             )
@@ -129,13 +140,31 @@ def compare_registry(
 ) -> dict[str, Any]:
     """Return a deterministic, JSON-serialisable registry drift report."""
     modules = load_module_registry(root / modules_path)
-    crates = discover_cargo_hepta_crates(root, cargo_root)
+    discovered = _discover_cargo_crates(root, cargo_root)
+    crates = [crate for crate in discovered if crate.package.startswith("codex-hepta-")]
     module_owners = _declared_bindings(modules)
     cargo_owners = load_cargo_bindings(root)
     explicit_cargo_registry = (root / DEFAULT_CARGO_BINDINGS).is_file()
     owners = cargo_owners if explicit_cargo_registry else module_owners
     module_ids = {module["id"] for module in modules}
     crate_by_path = {crate.path: crate for crate in crates}
+    explicit_workspace_crates = [
+        crate
+        for crate in discovered
+        if crate.path in owners and not crate.package.startswith("codex-hepta-")
+    ]
+    if explicit_workspace_crates:
+        from hepta_workspace import inspect_workspace
+
+        _, errors, members = inspect_workspace(root / cargo_root)
+        if errors:
+            raise ValueError("invalid bound workspace: " + "; ".join(errors))
+        explicit_workspace_crates = [
+            crate
+            for crate in explicit_workspace_crates
+            if members.get((root / crate.path).resolve()) == crate.package
+        ]
+        crate_by_path.update({crate.path: crate for crate in explicit_workspace_crates})
 
     bound: list[dict[str, str]] = []
     unclaimed: list[dict[str, str]] = []
@@ -189,6 +218,17 @@ def compare_registry(
         "canonicalModuleCount": len(modules),
         "cargoHeptaCrateCount": len(crates),
         "boundCrateCount": len(bound),
+        # Keep the existing Hepta-only counters stable. Ordinary packages are
+        # reported separately and must still satisfy every binding error gate.
+        "explicitWorkspaceBindings": [
+            {
+                "package": crate.package,
+                "path": crate.path,
+                "module": owners[crate.path][0],
+            }
+            for crate in explicit_workspace_crates
+            if len(owners[crate.path]) == 1
+        ],
         "unclaimedCargoCrates": unclaimed,
         "ambiguousRootBindings": ambiguous,
         "modulesWithoutCargoPackage": modules_without_package,

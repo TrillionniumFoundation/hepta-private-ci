@@ -1513,13 +1513,16 @@ impl ThreadRequestProcessor {
         Ok(())
     }
 
-    pub(crate) async fn drain_background_tasks(&self) {
+    pub(crate) async fn drain_background_tasks(&self) -> bool {
         self.background_tasks.close();
         if tokio::time::timeout(Duration::from_secs(10), self.background_tasks.wait())
             .await
             .is_err()
         {
             warn!("timed out waiting for background tasks to shut down; proceeding");
+            false
+        } else {
+            true
         }
     }
 
@@ -1527,17 +1530,35 @@ impl ThreadRequestProcessor {
         self.thread_state_manager.clear_all_listeners().await;
     }
 
-    pub(crate) async fn shutdown_threads(&self) {
+    pub(crate) async fn shutdown_threads(&self) -> bool {
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
         let report = self
             .thread_manager
             .shutdown_all_threads_bounded(Duration::from_secs(10))
             .await;
+        let threads_drained = report.submit_failed.is_empty() && report.timed_out.is_empty();
         for thread_id in report.submit_failed {
             warn!("failed to submit Shutdown to thread {thread_id}");
         }
         for thread_id in report.timed_out {
             warn!("timed out waiting for thread {thread_id} to shut down");
         }
+        // A listener retains both its CodexThread and the extension owners.
+        // Settle it inside the original thread-shutdown budget, not by waiting
+        // for the unrelated idle-unload timer or detaching its JoinHandle.
+        let listeners_drained = tokio::time::timeout_at(deadline, async {
+            self.clear_all_thread_listeners().await;
+            self.thread_state_manager.drain_listener_tasks().await
+        })
+        .await
+        .unwrap_or(false);
+        if !listeners_drained {
+            // A cancelled wait is not cancellation of the owned tasks. Keep
+            // admission closed and request disposal without claiming an ACK.
+            self.thread_state_manager.abort_listener_tasks();
+            warn!("thread listener shutdown was not acknowledged");
+        }
+        threads_drained && listeners_drained
     }
 
     async fn request_trace_context(

@@ -279,7 +279,9 @@ pub(super) async fn ensure_listener_task_running(
         ..
     } = listener_task_context;
     let outgoing_for_task = Arc::clone(&outgoing);
-    tokio::spawn(async move {
+    let listener_task_manager = thread_state_manager.clone();
+    let registration_state = Arc::clone(&thread_state);
+    if !listener_task_manager.spawn_listener_task(async move {
         loop {
             tokio::select! {
                 biased;
@@ -366,13 +368,18 @@ pub(super) async fn ensure_listener_task_running(
                     } else {
                         event_handling.await;
                     }
-                    if matches!(event.msg, EventMsg::ShutdownComplete)
-                        && let Some(completion_tx) = thread_state
+                    if matches!(event.msg, EventMsg::ShutdownComplete) {
+                        if let Some(completion_tx) = thread_state
                             .lock()
                             .await
                             .take_shutdown_drain_waiter()
-                    {
-                        let _ = completion_tx.send(());
+                        {
+                            let _ = completion_tx.send(());
+                        }
+                        // The listener owns a Session event sender through
+                        // CodexThread, so waiting for channel closure here
+                        // would retain that runtime and its extension owners.
+                        break;
                     }
                 }
                 unloading_watchers_open = unloading_state.wait_for_unloading_trigger() => {
@@ -416,7 +423,16 @@ pub(super) async fn ensure_listener_task_running(
             thread_state_manager.unregister_listener_command_tx(conversation_id);
             thread_state.clear_listener();
         }
-    });
+    }) {
+        let mut state = registration_state.lock().await;
+        if state.listener_generation == listener_generation {
+            listener_task_manager.unregister_listener_command_tx(conversation_id);
+            state.clear_listener();
+        }
+        return Err(invalid_request(format!(
+            "thread {conversation_id} listener cannot start because the app-server is shutting down"
+        )));
+    }
     Ok(())
 }
 

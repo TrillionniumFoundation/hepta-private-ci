@@ -211,49 +211,24 @@ def frozen_sources(work, report):
 
 
 def dependencies(work, rustc, env, original_lock, report):
-    lock_path = ROOT / "codex-rs/Cargo.lock"
-    track(report, lock_path)
-    current = tomllib.loads(lock_path.read_text())
-    frozen = tomllib.loads(original_lock.decode())
-    locked = lambda lock: {
-        (p["name"], p["version"], p.get("source"), p.get("checksum"))
-        for p in lock["package"] if p.get("source")}
-    assert locked(current) <= locked(frozen), "original external dependency lock drift"
-    for name in ("codex-rs/Cargo.toml", "codex-rs/rust-toolchain.toml",
-                 "codex-rs/hepta-types/Cargo.toml"):
-        track(report, ROOT / name)
-    target = work / "dependency-target"
-    assert not target.exists(), "fresh original dependency target required"
-    dependency_env = dict(env, CARGO_TARGET_DIR=str(target))
-    path = command(
-        ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-types",
-         "--no-default-features", "--lib", "--message-format=json"],
-        work, "original-dependencies", report, dependency_env, 900)
-    artifacts = []
-    for line in path.read_text().splitlines():
-        row = json.loads(line)
-        if (row.get("reason") == "compiler-artifact"
-                and row.get("target", {}).get("name") == "sha2"):
-            assert not row["profile"]["test"]
-            candidates = [Path(p).resolve(strict=True) for p in row["filenames"]
-                          if p.endswith(".rlib")]
-            assert len(candidates) == 1
-            assert candidates[0].is_relative_to(target.resolve(strict=True))
-            artifacts.append((row, candidates[0]))
-    assert len(artifacts) == 1, "missing or ambiguous actual sha2 Cargo artifact"
-    artifact, sha2 = artifacts[0]
-    directory = (target / "debug/deps").resolve(strict=True)
-    assert sha2.parent == directory
-    rows = []
-    for path in sorted(directory.iterdir()):
-        assert path.is_file() and not path.is_symlink(), path
-        assert stat.S_ISREG(path.stat().st_mode), path
-        rows.append(track(report, path))
-    assert str(sha2) in {row["path"] for row in rows}
-    report["original_dependency_artifact"] = artifact
+    from original_registry_dependencies import build
+    track(report, ROOT / "codex-rs/Cargo.lock")
+    target, libraries, receipt = build(work, original_lock, "sha2", env)
+    for path in receipt["inputs"]:
+        track(report, Path(path))
+    directory = target / "debug/deps"
+    rows = [track(report, path) for path in sorted(directory.iterdir())]
+    report["original_dependency_artifact"] = receipt["selected_units"]["sha2"]
     report["original_dependency_inputs"] = rows
     report["original_dependency_target"] = str(target)
-    return directory, sha2, rows
+    report["frozen_dependency_receipt"] = receipt
+    command_row = dict(receipt["command_observation"])
+    for stream in ("stdout", "stderr"):
+        command_row[stream] = track(report, Path(command_row[stream]))
+    report.setdefault("repository_commands", []).append(command_row)
+    (work / "repository-commands.json").write_text(
+        json.dumps(report["repository_commands"], indent=2, sort_keys=True) + "\n")
+    return directory, libraries["sha2"], rows
 
 
 def prepare(args, work, report):

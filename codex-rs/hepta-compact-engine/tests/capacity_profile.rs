@@ -45,6 +45,125 @@ fn production_ceiling_capacity_profile() {
     let started = Instant::now();
     let cpu_before = process_cpu_ticks();
     let rss_before = peak_rss_kib();
+    let observe_resources = |stage: &str| {
+        eprintln!(
+            "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} elapsed_micros={} available_parallelism={:?}",
+            started.elapsed().as_micros(),
+            std::thread::available_parallelism(),
+        );
+        match fs::read_to_string("/proc/self/status") {
+            Ok(status) => {
+                for line in status.lines().filter(|line| {
+                    line.starts_with("Cpus_allowed:")
+                        || line.starts_with("Cpus_allowed_list:")
+                        || line.starts_with("Mems_allowed_list:")
+                }) {
+                    eprintln!("COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} status={line:?}");
+                }
+            }
+            Err(error) => {
+                eprintln!("COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} status_error={error:?}");
+            }
+        }
+        let membership = fs::read_to_string("/proc/self/cgroup");
+        eprintln!("COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} cgroup={membership:?}");
+        let mounts = fs::read_to_string("/proc/self/mountinfo");
+        let (Ok(membership), Ok(mounts)) = (membership, mounts) else {
+            eprintln!(
+                "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} cgroup_resolution=unavailable"
+            );
+            return;
+        };
+        let decode = |value: &str| {
+            value
+                .replace("\\040", " ")
+                .replace("\\011", "\t")
+                .replace("\\012", "\n")
+                .replace("\\134", "\\")
+        };
+        let mut observed = std::collections::BTreeSet::new();
+        for membership_line in membership.lines() {
+            let membership_fields: Vec<_> = membership_line.splitn(3, ':').collect();
+            let [hierarchy, controllers, group] = membership_fields.as_slice() else {
+                continue;
+            };
+            for mount_line in mounts.lines() {
+                let Some((mount_fields, filesystem_fields)) = mount_line.split_once(" - ") else {
+                    continue;
+                };
+                let fields: Vec<_> = mount_fields.split_whitespace().collect();
+                let filesystem: Vec<_> = filesystem_fields.split_whitespace().collect();
+                let [kind, _, options, ..] = filesystem.as_slice() else {
+                    continue;
+                };
+                let unified = *kind == "cgroup2" && *hierarchy == "0" && controllers.is_empty();
+                let legacy = *kind == "cgroup"
+                    && controllers.split(',').any(|controller| {
+                        matches!(controller, "cpu" | "cpuacct" | "cpuset")
+                            && options.split(',').any(|option| option == controller)
+                    });
+                if !unified && !legacy {
+                    continue;
+                }
+                eprintln!("COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} mount={mount_line:?}");
+                let Some((root, point)) = fields.get(3).zip(fields.get(4)) else {
+                    continue;
+                };
+                let root = std::path::PathBuf::from(decode(root));
+                let point = std::path::PathBuf::from(decode(point));
+                let group = std::path::PathBuf::from(*group);
+                let Ok(relative) = group.strip_prefix(&root) else {
+                    eprintln!(
+                        "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} cgroup_resolution=namespace_unresolved group={group:?} root={root:?}"
+                    );
+                    continue;
+                };
+                if !point.is_absolute()
+                    || relative
+                        .components()
+                        .any(|part| matches!(part, std::path::Component::ParentDir))
+                {
+                    eprintln!(
+                        "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} cgroup_resolution=invalid_path"
+                    );
+                    continue;
+                }
+                let names: &[&str] = if unified {
+                    &["cpu.max", "cpu.stat", "cpuset.cpus.effective"]
+                } else {
+                    &[
+                        "cpu.cfs_quota_us",
+                        "cpu.cfs_period_us",
+                        "cpu.stat",
+                        "cpuset.cpus",
+                        "cpuset.effective_cpus",
+                    ]
+                };
+                let mut directory = point.join(relative);
+                // Observe the visible ancestry: a parent may impose a tighter
+                // quota. Hidden namespace ancestors remain explicitly unknown.
+                loop {
+                    for name in names {
+                        let path = directory.join(name);
+                        if observed.insert(path.clone()) {
+                            eprintln!(
+                                "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} path={path:?} value={:?}",
+                                fs::read_to_string(&path),
+                            );
+                        }
+                    }
+                    if directory == point || !directory.pop() || !directory.starts_with(&point) {
+                        break;
+                    }
+                }
+            }
+        }
+        eprintln!(
+            "COMPACT_ENGINE_CAPACITY_RESOURCES stage={stage} observed_paths={} hidden_ancestor_quota=unknown",
+            observed.len()
+        );
+    };
+    observe_resources("start");
 
     let selector_key = SigningKey::from_bytes(&[11; 32]);
     let generator_key = SigningKey::from_bytes(&[12; 32]);
@@ -73,6 +192,11 @@ fn production_ceiling_capacity_profile() {
     };
 
     let source_snapshot = snapshot_key();
+    eprintln!(
+        "COMPACT_ENGINE_CAPACITY_PROGRESS phase=input-construction-start elapsed_micros={} cpu_ticks={}",
+        started.elapsed().as_micros(),
+        process_cpu_ticks().saturating_sub(cpu_before),
+    );
     // Cover the full history-input budget without exceeding the current
     // source snapshot's independent bound on distinct heads.
     let mut inputs = Vec::with_capacity(SOURCE_RECORDS);
@@ -89,8 +213,21 @@ fn production_ceiling_capacity_profile() {
             predecessor = Some(row.record.record_digest());
             inputs.push(row);
         }
+        if (index + 1) % 4_096 == 0 {
+            eprintln!(
+                "COMPACT_ENGINE_CAPACITY_PROGRESS phase=input-construction completed_records={} elapsed_micros={} cpu_ticks={}",
+                (index + 1) * REVISIONS_PER_HEAD as usize,
+                started.elapsed().as_micros(),
+                process_cpu_ticks().saturating_sub(cpu_before),
+            );
+        }
     }
     let source_memory_snapshot = memory_snapshot(&inputs);
+    eprintln!(
+        "COMPACT_ENGINE_CAPACITY_PROGRESS phase=source-snapshot-complete elapsed_micros={} cpu_ticks={}",
+        started.elapsed().as_micros(),
+        process_cpu_ticks().saturating_sub(cpu_before),
+    );
     let policy = CompactionPolicyV2 {
         policy_id: id("policy:capacity"),
         algorithm_digest: digest("algorithm:deterministic-first-fit:v1"),
@@ -122,6 +259,11 @@ fn production_ceiling_capacity_profile() {
         signature: [0; 64],
     };
     selection.signature = selector_key.sign(&selection.signing_bytes()).to_bytes();
+    eprintln!(
+        "COMPACT_ENGINE_CAPACITY_PROGRESS phase=selection-complete elapsed_micros={} cpu_ticks={}",
+        started.elapsed().as_micros(),
+        process_cpu_ticks().saturating_sub(cpu_before),
+    );
 
     let payload = vec![0x5a; PAYLOAD_BYTES];
     let payload_digest = Digest32::of_bytes(&payload);
@@ -166,6 +308,12 @@ fn production_ceiling_capacity_profile() {
         .sign(&generation_receipt.signing_bytes())
         .to_bytes();
     semantic_payload.generator_receipt_digest = generation_receipt.receipt_digest();
+    eprintln!(
+        "COMPACT_ENGINE_CAPACITY_PROGRESS phase=candidate-validation-start elapsed_micros={} cpu_ticks={}",
+        started.elapsed().as_micros(),
+        process_cpu_ticks().saturating_sub(cpu_before),
+    );
+    observe_resources("candidate-start");
 
     let candidate = build_qualified_candidate(QualifiedCandidateBuildRequestV1 {
         source_snapshot,
@@ -183,6 +331,12 @@ fn production_ceiling_capacity_profile() {
         verification_time_unix_seconds: NOW,
     })
     .expect("production ceiling candidate");
+    eprintln!(
+        "COMPACT_ENGINE_CAPACITY_PROGRESS phase=candidate-validation-complete elapsed_micros={} cpu_ticks={}",
+        started.elapsed().as_micros(),
+        process_cpu_ticks().saturating_sub(cpu_before),
+    );
+    observe_resources("candidate-complete");
 
     assert_eq!(
         candidate.loss_report().source_current_heads,

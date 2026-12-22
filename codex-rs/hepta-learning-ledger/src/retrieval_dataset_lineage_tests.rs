@@ -155,7 +155,7 @@ fn append_observation(fixture: &mut RelationFixture, suffix: &str) -> Claims {
 
 #[test]
 fn original_v3_and_signed_evaluator_payload_survive_lineage_and_complete_reopen() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let (plan, evaluator) = signed_plan(&fixture.learning);
     let original = must(
         fixture
@@ -205,9 +205,9 @@ fn original_v3_and_signed_evaluator_payload_survive_lineage_and_complete_reopen(
     assert_eq!(view.dataset_records().len(), 2);
     assert_eq!(view.relations().len(), 1);
     assert_eq!(view.verified_at(), 50);
-    assert_eq!(fixture.bytes(), bytes);
     drop(view);
-    let fixture = fixture.reopen();
+    assert_eq!(fixture.bytes(), bytes);
+    let mut fixture = fixture.reopen();
     let view = must(fixture.learning.revalidate_retrieval_dataset_lineage_v1(
         &fixture.retrieval,
         &receipt,
@@ -330,7 +330,7 @@ fn explicit_pending_and_censored_outcomes_keep_original_v3_counts_and_values() {
         OutcomeTerminalityV1::Pending,
         OutcomeTerminalityV1::Censored,
     ] {
-        let fixture = RelationFixture::new(false, terminality, |_| {});
+        let mut fixture = RelationFixture::new(false, terminality, |_| {});
         let (plan, evaluator) = signed_plan(&fixture.learning);
         let original = must(
             fixture
@@ -435,7 +435,7 @@ fn every_original_source_revocation_rejects_current_lineage_even_after_reopen() 
                 )
                 .is_err()
         );
-        let fixture = fixture.reopen();
+        let mut fixture = fixture.reopen();
         assert!(
             fixture
                 .learning
@@ -551,7 +551,7 @@ fn changed_signatures_expiry_and_wrong_configured_owner_cannot_reuse_the_envelop
 
 #[test]
 fn relation_count_and_aggregate_capture_bytes_are_bounded_before_owner_freeze() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let (plan, evaluator) = signed_plan(&fixture.learning);
     let bytes = fixture.bytes();
     let too_many: Vec<_> = (0..4097).map(|_| fixture.claims.request()).collect();
@@ -648,10 +648,7 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         trust,
     } = fixture.learning;
     drop(witness);
-    let witness = must(LedgerWitnessStore::recover(
-        must(File::open(fixture.learning_files.root.join("witness"))),
-        binding(),
-    ));
+    let witness = recover_readonly_append_witness(&fixture.learning_files);
     fixture.learning = LedgerWriter {
         backend,
         witness,
@@ -710,10 +707,7 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
     drop(witness);
     fixture.learning = LedgerWriter {
         backend,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness: recover_readonly_append_witness(&fixture.learning_files),
         trust,
     };
     let (plan, evaluator) = signed_plan(&fixture.learning);

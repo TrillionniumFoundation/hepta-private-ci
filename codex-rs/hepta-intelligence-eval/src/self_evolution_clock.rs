@@ -108,9 +108,12 @@ mod tests {
 
     #[test]
     fn pre_epoch_sample_is_rejected() {
+        // Use a pre-epoch offset representable by every supported host clock.
+        // Windows SystemTime rounds a one-nanosecond subtraction back to epoch.
         let before = UNIX_EPOCH
-            .checked_sub(Duration::from_nanos(1))
+            .checked_sub(Duration::from_micros(1))
             .unwrap_or_else(|| panic!("system time capacity"));
+        assert!(before < UNIX_EPOCH);
         assert_eq!(
             SelfEvolutionSelectionClockV1::from_system_time(before),
             Err(SelfEvolutionSelectionClockErrorV1::BeforeUnixEpoch)

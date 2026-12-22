@@ -30,6 +30,7 @@ use crate::AgentdState;
 use crate::CognitiveRetrievalLearningSink;
 use crate::IntuitionPolicyLearningSink;
 use crate::SharedTerminalRuntimeBootstrapV1;
+use crate::cognitive_retrieval_learning::tests::LedgerFileProbes;
 use crate::cognitive_retrieval_learning::tests::activated_trust;
 use crate::intuition_policy::shared_terminal_runtime_tests::capture::support::Capture;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
@@ -61,7 +62,7 @@ fn recover_writer(
     witness_name: &str,
     binding: Digest32,
     trust: ActivatedLearningTrustV1,
-) -> LedgerWriter {
+) -> (LedgerWriter, LedgerFileProbes) {
     let open = |name| {
         OpenOptions::new()
             .read(true)
@@ -69,7 +70,9 @@ fn recover_writer(
             .open(root.join(name))
             .expect("open original durable file without creation")
     };
-    let witness = LedgerWitnessStore::recover(open(witness_name), binding)
+    let witness_file = open(witness_name);
+    let witness_probe = witness_file.try_clone().expect("recovered witness probe");
+    let witness = LedgerWitnessStore::recover(witness_file, binding)
         .expect("recover original witness history");
     let frontier = witness.frontier().expect("actual recovered acknowledgment");
     let recovery = if frontier.anchor.sequence == 0 {
@@ -77,11 +80,20 @@ fn recover_writer(
     } else {
         LedgerRecovery::Acknowledged(frontier.anchor)
     };
-    let ledger = DurableLedger::recover(open(ledger_name), binding, 64, recovery)
+    let ledger_file = open(ledger_name);
+    let ledger_probe = ledger_file.try_clone().expect("recovered ledger probe");
+    let ledger = DurableLedger::recover(ledger_file, binding, 64, recovery)
         .expect("recover original durable records at witnessed anchor");
     let parent = directory(root);
-    LedgerWriter::from_durable(ledger, witness, trust, &parent, &parent)
-        .expect("fresh sole owner of the original ledger and witness")
+    let writer = LedgerWriter::from_durable(ledger, witness, trust, &parent, &parent)
+        .expect("fresh sole owner of the original ledger and witness");
+    (
+        writer,
+        LedgerFileProbes {
+            ledger: ledger_probe,
+            witness: witness_probe,
+        },
+    )
 }
 
 pub(super) async fn cold_reopen(
@@ -107,6 +119,7 @@ pub(super) async fn cold_reopen_with_artifacts(
         .expect("old actor closed");
     let physical = fixture.bytes();
     let RetrievalCapture {
+        retrieval_file_probes,
         capture,
         retrieval_root,
         sink,
@@ -121,6 +134,7 @@ pub(super) async fn cold_reopen_with_artifacts(
         observation,
     } = capture;
     let Fixture {
+        learning_file_probes,
         root,
         registry,
         identity,
@@ -140,7 +154,19 @@ pub(super) async fn cold_reopen_with_artifacts(
         owner.is_none(),
         "the original actor actually ran and shut down"
     );
-    drop((config, state, learning, sink, handle, cancellation, owner));
+    // Close the copies of the original open descriptions along with their
+    // owners before recovering fresh handles; no probe crosses cold recovery.
+    drop((
+        config,
+        state,
+        learning,
+        sink,
+        handle,
+        cancellation,
+        owner,
+        learning_file_probes,
+        retrieval_file_probes,
+    ));
     assert!(
         old_learning.upgrade().is_none(),
         "old learning writer is fully closed"
@@ -154,20 +180,22 @@ pub(super) async fn cold_reopen_with_artifacts(
         "no old state grants currentness"
     );
 
-    let learning = Arc::new(IntuitionPolicyLearningSink::new(recover_writer(
+    let (learning_writer, learning_file_probes) = recover_writer(
         &root.path().join("learning"),
         "ledger",
         "witness",
         digest("native-ledger-binding"),
         signing.activated_trust.clone(),
-    )));
-    let sink = Arc::new(CognitiveRetrievalLearningSink::new(recover_writer(
+    );
+    let learning = Arc::new(IntuitionPolicyLearningSink::new(learning_writer));
+    let (retrieval_writer, retrieval_file_probes) = recover_writer(
         retrieval_root.path(),
         "learning.ledger",
         "learning.witness",
         digest("retrieval-ledger-distinct-from-learning"),
         activated_trust(),
-    )));
+    );
+    let sink = Arc::new(CognitiveRetrievalLearningSink::new(retrieval_writer));
     let mut lifecycle = registry
         .load_agent(&identity.agent_id)
         .expect("original registered consumer")
@@ -277,8 +305,10 @@ pub(super) async fn cold_reopen_with_artifacts(
         .refresh_generation()
         .expect("new current Fleet generation");
     let restored = RetrievalCapture {
+        retrieval_file_probes,
         capture: Capture {
             fixture: Fixture {
+                learning_file_probes,
                 root,
                 registry,
                 identity,

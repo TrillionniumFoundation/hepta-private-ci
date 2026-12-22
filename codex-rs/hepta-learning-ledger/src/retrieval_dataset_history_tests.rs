@@ -22,7 +22,7 @@ fn canonical_history_reopens_both_owners_and_revalidates_complete_original_prefi
     // A real later independent Decision/Outcome advances the learning tail but
     // is outside the original prefix. It must not invalidate its complete set.
     let _later = append_observation(&mut fixture, "historical-later");
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     let physical = fixture.bytes();
     let history = must(HistoricalRetrievalDatasetLineageV1::decode(&bytes));
     assert_eq!(must(history.to_bytes()), bytes);
@@ -55,7 +55,7 @@ fn canonical_history_reopens_both_owners_and_revalidates_complete_original_prefi
 
 #[test]
 fn framing_rejects_corruption_trailing_truncation_oversize_and_noncanonical_claims() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let (_, bytes) = stored(&fixture);
     let physical = fixture.bytes();
     let mut corrupted = bytes.clone();
@@ -99,7 +99,7 @@ fn framing_rejects_corruption_trailing_truncation_oversize_and_noncanonical_clai
 fn decoded_history_cannot_rebind_either_original_owner_or_outlive_current_evidence() {
     let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let (_, bytes) = stored(&fixture);
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     let history = must(HistoricalRetrievalDatasetLineageV1::decode(&bytes));
     let other_files = Fixture::new();
     let other = owner_writer(&other_files, digest("foreign-historical-owner"), false);
@@ -142,7 +142,7 @@ fn historical_receipt_does_not_revive_a_revoked_assignment_after_reopen() {
             reason_digest: digest("history-withdrawal"),
         }),
     ));
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     let physical = fixture.bytes();
     let history = must(HistoricalRetrievalDatasetLineageV1::decode(&bytes));
     assert!(
@@ -205,7 +205,7 @@ fn signed_subset_is_not_the_complete_original_v3_dataset_at_its_frontier() {
         &signed,
         &[fixture.claims.request()],
     ));
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     let physical = fixture.bytes();
     let history = must(HistoricalRetrievalDatasetLineageV1::decode(&bytes));
     assert!(matches!(
@@ -223,7 +223,7 @@ fn signed_subset_is_not_the_complete_original_v3_dataset_at_its_frontier() {
 
 #[test]
 fn same_sequence_chain_is_not_a_proof_of_an_unseen_witness_transition() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let (_, bytes) = stored(&fixture);
     let history = must(HistoricalRetrievalDatasetLineageV1::decode(&bytes));
     let altered = must(codec::altered_witness_for_test(&history));
@@ -254,10 +254,7 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
     fixture.learning = LedgerWriter {
         backend,
         trust,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness: recover_readonly_append_witness(&fixture.learning_files),
     };
     let mut other = decision();
     other.record_id = id("unacknowledged-history-decision");
@@ -295,10 +292,7 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
     fixture.learning = LedgerWriter {
         backend,
         trust,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness: recover_readonly_append_witness(&fixture.learning_files),
     };
     // The original writer accepts one committed but unwitnessed tail record.
     // Recovering its independently durable witness does not erase the older,

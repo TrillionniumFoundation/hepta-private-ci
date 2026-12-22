@@ -610,6 +610,7 @@ pub(super) struct Fixture {
     observer: SqlitePool,
 }
 
+#[cfg(test)]
 impl Fixture {
     pub(super) async fn new(publish: bool) -> Self {
         Self::with_authority_epoch(publish, /*authority_epoch*/ 13).await

@@ -7,7 +7,7 @@ use support::*;
 
 #[test]
 fn two_real_owners_preserve_signed_outcome_and_three_distinct_contexts_without_writes() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let bytes = fixture.bytes();
     let retrieval_records = must(fixture.retrieval.records());
     let learning_records = must(fixture.learning.records());
@@ -77,7 +77,7 @@ fn unrelated_owner_tails_and_complete_reopen_keep_the_original_relation() {
     ));
     let bytes = fixture.bytes();
     let expected = must(fixture.verify(50)).outcome_record().clone();
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     let view = must(fixture.verify(50));
     assert_eq!(view.outcome_record(), &expected);
     assert_eq!(view.retrieval().witness().anchor.sequence, 2);
@@ -91,7 +91,7 @@ fn empty_exposure_pending_and_censored_are_not_replaced_with_reward() {
         OutcomeTerminalityV1::Pending,
         OutcomeTerminalityV1::Censored,
     ] {
-        let fixture = RelationFixture::new(false, terminality, |_| {});
+        let mut fixture = RelationFixture::new(false, terminality, |_| {});
         let bytes = fixture.bytes();
         let view = must(fixture.verify(50));
         assert_eq!(view.retrieval().assignment(), &fixture.assignment);
@@ -118,7 +118,7 @@ fn empty_exposure_pending_and_censored_are_not_replaced_with_reward() {
 
 #[test]
 fn wrong_or_swapped_configured_owners_cannot_accept_a_matching_support_hash() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let foreign_files = Fixture::new();
     let foreign = owner_writer(&foreign_files, digest("foreign-ledger"), false);
     let bytes = fixture.bytes();
@@ -166,7 +166,7 @@ fn signed_self_consistent_claims_still_require_the_original_assignment() {
         |c| c.retrieval.witness_chain_digest = digest("unobserved-chain").to_string(),
     ];
     for mutate in mutations {
-        let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, mutate);
+        let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, mutate);
         let bytes = fixture.bytes();
         // The real learning owner admitted this Observer-signed Outcome.
         // A current source join independently rejects forged coordinates.
@@ -192,8 +192,8 @@ fn later_witness_height_does_not_substitute_for_the_original_chain_prefix() {
 
 #[test]
 fn transport_truncation_unknown_fields_and_noncanonical_json_never_write() {
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
-    let original = &fixture.claims.capture;
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let original = fixture.claims.capture.clone();
     let mut whitespace = original.clone();
     whitespace.push(b' ');
     let mut trailing = original.clone();
@@ -243,7 +243,7 @@ fn both_original_signatures_and_their_current_validity_are_required() {
         assert!(fixture.verify(50).is_err());
         assert_eq!(fixture.bytes(), bytes);
     }
-    let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
+    let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let bytes = fixture.bytes();
     assert!(matches!(
         fixture.verify(91),
@@ -291,7 +291,7 @@ fn revoking_any_selected_source_refuses_the_old_relation_without_new_writes() {
         ));
         let bytes = fixture.bytes();
         assert!(fixture.verify(50).is_err());
-        let fixture = fixture.reopen();
+        let mut fixture = fixture.reopen();
         assert!(fixture.verify(50).is_err());
         assert_eq!(fixture.bytes(), bytes);
     }
@@ -392,10 +392,7 @@ fn a_real_unacknowledged_outcome_is_not_repaired_or_promoted_by_relation_reads()
         trust,
     } = fixture.learning;
     drop(witness);
-    let witness = must(LedgerWitnessStore::recover(
-        must(File::open(fixture.learning_files.root.join("witness"))),
-        binding(),
-    ));
+    let witness = recover_readonly_append_witness(&fixture.learning_files);
     fixture.learning = LedgerWriter {
         backend,
         witness,
@@ -434,7 +431,7 @@ fn a_real_unacknowledged_outcome_is_not_repaired_or_promoted_by_relation_reads()
     fixture.claims.outcome_predecessor = predecessor;
     let bytes = fixture.bytes();
     assert!(fixture.verify(50).is_err());
-    let fixture = fixture.reopen();
+    let mut fixture = fixture.reopen();
     assert_eq!(
         must(fixture.learning.witness_frontier()).anchor.sequence + 1,
         append.sequence.get()
@@ -449,7 +446,7 @@ fn a_real_unacknowledged_outcome_is_not_repaired_or_promoted_by_relation_reads()
 #[test]
 fn every_original_terminal_digest_and_revision_is_validated_before_joining() {
     for field in 0..21 {
-        let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |c| {
+        let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |c| {
             let bytes = &mut c.terminal_v1_bytes;
             let mut offset = b"hepta.agentd.native-terminal-capture.v1\0".len();
             for _ in 0..12 {
@@ -503,7 +500,7 @@ fn original_terminal_strings_tags_and_trailing_bytes_are_strict() {
         },
     ];
     for mutate in mutations {
-        let fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, mutate);
+        let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, mutate);
         let bytes = fixture.bytes();
         assert!(fixture.verify(50).is_err());
         assert_eq!(fixture.bytes(), bytes);

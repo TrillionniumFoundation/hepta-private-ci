@@ -56,6 +56,7 @@ use crate::request_serialization::RequestSerializationQueueKey;
 use crate::request_serialization::RequestSerializationQueues;
 use crate::skills_watcher::SkillsWatcher;
 use crate::thread_state::ConnectionCapabilities;
+use crate::thread_state::ListenerTaskOwner;
 use crate::thread_state::ThreadStateManager;
 use crate::transport::AppServerTransport;
 use crate::transport::RemoteControlHandle;
@@ -158,6 +159,8 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 }
 
 pub(crate) struct MessageProcessor {
+    listener_task_owner: ListenerTaskOwner,
+    plugin_change_tasks: crate::effective_plugin_change::PluginChangeTasks,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
     turn_cost_worker: Option<TurnCostWorker>,
@@ -187,6 +190,12 @@ pub(crate) struct MessageProcessor {
     turn_processor: TurnRequestProcessor,
     windows_sandbox_processor: WindowsSandboxRequestProcessor,
     request_serialization_queues: RequestSerializationQueues,
+}
+
+impl Drop for MessageProcessor {
+    fn drop(&mut self) {
+        self.plugin_change_tasks.shutdown();
+    }
 }
 
 #[derive(Debug)]
@@ -317,7 +326,8 @@ impl MessageProcessor {
             hepta,
         } = args;
         let hepta = hepta.validated();
-        let thread_state_manager = ThreadStateManager::new();
+        let (thread_state_manager, listener_task_owner) =
+            ThreadStateManager::with_listener_task_owner();
         // The thread store is intentionally process-scoped. Config reloads can
         // affect per-thread behavior, but they must not move newly started,
         // resumed, or forked threads to a different persistence backend/root.
@@ -422,6 +432,7 @@ impl MessageProcessor {
         let thread_list_state_permit = Arc::new(Semaphore::new(/*permits*/ 1));
         let app_list_shutdown_token = CancellationToken::new();
         let request_serialization_queues = RequestSerializationQueues::default();
+        let plugin_change_tasks = crate::effective_plugin_change::PluginChangeTasks::default();
         let config_processor = ConfigRequestProcessor::new(
             outgoing.clone(),
             config_manager.clone(),
@@ -433,8 +444,10 @@ impl MessageProcessor {
                 auth_manager.clone(),
                 Arc::clone(&thread_manager),
                 config_manager.clone(),
-                config_processor.clone(),
+                outgoing.clone(),
+                analytics_events_client.clone(),
                 request_serialization_queues.clone(),
+                plugin_change_tasks.clone(),
             );
         let account_processor = AccountRequestProcessor::new(
             auth_manager.clone(),
@@ -604,6 +617,8 @@ impl MessageProcessor {
         );
 
         Self {
+            listener_task_owner,
+            plugin_change_tasks,
             outgoing,
             models_refresh_worker,
             turn_cost_worker,
@@ -637,6 +652,7 @@ impl MessageProcessor {
     }
 
     pub(crate) fn clear_runtime_references(&self) {
+        self.plugin_change_tasks.shutdown();
         self.account_processor.clear_external_auth();
         self.apps_processor.shutdown();
         self.models_refresh_worker.shutdown();
@@ -815,12 +831,23 @@ impl MessageProcessor {
             .await;
     }
 
-    pub(crate) async fn drain_background_tasks(&self) {
+    pub(crate) async fn drain_background_tasks(&self) -> bool {
         self.models_refresh_worker.shutdown();
         if let Some(worker) = &self.turn_cost_worker {
             worker.shutdown();
         }
-        self.thread_processor.drain_background_tasks().await;
+        let (background_drained, plugins_joined) = tokio::join!(
+            self.thread_processor.drain_background_tasks(),
+            timeout(
+                Duration::from_secs(10),
+                self.plugin_change_tasks.shutdown_and_wait()
+            ),
+        );
+        let plugins_drained = plugins_joined.unwrap_or_else(|_| {
+            tracing::warn!("timed out waiting for plugin change tasks to shut down");
+            false
+        });
+        background_drained && plugins_drained
     }
 
     pub(crate) async fn cancel_active_login(&self) {
@@ -831,8 +858,12 @@ impl MessageProcessor {
         self.thread_processor.clear_all_thread_listeners().await;
     }
 
-    pub(crate) async fn shutdown_threads(&self) {
-        self.thread_processor.shutdown_threads().await;
+    pub(crate) async fn shutdown_threads(&self) -> bool {
+        self.thread_processor.shutdown_threads().await
+    }
+
+    pub(crate) fn abort_thread_listeners(&self) {
+        self.listener_task_owner.abort();
     }
 
     pub(crate) async fn connection_closed(

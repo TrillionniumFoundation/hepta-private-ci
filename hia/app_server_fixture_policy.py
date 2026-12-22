@@ -1,4 +1,4 @@
-"""Keep the complete App suite; launch its two isolated workers only through their parent."""
+"""Keep the complete App suite and bind every isolated child to its real parent."""
 
 import hashlib
 import json
@@ -10,7 +10,11 @@ WORKERS = ("configured_owner_child", "default_owner_child")
 PARENT = "public_rpc_import_uses_explicit_observation_owner"
 SOURCE = "codex-rs/app-server/tests/external_session_observation_rpc.rs"
 SOURCE_SHA256 = "bb0979f6f2db6bc016dfc8f1664ec40b57df46e9cbcf762b16f3070159ac0861"
-SCHEMA = "codex.hia.app-server-fixture-selection.v1"
+DRAIN_SOURCE = "codex-rs/app-server/src/drain_handle_tests.rs"
+DRAIN_SOURCE_SHA256 = "0e7a344b7e655165c6cc10211d94174aec8cc0b7c4b46757728f0abc79518882"
+DRAIN_PARENT = "drain_handle_tests::embedded_owner::drain_ack_waits_for_prompt_owner_release"
+DRAIN_CHILD = "drain_handle_tests::embedded_owner::drain_ack_waits_for_prompt_owner_child"
+SCHEMA = "codex.hia.app-server-fixture-selection.v2"
 BASELINE_REVISION = "f46cb805edc6235d354ec45ae23ee1a82d681cd7"
 # Compact JSON of the sorted [binary-id, test-name] pairs in both original,
 # independently audited full JUnit records. This is an identity guard, not a
@@ -42,6 +46,40 @@ COMMON_LIFECYCLE_TESTS = (
     "otel_reloader::tests::shutdown_waits_for_retired_provider_after_current_provider_finishes",
 )
 
+# These controls extend the restored lifecycle regressions. The embedded UDS
+# parent owns its ignored child and requires actual owner-lock release before ACK.
+REVIEWED_SHUTDOWN_TESTS = (
+    "thread_state::listener_task_tests::listener_owner_drop_releases_tasks_that_hold_the_manager",
+    "thread_state::listener_task_tests::timed_out_listener_drain_can_be_aborted_without_reopening_admission",
+    "thread_state::listener_task_tests::listener_panic_is_not_a_successful_drain_receipt",
+    DRAIN_PARENT,
+    "effective_plugin_change::tests::completed_plugin_work_reports_successful_shutdown",
+    "effective_plugin_change::tests::owner_requested_plugin_cancellation_reports_successful_shutdown",
+    "effective_plugin_change::tests::panicked_plugin_work_does_not_report_successful_shutdown",
+    "effective_plugin_change::tests::cancelled_entered_config_work_does_not_report_successful_shutdown",
+    "thread_state::listener_shutdown_tests::clearing_listeners_keeps_a_prior_panic_as_a_failed_drain",
+    "thread_state::listener_shutdown_tests::clearing_live_listeners_acknowledges_joined_owner_requested_cancellation",
+    "thread_state::listener_shutdown_tests::clearing_listeners_preserves_an_earlier_forced_abort_failure",
+    "otel_reloader::tests::failed_retired_provider_is_not_a_successful_shutdown",
+)
+
+
+def fixture_sources():
+    return {SOURCE: SOURCE_SHA256, DRAIN_SOURCE: DRAIN_SOURCE_SHA256}
+
+
+def helper_parent_ids():
+    return sorted([[[BINARY, child], [BINARY, PARENT]] for child in WORKERS]
+                  + [[[PACKAGE, DRAIN_CHILD], [PACKAGE, DRAIN_PARENT]]])
+
+
+def excluded_ids():
+    return [child for child, _ in helper_parent_ids()]
+
+
+def parent_ids():
+    return [list(parent) for parent in sorted({tuple(parent) for _, parent in helper_parent_ids()})]
+
 
 def require(condition, message):
     if not condition:
@@ -55,8 +93,8 @@ def native_features():
 
 
 def command_arguments():
-    excluded = " | ".join("(binary_id(=" + BINARY + ") & test(=" + name + "))"
-                          for name in WORKERS)
+    excluded = " | ".join("(binary_id(=" + binary + ") & test(=" + name + "))"
+                          for binary, name in excluded_ids())
     return ["--tests", "--run-ignored", "all", "--test-threads", "1", "-E",
             "not (" + excluded + ")", "--success-output", "final", "--failure-output", "final"]
 
@@ -64,7 +102,8 @@ def command_arguments():
 def new_ids(native):
     names = COMMON_KERNEL_TESTS + (NATIVE_KERNEL_TESTS if native else ())
     identities = [[PACKAGE, "thread_status::kernel::tests::" + name] for name in names]
-    return sorted(identities + [[PACKAGE, name] for name in COMMON_LIFECYCLE_TESTS])
+    return sorted(identities + [[PACKAGE, name]
+                                for name in COMMON_LIFECYCLE_TESTS + REVIEWED_SHUTDOWN_TESTS])
 
 
 def identities_sha256(identities):
@@ -80,18 +119,19 @@ def validate_selected(selected, native):
     baseline = [key for key in selected if key not in additions]
     require(len(baseline) == BASELINE_COUNT and identities_sha256(baseline) == BASELINE_IDS_SHA256,
             "App identities differ from the complete f46 baseline plus reviewed regressions")
-    require([BINARY, PARENT] in selected, "real isolated App parent is missing")
+    require(all(parent in selected for parent in parent_ids()), "real isolated App parent is missing")
     return additions
 
 
 def admit_inventory(repo, path, native):
-    source_hash = hashlib.sha256((repo / SOURCE).read_bytes()).hexdigest()
-    require(source_hash == SOURCE_SHA256, "App subprocess fixture needs renewed source review")
+    source_hashes = {name: hashlib.sha256((repo / name).read_bytes()).hexdigest()
+                     for name in fixture_sources()}
+    require(source_hashes == fixture_sources(), "App subprocess fixture needs renewed source review")
     data = json.loads(path.read_text())
     suites = data.get("rust-suites")
     require(isinstance(suites, dict) and suites, "missing compiled App test inventory")
     selected, excluded = [], []
-    workers = [[BINARY, name] for name in WORKERS]
+    workers = excluded_ids()
     for binary, suite in suites.items():
         require((binary == PACKAGE or binary.startswith(PACKAGE + "::"))
                 and suite.get("binary-id") == binary and suite.get("package-name") == PACKAGE
@@ -118,11 +158,11 @@ def admit_inventory(repo, path, native):
     return {
         "schema": SCHEMA, "package": PACKAGE, "native": native,
         "inventory": str(path), "inventory_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "source": SOURCE, "source_sha256": source_hash,
+        "source": SOURCE, "source_sha256": source_hashes[SOURCE], "fixture_sources": source_hashes,
         "compiled_test_count": data["test-count"], "selected_test_count": len(selected),
         "selected_test_ids": selected, "excluded_fixture_count": len(workers),
-        "excluded_fixture_ids": workers, "required_parent_ids": [[BINARY, PARENT]],
-        "helper_parent_ids": [[worker, [BINARY, PARENT]] for worker in workers],
+        "excluded_fixture_ids": workers, "required_parent_ids": parent_ids(),
+        "helper_parent_ids": helper_parent_ids(),
         "baseline_revision": BASELINE_REVISION, "baseline_ids_sha256": BASELINE_IDS_SHA256,
         "new_test_ids": additions, "retries": 0, "original_deadlines_unchanged": True,
         "historical_failure_reclassified": False,
@@ -130,17 +170,18 @@ def admit_inventory(repo, path, native):
 
 
 def admit_result(selection, cases, skipped, log):
-    workers = [[BINARY, name] for name in WORKERS]
+    workers = excluded_ids()
     require(selection.get("schema") == SCHEMA and selection.get("package") == PACKAGE
             and type(selection.get("native")) is bool and selection.get("source") == SOURCE
-            and selection.get("source_sha256") == SOURCE_SHA256,
+            and selection.get("source_sha256") == SOURCE_SHA256
+            and selection.get("fixture_sources") == fixture_sources(),
             "unbound App fixture selection")
     selected = selection.get("selected_test_ids", [])
     additions = validate_selected(selected, selection["native"])
     require(selection.get("excluded_fixture_ids") == workers
             and selection.get("excluded_fixture_count") == len(workers)
-            and selection.get("required_parent_ids") == [[BINARY, PARENT]]
-            and selection.get("helper_parent_ids") == [[key, [BINARY, PARENT]] for key in workers]
+            and selection.get("required_parent_ids") == parent_ids()
+            and selection.get("helper_parent_ids") == helper_parent_ids()
             and selection.get("selected_test_count") == len(selected)
             and selection.get("compiled_test_count") == len(selected) + len(workers)
             and selection.get("new_test_ids") == additions,
@@ -153,7 +194,7 @@ def admit_result(selection, cases, skipped, log):
                             "rerunFailure", "rerunError")),
             "App JUnit contains unsuccessful or retried cases")
     require(skipped and all(int(count) == len(workers) for count in skipped),
-            "nextest skip count differs from the two parent-controlled App workers")
+            "nextest skip count differs from the reviewed parent-controlled App workers")
     # These four source-bound tests otherwise have successful early-return
     # branches for missing remote/network/zsh prerequisites. Never count those.
     require(log.count("using zsh path for zsh-fork test: ") == 4
@@ -162,7 +203,8 @@ def admit_result(selection, cases, skipped, log):
             "the four real App zsh workloads did not all reach their original assertions")
     return {"compiled_test_count": selection["compiled_test_count"],
             "executed_test_count": len(actual), "excluded_fixture_count": len(workers),
-            "excluded_fixture_ids": workers, "required_parent_ids": [[BINARY, PARENT]],
+            "excluded_fixture_ids": workers, "required_parent_ids": parent_ids(),
+            "helper_parent_ids": helper_parent_ids(), "fixture_sources": fixture_sources(),
             "selection_inventory": selection["inventory"],
             "selection_sha256": selection["inventory_sha256"],
             "fixture_source_sha256": SOURCE_SHA256, "new_test_ids": additions,

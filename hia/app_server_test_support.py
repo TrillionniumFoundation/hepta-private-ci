@@ -35,11 +35,11 @@ DEPENDENCIES = {
 }
 PACKAGE_PATHS = {package: directory for package, directory, _ in SUPPORT.values()} | DEPENDENCIES
 SOURCE_HASHES = {
-    fixture.SOURCE: fixture.SOURCE_SHA256,
+    **fixture.fixture_sources(),
     "codex-rs/utils/cargo-bin/src/lib.rs":
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/.config/nextest.toml":
-        "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "64da8a3f6fa229e051d870d03daf8c77bd0d0ccc7956df98f54e82555549b540",
     "codex-rs/app-server/tests/suite/v2/turn_start_zsh_fork.rs":
         "148c89c2a4531f3a374bc0cc439090f794187b2856ad86c6f9b3b03d61242408",
     "codex-rs/core/tests/common/lib.rs":

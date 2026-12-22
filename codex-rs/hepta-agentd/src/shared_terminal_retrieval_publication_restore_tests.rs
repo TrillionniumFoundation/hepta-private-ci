@@ -83,10 +83,18 @@ fn durable_bytes(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
                 walk(base, &path, output);
             } else {
                 assert!(kind.is_file());
-                output.insert(
-                    path.strip_prefix(base).expect("owned path").to_owned(),
-                    std::fs::read(path).expect("original durable bytes"),
-                );
+                let relative = path.strip_prefix(base).expect("owned path");
+                let bytes = if relative == Path::new("writer").join("owner.lock") {
+                    // The real owner retains its exclusive fence. This fixture
+                    // creates an empty lock file and never writes it; an exact
+                    // zero length establishes its complete contents without a
+                    // competing Windows read handle. Keep it in the full map.
+                    assert_eq!(entry.metadata().expect("original fence metadata").len(), 0);
+                    Vec::new()
+                } else {
+                    std::fs::read(&path).expect("original durable bytes")
+                };
+                output.insert(relative.to_owned(), bytes);
             }
         }
     }

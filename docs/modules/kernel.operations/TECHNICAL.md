@@ -39,6 +39,48 @@ Durable implementation/evidence roots used by the current candidate:
 
 The exclusive root owns the canonical `OperationIntentV1` semantics and deterministic reference oracles. The durable production-shaped implementation deliberately reuses the existing CognitiveStore SQLite owner instead of creating a second operation database.
 
+### Exact SQLite source-maintenance partitions
+
+The path-ownership registry also retains the existing four exact SQLite
+maintenance paths: `codex-rs/state/src/lib.rs`, `codex-rs/state/src/sqlite.rs`,
+`codex-rs/state/src/sqlite_recovery.rs` and
+`codex-rs/state/src/sqlite_recovery_tests.rs`. The following exact paths extend
+that substrate-maintenance responsibility under `durability-kernel` and its
+`architecture` deputy:
+
+- `codex-rs/state/src/sqlite_bootstrap.rs`
+- `codex-rs/state/src/sqlite_bootstrap_tests.rs`
+- `codex-rs/state/src/sqlite_commit_guard.rs`
+- `codex-rs/state/src/sqlite_commit_guard_tests.rs`
+- `codex-rs/state/src/sqlite_owner_pool.rs`
+- `codex-rs/state/src/sqlite_read_barrier.rs`
+- `codex-rs/state/src/sqlite_read_barrier_tests.rs`
+- `codex-rs/state/src/sqlite_recovery_content.rs`
+- `codex-rs/state/src/sqlite_recovery_image.rs`
+- `codex-rs/state/src/sqlite_recovery_image_tests.rs`
+- `codex-rs/state/src/telemetry.rs`
+
+These helpers implement existing SQLite bootstrap, owner-supplied commit guards,
+additional guarded pools, read barriers and private recovery-image mechanics.
+The caller retains its original database owner, authority and recovery fence.
+Installing a callback or connection policy does not construct or activate a
+Memory owner. Schema, business transactions, final-use authorization and
+acknowledgment remain at their existing domain boundaries; the prohibition on
+`domain_schema_ownership` is unchanged.
+
+`telemetry.rs` maintains the existing low-cardinality SQLite startup and fallback
+sink. Its once-installed process state and per-call override behavior remain
+unchanged. Observing state, logs, goals, memories, queue or history startup does
+not give this sink their data authority, and telemetry delivery must not decide
+database success.
+
+These are exact source-maintenance namespaces, separate from declared module
+roots and non-authoritative evidence roots. They do not assign the complete
+`codex-state` crate, expand any existing work package's allowed write paths,
+change an implementation claim or renew historical execution receipts. The
+remaining crate composition, domain storage and mixed migration paths retain
+their separate ownership decisions.
+
 ### Current claim levels
 
 | Claim | Current candidate |

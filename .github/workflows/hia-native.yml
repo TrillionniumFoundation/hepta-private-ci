@@ -17,6 +17,8 @@ on:
       - "scripts/just-shell.py"
       - "scripts/hepta_ci_v8.py"
       - "scripts/test_hepta_ci_v8.py"
+      - ".github/scripts/hepta_runner_disk.py"
+      - ".github/scripts/test_hepta_runner_disk.py"
       - "scripts/codex_package/**"
       - ".github/workflows/hia-native.yml"
       - ".github/actions/setup-rusty-v8/**"
@@ -31,6 +33,8 @@ on:
       - "scripts/just-shell.py"
       - "scripts/hepta_ci_v8.py"
       - "scripts/test_hepta_ci_v8.py"
+      - ".github/scripts/hepta_runner_disk.py"
+      - ".github/scripts/test_hepta_runner_disk.py"
       - "scripts/codex_package/**"
       - ".github/workflows/hia-native.yml"
       - ".github/actions/setup-rusty-v8/**"
@@ -105,6 +109,11 @@ jobs:
 
       - name: Verify declared native consumer routes
         run: python3 -I source/hia/tests/test_consumer_manifest_routes.py
+
+      - name: Reclaim unused SDKs and verify native runner disk capacity
+        run: >-
+          python3 source/.github/scripts/hepta_runner_disk.py --phase prepare
+          --output "$RUNNER_TEMP/hia-native-disk-prepare.json"
 
       - name: Read exact compiler and Rust revisions
         id: lock
@@ -227,6 +236,8 @@ jobs:
         working-directory: source
         run: |
           python3 scripts/test_hepta_ci_v8.py
+          python3 .github/scripts/test_hepta_runner_disk.py
+          python3 hia/tests/test_prepare_ndu_original_archives.py
           python3 hia/tests/test_validate.py
           python3 hia/tests/test_ndu_pareto_consumer_oracle.py
           python3 hia/tests/test_validation_matrix.py
@@ -255,6 +266,11 @@ jobs:
           python3 hia/tests/test_validation_paths.py
           python3 hia/tests/test_operations_claim_transition_workspace.py
           CODEX_REPO_ROOT="$PWD" python3 scripts/codex_package/test_hia.py
+
+      - name: Prepare the original NDU archives for offline validation
+        run: >-
+          python3 -B source/hia/tests/prepare_ndu_original_archives.py
+          --report "$RUNNER_TEMP/hia-ndu-original-archives.json"
 
       - name: Test Linux sandbox library
         id: linux_sandbox
@@ -290,6 +306,23 @@ jobs:
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
             --ndu-original-workspace "${{ runner.temp }}/hia-native-original-ndu-fixed" \
             --output "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+
+      - name: Record disk and native target usage after owner checks
+        if: always()
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          mode = os.environ["HIA_CONSUMER_MODE"]
+          stem = "-".join(("hia-native", mode, os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]))
+          summary = json.loads((temporary / stem / "summary.json").read_text())
+          environment = dict(os.environ, CARGO_TARGET_DIR=summary["cargo_targets"][mode])
+          subprocess.run([sys.executable, "source/.github/scripts/hepta_runner_disk.py",
+                          "--phase", "after-tests", "--output",
+                          str(temporary / "hia-native-disk-after-tests.json")],
+                         env=environment, check=True)
+          PYTHON
 
       - name: Require Linux sandbox and native owner results
         if: always()
@@ -339,6 +372,8 @@ jobs:
           name: "hia-native-evidence-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-disk-*.json
+            ${{ runner.temp }}/hia-ndu-original-archives.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
@@ -366,6 +401,8 @@ jobs:
           name: "hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-disk-*.json
+            ${{ runner.temp }}/hia-ndu-original-archives.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml

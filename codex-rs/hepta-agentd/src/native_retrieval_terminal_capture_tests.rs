@@ -15,7 +15,7 @@ use crate::SharedTerminalRuntimeErrorV1 as Error;
 use crate::SharedTerminalRuntimeRecoveryV1 as Recovery;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
-use crate::cognitive_retrieval_learning::tests::sink_with_binding;
+use crate::cognitive_retrieval_learning::tests::sink_with_binding_and_file_probes;
 use crate::decode_native_retrieval_terminal_capture_payload_v2;
 use crate::decode_native_terminal_capture_payload_v1;
 use crate::native_retrieval_terminal_capture_payload_v2;
@@ -302,7 +302,8 @@ async fn owner_generation_missing_started_and_changed_published_context_refuse_p
 #[tokio::test]
 async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
     let mut fixture = RetrievalCapture::new(true).await;
-    let (other_root, other) = sink_with_binding(64, digest("different-physical-retrieval-ledger"));
+    let (_other_root, other, other_file_probes) =
+        sink_with_binding_and_file_probes(64, digest("different-physical-retrieval-ledger"));
     let other_selector = assignment(
         &other,
         &fixture.capture.fixture.identity.agent_id,
@@ -320,8 +321,7 @@ async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
         other_selector.ledger_binding_digest,
         fixture.input.selector.ledger_binding_digest
     );
-    let foreign_bytes =
-        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign ledger");
+    let (foreign_bytes, _) = other_file_probes.bytes(&other);
     let task = fixture.capture.fixture.start();
     let before = fixture.bytes();
     let mut input = fixture.input.clone();
@@ -340,10 +340,7 @@ async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
             .is_err()
     );
     assert_eq!(fixture.bytes(), before);
-    assert_eq!(
-        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign bytes"),
-        foreign_bytes
-    );
+    assert_eq!(other_file_probes.bytes(&other).0, foreign_bytes);
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }

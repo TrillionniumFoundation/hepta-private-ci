@@ -22,13 +22,18 @@ use codex_rollout::state_db::StateDbHandle;
 use codex_utils_path_uri::LegacyAppPathString;
 use std::collections::HashMap;
 use std::collections::HashSet;
+use std::future::Future;
 use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
 use std::sync::Weak;
+use std::task::Poll;
 use tokio::sync::Mutex;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::sync::watch;
+use tokio::task::JoinError;
+use tokio::task::JoinHandle;
+use tokio::task::JoinSet;
 use tracing::error;
 
 type PendingInterruptQueue = Vec<ConnectionRequestId>;
@@ -329,9 +334,59 @@ pub(crate) struct ConnectionCapabilities {
     pub(crate) request_attestation: bool,
 }
 
+#[derive(Default)]
+struct ListenerTasks {
+    tasks: JoinSet<()>,
+    shutdown_task: Option<JoinHandle<bool>>,
+    shutdown_complete: Option<watch::Receiver<bool>>,
+    failed: bool,
+    closed: bool,
+}
+
+impl ListenerTasks {
+    fn observe(&mut self, completion: Result<(), JoinError>) {
+        if let Err(error) = completion {
+            self.failed = true;
+            tracing::warn!("thread listener task failed: {error}");
+        }
+    }
+}
+
+/// The processor owns this guard; listener tasks only keep a weak registry.
+///
+/// Keeping the owner out of ThreadStateManager clones prevents a
+/// JoinSet -> listener -> manager -> JoinSet ownership cycle. Dropping the
+/// processor also requests cancellation when shutdown itself was interrupted.
+#[derive(Default)]
+pub(crate) struct ListenerTaskOwner {
+    tasks: Arc<StdMutex<ListenerTasks>>,
+}
+
+impl ListenerTaskOwner {
+    pub(crate) fn abort(&self) {
+        let mut listeners = self
+            .tasks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        listeners.closed = true;
+        listeners.failed = true;
+        listeners.tasks.abort_all();
+        if let Some(shutdown) = &listeners.shutdown_task {
+            shutdown.abort();
+        }
+    }
+}
+
+impl Drop for ListenerTaskOwner {
+    fn drop(&mut self) {
+        self.abort();
+    }
+}
+
 #[derive(Clone, Default)]
 pub(crate) struct ThreadStateManager {
     state: Arc<Mutex<ThreadStateManagerInner>>,
+    listener_tasks: Weak<StdMutex<ListenerTasks>>,
     // Extension event sinks are synchronous, so they need an await-free way to
     // enqueue work on the active per-thread listener.
     listener_commands:
@@ -339,8 +394,88 @@ pub(crate) struct ThreadStateManager {
 }
 
 impl ThreadStateManager {
+    #[cfg(test)]
     pub(crate) fn new() -> Self {
         Self::default()
+    }
+
+    pub(crate) fn with_listener_task_owner() -> (Self, ListenerTaskOwner) {
+        let owner = ListenerTaskOwner::default();
+        let manager = Self {
+            listener_tasks: Arc::downgrade(&owner.tasks),
+            ..Self::default()
+        };
+        (manager, owner)
+    }
+
+    pub(crate) fn spawn_listener_task<F>(&self, future: F) -> bool
+    where
+        F: Future<Output = ()> + Send + 'static,
+    {
+        let Some(tasks) = self.listener_tasks.upgrade() else {
+            return false;
+        };
+        let Ok(mut listeners) = tasks.lock() else {
+            return false;
+        };
+        if listeners.closed {
+            return false;
+        }
+        // Completed generations must not accumulate in a long-lived server.
+        while let Some(completion) = listeners.tasks.try_join_next() {
+            listeners.observe(completion);
+        }
+        listeners.tasks.spawn(future);
+        true
+    }
+
+    pub(crate) fn abort_listener_tasks(&self) {
+        if let Some(tasks) = self.listener_tasks.upgrade() {
+            let mut listeners = tasks
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            listeners.closed = true;
+            listeners.failed = true;
+            listeners.tasks.abort_all();
+            if let Some(shutdown) = &listeners.shutdown_task {
+                shutdown.abort();
+            }
+        }
+    }
+
+    pub(crate) async fn drain_listener_tasks(&self) -> bool {
+        let Some(tasks) = self.listener_tasks.upgrade() else {
+            return false;
+        };
+        // Never retain the registry mutex across an await. Timeout or forced
+        // shutdown can still close admission and abort its remaining tasks.
+        std::future::poll_fn(|context| {
+            let Ok(mut listeners) = tasks.lock() else {
+                return Poll::Ready(false);
+            };
+            listeners.closed = true;
+            if let Some(shutdown) = listeners.shutdown_task.as_mut() {
+                match std::pin::Pin::new(shutdown).poll(context) {
+                    Poll::Ready(Ok(drained)) => {
+                        listeners.failed |= !drained;
+                        listeners.shutdown_task = None;
+                    }
+                    Poll::Ready(Err(error)) => {
+                        listeners.observe(Err(error));
+                        listeners.shutdown_task = None;
+                    }
+                    Poll::Pending => return Poll::Pending,
+                }
+            }
+            loop {
+                match listeners.tasks.poll_join_next(context) {
+                    Poll::Ready(Some(completion)) => listeners.observe(completion),
+                    Poll::Ready(None) => return Poll::Ready(!listeners.failed),
+                    Poll::Pending => return Poll::Pending,
+                }
+            }
+        })
+        .await
     }
 
     pub(crate) async fn connection_initialized(
@@ -464,6 +599,68 @@ impl ThreadStateManager {
     }
 
     pub(crate) async fn clear_all_listeners(&self) {
+        let Some(tasks) = self.listener_tasks.upgrade() else {
+            self.clear_listener_states().await;
+            return;
+        };
+        let mut shutdown_complete = {
+            let mut listeners = tasks
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(completion) = &listeners.shutdown_complete {
+                completion.clone()
+            } else {
+                listeners.closed = true;
+                // Keep failures that preceded this explicit owner cleanup. Other
+                // abort entrypoints also latch failure before requesting disposal.
+                while let Some(completion) = listeners.tasks.try_join_next() {
+                    listeners.observe(completion);
+                }
+                let mut pending = std::mem::take(&mut listeners.tasks);
+                // A listener can suspend while holding ThreadState. Request its
+                // disposal before the independent drain tries to acquire that lock.
+                pending.abort_all();
+                let manager = self.clone();
+                let (completion_tx, completion_rx) = watch::channel(false);
+                // The processor's registry owns this task. Its manager contains
+                // only a Weak registry, so cancelling a waiter cannot lose joins
+                // or create a task -> manager -> registry ownership cycle.
+                listeners.shutdown_task = Some(tokio::spawn(async move {
+                    manager.clear_listener_states().await;
+                    let mut drained = true;
+                    while let Some(completion) = pending.join_next().await {
+                        if let Err(error) = completion {
+                            // This exact remaining set was closed, removed from
+                            // admission, and explicitly aborted above. Joining its
+                            // requested cancellation is normal cleanup; a panic
+                            // still rejects the receipt. No outside caller owns
+                            // these task handles, and earlier failures stay latched.
+                            if !error.is_cancelled() {
+                                drained = false;
+                                tracing::warn!(
+                                    "thread listener task failed during shutdown: {error}"
+                                );
+                            }
+                        }
+                    }
+                    drop(manager);
+                    let _ = completion_tx.send(true);
+                    drained
+                }));
+                listeners.shutdown_complete = Some(completion_rx.clone());
+                completion_rx
+            }
+        };
+        drop(tasks);
+        while !*shutdown_complete.borrow_and_update() {
+            shutdown_complete
+                .changed()
+                .await
+                .expect("listener shutdown drain stopped before joining its tasks");
+        }
+    }
+
+    async fn clear_listener_states(&self) {
         let thread_states = {
             let state = self.state.lock().await;
             state
@@ -616,5 +813,107 @@ impl ThreadStateManager {
             .threads
             .get(&thread_id)
             .map(|thread_entry| thread_entry.has_connections_watcher.subscribe())
+    }
+}
+
+#[cfg(test)]
+#[path = "thread_listener_shutdown_tests.rs"]
+mod listener_shutdown_tests;
+
+#[cfg(test)]
+mod listener_task_tests {
+    use super::ThreadStateManager;
+    use std::future::pending;
+    use std::time::Duration;
+    use tokio::sync::oneshot;
+    use tokio::time::timeout;
+
+    struct TaskDropNotice(Option<oneshot::Sender<()>>);
+
+    impl Drop for TaskDropNotice {
+        fn drop(&mut self) {
+            if let Some(sender) = self.0.take() {
+                let _ = sender.send(());
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn listener_owner_drop_releases_tasks_that_hold_the_manager() {
+        let (manager, owner) = ThreadStateManager::with_listener_task_owner();
+        let task_manager = manager.clone();
+        let (started_tx, started_rx) = oneshot::channel();
+        let (dropped_tx, dropped_rx) = oneshot::channel();
+        assert!(manager.spawn_listener_task(async move {
+            let _notice = TaskDropNotice(Some(dropped_tx));
+            let _ = started_tx.send(());
+            pending::<()>().await;
+            drop(task_manager);
+        }));
+        timeout(Duration::from_secs(5), started_rx)
+            .await
+            .expect("listener did not start")
+            .expect("listener start notification was lost");
+
+        drop(owner);
+
+        timeout(Duration::from_secs(5), dropped_rx)
+            .await
+            .expect("dropping the listener owner retained its task and manager")
+            .expect("listener disposal notification was lost");
+        assert!(!manager.spawn_listener_task(async {}));
+        assert!(!manager.drain_listener_tasks().await);
+    }
+
+    #[tokio::test]
+    async fn timed_out_listener_drain_can_be_aborted_without_reopening_admission() {
+        let (manager, _owner) = ThreadStateManager::with_listener_task_owner();
+        let task_manager = manager.clone();
+        let (started_tx, started_rx) = oneshot::channel();
+        let (dropped_tx, dropped_rx) = oneshot::channel();
+        assert!(manager.spawn_listener_task(async move {
+            let _notice = TaskDropNotice(Some(dropped_tx));
+            let _ = started_tx.send(());
+            pending::<()>().await;
+            drop(task_manager);
+        }));
+        timeout(Duration::from_secs(5), started_rx)
+            .await
+            .expect("listener did not start")
+            .expect("listener start notification was lost");
+        assert!(
+            timeout(Duration::from_millis(10), manager.drain_listener_tasks())
+                .await
+                .is_err(),
+            "a pending listener was acknowledged as drained"
+        );
+        assert!(!manager.spawn_listener_task(async {}));
+
+        manager.abort_listener_tasks();
+
+        timeout(Duration::from_secs(5), dropped_rx)
+            .await
+            .expect("timed-out listener drain retained the task")
+            .expect("listener disposal notification was lost");
+        assert!(
+            !timeout(Duration::from_secs(5), manager.drain_listener_tasks())
+                .await
+                .expect("aborted listener did not join"),
+            "aborting a listener must not produce a graceful drain receipt"
+        );
+        assert!(!manager.spawn_listener_task(async {}));
+    }
+
+    #[tokio::test]
+    async fn listener_panic_is_not_a_successful_drain_receipt() {
+        let (manager, _owner) = ThreadStateManager::with_listener_task_owner();
+        assert!(manager.spawn_listener_task(async {
+            panic!("listener failure probe");
+        }));
+        assert!(
+            !timeout(Duration::from_secs(5), manager.drain_listener_tasks())
+                .await
+                .expect("panicked listener did not join")
+        );
     }
 }

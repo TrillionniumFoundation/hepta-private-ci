@@ -361,5 +361,40 @@ class AppSupport(unittest.TestCase):
                 support.recheck(self.repo, self.path, environment, state, completed=True)
 
 
+    def test_current_repository_sources_and_original_local_configuration_are_admitted(self):
+        repo = Path(__file__).resolve().parents[2]
+        name = "codex-rs/.config/nextest.toml"
+        original = (repo / name).read_text()
+        config = self.root / "actual-nextest.toml"
+        prefix = '[store]\ndir = ' + json.dumps(str(self.root / "actual-store")) + '\n\n'
+        config.write_text(prefix + original)
+        result = support.source_record(repo, config)
+        self.assertEqual(result["sources"][name]["sha256"], support.SOURCE_HASHES[name])
+        self.assertEqual(result["configuration"], support.file_record(config))
+        # Reproduce the actual stale 651 identity against the current repository;
+        # synthetic manifest fixtures alone could not detect this missing update.
+        stale = {**support.SOURCE_HASHES, name:
+                 "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"}
+        with mock.patch.object(support, "SOURCE_HASHES", stale):
+            with self.assertRaisesRegex(ValueError, "source needs renewed review"):
+                support.source_record(repo, config)
+        for old, changed in (
+            ('slow-timeout = { period = "30s", terminate-after = 2 }',
+             'slow-timeout = { period = "30s", terminate-after = 3 }'),
+            ('retries = 1', 'retries = 2'),
+            ('[test-groups.app_server_integration_local]\nmax-threads = 4',
+             '[test-groups.app_server_integration_local]\nmax-threads = 3'),
+            ("filter = 'package(codex-app-server) & kind(test)'",
+             "filter = 'package(codex-core) & kind(test)'"),
+        ):
+            with self.subTest(unreviewed_configuration=changed):
+                self.assertIn(old, original)
+                config.write_text(prefix + original.replace(old, changed, 1))
+                with self.assertRaisesRegex(ValueError, "original nextest configuration"):
+                    support.source_record(repo, config)
+        config.write_text(prefix + original)
+        support.source_record(repo, config)
+
+
 if __name__ == "__main__":
     unittest.main()

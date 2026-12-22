@@ -26,10 +26,12 @@ def sha(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def fingerprint_libraries(target, parent, names, emitted=None, parent_unit=None):
+def fingerprint_libraries(target, parent, names, emitted=None, parent_unit=None,
+                          package_name="codex-hepta-contracts"):
     """Resolve direct dependencies from the exact contracts compilation unit."""
-    suffix = parent.stem.removeprefix("libcodex_hepta_contracts-")
-    parent_json = target / "debug/.fingerprint" / ("codex-hepta-contracts-" + suffix) / "lib-codex_hepta_contracts.json"
+    crate_name = package_name.replace("-", "_")
+    suffix = parent.stem.removeprefix("lib" + crate_name + "-")
+    parent_json = target / "debug/.fingerprint" / (package_name + "-" + suffix) / ("lib-" + crate_name + ".json")
     parent_data = json.loads(parent_json.read_bytes())
     if emitted is not None:
         require(parent_unit is not None
@@ -190,7 +192,6 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
     def locked(lock):
         return {(p["name"], p["version"], p.get("source"), p.get("checksum"))
                 for p in lock["package"] if p.get("source")}
-    require(locked(current_lock) <= locked(original_lock), "oracle dependency lock drift")
     env = dict(os.environ)
     for key in ("HIA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD"):
         env.pop(key, None)
@@ -199,19 +200,16 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
     dependency_selection = {}
     dependency_units = None
     dependency_command = None
+    frozen_dependency_receipt = None
     if dependency_target is None:
-        target = output / "dependency-target"
-        env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0")
-        dependency_command = ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-contracts",
-                              "--no-default-features", "--lib", "--message-format=json"]
-        result = subprocess.run(dependency_command, cwd=root / "codex-rs", env=env,
-                                capture_output=True, timeout=900)
-        (output / "dependencies.stdout").write_bytes(result.stdout)
-        (output / "dependencies.stderr").write_bytes(result.stderr)
-        require(result.returncode == 0, "original oracle dependency build failed")
-        libraries, dependency_selection, dependency_units = cargo_dependency_libraries(
-            output / "dependencies.stdout", target, root, names)
+        from original_registry_dependencies import build
+        target, libraries, frozen_dependency_receipt = build(
+            output, sources["codex-rs/Cargo.lock"], "contracts", env)
+        dependency_command = frozen_dependency_receipt["command"]
+        dependency_selection = frozen_dependency_receipt["inputs"]
+        dependency_units = frozen_dependency_receipt["selected_units"]
     else:
+        require(locked(current_lock) <= locked(original_lock), "oracle dependency lock drift")
         target = Path(dependency_target).resolve()
         # A Cargo test target can retain host/target or earlier feature variants.
         # Resolve the exact dependency fingerprints used by its single contracts
@@ -258,6 +256,7 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
         "commands": commands, "dependency_command": dependency_command,
         "dependency_hashes": dependency_hashes, "dependency_selection": dependency_selection,
         "dependency_units": dependency_units,
+        "frozen_dependency_receipt": frozen_dependency_receipt,
         "decision_blocks": blocks,
         "adaptation": "Exact original validation function, scope_ref implementation and post-authorization transition block; wrapper supplies observations only. The exact error enum retains variants/payloads with Display-only derive attributes removed. Full original model, framing and contracts compiled unchanged. SQL and authority remain covered by the original package tests.",
         "driver_sha256": sha(driver.read_bytes()), "generated_logic_sha256": sha(logic.encode()),
