@@ -102,7 +102,7 @@ pub(super) struct TransactionAttempt {
 }
 
 impl TransactionAttempt {
-    /// Release after settlement ACK, or definitive PoolClosed before BEGIN.
+    /// Release after settlement ACK or confirmed no-transaction acquisition.
     pub(super) fn acknowledge(mut self) {
         self.acknowledged = true;
     }

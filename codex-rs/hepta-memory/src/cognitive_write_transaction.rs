@@ -73,7 +73,16 @@ impl CognitiveStore {
         let transaction = match acquisition.as_mut().await.map_err(unavailable)? {
             Ok(transaction) => transaction,
             Err(error) => {
-                if matches!(&error, sqlx::Error::PoolClosed) {
+                // SQLite has confirmed that BEGIN did not acquire a write
+                // transaction when it returns SQLITE_BUSY (5). This exception
+                // does not apply to mutation/settlement or a missing reply.
+                let rejected_begin = matches!(
+                    &error,
+                    sqlx::Error::Database(database)
+                        if database.try_downcast_ref::<sqlx::sqlite::SqliteError>().is_some()
+                            && database.code().as_deref() == Some("5")
+                );
+                if matches!(&error, sqlx::Error::PoolClosed) || rejected_begin {
                     attempt.acknowledge();
                 }
                 return Err(unavailable(error));
@@ -151,3 +160,7 @@ impl CognitiveWriteTransaction {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "cognitive_write_acquisition_tests.rs"]
+mod tests;
