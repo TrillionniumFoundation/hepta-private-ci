@@ -1,0 +1,231 @@
+{
+  "schema": "codex.hia.memory-engram-sparse-select-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_engram_sparse_select",
+  "source_bytes": 13805,
+  "source_sha256": "03070e3f9aaba72b92fe5f1822e75c3e8915eb82e1d0ab3da8c03159fadf6a9b",
+  "scope": "Only the original sparse_select step inside the existing Engram settling owner.",
+  "authority": "Pure bounded sparse competition over borrowed input. The kernel owns no persistent state, clock, allocator or external effect.",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_origin": "New HIA source authored from the fixed original Rust behavior. Current full component, raw ABI and complete consumer qualification are required for the final integrated source.",
+  "source_authority": {
+    "revision": "02c4229b2576a31a620a2945aac659fc43acb4ae",
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "bytes": 59188,
+    "sha256": "ba9233cbee2c9a2c9c95b1d2f38a3d7906f70a54f513cc3746fc9ea222afa610",
+    "git_blob": "8b8e9d5f1c4129bf35b1d3a6235ee56db17af371",
+    "function": {
+      "start": "fn sparse_select(",
+      "end": "\nfn active_support_strength(",
+      "bytes": 1682,
+      "sha256": "8d944a48a8aa2f040f797634518330a81b2de88aba08d4522b323c934b66efea"
+    },
+    "original_body_retained": true,
+    "reference": "Independent widened Rust population grouping and ordering; the raw reference does not extract the original Rust function."
+  },
+  "input": {
+    "encoding": "Little-endian u64 header and fixed 16-byte rows; raw activation fields retain the complete original i64 bit pattern.",
+    "exact_bytes": "40 + 16 * node_count",
+    "header_words": [
+      "version = 1",
+      "node_count = 0..4096",
+      "maximum_active_per_population = 1..64",
+      "maximum_active_nodes = 1..448",
+      "lateral_inhibition_raw = 0..4294967296"
+    ],
+    "row_words": [
+      "population = 0..6",
+      "raw_activation = original signed i64 bits"
+    ],
+    "ordinal": "The implicit zero-based row position is the original canonical node ordinal.",
+    "max_bytes": 65576,
+    "trailing_bytes": "Rejected.",
+    "malformed": "Reject the entire source if the header, extent or any population code is invalid. All signed activation values are representable."
+  },
+  "output": {
+    "encoding": "Little-endian u64 words.",
+    "minimum_bytes": "16 + 8 * node_count",
+    "written_bytes": "16 + 8 * node_count",
+    "header_words": [
+      "version = 1",
+      "node_count"
+    ],
+    "values": "One clamped activation in 0..4294967296 per original ordinal, including zeros for unselected rows.",
+    "max_bytes": 32784,
+    "tail": "Bytes at and above the returned extent remain unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": "56 + 16 * node_count",
+    "max_bytes": 65592,
+    "layout": "Seven u64 population counters followed by at most node_count rows of (positive value, original ordinal).",
+    "initial_contents": "Arbitrary; every counter and each row that will be read is initialized during the same call.",
+    "tail": "Bytes at and above the required extent remain unchanged."
+  },
+  "selection_order": [
+    "Retain only strictly positive original signed activations.",
+    "Order positive rows by descending raw activation and ascending original ordinal.",
+    "Take the first maximum_active_per_population rows within each population.",
+    "Apply each retained row's zero-based population rank times lateral inhibition.",
+    "Clamp the inhibited value to [0, 2^32], retaining zero rows in the global ordering.",
+    "Order retained rows by descending inhibited activation and ascending original ordinal.",
+    "Take at most maximum_active_nodes rows and scatter their values into a zeroed output by original ordinal."
+  ],
+  "return_values": {
+    "complete_reply": "16 + 8 * node_count",
+    "invalid_source": 4294967295,
+    "insufficient_output": 4294967294,
+    "insufficient_workspace": 4294967293
+  },
+  "mutation": {
+    "source": "Read-only on every path.",
+    "validation_order": [
+      "Complete header and exact extent",
+      "Every population code",
+      "Output capacity",
+      "Workspace capacity",
+      "Workspace computation",
+      "Complete output writes"
+    ],
+    "error_paths": "Invalid-source and either insufficient-capacity return leave both output and workspace completely unchanged.",
+    "aliasing": "The safe Rust bridge provides non-overlapping shared input and exclusive output/workspace slices."
+  },
+  "typed_host": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+    "entry": "sparse_selection::select",
+    "accepted_inputs": "Original validated public owner inputs; the private adapter additionally checks row counts, matching slice lengths and bounded selection parameters.",
+    "packet": "Bounded host buffers encode every original signed raw value without truncation or pre-clamping.",
+    "reply_checks": [
+      "Exact written extent",
+      "Version exactly 1",
+      "Count equals the original node count",
+      "Every activation in 0..2^32 before any caller-owned activation changes"
+    ],
+    "backend_failure": "EngramErrorV1::Arithmetic with no fallback.",
+    "default_owner": "The original sparse_select body remains byte-identical under the default feature.",
+    "preserved_owner": "Original snapshot, policy, cue, union and index validation; recurrence; resource receipts; complete recall construction, confidence and real digests.",
+    "target": "The existing Linux x86-64 GNU, 64-bit, little-endian native admission."
+  },
+  "source_control_bounds": {
+    "functions": 11,
+    "blocks": 53,
+    "maximum_call_depth": 5,
+    "recursion": false,
+    "population_count": 7,
+    "maximum_nodes": 4096,
+    "maximum_selected_rows": 448,
+    "maximum_population_rank": 63,
+    "maximum_inhibition_product": 270582939648,
+    "signed_positive_subtraction": "For 1 <= raw <= i64::MAX and 0 <= penalty <= 63*2^32, exact subtraction remains representable; the kernel branches to zero when raw <= penalty.",
+    "workspace_compaction": "The retained-row write cursor never exceeds the current read cursor; unread rows are preserved.",
+    "sort": "In-place nonrecursive heapsort with descending score and ascending ordinal output."
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/memory_engram_sparse_select.hepta",
+      "bytes": 13805,
+      "sha256": "03070e3f9aaba72b92fe5f1822e75c3e8915eb82e1d0ab3da8c03159fadf6a9b"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_sparse_select_abi.py",
+      "bytes": 13366,
+      "sha256": "022c811136ba7d28ae76be1b498750b2babd6312f90eb92898757056f41895de"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_sparse_select/reference.rs",
+      "bytes": 3153,
+      "sha256": "eb036bc32909190bac28b1f571c273e51ebdf85902b7518b6e6b319d4aafeb70"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+      "bytes": 2950,
+      "sha256": "2a9309a549646a45611d163000babd01f9354a91d7837cdb2666d045606595d3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 59489,
+      "sha256": "5e9418ed8de10c5ca4dffa75d67f80f021a19d76e9c84309fd251245ec409c7c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 91468,
+      "sha256": "b03a5fdb044509fd1bd8f38e8fed9af5e000f7ea3cb0d5608b48a96baedea04f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
+      "bytes": 641,
+      "sha256": "a3f3a7708b45e958b19723ccbcfd5606bdafdb4eb54ef24b2feb0be6fcdd6a68"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 740,
+      "sha256": "193985df27b0e527c3335c747113357bab95553642d1eeb07093ed1e6f358051"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2754,
+      "sha256": "de7188915caf8ef0b2a9e0598dfe3de685923d64d34f2c5801f1f819984e14f6"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 8499,
+      "sha256": "3600263beae0c3c6eb13d2c72e1709964608f3cdd4fccee626b5ec3bad4bd4fb"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 14853,
+      "sha256": "f778d92420c00d177d5d14d441cfab04ab682e16770426fc8b9f0b350dfef247"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3591,
+      "sha256": "e2ac8f0d308acafbf37aba2b9c80a0ad7415ab48bc4035afe7eb366a82ba6f50"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 149506,
+      "sha256": "f616d4de0f78f0134b14c1b40f7058249555a3936be9026b3baff255f364ca90"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 65748,
+      "sha256": "87e4343856ff1446afc7d9dcd6001ef8e881116f12b908b81d7b5417f9866b03"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "full_component_build": "NOT_RUN",
+    "raw_current_locked_abi": "NOT_RUN",
+    "default_owner": "NOT_RUN",
+    "native_owner": "NOT_RUN",
+    "real_consumer": "NOT_RUN",
+    "real_merge_ci": "NOT_RUN",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_memory_engram_sparse_select_abi.py",
+    "raw_reference": "hia/tests/fixtures/memory_engram_sparse_select/reference.rs",
+    "reference_profiles": [
+      "Rust checked arithmetic",
+      "Rust optimized arithmetic"
+    ],
+    "entry_points": [
+      "f0",
+      "codex_hia_memory_engram_sparse_select"
+    ],
+    "planned_raw_calls": {
+      "well_formed_frames": 772,
+      "malformed_frames": 111,
+      "malformed_capacity_combinations_per_frame": 4,
+      "short_output_calls_per_entry": 224,
+      "short_workspace_calls_per_entry": 296,
+      "workspace_reuse_calls_per_entry": 32,
+      "concurrent_calls_per_entry": 64,
+      "total_calls": 3664
+    },
+    "owner_tests": "Retain all original complete settling and recall tests and add independent cutoff, signed-boundary and end-to-end settling/recall cases.",
+    "resource_budgets": "Existing cold bootstrap, component subprocess, full owner and HNMF 50-pair budgets remain unchanged."
+  }
+}

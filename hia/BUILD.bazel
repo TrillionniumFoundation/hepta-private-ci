@@ -259,3 +259,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-memory:__pkg__"],
 )
+
+filegroup(
+    name = "memory_engram_sparse_select_reference_fixture",
+    srcs = ["tests/fixtures/memory_engram_sparse_select/reference.rs"],
+    visibility = ["//visibility:public"],
+)

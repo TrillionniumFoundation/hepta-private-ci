@@ -71,12 +71,27 @@
       "state": "source_implemented_not_product_qualified",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "hia/tests/test_memory_engram_sparse_select_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "engram_settle",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+          "symbol": "select"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
+          "symbol": "memory_engram_sparse_select"
+        },
+        {
+          "path": "hia/memory_engram_sparse_select.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, coverage, confidence and digest construction remain in the Rust owner. With hia-native selected, only sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation."
     },
     {
       "operation": "recall_generated_with_engram",
@@ -298,6 +313,7 @@
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
     "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -310,13 +326,18 @@
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/context_delivery.rs",
+    "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
     "hia/agentd_fixture_policy.py",
     "hia/cognitive_context_delivery.hepta",
     "hia/joint_module_roles.json",
+    "hia/memory_engram_sparse_select.buffer_contract.json",
+    "hia/memory_engram_sparse_select.hepta",
     "hia/tests/cognitive_context_delivery_original.py",
     "hia/tests/fixtures/cognitive_context_delivery",
+    "hia/tests/fixtures/memory_engram_sparse_select/reference.rs",
     "hia/tests/test_cognitive_context_delivery_abi.py",
+    "hia/tests/test_memory_engram_sparse_select_abi.py",
     "hia/toolchain.json",
     "hia/validate.py",
     "qualification/memory-retrieval/TARGET_HOST.md"

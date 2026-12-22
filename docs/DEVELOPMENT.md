@@ -682,6 +682,17 @@ separate operation tags and frozen original consumer oracles for these profiles.
 A primitive pass is combined with complete owner-crate and real consumer tests;
 state ownership and product activation require their own gates.
 
+The Engram sparse competition kernel has an opt-in HIA implementation in
+`hia/memory_engram_sparse_select.hepta`. It selects positive activations within
+each of seven populations, applies rank-dependent inhibition and the original
+Q32 clamp, then applies the global cutoff with canonical ordinal tie-breaking.
+The typed adapter validates the entire native reply before updating activations.
+The original Rust path and all existing settling and recall tests remain available.
+The new raw ABI gate uses an independent widened Rust reference, full signed
+input values, exact buffer bounds, workspace reuse and concurrent calls.
+Full component, owner and real consumer execution qualify each exact source;
+state ownership and product activation continue to require their own gates.
+
 The Intuition calibrated decision routes request admission and numeric
 reduction through the same opt-in HIA feature. Admission retains the original
 error precedence, generation and artifact bindings, inclusive validity windows,
