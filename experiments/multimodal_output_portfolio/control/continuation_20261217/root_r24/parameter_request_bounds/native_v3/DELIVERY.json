@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.R24.parameter-bounds.address-space-v3.DEL.v1",
+  "status": "FINAL_SOURCE_AND_FROZEN_REQUEST; INDEPENDENT_PEER_AND_NATIVE_PENDING",
+  "task": "PARAMETER-REQUEST-BOUNDS-01 actual real-library qualification",
+  "reason": "Actual v2 crossed the generic-array host-linker failure and failed codex-hepta-types metadata allocation before every test/fmt. Separate virtual address-space from H cgroup budget; retain actual failed evidence.",
+  "supersedes": "fb25e14370304aa28f51af33bfeb8aa4386437fc",
+  "source_commit": "7ff191b22cbbb1a225e378a3d4968d091da2c286",
+  "new_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r24-parameter-request-bounds-native-v3",
+  "idempotency_key": "ndu-r24-parameter-request-bounds-v3-fe01233837a4-b9ea02f19bbe",
+  "pins": {
+    "carrier": {
+      "bytes": 50037,
+      "sha256": "fe01233837a423489f659e65e72761ec273e245bc775587a3ed8621ce9c26f37",
+      "git_blob": "25cd4d8de4bda444aaa02bf683d91349e6980096"
+    },
+    "dep_helper": {
+      "bytes": 15928,
+      "sha256": "637ea1ec1db6cf2f484983e1ed62977b7058ab1b5270d435fefac42ceed8598b",
+      "git_blob": "db90c0f9afa19c367eff2b560e120671a962a147"
+    },
+    "wrapper": {
+      "bytes": 2700,
+      "sha256": "3a34976219f9664a16d749a6f1513f0467a49b96aa4a5440140fce2ece7f064e",
+      "git_blob": "26a06bdd2d4614a1a63efacc451adc3b3e320d82"
+    },
+    "input": {
+      "bytes": 877202,
+      "sha256": "b9ea02f19bbe994bbd1efa05dafcaed5581e8088607f0d239c4c29a980ef9f10",
+      "git_blob": "480b6f4f4f84905aa90f98b2dc2f60f80b330777"
+    },
+    "request": {
+      "bytes": 967127,
+      "sha256": "6f8979dea010fac0530f76b3fdff2bc353f43ce821784e69c0389c4a196228d2",
+      "git_blob": "f08acba65e03f04077308863c817e47a9adc18a5"
+    },
+    "patch": {
+      "bytes": 7478,
+      "sha256": "c4e36a2fb7fe7d0710d7936837a14f7b133e674a5adb2845211b13da07b00a67",
+      "git_blob": "b70ed997b5c339c8564d22358ea2ca54e99fba12"
+    },
+    "edits_text": {
+      "bytes": 36838,
+      "sha256": "b84e8c7fba647804eb1f3a1f0f760d2a1fa4d91038fbe4a7039c4228292cbd47",
+      "git_blob": "05175e9090b827c1d260cb1f1f7826228ca2f801"
+    },
+    "checker": {
+      "bytes": 13704,
+      "sha256": "76d13a2dc03482bcf9f2fb075dc553a56d80b5b86fa7beb9e5009defda8fa8bc",
+      "git_blob": "64ce09242e4587d5ba03d2569e8a9dc863c3f584"
+    },
+    "static_result": {
+      "bytes": 14253,
+      "sha256": "435f265f6d24f2ae7323c246886193255f4525e4d3d4903fe28160fd6057ce81",
+      "git_blob": "671c36f9d615956f0923099679e824b2fb3305ef"
+    },
+    "input_map": {
+      "bytes": 8602,
+      "sha256": "242cd1b67182ec857e989c233006de32a321d51f5d67c71fa7d0aed320cb7a5e",
+      "git_blob": "cec24c5321eb7ba751cd2839d9604214f943eeae"
+    },
+    "diagnosis": {
+      "bytes": 8023,
+      "sha256": "3e554a37f42ea4aca959a814326c7db7d05bd86da704fb69cd34e72e8db54464",
+      "git_blob": "13ca09c74b9fea5b485f67c87b8cb7bd5dc8d65c"
+    },
+    "review": {
+      "bytes": 4135,
+      "sha256": "5df29e428b3250ace74bb9ccc2e6ea17070d3dc324f32fc411cba31e757680dd",
+      "git_blob": "8ac0723310669e89a7c371daa8b9dc0cca72e5f9"
+    }
+  },
+  "freeze": {
+    "native_tool": "ROOT's normal hepta-rog execution only",
+    "request": "Deserialize the complete REQUEST JSON and pass its existing fields unchanged exactly once. Do not reconstruct stdin or use an older key.",
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args_shape": [
+      "-I",
+      "-B",
+      "-c",
+      "<whole carrier source>",
+      "<whole INPUT SHA256>"
+    ],
+    "stdin_bytes": 877202,
+    "request_bytes": 967127,
+    "all_below_one_MiB": true
+  },
+  "resource_profile": {
+    "work_seconds": 180,
+    "publication_seconds": 200,
+    "H_timeout_seconds": 210,
+    "child_wall_seconds": 30,
+    "child_cpu_soft": 60,
+    "child_cpu_hard": 61,
+    "child_address_space_bytes": 1073741824,
+    "H_memory_max_bytes": 536870912,
+    "child_file_size": 16777216,
+    "child_open_files": 256,
+    "H_cpu_quota_percent": 100,
+    "H_nice": 15,
+    "child_CORE": 0,
+    "desired_AS_subject_to_stricter_inherited_caps": true,
+    "no_host_permission_or_cgroup_mutation": true,
+    "no_dependency_install": true,
+    "native_memory_peak_not_preclaimed": true
+  },
+  "change_scope": {
+    "carrier": "20 added /5 removed including embedded helper; whole old carrier recoverable by seven fixed substitutions",
+    "helper": "7 added /2 removed, three substitutions for actual AS trace admission",
+    "wrapper": "3 added /2 removed, import resource, schema v2, actual pre-exec AS pair",
+    "actual_product_patch": "No change: original five-line inverted request guard and original real Rust inline methods",
+    "source_and_test_closure": "63 actual crate source files/689211 B, original dependency releases and projection, actual target module, same real ProposalWindowV2, old1/old2/after3 unchanged",
+    "format": "Same actual required just fmt, same fixed selector/source, no tests after fmt",
+    "memory_observation": "Linux getrusage maxrss in KiB is a cumulative largest-reaped-child/parent observation, not summed RSS, VM usage, per-command peak or cgroup peak."
+  },
+  "static": {
+    "checks": 529,
+    "previous": 385,
+    "new": 144,
+    "checker_function": "checkParameterAddressSpaceDelta(input, previous, I)",
+    "input_map": {
+      "bytes": 8602,
+      "sha256": "242cd1b67182ec857e989c233006de32a321d51f5d67c71fa7d0aed320cb7a5e",
+      "git_blob": "cec24c5321eb7ba751cd2839d9604214f943eeae"
+    },
+    "actual_python_rust_H_runs": 0
+  },
+  "old_actuals": {
+    "v1": {
+      "job": "1a29d7eda59-d253-9cc5",
+      "result": "516727a5204d0dd754c724bf504f4aebead53f5e",
+      "manifest": "f81363ca649798aebe521195513bb5da92818c0a",
+      "failure": "Host generic-array linker resource failure; no product tests/fmt"
+    },
+    "v2": {
+      "job": "1a29d98c7e8-d253-9faf",
+      "result": {
+        "bytes": 73719,
+        "sha256": "b344f3aa3a3fa2a09a886c3a2bcee2b97e773c52a5f75fe55df08fd16e138ec8",
+        "git_blob": "54336f1f49e812454700c936a276599ed697778b"
+      },
+      "manifest": {
+        "bytes": 31364,
+        "sha256": "716418580b7907665a80b02ffa57ec2e4c686e140e68bee87fc4a72c153f7554",
+        "git_blob": "de520816d977a5eec5bd16a299aa1c2a2defff37"
+      },
+      "status": {
+        "bytes": 556,
+        "sha256": "349ad34030976299debda572535401c91df9dceaee10bd6fb6aec680a1061c4d",
+        "git_blob": "caff1863d2b4c7a4757e6a3de5e4a986a04ad9e9"
+      },
+      "output": {
+        "bytes": 1795,
+        "sha256": "a592df4c2bbeaeeca4739a53c26f32f18fd324843be8afbd2ff69df962b3b440",
+        "git_blob": "9dca9cc5166126f619d52b4a7aaa495a0e7335f5"
+      },
+      "trace": {
+        "bytes": 20926,
+        "sha256": "3d5ef809ea55b78e52cd67a71c2effa3d8550bb47a331be5164570ec24037236",
+        "git_blob": "fd22189b8fb278f1cc94d39f14f9de007abf786f"
+      },
+      "build_stdout": {
+        "bytes": 10696,
+        "sha256": "778b7f5c68f2bb651634b22dee22dbd713b633671242acbd98e964ea6ce27866",
+        "git_blob": "9240df92753c2c1eaf37762def475299839e17bb"
+      },
+      "build_stderr": {
+        "bytes": 8014,
+        "sha256": "f7bb334df6b6acede9ec50d944d7ab7f24add8da10d6da5f07b1cb672662aa44",
+        "git_blob": "fd0c07b48dbb5c9b13a9f881a9f84a80cccae0fa"
+      },
+      "failure": "Actual host flag gate crossed; metadata mapping ENOMEM in real types compilation,18commands,10 dependency artifacts,0 product methods/fmt. No unique memory-cause inference."
+    }
+  },
+  "actual_required_acceptance": [
+    "Original H completed/durable terminal must be success0 with no timeout/cancellation/output truncation; actual source/input/key must equal this frozen request.",
+    "Whole manifest/source/log bindings and actual host/target trace must hold, including all observed AS pairs. Actual Cargo must build both full real local libraries and admitted dependencies; missing deps or compilation failures cannot pass.",
+    "Old1 succeeds, old2 each fail with Rust101 and the exact required InvertedBounds assertion, after3 succeed. Every selected method has1 executed,4filtered,0ignored,0measured.",
+    "Required just fmt exits0 and all tested source bytes remain identical afterwards. Complete tool/wrapper/trace/dependency postimages remain identical; no tests after fmt.",
+    "Binary artifact scope must explicitly distinguish full original bytes from qualified actual native stable whole-file readback. Neither JS replay nor this source package claims to rebuild binaries.",
+    "Retain all old failure evidence; a new failed or incomplete run remains failed/pending, never a product qualification."
+  ],
+  "readiness": "All listed artifacts were created through ordinary Git and full readback verified. Await independent source peer and ROOT's unique real execution. No H or refs by author."
+}

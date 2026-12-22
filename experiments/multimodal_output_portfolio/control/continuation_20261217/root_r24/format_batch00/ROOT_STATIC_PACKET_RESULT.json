@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.R24.batch00.static-packet-check.v1",
+  "status": "PASS_SOURCE_ONLY_ACTUAL_REQUIRED",
+  "checks": 285,
+  "inputs": {
+    "source_list": {
+      "bytes": 59545,
+      "sha256": "434b93aad802a1f2bb4466268f58701158f74de63daf228e94f94520d11a8fd4",
+      "git_blob": "dbc83fdc468f72f78d295efcaab6ad5768347903"
+    },
+    "carrier": {
+      "bytes": 24591,
+      "sha256": "76a583bdd8c8b0ceca77ffe416cfce7066b09aaed0e2f313ff58a1a47c265074",
+      "git_blob": "96cb250a615d43585b576a12707456b4492a0852"
+    },
+    "context": {
+      "bytes": 219709,
+      "sha256": "97689d6d160852c4d9c86478504707167a777ed1b2b7e831180cec117f23b387",
+      "git_blob": "1b93c23f57c7b0fa5c949851fa226fa84b8aabdc"
+    },
+    "parameterCarrier": {
+      "bytes": 50037,
+      "sha256": "fe01233837a423489f659e65e72761ec273e245bc775587a3ed8621ce9c26f37",
+      "git_blob": "25cd4d8de4bda444aaa02bf683d91349e6980096"
+    },
+    "parameterInput": {
+      "bytes": 877202,
+      "sha256": "b9ea02f19bbe994bbd1efa05dafcaed5581e8088607f0d239c4c29a980ef9f10",
+      "git_blob": "480b6f4f4f84905aa90f98b2dc2f60f80b330777"
+    },
+    "priorFmtCarrier": {
+      "bytes": 15595,
+      "sha256": "6770910eec5a59831b69f4916ed200ad695c221bd429766466df703a9ae214d6",
+      "git_blob": "b46ba053cb85371ec2247f56220cfe55f4ef1cff"
+    },
+    "priorFmtInput": {
+      "bytes": 7775,
+      "sha256": "174eae5c7667de8ac323e31dc4ed2001145ef4214eb485ab2681b575e0d30908",
+      "git_blob": "2bb04ad8aa09b3558d44507f30ecb5ba967f4760"
+    }
+  },
+  "parts": [
+    {
+      "part": 0,
+      "input": {
+        "bytes": 860367,
+        "sha256": "421cebd8fb350c109a69438c42d475886c82ae6da0fffc26889f9580931aa72b",
+        "git_blob": "76156362f890f3005e7de9d9e4e0f861eefa7b5f"
+      },
+      "request": {
+        "bytes": 922675,
+        "sha256": "a6e4d9e650246901868eaf1de821cdc31f30496a70aef729f3ceba8d95008544",
+        "git_blob": "bf32d31258c6a5e087a745f1e99d70d4d5fc5cca"
+      },
+      "files": 64,
+      "source_bytes": 690965,
+      "selected_Rust": 61,
+      "idempotency_key": "ndu-r24-fmt-batch00-part00-v1-76a583bdd8c8-421cebd8fb35"
+    },
+    {
+      "part": 1,
+      "input": {
+        "bytes": 647268,
+        "sha256": "169e878f6d8898f54d7214f54c240042abac241c3aa05e9b6bc0f2a6cfaf518c",
+        "git_blob": "214be652e8f444ac035608f72523cf673d48bb40"
+      },
+      "request": {
+        "bytes": 720099,
+        "sha256": "865a52c5c0603444f6e259670d218be41339cc1eb3cbbdac15b5990031108085",
+        "git_blob": "5578481dc13f243547835a9560e0407cdf4c7038"
+      },
+      "files": 35,
+      "source_bytes": 494101,
+      "selected_Rust": 0,
+      "idempotency_key": "ndu-r24-fmt-batch00-part01-v1-76a583bdd8c8-169e878f6d88"
+    },
+    {
+      "part": 2,
+      "input": {
+        "bytes": 658671,
+        "sha256": "fff93c725221e8dddf4f180f0327f789f70d694d5cf4c2aabf706f2c5da4e51b",
+        "git_blob": "f92b01886be1287cb1c44634d4a6c06649304002"
+      },
+      "request": {
+        "bytes": 727580,
+        "sha256": "36ac8d67b02a29f77e1af7b2d831ec5373b2a498686e0eddd12aed5b801f1192",
+        "git_blob": "d6c23534b54befa914ab9353fedcf0d709b01507"
+      },
+      "files": 39,
+      "source_bytes": 505399,
+      "selected_Rust": 7,
+      "idempotency_key": "ndu-r24-fmt-batch00-part02-v1-76a583bdd8c8-fff93c725221"
+    }
+  ],
+  "coverage": {
+    "files": 138,
+    "bytes": 1690465,
+    "unique_bodies": 125,
+    "selected_Rust": 68,
+    "excluded_by_actual_default_selector": 70,
+    "actual_Cargo_edition2024_files": 61,
+    "orphan_publication_default2021_files": 7
+  },
+  "outcome_contract": "Native exit0 means bounded complete prescribed formatting invocation and full disclosed postimages/diffs; source equality and need for ROOT difference review are separate fields. Never silently replace frozen evidence. No scientific tests or model execution.",
+  "native_executed": false,
+  "H_calls": 0,
+  "refs_changed": 0
+}

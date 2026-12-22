@@ -1,0 +1,636 @@
+{
+  "actual_method_attempt_counters": {
+    "actual": {
+      "decode": 32,
+      "feedback": 2336,
+      "initial": 8,
+      "policy": 72,
+      "post_flow": 576,
+      "pre_flow": 288
+    },
+    "proxy": {}
+  },
+  "actual_science_cpu_seconds": 5.913147702,
+  "actual_science_peak_rss_bytes": 366645248,
+  "actual_science_wall_seconds": 5.912890881067142,
+  "all_warm_media_descriptors_equal": true,
+  "backend_authentication_scope": "ROOT-frozen whole actual H receipt plus local observed runtime; no remote provider API call",
+  "backend_evidence": {
+    "bytes": 3898,
+    "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8",
+    "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1"
+  },
+  "base_transport_source": {
+    "bytes": 37466,
+    "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+    "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+  },
+  "child_artifacts": [
+    {
+      "bytes": 191518,
+      "git_blob": "af5fcf85d975eeb11219db124af302060a48080e",
+      "name": "J2_COLD_MEDIA_0.bin",
+      "path": "work/J2_COLD_MEDIA_0.bin",
+      "sha256": "5d513be08619a579b2462299837dfba0fd5399decc618ad9b8257af7ed7c0a30",
+      "whole_readback": true
+    },
+    {
+      "bytes": 191541,
+      "git_blob": "d12746fc15fb129ec99c9721c5652afcb59f0583",
+      "name": "J2_COLD_MEDIA_1.bin",
+      "path": "work/J2_COLD_MEDIA_1.bin",
+      "sha256": "643cead219fe864e52914d3e6b6bbdb390e8756f9abc14976994bad9267936e4",
+      "whole_readback": true
+    },
+    {
+      "bytes": 18469,
+      "git_blob": "3b038fbf8038d2a578713c8cad318f09e85c13fc",
+      "name": "J2_COLD_RESULT.json",
+      "path": "work/J2_COLD_RESULT.json",
+      "sha256": "f69d3a4d0c6ca7e271964e5606342fec5f13873f5ced8f79d7d85be7a2b7a891",
+      "whole_readback": true
+    }
+  ],
+  "cold_actual_logical_eligible": true,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/source/ROG_CHILD.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/source/J1_CALLER.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work",
+      "group_sigkill_sent": true,
+      "issue": null,
+      "label": "J2_COLD_CHILD",
+      "output_limit_exceeded": false,
+      "pid": 2783987,
+      "reaped": true,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 430,
+        "git_blob": "271e3f1cc38057fe71b2fb659bb58c9a159639ca",
+        "path": "J2_COLD_CHILD.stderr",
+        "sha256": "487900eec84412520030dbda3e90b437d347e4eb5c09824bf6bbe6ce6e749318"
+      },
+      "stdout": {
+        "bytes": 866,
+        "git_blob": "54f4dd21e4786f142760053d8de4b2f546438411",
+        "path": "J2_COLD_CHILD.stdout",
+        "sha256": "1b1cbf1dc9ec8d917c401a6e587d313699d5ddb59af2e37af952c85e2bd3dd2a"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "wall_seconds": 6.699910511029884
+    }
+  ],
+  "compiled_without_execution": [
+    "neural_media_codecs.py",
+    "neural_media_model.py",
+    "actual_ndu_assessment.py",
+    "joint_core.py",
+    "J1_CALLER.py",
+    "ROG_CHILD.py",
+    "J1_LOADER.py",
+    "selected_restore_core.py",
+    "J2_ORIGINAL_CALLER.py"
+  ],
+  "completed_actual_calls_with_zero_keys": {
+    "decode": 32,
+    "emit": 0,
+    "feedback": 2336,
+    "head": 0,
+    "initial": 8,
+    "policy": 72,
+    "post_flow": 576,
+    "pre_flow": 288
+  },
+  "completed_model_methods": 944,
+  "count_scope": "One fixed TRAIN8 cold forward for the same original route. This is additional qualification work, not a training run. Failure counters are attempts and do not certify completion.",
+  "envelope": {
+    "bytes": 330733,
+    "git_blob": "f720cda8a47c3f68ace3bf2e2d3e18041f7d4e09",
+    "sha256": "78f7aa19a9480385a4af7ab1fc41f2be89211e9bd89771865663701a341f77fb"
+  },
+  "final_caller_message": {
+    "all_whole_readback": true,
+    "artifacts": [
+      {
+        "bytes": 191518,
+        "name": "J2_COLD_MEDIA_0.bin",
+        "sha256": "5d513be08619a579b2462299837dfba0fd5399decc618ad9b8257af7ed7c0a30",
+        "whole_readback": true
+      },
+      {
+        "bytes": 191541,
+        "name": "J2_COLD_MEDIA_1.bin",
+        "sha256": "643cead219fe864e52914d3e6b6bbdb390e8756f9abc14976994bad9267936e4",
+        "whole_readback": true
+      },
+      {
+        "bytes": 18469,
+        "name": "J2_COLD_RESULT.json",
+        "sha256": "f69d3a4d0c6ca7e271964e5606342fec5f13873f5ced8f79d7d85be7a2b7a891",
+        "whole_readback": true
+      }
+    ],
+    "exit_code": 0,
+    "independent_full_media_decode_pending": true,
+    "native_warm_match": true,
+    "qualification_execution_completed": true,
+    "result": {
+      "bytes": 18469,
+      "name": "J2_COLD_RESULT.json",
+      "sha256": "f69d3a4d0c6ca7e271964e5606342fec5f13873f5ced8f79d7d85be7a2b7a891",
+      "whole_readback": true
+    },
+    "schema": "hepta.j2.cold-forward.v1",
+    "status": "COLD_FORWARD_COMPLETE"
+  },
+  "full_cold_qualification_claimed": false,
+  "historical_warm_raw_bytes_available": false,
+  "host": "rog",
+  "identity": {
+    "code_sha256": "638d54735c5627522deef69b6f5e1bf4a9212b6be9c32fb9474548c11efae2b3",
+    "host": "rog",
+    "manifest_sha256": "3513971d9aaddac0c31630e7ddf7b00bf6a588145a00bb86d70eb3e631dddd9d",
+    "outer_source_sha256": "6bd50cc5b20ea754087bd6c677346fe57910d18e2007b2de251aadff809e14e2",
+    "owning_task": "ndu-j2-cold-identity-v1",
+    "provider": "local_heptaruntime",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "registration_sha256": "cfcc59afe5752e6b6871c7f17c0e5faa6dbf2ba07528ea52291bce760396570d",
+    "run_nonce": "53ec2d07d26f29388766d15e1ab9c6df"
+  },
+  "independent_full_media_decode_pending": true,
+  "independent_outer_check_scope": "Complete fresh raw media and every historical byte descriptor, exact same native audit/cohort/global-assessment hashes and original source/parameter/limits. PNG/WAV/AVI/text decoding and mathematical replay belong to the separate whole-byte JS verifier.",
+  "input_bytes": 5428268,
+  "input_count": 16,
+  "interpreter_after": {
+    "bytes": 8020928,
+    "gid": 1000,
+    "git_blob": "6d235376c83abecfebea20ec46b105c0d21c086c",
+    "mode": 493,
+    "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "uid": 1000
+  },
+  "interpreter_before": {
+    "bytes": 8020928,
+    "gid": 1000,
+    "git_blob": "6d235376c83abecfebea20ec46b105c0d21c086c",
+    "mode": 493,
+    "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "uid": 1000
+  },
+  "local_only": true,
+  "media_shards": [
+    {
+      "bytes": 191518,
+      "git_blob": "af5fcf85d975eeb11219db124af302060a48080e",
+      "raw_media_bytes": 191374,
+      "records": 16,
+      "sha256": "5d513be08619a579b2462299837dfba0fd5399decc618ad9b8257af7ed7c0a30",
+      "shard": 0
+    },
+    {
+      "bytes": 191541,
+      "git_blob": "d12746fc15fb129ec99c9721c5652afcb59f0583",
+      "raw_media_bytes": 191397,
+      "records": 16,
+      "sha256": "643cead219fe864e52914d3e6b6bbdb390e8756f9abc14976994bad9267936e4",
+      "shard": 1
+    }
+  ],
+  "model_parameters_whole_unchanged": true,
+  "native_warm_match": true,
+  "new_encoder_calls": 0,
+  "new_gradient_calls": 0,
+  "new_parameter_updates": 0,
+  "observed_resource_receipt": {
+    "bytes": 2817,
+    "git_blob": "02cc334af80bfef9ee5576f03689f2f10d48c979",
+    "name": "hepta-process-resources.json",
+    "path": "work/hepta-process-resources.json",
+    "sha256": "f0eab4684c64f07a2017f4e7ec5ae956269c96f99d8724c5580bd0d13504d9f4",
+    "whole_readback": true
+  },
+  "observed_resources": {
+    "affinity_cpus": [
+      0
+    ],
+    "before_science_cpu_seconds": 0.0273485,
+    "cgroup_scope": "Inherited stricter H limits; RLIMIT is scientific-child per-process limits.",
+    "cloud_session_claimed": false,
+    "host": "rog",
+    "identity": {
+      "code_sha256": "638d54735c5627522deef69b6f5e1bf4a9212b6be9c32fb9474548c11efae2b3",
+      "host": "rog",
+      "manifest_sha256": "3513971d9aaddac0c31630e7ddf7b00bf6a588145a00bb86d70eb3e631dddd9d",
+      "outer_source_sha256": "6bd50cc5b20ea754087bd6c677346fe57910d18e2007b2de251aadff809e14e2",
+      "owning_task": "ndu-j2-cold-identity-v1",
+      "provider": "local_heptaruntime",
+      "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+      "registration_sha256": "cfcc59afe5752e6b6871c7f17c0e5faa6dbf2ba07528ea52291bce760396570d",
+      "run_nonce": "53ec2d07d26f29388766d15e1ab9c6df"
+    },
+    "launch_contract_sha256": "84f79b91c29f2359f7df6df74e854e349b17c49a6667fd893e3994119ff937f3",
+    "limits_observed": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "nice": 15,
+    "outer_cgroup_additional": {
+      "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29daf6bee-d253-a28c.service",
+      "read_only": true,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_bytes": 536870912,
+      "values": {
+        "cpu.max": "100000 100000",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.max": "536870912",
+        "memory.swap.max": "max"
+      }
+    },
+    "pgid": 2783987,
+    "pid": 2783987,
+    "ppid": 2783984,
+    "profile_requested": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "affinity_count": 1,
+      "nice_minimum": 15,
+      "wall_seconds": 60
+    },
+    "provider": "local_heptaruntime",
+    "python": "3.12.3",
+    "python_executable_requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "python_executable_resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "schema": "hepta-rog-private-process-resource-v1",
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wall_enforcement_owner": "local outer sole child group60seconds"
+  },
+  "original_J2_study_changed": false,
+  "original_native_request_git": "89be1ea1628cac4b4c4a0c82abfdea1d0a424ca6",
+  "original_native_terminal_and_ROOT_whole_reception_required_before_qualification_closure": true,
+  "original_source_inputs": [
+    {
+      "bytes": 37466,
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/source/ROG_OUTER.py",
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/CURRENT.f32",
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "bytes": 1197506,
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/BANK_ORIGINALS.tar.gz",
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52"
+    },
+    {
+      "bytes": 9068,
+      "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-restoration-snapshot-v1-00/work/J2_COHORT.json.gz",
+      "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35"
+    },
+    {
+      "bytes": 648029,
+      "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-restoration-snapshot-v1-00/work/J2_AUDIT.json.gz",
+      "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d"
+    }
+  ],
+  "original_source_postimages_whole_equal": true,
+  "original_warm_logical_eligible": true,
+  "outer_limits_after": {
+    "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29daf6bee-d253-a28c.service",
+    "read_only": true,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_bytes": 536870912,
+    "values": {
+      "cpu.max": "100000 100000",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.swap.max": "max"
+    }
+  },
+  "outer_limits_before": {
+    "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29daf6bee-d253-a28c.service",
+    "read_only": true,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_bytes": 536870912,
+    "values": {
+      "cpu.max": "100000 100000",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.swap.max": "max"
+    }
+  },
+  "outer_peak_process_rss_bytes": 59023360,
+  "outer_peak_rss_before_child_bytes": 35856384,
+  "phase": "J2_cold_qualification",
+  "provider": "local_heptaruntime",
+  "qualification_execution_completed": true,
+  "qualification_only": true,
+  "qualification_registration_sha256": "cfcc59afe5752e6b6871c7f17c0e5faa6dbf2ba07528ea52291bce760396570d",
+  "resource_scope": "Same child RLIMIT and60wall; extra H512MiB aggregate,100percent CPU,120wall unchanged.",
+  "retained_output_errors": [],
+  "retained_output_files": [
+    {
+      "bytes": 866,
+      "git_blob": "54f4dd21e4786f142760053d8de4b2f546438411",
+      "name": "J2_COLD_CHILD.stdout",
+      "path": "J2_COLD_CHILD.stdout",
+      "sha256": "1b1cbf1dc9ec8d917c401a6e587d313699d5ddb59af2e37af952c85e2bd3dd2a",
+      "whole_readback": true
+    },
+    {
+      "bytes": 430,
+      "git_blob": "271e3f1cc38057fe71b2fb659bb58c9a159639ca",
+      "name": "J2_COLD_CHILD.stderr",
+      "path": "J2_COLD_CHILD.stderr",
+      "sha256": "487900eec84412520030dbda3e90b437d347e4eb5c09824bf6bbe6ce6e749318",
+      "whole_readback": true
+    },
+    {
+      "bytes": 5449,
+      "git_blob": "783efcd81c862b2e09a10f669231f677fcbbbe01",
+      "name": "hepta-input-attestation.json",
+      "path": "work/hepta-input-attestation.json",
+      "sha256": "2c373c67b738673d77220312ff390899b932320574c6caaf9475089819837d59",
+      "whole_readback": true
+    },
+    {
+      "bytes": 2817,
+      "git_blob": "02cc334af80bfef9ee5576f03689f2f10d48c979",
+      "name": "hepta-process-resources.json",
+      "path": "work/hepta-process-resources.json",
+      "sha256": "f0eab4684c64f07a2017f4e7ec5ae956269c96f99d8724c5580bd0d13504d9f4",
+      "whole_readback": true
+    },
+    {
+      "bytes": 191518,
+      "git_blob": "af5fcf85d975eeb11219db124af302060a48080e",
+      "name": "J2_COLD_MEDIA_0.bin",
+      "path": "work/J2_COLD_MEDIA_0.bin",
+      "sha256": "5d513be08619a579b2462299837dfba0fd5399decc618ad9b8257af7ed7c0a30",
+      "whole_readback": true
+    },
+    {
+      "bytes": 191541,
+      "git_blob": "d12746fc15fb129ec99c9721c5652afcb59f0583",
+      "name": "J2_COLD_MEDIA_1.bin",
+      "path": "work/J2_COLD_MEDIA_1.bin",
+      "sha256": "643cead219fe864e52914d3e6b6bbdb390e8756f9abc14976994bad9267936e4",
+      "whole_readback": true
+    },
+    {
+      "bytes": 18469,
+      "git_blob": "3b038fbf8038d2a578713c8cad318f09e85c13fc",
+      "name": "J2_COLD_RESULT.json",
+      "path": "work/J2_COLD_RESULT.json",
+      "sha256": "f69d3a4d0c6ca7e271964e5606342fec5f13873f5ced8f79d7d85be7a2b7a891",
+      "whole_readback": true
+    }
+  ],
+  "retry_performed": false,
+  "root_created": true,
+  "route": "identity",
+  "schema": "hepta-j2-cold-rog-run-v1",
+  "science_completed": true,
+  "science_entry_attempts": 1,
+  "staged_postimage_count": 26,
+  "staged_postimages_whole_equal": true,
+  "staged_whole_preimages": [
+    {
+      "bytes": 11489,
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "path": "inputs/neural_media_codecs.py",
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    {
+      "bytes": 42699,
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "path": "inputs/neural_media_model.py",
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+    },
+    {
+      "bytes": 21617,
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "path": "inputs/actual_ndu_assessment.py",
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"
+    },
+    {
+      "bytes": 34123,
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "path": "inputs/joint_core.py",
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b"
+    },
+    {
+      "bytes": 51958,
+      "git_blob": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946",
+      "path": "inputs/ENCODER_ACTUAL.json",
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "path": "inputs/CURRENT.f32",
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "bytes": 1197506,
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+      "path": "inputs/BANK_ORIGINALS.tar.gz",
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52"
+    },
+    {
+      "bytes": 29784,
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+      "path": "inputs/J1_LOADER.py",
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548"
+    },
+    {
+      "bytes": 19131,
+      "git_blob": "2be8759629d71968068dab975ae034ed01e9678c",
+      "path": "inputs/selected_restore_core.py",
+      "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683"
+    },
+    {
+      "bytes": 3954,
+      "git_blob": "7f6c06fb22a9cdd59512bfd9ca1bdd982059109e",
+      "path": "inputs/J2_REGISTRATION.json",
+      "sha256": "7c0cf51db6aeff0541be38cd4311a6b4d157aa2a8970ebbeca320bb1546fb905"
+    },
+    {
+      "bytes": 576,
+      "git_blob": "e087725b06c557cd8de0f857f4bb1cacc28a6af1",
+      "path": "inputs/J2_REQUEST.json",
+      "sha256": "58a541e53cd94f0649f59590378352e77a1d92e52a1b5c77ec46038f0f278fb3"
+    },
+    {
+      "bytes": 18703,
+      "git_blob": "b84f782af6667c5a352fd30288e1f5057972b38b",
+      "path": "inputs/J2_ORIGINAL_CALLER.py",
+      "sha256": "56f8e908b4196643909c617cb5e076f84e6c877d8bfa5dc0c1a7cf64fdb9aaf0"
+    },
+    {
+      "bytes": 9068,
+      "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da",
+      "path": "inputs/WARM_COHORT.json.gz",
+      "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35"
+    },
+    {
+      "bytes": 648029,
+      "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c",
+      "path": "inputs/WARM_AUDIT.json.gz",
+      "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d"
+    },
+    {
+      "bytes": 25019,
+      "git_blob": "ddd84a030c892963dd2112a221315af8539c86d4",
+      "path": "inputs/WARM_RECEIPT.json",
+      "sha256": "53c1ade6e829ee51ac71243a024f53242f57213112dcb0241d489dd1adcc6cab"
+    },
+    {
+      "bytes": 6120,
+      "git_blob": "b5cb63edb960180d0be82404a90846982ab4010f",
+      "path": "inputs/COLD_REQUEST.json",
+      "sha256": "7025b8e6e56e499fc58eef3370904d41f1a3c3f1bc655cd890a0f44c7aa3f9ba"
+    },
+    {
+      "bytes": 23504,
+      "git_blob": "19bd2ed74c15050d2f6587aa381dc26e1a29ab96",
+      "path": "source/J1_CALLER.py",
+      "sha256": "638d54735c5627522deef69b6f5e1bf4a9212b6be9c32fb9474548c11efae2b3"
+    },
+    {
+      "bytes": 4764,
+      "git_blob": "da0e2908d7eb169a90022e96bd016ae8df29fb3a",
+      "path": "source/ROG_CHILD.py",
+      "sha256": "8be98e54ddc973fe8203d4c6f7e5a0f1a77153621b2e73dd7b7e0581718ed751"
+    },
+    {
+      "bytes": 33665,
+      "git_blob": "c39dc6d0fbd02c28e28f7c776b27c5a6dcfffb65",
+      "path": "source/ROG_OUTER.py",
+      "sha256": "6bd50cc5b20ea754087bd6c677346fe57910d18e2007b2de251aadff809e14e2"
+    },
+    {
+      "bytes": 4314,
+      "git_blob": "d21a06109952190af4c8a5beba552263a5559216",
+      "path": "source/FAMILY_REGISTRATION.json",
+      "sha256": "cfcc59afe5752e6b6871c7f17c0e5faa6dbf2ba07528ea52291bce760396570d"
+    },
+    {
+      "bytes": 4380,
+      "git_blob": "d9a7bb25c6c6caf251c8e1b2e0510654878261fa",
+      "path": "source/PRIVATE_INPUTS.json",
+      "sha256": "3513971d9aaddac0c31630e7ddf7b00bf6a588145a00bb86d70eb3e631dddd9d"
+    },
+    {
+      "bytes": 3898,
+      "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8",
+      "path": "source/BACKEND_RECEIPT.json",
+      "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1"
+    },
+    {
+      "bytes": 330733,
+      "git_blob": "f720cda8a47c3f68ace3bf2e2d3e18041f7d4e09",
+      "path": "source/ENVELOPE.json",
+      "sha256": "78f7aa19a9480385a4af7ab1fc41f2be89211e9bd89771865663701a341f77fb"
+    },
+    {
+      "bytes": 5449,
+      "git_blob": "783efcd81c862b2e09a10f669231f677fcbbbe01",
+      "path": "work/hepta-input-attestation.json",
+      "sha256": "2c373c67b738673d77220312ff390899b932320574c6caaf9475089819837d59"
+    },
+    {
+      "bytes": 2761,
+      "git_blob": "a9bb7982e7d1340b77d3f1819d573c2ddf3da879",
+      "path": "source/CHILD_LAUNCH.json",
+      "sha256": "84f79b91c29f2359f7df6df74e854e349b17c49a6667fd893e3994119ff937f3"
+    },
+    {
+      "bytes": 37466,
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+      "path": "source/BASE_TRANSPORT.py",
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+    }
+  ],
+  "status": "J2_COLD_FORWARD_COMPLETE",
+  "training_runs": 0,
+  "transport_complete": true,
+  "warm_audit": {
+    "bytes": 648029,
+    "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c",
+    "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d"
+  },
+  "warm_cohort": {
+    "bytes": 9068,
+    "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da",
+    "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35"
+  },
+  "warm_native_job": "1a29d5f61ec-d253-99bd",
+  "warm_receipt": {
+    "bytes": 25019,
+    "git_blob": "ddd84a030c892963dd2112a221315af8539c86d4",
+    "sha256": "53c1ade6e829ee51ac71243a024f53242f57213112dcb0241d489dd1adcc6cab"
+  },
+  "whole_outer_cpu_seconds": 0.21757117,
+  "whole_outer_wall_seconds": 6.90599166508764
+}

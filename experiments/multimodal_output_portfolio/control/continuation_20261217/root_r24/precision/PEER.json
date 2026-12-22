@@ -1,0 +1,45 @@
+# Independent finite-NDU quantization constants review
+
+Status: the stated constants are mathematically valid under the assumptions below. This is a pure finite-model arithmetic review, not execution of a policy or an actual floating-point-kernel bridge.
+
+## Utility and monotonicity
+
+Let p be a probability vector and x_i lie in [0,1]. Write mu = sum p_i x_i, F(p,x) = mu - Var_p(x)/4 and h(u)=9u/8+u^3/64. Since x_i^2 <= x_i, F>=3mu/4>=0 and F<=mu<=1. Thus U=h^{-1}(F) is defined in [0,1]. The h used here matches the exact-bound source b1161ace3c8e9a14c1d794c1d589dfafb5726ba0; this review has not newly retrieved or executed the current J1 numerical kernel.
+
+For fixed p,
+partial F / partial x_i = p_i [1 - (x_i-mu)/2].
+Every component is nonnegative and their sum is exactly one. Integrating on the straight segment between two value vectors proves |F(p,x)-F(p,y)| <= ||x-y||_infinity. Since h'(u)=9/8+3u^2/64>=9/8, the value Lipschitz constant for U is 8/9.
+
+For fixed x, the derivative in a probability direction of total mass zero is represented by
+g_mu(x_i)=(1+mu/2)x_i-x_i^2/4.
+This is increasing on [0,1], and its oscillation is g_mu(1)-g_mu(0)=3/4+mu/2<=5/4. Therefore the segment integral on the probability simplex is at most (5/4) TV(p,q), where TV is half the L1 distance. Applying h inverse gives probability TV Lipschitz constant 10/9.
+
+A two-level recursion with unchanged leaf values and local conditional-probability error at most epsilon at each node has bound
+(10/9 + (8/9)(10/9)) epsilon = (170/81) epsilon.
+Fixed nonnegative context/group mixtures preserve these bounds by convexity. Any additional changed mixing probability must be charged separately. A different recursion depth requires the corresponding geometric sum.
+
+## Exact five-category Hamilton bound
+
+Let M=2^60, r_i=M p_i, a_i=floor(r_i), f_i=r_i-a_i. The integer k=sum f_i=M-sum a_i lies in {0,1,2,3,4}. Hamilton adds one to the k largest fractions. The total variation in integer mass units is
+k - sum_(top k) f_i.
+The top-k average is at least the overall average k/5. Hence this is <= k(5-k)/5 <= 6/5. Ties can be settled in any deterministic order without changing the argument.
+
+For the original five-action coverage map q_i=(1+11p_i)/16, TV scales by 11/16. Thus epsilon <= 33/(40*2^60), and the per-checkpoint two-level bound is 187/(108*2^60). Comparing two independently rounded checkpoints requires up to twice that error: 187/(54*2^60). Do not silently spend only one endpoint's budget on a difference.
+
+These claims require exact floors and exact fractional ordering for the declared normalized p. They do not automatically cover f32/f64 exp/tanh error, prior normalization error, approximate products, hardware kernels, codec drift, or changing rewards. If actual code first maps floats to exact binary rationals and then uses integer Hamilton arithmetic, that implementation still needs its own source/actual-output binding.
+
+## Exact Q16 information-loss counterexample
+
+Use any probability law whose outcomes all equal x0=289/512. Then variance is zero and U0=1/2 because h(1/2)=289/512. Improve every outcome to x1=x0+2^-31. Both are exact Q32 rewards: their integer words are 2424307712 and 2424307714.
+
+Exact rational comparisons prove
+h(1/2+2^-32) < x1 < h(1/2+2^-17).
+Consequently U1-U0 > 2^-32, yet both U0 and U1 round to integer 32768 under nearest Q16. This is a valid unit-interval local-law counterexample and does not claim that these two laws are reachable in a specific shared-parameter model.
+
+## Retained executable arithmetic
+
+- Checker: 17172e7dd20803a82a46410745b979fea9616f3a, 4817 bytes, SHA256 73807a104ee7b75971a92f09c5409fc0a801e16ad74da658c8d6f1e093e174a6.
+- Actual pure-JavaScript result: 2d757729ebcf0968b64a16f1b34c098b00cdb996, 3180 bytes, SHA256 0f2985d2fe78b84e53624228d42428b2c9cf1589ef07999efaaaf47cc4393ef6.
+- 17 exact BigInt rational assertions passed. They verify constants, all five Hamilton remainder counts, and the Q32/Q16 example. The universal derivative and order-statistic arguments are the analytic proof above; 17 arithmetic checks are not a substitute for those arguments.
+
+No H, native process, optimizer, model execution, ref update, or new repository semantic-coverage count was used.

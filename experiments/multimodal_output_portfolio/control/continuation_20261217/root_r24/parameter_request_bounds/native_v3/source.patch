@@ -1,0 +1,121 @@
+--- a/parameter_bounds_native.py
++++ b/parameter_bounds_native.py
+@@ -2,7 +2,7 @@
+ import hashlib, json, os, re, stat, sys, time
+ from pathlib import Path
+ START = time.monotonic()
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r24-parameter-request-bounds-native-v3")
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r24-parameter-request-bounds-native-v2")
+ RUST_BIN = Path("/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin")
+ MAX_INPUT = 1024 * 1024
+ MAX_FILE = 2 * 1024 * 1024
+@@ -81,7 +81,8 @@
+      cfg["source_tree"] == "305e79baa6a93d02994bd404fead984f2d701ae1", "fixed audited snapshot")
+ need(cfg["limits"] == {"work_seconds": 180, "publication_seconds": 200, "H_timeout_seconds": 210,
+      "child_wall_seconds": 30, "child_cpu_soft": 60, "child_cpu_hard": 61,
++     "child_address_space_bytes": 1073741824, "H_memory_max_bytes": 536870912,
++     "child_file_size": 16777216, "child_open_files": 256,
+-     "memory_bytes": 536870912, "child_file_size": 16777216, "child_open_files": 256,
+      "H_cpu_quota_percent": 100, "H_nice": 15}, "fixed accepted resource profile")
+ need(cfg["compiler_allocator"] == {"environment_name": "MALLOC_CONF",
+      "value": COMPILER_MALLOC_CONF, "remove_from_compiler_environment": ["_RJEM_MALLOC_CONF"],
+@@ -131,7 +132,7 @@
+             "uid": info.st_uid, "gid": info.st_gid, **file_pin(resolved)}
+ 
+ def child_limits():
++    for name, soft, hard in (("RLIMIT_AS", 1073741824, 1073741824), ("RLIMIT_CPU", 60, 61),
+-    for name, soft, hard in (("RLIMIT_AS", 536870912, 536870912), ("RLIMIT_CPU", 60, 61),
+                             ("RLIMIT_FSIZE", SPOOL_LIMIT, SPOOL_LIMIT), ("RLIMIT_NOFILE", 256, 256),
+                             ("RLIMIT_CORE", 0, 0)):
+         index = getattr(resource, name)
+@@ -142,6 +143,13 @@
+             soft = min(soft, old_soft)
+         resource.setrlimit(index, (soft, hard))
+ 
++def memory_observation():
++    return {"schema": "hepta.parameter-bounds.linux-memory-observation.v1",
++            "parent_maxrss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++            "reaped_children_maxrss_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
++            "parent_rlimit_as_bytes": list(resource.getrlimit(resource.RLIMIT_AS)),
++            "scope": "Linux cumulative largest reaped child and parent peak RSS in KiB; not a per-command peak, process-tree sum, virtual-memory usage, or measured cgroup peak."}
++
+ def capture(label, argv, cwd, timeout=30, environment=None):
+     remaining()
+     started, process, owned = time.monotonic(), None, True
+@@ -178,6 +186,7 @@
+                     pass
+                 row["returncode"] = process.wait(timeout=3)
+     row["wall_seconds"] = time.monotonic() - started
++    row["memory_observation"] = memory_observation()
+     row["stdout"] = {"path": outpath.name, **file_pin(outpath, SPOOL_LIMIT)}
+     row["stderr"] = {"path": errpath.name, **file_pin(errpath, SPOOL_LIMIT)}
+     need(not row["issue"] and not row["timed_out"] and not row["output_limit_exceeded"],
+@@ -516,11 +525,16 @@
+     need(rc == 0, "REAL_DEPENDENCY_LIBRARY_BUILD_FAILED; not a semantic test failure")
+     need(1 <= len(forwards) <= 64, "bounded actual compiler forwarding records")
+     for row in forwards:
++        need(type(row) is dict and set(row) == {"schema", "compiler", "cwd", "arguments", "host", "rlimit_as_bytes"}
++             and row["schema"] == "hepta.parameter-bounds.cargo-rustc-forward.v2"
+-        need(type(row) is dict and set(row) == {"schema", "compiler", "cwd", "arguments", "host"}
+-             and row["schema"] == "hepta.parameter-bounds.cargo-rustc-forward.v1"
+              and row["compiler"] == str(RUST_BIN / "rustc") and type(row["host"]) is bool
+              and type(row["cwd"]) is str and Path(row["cwd"]).is_absolute(),
+              "actual fixed compiler forwarding record")
++        actual_as = row["rlimit_as_bytes"]
++        need(type(actual_as) is list and len(actual_as) == 2 and
++             all(type(x) is int for x in actual_as) and
++             0 < actual_as[0] <= actual_as[1] <= cfg["limits"]["child_address_space_bytes"],
++             "actual pre-exec address-space limits, possibly stricter inherited caps")
+         arguments = row["arguments"]
+         need(type(arguments) is list and 1 <= len(arguments) <= 260 and
+              all(type(x) is str for x in arguments) and
+@@ -782,6 +796,7 @@
+     result["reaped_children_cpu_seconds"] = (resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime +
+                                             resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime)
+     result["parent_cpu_seconds"] = time.process_time()
++    result["memory_observation"] = memory_observation()
+     result_pin = write_new(ROOT / "RESULT.json", canonical(result))
+     published = [p for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()]
+     for directory in ("original", "control", "after", "formatted", "bin", "dependency_workspace"):
+--- a/real_dependency_helper.py
++++ b/real_dependency_helper.py
+@@ -162,11 +162,16 @@
+     need(rc == 0, "REAL_DEPENDENCY_LIBRARY_BUILD_FAILED; not a semantic test failure")
+     need(1 <= len(forwards) <= 64, "bounded actual compiler forwarding records")
+     for row in forwards:
++        need(type(row) is dict and set(row) == {"schema", "compiler", "cwd", "arguments", "host", "rlimit_as_bytes"}
++             and row["schema"] == "hepta.parameter-bounds.cargo-rustc-forward.v2"
+-        need(type(row) is dict and set(row) == {"schema", "compiler", "cwd", "arguments", "host"}
+-             and row["schema"] == "hepta.parameter-bounds.cargo-rustc-forward.v1"
+              and row["compiler"] == str(RUST_BIN / "rustc") and type(row["host"]) is bool
+              and type(row["cwd"]) is str and Path(row["cwd"]).is_absolute(),
+              "actual fixed compiler forwarding record")
++        actual_as = row["rlimit_as_bytes"]
++        need(type(actual_as) is list and len(actual_as) == 2 and
++             all(type(x) is int for x in actual_as) and
++             0 < actual_as[0] <= actual_as[1] <= cfg["limits"]["child_address_space_bytes"],
++             "actual pre-exec address-space limits, possibly stricter inherited caps")
+         arguments = row["arguments"]
+         need(type(arguments) is list and 1 <= len(arguments) <= 260 and
+              all(type(x) is str for x in arguments) and
+--- a/CARGO_RUSTC_WRAPPER.py
++++ b/CARGO_RUSTC_WRAPPER.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/python3 -I
+ """Forward Cargo compilation to the fixed rustc with the existing one-thread linker."""
++import os, resource, stat, sys
+-import os, stat, sys
+ sys.dont_write_bytecode = True
+ import json
+ RUSTC = "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc"
+@@ -30,8 +30,9 @@
+     for option in ("linker=/usr/bin/cc", "link-arg=-Wl,--threads=1"):
+         if option not in options:
+             arguments.extend(["-C", option])
++    record = {"schema": "hepta.parameter-bounds.cargo-rustc-forward.v2",
+-    record = {"schema": "hepta.parameter-bounds.cargo-rustc-forward.v1",
+               "compiler": RUSTC, "cwd": os.getcwd(), "arguments": arguments,
++              "rlimit_as_bytes": list(resource.getrlimit(resource.RLIMIT_AS)),
+               "host": not any(x == "--target" or x.startswith("--target=") for x in arguments)}
+     raw = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+     require(len(raw) <= 131072, "bounded whole forwarding record")

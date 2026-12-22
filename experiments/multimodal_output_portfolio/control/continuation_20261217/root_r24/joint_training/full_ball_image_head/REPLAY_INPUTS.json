@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.replay-inputs.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "integrity_helper": {
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+    "entry": "new Function(integrityText)()"
+  },
+  "input_texts": {
+    "protocol": {
+      "bytes": 6227,
+      "sha256": "15c4453ba354a4a2f9cab39cbcd5afe071156f08ec13b13f8f76bea251fcabae",
+      "git_blob": "5f874e5bbc50144f40973ba7bab6b7bbfc30cebc"
+    },
+    "model": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "core": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "assessment": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "caller": {
+      "bytes": 29784,
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4"
+    },
+    "registration": {
+      "bytes": 24159,
+      "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+      "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+    },
+    "decoder": {
+      "bytes": 8544,
+      "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+      "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69"
+    }
+  },
+  "binary_recovery": {
+    "method": "github.fetch_file with encoding=base64, exact fixed ref and full file; do not use UTF8 fetch_blob for binary",
+    "ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+    "prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/",
+    "originBase64": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/THETA0.f32",
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+    },
+    "bankBase64": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/BANK_ORIGINALS.tar.gz",
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+    },
+    "all_original_archive_members_bound_in_result": true
+  },
+  "functions": {
+    "bound": {
+      "source": {
+        "bytes": 16157,
+        "sha256": "8052176b32dc1471cd50d720c0c16ce25c5035d82ff0fe390e50ac1376ed2055",
+        "git_blob": "1b3d3837cca305bd2801d35908d89a23ba3effaf",
+        "normal_fullfetch": true
+      },
+      "entry": "checkJ1ImageHeadBall(inputs,I)",
+      "inputs_keys": [
+        "protocol",
+        "model",
+        "codec",
+        "core",
+        "assessment",
+        "caller",
+        "registration",
+        "decoder",
+        "originBase64",
+        "bankBase64"
+      ],
+      "result_serialization": "JSON.stringify(result,null,2)+'\\n'",
+      "expected_whole_result": {
+        "bytes": 97752,
+        "sha256": "70c61c91a59416c5b540db3d111bbcf66a4f46fce84f616cec059277a0f03825",
+        "git_blob": "8e87f712047ddf7d8a67b8ea3bd501a7ec0b3d61",
+        "normal_fullfetch": true
+      },
+      "checks": 872
+    },
+    "independent": {
+      "source": {
+        "bytes": 19607,
+        "sha256": "2d11488fd2815490e29bb7ac09dc3019c6c9fac42f650b869342ff04e5382c8e",
+        "git_blob": "00cf713aeaa677cbd9ea2fc7480faa0124849e33",
+        "normal_fullfetch": true
+      },
+      "entry": "independentlyVerifyJ1ImageHeadBall(inputs,resultText,I)",
+      "result_text": "The entire saved exact v2 bound result, not a summary or parsed/stringified replacement",
+      "result_serialization": "JSON.stringify(result,null,2)+'\\n'",
+      "expected_whole_result": {
+        "bytes": 15217,
+        "sha256": "3d4d74923a2b74f2dab3ac08e89112f6745f0f544c28a3701e209d5908710002",
+        "git_blob": "94685e218e3ee47dca47520e62fd9e5898aedebc",
+        "normal_fullfetch": true
+      },
+      "checks": 1804
+    }
+  },
+  "minimal_driver": [
+    "const I=new Function(integrityText)();",
+    "const inputs={protocol,model,codec,core,assessment,caller,registration,decoder,originBase64,bankBase64};",
+    "const run=new Function(boundSource+';return checkJ1ImageHeadBall;')();",
+    "const computed=JSON.stringify(run(inputs,I),null,2)+'\\n';",
+    "if(computed!==savedBoundText) throw Error('whole bound result mismatch');",
+    "const verify=new Function(independentSource+';return independentlyVerifyJ1ImageHeadBall;')();",
+    "const checked=JSON.stringify(verify(inputs,savedBoundText,I),null,2)+'\\n';",
+    "if(checked!==savedIndependentText) throw Error('whole alternate result mismatch');"
+  ],
+  "scope": "Pure bounded JavaScript exact arithmetic over already recovered finite original data; no optimizer, model, H, native, network from the source, or ref update. NormalGit integrity hashes are used only for functional identity.",
+  "preservation": {
+    "failed_zero_bias_protocol": "e7f4e56291c32ce5276380b1837d18b8fa0bc5e9",
+    "failed_zero_bias_source": "27ff47c8af43175f76e9f97194cf5633c234a119",
+    "actual_rejection": "ada3fd62ee293a5e86c81f6c6b0d611209ed0e91"
+  }
+}

@@ -1,0 +1,623 @@
+{
+  "schema": "hepta.root.R24.feasibility-and-precision-replay.v1",
+  "feasibility_source": {
+    "bytes": 7776,
+    "sha256": "f8aeea67699ff7e587b7a072a68b7398aa40e41469a9390a456ec988d8113c70",
+    "git_blob": "3d9acb55cc94f58305f8686d9a0859b12a90cbd7"
+  },
+  "feasibility_result": {
+    "bytes": 80903,
+    "sha256": "ed70c6917e0c6c0adcf991671c10326331484648643d79b32006dd1b639acd55",
+    "git_blob": "8fb6bb0d5686fe0d8a50374078181fe9dff24b79"
+  },
+  "feasibility_checks": 11763,
+  "precision_source": {
+    "bytes": 4817,
+    "sha256": "73807a104ee7b75971a92f09c5409fc0a801e16ad74da658c8d6f1e093e174a6",
+    "git_blob": "17172e7dd20803a82a46410745b979fea9616f3a"
+  },
+  "precision_result": {
+    "bytes": 3180,
+    "sha256": "0f2985d2fe78b84e53624228d42428b2c9cf1589ef07999efaaaf47cc4393ef6",
+    "git_blob": "2d757729ebcf0968b64a16f1b34c098b00cdb996"
+  },
+  "precision_checks": 17,
+  "all_expected_bytes_equal": true,
+  "actual_frozen_generator": {
+    "physical_leaves": 584,
+    "nonSTOP_leaves": 576,
+    "leaf_comparisons": [
+      {
+        "mode": "text",
+        "depth1": {
+          "less": 0,
+          "equal": 0,
+          "greater": 64
+        },
+        "depth2": {
+          "less": 0,
+          "equal": 0,
+          "greater": 512
+        }
+      },
+      {
+        "mode": "image",
+        "depth1": {
+          "less": 64,
+          "equal": 0,
+          "greater": 0
+        },
+        "depth2": {
+          "less": 512,
+          "equal": 0,
+          "greater": 0
+        }
+      },
+      {
+        "mode": "audio",
+        "depth1": {
+          "less": 64,
+          "equal": 0,
+          "greater": 0
+        },
+        "depth2": {
+          "less": 512,
+          "equal": 0,
+          "greater": 0
+        }
+      },
+      {
+        "mode": "video",
+        "depth1": {
+          "less": 64,
+          "equal": 0,
+          "greater": 0
+        },
+        "depth2": {
+          "less": 512,
+          "equal": 0,
+          "greater": 0
+        }
+      }
+    ],
+    "min_quality_mode_counts": {
+      "0": {
+        "text": 8
+      },
+      "1": {
+        "video": 48,
+        "image": 16
+      },
+      "2": {
+        "video": 384,
+        "image": 128
+      }
+    },
+    "actor_only_certificates": [
+      {
+        "video_id": "P06_02",
+        "mode": "image",
+        "raw_quality": [
+          "65784607",
+          "66585600"
+        ],
+        "best_nonSTOP_quality": [
+          "38386231",
+          "39951360"
+        ],
+        "delta": [
+          "2711333",
+          "99878400"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2711333",
+          "399513600"
+        ],
+        "point": 0.0067865849873446115
+      },
+      {
+        "video_id": "P06_02",
+        "mode": "audio",
+        "raw_quality": [
+          "22905740260397",
+          "22905793200000"
+        ],
+        "best_nonSTOP_quality": [
+          "11452809646589",
+          "11452896600000"
+        ],
+        "delta": [
+          "120967219",
+          "22905793200000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "120967219",
+          "91623172800000"
+        ],
+        "point": 0.0000013202688283241814
+      },
+      {
+        "video_id": "P06_02",
+        "mode": "video",
+        "raw_quality": [
+          "764531",
+          "780300"
+        ],
+        "best_nonSTOP_quality": [
+          "255750109",
+          "266342400"
+        ],
+        "delta": [
+          "15629417",
+          "799027200"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "15629417",
+          "3196108800"
+        ],
+        "point": 0.004890139221793701
+      },
+      {
+        "video_id": "P09_01",
+        "mode": "image",
+        "raw_quality": [
+          "197038303",
+          "199756800"
+        ],
+        "best_nonSTOP_quality": [
+          "93577051",
+          "99878400"
+        ],
+        "delta": [
+          "9884201",
+          "199756800"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "9884201",
+          "799027200"
+        ],
+        "point": 0.012370293526928745
+      },
+      {
+        "video_id": "P09_01",
+        "mode": "audio",
+        "raw_quality": [
+          "34357310231093",
+          "34358689800000"
+        ],
+        "best_nonSTOP_quality": [
+          "68712226204799",
+          "68717379600000"
+        ],
+        "delta": [
+          "2394257387",
+          "68717379600000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2394257387",
+          "274869518400000"
+        ],
+        "point": 0.000008710523454680742
+      },
+      {
+        "video_id": "P09_01",
+        "mode": "video",
+        "raw_quality": [
+          "773100409",
+          "799027200"
+        ],
+        "best_nonSTOP_quality": [
+          "82958071",
+          "88780800"
+        ],
+        "delta": [
+          "2647777",
+          "79902720"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2647777",
+          "319610880"
+        ],
+        "point": 0.00828437692734365
+      },
+      {
+        "video_id": "P14_03",
+        "mode": "image",
+        "raw_quality": [
+          "97593901",
+          "99878400"
+        ],
+        "best_nonSTOP_quality": [
+          "22192037",
+          "24969600"
+        ],
+        "delta": [
+          "8825753",
+          "99878400"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "8825753",
+          "399513600"
+        ],
+        "point": 0.02209124545447264
+      },
+      {
+        "video_id": "P14_03",
+        "mode": "audio",
+        "raw_quality": [
+          "11452807824001",
+          "11452896600000"
+        ],
+        "best_nonSTOP_quality": [
+          "8589472189759",
+          "8589672450000"
+        ],
+        "delta": [
+          "534712967",
+          "34358689800000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "534712967",
+          "137434759200000"
+        ],
+        "point": 0.000003890667616493339
+      },
+      {
+        "video_id": "P14_03",
+        "mode": "video",
+        "raw_quality": [
+          "27949567",
+          "29593600"
+        ],
+        "best_nonSTOP_quality": [
+          "355921259",
+          "399513600"
+        ],
+        "delta": [
+          "42795791",
+          "799027200"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "42795791",
+          "3196108800"
+        ],
+        "point": 0.013389966887234877
+      },
+      {
+        "video_id": "P08_25",
+        "mode": "image",
+        "raw_quality": [
+          "66008023",
+          "66585600"
+        ],
+        "best_nonSTOP_quality": [
+          "21271007",
+          "22195200"
+        ],
+        "delta": [
+          "1097501",
+          "33292800"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "1097501",
+          "133171200"
+        ],
+        "point": 0.008241278895136485
+      },
+      {
+        "video_id": "P08_25",
+        "mode": "audio",
+        "raw_quality": [
+          "3817608802989",
+          "3817632200000"
+        ],
+        "best_nonSTOP_quality": [
+          "8589042424343",
+          "8589672450000"
+        ],
+        "delta": [
+          "2309529529",
+          "34358689800000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2309529529",
+          "137434759200000"
+        ],
+        "point": 0.000016804551792018565
+      },
+      {
+        "video_id": "P08_25",
+        "mode": "video",
+        "raw_quality": [
+          "15622369",
+          "15980544"
+        ],
+        "best_nonSTOP_quality": [
+          "94907599",
+          "99878400"
+        ],
+        "delta": [
+          "3642943",
+          "133171200"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "3642943",
+          "532684800"
+        ],
+        "point": 0.006838834147323145
+      },
+      {
+        "video_id": "P15_11",
+        "mode": "image",
+        "raw_quality": [
+          "16097047",
+          "16646400"
+        ],
+        "best_nonSTOP_quality": [
+          "182558521",
+          "199756800"
+        ],
+        "delta": [
+          "10606043",
+          "199756800"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "10606043",
+          "799027200"
+        ],
+        "point": 0.013273694562588107
+      },
+      {
+        "video_id": "P15_11",
+        "mode": "audio",
+        "raw_quality": [
+          "17177341000147",
+          "17179344900000"
+        ],
+        "best_nonSTOP_quality": [
+          "4580045039827",
+          "4581158640000"
+        ],
+        "delta": [
+          "8688403183",
+          "68717379600000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "8688403183",
+          "274869518400000"
+        ],
+        "point": 0.000031609191275826824
+      },
+      {
+        "video_id": "P15_11",
+        "mode": "video",
+        "raw_quality": [
+          "31868549",
+          "33292800"
+        ],
+        "best_nonSTOP_quality": [
+          "182819249",
+          "199756800"
+        ],
+        "delta": [
+          "1678409",
+          "39951360"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "1678409",
+          "159805440"
+        ],
+        "point": 0.010502827688469179
+      },
+      {
+        "video_id": "P16_02",
+        "mode": "image",
+        "raw_quality": [
+          "2454053",
+          "2496960"
+        ],
+        "best_nonSTOP_quality": [
+          "191098457",
+          "199756800"
+        ],
+        "delta": [
+          "307399",
+          "11750400"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "307399",
+          "47001600"
+        ],
+        "point": 0.00654018161083878
+      },
+      {
+        "video_id": "P16_02",
+        "mode": "audio",
+        "raw_quality": [
+          "68701804640257",
+          "68717379600000"
+        ],
+        "best_nonSTOP_quality": [
+          "68686377795631",
+          "68717379600000"
+        ],
+        "delta": [
+          "2571140771",
+          "11452896600000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2571140771",
+          "45811586400000"
+        ],
+        "point": 0.00005612424657269673
+      },
+      {
+        "video_id": "P16_02",
+        "mode": "video",
+        "raw_quality": [
+          "130076603",
+          "133171200"
+        ],
+        "best_nonSTOP_quality": [
+          "28182449",
+          "29593600"
+        ],
+        "delta": [
+          "1302233",
+          "53268480"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "1302233",
+          "213073920"
+        ],
+        "point": 0.0061116489526263935
+      },
+      {
+        "video_id": "P12_05",
+        "mode": "image",
+        "raw_quality": [
+          "19643843",
+          "19975680"
+        ],
+        "best_nonSTOP_quality": [
+          "190334759",
+          "199756800"
+        ],
+        "delta": [
+          "2034557",
+          "66585600"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2034557",
+          "266342400"
+        ],
+        "point": 0.007638877625192234
+      },
+      {
+        "video_id": "P12_05",
+        "mode": "audio",
+        "raw_quality": [
+          "22885751899697",
+          "22905793200000"
+        ],
+        "best_nonSTOP_quality": [
+          "4576782694183",
+          "4581158640000"
+        ],
+        "delta": [
+          "306404797",
+          "3817632200000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "306404797",
+          "15270528800000"
+        ],
+        "point": 0.00002006510717559434
+      },
+      {
+        "video_id": "P12_05",
+        "mode": "video",
+        "raw_quality": [
+          "779431829",
+          "799027200"
+        ],
+        "best_nonSTOP_quality": [
+          "759498289",
+          "799027200"
+        ],
+        "delta": [
+          "996677",
+          "39951360"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "996677",
+          "159805440"
+        ],
+        "point": 0.006236815217304242
+      },
+      {
+        "video_id": "P22_105",
+        "mode": "image",
+        "raw_quality": [
+          "98164313",
+          "99878400"
+        ],
+        "best_nonSTOP_quality": [
+          "9325223",
+          "9987840"
+        ],
+        "delta": [
+          "181929",
+          "3699200"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "181929",
+          "14796800"
+        ],
+        "point": 0.012295158412629757
+      },
+      {
+        "video_id": "P22_105",
+        "mode": "audio",
+        "raw_quality": [
+          "17178495192581",
+          "17179344900000"
+        ],
+        "best_nonSTOP_quality": [
+          "3817219431059",
+          "3817632200000"
+        ],
+        "delta": [
+          "2015505631",
+          "34358689800000"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "2015505631",
+          "137434759200000"
+        ],
+        "point": 0.000014665181084698986
+      },
+      {
+        "video_id": "P22_105",
+        "mode": "video",
+        "raw_quality": [
+          "128677069",
+          "133171200"
+        ],
+        "best_nonSTOP_quality": [
+          "124158103",
+          "133171200"
+        ],
+        "delta": [
+          "753161",
+          "22195200"
+        ],
+        "any_original_floor_policy_expected_deficit_lower": [
+          "753161",
+          "88780800"
+        ],
+        "point": 0.008483377036476355
+      }
+    ],
+    "claim": "For this frozen actual generator tree, any replacement actor retaining all four refinement action probabilities at least 1/16 has expected modal quality <= raw - delta/4 for image/audio/video. Changing generator parameters or update architecture is outside this certificate."
+  },
+  "identity_anchor_minimum": {
+    "video_id": "P22_105",
+    "split": "train",
+    "scale": [
+      "1",
+      "1"
+    ],
+    "depth": 2,
+    "reward": [
+      "29073915169506197",
+      "290262211430400000"
+    ],
+    "reward_point": 0.10016431359160106,
+    "Q32": [
+      "430202451",
+      "4294967296"
+    ]
+  },
+  "scope": "New finite-data derivation and arithmetic replay; no new model/H/native execution; current J1 registration unchanged. Quantization bridge requires stated conditional laws and source binding."
+}

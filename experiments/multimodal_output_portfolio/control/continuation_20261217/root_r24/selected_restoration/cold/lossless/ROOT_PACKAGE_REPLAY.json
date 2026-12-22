@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.j2.cold-lossless-package-source-check.v1",
+  "passed": true,
+  "checks": 49,
+  "synthetic_rejections": 6,
+  "base": {
+    "bytes": 3672,
+    "sha256": "6e5dd32adf4095386eed8f364cc3af249e6da92f478edbcd2d132c3a97f0ce33",
+    "git_blob": "1d303f281e39efed7dd2c6b2708016008612d58a"
+  },
+  "source": {
+    "bytes": 6690,
+    "sha256": "e9f2ec264ff3757f49797f81158c2c8fcdfb8cf624c535e3eda46869022a7ed3",
+    "git_blob": "2f7cdd1fb5f9225a9737f1a9dc2f7ca2e04795fd"
+  },
+  "builder": {
+    "bytes": 4491,
+    "sha256": "e1c823e9680a88399a2a8fdbcaafa2feda86231bc6d4579b67023fcea5dbe42a",
+    "git_blob": "e533e3e2718d82632077827cb1a6f69a7dde80d8"
+  },
+  "request": {
+    "bytes": 8917,
+    "sha256": "218323b4cbafa7f3c77efd2e14876b40d4927277507e0f147992467d4aad5eaa",
+    "git_blob": "b2749c857baaaf5645a5a9569d586cd3846956ae"
+  },
+  "config": {
+    "bytes": 812,
+    "sha256": "f6ce2a4ce477ee5d63e0bc2bf06a9e7675b4fa1a0eba41e3722d50fea21fdc39",
+    "git_blob": "aea3b3e56a804acff1374cb37c647d05cf462367"
+  },
+  "routes": [
+    {
+      "i": 0,
+      "route": "identity",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00",
+      "request": "30b2a91c3b71e6d3b4056e8798c6a4fe78effdd4"
+    },
+    {
+      "i": 1,
+      "route": "selected_overwrite",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01",
+      "request": "846632d5996138af4faef5bd65700874258a9dce"
+    },
+    {
+      "i": 2,
+      "route": "selected_residual_quarter",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02",
+      "request": "1429d3c2f5057d77b100837883cb975015a74a29"
+    },
+    {
+      "i": 3,
+      "route": "numeric_identity_text_head",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03",
+      "request": "ad0b6f293e65630e68bad8b377e4854530dc88c8"
+    }
+  ],
+  "helper_bodies_byte_identical": [
+    "pin",
+    "read",
+    "write"
+  ],
+  "exact_reversible_deltas": 9,
+  "frame_magic_unchanged": "HEPTA-J2-ORIGINALS-V1\\n",
+  "whole_frame_cap": 16777216,
+  "per_source_file_cap": 4194304,
+  "base64_chunk_cap": 60000,
+  "root0_observation_basis": "Outer/manifest full pins supplied by ROOT from actual cold job1a29daf6bee-d253-a28c; this source gate does not claim their not-yet-fetched content or a new reception.",
+  "source_files_opened_by_checker": 0,
+  "models_run": 0,
+  "H_dispatched": 0,
+  "refs_changed": 0,
+  "cold_scientific_verification_pending": true
+}

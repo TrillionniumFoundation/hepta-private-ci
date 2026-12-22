@@ -1,0 +1,467 @@
+{
+  "schema": "r24-scan-training-saved-evidence-check-v1",
+  "checks": 2570,
+  "passed": true,
+  "input_paths": 58,
+  "input_bytes": 471461,
+  "new_research_record_paths": 51,
+  "source_metadata_rows_compared": 558,
+  "manifest_texts_full_hash_checked": 29,
+  "unretrieved_candidate_binaries": [
+    {
+      "bytes": 2794,
+      "path": "candidates/same257_lr0_step10.npz",
+      "sha256": "884ee35c66a9fb310f2a185744d1943f9e5bb62d972fb535be420529521c632f",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 2800,
+      "path": "candidates/same257_lr1_step10.npz",
+      "sha256": "922dc3676222c8a485221d940960235680205a5dbabf69e3e085287ce1860876",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 12126,
+      "path": "candidates/seq_grad_emb_head_lr0_step10.npz",
+      "sha256": "ba5eb762bf4f1507966e2acc32cb06fa905fb78fa641a98a2e34f88dd8019c94",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 12122,
+      "path": "candidates/seq_grad_emb_head_lr1_step10.npz",
+      "sha256": "bdf96672a6b4c72e22fb2193a4e7b1e87b9e19b12951f6a8d30da6415309b07c",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 3002125,
+      "path": "candidates/seq_grad_full_lr0_step10.npz",
+      "sha256": "39e1b158a9e3eb5c0d19d962150f881fa74fbd0fa3aff6194c0a9eb450eb35a7",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 2999166,
+      "path": "candidates/seq_grad_full_lr1_step10.npz",
+      "sha256": "858a3d83346e55f13371b05fbb7cfe14b0da28c467eb163125c32cfd84089c1c",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 1204,
+      "path": "candidates/seq_grad_new_row_lr0_step10.npz",
+      "sha256": "2584493727036fb06f09696d6174cd9ca1f09180d898c2f30b175713053515be",
+      "checked_as": "metadata only; no current binary reconstruction"
+    },
+    {
+      "bytes": 1203,
+      "path": "candidates/seq_grad_new_row_lr1_step10.npz",
+      "sha256": "001d9b31a47924c761ef694acb9bab9329b831e91497cb497dd0db91a46e4bb6",
+      "checked_as": "metadata only; no current binary reconstruction"
+    }
+  ],
+  "embedded_protocol_and_wsp_objects_equal_saved": true,
+  "standalone_body_equal": true,
+  "frozen_selection_recomputed": {
+    "seq_grad_full": {
+      "name": "base",
+      "training_ce": 5.234509714568958e-9,
+      "changed_coordinates": 0,
+      "grid_index": -1,
+      "steps": 0,
+      "lr": null,
+      "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    "seq_grad_emb_head": {
+      "name": "base",
+      "training_ce": 5.234509714568958e-9,
+      "changed_coordinates": 0,
+      "grid_index": -1,
+      "steps": 0,
+      "lr": null,
+      "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    "seq_grad_new_row": {
+      "name": "base",
+      "training_ce": 5.234509714568958e-9,
+      "changed_coordinates": 0,
+      "grid_index": -1,
+      "steps": 0,
+      "lr": null,
+      "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    "same257": {
+      "changed_coordinates": 257,
+      "child_params_sha256": "b8a739d58095a2d6c170b67b76012a68129a470626c72eaacb00795555dd86ce",
+      "family": "same257",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "same257_lr1_step10",
+      "official_support": false,
+      "permitted_coordinates": 257,
+      "steps": 10,
+      "training_ce": 4.088267058222073e-9
+    }
+  },
+  "candidate_records": [
+    {
+      "changed_coordinates": 738697,
+      "child_params_sha256": "2a83b737b8c6b618fad72976a6ea488cdd47d2ea2d40ecf7165e7a5e8fe54d5b",
+      "family": "seq_grad_full",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_full_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 803975,
+      "steps": 10,
+      "training_ce": 0.027689840644598007,
+      "artifact_npz_record_only": {
+        "bytes": 3002125,
+        "sha256": "39e1b158a9e3eb5c0d19d962150f881fa74fbd0fa3aff6194c0a9eb450eb35a7"
+      }
+    },
+    {
+      "changed_coordinates": 757678,
+      "child_params_sha256": "af091128511fc7f02b6d7b59d4516a6b37358fec996c36c601c7bc9a5d7f9f41",
+      "family": "seq_grad_full",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_full_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 803975,
+      "steps": 10,
+      "training_ce": 6.947655200958252,
+      "artifact_npz_record_only": {
+        "bytes": 2999166,
+        "sha256": "858a3d83346e55f13371b05fbb7cfe14b0da28c467eb163125c32cfd84089c1c"
+      }
+    },
+    {
+      "changed_coordinates": 2951,
+      "child_params_sha256": "9815e4b54f86a38951e01b5a382038ee4fccb462d1f274fce651d164eca04fd8",
+      "family": "seq_grad_emb_head",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_emb_head_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "steps": 10,
+      "training_ce": 7.832660742224107e-9,
+      "artifact_npz_record_only": {
+        "bytes": 12126,
+        "sha256": "ba5eb762bf4f1507966e2acc32cb06fa905fb78fa641a98a2e34f88dd8019c94"
+      }
+    },
+    {
+      "changed_coordinates": 2951,
+      "child_params_sha256": "586dfab8df9e0dc39f69016cdfd152ccace729be8e3719cb36f637f3987ce782",
+      "family": "seq_grad_emb_head",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_emb_head_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "steps": 10,
+      "training_ce": 0.06507460027933121,
+      "artifact_npz_record_only": {
+        "bytes": 12122,
+        "sha256": "bdf96672a6b4c72e22fb2193a4e7b1e87b9e19b12951f6a8d30da6415309b07c"
+      }
+    },
+    {
+      "changed_coordinates": 128,
+      "child_params_sha256": "0838bf0684e796281da0cc0841b30e7c79e89f10fd5176e02965f9851064cd5c",
+      "family": "seq_grad_new_row",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_new_row_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 128,
+      "steps": 10,
+      "training_ce": 5.234509714568958e-9,
+      "artifact_npz_record_only": {
+        "bytes": 1204,
+        "sha256": "2584493727036fb06f09696d6174cd9ca1f09180d898c2f30b175713053515be"
+      }
+    },
+    {
+      "changed_coordinates": 128,
+      "child_params_sha256": "8a83535eca5de69062d7056cdd799d4e87a008761b58bb5959cd96057b839afe",
+      "family": "seq_grad_new_row",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_new_row_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 128,
+      "steps": 10,
+      "training_ce": 5.272717817916828e-9,
+      "artifact_npz_record_only": {
+        "bytes": 1203,
+        "sha256": "001d9b31a47924c761ef694acb9bab9329b831e91497cb497dd0db91a46e4bb6"
+      }
+    },
+    {
+      "changed_coordinates": 257,
+      "child_params_sha256": "4d396b3e9837514161284588514271fa776bd73625dcebea331e91462c364572",
+      "family": "same257",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "same257_lr0_step10",
+      "official_support": false,
+      "permitted_coordinates": 257,
+      "steps": 10,
+      "training_ce": 4.202891368265682e-9,
+      "artifact_npz_record_only": {
+        "bytes": 2794,
+        "sha256": "884ee35c66a9fb310f2a185744d1943f9e5bb62d972fb535be420529521c632f"
+      }
+    },
+    {
+      "changed_coordinates": 257,
+      "child_params_sha256": "b8a739d58095a2d6c170b67b76012a68129a470626c72eaacb00795555dd86ce",
+      "family": "same257",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "same257_lr1_step10",
+      "official_support": false,
+      "permitted_coordinates": 257,
+      "steps": 10,
+      "training_ce": 4.088267058222073e-9,
+      "artifact_npz_record_only": {
+        "bytes": 2800,
+        "sha256": "922dc3676222c8a485221d940960235680205a5dbabf69e3e085287ce1860876"
+      }
+    }
+  ],
+  "trajectory_counter_chain": [
+    {
+      "family": "seq_grad_full",
+      "lr": 0.001,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 130.06799726200006,
+      "cpu_seconds": 89.19925966
+    },
+    {
+      "family": "seq_grad_full",
+      "lr": 0.01,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 27.527670107999256,
+      "cpu_seconds": 27.263014563
+    },
+    {
+      "family": "seq_grad_emb_head",
+      "lr": 0.001,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 41.161253782999665,
+      "cpu_seconds": 39.419184822000005
+    },
+    {
+      "family": "seq_grad_emb_head",
+      "lr": 0.01,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 44.9040986480004,
+      "cpu_seconds": 35.291360956999995
+    },
+    {
+      "family": "seq_grad_new_row",
+      "lr": 0.001,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 9.18712336399949,
+      "cpu_seconds": 9.49278254699999
+    },
+    {
+      "family": "seq_grad_new_row",
+      "lr": 0.01,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 20.329025600000023,
+      "cpu_seconds": 19.402745019999998
+    },
+    {
+      "family": "same257",
+      "lr": 0.001,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 35.39178766999976,
+      "cpu_seconds": 28.826483300000007
+    },
+    {
+      "family": "same257",
+      "lr": 0.01,
+      "updates": 10,
+      "backwards": 10,
+      "forwards": 11,
+      "rows": 715,
+      "wall_seconds": 41.481173778000084,
+      "cpu_seconds": 28.864963662000036
+    }
+  ],
+  "completed_recorded_updates": 80,
+  "completed_recorded_backwards": 80,
+  "recorded_torch_calls": 90,
+  "recorded_torch_rows": 5850,
+  "whole_training_program_completed": false,
+  "incomplete_final_base_attempts": 1,
+  "incomplete_final_base_rows": 256,
+  "previous_partial_training_counts": "unknown",
+  "parallel_final_inflight": "unknown",
+  "retained_readout_counts": {
+    "forward_attempts": 15,
+    "forward_completed": 15,
+    "rows_attempted": 3568,
+    "rows_completed": 3568,
+    "gradient_calls": 0,
+    "optimizer_steps": 0,
+    "base_forward_calls": 0
+  },
+  "training_cpu_outer_seconds": 317.994223,
+  "training_wall_outer_seconds": 421.9611664419999,
+  "readout_cpu_outer_seconds": 42.205580000000005,
+  "readout_wall_outer_seconds": 42.83753546373919,
+  "geometry": {
+    "coordinates": 257,
+    "tensors": [
+      {
+        "tensor": "head.bias",
+        "coordinates": 1,
+        "wsp_squared_l2_exact": [
+          "5819878626320641",
+          "70368744177664"
+        ],
+        "bp_squared_l2_exact": [
+          "101465329",
+          "17592186044416"
+        ],
+        "dot_exact": [
+          "-768450323417",
+          "35184372088832"
+        ],
+        "wsp_max_abs_exact": [
+          "76288129",
+          "8388608"
+        ],
+        "bp_max_abs_exact": [
+          "10073",
+          "4194304"
+        ],
+        "wsp_l2_approx": 9.094253659248352,
+        "bp_l2_approx": 0.002401590347290039
+      },
+      {
+        "tensor": "head.weight",
+        "coordinates": 128,
+        "wsp_squared_l2_exact": [
+          "812696167435391049017",
+          "73786976294838206464"
+        ],
+        "bp_squared_l2_exact": [
+          "16311862003640541",
+          "4611686018427387904"
+        ],
+        "dot_exact": [
+          "-78995035451507709",
+          "1152921504606846976"
+        ],
+        "wsp_max_abs_exact": [
+          "95418189",
+          "134217728"
+        ],
+        "bp_max_abs_exact": [
+          "68681",
+          "4194304"
+        ],
+        "wsp_l2_approx": 3.3187477877659184,
+        "bp_l2_approx": 0.059473281768590555
+      },
+      {
+        "tensor": "tok_emb.weight",
+        "coordinates": 128,
+        "wsp_squared_l2_exact": [
+          "168279333488962977475",
+          "147573952589676412928"
+        ],
+        "bp_squared_l2_exact": [
+          "18212817653294843",
+          "9223372036854775808"
+        ],
+        "dot_exact": [
+          "82347220861075819",
+          "18446744073709551616"
+        ],
+        "wsp_max_abs_exact": [
+          "41122517",
+          "134217728"
+        ],
+        "bp_max_abs_exact": [
+          "2828885",
+          "268435456"
+        ],
+        "wsp_l2_approx": 1.0678507004526263,
+        "bp_l2_approx": 0.0444368951061892
+      }
+    ],
+    "wsp_squared_l2_exact": [
+      "13998841769305329989941",
+      "147573952589676412928"
+    ],
+    "bp_squared_l2_exact": [
+      "50889738714986677",
+      "9223372036854775808"
+    ],
+    "dot_exact": [
+      "-1584462629526699621",
+      "18446744073709551616"
+    ],
+    "cosine_approx": -0.11872736610578044,
+    "norm_ratio_approx": 131.1206068250471,
+    "exact_negative_dot": true,
+    "exact_norm_ratio_gt_100": true
+  },
+  "reported_scores": {
+    "same257_new": [
+      0,
+      2568
+    ],
+    "same257_old": [
+      996,
+      1000
+    ],
+    "prior_wsp_new": [
+      2563,
+      2568
+    ],
+    "prior_wsp_old": [
+      996,
+      1000
+    ]
+  },
+  "no_new_python_or_model_execution": true,
+  "no_current_npz_restore_or_prediction_recompute": true,
+  "limitations": [
+    "Frozen retrospective SCAN archive, not Hepta NDU or multimodal training.",
+    "Same support is not equal norm or equal information; exact norm ratio exceeds100 and dot is negative.",
+    "Official SCAN rel-Frob limit is lifted; seqops-specific checkpoint norm scaling is not a missing SCAN step.",
+    "Full source manifest equality is metadata verification, not558 newly audited source files.",
+    "Earlier NPZ restoration and prediction results are retained evidence, not recomputed binaries or inference.",
+    "Seven unselected candidates still lack complete test readout; full dev-selected grid and rule-augmented supervision remain open.",
+    "Original interrupted partial work remains unknown; completed80 does not mean total campaign80.",
+    "Construction subgroup masks overlap and are not summed as a partition.",
+    "Protocol WSP raw hash differs from sorted saved JSON; the exact frozen driver contains an object identical to the saved patch. Original input raw serialization is not newly retrieved."
+  ]
+}

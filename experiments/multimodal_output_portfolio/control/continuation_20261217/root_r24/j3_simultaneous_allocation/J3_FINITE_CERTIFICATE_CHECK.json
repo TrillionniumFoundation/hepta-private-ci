@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.j3.independent-finite-certificate-check.v1",
+  "passed": true,
+  "checks": 479243,
+  "input_pins": {
+    "protocol": {
+      "bytes": 7117,
+      "sha256": "a82c8bcb8b7044ad4511b8f0b43797e4d98b26424f620d3804a3ff8003013502",
+      "git_blob": "f1cbde9e77db64345419abb6092453781ad4a38d"
+    },
+    "result": {
+      "bytes": 2386277,
+      "sha256": "246164498376e45411fea3cf0a737c7a8175eeee826ce34757d9e2135783942c",
+      "git_blob": "4340c2315642a5358b03836acfe8335a8b65c735"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "primary/feedback/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "primary/feedback/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "primary/feedback/balanced_high",
+      "root_action": "STOP",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "primary/uniform/balanced_low",
+      "root_action": "1,1,1,1",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/uniform/skewed",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/uniform/balanced_high",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single0/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single0/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single0/balanced_high",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single1/balanced_low",
+      "root_action": "0,4,0,0",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single1/skewed",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single1/balanced_high",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single2/balanced_low",
+      "root_action": "0,0,4,0",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single2/skewed",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single2/balanced_high",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single3/balanced_low",
+      "root_action": "0,0,0,4",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single3/skewed",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "primary/single3/balanced_high",
+      "root_action": "STOP",
+      "last_states": 16,
+      "reference_actions": 16,
+      "root_comparisons": 2
+    },
+    {
+      "name": "theta/1/2/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "theta/1/2/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "theta/1/2/balanced_high",
+      "root_action": "STOP",
+      "last_states": 510,
+      "reference_actions": 17850,
+      "root_comparisons": 36
+    },
+    {
+      "name": "theta/1/1/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 160,
+      "reference_actions": 5600,
+      "root_comparisons": 36
+    },
+    {
+      "name": "theta/1/1/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 160,
+      "reference_actions": 5600,
+      "root_comparisons": 36
+    },
+    {
+      "name": "theta/1/1/balanced_high",
+      "root_action": "STOP",
+      "last_states": 160,
+      "reference_actions": 5600,
+      "root_comparisons": 36
+    },
+    {
+      "name": "correlation/common_bernoulli_half/feedback",
+      "root_action": "4,0,0,0",
+      "last_states": 48,
+      "reference_actions": 1680,
+      "root_comparisons": 36
+    },
+    {
+      "name": "correlation/common_bernoulli_half/uniform",
+      "root_action": "1,1,1,1",
+      "last_states": 2,
+      "reference_actions": 2,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/common_bernoulli_half/single0",
+      "root_action": "4,0,0,0",
+      "last_states": 2,
+      "reference_actions": 2,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/common_bernoulli_half/single1",
+      "root_action": "0,4,0,0",
+      "last_states": 2,
+      "reference_actions": 2,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/common_bernoulli_half/single2",
+      "root_action": "0,0,4,0",
+      "last_states": 2,
+      "reference_actions": 2,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/common_bernoulli_half/single3",
+      "root_action": "0,0,0,4",
+      "last_states": 2,
+      "reference_actions": 2,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/balanced_two_of_four/feedback",
+      "root_action": "4,0,0,0",
+      "last_states": 210,
+      "reference_actions": 7350,
+      "root_comparisons": 36
+    },
+    {
+      "name": "correlation/balanced_two_of_four/uniform",
+      "root_action": "1,1,1,1",
+      "last_states": 6,
+      "reference_actions": 6,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/balanced_two_of_four/single0",
+      "root_action": "4,0,0,0",
+      "last_states": 6,
+      "reference_actions": 6,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/balanced_two_of_four/single1",
+      "root_action": "0,4,0,0",
+      "last_states": 6,
+      "reference_actions": 6,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/balanced_two_of_four/single2",
+      "root_action": "0,0,4,0",
+      "last_states": 6,
+      "reference_actions": 6,
+      "root_comparisons": 2
+    },
+    {
+      "name": "correlation/balanced_two_of_four/single3",
+      "root_action": "0,0,0,4",
+      "last_states": 6,
+      "reference_actions": 6,
+      "root_comparisons": 2
+    },
+    {
+      "name": "budget/4/feedback",
+      "root_action": "4,0,0,0",
+      "last_states": 510,
+      "reference_actions": 0,
+      "root_comparisons": 36
+    },
+    {
+      "name": "budget/4/uniform",
+      "root_action": "1,1,1,1",
+      "last_states": 16,
+      "reference_actions": 0,
+      "root_comparisons": 2
+    },
+    {
+      "name": "budget/0/feedback",
+      "root_action": "STOP",
+      "last_states": 0,
+      "reference_actions": 0,
+      "root_comparisons": 0
+    },
+    {
+      "name": "budget/0/uniform",
+      "root_action": "STOP",
+      "last_states": 0,
+      "reference_actions": 0,
+      "root_comparisons": 0
+    }
+  ],
+  "reference": {
+    "last_states": 4604,
+    "last_action_scores": 133210,
+    "root_action_scores": 446,
+    "physical_outcomes_accounted": 2040181,
+    "last_stage_method": "Independently derived covariance closed form, not the optimizer's explicit world-sum moment arithmetic.",
+    "recursive_method": "Independent rational matrix transition, full chance-mass reconstruction, rational cubic isolation, CE polynomial and strict argmax witnesses.",
+    "finite_global_method": "All declared shared-eta candidates and fixed control baselines checked against equal-weight root means."
+  },
+  "exact_simultaneous_lottery_gap": [
+    "773",
+    "1048576"
+  ],
+  "scope": "Verifies this frozen finite toy result. No neural/native execution, shared-neural optimality, codec realism or real resource calibration is established."
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.bound-protocol.v2",
+  "purpose": "Necessary TRAIN image restoration conditions over the entire original 827123-parameter radius-squared1/64 ball; finite mathematical model, no optimizer or model run.",
+  "sources": {
+    "model": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+    "codec": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+    "core": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+    "assessment": "496220f29ebef58f818ae9a0331ce38c8f664295",
+    "caller": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+    "registration": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd",
+    "decoder": "17f4bf85b071777df2ddd93485d98e91e93c8e69"
+  },
+  "binary_inputs": {
+    "ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+    "prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/",
+    "origin": {
+      "name": "THETA0.f32",
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+    },
+    "bank": {
+      "name": "BANK_ORIGINALS.tar.gz",
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+    },
+    "manifest": {
+      "bytes": 61803,
+      "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+    }
+  },
+  "scope": {
+    "split": "train",
+    "ids": [
+      "P06_02",
+      "P09_01",
+      "P14_03",
+      "P08_25",
+      "P15_11",
+      "P16_02",
+      "P12_05",
+      "P22_105"
+    ],
+    "mode": 1,
+    "dimension": 3072,
+    "latent_dimension": 16,
+    "all_original_files_bound": 145,
+    "decoded_images": 16,
+    "heldout_images_decoded": 0,
+    "real_model_forward_calls": 0,
+    "neural_training_calls": 0,
+    "H_calls": 0,
+    "refs_changed": 0
+  },
+  "geometry": {
+    "radius_squared": [
+      "1",
+      "64"
+    ],
+    "all_parameters_shared": true,
+    "image_parameter_subblock": "head1_w and head1_b",
+    "origin_bias": "Decode all3072 actual origin bias F32 words exactly; include an upper bound on ||b0||2. No zero-bias or pristine-initializer assumption.",
+    "latent_relaxation": "Allow every u in [-1,1]^16 separately at every state, innovation and parameter choice. This includes arbitrary shared adapter/flow changes whenever the actual private head input has the declared cube bound; no h is frozen.",
+    "head_real": "tanh(W*u+b)",
+    "operator_bound": "Compute exact F32-origin Gram W0^T W0; use exact symmetric Gershgorin upper and lower bounds.",
+    "norm_method": "||head||2 <= 4*sqrt(lambda_upper) + ||b0||2 + radius*sqrt(17).",
+    "subspace_method": "If lambda_lower>0, dist(target,col(W0))^2 >= ||target||2^2 - ||W0^T target||2^2/lambda_lower. Bound ||tanh(W0*u)-W0*u||2 by max_row_l1(W0)^2/3 * 4*sqrt(lambda_upper). Exact origin b0 and the full head edit contribute at most ||b0||2+radius*sqrt(17) by tanh Lipschitzness.",
+    "arithmetic": "All coefficients are exact original F32 dyadics; all Gram, target, SSE and witness arithmetic BigInt rational. Square roots use certified 24-bit rational brackets, not floating estimates."
+  },
+  "serialization": {
+    "normalized_target": "t_i=(2*pixel_i-255)/255",
+    "quality": "1-||normalized_decoded-target||2^2/(4*3072)",
+    "rgb_codec_error_upper": [
+      "17592186044671",
+      "4486007441326080"
+    ],
+    "codec_error_formula": "1/255 + 2^-44, allowing represented binary64 addition/multiplication before Python nearest-even integer rounding and clipping.",
+    "sqrt_dimension_upper": [
+      "56",
+      "1"
+    ]
+  },
+  "floating_point_bridge": {
+    "head_linf_error_allowance": [
+      "1",
+      "1024"
+    ],
+    "meaning": "Conditional: every represented F32 image head differs from the exact tanh(W*u+b), at the same actual bounded private u, by <=1/1024 per coordinate over the full parameter ball and cube.",
+    "private_latent_condition": "The actual private head input u must be finite and in [-1,1]^16. The pre-control h range is checked by J1. A separate uniform activation bound is needed to bridge the innovation tanh implementation if not otherwise certified.",
+    "status_before_calculation": "UNPROVED_FOR_THE_PINNED_PYTORCH_KERNELS; sample agreement or small training steps cannot replace a uniform bridge.",
+    "outputs": "Report exact real/serialized-real bounds separately from the explicitly conditional F32 bounds. Report a sufficient positive bridge allowance if available."
+  },
+  "quality_implication": {
+    "root_productive_mass_lower": [
+      "1",
+      "4"
+    ],
+    "laws": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "reason": "All four productive root actions have at least1/16; all productive leaves use the same bounded image head. If every productive image has Q<=Qmax<raw_floor, expected quality <=raw_floor-(raw_floor-Qmax)/4.",
+    "fees": "No price appears in the modality fidelity gate; a valid bound applies to all three unchanged registered fee scales.",
+    "global_claim": "At least one excluded TRAIN image condition suffices to rule out quality eligibility in the specified real relaxation, or conditionally for actual F32 under the stated uniform bridge; it does not rule out other radii, model architectures, routes or general multimodal learning."
+  },
+  "preservation": "No J1/J2/J3 registration, result, original target or training protocol is modified.",
+  "supersedes": {
+    "protocol": "e7f4e56291c32ce5276380b1837d18b8fa0bc5e9",
+    "checker": "27ff47c8af43175f76e9f97194cf5633c234a119",
+    "preserved_failed_premise": "ada3fd62ee293a5e86c81f6c6b0d611209ed0e91",
+    "reason": "Actual original image biases are nonzero F32 words. The v1 zero-bias premise correctly stopped before target-bound results. Include the entire exact origin bias norm by global tanh Lipschitzness."
+  },
+  "revision_scope": "Only generalize the failed zero-bias premise. Same original bytes, all TRAIN8 image targets, full theta ball, cube relaxation, codec bound, conditional kernel allowance and no-H/no-native scope."
+}

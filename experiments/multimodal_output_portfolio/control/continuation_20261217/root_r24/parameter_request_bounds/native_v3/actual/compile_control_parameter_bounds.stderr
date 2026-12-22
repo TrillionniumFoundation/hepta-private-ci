@@ -1,0 +1,29 @@
+<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): ""
+<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): ""
+<jemalloc>: malloc_conf #3 ("name" of the file referenced by the symbolic link named /etc/malloc.conf): ""
+<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): "abort_conf:true,confirm_conf:true,narenas:1,retain:false"
+<jemalloc>: -- Set conf value: abort_conf:true
+<jemalloc>: -- Set conf value: confirm_conf:true
+<jemalloc>: -- Set conf value: narenas:1
+<jemalloc>: -- Set conf value: retain:false
+<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): ""
+warning: variants `Evaluator`, `Deletion`, `RuntimeTopology`, and `Credential` are never constructed
+  --> /home/qian-qi/HeptaRuntimeTasks/ndu-r24-parameter-request-bounds-native-v3/control/qualification/../codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs:25:5
+   |
+22 | pub enum ParameterMutationSurfaceV1 {
+   |          -------------------------- variants in this enum
+...
+25 |     Evaluator,
+   |     ^^^^^^^^^
+26 |     Deletion,
+   |     ^^^^^^^^
+27 |     RuntimeTopology,
+   |     ^^^^^^^^^^^^^^^
+28 |     Credential,
+   |     ^^^^^^^^^^
+   |
+   = note: `ParameterMutationSurfaceV1` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

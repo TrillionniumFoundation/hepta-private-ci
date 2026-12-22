@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.j2.identity-cold-independent-peer.v1",
+  "reviewer": "policy_geometry_r20",
+  "status": "ACTUAL_COLD_QUALIFICATION_PASSED",
+  "route": "identity",
+  "native_job": "1a29daf6bee-d253-a28c",
+  "input_map": {
+    "bytes": 8702,
+    "sha256": "b8da24efc2fc38105e823745bfadcf052227335f95822df9e0f505bcc891d402",
+    "git_blob": "12e848b41b899852e6bbe33e2cd5ef17e62751bf",
+    "normal_fullfetch": true
+  },
+  "reception": {
+    "bytes": 4177,
+    "sha256": "f8a309533127aefd231ba2f549616526a33460f1d1ff097290fe3bdf87d78959",
+    "git_blob": "f375e50284a4ae9a7ded1a4f851869b2d2b3fc9e",
+    "normal_fullfetch": true
+  },
+  "result": {
+    "bytes": 39122,
+    "sha256": "953e1c7dee4913e2c5240ebbea0b72950dd34098b39322a9dc6d2b2e766cd3a4",
+    "git_blob": "4c6701d20708b713d2c2faa14de5ac36bdbfebcb"
+  },
+  "complete_result_equals_ROOT_4c6701": true,
+  "root_result_accessed_after_independent_computation": true,
+  "checks": {
+    "lossless_reception": 87,
+    "warm": {
+      "result": {
+        "bytes": 25019,
+        "sha256": "53c1ade6e829ee51ac71243a024f53242f57213112dcb0241d489dd1adcc6cab",
+        "git_blob": "ddd84a030c892963dd2112a221315af8539c86d4"
+      },
+      "native_job": "1a29d5f61ec-d253-99bd",
+      "request": {
+        "bytes": 345816,
+        "sha256": "7fb4802f8511d80cf9b8bf8930532ca8fa3fc3d5d392b8e1fcd016b6f71000cc",
+        "git_blob": "89be1ea1628cac4b4c4a0c82abfdea1d0a424ca6"
+      },
+      "cohort": {
+        "bytes": 9068,
+        "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35",
+        "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da"
+      },
+      "audit": {
+        "bytes": 648029,
+        "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d",
+        "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c"
+      },
+      "full_exact_checks": {
+        "checks": 37532,
+        "inverse_calls": 1152,
+        "inverse_comparisons": 92160,
+        "local_evaluations": 2160
+      },
+      "logical_eligible": true
+    },
+    "cold_math": {
+      "checks": 30258,
+      "inverse_calls": 432,
+      "inverse_comparisons": 34560,
+      "local_evaluations": 792
+    },
+    "media": 987,
+    "codec": 3224
+  },
+  "findings": {
+    "original_files": 9,
+    "original_bytes": 437006,
+    "inner_outputs": 7,
+    "inner_output_bytes": 411090,
+    "cold_media_bytes": 383059,
+    "independent_media_decodes": 32,
+    "independent_target_decodes": 32,
+    "exact_modal_quality_comparisons": 2336,
+    "complete_leaf_quality_rows": 584,
+    "literal_public_history_matches": 72,
+    "public_groups": {
+      "root_classes": 8,
+      "child_classes": 32,
+      "physical_child_branches": 64,
+      "physical_leaves": 584,
+      "alias_branches_retained": 32,
+      "class_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "complete_native_audit_cohort_prices_equal": true,
+    "cold_qualified": true,
+    "cold_logical_eligible": true,
+    "prices": [
+      {
+        "scale": [
+          "1",
+          "1"
+        ],
+        "quality_passed": 96,
+        "domain_failure_count": 0,
+        "controls_distinct": true,
+        "eligible": true
+      },
+      {
+        "scale": [
+          "1",
+          "2"
+        ],
+        "quality_passed": 96,
+        "domain_failure_count": 0,
+        "controls_distinct": true,
+        "eligible": true
+      },
+      {
+        "scale": [
+          "1",
+          "4"
+        ],
+        "quality_passed": 96,
+        "domain_failure_count": 0,
+        "controls_distinct": true,
+        "eligible": true
+      }
+    ],
+    "actual_model_methods": 944,
+    "actual_resources": {
+      "caller_cpu_seconds": 5.913147702,
+      "caller_wall_seconds": 5.912890881067142,
+      "caller_peak_rss_bytes": 366645248,
+      "outer_wall_seconds": 6.90599166508764,
+      "outer_peak_rss_bytes": 59023360,
+      "no_sum_of_individual_RSS_peaks": true
+    }
+  },
+  "scope": [
+    "All nine original files were recovered from the actual five chunks using the frozen decoder, complete zlib/frame/individual pins and actual manifest. No model was rerun.",
+    "The frozen completed-cold verifier independently reran the complete qualified warm verifier, checked original cold launch/status/output, all seven outputs, exact input/source/resource identities and the identical full checkpoint.",
+    "Both original binary media shards were decoded independently with the frozen canonical PNG/WAV/AVI/UTF8 implementation, not by trusting the native media descriptors. All target bytes were confined to independent scoring.",
+    "Full literal public histories were reconstructed; 64 physical child branches and all 584 leaves were retained despite 32 child equivalence classes. Three-price original mean/Q32/NDU and 96 quality inequalities were recomputed.",
+    "This qualifies the actual identity restoration route at the same checkpoint/input/noise/backend. It does not train a modality, prove improved utility, prove a global optimum or certify an independent F32 neural kernel.",
+    "Historical generated raw byte arrays were not retained. Cold complete bytes can be compared to all old complete descriptors; only the original root media supports literal old-byte comparison. Identity's 32 payloads all match the original root bytes.",
+    "Transport H terminal/stable-file attestations remain ROOT's separate gate. The complete original science H records are independently checked by this verifier.",
+    "Other three cold routes remain unreviewed by this agent until their complete originals are supplied. Their warm results remain unchanged."
+  ],
+  "H_calls": 0,
+  "native_calls": 0,
+  "new_model_calls": 0,
+  "refs_changed": 0
+}

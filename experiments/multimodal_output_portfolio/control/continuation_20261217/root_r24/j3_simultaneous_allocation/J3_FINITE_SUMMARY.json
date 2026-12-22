@@ -1,0 +1,1680 @@
+{
+  "schema": "hepta.j3.finite-results-summary.v1",
+  "protocol": {
+    "bytes": 7117,
+    "sha256": "a82c8bcb8b7044ad4511b8f0b43797e4d98b26424f620d3804a3ff8003013502",
+    "git_blob": "f1cbde9e77db64345419abb6092453781ad4a38d",
+    "normal_fullfetch": true
+  },
+  "engine": {
+    "bytes": 21837,
+    "sha256": "4ee79134350db0f2455330c2df6d40383ddccd92facdf9636bb126ba8f3c98a4",
+    "git_blob": "eefb115b1d8a0ddd351256c613279c5dbee3620f",
+    "normal_fullfetch": true
+  },
+  "full_result": {
+    "bytes": 2386277,
+    "sha256": "246164498376e45411fea3cf0a737c7a8175eeee826ce34757d9e2135783942c",
+    "git_blob": "4340c2315642a5358b03836acfe8335a8b65c735",
+    "normal_fullfetch": true
+  },
+  "certificate_checker": {
+    "bytes": 19432,
+    "sha256": "b06a1e3d39e3931e34114be9c9c6b89f73f5d9f72d5ad9c3758450a978d68c18",
+    "git_blob": "01133a6e0d454f97195e2514ead21bb83702653d",
+    "normal_fullfetch": true
+  },
+  "certificate_result": {
+    "bytes": 8373,
+    "sha256": "6eacaa78415443c872b0deb4e93c40f2211b48714ca99612cd84a58b77bdd249",
+    "git_blob": "429b3fa99994538c56ddfe7457c6f54125a2d0d1",
+    "normal_fullfetch": true
+  },
+  "source_inputs": {
+    "j2_core": "2be8759629d71968068dab975ae034ed01e9678c",
+    "merton_review": "e6279515b5a26bb69d98379597304448cebc2b96",
+    "merton_math_source": "2ac21fc48a6904a89cd21a35433b685b5706c4c8"
+  },
+  "exhaustion": {
+    "scenarios": 40,
+    "last_state_solves": 4604,
+    "last_action_scores": 133210,
+    "root_action_scores": 446,
+    "physical_world_evaluations": 2040181,
+    "unresolved_comparisons": 0,
+    "root_bits": [
+      80
+    ]
+  },
+  "primary": {
+    "fixed_eta": "3/4",
+    "law": "independent_bernoulli_half",
+    "global_results": [
+      {
+        "label": "primary/feedback",
+        "scenario_names": [
+          "primary/feedback/balanced_low",
+          "primary/feedback/skewed",
+          "primary/feedback/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "174868514683593689905381",
+            "302231454903657293676544"
+          ],
+          [
+            "699474058734374759621525",
+            "1208925819614629174706176"
+          ]
+        ]
+      },
+      {
+        "label": "primary/uniform",
+        "scenario_names": [
+          "primary/uniform/balanced_low",
+          "primary/uniform/skewed",
+          "primary/uniform/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "2048294469626532654593399",
+            "3626777458843887524118528"
+          ],
+          [
+            "2048294469626532654593401",
+            "3626777458843887524118528"
+          ]
+        ]
+      },
+      {
+        "label": "primary/single0",
+        "scenario_names": [
+          "primary/single0/balanced_low",
+          "primary/single0/skewed",
+          "primary/single0/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "173975892569324707099505",
+            "302231454903657293676544"
+          ],
+          [
+            "695903570277298828398021",
+            "1208925819614629174706176"
+          ]
+        ]
+      },
+      {
+        "label": "primary/single1",
+        "scenario_names": [
+          "primary/single1/balanced_low",
+          "primary/single1/skewed",
+          "primary/single1/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "511489293594913797623443",
+            "906694364710971881029632"
+          ],
+          [
+            "2045957174379655190493773",
+            "3626777458843887524118528"
+          ]
+        ]
+      },
+      {
+        "label": "primary/single2",
+        "scenario_names": [
+          "primary/single2/balanced_low",
+          "primary/single2/skewed",
+          "primary/single2/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "2040126262674690904847891",
+            "3626777458843887524118528"
+          ],
+          [
+            "170010521889557575403991",
+            "302231454903657293676544"
+          ]
+        ]
+      },
+      {
+        "label": "primary/single3",
+        "scenario_names": [
+          "primary/single3/balanced_low",
+          "primary/single3/skewed",
+          "primary/single3/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "2034292747359277343720279",
+            "3626777458843887524118528"
+          ],
+          [
+            "2034292747359277343720281",
+            "3626777458843887524118528"
+          ]
+        ]
+      }
+    ],
+    "feedback_vs_baselines": [
+      {
+        "candidate": "primary/feedback",
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "candidate": "primary/uniform",
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "50127706576591624271171",
+          "3626777458843887524118528"
+        ]
+      },
+      {
+        "candidate": "primary/single0",
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "3570488457075931223503",
+          "1208925819614629174706176"
+        ]
+      },
+      {
+        "candidate": "primary/single1",
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "52465001823469088370799",
+          "3626777458843887524118528"
+        ]
+      },
+      {
+        "candidate": "primary/single2",
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "2428996397018057250695",
+          "151115727451828646838272"
+        ]
+      },
+      {
+        "candidate": "primary/single3",
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "64129428843846935144291",
+          "3626777458843887524118528"
+        ]
+      }
+    ],
+    "best_fixed_single_modality": {
+      "selected": "primary/single0",
+      "value_interval": [
+        [
+          "173975892569324707099505",
+          "302231454903657293676544"
+        ],
+        [
+          "695903570277298828398021",
+          "1208925819614629174706176"
+        ]
+      ],
+      "witnesses": [
+        {
+          "candidate": "primary/single0",
+          "order": 0,
+          "kind": "exact expression identity",
+          "gap": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "candidate": "primary/single1",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "41753536452241294700287",
+            "3626777458843887524118528"
+          ]
+        },
+        {
+          "candidate": "primary/single2",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "1982685339883565847757",
+            "151115727451828646838272"
+          ]
+        },
+        {
+          "candidate": "primary/single3",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "53417963472619141473779",
+            "3626777458843887524118528"
+          ]
+        }
+      ]
+    },
+    "uniform_global": {
+      "label": "primary/uniform",
+      "scenario_names": [
+        "primary/uniform/balanced_low",
+        "primary/uniform/skewed",
+        "primary/uniform/balanced_high"
+      ],
+      "value_interval": [
+        [
+          "2048294469626532654593399",
+          "3626777458843887524118528"
+        ],
+        [
+          "2048294469626532654593401",
+          "3626777458843887524118528"
+        ]
+      ]
+    }
+  },
+  "shared_finite_training": {
+    "candidate_global_results": [
+      {
+        "label": "theta/1/2",
+        "scenario_names": [
+          "theta/1/2/balanced_low",
+          "theta/1/2/skewed",
+          "theta/1/2/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "1035741578892589314200345",
+            "1813388729421943762059264"
+          ],
+          [
+            "1035741578892589314200347",
+            "1813388729421943762059264"
+          ]
+        ]
+      },
+      {
+        "label": "theta/3/4",
+        "scenario_names": [
+          "primary/feedback/balanced_low",
+          "primary/feedback/skewed",
+          "primary/feedback/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "174868514683593689905381",
+            "302231454903657293676544"
+          ],
+          [
+            "699474058734374759621525",
+            "1208925819614629174706176"
+          ]
+        ]
+      },
+      {
+        "label": "theta/1/1",
+        "scenario_names": [
+          "theta/1/1/balanced_low",
+          "theta/1/1/skewed",
+          "theta/1/1/balanced_high"
+        ],
+        "value_interval": [
+          [
+            "265594821476283004674931",
+            "453347182355485940514816"
+          ],
+          [
+            "2124758571810264037399451",
+            "3626777458843887524118528"
+          ]
+        ]
+      }
+    ],
+    "selection": {
+      "selected": "theta/1/1",
+      "value_interval": [
+        [
+          "265594821476283004674931",
+          "453347182355485940514816"
+        ],
+        [
+          "2124758571810264037399451",
+          "3626777458843887524118528"
+        ]
+      ],
+      "witnesses": [
+        {
+          "candidate": "theta/1/2",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "8879235670847568166459",
+            "604462909807314587353088"
+          ]
+        },
+        {
+          "candidate": "theta/3/4",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "26336395607139758534873",
+            "3626777458843887524118528"
+          ]
+        },
+        {
+          "candidate": "theta/1/1",
+          "order": 0,
+          "kind": "exact expression identity",
+          "gap": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    "scope": "One eta selected for all three roots and all nodes; inner controls solved tabularly. No shared neural actor, encoder training or gradient descent is claimed."
+  },
+  "correlation_experiments": [
+    {
+      "law": "common_bernoulli_half",
+      "strategies": [
+        {
+          "label": "common_bernoulli_half/feedback",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/feedback"
+          ],
+          "value_interval": [
+            [
+              "397529510754035676546333",
+              "1208925819614629174706176"
+            ],
+            [
+              "198764755377017838273167",
+              "604462909807314587353088"
+            ]
+          ]
+        },
+        {
+          "label": "common_bernoulli_half/uniform",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/uniform"
+          ],
+          "value_interval": [
+            [
+              "191834505039905928209823",
+              "604462909807314587353088"
+            ],
+            [
+              "5994828282497060256557",
+              "18889465931478580854784"
+            ]
+          ]
+        },
+        {
+          "label": "common_bernoulli_half/single0",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/single0"
+          ],
+          "value_interval": [
+            [
+              "97584792451597808466783",
+              "302231454903657293676544"
+            ],
+            [
+              "195169584903195616933567",
+              "604462909807314587353088"
+            ]
+          ]
+        },
+        {
+          "label": "common_bernoulli_half/single1",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/single1"
+          ],
+          "value_interval": [
+            [
+              "384491211166342508934799",
+              "1208925819614629174706176"
+            ],
+            [
+              "384491211166342508934801",
+              "1208925819614629174706176"
+            ]
+          ]
+        },
+        {
+          "label": "common_bernoulli_half/single2",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/single2"
+          ],
+          "value_interval": [
+            [
+              "94660163272901298644499",
+              "302231454903657293676544"
+            ],
+            [
+              "189320326545802597288999",
+              "604462909807314587353088"
+            ]
+          ]
+        },
+        {
+          "label": "common_bernoulli_half/single3",
+          "scenario_names": [
+            "correlation/common_bernoulli_half/single3"
+          ],
+          "value_interval": [
+            [
+              "186393759768216224053947",
+              "604462909807314587353088"
+            ],
+            [
+              "372787519536432448107895",
+              "1208925819614629174706176"
+            ]
+          ]
+        }
+      ],
+      "feedback_comparisons": [
+        {
+          "candidate": "common_bernoulli_half/feedback",
+          "order": 0,
+          "kind": "exact expression identity",
+          "gap": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "candidate": "common_bernoulli_half/uniform",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "13860500674223820126685",
+            "1208925819614629174706176"
+          ]
+        },
+        {
+          "candidate": "common_bernoulli_half/single0",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "7190340947644442679199",
+            "1208925819614629174706176"
+          ]
+        },
+        {
+          "candidate": "common_bernoulli_half/single1",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "3259574896923291902883",
+            "302231454903657293676544"
+          ]
+        },
+        {
+          "candidate": "common_bernoulli_half/single2",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "18888857662430481968335",
+            "1208925819614629174706176"
+          ]
+        },
+        {
+          "candidate": "common_bernoulli_half/single3",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "12370995608801614219219",
+            "604462909807314587353088"
+          ]
+        }
+      ]
+    },
+    {
+      "law": "balanced_two_of_four",
+      "strategies": [
+        {
+          "label": "balanced_two_of_four/feedback",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/feedback"
+          ],
+          "value_interval": [
+            [
+              "100285312154432462038795",
+              "302231454903657293676544"
+            ],
+            [
+              "401141248617729848155181",
+              "1208925819614629174706176"
+            ]
+          ]
+        },
+        {
+          "label": "balanced_two_of_four/uniform",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/uniform"
+          ],
+          "value_interval": [
+            [
+              "386790458083625742658285",
+              "1208925819614629174706176"
+            ],
+            [
+              "386790458083625742658287",
+              "1208925819614629174706176"
+            ]
+          ]
+        },
+        {
+          "label": "balanced_two_of_four/single0",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/single0"
+          ],
+          "value_interval": [
+            [
+              "97306521575126723847021",
+              "302231454903657293676544"
+            ],
+            [
+              "194613043150253447694043",
+              "604462909807314587353088"
+            ]
+          ]
+        },
+        {
+          "label": "balanced_two_of_four/single1",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/single1"
+          ],
+          "value_interval": [
+            [
+              "383404351398608147222975",
+              "1208925819614629174706176"
+            ],
+            [
+              "5990692990603252300359",
+              "18889465931478580854784"
+            ]
+          ]
+        },
+        {
+          "label": "balanced_two_of_four/single2",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/single2"
+          ],
+          "value_interval": [
+            [
+              "377579980230609399763977",
+              "1208925819614629174706176"
+            ],
+            [
+              "188789990115304699881989",
+              "604462909807314587353088"
+            ]
+          ]
+        },
+        {
+          "label": "balanced_two_of_four/single3",
+          "scenario_names": [
+            "correlation/balanced_two_of_four/single3"
+          ],
+          "value_interval": [
+            [
+              "185876498075462677243335",
+              "604462909807314587353088"
+            ],
+            [
+              "371752996150925354486671",
+              "1208925819614629174706176"
+            ]
+          ]
+        }
+      ],
+      "feedback_comparisons": [
+        {
+          "candidate": "balanced_two_of_four/feedback",
+          "order": 0,
+          "kind": "exact expression identity",
+          "gap": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "candidate": "balanced_two_of_four/uniform",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "14350790534104105496893",
+            "1208925819614629174706176"
+          ]
+        },
+        {
+          "candidate": "balanced_two_of_four/single0",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "5957581158611476383547",
+            "604462909807314587353088"
+          ]
+        },
+        {
+          "candidate": "balanced_two_of_four/single1",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "4434224304780425233051",
+            "302231454903657293676544"
+          ]
+        },
+        {
+          "candidate": "balanced_two_of_four/single2",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "11780634193560224195601",
+            "604462909807314587353088"
+          ]
+        },
+        {
+          "candidate": "balanced_two_of_four/single3",
+          "order": 1,
+          "kind": "strict rational separation",
+          "gap": [
+            "29388252466804493668509",
+            "1208925819614629174706176"
+          ]
+        }
+      ]
+    }
+  ],
+  "one_step_covariance": [
+    {
+      "law": "independent_bernoulli_half",
+      "allocation": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_outputs": [
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ]
+      ],
+      "joint_innovation_covariance": [
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ]
+      ],
+      "output_covariance": [
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ]
+      ],
+      "terminal_mean": [
+        "171",
+        "512"
+      ],
+      "terminal_variance": [
+        "9",
+        "4096"
+      ],
+      "terminal_CE": [
+        "5463",
+        "16384"
+      ],
+      "utility_interval": [
+        [
+          "357873986256080763691263",
+          "1208925819614629174706176"
+        ],
+        [
+          "1397945258812815483169",
+          "4722366482869645213696"
+        ]
+      ],
+      "physical_worlds": 16
+    },
+    {
+      "law": "common_bernoulli_half",
+      "allocation": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_outputs": [
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ]
+      ],
+      "joint_innovation_covariance": [
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ]
+      ],
+      "output_covariance": [
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ]
+      ],
+      "terminal_mean": [
+        "171",
+        "512"
+      ],
+      "terminal_variance": [
+        "9",
+        "1024"
+      ],
+      "terminal_CE": [
+        "1359",
+        "4096"
+      ],
+      "utility_interval": [
+        [
+          "5564211090274693712839",
+          "18889465931478580854784"
+        ],
+        [
+          "356109509777580397621697",
+          "1208925819614629174706176"
+        ]
+      ],
+      "physical_worlds": 2
+    },
+    {
+      "law": "balanced_two_of_four",
+      "allocation": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_outputs": [
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ],
+        [
+          "11",
+          "32"
+        ]
+      ],
+      "joint_innovation_covariance": [
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "-1",
+            "12"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "-1",
+            "12"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ]
+      ],
+      "output_covariance": [
+        [
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "-3",
+            "1024"
+          ],
+          [
+            "9",
+            "1024"
+          ]
+        ]
+      ],
+      "terminal_mean": [
+        "171",
+        "512"
+      ],
+      "terminal_variance": [
+        "0",
+        "1"
+      ],
+      "terminal_CE": [
+        "171",
+        "512"
+      ],
+      "utility_interval": [
+        [
+          "179231065515665454749509",
+          "604462909807314587353088"
+        ],
+        [
+          "358462131031330909499019",
+          "1208925819614629174706176"
+        ]
+      ],
+      "physical_worlds": 6
+    }
+  ],
+  "simultaneous_vs_lottery": {
+    "same_initial_state": {
+      "x_grid": [
+        288,
+        288,
+        288,
+        288
+      ],
+      "grid": 1152,
+      "budget": 4,
+      "stages": 2,
+      "cost_units": 0,
+      "cost_denominator": 1024
+    },
+    "same_fixed_eta": "3/4",
+    "simultaneous_allocation": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "lottery_control": "separate comparison only: choose one vertex allocation uniformly, independently of innovation",
+    "simultaneous_worlds": 16,
+    "lottery_joint_worlds": 64,
+    "mean": [
+      "171",
+      "512"
+    ],
+    "simultaneous_variance": [
+      "9",
+      "4096"
+    ],
+    "lottery_variance": [
+      "1349",
+      "262144"
+    ],
+    "simultaneous_CE": [
+      "5463",
+      "16384"
+    ],
+    "lottery_CE": [
+      "348859",
+      "1048576"
+    ],
+    "exact_CE_gap": [
+      "773",
+      "1048576"
+    ],
+    "potential_return_covariance": [
+      [
+        [
+          "21",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ]
+      ],
+      [
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "21",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ]
+      ],
+      [
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "21",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ]
+      ],
+      [
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "5",
+          "4096"
+        ],
+        [
+          "21",
+          "4096"
+        ]
+      ]
+    ],
+    "terminal_fee_scope": "the actual per-allocation fee is included, so the lottery also carries its genuine random fee; no fee was changed for the comparison"
+  },
+  "joint_forward_example": {
+    "schema": "hepta.j3.joint-forward-receipt.v1",
+    "fixed_shared_eta": "3/4",
+    "four_outputs": [
+      [
+        "7",
+        "16"
+      ],
+      [
+        "7",
+        "16"
+      ],
+      [
+        "7",
+        "16"
+      ],
+      [
+        "7",
+        "16"
+      ]
+    ],
+    "next_state": {
+      "x_grid": [
+        504,
+        504,
+        504,
+        504
+      ],
+      "grid": 1152,
+      "budget": 4,
+      "stages": 1,
+      "cost_units": 10,
+      "cost_denominator": 1024
+    },
+    "observation": {
+      "x_grid": [
+        504,
+        504,
+        504,
+        504
+      ],
+      "grid": 1152,
+      "budget": 4,
+      "stages": 1,
+      "cost_units": 10,
+      "cost_denominator": 1024
+    },
+    "resource_receipt": {
+      "allocation_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "allocation_weights": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "per_modality_work": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_work": 4,
+      "remaining_budget_before": 8,
+      "remaining_budget_after": 4,
+      "per_modality_fee": [
+        [
+          "1",
+          "1024"
+        ],
+        [
+          "1",
+          "512"
+        ],
+        [
+          "3",
+          "1024"
+        ],
+        [
+          "1",
+          "256"
+        ]
+      ],
+      "fee_increment": [
+        "5",
+        "512"
+      ],
+      "accumulated_fee_before": [
+        "0",
+        "1"
+      ],
+      "accumulated_fee_after": [
+        "5",
+        "512"
+      ]
+    },
+    "artifact_scope": "four generated exact scalar outputs; not text/audio/image/video media"
+  },
+  "selected_policy_mixed_allocation": {
+    "scenario": "primary/feedback/balanced_low",
+    "initial_control": [
+      4,
+      0,
+      0,
+      0
+    ],
+    "first_worlds": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "unconditional_reach_probability": [
+      "1",
+      "8"
+    ],
+    "example_public_state": {
+      "x": [
+        [
+          "13",
+          "16"
+        ],
+        [
+          "5",
+          "16"
+        ],
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "remaining_budget": 4,
+      "remaining_stages": 1,
+      "accumulated_fee": [
+        "1",
+        "256"
+      ]
+    },
+    "unique_optimal_counts": [
+      0,
+      1,
+      3,
+      0
+    ],
+    "weights": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "3",
+        "4"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "example_CE_rhs": [
+      "249907",
+      "524288"
+    ],
+    "exact_gap_to_next_action_rhs": [
+      "71",
+      "1179648"
+    ],
+    "verified_physical_world_indices": [
+      3,
+      11
+    ],
+    "actual_example_certificate": {
+      "state": {
+        "x_grid": [
+          936,
+          360,
+          288,
+          288
+        ],
+        "grid": 1152,
+        "budget": 4,
+        "stages": 1,
+        "cost_units": 4,
+        "cost_denominator": 1024
+      },
+      "state_key": "936,360,288,288|4|1|4",
+      "phi": [
+        "103",
+        "256"
+      ],
+      "chosen": "0,1,3,0",
+      "value_atom": "H:249907/524288",
+      "comparison_rhs": [
+        "249907",
+        "524288"
+      ],
+      "candidate_count": 36,
+      "exact_ties": [
+        "0,1,3,0"
+      ],
+      "runner_up_rhs": [
+        "2248879",
+        "4718592"
+      ],
+      "strict_gap_rhs": [
+        "71",
+        "1179648"
+      ]
+    }
+  },
+  "scope": {
+    "finite_only": true,
+    "continuous_allocation_optimum": false,
+    "neural_parameter_optimum": false,
+    "state_sufficiency_by_explicit_toy_kernel_only": true,
+    "actual_media_generated": false,
+    "neural_model_calls": 0,
+    "native_calls": 0,
+    "H_calls": 0,
+    "refs_changed": 0,
+    "original_J1_J2_registration_or_results_changed": false,
+    "new_fixed22e9_semantic_coverage": 0
+  },
+  "authorship": "Controller authored optimizer and separate certificate checker. Independent formulas are documented; a separate agent's source peer is a different artifact."
+}

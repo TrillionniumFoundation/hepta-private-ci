@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.R24.parameter-bounds.v3.actual-verifier-contract.v1",
+  "status": "COMPLETE_JS_SOURCE; ACTUAL_SUCCESS_REPLAY_PENDING",
+  "checker": {
+    "bytes": 32151,
+    "sha256": "83b6b8123413c0ca732f4b67c63fd41a84ace137a7d7f9adb2c02d18aac55111",
+    "git_blob": "13dfde38aeb2a7aa6a1bde4a4c8ae08268a6cc6c",
+    "normal_fullfetch": true
+  },
+  "call": "new Function(checkerSource + ';return verifyParameterBoundsV3Completed;')()(input,I,binarySource,allocatorSource)",
+  "helpers": {
+    "I": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6; new Function(integritySource)()",
+    "binarySource": "eb086125e40e7045467358b97ab12c443529d975; whole unchanged source",
+    "allocatorSource": "5e9f91baf221dd57fdaebdc588d6104e61086ea5; whole unchanged independent grammar"
+  },
+  "known_input": {
+    "request": "f08acba65e03f04077308863c817e47a9adc18a5",
+    "priorDependencies": "ead143533316543d92560fc71147d6d7b2e62318"
+  },
+  "pending_input": {
+    "launch": "Whole original H launch JSON text, never fabricated reused:false",
+    "status": "Whole original terminal H status JSON text",
+    "output": "Whole original H output JSON with offset0/eof/hex/seen/stored counters",
+    "result": "Whole original RESULT.json text",
+    "manifest": "Whole original MANIFEST.json text",
+    "artifacts": "Object keyed by all MANIFEST.files relative paths, each value exactly {text:whole_UTF8} or {base64:whole_binary}. Include RESULT.json equal to result; MANIFEST is supplied separately."
+  },
+  "options": {
+    "expectedJob": "Required for reused:true recovery and exactly the already known same job, request and key. Optional for a fresh launch; if present must match.",
+    "binaryMode": "Omit to require all bytes. Explicit qualified_native_postformat_readback permits absent bytes only for artifacts listed in actual result.rust_binaries/dependency_artifacts after all real native build/test/fmt gates. Output lists every not-copied artifact."
+  },
+  "coverage": [
+    "Complete provider source/input/key binding, durable success0, no timeout or truncation; original result/manifest aggregate.",
+    "All UTF8 manifest originals fully read, every provided binary decoded and hash checked; inventory exactly accounted for.",
+    "All63 real source files, workspace/lock, actual control/after/harness/support/formatted sources and fixed tool/wrapper identities.",
+    "Actual offline metadata and nine release/source receipts match the actual v2 preflight; Cargo succeeds, real host script executes, both full production libraries and all artifact-to-source forwarding bindings hold.",
+    "Complete forwarding schema v2, one-thread host/target flags and actual bounded pre-exec AS; cumulative RSS observations remain distinct from VM and cgroup peak.",
+    "Old1 pass, old2 exact Rust101 assertions, after3 pass; one executed/4filtered/0ignored per method. No build error counted as semantic failure.",
+    "Three new full stderr allocator confirmations independently parsed; prior35 fixtures explicitly not rerun/count-inflated.",
+    "Actual just fmt0 after all methods, exact Git changed paths, all source postimages equal, no post-format tests."
+  ],
+  "boundaries": [
+    "PureJS source/log verification; no Python/Cargo/Rust/model recompilation by author.",
+    "ROOT must supply genuine authenticated original H evidence, not synthetic native result JSON.",
+    "H512MiB is the exact requested budget, not a measured cgroup peak; actual wrapper AS and getrusage RSS are separate.",
+    "External registry bytes are verified by pinned actual native preflight and compared with prior actual full source receipts; this checker does not claim to have copied every registry byte.",
+    "Missing required text, timeout, failed build, mismatch or bad fmt rejects. Only two named old Rust101 semantic negatives are allowed.",
+    "Whole binary originals versus qualified native post-format readback-only are separately reported; never a rebuild claim.",
+    "ROOT separately compares current canonical source before applying the already tested patch."
+  ],
+  "source_validation": {
+    "javascript_syntax_compiles": true,
+    "actual_success_received": false,
+    "native_executions_by_author": 0,
+    "synthetic_native_results_created": 0
+  }
+}

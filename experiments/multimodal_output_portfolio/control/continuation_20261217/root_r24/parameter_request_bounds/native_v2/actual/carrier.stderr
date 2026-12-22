@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 712, in <module>
+    actual_libraries = prepare_actual_dependencies()
+  File "<string>", line 516, in prepare_actual_dependencies
+    need(rc == 0, "REAL_DEPENDENCY_LIBRARY_BUILD_FAILED; not a semantic test failure")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 16, in need
+    raise ValueError(message)
+ValueError: REAL_DEPENDENCY_LIBRARY_BUILD_FAILED; not a semantic test failure

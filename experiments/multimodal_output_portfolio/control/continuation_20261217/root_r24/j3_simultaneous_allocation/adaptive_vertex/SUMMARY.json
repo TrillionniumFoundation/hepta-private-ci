@@ -1,0 +1,765 @@
+{
+  "schema": "hepta.j3.adaptive-vertex-extension.summary.v1",
+  "input_pins": {
+    "protocol": {
+      "bytes": 5188,
+      "sha256": "5a6335218d1c1c9739be201d855dd4a783e9a3addba8575d9742f0898c684e41",
+      "git_blob": "05795519c3895d17dd723b910126774c08bf0aa4",
+      "normal_fullfetch": true
+    },
+    "engine": {
+      "bytes": 21778,
+      "sha256": "df14e25268a870ff5092a1b499d86c4eb122f6bd3ba6b45529c60a411cab5a11",
+      "git_blob": "968ea74e7d1da022c9d371e905a35008da0983d9",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 369954,
+      "sha256": "445b064fac8f7effeaa2b70aa93b2e7ce6ebe9b745dbcad6d57dbe531db5a1c6",
+      "git_blob": "8f2c5dcfba1ec0eb1cd6e42c6c97d313fc4ceb7b",
+      "normal_fullfetch": true
+    },
+    "checker": {
+      "bytes": 20594,
+      "sha256": "6df9d1a0b875cfdcc00b4d312ab5f8ffa3a26cfaf759ffb6cc998d52aa758f50",
+      "git_blob": "0f8cc54c011b9b3f989b957e929866440240bd51",
+      "normal_fullfetch": true
+    },
+    "check_result": {
+      "bytes": 7572,
+      "sha256": "5d2af5037f7dcc2e3e0250d410e457442e0a850258aa751ddede64a3fa0fbabe",
+      "git_blob": "00d98c3dc809de394a6963c664ffd54a293ce326",
+      "normal_fullfetch": true
+    }
+  },
+  "prior_result_unchanged": "4340c2315642a5358b03836acfe8335a8b65c735",
+  "numeric_status": "All exact conclusions use rational intervals/algebraic identities; decimal values below are displays only.",
+  "primary": {
+    "eta": "3/4",
+    "law": "independent_bernoulli_half",
+    "full_value_interval": [
+      [
+        "174868514683593689905381",
+        "302231454903657293676544"
+      ],
+      [
+        "699474058734374759621525",
+        "1208925819614629174706176"
+      ]
+    ],
+    "adaptive_vertex_value_interval": [
+      [
+        "1049207636795657759018021",
+        "1813388729421943762059264"
+      ],
+      [
+        "2098415273591315518036045",
+        "3626777458843887524118528"
+      ]
+    ],
+    "best_fixed_single0_interval": [
+      [
+        "173975892569324707099505",
+        "302231454903657293676544"
+      ],
+      [
+        "695903570277298828398021",
+        "1208925819614629174706176"
+      ]
+    ],
+    "full_minus_adaptive_interval": [
+      [
+        "6902611808760828527",
+        "3626777458843887524118528"
+      ],
+      [
+        "6902611808760828533",
+        "3626777458843887524118528"
+      ]
+    ],
+    "adaptive_minus_best_fixed_interval": [
+      [
+        "10704562759419032841979",
+        "3626777458843887524118528"
+      ],
+      [
+        "10704562759419032841985",
+        "3626777458843887524118528"
+      ]
+    ],
+    "full_minus_best_fixed_interval": [
+      [
+        "3570488457075931223503",
+        "1208925819614629174706176"
+      ],
+      [
+        "3570488457075931223505",
+        "1208925819614629174706176"
+      ]
+    ],
+    "display": {
+      "full": 0.5785913803688526,
+      "adaptive": 0.5785894771332979,
+      "best_fixed": 0.575637941539815
+    },
+    "strict_all35_gain_beyond_adaptive_vertex": true
+  },
+  "shared_finite_training": {
+    "full_selected": "theta/1/1",
+    "adaptive_selected": "adaptive/eta/1/1",
+    "value_interval": [
+      [
+        "265594821476283004674931",
+        "453347182355485940514816"
+      ],
+      [
+        "2124758571810264037399451",
+        "3626777458843887524118528"
+      ]
+    ],
+    "comparison": {
+      "order": 0,
+      "kind": "exact expression identity",
+      "gap": [
+        "0",
+        "1"
+      ]
+    },
+    "interpretation": "The globally selected eta=1/1 gives exact equality. This toy does not show a simultaneous-allocation advantage after both families can choose the same registered shared-eta catalog."
+  },
+  "cases": [
+    {
+      "name": "adaptive/eta/1/2/balanced_low",
+      "eta": "1/2",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/2/balanced_low",
+      "all35_value_interval": [
+        [
+          "99386144165175937847571",
+          "302231454903657293676544"
+        ],
+        [
+          "198772288330351875695143",
+          "604462909807314587353088"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "99386144165175937847571",
+          "302231454903657293676544"
+        ],
+        [
+          "198772288330351875695143",
+          "604462909807314587353088"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.328841166439335,
+        "adaptive": 0.328841166439335
+      }
+    },
+    {
+      "name": "adaptive/eta/1/2/skewed",
+      "eta": "1/2",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/2/skewed",
+      "all35_value_interval": [
+        [
+          "308064244480837174571251",
+          "604462909807314587353088"
+        ],
+        [
+          "77016061120209293642813",
+          "151115727451828646838272"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "308064244480837174571251",
+          "604462909807314587353088"
+        ],
+        [
+          "77016061120209293642813",
+          "151115727451828646838272"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.5096495409106891,
+        "adaptive": 0.5096495409106891
+      }
+    },
+    {
+      "name": "adaptive/eta/1/2/balanced_high",
+      "eta": "1/2",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/2/balanced_high",
+      "all35_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "STOP",
+      "adaptive_root_action": "STOP",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.875,
+        "adaptive": 0.875
+      }
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_low",
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "primary/feedback/balanced_low",
+      "all35_value_interval": [
+        [
+          "12506997574100615044729",
+          "37778931862957161709568"
+        ],
+        [
+          "200111961185609840715665",
+          "604462909807314587353088"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "200108509879705460301399",
+          "604462909807314587353088"
+        ],
+        [
+          "25013563734963182537675",
+          "75557863725914323419136"
+        ]
+      ],
+      "comparison": {
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "431413238047551783",
+          "75557863725914323419136"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [
+        {
+          "state_key": "936,360,288,288|4|1|4",
+          "world_count": 1,
+          "world_probability": [
+            "1",
+            "16"
+          ],
+          "all35_chosen": "0,1,3,0",
+          "adaptive_vertex_chosen": "0,0,4,0",
+          "all35_comparison_rhs": [
+            "249907",
+            "524288"
+          ],
+          "adaptive_comparison_rhs": [
+            "2248879",
+            "4718592"
+          ],
+          "exact_rhs_gap": [
+            "71",
+            "1179648"
+          ],
+          "strict": true
+        },
+        {
+          "state_key": "936,360,288,360|4|1|4",
+          "world_count": 1,
+          "world_probability": [
+            "1",
+            "16"
+          ],
+          "all35_chosen": "0,1,3,0",
+          "adaptive_vertex_chosen": "0,0,4,0",
+          "all35_comparison_rhs": [
+            "4639661",
+            "9437184"
+          ],
+          "adaptive_comparison_rhs": [
+            "4639093",
+            "9437184"
+          ],
+          "exact_rhs_gap": [
+            "71",
+            "1179648"
+          ],
+          "strict": true
+        }
+      ],
+      "display": {
+        "full": 0.3310574692654009,
+        "adaptive": 0.3310517595587367
+      }
+    },
+    {
+      "name": "adaptive/eta/3/4/skewed",
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "primary/feedback/skewed",
+      "all35_value_interval": [
+        [
+          "160097040417276017391335",
+          "302231454903657293676544"
+        ],
+        [
+          "640388161669104069565341",
+          "1208925819614629174706176"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "160097040417276017391335",
+          "302231454903657293676544"
+        ],
+        [
+          "640388161669104069565341",
+          "1208925819614629174706176"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.5297166718411568,
+        "adaptive": 0.5297166718411568
+      }
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_high",
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "primary/feedback/balanced_high",
+      "all35_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "STOP",
+      "adaptive_root_action": "STOP",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.875,
+        "adaptive": 0.875
+      }
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_low",
+      "eta": "1/1",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/1/balanced_low",
+      "all35_value_interval": [
+        [
+          "100792434976531411386935",
+          "302231454903657293676544"
+        ],
+        [
+          "201584869953062822773871",
+          "604462909807314587353088"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "100792434976531411386935",
+          "302231454903657293676544"
+        ],
+        [
+          "201584869953062822773871",
+          "604462909807314587353088"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.33349419241839384,
+        "adaptive": 0.33349419241839384
+      }
+    },
+    {
+      "name": "adaptive/eta/1/1/skewed",
+      "eta": "1/1",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/1/skewed",
+      "all35_value_interval": [
+        [
+          "165944684935334465995951",
+          "302231454903657293676544"
+        ],
+        [
+          "663778739741337863983805",
+          "1208925819614629174706176"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "165944684935334465995951",
+          "302231454903657293676544"
+        ],
+        [
+          "663778739741337863983805",
+          "1208925819614629174706176"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.5490649045389165,
+        "adaptive": 0.5490649045389165
+      }
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_high",
+      "eta": "1/1",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "theta/1/1/balanced_high",
+      "all35_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "7",
+          "8"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "STOP",
+      "adaptive_root_action": "STOP",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.875,
+        "adaptive": 0.875
+      }
+    },
+    {
+      "name": "adaptive/correlation/common_bernoulli_half",
+      "eta": "3/4",
+      "law": "common_bernoulli_half",
+      "original_scenario": "correlation/common_bernoulli_half/feedback",
+      "all35_value_interval": [
+        [
+          "397529510754035676546333",
+          "1208925819614629174706176"
+        ],
+        [
+          "198764755377017838273167",
+          "604462909807314587353088"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "397529510754035676546333",
+          "1208925819614629174706176"
+        ],
+        [
+          "198764755377017838273167",
+          "604462909807314587353088"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.32882870421342864,
+        "adaptive": 0.32882870421342864
+      }
+    },
+    {
+      "name": "adaptive/correlation/balanced_two_of_four",
+      "eta": "3/4",
+      "law": "balanced_two_of_four",
+      "original_scenario": "correlation/balanced_two_of_four/feedback",
+      "all35_value_interval": [
+        [
+          "100285312154432462038795",
+          "302231454903657293676544"
+        ],
+        [
+          "401141248617729848155181",
+          "1208925819614629174706176"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "100278789829913242914877",
+          "302231454903657293676544"
+        ],
+        [
+          "401115159319652971659509",
+          "1208925819614629174706176"
+        ]
+      ],
+      "comparison": {
+        "order": 1,
+        "kind": "strict rational separation",
+        "gap": [
+          "26089298076876495671",
+          "1208925819614629174706176"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [
+        {
+          "state_key": "936,360,288,288|4|1|4",
+          "world_count": 1,
+          "world_probability": [
+            "1",
+            "6"
+          ],
+          "all35_chosen": "0,1,3,0",
+          "adaptive_vertex_chosen": "0,0,4,0",
+          "all35_comparison_rhs": [
+            "62519",
+            "131072"
+          ],
+          "adaptive_comparison_rhs": [
+            "1124941",
+            "2359296"
+          ],
+          "exact_rhs_gap": [
+            "401",
+            "2359296"
+          ],
+          "strict": true
+        }
+      ],
+      "display": {
+        "full": 0.33181626375190015,
+        "adaptive": 0.33179468319033584
+      }
+    },
+    {
+      "name": "adaptive/budget/4",
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "budget/4/feedback",
+      "all35_value_interval": [
+        [
+          "22710191404519056504211",
+          "75557863725914323419136"
+        ],
+        [
+          "363363062472304904067377",
+          "1208925819614629174706176"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "22710191404519056504211",
+          "75557863725914323419136"
+        ],
+        [
+          "363363062472304904067377",
+          "1208925819614629174706176"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "4,0,0,0",
+      "adaptive_root_action": "4,0,0,0",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.3005668805949852,
+        "adaptive": 0.3005668805949852
+      }
+    },
+    {
+      "name": "adaptive/budget/0",
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "original_scenario": "budget/0/feedback",
+      "all35_value_interval": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "adaptive_value_interval": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "comparison": {
+        "order": 0,
+        "kind": "exact expression identity",
+        "gap": [
+          "0",
+          "1"
+        ]
+      },
+      "full_root_action": "STOP",
+      "adaptive_root_action": "STOP",
+      "strict_same_root_branches": [],
+      "display": {
+        "full": 0.25,
+        "adaptive": 0.25
+      }
+    }
+  ],
+  "execution": {
+    "frozen_before_new_run": true,
+    "engine_runs": 1,
+    "engine_failure": null,
+    "checker_runs": 1,
+    "checker_failure": null,
+    "checker_passed": true,
+    "checker_checks": 14273,
+    "finite_scenarios": 13,
+    "distinct_last_states": 504,
+    "last_action_scores": 1760,
+    "root_action_scores": 48,
+    "physical_worlds": 27424,
+    "all_root_certificates_bits": [
+      80,
+      0
+    ],
+    "native_runs": 0,
+    "model_runs": 0,
+    "H_calls": 0,
+    "refs_changed": 0,
+    "coverage_credit": 0
+  },
+  "limits": [
+    "Adaptive vertices may change mode at every exact public state, root and stage.",
+    "The same A_eta continues to cross-couple outputs even under a vertex allocation.",
+    "No learned encoder, neural shared policy, actual modality quality or full theta-ball conclusion.",
+    "Same author wrote the engine and alternate-formula verifier; separate-person review remains distinct."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.bound-first-source-rejection.v1",
+  "protocol": {
+    "bytes": 5483,
+    "sha256": "d30f41acb9741ec88ccec3512d3490e88330b6d96076b238ddebdaff045abd24",
+    "git_blob": "e7f4e56291c32ce5276380b1837d18b8fa0bc5e9",
+    "normal_fullfetch": true
+  },
+  "checker": {
+    "bytes": 15371,
+    "sha256": "a5f84d3decda28f4d78980bc068ab9fa68c56afccf280e8ecae2bc7ddfa45ae7",
+    "git_blob": "27ff47c8af43175f76e9f97194cf5633c234a119",
+    "normal_fullfetch": true
+  },
+  "decoder": {
+    "bytes": 8544,
+    "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+    "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69",
+    "normal_fullfetch": true
+  },
+  "inputs": {
+    "origin": {
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+    },
+    "bank": {
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+    }
+  },
+  "actual_javascript_failure": {
+    "name": "Error",
+    "message": "simplified theorem requires exact origin image bias zero",
+    "stack": "Error: simplified theorem requires exact origin image bias zero\n    at checkJ1ImageHeadBall (eval at <anonymous> (exec_main.mjs:1:47), <anonymous>:45:84)\n    at exec_main.mjs:2:15"
+  },
+  "no_bound_result_produced": true,
+  "native_model_H_runs": 0,
+  "meaning": "The declared simplified zero-origin-image-bias premise failed on actual immutable checkpoint words. The proof stopped before target quality bounds. A nonzero affine-bias revision requires a separate protocol/source; this record is retained."
+}

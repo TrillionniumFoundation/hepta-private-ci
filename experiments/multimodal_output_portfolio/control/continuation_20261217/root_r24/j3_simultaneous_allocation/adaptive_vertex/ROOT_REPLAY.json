@@ -1,0 +1,293 @@
+{
+  "schema": "hepta.j3.adaptive-vertex-extension.certificate-check.v1",
+  "passed": true,
+  "checks": 14273,
+  "input_pins": {
+    "extension": {
+      "bytes": 5188,
+      "sha256": "5a6335218d1c1c9739be201d855dd4a783e9a3addba8575d9742f0898c684e41",
+      "git_blob": "05795519c3895d17dd723b910126774c08bf0aa4"
+    },
+    "base_protocol": {
+      "bytes": 7117,
+      "sha256": "a82c8bcb8b7044ad4511b8f0b43797e4d98b26424f620d3804a3ff8003013502",
+      "git_blob": "f1cbde9e77db64345419abb6092453781ad4a38d"
+    },
+    "base_result": {
+      "bytes": 2386277,
+      "sha256": "246164498376e45411fea3cf0a737c7a8175eeee826ce34757d9e2135783942c",
+      "git_blob": "4340c2315642a5358b03836acfe8335a8b65c735"
+    },
+    "result": {
+      "bytes": 369954,
+      "sha256": "445b064fac8f7effeaa2b70aa93b2e7ce6ebe9b745dbcad6d57dbe531db5a1c6",
+      "git_blob": "8f2c5dcfba1ec0eb1cd6e42c6c97d313fc4ceb7b"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "adaptive/eta/1/2/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/1/2/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/1/2/balanced_high",
+      "root_action": "STOP",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/3/4/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_high",
+      "root_action": "STOP",
+      "last_states": 64,
+      "reference_actions": 256,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_low",
+      "root_action": "4,0,0,0",
+      "last_states": 8,
+      "reference_actions": 32,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/1/1/skewed",
+      "root_action": "4,0,0,0",
+      "last_states": 8,
+      "reference_actions": 32,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_high",
+      "root_action": "STOP",
+      "last_states": 8,
+      "reference_actions": 32,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/correlation/common_bernoulli_half",
+      "root_action": "4,0,0,0",
+      "last_states": 8,
+      "reference_actions": 32,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/correlation/balanced_two_of_four",
+      "root_action": "4,0,0,0",
+      "last_states": 24,
+      "reference_actions": 96,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/budget/4",
+      "root_action": "4,0,0,0",
+      "last_states": 64,
+      "reference_actions": 0,
+      "root_comparisons": 5
+    },
+    {
+      "name": "adaptive/budget/0",
+      "root_action": "STOP",
+      "last_states": 0,
+      "reference_actions": 0,
+      "root_comparisons": 0
+    }
+  ],
+  "case_relations": [
+    {
+      "name": "adaptive/eta/1/2/balanced_low",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/eta/1/2/skewed",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/eta/1/2/balanced_high",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "STOP",
+      "restricted_root": "STOP",
+      "strict_shared_root_child_states": null
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_low",
+      "order": 1,
+      "gap_lower": [
+        "431413238047551783",
+        "75557863725914323419136"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 2
+    },
+    {
+      "name": "adaptive/eta/3/4/skewed",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/eta/3/4/balanced_high",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "STOP",
+      "restricted_root": "STOP",
+      "strict_shared_root_child_states": null
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_low",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/eta/1/1/skewed",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/eta/1/1/balanced_high",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "STOP",
+      "restricted_root": "STOP",
+      "strict_shared_root_child_states": null
+    },
+    {
+      "name": "adaptive/correlation/common_bernoulli_half",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/correlation/balanced_two_of_four",
+      "order": 1,
+      "gap_lower": [
+        "26089298076876495671",
+        "1208925819614629174706176"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 1
+    },
+    {
+      "name": "adaptive/budget/4",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "4,0,0,0",
+      "restricted_root": "4,0,0,0",
+      "strict_shared_root_child_states": 0
+    },
+    {
+      "name": "adaptive/budget/0",
+      "order": 0,
+      "gap_lower": [
+        "0",
+        "1"
+      ],
+      "full_root": "STOP",
+      "restricted_root": "STOP",
+      "strict_shared_root_child_states": null
+    }
+  ],
+  "primary_all35_vs_adaptive": {
+    "order": 1,
+    "kind": "strict rational separation",
+    "gap": [
+      "6902611808760828527",
+      "3626777458843887524118528"
+    ]
+  },
+  "selected_shared_eta": "adaptive/eta/1/1",
+  "all35_vs_selected_adaptive": {
+    "order": 0,
+    "kind": "exact expression identity",
+    "gap": [
+      "0",
+      "1"
+    ]
+  },
+  "reference": {
+    "last_states": 504,
+    "last_action_scores": 1760,
+    "root_action_scores": 48,
+    "physical_outcomes_accounted": 27424,
+    "last_stage_method": "Independent full-covariance analytic mean/variance formula for the four allowed allocations.",
+    "recursive_method": "Independent rational transitions, all chance-world alias masses, cubic root isolation and canonical polynomial comparison.",
+    "global_method": "Same root weights and shared eta; restricted policy may switch vertices at every public state."
+  },
+  "authorship": "Engine and alternate-formula checker have the same author; independent implementation is not a second-person peer review.",
+  "scope": "This frozen finite scalar proxy only; no neural, media, native, H, ref or real quality-gate result."
+}

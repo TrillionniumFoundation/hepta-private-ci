@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.j3.simultaneous-allocation.finite-protocol.v1",
+  "name": "J3 finite simultaneous allocation; independent research family",
+  "scope": "Pure JavaScript exact finite control prototype, not media generation or an LLM experiment.",
+  "source_context": {
+    "j2_core": "2be8759629d71968068dab975ae034ed01e9678c",
+    "merton_review": "e6279515b5a26bb69d98379597304448cebc2b96",
+    "merton_exact_source": "2ac21fc48a6904a89cd21a35433b685b5706c4c8",
+    "j1_registration_unchanged": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+  },
+  "control": {
+    "productive_counts": "all four-dimensional nonnegative integer vectors k with sum 4",
+    "allocation": "w_m=k_m/4, all four entries used in the same joint transition",
+    "number_of_allocations": 35,
+    "alternative": "STOP",
+    "per_stage_work": 4,
+    "per_modal_cost_numerators": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "cost_denominator": 1024,
+    "resource_units": "abstract exact work quanta; not measured CPU/GPU time"
+  },
+  "shared_generator": {
+    "eta_catalog": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "4"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "primary_eta": [
+      "3",
+      "4"
+    ],
+    "matrix": "A_ii=eta; A_ij=(1-eta)/3 for i!=j",
+    "gain": "g=A*w",
+    "joint_forward": "x'_m=x_m+(1-x_m)*g_m*Z_m",
+    "identity_theta_rule": "one eta is fixed for every modality, root, state, branch and stage of an evaluation; no statewise theta choice"
+  },
+  "state": {
+    "public_fields": [
+      "x[4]",
+      "remaining_budget",
+      "remaining_stages",
+      "accumulated_cost"
+    ],
+    "transition": "b'=b-4; t'=t-1; c'=c+sum_m((m+1)*k_m)/1024; commit all four x' together",
+    "observation": "all four committed coordinates and the exact budget/stage/cost receipt; never Z separately",
+    "initial_encoding": "identity map from four supplied normalized scalar input coordinates; not a learned or proven-general encoder",
+    "sufficiency": "by construction only: the frozen next-step law depends on this full exact state and fresh iid stage innovation"
+  },
+  "innovation_laws": {
+    "primary": "independent_bernoulli_half",
+    "laws": [
+      {
+        "name": "independent_bernoulli_half",
+        "worlds": 16,
+        "rule": "all 16 four-bit worlds equiprobable"
+      },
+      {
+        "name": "common_bernoulli_half",
+        "worlds": 2,
+        "rule": "0000 and 1111, each 1/2"
+      },
+      {
+        "name": "balanced_two_of_four",
+        "worlds": 6,
+        "rule": "all six four-bit worlds with exactly two ones, each 1/6"
+      }
+    ],
+    "temporal": "independent fresh draws across productive stages; no hidden persistent regime"
+  },
+  "objective": {
+    "terminal": "Phi(x,c)=sum(x_m)/4-c",
+    "units": "one explicitly defined normalized scalar utility unit per modality; fixed equal terminal weights are not allocation controls",
+    "kappa": [
+      "1",
+      "4"
+    ],
+    "h": "h(u)=9*u/8+u^3/64",
+    "bellman": "V(s)=Phi(s) if budget<4 or stages=0; otherwise max(Phi(s), max_k h^-1(E[V(s')]-Var[V(s')]/4))",
+    "stop": "STOP is immediate terminal Phi, with no new stochastic continuation transform; this is an explicit J3 convention, not a change to J1/J2",
+    "global": "equal-weight mean of three distinguished root Bellman values; root labels are observed",
+    "root_contexts": [
+      {
+        "name": "balanced_low",
+        "x": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "budget": 8,
+        "stages": 2,
+        "cost": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "skewed",
+        "x": [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "5",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        "budget": 8,
+        "stages": 2,
+        "cost": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "balanced_high",
+        "x": [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        "budget": 8,
+        "stages": 2,
+        "cost": [
+          "0",
+          "1"
+        ]
+      }
+    ]
+  },
+  "comparisons": {
+    "primary_fixed_generator": "eta=3/4, primary independent law, all three roots",
+    "strategies": [
+      "all35 allocations with state feedback and STOP",
+      "fixed uniform k=(1,1,1,1) with state-dependent STOP",
+      "fixed all-work-to-modality-0 with state-dependent STOP",
+      "fixed all-work-to-modality-1 with state-dependent STOP",
+      "fixed all-work-to-modality-2 with state-dependent STOP",
+      "fixed all-work-to-modality-3 with state-dependent STOP"
+    ],
+    "single_modality_selection": "report all four global scores and choose one best global fixed mode; do not silently choose a different fixed mode per root",
+    "shared_finite_training": "for each of the three eta values, solve all35+STOP at all three primary-law roots; choose one eta by the same global objective and freeze it for inference. This is finite exhaustive model/parameter selection, not neural gradient training.",
+    "correlation": "same six strategies for balanced_low under the two alternative joint laws, plus exact one-step full covariance and CE checks for all three laws",
+    "budget": "balanced_low with budget4 and budget0, stages2; full feedback and uniform baselines",
+    "lottery_contrast": "one-step simultaneous uniform versus a separate uniform lottery over the four vertex allocations, same initial state, frozen eta3/4 and actual joint law/cost contract"
+  },
+  "certificate": {
+    "arithmetic": "BigInt reduced rationals for all transition, cost, probability, one-stage CE and constraint calculations",
+    "nonrational_values": "h inverse represented as an exact monotone algebraic root with certified rational brackets, not rounded as a rational",
+    "precision_bits": [
+      80,
+      128,
+      192,
+      256
+    ],
+    "action_order": "STOP first, then lexicographic k",
+    "ties": "exact rational or canonical CE polynomial identity only; overlapping unresolved intervals must stop without an optimality claim",
+    "root_certification": "selected lower bound strictly exceeds each nonidentical candidate upper bound in the monotone CE coordinate; exact symbolic ties admitted",
+    "enumeration": "all35 legal allocations, every original chance world including aliases, all reachable last-stage actions; finite tabular optimum only"
+  },
+  "untouched": [
+    "J1 registration and fees",
+    "J2 four route registrations and scores",
+    "existing actual results",
+    "fixed22e9 semantic coverage"
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "refs_changed": 0
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.j3.adaptive-vertex-extension.protocol.v1",
+  "name": "J3 strong baseline: state-dependent choice among four vertex allocations",
+  "status": "Frozen before extension calculation; original J3 already observed and unchanged",
+  "base": {
+    "protocol": "f1cbde9e77db64345419abb6092453781ad4a38d",
+    "engine": "eefb115b1d8a0ddd351256c613279c5dbee3620f",
+    "result": "4340c2315642a5358b03836acfe8335a8b65c735",
+    "independent_formula_checker": "01133a6e0d454f97195e2514ead21bb83702653d",
+    "independent_formula_result": "429b3fa99994538c56ddfe7457c6f54125a2d0d1",
+    "delivery": "ac3a7b7f8da61912f6b89c916fc038a698672a43"
+  },
+  "question": "Compare all35 simultaneous allocations with the optimal feedback policy restricted to four resource-allocation vertices; separate gains from richer allocations from gains merely due to adaptive mode selection.",
+  "new_policy": {
+    "name": "adaptive_vertex",
+    "productive_actions": [
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "stop": true,
+    "feedback": "At every public state, choose any of the four vertices or STOP; not a single mode fixed across roots, stages or observations.",
+    "public_state": "Exactly the original four x coordinates, budget, stage count and accumulated fee; no direct access to hidden innovation.",
+    "scope": "A vertex assigns all work to one allocation channel. The same frozen A_eta still mixes it into four coordinate gains, so this is not a new one-output-only generator."
+  },
+  "unchanged": [
+    "All original J3 joint transitions, state/terminal units and Markov innovation laws",
+    "All original fees and budget/stage updates",
+    "Original h, kappa, immediate STOP and terminal handling",
+    "Same global equal-weight mean of the same three roots",
+    "Same globally shared eta per evaluation",
+    "Exact original tie representative and precision schedule",
+    "All original J1/J2/J3 source, registrations, results and audit coverage"
+  ],
+  "scenario_catalog": {
+    "primary": {
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "roots": [
+        "balanced_low",
+        "skewed",
+        "balanced_high"
+      ],
+      "budget": 8,
+      "stages": 2
+    },
+    "shared_eta_catalog": {
+      "etas": [
+        "1/2",
+        "3/4",
+        "1/1"
+      ],
+      "law": "independent_bernoulli_half",
+      "roots": [
+        "balanced_low",
+        "skewed",
+        "balanced_high"
+      ],
+      "budget": 8,
+      "stages": 2
+    },
+    "alternative_laws": {
+      "eta": "3/4",
+      "laws": [
+        "common_bernoulli_half",
+        "balanced_two_of_four"
+      ],
+      "root": "balanced_low",
+      "budget": 8,
+      "stages": 2
+    },
+    "budget_cases": {
+      "eta": "3/4",
+      "law": "independent_bernoulli_half",
+      "root": "balanced_low",
+      "budgets": [
+        4,
+        0
+      ],
+      "stages": 2
+    },
+    "distinct_cases": 13
+  },
+  "comparisons": {
+    "primary": "Exact global all35 feedback vs adaptive vertices; adaptive vertices vs each original fixed single and original uniform reported without requiring an ordering versus uniform.",
+    "rootwise": "All 13 cases paired to the original all35 feedback case by exact root/eta/law; certify all35 weak domination, preserve ties and report either sign only when certified.",
+    "shared_eta": "Evaluate the same 3 shared eta values and select one by the unchanged global objective for adaptive vertices; compare with original all35 finite shared-eta optimum without a priori strictness.",
+    "interpretation": "At fixed eta and law, any certified strict all35-versus-adaptive gap is an allocation-set benefit beyond state feedback. Equality or a non-strict bound is retained; no assumed positive result."
+  },
+  "certificate": {
+    "arithmetic": "Original exact state-grid and BigInt rational arithmetic; cubic h inverse retained as algebraic expressions with rigorous intervals.",
+    "precision_bits": [
+      80,
+      128,
+      192,
+      256
+    ],
+    "equality": "Exact canonical polynomial/expression identity only; unresolved nonidentical overlapping intervals fail without an optimality claim.",
+    "engine_method": "Reuse the original complete transition and Bellman implementation with only the adaptive-vertex action-set extension and new fixed scenario/report tail.",
+    "independent_method": "Use the original alternate covariance formula, independently reconstructed transitions/masses and algebraic witnesses, adapted to exactly four allowed vertices and this frozen 13-case catalog.",
+    "original_results": "Pin and reuse original result without modification; do not silently recompute or replace historical scores."
+  },
+  "execution": {
+    "pure_javascript": true,
+    "native_calls": 0,
+    "model_calls": 0,
+    "H_calls": 0,
+    "refs_changed": 0
+  },
+  "limits": "Finite exact toy control only; not a learned neural policy, neural parameter-ball proof, actual modality quality gate or foundation model experiment."
+}

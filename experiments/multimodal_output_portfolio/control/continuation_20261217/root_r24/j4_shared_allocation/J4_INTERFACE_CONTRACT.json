@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.j4.shared-latent-allocation.interface-contract.v1",
+  "status": "SOURCE_INTERFACE_AND_CALL_MAPPING; no native registration or scientific result",
+  "source": {
+    "bytes": 10682,
+    "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96",
+    "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c"
+  },
+  "unchanged_sources": {
+    "model": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "joint": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "ndu": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "codec": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+  },
+  "input_checkpoint": {
+    "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+    "bytes": 3308492,
+    "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+  },
+  "parameter_map": [
+    {
+      "name": "input_adapter",
+      "words": 12304,
+      "shapes": [
+        "adapter_w:4x4x768",
+        "adapter_b:4x4"
+      ]
+    },
+    {
+      "name": "shared_flow",
+      "words": 1968,
+      "shapes": [
+        "flow1_w:32x44",
+        "flow1_b:32",
+        "flow2_w:16x32",
+        "flow2_b:16"
+      ]
+    },
+    {
+      "name": "shared_policy",
+      "words": 115,
+      "shapes": [
+        "policy_w:5x22",
+        "policy_b:5"
+      ]
+    },
+    {
+      "name": "four_heads",
+      "words": 812736,
+      "shapes": [
+        "(16448+3072+16000+12288)x(16+1)"
+      ]
+    }
+  ],
+  "total_parameter_words": 827123,
+  "new_parameter_words": 0,
+  "same_global_parameter_domain": "Original full F32 checkpoint, original 1/64 squared ball relative to unchanged THETA0, original [-4,4] parameter box; caller must perform original exact whole-checkpoint gate.",
+  "control": {
+    "catalog": "All nonnegative integer k[4], sum k=65536; w=k/65536. The old 35 quarter-grid points are an exact diagnostic subset, not an exhaustive enumeration of this finer domain.",
+    "input_word_offsets": [
+      {
+        "field": "h",
+        "begin": 0,
+        "end_exclusive": 16
+      },
+      {
+        "field": "w plus STOP=0",
+        "begin": 16,
+        "end_exclusive": 21
+      },
+      {
+        "field": "actual public feedback",
+        "begin": 21,
+        "end_exclusive": 37
+      },
+      {
+        "field": "one-hot remaining-1",
+        "begin": 37,
+        "end_exclusive": 40
+      },
+      {
+        "field": "mask",
+        "begin": 40,
+        "end_exclusive": 44
+      }
+    ],
+    "pre": "d=tanh(W2*tanh(W1*[h,w,0,feedback,time,mask]+b1)+b2); hpre=tanh(h+(1/8)*(1/4+3*w_block/4)*d)",
+    "post": "same shared flow and allocation, real four-payload decoded feedback; hnext=tanh(hpre+dpost/8)",
+    "gain_sum_over_four_blocks": [
+      "7",
+      "4"
+    ],
+    "gain_sum_over_sixteen_coordinates": [
+      "7",
+      "1"
+    ],
+    "vertex_compatibility": "At k=65536e_m the implementation directly calls the frozen joint.control before and after emission. Original latent, tensor operations, heads, codec, feedback and vertex public-key action component are preserved.",
+    "meaning": "Simultaneous allocation of latent control coefficients; all four entries jointly enter one nonlinear forward and all four heads emit actual outputs. Not a CPU/token work-share scheduler and not a convex combination of separately generated outputs.",
+    "innovation": "The original common sigma in {-1,+1}, probability 1/2, is supplied only to the four actual heads; all heads use the same sigma. Independent fresh tau at the next stage. No J3 four-bit innovation law is imported.",
+    "state_sufficiency": "Full actual public transcript is retained; no empirical or theoretical Markov sufficiency of a learned encoder is claimed.",
+    "quantization": "Each allocation coordinate differs from the exact represented conditional actor probability by less than 1/65536. This bounds allocation rounding, not downstream value error or native gradient correctness."
+  },
+  "families": {
+    "adaptive_vertex": "At each full public history take argmax of the first four represented F32 actor probabilities, tie by smallest modality; k=65536e_argmax. It may switch modes after every actual observation.",
+    "stopping": "For each original law retain its STOP mass q4, collapse the other four masses to CONTINUE, and use the chosen deterministic k for the productive transition.",
+    "same_theta": "Both arms use the exact same complete checkpoint in a fixed-theta comparison. Independent subsequent training must grant identical generator and policy parameter freedom and identical actual evaluation/proposal/gradient caps.",
+    "qualification": "Adaptive neural vertex is state-dependent, not a globally fixed mode, but not the tabular optimum over all public histories or the best jointly trained checkpoint.",
+    "family_inclusion": "The allocation API contains all four vertices. The two constrained shared neural selector images are not proved nested within the original ball. No automatic optimized-value ordering is claimed.",
+    "simultaneous_dyadic16": "At each full public history normalize the first four represented F32 probabilities, then exact 65536-unit Hamilton rounding with smallest-index ties. All allocation coefficients and pre gains are exactly representable F32 dyadics."
+  },
+  "physical_tree": {
+    "depth": 2,
+    "actor_nodes": 3,
+    "physical_child_branches": 2,
+    "leaves": 7,
+    "payloads": 28,
+    "private_labels_not_in_public_key": true,
+    "alias_merging": "Equal full actual public histories share one deterministic actor; all physical sigma/tau branches remain in the probability law."
+  },
+  "three_laws": {
+    "continuous_STOP": "(1+11*p4)/16",
+    "fine64_STOP": "(2^60+11*Hamilton_2^60(p)[4])/2^64",
+    "legacy_STOP": "(1+Hamilton_11(p)[4])/16",
+    "remaining_mass": "1-STOP; divide by two for each actual common innovation",
+    "pure_STOP_admissible": false,
+    "coverage_STOP_bounds": [
+      [
+        "1",
+        "16"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "preservation": "Original formula arithmetic is retained, but this collapse and the seven-leaf tree define a separate physical process. It is not the J1/J2 73-leaf law and it does not use the J3 immediate-STOP convention."
+  },
+  "per_context_calls": {
+    "initial": 1,
+    "policy": 3,
+    "pre_flow": 3,
+    "post_flow": 6,
+    "head": 24,
+    "emit": 24,
+    "decode": 28,
+    "feedback": 28,
+    "model_methods": 37
+  },
+  "train8_per_arm_calls": {
+    "initial": 8,
+    "policy": 24,
+    "pre_flow": 24,
+    "post_flow": 48,
+    "head": 192,
+    "emit": 192,
+    "decode": 224,
+    "feedback": 224,
+    "model_methods": 296
+  },
+  "both_arms_train8_calls": {
+    "initial": 16,
+    "policy": 48,
+    "pre_flow": 48,
+    "post_flow": 96,
+    "head": 384,
+    "emit": 384,
+    "decode": 448,
+    "feedback": 448,
+    "model_methods": 592
+  },
+  "separate_four_vertex_diagnostic": {
+    "per_actor_node_pre_flow": 4,
+    "three_nodes_per_context_pre_flow": 12,
+    "train8_per_arm_pre_flow": 96,
+    "both_arms_train8_pre_flow": 192,
+    "not_in_production_ledger": true,
+    "no_padding_claim": "These calls inspect original four-vertex distinctness; they must be recorded separately and cannot be called productive inference work."
+  },
+  "runtime_scope": {
+    "cached_encoder_forward_calls": 0,
+    "new_encoder_training": false,
+    "source_native_calls": 0,
+    "source_python_calls": 0,
+    "new_H_requests": 0,
+    "dispatch_ready": false,
+    "requested_caps_if_registered": "Same original 45/46 CPU, 60 wall, 1 GiB AS, 4 MiB per file, 64 FD, affinity 1, nice 15; ROG aggregate 512 MiB remains an additional constraint. Source call counts do not establish actual time or memory."
+  },
+  "evaluator_connection": {
+    "targets_enter_forward": false,
+    "provided_here": "Full actual payload bytes, all public latent/feedback words, all exact three-law masses and complete branch keys.",
+    "future_actual_required": "Independent actual codec quality for every payload; complete 32 raw-floor inequalities per law (96 total); real [0,1] net/Q32 domain at all seven leaves; original nested h/variance root assessment through complete public-history grouping; exact all-word ball; original vertex distinctness and cold/full-media gates.",
+    "ready_primitive": "The frozen ndu.recursive groups arbitrary branch leaf lists and can consume the new complete seven-leaf cohort. Frozen joint.assessment and law_rows have hardcoded 73/9 dimensions and must not be passed this tree unchanged.",
+    "fees": "A future separate protocol may explicitly retain 10/64,25/64,39/64 and lambda={1,1/2,1/4} for the same real four-head productive operation. They remain structural utility prices, not CPU-calibrated prices; no scores are computed here."
+  },
+  "J3_countercontrol": {
+    "original_protocol": "f1cbde9e77db64345419abb6092453781ad4a38d",
+    "strong_protocol": "05795519c3895d17dd723b910126774c08bf0aa4",
+    "strong_report": "eb74da9765b7d520d9241012c2b63c97df06e040",
+    "fixed_eta_3_4_gap_display": 0.0000019032355547288482,
+    "jointly_selected_eta": "1/1",
+    "trained_finite_families_equal": "Exact same canonical algebraic expression, display 0.5858530323191035. No guaranteed allocation gain or neural transfer claimed."
+  },
+  "unchanged": [
+    "All J1 24-slot sources/registration/acceptance and actual results",
+    "All J2 routes/sources/registration/actual results and separate cold task",
+    "Original N12 UNKNOWN identity and constraints",
+    "J3 original/strong finite experiments"
+  ],
+  "unclosed": [
+    "Actual native execution and runtime admission",
+    "New finite-protocol full seven-leaf exact evaluator adapter",
+    "Joint training of the two neural arms under matched actual budgets",
+    "Any full shared-theta optimum, heldout generalization, numeric-head feasibility or physical compute scheduler"
+  ],
+  "controller_diagnostic": {
+    "coarse_grid_not_primary": "At actual theta7, a real-chart all-h proof forces Hamilton4 to uniform. The complete 72 existing J2 identity actor records independently yield uniform; these are reused observations, not new model calls.",
+    "fine_grid_choice": "Dyadic16 was fixed before any J4 execution to avoid the proven coarse four-unit quantization collapse. This is a separate new interface contract and never rewrites J3's grid.",
+    "learning_boundary": "All discrete Hamilton choices are locally constant away from boundaries. A differentiable continuous allocation may guide a future proposal, but it is not the derivative of the quantized actual codec process and needs actual acceptance gates."
+  }
+}

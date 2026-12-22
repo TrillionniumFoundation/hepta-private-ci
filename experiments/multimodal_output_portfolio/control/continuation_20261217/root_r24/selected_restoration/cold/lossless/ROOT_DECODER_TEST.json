@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.j2.cold-lossless-decoder-source-test.v1",
+  "passed": true,
+  "checks": 19,
+  "deflate_source_exactly_unchanged": true,
+  "wrapper_deltas": 3,
+  "dynamic_fixture": {
+    "source_actual_gzip": "5d290d246a577dc6b0f641e13b23afc344be54da",
+    "payload_sha256": "2ebb917cb648b8691b1b8c2fdd8e4817f5639a50ca6cec0657446bd902009db7",
+    "payload_bytes": 114410,
+    "synthetic_wrapper": true,
+    "new_native_execution": false
+  },
+  "synthetic_complete_frame": {
+    "files": 9,
+    "zero_byte_file": true,
+    "binary_sizes": [
+      65000,
+      64000
+    ],
+    "chunks": 3,
+    "receiver_checks": 79,
+    "not_actual_cold": true,
+    "scientific_qualification_computed": false
+  },
+  "negative_cases": [
+    {
+      "name": "missing_chunk",
+      "error": "Error: complete finite chunk list"
+    },
+    {
+      "name": "reordered_chunks",
+      "error": "Error: whole original bytes equal declared pin"
+    },
+    {
+      "name": "changed_chunk",
+      "error": "Error: whole original bytes equal declared pin"
+    },
+    {
+      "name": "inner_file_wrong_bytes_even_with_new_frame_checksum",
+      "error": "Error: whole original bytes equal declared pin"
+    },
+    {
+      "name": "trailing_frame_bytes",
+      "error": "Error: all original bytes consumed, no trailing or missing files"
+    },
+    {
+      "name": "wrong_zlib9_header",
+      "error": "Error: fixed zlib9 header with no preset dictionary"
+    },
+    {
+      "name": "wrong_Adler32",
+      "error": "Error: whole decoded zlib Adler32"
+    },
+    {
+      "name": "truncated_zlib_stream",
+      "error": "Error: bounded deflate input"
+    },
+    {
+      "name": "trailing_zlib_stream",
+      "error": "Error: complete one-stream deflate with no unused trailing bytes"
+    }
+  ],
+  "native_calls": 0,
+  "H_calls": 0,
+  "model_calls": 0,
+  "actual_cold_reception_pending": true
+}

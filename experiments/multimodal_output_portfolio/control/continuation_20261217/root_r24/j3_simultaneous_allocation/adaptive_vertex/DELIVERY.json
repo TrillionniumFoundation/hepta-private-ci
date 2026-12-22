@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.j3.adaptive-vertex-extension.delivery.v1",
+  "status": "COMPLETED_PURE_JS_FINITE_STRONG_BASELINE; independent-person review separate",
+  "files": {
+    "protocol": {
+      "bytes": 5188,
+      "sha256": "5a6335218d1c1c9739be201d855dd4a783e9a3addba8575d9742f0898c684e41",
+      "git_blob": "05795519c3895d17dd723b910126774c08bf0aa4",
+      "normal_fullfetch": true
+    },
+    "engine": {
+      "bytes": 21778,
+      "sha256": "df14e25268a870ff5092a1b499d86c4eb122f6bd3ba6b45529c60a411cab5a11",
+      "git_blob": "968ea74e7d1da022c9d371e905a35008da0983d9",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 369954,
+      "sha256": "445b064fac8f7effeaa2b70aa93b2e7ce6ebe9b745dbcad6d57dbe531db5a1c6",
+      "git_blob": "8f2c5dcfba1ec0eb1cd6e42c6c97d313fc4ceb7b",
+      "normal_fullfetch": true
+    },
+    "alternate_formula_checker": {
+      "bytes": 20594,
+      "sha256": "6df9d1a0b875cfdcc00b4d312ab5f8ffa3a26cfaf759ffb6cc998d52aa758f50",
+      "git_blob": "0f8cc54c011b9b3f989b957e929866440240bd51",
+      "normal_fullfetch": true
+    },
+    "check_result": {
+      "bytes": 7572,
+      "sha256": "5d2af5037f7dcc2e3e0250d410e457442e0a850258aa751ddede64a3fa0fbabe",
+      "git_blob": "00d98c3dc809de394a6963c664ffd54a293ce326",
+      "normal_fullfetch": true
+    },
+    "summary": {
+      "bytes": 18709,
+      "sha256": "e4ddaa494015d8340a67e51bad27de55ef14b834eace277dba9e2c06ecc40a5a",
+      "git_blob": "f4148d99b27a533e2e97765c5e34bcf4d4a5d6e5",
+      "normal_fullfetch": true
+    },
+    "report": {
+      "bytes": 8585,
+      "sha256": "7abd6c76ff4cdbe4c55ed95682041c2d2ab03388125b96799fcbd2b17d439c71",
+      "git_blob": "eb74da9765b7d520d9241012c2b63c97df06e040",
+      "normal_fullfetch": true
+    }
+  },
+  "unchanged_base_inputs": {
+    "protocol": "f1cbde9e77db64345419abb6092453781ad4a38d",
+    "engine": "eefb115b1d8a0ddd351256c613279c5dbee3620f",
+    "result": "4340c2315642a5358b03836acfe8335a8b65c735",
+    "alternate_formula_checker": "01133a6e0d454f97195e2514ead21bb83702653d",
+    "original_check_result": "429b3fa99994538c56ddfe7457c6f54125a2d0d1",
+    "original_delivery": "ac3a7b7f8da61912f6b89c916fc038a698672a43",
+    "integrity_helper": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "entry": {
+    "engine": "runJ3AdaptiveVertexExtension(extensionText, baseProtocolText, originalResultText, pinText)",
+    "result_serialization": "JSON.stringify(result) + one LF",
+    "checker": "verifyJ3AdaptiveVertexExtension(extensionText, baseProtocolText, originalResultText, extensionResultText, pinText)",
+    "checker_serialization": "JSON.stringify(result, null, 2) + one LF"
+  },
+  "execution": {
+    "protocol_engine_checker_frozen_before_new_results": true,
+    "engine_runs": 1,
+    "engine_failure": false,
+    "checker_runs": 1,
+    "checker_failure": false,
+    "checker_checks": 14273,
+    "cases": 13,
+    "last_states": 504,
+    "last_action_scores": 1760,
+    "root_action_scores": 48,
+    "physical_world_updates": 27424,
+    "H": 0,
+    "native": 0,
+    "model": 0,
+    "refs": 0,
+    "coverage_credit": 0
+  },
+  "findings": {
+    "same_fixed_eta_3_4_primary_all35_minus_adaptive_vertices": {
+      "strict": true,
+      "lower": [
+        "6902611808760828527",
+        "3626777458843887524118528"
+      ],
+      "upper": [
+        "6902611808760828533",
+        "3626777458843887524118528"
+      ],
+      "display": 0.0000019032355547288482
+    },
+    "primary_values_display": {
+      "all35": 0.5785913803688526,
+      "adaptive_vertices": 0.5785894771332979,
+      "best_fixed_single": 0.575637941539815
+    },
+    "shared_eta_selection": {
+      "both_eta": "1/1",
+      "comparison": "exact canonical algebraic expression identity",
+      "display": 0.5858530323191035
+    },
+    "interpretation": "The original fixed-single contrast mostly captured adaptive mode choice. A small strict allocation-set gain remains at eta=3/4, but disappears after the same registered finite shared-eta selection. No full neural or actual media claim."
+  },
+  "authorship": "Engine and alternate-formula verifier are same-author independent implementations; this delivery does not imply a separate-person source or native peer.",
+  "preservation": "All original J1/J2/J3 protocols/results and historical audit coverage remain unchanged."
+}

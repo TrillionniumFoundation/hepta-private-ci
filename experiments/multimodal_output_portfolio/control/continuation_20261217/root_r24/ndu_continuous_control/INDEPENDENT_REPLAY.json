@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.ndu.time-scale-independent-replay.v1",
+  "protocol": {
+    "bytes": 2397,
+    "sha256": "41fdd77a6ab509ed0e1ead7f8976362d5cf96de83d7b7cd0ef61d30f86629eda",
+    "git_blob": "97f70ab4c7b2bcd3251b05b951b55d7209b3bf34"
+  },
+  "engine": {
+    "bytes": 6631,
+    "sha256": "83e3f96af2618ebe92012a62b12f633296bd65984d6ef4dbe62a1238538cb99d",
+    "git_blob": "dff272bb11991cb4fb494de256078081b831eda3"
+  },
+  "original_result": {
+    "bytes": 41263,
+    "sha256": "68429178123ee00c0b51f7bceeb92eff9944bb3b126115238048b3dba2e9e0f2",
+    "git_blob": "b6824f604372530dbd4cfeabce4b389732829497"
+  },
+  "independently_reexecuted_result": {
+    "bytes": 41263,
+    "sha256": "68429178123ee00c0b51f7bceeb92eff9944bb3b126115238048b3dba2e9e0f2",
+    "git_blob": "b6824f604372530dbd4cfeabce4b389732829497"
+  },
+  "whole_result_byte_identical": true,
+  "checks": 45,
+  "grids": 11,
+  "closed_form": {
+    "positive_exp_interval": [
+      [
+        "55066884434615590276287172972882013816780698603295033631068314682885767",
+        "42886132718981177638905380257056353143821452973520757786148864000000000"
+      ],
+      [
+        "8671988027647697772299980286942432417880441196745505191254269264575533472969",
+        "6753751066717874835752458188261491549442146235723022456920509251584000000000"
+      ]
+    ],
+    "value_interval": [
+      [
+        "26017929320434769113772337653",
+        "39614081257132168796771975168"
+      ],
+      [
+        "52035858640869538227544675307",
+        "79228162514264337593543950336"
+      ]
+    ],
+    "display": 0.6567848728222232,
+    "local_h_residual_coefficient": [
+      "63705",
+      "8388608"
+    ]
+  },
+  "local_quadratic_controls": [
+    {
+      "name": "strict_interior",
+      "Q_diagonal": [
+        "1",
+        "1"
+      ],
+      "w": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "3",
+          "10"
+        ],
+        [
+          "1",
+          "5"
+        ],
+        [
+          "1",
+          "10"
+        ]
+      ],
+      "nu": [
+        "0",
+        "1"
+      ],
+      "slack": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "optimal_hamiltonian": [
+        "3",
+        "20"
+      ],
+      "comparisons": [
+        {
+          "name": "uniform",
+          "value": [
+            "1",
+            "8"
+          ],
+          "strict_gap": [
+            "1",
+            "40"
+          ]
+        },
+        {
+          "name": "vertex0",
+          "value": [
+            "-1",
+            "10"
+          ],
+          "strict_gap": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "name": "vertex1",
+          "value": [
+            "-1",
+            "5"
+          ],
+          "strict_gap": [
+            "7",
+            "20"
+          ]
+        },
+        {
+          "name": "vertex2",
+          "value": [
+            "-3",
+            "10"
+          ],
+          "strict_gap": [
+            "9",
+            "20"
+          ]
+        },
+        {
+          "name": "vertex3",
+          "value": [
+            "-2",
+            "5"
+          ],
+          "strict_gap": [
+            "11",
+            "20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "active_face",
+      "Q_diagonal": [
+        "1",
+        "1"
+      ],
+      "w": [
+        [
+          "13",
+          "30"
+        ],
+        [
+          "1",
+          "3"
+        ],
+        [
+          "7",
+          "30"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "nu": [
+        "-1",
+        "30"
+      ],
+      "slack": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "15"
+        ]
+      ],
+      "optimal_hamiltonian": [
+        "43",
+        "300"
+      ],
+      "comparisons": [
+        {
+          "name": "uniform",
+          "value": [
+            "3",
+            "40"
+          ],
+          "strict_gap": [
+            "41",
+            "600"
+          ]
+        },
+        {
+          "name": "vertex0",
+          "value": [
+            "-1",
+            "10"
+          ],
+          "strict_gap": [
+            "73",
+            "300"
+          ]
+        },
+        {
+          "name": "vertex1",
+          "value": [
+            "-1",
+            "5"
+          ],
+          "strict_gap": [
+            "103",
+            "300"
+          ]
+        },
+        {
+          "name": "vertex2",
+          "value": [
+            "-3",
+            "10"
+          ],
+          "strict_gap": [
+            "133",
+            "300"
+          ]
+        },
+        {
+          "name": "vertex3",
+          "value": [
+            "-3",
+            "5"
+          ],
+          "strict_gap": [
+            "223",
+            "300"
+          ]
+        }
+      ]
+    }
+  ],
+  "nonconcave_counterexample": {
+    "Q_diagonal": [
+      "-3",
+      "2"
+    ],
+    "uniform": [
+      "3",
+      "16"
+    ],
+    "vertex": [
+      "3",
+      "4"
+    ]
+  },
+  "scope": "Pure JavaScript exact rational experiment reexecution. No Python, H, native, model, encoder, gradient or media call."
+}

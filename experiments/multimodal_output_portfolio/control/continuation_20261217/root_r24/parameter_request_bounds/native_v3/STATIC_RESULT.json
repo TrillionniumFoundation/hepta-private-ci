@@ -1,0 +1,361 @@
+{
+  "schema": "hepta.parameter-bounds.address-space-native-delta-check.v1",
+  "checks": 529,
+  "previous_checks": 385,
+  "delta_checks": 144,
+  "check_names": [
+    "fixed prior 385 checker",
+    "fixed prior complete static result",
+    "all prior 385 checks exact",
+    "actual failed v2 carrier",
+    "actual failed v2 helper",
+    "actual failed v2 wrapper",
+    "actual failed v2 input",
+    "actual failed v2 request",
+    "finite seven/three/three edits",
+    "carrier unique forward 0",
+    "carrier unique forward 1",
+    "carrier unique forward 2",
+    "carrier unique forward 3",
+    "carrier unique forward 4",
+    "carrier unique forward 5",
+    "carrier unique forward 6",
+    "carrier exact full forward",
+    "carrier unique inverse 0",
+    "carrier unique inverse 1",
+    "carrier unique inverse 2",
+    "carrier unique inverse 3",
+    "carrier unique inverse 4",
+    "carrier unique inverse 5",
+    "carrier unique inverse 6",
+    "carrier exact full inverse",
+    "helper unique forward 0",
+    "helper unique forward 1",
+    "helper unique forward 2",
+    "helper exact full forward",
+    "helper unique inverse 0",
+    "helper unique inverse 1",
+    "helper unique inverse 2",
+    "helper exact full inverse",
+    "wrapper unique forward 0",
+    "wrapper unique forward 1",
+    "wrapper unique forward 2",
+    "wrapper exact full forward",
+    "wrapper unique inverse 0",
+    "wrapper unique inverse 1",
+    "wrapper unique inverse 2",
+    "wrapper exact full inverse",
+    "fresh v3 root",
+    "whole carrier/helper bindings",
+    "exact one whole helper body",
+    "whole wrapper binding",
+    "existing host contract binds new wrapper",
+    "raw INPUT inverse recovers all original bytes",
+    "only AS budget separated; every other limit unchanged",
+    "whole actual argv/stdin",
+    "unique new frozen key",
+    "all remaining raw H fields unchanged",
+    "H limits unchanged exactly",
+    "complete request/input remain below 1MiB",
+    "unchanged source_commit",
+    "unchanged source_tree",
+    "unchanged source_delivery",
+    "unchanged source_peer",
+    "unchanged scope",
+    "unchanged reference_accepted_profile",
+    "unchanged fixed_tools",
+    "unchanged compiler_tools",
+    "unchanged compiler_policy",
+    "unchanged compiler_allocator",
+    "unchanged allocator_parser",
+    "unchanged allocator_prior_qualification",
+    "unchanged baseline_sources",
+    "unchanged support",
+    "unchanged payloads",
+    "unchanged control_payloads",
+    "unchanged expected_sources",
+    "unchanged rust_suites",
+    "unchanged rust_tests",
+    "unchanged dependency_sources",
+    "unchanged dependency_workspace_manifest",
+    "unchanged dependency_lock_seed",
+    "unchanged dependency_allowed_packages",
+    "unchanged formatter_contract",
+    "unchanged whole function need",
+    "unchanged whole function pin",
+    "unchanged whole function expected",
+    "unchanged whole function canonical",
+    "unchanged whole function remaining",
+    "unchanged whole function file_pin",
+    "unchanged whole function read_regular",
+    "unchanged whole function verify",
+    "unchanged whole function write_new",
+    "unchanged whole function tool_state",
+    "unchanged whole function git",
+    "unchanged whole function changed_paths",
+    "unchanged whole function source_state",
+    "unchanged whole function apply",
+    "unchanged whole function compiler_environment",
+    "unchanged whole function parse_jemalloc_confirmation",
+    "unchanged whole function bind_qualified_allocator_parser",
+    "unchanged whole function record_compiler_configuration",
+    "unchanged whole function dependency_environment",
+    "unchanged whole function dependency_source_state",
+    "unchanged whole function verify_registry_archive",
+    "unchanged whole function compile_rust",
+    "unchanged whole function run_rust",
+    "AS literal only; inherited soft/hard clamp unchanged",
+    "capture only observes memory after exclusive reap; ownership unchanged",
+    "one command and one publication memory snapshot",
+    "real read-only resource observations",
+    "explicit cumulative KiB scope",
+    "observation adds no process, control mutation, or filesystem scan",
+    "actual pre-exec AS pair from resource API",
+    "trace v2 observes before exec and never claims compiler success",
+    "complete schema and bounded inherited actual AS",
+    "failed actual compilation still retains full trace",
+    "real host/target forwarding retained",
+    "native product success still after actual semantic tests and fmt",
+    "whole original failure",
+    "whole original failureManifest",
+    "whole original failureStatus",
+    "whole original failureOutput",
+    "whole original failureStdout",
+    "whole original failureStderr",
+    "whole original failureTrace",
+    "whole original failureDependencies",
+    "whole original diagnosis",
+    "definite actual v2 build failure",
+    "whole H stdout",
+    "whole H stderr",
+    "actual H result/manifest whole bindings",
+    "actual v2 input identity",
+    "whole actual stdout",
+    "whole actual stderr",
+    "whole actual trace",
+    "whole actual dependencies",
+    "metadata passed; real build failed101",
+    "no product test or fmt was executed or counted",
+    "15 actual complete pre-exec forward records",
+    "actual generic-array host received both fixed linker arguments",
+    "prior host build blocker actually crossed",
+    "ten real dependency artifacts before types failure",
+    "actual types metadata allocation failure",
+    "actual build-finished false",
+    "real preflight success with no installation",
+    "retained actual original CARGO_RUSTC_EXEC.jsonl",
+    "retained actual original DEPENDENCIES.RESULT.json",
+    "retained actual original cargo_actual_library_build.stdout",
+    "retained actual original cargo_actual_library_build.stderr",
+    "old run has no invented AS/RSS observations"
+  ],
+  "inputs": {
+    "previousChecker": {
+      "bytes": 12646,
+      "sha256": "2889bb480f20da7fa5992933169a69cd6d7b410f60867a9f33f412d4406a7f8e",
+      "git_blob": "5cccdc5acfe9b96dc4180460aa830423da1023d4"
+    },
+    "previousResult": {
+      "bytes": 9749,
+      "sha256": "d7af10adb767ba7b2ca12e4d93a94fb45868aa931624075c976c57fc1054d852",
+      "git_blob": "394561afb3fbe9d2d07f722279bc478c137203a7"
+    },
+    "carrier": {
+      "bytes": 50037,
+      "sha256": "fe01233837a423489f659e65e72761ec273e245bc775587a3ed8621ce9c26f37",
+      "git_blob": "25cd4d8de4bda444aaa02bf683d91349e6980096"
+    },
+    "helper": {
+      "bytes": 15928,
+      "sha256": "637ea1ec1db6cf2f484983e1ed62977b7058ab1b5270d435fefac42ceed8598b",
+      "git_blob": "db90c0f9afa19c367eff2b560e120671a962a147"
+    },
+    "wrapper": {
+      "bytes": 2700,
+      "sha256": "3a34976219f9664a16d749a6f1513f0467a49b96aa4a5440140fce2ece7f064e",
+      "git_blob": "26a06bdd2d4614a1a63efacc451adc3b3e320d82"
+    },
+    "input": {
+      "bytes": 877202,
+      "sha256": "b9ea02f19bbe994bbd1efa05dafcaed5581e8088607f0d239c4c29a980ef9f10",
+      "git_blob": "480b6f4f4f84905aa90f98b2dc2f60f80b330777"
+    },
+    "request": {
+      "bytes": 967127,
+      "sha256": "6f8979dea010fac0530f76b3fdff2bc353f43ce821784e69c0389c4a196228d2",
+      "git_blob": "f08acba65e03f04077308863c817e47a9adc18a5"
+    },
+    "deltas": {
+      "bytes": 36838,
+      "sha256": "b84e8c7fba647804eb1f3a1f0f760d2a1fa4d91038fbe4a7039c4228292cbd47",
+      "git_blob": "05175e9090b827c1d260cb1f1f7826228ca2f801"
+    },
+    "failure": {
+      "bytes": 73719,
+      "sha256": "b344f3aa3a3fa2a09a886c3a2bcee2b97e773c52a5f75fe55df08fd16e138ec8",
+      "git_blob": "54336f1f49e812454700c936a276599ed697778b"
+    },
+    "failureManifest": {
+      "bytes": 31364,
+      "sha256": "716418580b7907665a80b02ffa57ec2e4c686e140e68bee87fc4a72c153f7554",
+      "git_blob": "de520816d977a5eec5bd16a299aa1c2a2defff37"
+    },
+    "failureStatus": {
+      "bytes": 556,
+      "sha256": "349ad34030976299debda572535401c91df9dceaee10bd6fb6aec680a1061c4d",
+      "git_blob": "caff1863d2b4c7a4757e6a3de5e4a986a04ad9e9"
+    },
+    "failureOutput": {
+      "bytes": 1795,
+      "sha256": "a592df4c2bbeaeeca4739a53c26f32f18fd324843be8afbd2ff69df962b3b440",
+      "git_blob": "9dca9cc5166126f619d52b4a7aaa495a0e7335f5"
+    },
+    "failureStdout": {
+      "bytes": 10696,
+      "sha256": "778b7f5c68f2bb651634b22dee22dbd713b633671242acbd98e964ea6ce27866",
+      "git_blob": "9240df92753c2c1eaf37762def475299839e17bb"
+    },
+    "failureStderr": {
+      "bytes": 8014,
+      "sha256": "f7bb334df6b6acede9ec50d944d7ab7f24add8da10d6da5f07b1cb672662aa44",
+      "git_blob": "fd0c07b48dbb5c9b13a9f881a9f84a80cccae0fa"
+    },
+    "failureTrace": {
+      "bytes": 20926,
+      "sha256": "3d5ef809ea55b78e52cd67a71c2effa3d8550bb47a331be5164570ec24037236",
+      "git_blob": "fd22189b8fb278f1cc94d39f14f9de007abf786f"
+    },
+    "failureDependencies": {
+      "bytes": 44588,
+      "sha256": "02201042a4d6fd4d1fe21e9845c58ab0d6f9c842c86ce0d8fe83745f36745c02",
+      "git_blob": "ead143533316543d92560fc71147d6d7b2e62318"
+    },
+    "diagnosis": {
+      "bytes": 8023,
+      "sha256": "3e554a37f42ea4aca959a814326c7db7d05bd86da704fb69cd34e72e8db54464",
+      "git_blob": "13ca09c74b9fea5b485f67c87b8cb7bd5dc8d65c"
+    }
+  },
+  "previous_inputs": {
+    "oldCarrier": {
+      "bytes": 45063,
+      "sha256": "bf5125f1dcd400f46a1a431793a634252bc86130344c62d3ee0a6aeaeae0a495",
+      "git_blob": "7399977bf83576e0882e50766dc3c27b33dbbc75"
+    },
+    "oldInput": {
+      "bytes": 872969,
+      "sha256": "4b67a5fa45ef949cf864f2c37227037a4a190add748c32d0455173da40c94a07",
+      "git_blob": "80917db1b4ce8f77f0eb194ca7b90a9ad74309ca"
+    },
+    "oldRequest": {
+      "bytes": 957377,
+      "sha256": "c81884e9205ef56aa1f3e33beecd1290b9be413727196bd902edd140a1017155",
+      "git_blob": "1d4cdc3cf25489cc3979c7be3022d95f9c3469cc"
+    },
+    "oldHelper": {
+      "bytes": 11953,
+      "sha256": "b5f446b1af209d7f0b2b6c442940f79ea48c57e439c7c4851c6af82a61bc2b59",
+      "git_blob": "8537ed3bf5a37ec5230b29c32654a26163cbfbeb"
+    },
+    "oldChecker": {
+      "bytes": 11221,
+      "sha256": "114a066fec7bb0953b3d5c6da7d11ce901868b9aea0708ec046501cf91784ccb",
+      "git_blob": "aecc8c2c42c3c0795a4fbf13caba0e282dfd7f2f"
+    },
+    "oldStaticResult": {
+      "bytes": 18637,
+      "sha256": "c784a448af5f772a8a67eb8c689780144813163b83999a570975f6f33e753d9b",
+      "git_blob": "349fbea0afe6cf110f43eab78aff21fa2c22aefb"
+    },
+    "acceptedCarrier": {
+      "bytes": 30907,
+      "sha256": "48a305eab28dcba95dbb3b0e24d0912c9e90305a8eda7d6003f2968117fee92f",
+      "git_blob": "c0c33529f41be47a7fdc42c6a189d09949b51369"
+    },
+    "acceptedInput": {
+      "bytes": 105305,
+      "sha256": "fe12d793692ef764374bc7484ea4de23d5e4f5cf9395a66ded06903fb5edbfdb",
+      "git_blob": "7c301c6f37bf23da91294039d2ee7d9054f05253"
+    },
+    "mainObservation": {
+      "bytes": 17805,
+      "sha256": "ea80c4db3327bc3d0db90eeda8dfb90a0725dee6e4270f878c6546fea0d20e61",
+      "git_blob": "24ee56cb7c6c370a112905beac2afdd88f945e9b"
+    },
+    "oldDeltas": {
+      "bytes": 47293,
+      "sha256": "c071ba1d5308019a23834278d143007ced8a30d3a3092af99691cfe72f5c507e",
+      "git_blob": "792b86b43e68998e6046e984830c0b44eecd4684"
+    },
+    "carrier": {
+      "bytes": 48962,
+      "sha256": "1e79c997daecb4bb11f4b6f57d00994e016dee1d424973d5c6e71321335ff741",
+      "git_blob": "2e416a56931a026f6f95891852271523ef6b418c"
+    },
+    "input": {
+      "bytes": 877059,
+      "sha256": "74d2d436cb61671f51f48d029eb919986f691db226a62112d15d88a00cd891a0",
+      "git_blob": "7e0eaf583be18ef930e1d88b710c90095282ee7e"
+    },
+    "request": {
+      "bytes": 965856,
+      "sha256": "68e87212ae42a6e3f53555324ca20f08cac6dd01363e180e92e842bbaaba75d1",
+      "git_blob": "4ab1a13270c22ac6438e1d4d1af82a1aa8dfd70f"
+    },
+    "helper": {
+      "bytes": 15565,
+      "sha256": "ba7db06d77c6d403fb1ef5add18fc9e920e2c931e251ef76126b5ff07e062e46",
+      "git_blob": "a88a3e036339cb8d7b1dd7e118a05ac8b00aa2f4"
+    },
+    "wrapper": {
+      "bytes": 2611,
+      "sha256": "a1fc36bbd9dbc1bc31a2f7fb154d697b8eb5a734212da4df65c98ebda041c570",
+      "git_blob": "b7616074848650037d980742f5b3694dc7f2c28b"
+    },
+    "deltas": {
+      "bytes": 35149,
+      "sha256": "695a9ae335b52bead5368c4be54d94ba8e6f9ff0207e960dc63a19a6ca699dcd",
+      "git_blob": "05e32002e08ce1bd833b0509d616ff721a2e07cd"
+    },
+    "failure": {
+      "bytes": 45427,
+      "sha256": "62f9e94d27078a5c52301baafd76999bbd74b50b12409f31bbe0e50f25e009b1",
+      "git_blob": "516727a5204d0dd754c724bf504f4aebead53f5e"
+    },
+    "failureManifest": {
+      "bytes": 30924,
+      "sha256": "0c4cbea8ba07567e08f0e7de8f32965aa32de1e52eafc6ecac1bd29bf7d19a62",
+      "git_blob": "f81363ca649798aebe521195513bb5da92818c0a"
+    },
+    "failureStatus": {
+      "bytes": 555,
+      "sha256": "6788570283fc9422ef7ec17d0c03e20756f977fa6138636dac3b89513a4cf82a",
+      "git_blob": "15f49873994af7dbc9db45541f2d8e5489b92bf2"
+    },
+    "failureOutput": {
+      "bytes": 1794,
+      "sha256": "417b8634ff2f05ce0542a56b2e27c19595940d2257c0939c81a99598ccad1137",
+      "git_blob": "26b105c41e22eae7a1ac06110becbfd4417938e0"
+    },
+    "failureStdout": {
+      "bytes": 8669,
+      "sha256": "b429f2cc408f4d46ea5aba8cf9339ecfbcdb033af80d92412175c9e59b72dbe9",
+      "git_blob": "ee6c014424f656402ddc5163672d7dc99637356f"
+    },
+    "failureStderr": {
+      "bytes": 1513,
+      "sha256": "e052eecc065bfb551c5b6881c99c59b9899c2d721b26b40e64f1a4767d68fec0",
+      "git_blob": "36b8162aebbf079e6ce53de10d3b3a97a777c719"
+    },
+    "failureDependencies": {
+      "bytes": 44588,
+      "sha256": "5d529e969cd9d7f6a824e34d5d7185ed361c7edd59a70f8624a3bd3f6817dd2b",
+      "git_blob": "625f9e3647b83fad399d676c304009c8501a0cbc"
+    }
+  },
+  "old_actual_job": "1a29d98c7e8-d253-9faf",
+  "new_native_runs": 0,
+  "new_python_or_rust_execution": 0,
+  "resource_scope": "Child virtual address-space cap 1GiB, stricter inherited caps preserved; H memory_max_bytes remains512MiB. CPU/wall/FSIZE/FD/CORE unchanged. RSS snapshots are not process-tree sums or cgroup peaks.",
+  "qualification_scope": "Only source/package/actual-old-failure review. Complete true dependencies and old1/old2/after3/fmt remain mandatory in a new actual run. No success or unique ENOMEM cause inferred."
+}

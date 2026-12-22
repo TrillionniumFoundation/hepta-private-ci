@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.ndu.time-scale-hjb-kkt.independent-peer.v1",
+  "decision": "FROZEN_EXPERIMENT_AND_MAIN_DERIVATIONS_PASS; EXPLICIT_SCOPE_CORRECTIONS_PREPARED",
+  "reviewed_original_proof": {
+    "bytes": 13904,
+    "sha256": "b2a8a1c219a85dad5f71d0095e23e9912449eeaacc2d33feced2ddc3820f3ca5",
+    "git_blob": "101ad30322bc66a4fcfa6d6a5ea9abab44b2379c"
+  },
+  "replay": {
+    "bytes": 5305,
+    "sha256": "ddc2f9046badc85598f0471033e1517ce8898fd01dd44b897bcfd7b510f9d1b2",
+    "git_blob": "0c5180280d8a925b16a15f9408b5e11790a44347",
+    "normal_fullfetch": true
+  },
+  "corrected_proof": {
+    "bytes": 14078,
+    "sha256": "8282769b0b9c4ed3dea4e4371e9eeec51ce2ef11fe9b3f16758fab64615fc928",
+    "git_blob": "4232e909037ccde35ab89f638f9f74e771cf30ad",
+    "normal_fullfetch": true
+  },
+  "scope_patch": {
+    "bytes": 2373,
+    "sha256": "b5b0020908a86f788fc237d796ed785670b5b20ce094adaaf87d7d4722f87d3a",
+    "git_blob": "c2084a3dd45de2ba7e738f108305905772657338",
+    "normal_fullfetch": true
+  },
+  "scope_edits": {
+    "bytes": 809,
+    "sha256": "4be3f68b150840cba42edb43d6d6ff91a54e6fcd25df84bdee2fcfb9526fd21b",
+    "git_blob": "48e7f5c759ee1d4ed6e88cc02f80b03af69131fc",
+    "normal_fullfetch": true
+  },
+  "required_formal_correction": {
+    "issue": "Proposition1 must explicitly assume kappa>=0. Without it, the stated upper-bound inequalities alone allow arbitrary negative kappa, and both conclusions can fail.",
+    "exact_counterexample": {
+      "interval": [
+        0,
+        1
+      ],
+      "p": [
+        "1/2",
+        "1/2"
+      ],
+      "values": [
+        0,
+        1
+      ],
+      "kappa": -4,
+      "claimed_hypotheses": "2*kappa*width=-8<=1 and kappa*width=-4<=1",
+      "C": "3/2>1",
+      "low_coordinate_derivative": "-3/2<0"
+    },
+    "effect": "No effect on any frozen experiment, whose kappa is exactly1/4. The prepared postimage adds the missing assumption."
+  },
+  "two_additional_scope_clarifications": [
+    "The fixed-h collapse calculation assumes no early STOP. If immediate STOP with unchanged payoff were allowed, it could prevent that forced-step decay. The frozen scalar protocol already forbids stopping; the postimage makes this explicit in the proof paragraph.",
+    "The displayed gradient is for U=h^-1(Cp(v)) with fixed kappa. The general operator with running reward contributes an additional Delta*dr. The postimage states this; current scalar experiment has r=0, so no numerical change."
+  ],
+  "mathematical_findings": [
+    {
+      "name": "Discrete CE stability",
+      "finding": "For kappa>=0, coordinate derivative pi[1−2kappa(vi−mu)] is nonnegative under2kappa*width<=1; derivatives sum1. Variance bound(mu−ell)(u−mu) yields invariant interval underkappa*width<=1. hDelta inverse contracts byL=(1+lambda Delta)^−1. Taking supremum over the same nonempty legal action set or max with fixed STOP preserves the Lipschitz constant."
+    },
+    {
+      "name": "Generic residual coefficient",
+      "finding": "Value-coordinate local residual C Delta² gives e_n<=L e_(n+1)+C Delta²+eta_n. Summation yields C(1+lambda Delta)*Delta/lambda*(1−L^m). The factor1+lambda Delta in the general bound is correct."
+    },
+    {
+      "name": "Scalar benchmark coefficient",
+      "finding": "The benchmark instead bounds the h-equation residual byCh Delta², then multiplies byL when applying the inverse. Thus the accumulated bound is Ch*Delta/alpha*(1−L^N), with no extra1+alpha Delta factor. Ch=rho'(3/4)rho(3/4)/2=63705/8388608 exactly. Positive convex flow proves numericalU>=analyticV."
+    },
+    {
+      "name": "Analytic flow and exact engine",
+      "finding": "V_t=alpha V+beta V³ and V(T)=g imply V(t)=[exp(2alpha(T−t))(g^−2+beta/alpha)−beta/alpha]^−1/2. The40-term positive exp series tail uses first omitted term41 and subsequent ratio at most1/168. The96-bit inverse polynomial uses(64N+8)nG²+n³ versus64N*rhs*G², matching hDelta exactly. All11 grids and45checks were independently reexecuted; all41263 result bytes equal b6824f6."
+    },
+    {
+      "name": "Diffusion HJB and stopping signs",
+      "finding": "Under the stated uniform smooth consistency assumptions, V_t+sup(LV+r−kappa|sigma^T gradV|²−rho(V))=0. The stop form max(Phi−V,F)=0 imposes V>=Phi andF<=0. This is a conditional derivation, not a general viscosity-existence/convergence result or a substitute for token/jump/reset generators."
+    },
+    {
+      "name": "Cole–Hopf",
+      "finding": "For constant a=2kappa>0 andW=exp(−aV), LV−kappa|sigma^TgradV|²=−LW/(aW). Multiplying by the negative factor reverses sup toinf and yields W_t+inf(LW−a*rW+a*W*rho(−logW/a))=0. The stated rho term becomes−W logW/8−W(logW)³/16 at kappa1/4. Fixed-policy rho0 Feynman–Kac exponent has the correct negative sign. Stopping becomes W<=G and min(G−W,T)=0."
+    },
+    {
+      "name": "KKT range and examples",
+      "finding": "For affine drift/reward and sigma=sum wiGi in one joint Brownian coordinate system, Q=2kappa Ap−AH includes the value-Hessian term. Tangent-space positive definiteness, not merely a risk penalty or whole-space invertibility, gives strict concavity/unique simplex optimum. KKT signs Qw+nu1−lambda=d, lambda>=0 are correct. The inverse formula is conditional; the bordered system handles whole-space singularQ. Exact cases verify3/20,43/300,lambda4=1/15 and the nonconcave−3I/2 counterexample."
+    },
+    {
+      "name": "Training and constrained direction",
+      "finding": "The probability derivative vi−kappa(vi−mu)² is correct modulo a constant canceled bysum dpi=0. Under C_i>=0, maximize_theta/minimize_mu the Lagrangian J+sum mu_i C_i gives the stated projected descent mu<-max(0,mu−step*C). This is a mechanism without global nonconvex/duality guarantees. The2L epsilon+eta one-step greedy bound is valid only for a uniform continuation error and the same exact action set/kernel."
+    }
+  ],
+  "limitations": [
+    "The proposed proof postimage changes four prose lines only; protocol, engine, original result, scientific methods and all J1/J2/J3 registrations remain unchanged.",
+    "This peer's independent numeric claim is only the frozen time-scaling/local-quadratic experiment. It did not reexecute the separately cited J3 adaptive-vertex comparison or HIA Q16 historical work; those statements still need their existing exact evidence references.",
+    "The conditional local allocation solution assumes known value gradient/Hessian and the declared coefficient structure. It is not an implemented global neural control optimizer, parameter feasibility proof, end-to-end training result or unseen-data gain.",
+    "All displays are approximate; BigInt rational/enclosure inequalities, not displayed decimals, determine admission."
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "H_calls": 0,
+  "refs_changed": 0
+}

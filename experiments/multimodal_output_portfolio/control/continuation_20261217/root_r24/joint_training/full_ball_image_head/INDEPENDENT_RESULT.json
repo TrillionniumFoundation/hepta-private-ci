@@ -1,0 +1,384 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.independent-arithmetic.v1",
+  "status": "PASS_WITH_EXPLICIT_UNPROVED_ACTUAL_F32_BRIDGE",
+  "input_pins": {
+    "bound_result": {
+      "bytes": 97752,
+      "sha256": "70c61c91a59416c5b540db3d111bbcf66a4f46fce84f616cec059277a0f03825",
+      "git_blob": "8e87f712047ddf7d8a67b8ea3bd501a7ec0b3d61"
+    },
+    "protocol": {
+      "bytes": 6227,
+      "sha256": "15c4453ba354a4a2f9cab39cbcd5afe071156f08ec13b13f8f76bea251fcabae",
+      "git_blob": "5f874e5bbc50144f40973ba7bab6b7bbfc30cebc"
+    },
+    "sources": {
+      "model": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+        "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+      },
+      "codec": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      },
+      "core": {
+        "bytes": 34123,
+        "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+        "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+      },
+      "assessment": {
+        "bytes": 21617,
+        "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+        "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+      },
+      "caller": {
+        "bytes": 29784,
+        "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+        "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4"
+      },
+      "registration": {
+        "bytes": 24159,
+        "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+        "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+      },
+      "decoder": {
+        "bytes": 8544,
+        "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+        "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69"
+      }
+    },
+    "binaries": {
+      "origin": {
+        "bytes": 3308492,
+        "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+        "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+      },
+      "bank": {
+        "bytes": 1197506,
+        "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+        "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+      }
+    },
+    "manifest": {
+      "bytes": 61803,
+      "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+    }
+  },
+  "checks": 1804,
+  "independent_methods": {
+    "f32": "Every image weight and bias converted independently to integer units2^-149; all256 Gram cells and128 target dots recomputed and cross-multiplied against the different original dyadic representation.",
+    "root": "Separate monotone binary-search rational brackets, no floating-point sqrt.",
+    "png": "Separate actual stored-DEFLATE PNG parser; independent bitwise CRC and Adler; onlyTRAIN16 PNGs decoded.",
+    "shared_components": "Same authored original archive/base64/gzip decoder and integrity primitives. This is a second implementation by the same author, not an external peer review.",
+    "targets": "All fixedTRAIN8 image inputs/targets; no heldout pixel decoding, no fitting or selection."
+  },
+  "rows": [
+    {
+      "video_id": "P06_02",
+      "raw_quality": [
+        "65784607",
+        "66585600"
+      ],
+      "serialized_real_quality_upper": [
+        "4507426505252244881285504125736732521224782941361687564111",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4508288150767687290110927879702980876758994968681993801551",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "5298119981194121159010484793",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4599235960044204731842235288582852569111219019433496874831",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "3138192071190836951705447935603127286608652671893621181",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "18444016721244681481644522873365457185744005867812391817039",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P09_01",
+      "raw_quality": [
+        "197038303",
+        "199756800"
+      ],
+      "serialized_real_quality_upper": [
+        "4401474341606177047020684946209276427184134771195566952271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4402580550356351956863379466798509251415210192701167832911",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "8447795034979494682228752953",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4524587890443897027788074236797408468269085304985090592591",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "82960948778543939581555647766676118302444169422359163057",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "3669446881622243985979392778097932445596734745641487971907",
+        "3736894595430165863053181829016832049930319178249577431040"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P14_03",
+      "raw_quality": [
+        "97593901",
+        "99878400"
+      ],
+      "serialized_real_quality_upper": [
+        "4185069167964505825833497420399213372904743652491225796431",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4186554746879459944230113119472212993485405481449347944271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "11710101183983073601058832953",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4356742097893964501502797556909495346736754340203471638351",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "69178192488785631656736978622856069576091322992208007227",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "18049572123974928690921823035243686013131839267743758618447",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P08_25",
+      "raw_quality": [
+        "66008023",
+        "66585600"
+      ],
+      "serialized_real_quality_upper": [
+        "4495970902294425885461380312633252844415397719872355503951",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4496862227282483636878986924458745755801756475873006522191",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "6868931430532247071155094073",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4591579329581149587817517281462676041376615069028296757071",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "39020687609693537089168180426326936349380805365701472433",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "18483379381153678962537573667129684974554602692210291445583",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P15_11",
+      "raw_quality": [
+        "16097047",
+        "16646400"
+      ],
+      "serialized_real_quality_upper": [
+        "4298182815879752431188106764807738470323106636577325518671",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4299483960033527457911634255812597403316587182898380607311",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "6895698681562762790264439353",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4446248096378287372702116268596012432995913146744987782991",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "70717128586672402036162833884847490083153088092937056433",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "17997143771273166696916953576038592202233111851258762301263",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P16_02",
+      "raw_quality": [
+        "2454053",
+        "2496960"
+      ],
+      "serialized_real_quality_upper": [
+        "4488406103628831873681026253661932204480262165768630243151",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4489316498071355245818808289081348526578405464431052525391",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "4557916169011915193907216953",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4586455421087155028219617442513551972549900975631293288271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "4395750236767274662311997207270418791795312225195323569",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "1079941702062289525697965044804471714504411167011809360223",
+        "1099086645714754665603877008534362367626564464191052185600"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P12_05",
+      "raw_quality": [
+        "19643843",
+        "19975680"
+      ],
+      "serialized_real_quality_upper": [
+        "4471635607450451315355710444294862208928307614839633153871",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4472586916749722162480850965059149513534917696439235186511",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "5314924734460969639163265593",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4574922026572451268276187757289967738081694640661304250191",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "6199788900980029157805514255873536996077940729501077563",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "18355486206398625335525000657462732785291480029210726698831",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    },
+    {
+      "video_id": "P22_105",
+      "raw_quality": [
+        "98164313",
+        "99878400"
+      ],
+      "serialized_real_quality_upper": [
+        "4385970501779045314269863044369096139939828533446745591631",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_quality_upper_at_epsilon_1_over_1024": [
+        "4387108100406767715936585497676710810038033166354615963471",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "sufficient_strict_uniform_head_error_threshold": [
+        "7932854589213634207333024313",
+        "34526921408193809229608386560"
+      ],
+      "supplementary_conditional_epsilon": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4513101954942844248512827722910104452017318126726764105551",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_raw_floor_gap": [
+        "15570355743995877562457915719507727440313107170372078013",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "supplementary_conditional_expected_quality_upper": [
+        "1075644891525371479852245860437237277627880536144861034847",
+        "1099086645714754665603877008534362367626564464191052185600"
+      ],
+      "actual_F32_uniform_error_bridge_proved": false
+    }
+  ],
+  "conclusions": {
+    "real_relaxation_excluded": true,
+    "conditional_epsilon_one_over_1024_excluded": true,
+    "supplementary_conditional_epsilon_one_over_8_excluded": true,
+    "actual_uniform_kernel_error_bound_proved": false,
+    "actual_F32_ball_infeasibility_proved": false,
+    "necessary_radius_is_not_sufficient_or_recommended": true
+  },
+  "execution": {
+    "pure_javascript": true,
+    "model_calls": 0,
+    "H_calls": 0,
+    "native_calls": 0,
+    "refs_changed": 0
+  },
+  "scope": "Finite original J1 all-four full-replacement image head and original theta ball only. The one-eighth calculation is a conditional algebraic corollary, not a measured or certified Torch error."
+}

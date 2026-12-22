@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.delivery.v2",
+  "status": "COMPLETED_EXACT_REAL_RELAXATION_CERTIFICATE; ACTUAL_F32_BRIDGE_OPEN",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_directory": "joint_price_family/full_ball_image_head_bound",
+  "author": "controller_bounds_r20",
+  "files": [
+    {
+      "path": "PROTOCOL_V2.json",
+      "bytes": 6227,
+      "sha256": "15c4453ba354a4a2f9cab39cbcd5afe071156f08ec13b13f8f76bea251fcabae",
+      "git_blob": "5f874e5bbc50144f40973ba7bab6b7bbfc30cebc",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "decode_original_inputs.js",
+      "bytes": 8544,
+      "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+      "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "check_full_ball_image.js",
+      "bytes": 16157,
+      "sha256": "8052176b32dc1471cd50d720c0c16ce25c5035d82ff0fe390e50ac1376ed2055",
+      "git_blob": "1b3d3837cca305bd2801d35908d89a23ba3effaf",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "BOUND_RESULT.json",
+      "bytes": 97752,
+      "sha256": "70c61c91a59416c5b540db3d111bbcf66a4f46fce84f616cec059277a0f03825",
+      "git_blob": "8e87f712047ddf7d8a67b8ea3bd501a7ec0b3d61",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "verify_independent.js",
+      "bytes": 19607,
+      "sha256": "2d11488fd2815490e29bb7ac09dc3019c6c9fac42f650b869342ff04e5382c8e",
+      "git_blob": "00cf713aeaa677cbd9ea2fc7480faa0124849e33",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "INDEPENDENT_RESULT.json",
+      "bytes": 15217,
+      "sha256": "3d4d74923a2b74f2dab3ac08e89112f6745f0f544c28a3701e209d5908710002",
+      "git_blob": "94685e218e3ee47dca47520e62fd9e5898aedebc",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "SCIENTIFIC_SUMMARY.json",
+      "bytes": 26876,
+      "sha256": "823d5c53531f86e4f418062da21a561541e1bad87808d3270a1086c1483245f5",
+      "git_blob": "fab821cfcd0e2cc549db5c9c21f4e842a614d563",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "REPLAY_INPUTS.json",
+      "bytes": 5744,
+      "sha256": "e8b32928628550fb5748b3450907ba90d385067beeb0eda0e2cc52d7379eb525",
+      "git_blob": "db91d2f79c712b87a4dc0e8e495527e17dfef279",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "REPORT.zh.md",
+      "bytes": 19203,
+      "sha256": "8e533fab268955326138ed29c20db31060109b9f2ebe11077835fc73aee01b8e",
+      "git_blob": "15c185a1effabe1aca8600a218b377ed8f7fb807",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "history/PROTOCOL_V1_ZERO_BIAS.json",
+      "bytes": 5483,
+      "sha256": "d30f41acb9741ec88ccec3512d3490e88330b6d96076b238ddebdaff045abd24",
+      "git_blob": "e7f4e56291c32ce5276380b1837d18b8fa0bc5e9",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "history/check_zero_bias_v1.js",
+      "bytes": 15371,
+      "sha256": "a5f84d3decda28f4d78980bc068ab9fa68c56afccf280e8ecae2bc7ddfa45ae7",
+      "git_blob": "27ff47c8af43175f76e9f97194cf5633c234a119",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "history/V1_PREMISE_REJECTION.json",
+      "bytes": 1764,
+      "sha256": "22bee4a37dbe3a07b1351ad23eaee8003cdc6672ccd61cfa43447e522232fb97",
+      "git_blob": "ada3fd62ee293a5e86c81f6c6b0d611209ed0e91",
+      "normal_fullfetch": true
+    }
+  ],
+  "file_count": 12,
+  "total_file_bytes": 237945,
+  "native_executed": false,
+  "source_and_data_scope": {
+    "core": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+    "model": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+    "full_origin_parameters": 827123,
+    "global_radius_squared": [
+      "1",
+      "64"
+    ],
+    "original_checkpoint": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4",
+    "bank": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+    "full_archive_inventory": 145,
+    "train_images": 8,
+    "decoded_train_PNGs": 16,
+    "heldout_pixel_decoding": 0,
+    "every_private_latent": "Any u in [-1,1]^16 independently at any state, action and innovation; all shared-flow changes are over-approximated."
+  },
+  "theorem": {
+    "real": "All eight TRAIN image upper bounds are below their exact original raw floors for the entire original theta0 ball in the enlarged real-head plus bounded-codec model.",
+    "probability": "Each of the three unchanged laws has root productive mass>=1/4; every productive leaf replaces the image via this same head. At least one excluded image condition rules out all96-quality eligibility at every price.",
+    "actual_F32": "Conditional only. Uniform actual private-latent range and actual head error vs exact tanh(Wu+b) remain unproved.",
+    "epsilon": "Predeclared1/1024 is sufficient. A supplementary exact algebraic consequence also permits1/8. Neither is a measured/certified actual kernel error.",
+    "other_routes": "Does not exclude J2 identity/residual or the separately registered simultaneous-allocation J3 finite prototype.",
+    "necessary_radius": "Maximum conditional necessary head-edit radius lower≈4.716076908105; not a sufficient or recommended replacement radius."
+  },
+  "actual_JS_validation": {
+    "primary_checks": 872,
+    "alternate_checks": 1804,
+    "first_v2_calculation_passed": true,
+    "first_alternate_calculation_passed": true,
+    "alternate_methods": "Global2^-149 F32 integer units, full independent Gram/dots, binary-search rational roots, separate stored-PNG CRC/Adler/row decoder",
+    "external_independent_peer_claimed": false,
+    "shared_reader_caveat": "Same authored base64/gzip/tar reader and integrity helpers.",
+    "exact_outputs_preserved": true,
+    "real_model_calls": 0,
+    "H_calls": 0,
+    "native_calls": 0,
+    "refs_changed": 0,
+    "new_fixed22e9_coverage": 0
+  },
+  "preserved_failure": {
+    "actual_zero_bias_premise_rejection": "ada3fd62ee293a5e86c81f6c6b0d611209ed0e91",
+    "correction": "Actual original b0 is not zero; all3072 words and full b0 norm included. Original zero-bias v1 protocol/source/failure remain in history.",
+    "previous_report_draft_count_typo": "fdf9ebb74cd667bce63b318b1b40482e0f5ce321",
+    "final_report": "15c185a1effabe1aca8600a218b377ed8f7fb807"
+  },
+  "replay": "Use REPLAY_INPUTS.json for exact callable signatures, all UTF8 pins and fixed-commit binary base64 paths. Whole two result strings must match, not only counts.",
+  "open_blocker": "J1-F32-HEAD-UNIFORM-BRIDGE",
+  "persistence": "Every delivery file was created as an ordinary immutable Git blob and immediately fetched in full byte-for-byte. Original binary inputs remain reachable at fixed commit8e010c74f51a6424049fb2bffae7466c34990179.",
+  "publication": "ROOT owns any native follow-up, source peer delegation, canonical integration and refs. No historic protocol changes."
+}

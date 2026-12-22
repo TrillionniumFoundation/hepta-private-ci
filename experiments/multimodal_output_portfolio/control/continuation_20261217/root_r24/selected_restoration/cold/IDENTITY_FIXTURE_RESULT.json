@@ -1,0 +1,447 @@
+{
+  "schema": "hepta.j2.cold-media-existing-identity-fixture-check.v1",
+  "passed": true,
+  "actual_original_bank": {
+    "bytes": 1197506,
+    "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+    "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+  },
+  "actual_warm_cohort": {
+    "bytes": 9068,
+    "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35",
+    "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da"
+  },
+  "actual_warm_audit": {
+    "bytes": 648029,
+    "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d",
+    "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c"
+  },
+  "qualification_native_call_performed": false,
+  "fixture_is_actual_cold_result": false,
+  "fixture_construction": "Literal existing TRAIN8 raw root payloads, framed under the registered identity route. The complete_native_audit_equal field is an explicit fixture hypothesis, not a new native observation.",
+  "positive_media_semantics": {
+    "schema": "hepta.j2.cold-literal-media-independent.v1",
+    "route": "identity",
+    "all_media_decoded": true,
+    "all_cold_bytes_match_historical_warm_descriptors": true,
+    "all_exact_leaf_quality_rows_match_warm": true,
+    "all_literal_public_histories_match_warm": true,
+    "all_media_quality_history_equal": true,
+    "bank_gzip": {
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+    },
+    "bank_tar_bytes": 1914880,
+    "complete_bank_members": 145,
+    "media_shards": [
+      {
+        "shard": 0,
+        "records": 16,
+        "raw_media_bytes": 191374,
+        "bytes": 191518,
+        "sha256": "5d513be08619a579b2462299837dfba0fd5399decc618ad9b8257af7ed7c0a30",
+        "git_blob": "af5fcf85d975eeb11219db124af302060a48080e"
+      },
+      {
+        "shard": 1,
+        "records": 16,
+        "raw_media_bytes": 191397,
+        "bytes": 191541,
+        "sha256": "643cead219fe864e52914d3e6b6bbdb390e8756f9abc14976994bad9267936e4",
+        "git_blob": "d12746fc15fb129ec99c9721c5652afcb59f0583"
+      }
+    ],
+    "media_total_bytes": 383059,
+    "payload_instances": 32,
+    "independent_codec_decodes": 32,
+    "independent_target_codec_decodes": 32,
+    "original_root_literal_byte_matches": 32,
+    "whole_descriptor_matches": 32,
+    "exact_modal_quality_values_compared": 2336,
+    "complete_leaf_quality_rows_equal": 584,
+    "public_history_digests_reconstructed": 72,
+    "public_history_digests_equal": 72,
+    "public_grouping": {
+      "root_classes": 8,
+      "child_classes": 32,
+      "physical_child_branches": 64,
+      "physical_leaves": 584,
+      "alias_branches_retained": 32,
+      "class_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "contexts": [
+      {
+        "video_id": "P06_02",
+        "payloads": 4,
+        "raw_media_bytes": 47842,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 0,
+        "actual_child_classes": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "actual_root_public_sha256": "c5b9bf8c3acd42049e1eb2d7a46ac013f3449b3d9e0b57300943726284a1c4a9",
+        "actual_child_public_sha256": [
+          "45a4567830ef12c6f9606298eed5cc8d4937ceb9e06483d6b9f24249a9d49f2d",
+          "45a4567830ef12c6f9606298eed5cc8d4937ceb9e06483d6b9f24249a9d49f2d",
+          "b493c6a5a14f6fb5858acdfb79ab23361d0586a55994d0ef546a3f275ca8c980",
+          "b493c6a5a14f6fb5858acdfb79ab23361d0586a55994d0ef546a3f275ca8c980",
+          "d0b90ed24503df0dcff5941636c3ea2371fc9c06c9cf8a6e33b2a2e47e8a08de",
+          "d0b90ed24503df0dcff5941636c3ea2371fc9c06c9cf8a6e33b2a2e47e8a08de",
+          "16f47afd695673892e7068942a15676f130a4a3d7aac3a45bb53ee5e02341e9e",
+          "16f47afd695673892e7068942a15676f130a4a3d7aac3a45bb53ee5e02341e9e"
+        ],
+        "decoded_payload_quality_sha256": "e219dceb83b8cc69cb3dfbf4e7b51177eaa0d05d0ad9916d065b513560bdd462",
+        "decoded_leaf_quality_sha256": "133a07e5c260bb41fd387604b55674a9cca2345221207aa8a31d72f08b71b599",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P09_01",
+        "payloads": 4,
+        "raw_media_bytes": 47846,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 1,
+        "actual_child_classes": [
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7
+        ],
+        "actual_root_public_sha256": "3da0cefb73b8725df28259df833962adc443da58f87c16016e4af255ac56b526",
+        "actual_child_public_sha256": [
+          "6cdd6669f43e84ec8dc9ad4ffde2269ca3fd41286d26773e07bf443862712e5d",
+          "6cdd6669f43e84ec8dc9ad4ffde2269ca3fd41286d26773e07bf443862712e5d",
+          "0d111f2ae0e362be386f6b80e064cd58a80248b7e48474c5942979fa1a7928dc",
+          "0d111f2ae0e362be386f6b80e064cd58a80248b7e48474c5942979fa1a7928dc",
+          "7c7d64a50f721c8243adfb4b69f0c17e467c13482be32162e80188af63da2dce",
+          "7c7d64a50f721c8243adfb4b69f0c17e467c13482be32162e80188af63da2dce",
+          "7939cad1dda23a31831d7608b3458e4c82567e57319c3cc459325f5c69d7917e",
+          "7939cad1dda23a31831d7608b3458e4c82567e57319c3cc459325f5c69d7917e"
+        ],
+        "decoded_payload_quality_sha256": "31361d2791063e9cdbd020887cc4d9d49f56cb1bacff76395199cf5306cb2ae8",
+        "decoded_leaf_quality_sha256": "a9e533d7f9c5cf8de3e81a0080ef208c2e1dc598ece27956fdc7b470280f8f4c",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P14_03",
+        "payloads": 4,
+        "raw_media_bytes": 47845,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 2,
+        "actual_child_classes": [
+          8,
+          8,
+          9,
+          9,
+          10,
+          10,
+          11,
+          11
+        ],
+        "actual_root_public_sha256": "eccd899fe3531e02a2825406fee5b8734cbf486a7cbd711a56e3541a88708a06",
+        "actual_child_public_sha256": [
+          "d011354a45dc74d14c4c7223304659411460a8ee644e79deb5df6849cc93e43f",
+          "d011354a45dc74d14c4c7223304659411460a8ee644e79deb5df6849cc93e43f",
+          "ffc1daa70d4f48b6da6db45d901be3d38116ee3cb7dfe5afb925d5cf904194ad",
+          "ffc1daa70d4f48b6da6db45d901be3d38116ee3cb7dfe5afb925d5cf904194ad",
+          "c2228b7ca8b87fa058590532c076cb16aa346f38a6b1bbc90189e7f038e77940",
+          "c2228b7ca8b87fa058590532c076cb16aa346f38a6b1bbc90189e7f038e77940",
+          "fde9ba9f32bd01c9f34520ff3b54a426e6d6349d135febe9bfea56231b0fa5be",
+          "fde9ba9f32bd01c9f34520ff3b54a426e6d6349d135febe9bfea56231b0fa5be"
+        ],
+        "decoded_payload_quality_sha256": "95c3e30bef12e0b2668bd08cd51171ed54398806fae1cd2c73e00338c08c4b2e",
+        "decoded_leaf_quality_sha256": "68bb84c657244fefb3f02bdd37c3783d56ebab69b7e6c222ac8ff77f9e5e6259",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P08_25",
+        "payloads": 4,
+        "raw_media_bytes": 47841,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 3,
+        "actual_child_classes": [
+          12,
+          12,
+          13,
+          13,
+          14,
+          14,
+          15,
+          15
+        ],
+        "actual_root_public_sha256": "b981e12dca831ffa3257f0a87fa6088468f7b38cd09995218b5f56d68c5108bf",
+        "actual_child_public_sha256": [
+          "3863a293bc633587e85742ddd6439244d51962f601ef2781cb558b29abc79cf4",
+          "3863a293bc633587e85742ddd6439244d51962f601ef2781cb558b29abc79cf4",
+          "3edeb81401ec6b6c5a32181e523a751e693973823b7b138fcae24905f7c2ca95",
+          "3edeb81401ec6b6c5a32181e523a751e693973823b7b138fcae24905f7c2ca95",
+          "a74553c00309e9937b92374a58d78363786dd2d5f77a5dda571cb72631cd9ed3",
+          "a74553c00309e9937b92374a58d78363786dd2d5f77a5dda571cb72631cd9ed3",
+          "18bbd2e5361e0c0a449e81a1273eb71478d92b2437f2ae9d3884d2a0456836b6",
+          "18bbd2e5361e0c0a449e81a1273eb71478d92b2437f2ae9d3884d2a0456836b6"
+        ],
+        "decoded_payload_quality_sha256": "3fac6f1a66ace58ee2dbe7cd1548ccdef5c68981b5d35b571a0413492dfef11c",
+        "decoded_leaf_quality_sha256": "78213f8294e5ad0ad7e86e05fac9e66f5f3d5bba5509f8929c3e6df9c9bdb838",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P15_11",
+        "payloads": 4,
+        "raw_media_bytes": 47856,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 4,
+        "actual_child_classes": [
+          16,
+          16,
+          17,
+          17,
+          18,
+          18,
+          19,
+          19
+        ],
+        "actual_root_public_sha256": "ea892587b08ef9968e3ae667d6d7d1d57a7d697a8b44f6700bd79a29c0aef31a",
+        "actual_child_public_sha256": [
+          "8651bc92921c2f54d2f2c08e01f5de7940d3d54becaec406468cfd1411ecf7e2",
+          "8651bc92921c2f54d2f2c08e01f5de7940d3d54becaec406468cfd1411ecf7e2",
+          "64f6ef92bcbefc22c134c31710f25e2f500e5dccebd28e1e1fd07c63c3509abc",
+          "64f6ef92bcbefc22c134c31710f25e2f500e5dccebd28e1e1fd07c63c3509abc",
+          "5b2ca401a907dbf31f569d18c05a4628787eb44337a6434932265c86fea294af",
+          "5b2ca401a907dbf31f569d18c05a4628787eb44337a6434932265c86fea294af",
+          "6a1e534e609a7c3e12cc7debf469497b7cadae12f4ed31fdfeba3b54e060f1e3",
+          "6a1e534e609a7c3e12cc7debf469497b7cadae12f4ed31fdfeba3b54e060f1e3"
+        ],
+        "decoded_payload_quality_sha256": "54f816e6cc13136e66b497a2c998cd7cf012e101e4b14cff30e5f59d4a862b3b",
+        "decoded_leaf_quality_sha256": "13eab726cb39a4ddd6c051c30179c3d6451d95b54777a45f7ba434dc2ec3140f",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P16_02",
+        "payloads": 4,
+        "raw_media_bytes": 47853,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 5,
+        "actual_child_classes": [
+          20,
+          20,
+          21,
+          21,
+          22,
+          22,
+          23,
+          23
+        ],
+        "actual_root_public_sha256": "270535043b470ddc1bc255618c0b5063e0667f76e77819228fc217ab5f0f4768",
+        "actual_child_public_sha256": [
+          "560e5739384c384bba18f02ef068d182b32fa35b0937de049b41b83bc32fea5b",
+          "560e5739384c384bba18f02ef068d182b32fa35b0937de049b41b83bc32fea5b",
+          "6aad63dc27b051578351f5ba2874902333b49fa411b065c31b53da61da711c48",
+          "6aad63dc27b051578351f5ba2874902333b49fa411b065c31b53da61da711c48",
+          "a38b51295b875c6c6bdecc74b2e126751977ee4b10f53c83a143d51cb490a494",
+          "a38b51295b875c6c6bdecc74b2e126751977ee4b10f53c83a143d51cb490a494",
+          "b9ef60b85fd7710f6c5facda69dda68b8d767ad67781b8ea20fff4cca8665a62",
+          "b9ef60b85fd7710f6c5facda69dda68b8d767ad67781b8ea20fff4cca8665a62"
+        ],
+        "decoded_payload_quality_sha256": "b9f8204d20f5bababe8f676041e1895713dfcc2ca2aa56f0e0607a2d2d35bb4f",
+        "decoded_leaf_quality_sha256": "ff3c6cf194154f6fb14245d6abea2cbc07f9b42bd62953c6736a60283a6bccf0",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P12_05",
+        "payloads": 4,
+        "raw_media_bytes": 47845,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 6,
+        "actual_child_classes": [
+          24,
+          24,
+          25,
+          25,
+          26,
+          26,
+          27,
+          27
+        ],
+        "actual_root_public_sha256": "83a310c0c31ae6bc81d9dd604eb4e7cfa006248ec0c4c8851a2ce6ee9c2fa378",
+        "actual_child_public_sha256": [
+          "8ad3ccd42462a3394d87e4cd87d8b9a0b123ca2a52ca7167c801c5a086b61409",
+          "8ad3ccd42462a3394d87e4cd87d8b9a0b123ca2a52ca7167c801c5a086b61409",
+          "f2eae3f00e92159aab9fa03bc6a0ee9729e6150f7c7bfe7a5b0836e569a8c111",
+          "f2eae3f00e92159aab9fa03bc6a0ee9729e6150f7c7bfe7a5b0836e569a8c111",
+          "428c0e11bc67f25780817035bfa254a0fea27cb1ba4db3f56c817f1886548865",
+          "428c0e11bc67f25780817035bfa254a0fea27cb1ba4db3f56c817f1886548865",
+          "5300692a53aea84dfd09a30b2a3c4c4ac5c13f7aefe3dd9171234e55b2c0104f",
+          "5300692a53aea84dfd09a30b2a3c4c4ac5c13f7aefe3dd9171234e55b2c0104f"
+        ],
+        "decoded_payload_quality_sha256": "8f7a25960064c177074ed9f1aedb82d332ba8a7949195f0cfb98f845459934fd",
+        "decoded_leaf_quality_sha256": "d45ef91b8d9d876a4aecb937e5943bd7ca56f383e11747dfdab6115cf51a2942",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      },
+      {
+        "video_id": "P22_105",
+        "payloads": 4,
+        "raw_media_bytes": 47843,
+        "decoded_payloads": 4,
+        "warm_descriptor_matches": 4,
+        "warm_leaf_quality_rows_equal": 73,
+        "all_warm_histories_equal": true,
+        "actual_root_class": 7,
+        "actual_child_classes": [
+          28,
+          28,
+          29,
+          29,
+          30,
+          30,
+          31,
+          31
+        ],
+        "actual_root_public_sha256": "aca0b1aedae9e44213044572d9077b4ea2d0b46584fa7770ebf0640cb364af74",
+        "actual_child_public_sha256": [
+          "6bcbadf3ed460e6e820efddd4af0a2dfcabd3bf6966d46c8fa5eee3264e8fd65",
+          "6bcbadf3ed460e6e820efddd4af0a2dfcabd3bf6966d46c8fa5eee3264e8fd65",
+          "084b3743a1a1ccd8b4e36008cf295e8884037f7b6f32690392999047069a8bd7",
+          "084b3743a1a1ccd8b4e36008cf295e8884037f7b6f32690392999047069a8bd7",
+          "e1122f35bcfcefeb4c7006a16fef00d6b5657696082646668c2f09d48329589c",
+          "e1122f35bcfcefeb4c7006a16fef00d6b5657696082646668c2f09d48329589c",
+          "ace9771ea44084fcbd12a483b9f97e164202840bcabaafb6c85b22fad509fc88",
+          "ace9771ea44084fcbd12a483b9f97e164202840bcabaafb6c85b22fad509fc88"
+        ],
+        "decoded_payload_quality_sha256": "b47d6bc229fb3bc33224fc11c5ae7985bde1717e74f06537afbb33435316a580",
+        "decoded_leaf_quality_sha256": "e1df12a2937b273afb31a3e14ef3724e639079f193f2a08b782062298f4132c2",
+        "original_root_payloads_literally_reproduced": 4,
+        "complete_native_audit_equal": true
+      }
+    ],
+    "checks": 987,
+    "codec_internal_checks": 3224,
+    "original_warm_generated_byte_arrays_unavailable": true,
+    "literal_comparison_scope": "Cold actual media against all old complete SHA/size descriptors; only original root media permit literal old byte comparison. No unavailable historical generated bytes are invented.",
+    "state_scope": "Actual cold root F32 state saved by frozen native forward is included verbatim in each public transcript. Independent neural/F32 kernel execution is not claimed.",
+    "target_scope": "Original target bytes are used only by this independent evaluator, never by the frozen forward.",
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "H_calls": 0,
+    "refs_changed": 0
+  },
+  "synthetic_negative_cases": [
+    {
+      "name": "truncated final raw media record",
+      "rejected": true,
+      "error": "ordered complete actual media instance"
+    },
+    {
+      "name": "trailing byte after complete final record",
+      "rejected": true,
+      "error": "whole shard without trailing or missing record"
+    },
+    {
+      "name": "wrong first context index",
+      "rejected": true,
+      "error": "ordered complete actual media instance"
+    },
+    {
+      "name": "wrong actual public root state",
+      "rejected": true,
+      "error": "actual literal cold root public-history digest"
+    },
+    {
+      "name": "wrong complete quality-row comparison",
+      "rejected": true,
+      "error": "independent complete codec quality rows agree with native comparison count"
+    }
+  ],
+  "source_scope": {
+    "gzip": {
+      "bytes": 4580,
+      "sha256": "3d9b2111aa6cbd46207e00a7a0dc9f9610775c19fa7868913f92f7d1ba6c6bef",
+      "git_blob": "12e222b5b90ed8907c64b1f09ef0d65212f96904"
+    },
+    "codec": {
+      "bytes": 10696,
+      "sha256": "feba82f52d2cc6e83797742b89ff6a482ca3565fff26d483224398badb15e752",
+      "git_blob": "a32dc71ad69281bf498c947013541253c5dc2da1"
+    },
+    "media": {
+      "bytes": 10079,
+      "sha256": "05b193270788f64d42867ea88fa662ab8a6cb419cbadd685561a953e76fd7fbc",
+      "git_blob": "7a0a736fd663de215cc1d3d0163e5cab044bd6a7"
+    }
+  },
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "H_calls": 0,
+  "refs_changed": 0
+}

@@ -1,0 +1,702 @@
+{
+  "schema": "hepta.j1.full-ball-image-head.scientific-summary.v2",
+  "conclusion": "Original J1 all-four full-replacement real-head relaxation has no quality-eligible parameter in the entire original theta0 ball. Actual F32 impossibility remains CONDITIONAL on a uniform kernel/range bridge that is not proved here.",
+  "evidence": {
+    "protocol": {
+      "bytes": 6227,
+      "sha256": "15c4453ba354a4a2f9cab39cbcd5afe071156f08ec13b13f8f76bea251fcabae",
+      "git_blob": "5f874e5bbc50144f40973ba7bab6b7bbfc30cebc",
+      "normal_fullfetch": true
+    },
+    "decoder": {
+      "bytes": 8544,
+      "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+      "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69",
+      "normal_fullfetch": true
+    },
+    "checker": {
+      "bytes": 16157,
+      "sha256": "8052176b32dc1471cd50d720c0c16ce25c5035d82ff0fe390e50ac1376ed2055",
+      "git_blob": "1b3d3837cca305bd2801d35908d89a23ba3effaf",
+      "normal_fullfetch": true
+    },
+    "bound_result": {
+      "bytes": 97752,
+      "sha256": "70c61c91a59416c5b540db3d111bbcf66a4f46fce84f616cec059277a0f03825",
+      "git_blob": "8e87f712047ddf7d8a67b8ea3bd501a7ec0b3d61",
+      "normal_fullfetch": true
+    },
+    "alternate_verifier": {
+      "bytes": 19607,
+      "sha256": "2d11488fd2815490e29bb7ac09dc3019c6c9fac42f650b869342ff04e5382c8e",
+      "git_blob": "00cf713aeaa677cbd9ea2fc7480faa0124849e33",
+      "normal_fullfetch": true
+    },
+    "alternate_result": {
+      "bytes": 15217,
+      "sha256": "3d4d74923a2b74f2dab3ac08e89112f6745f0f544c28a3701e209d5908710002",
+      "git_blob": "94685e218e3ee47dca47520e62fd9e5898aedebc",
+      "normal_fullfetch": true
+    }
+  },
+  "fixed_inputs": {
+    "protocol": {
+      "bytes": 6227,
+      "sha256": "15c4453ba354a4a2f9cab39cbcd5afe071156f08ec13b13f8f76bea251fcabae",
+      "git_blob": "5f874e5bbc50144f40973ba7bab6b7bbfc30cebc"
+    },
+    "sources": {
+      "model": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+        "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+      },
+      "codec": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      },
+      "core": {
+        "bytes": 34123,
+        "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+        "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+      },
+      "assessment": {
+        "bytes": 21617,
+        "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+        "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+      },
+      "caller": {
+        "bytes": 29784,
+        "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+        "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4"
+      },
+      "registration": {
+        "bytes": 24159,
+        "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+        "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+      },
+      "decoder": {
+        "bytes": 8544,
+        "sha256": "d3eded5504537846a1ae641c9991bb3f8d8e3925d26f95426c2c1fe0e1413cfc",
+        "git_blob": "17f4bf85b071777df2ddd93485d98e91e93c8e69"
+      }
+    },
+    "binaries": {
+      "origin": {
+        "bytes": 3308492,
+        "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+        "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+      },
+      "bank": {
+        "bytes": 1197506,
+        "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+        "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+      }
+    },
+    "manifest": {
+      "bytes": 61803,
+      "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+    }
+  },
+  "geometry": {
+    "global_parameters": 827123,
+    "global_radius_squared": [
+      "1",
+      "64"
+    ],
+    "relaxed_latent_cube_dimension": 16,
+    "image_head_weight_layout": {
+      "name": "head1_w",
+      "shape": [
+        3072,
+        16
+      ],
+      "offset": 1176012,
+      "bytes": 196608
+    },
+    "image_head_bias_layout": {
+      "name": "head1_b",
+      "shape": [
+        3072
+      ],
+      "offset": 1372620,
+      "bytes": 12288
+    },
+    "origin_image_bias_exact_zero": false,
+    "origin_image_bias_nonzero_words": 3072,
+    "origin_image_bias_common_power_of_two": -53,
+    "origin_image_bias_squared_norm": [
+      "114840460757423771906673",
+      "20282409603651670423947251286016"
+    ],
+    "origin_image_bias_norm_interval": [
+      [
+        "631",
+        "8388608"
+      ],
+      [
+        "1263",
+        "16777216"
+      ]
+    ],
+    "image_weight_common_power_of_two": -44,
+    "gram_common_denominator": "309485009821345068724781056",
+    "lambda_lower": [
+      "1110282782025571397472641",
+      "1208925819614629174706176"
+    ],
+    "lambda_upper": [
+      "246076292098248901791053",
+      "151115727451828646838272"
+    ],
+    "positive_lower_bound": true,
+    "spectral_norm_upper_sqrt_interval": [
+      [
+        "21409175",
+        "16777216"
+      ],
+      [
+        "2676147",
+        "2097152"
+      ]
+    ],
+    "max_origin_row_l1": [
+      "977242829",
+      "2147483648"
+    ],
+    "origin_head_linear_output_l2_upper": [
+      "2676147",
+      "524288"
+    ],
+    "origin_head_affine_output_l2_upper": [
+      "85637967",
+      "16777216"
+    ],
+    "joint_head_parameter_edit_l2_upper": [
+      "33",
+      "64"
+    ],
+    "origin_tanh_remainder_l2_upper": [
+      "851909958947870295210809",
+      "2417851639229258349412352"
+    ],
+    "codec_linf_error_upper": [
+      "17592186044671",
+      "4486007441326080"
+    ],
+    "codec_l2_error_upper": [
+      "123145302312697",
+      "560750930165760"
+    ],
+    "conditional_head_linf_error_upper": [
+      "1",
+      "1024"
+    ],
+    "conditional_head_l2_error_upper": [
+      "7",
+      "128"
+    ]
+  },
+  "exact_rows": [
+    {
+      "video_id": "P06_02",
+      "raw_quality": [
+        "65784607",
+        "66585600"
+      ],
+      "real_serialized_quality_upper": [
+        "4507426505252244881285504125736732521224782941361687564111",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4508288150767687290110927879702980876758994968681993801551",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "4300016605916561412610336100965427372779173657251096665",
+        "186844729771508293152659091450841602496515958912478871552"
+      ],
+      "conditional_strict_gap": [
+        "21327753926494325297966929711577465757053462822194235837",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "conditional_expected_quality_upper": [
+        "18353068911968164039913215464485585493391781817060888743759",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "5298119981194121159010484793",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "5582311996133216407970710073",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4599235960044204731842235288582852569111219019433496874831",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "3138192071190836951705447935603127286608652671893621181",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9879704771001537,
+        "real_upper": 0.9649566269842045,
+        "conditional_upper": 0.965141089348542,
+        "conditional_gap": 0.022829387751611675,
+        "necessary_radius_lower": 2.1949282264639756,
+        "sufficient_error_threshold": 0.15344895418149818
+      }
+    },
+    {
+      "video_id": "P09_01",
+      "raw_quality": [
+        "197038303",
+        "199756800"
+      ],
+      "real_serialized_quality_upper": [
+        "4401474341606177047020684946209276427184134771195566952271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4402580550356351956863379466798509251415210192701167832911",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "206074497616263920348944938354808159387394703211882803377",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_strict_gap": [
+        "204968288866089010506250417765575335156319281706281922737",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_expected_quality_upper": [
+        "3645045413604734971794453824098152602225959723184703419971",
+        "3736894595430165863053181829016832049930319178249577431040"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "8447795034979494682228752953",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "8731987049918589931188978233",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4524587890443897027788074236797408468269085304985090592591",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "82960948778543939581555647766676118302444169422359163057",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9863909664151609,
+        "real_upper": 0.9422742288720101,
+        "conditional_upper": 0.9425110477004626,
+        "conditional_gap": 0.04387991871469834,
+        "necessary_radius_lower": 3.4333596657191987,
+        "sufficient_error_threshold": 0.2446726985909231
+      }
+    },
+    {
+      "video_id": "P14_03",
+      "raw_quality": [
+        "97593901",
+        "99878400"
+      ],
+      "real_serialized_quality_upper": [
+        "4185069167964505825833497420399213372904743652491225796431",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4186554746879459944230113119472212993485405481449347944271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "42134167488423952293279008042094464728920517409874429289",
+        "519013138254189703201830809585671118045877663645774643200"
+      ],
+      "conditional_strict_gap": [
+        "125907309493620484080965124435283520659874275910249238587",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "conditional_expected_quality_upper": [
+        "17879384772960424133649138597806403659880490408989634924367",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "11710101183983073601058832953",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "11994293198922168850019058233",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4356742097893964501502797556909495346736754340203471638351",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "69178192488785631656736978622856069576091322992208007227",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9771271966711521,
+        "real_upper": 0.8959458847102427,
+        "conditional_upper": 0.8962639196725928,
+        "conditional_gap": 0.08086327699855943,
+        "necessary_radius_lower": 4.716076908104601,
+        "sufficient_error_threshold": 0.33915856689163354
+      }
+    },
+    {
+      "video_id": "P08_25",
+      "raw_quality": [
+        "66008023",
+        "66585600"
+      ],
+      "real_serialized_quality_upper": [
+        "4495970902294425885461380312633252844415397719872355503951",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4496862227282483636878986924458745755801756475873006522191",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "134629114896417239445305149255750133310598154521642725553",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_strict_gap": [
+        "133737789908359488027698537430257221924239398520991707313",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_expected_quality_upper": [
+        "18388662278855013011599043310125754688979744099055001210703",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "6868931430532247071155094073",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "7153123445471342320115319353",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4591579329581149587817517281462676041376615069028296757071",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "39020687609693537089168180426326936349380805365701472433",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.991325797169358,
+        "real_upper": 0.9625041943206065,
+        "conditional_upper": 0.9626950105109583,
+        "conditional_gap": 0.028630786658399607,
+        "necessary_radius_lower": 2.8125609189744067,
+        "sufficient_error_threshold": 0.1989442194780255
+      }
+    },
+    {
+      "video_id": "P15_11",
+      "raw_quality": [
+        "16097047",
+        "16646400"
+      ],
+      "real_serialized_quality_upper": [
+        "4298182815879752431188106764807738470323106636577325518671",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4299483960033527457911634255812597403316587182898380607311",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "218782409085207343550172337673121452755959598260599320753",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_strict_gap": [
+        "217481264931432316826644846668262519762479051939544232113",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_expected_quality_upper": [
+        "17850379634928406782126471563255177172553785887412155125583",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "6895698681562762790264439353",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "7179890696501858039224664633",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4446248096378287372702116268596012432995913146744987782991",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "70717128586672402036162833884847490083153088092937056433",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9669986904075356,
+        "real_upper": 0.9201614241163738,
+        "conditional_upper": 0.9204399750084147,
+        "conditional_gap": 0.04655871539912082,
+        "necessary_radius_lower": 2.8230856253814336,
+        "sufficient_error_threshold": 0.19971947686961453
+      }
+    },
+    {
+      "video_id": "P16_02",
+      "raw_quality": [
+        "2454053",
+        "2496960"
+      ],
+      "real_serialized_quality_upper": [
+        "4488406103628831873681026253661932204480262165768630243151",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4489316498071355245818808289081348526578405464431052525391",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "102445067695090429200903186058890186861434122087858368689",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_strict_gap": [
+        "101534673252567057063121150639473864763290823425436086449",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_expected_quality_upper": [
+        "1074227647767242479674388035779047982388440842823559903583",
+        "1099086645714754665603877008534362367626564464191052185600"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "4557916169011915193907216953",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "4842108183951010442867442233",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4586455421087155028219617442513551972549900975631293288271",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "4395750236767274662311997207270418791795312225195323569",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9828163046264258,
+        "real_upper": 0.9608847108757494,
+        "conditional_upper": 0.9610796094835158,
+        "conditional_gap": 0.02173669514291004,
+        "necessary_radius_lower": 1.9038849738080215,
+        "sufficient_error_threshold": 0.13201050030282302
+      }
+    },
+    {
+      "video_id": "P12_05",
+      "raw_quality": [
+        "19643843",
+        "19975680"
+      ],
+      "real_serialized_quality_upper": [
+        "4471635607450451315355710444294862208928307614839633153871",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4472586916749722162480850965059149513534917696439235186511",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "13542865091660004488210428418080682237957872001130481001",
+        "519013138254189703201830809585671118045877663645774643200"
+      ],
+      "conditional_strict_gap": [
+        "40311492175223064422917778332812945178336922136857432123",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "conditional_expected_quality_upper": [
+        "18253151096575896229729663865231914560744703084988657635151",
+        "18684472977150829315265909145084160249651595891247887155200"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "5314924734460969639163265593",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "5599116749400064888123490873",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4574922026572451268276187757289967738081694640661304250191",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "6199788900980029157805514255873536996077940729501077563",
+        "1557039414762569109605492428757013354137632990937323929600"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9833879497468923,
+        "real_upper": 0.9572944578996255,
+        "conditional_upper": 0.957498115621293,
+        "conditional_gap": 0.02588983412559926,
+        "necessary_radius_lower": 2.2015357445155854,
+        "sufficient_error_threshold": 0.15393566868083552
+      }
+    },
+    {
+      "video_id": "P22_105",
+      "raw_quality": [
+        "98164313",
+        "99878400"
+      ],
+      "real_serialized_quality_upper": [
+        "4385970501779045314269863044369096139939828533446745591631",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "conditional_F32_quality_upper_at_epsilon_1_over_1024": [
+        "4387108100406767715936585497676710810038033166354615963471",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "real_strict_gap": [
+        "40996646376755664411050851427709389855811025826375780797",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "conditional_strict_gap": [
+        "40769126651211184077706360766186455836170099244801706429",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "conditional_expected_quality_upper": [
+        "1068233488317366977935996317776449416334981420828852320607",
+        "1099086645714754665603877008534362367626564464191052185600"
+      ],
+      "sufficient_uniform_head_error_strict_threshold": [
+        "7932854589213634207333024313",
+        "34526921408193809229608386560"
+      ],
+      "necessary_head_radius_lower_conditional": [
+        "8217046604152729456293249593",
+        "2543277693014276126288117760"
+      ],
+      "supplementary_epsilon_1_over_8": [
+        "1",
+        "8"
+      ],
+      "supplementary_conditional_quality_upper": [
+        "4513101954942844248512827722910104452017318126726764105551",
+        "4671118244287707328816477286271040062412898972811971788800"
+      ],
+      "supplementary_conditional_strict_gap": [
+        "15570355743995877562457915719507727440313107170372078013",
+        "934223648857541465763295457254208012482579794562394357760"
+      ],
+      "actual_F32_uniform_bridge_proved": false,
+      "approximate_display_only": {
+        "raw": 0.9828382613257721,
+        "real_upper": 0.9389551435874337,
+        "conditional_upper": 0.9391986824079535,
+        "conditional_gap": 0.04363957891781866,
+        "necessary_radius_lower": 3.2308884817111494,
+        "sufficient_error_threshold": 0.2297585265546159
+      }
+    }
+  ],
+  "logical_scope": {
+    "all_original_parameter_words": 827123,
+    "radius_squared": [
+      "1",
+      "64"
+    ],
+    "fixed_origin_image_bias_nonzero": true,
+    "head_parameter_columns": 17,
+    "free_private_latent_cube": "[-1,1]^16 at every state; full shared-flow/encoder/adapter freedom over-approximated",
+    "whole_original_archive_files": 145,
+    "whole_original_file_bytes": 1789527,
+    "target_scope": "All eight fixedTRAIN image targets; sixteen TRAIN PNGs; zero heldout pixel decoding",
+    "probability_scope": "Root productive mass>=1/4 for each of the three exact laws. All productive leaves replace the image via the same head.",
+    "quality_scope": "At least the eight image coordinates in each of three laws fail in the real relaxation, and conditionally for actualF32. All96 restoration-floors eligibility therefore fails at every original price.",
+    "objective_scope": "This is a necessary restoration-feasibility certificate; it does not claim a global optimum of NDU or impossibility of other multimodal architectures.",
+    "routes": "J2 identity/residual routes and J3 simultaneous-allocation finite model are separate and not excluded by this certificate.",
+    "positive_NDU_training_steps": "No observed local HOLD or four-step outcome is used as a premise.",
+    "image_bias_premise_correction": "The actual THETA0 has nonzero image biases. The failed simplified v1 zero-bias gate is preserved; v2 includes all3072 actual bias words.",
+    "necessary_radius": "A lower bound is not a sufficient radius, a recommended resource expansion, or an empirical optimizer result.",
+    "source_scope": "No historical registration or result is rewritten; no new fixed22e9 coverage credit."
+  },
+  "preserved_zero_bias_rejection": {
+    "bytes": 1764,
+    "sha256": "22bee4a37dbe3a07b1351ad23eaee8003cdc6672ccd61cfa43447e522232fb97",
+    "git_blob": "ada3fd62ee293a5e86c81f6c6b0d611209ed0e91",
+    "normal_fullfetch": true
+  },
+  "verification": {
+    "author_execution_exact_checks": 872,
+    "alternate_implementation_exact_checks": 1804,
+    "independent_implementation": true,
+    "independent_person_peer_claimed": false,
+    "same_parser_caveat": "Alternate arithmetic uses the same archive/base64/gzip reader and integrity primitives, but a separate stored-PNG decoder, global2^-149 F32 units, full Gram loop, and binary-search square roots.",
+    "original_v1_premise_failure_preserved": true
+  },
+  "open_blocker": {
+    "id": "J1-F32-HEAD-UNIFORM-BRIDGE",
+    "requirement": "Certify actual private head input range [-1,1]^16 and actual output error versus exact tanh(Wu+b) uniformly over the entire original ball/cube for the pinned executed PyTorch kernel. A bound <=1/1024 suffices; the exact supplementary corollary shows <=1/8 also suffices.",
+    "observed_native_error_bound": null,
+    "proved_native_error_bound": null,
+    "actual_F32_impossibility_claim": false,
+    "prohibited_shortcuts": "Sample agreement, finite training trajectories, typical float accuracy, or an unpinned backend are not a uniform theorem."
+  },
+  "execution": {
+    "pure_javascript": true,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "H_calls": 0,
+    "refs_changed": 0
+  }
+}

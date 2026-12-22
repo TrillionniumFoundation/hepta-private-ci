@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.j2.cold-qualification-registration.v1",
+  "family_id": "J2_cold_forward_qualification_v1",
+  "original_study_registration_git": "7f6c06fb22a9cdd59512bfd9ca1bdd982059109e",
+  "original_sources": {
+    "caller": "b84f782af6667c5a352fd30288e1f5057972b38b",
+    "selected_core": "2be8759629d71968068dab975ae034ed01e9678c",
+    "loader": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+    "joint_core": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+    "model": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+    "codec": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+    "NDU": "496220f29ebef58f818ae9a0331ce38c8f664295"
+  },
+  "qualification_caller": {
+    "bytes": 23504,
+    "sha256": "638d54735c5627522deef69b6f5e1bf4a9212b6be9c32fb9474548c11efae2b3",
+    "git_blob": "19bd2ed74c15050d2f6587aa381dc26e1a29ab96"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "device": "cpu"
+  },
+  "torch_config_sha256": "cd818ce1023b8ac3851c5dfc430f9b0c42fcf72d1d3fe1caba197aae9e73e0cc",
+  "route_order": [
+    "identity",
+    "selected_overwrite",
+    "selected_residual_quarter",
+    "numeric_identity_text_head"
+  ],
+  "route_parameters": {
+    "identity": {
+      "kind": "residual",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "text": "copy"
+    },
+    "selected_overwrite": {
+      "kind": "overwrite",
+      "alpha": [
+        "1",
+        "1"
+      ],
+      "text": "head"
+    },
+    "selected_residual_quarter": {
+      "kind": "residual",
+      "alpha": [
+        "1",
+        "4"
+      ],
+      "text": "head"
+    },
+    "numeric_identity_text_head": {
+      "kind": "residual",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "text": "head"
+    }
+  },
+  "original_warm_native_requests": {
+    "identity": "89be1ea1628cac4b4c4a0c82abfdea1d0a424ca6",
+    "selected_overwrite": "9fbf6e5107f4c4449f1b3decf94b6f71eddc535c",
+    "selected_residual_quarter": "8fea688ddff729678741047818966ec6f9d42d51",
+    "numeric_identity_text_head": "035b40e516f535a477d7b65b4210651608eee5b3"
+  },
+  "current_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+  "train_ids": [
+    "P06_02",
+    "P09_01",
+    "P14_03",
+    "P08_25",
+    "P15_11",
+    "P16_02",
+    "P12_05",
+    "P22_105"
+  ],
+  "price_grid": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "additional_qualification_budget": {
+    "routes": 4,
+    "cohorts_per_route": 1,
+    "contexts_per_cohort": 8,
+    "model_methods_per_route": {
+      "identity": 944,
+      "selected_overwrite": 1520,
+      "selected_residual_quarter": 1520,
+      "numeric_identity_text_head": 1088
+    },
+    "new_encoder_calls": 0,
+    "new_encoder_VJP_calls": 0,
+    "new_gradients": 0,
+    "new_parameter_updates": 0,
+    "training_runs": 0
+  },
+  "resources": {
+    "science_CPU_wall": [
+      33,
+      43
+    ],
+    "publication_CPU_wall": [
+      38,
+      48
+    ],
+    "child_CPU": [
+      45,
+      46
+    ],
+    "child_wall": 60,
+    "child_AS": 1073741824,
+    "child_FSIZE": 4194304,
+    "child_NOFILE": 64,
+    "child_CORE": 0,
+    "affinity": [
+      0
+    ],
+    "nice_minimum": 15,
+    "additional_H_memory": 536870912,
+    "additional_H_CPU_percent": 100
+  },
+  "inputs": {
+    "max_files": 16,
+    "max_file_bytes": 4194304,
+    "max_total_bytes": 8388608,
+    "maximum_declared_worst_case_bytes": 7181266,
+    "origin_parameter_file_reloaded": false,
+    "original_sphere_transfer": "Exact identical current bytes plus unchanged post-forward checkpoint; original warm full-sphere proof is preserved."
+  },
+  "media": {
+    "magic_hex": "48455054414a32434f4c447631000000",
+    "record_header": "<BBHI",
+    "contexts_per_shard": 4,
+    "shards": 2,
+    "maximum_shard_bytes": 3642468,
+    "maximum_media_bytes": 7284936,
+    "result_cap": 32768,
+    "maximum_total_outputs_bytes": 7317704,
+    "existing_science_output_cap": 7340032,
+    "keep_every_payload_instance": true
+  },
+  "scope": {
+    "qualification_only": true,
+    "original_study_changed": false,
+    "literal_historical_warm_media_available": false,
+    "cold_raw_bytes_vs_all_warm_hashes_required": true,
+    "independent_full_media_decode_required_after_native": true,
+    "free_STOP_global_optimum_claimed": false,
+    "silent_retry": false
+  }
+}

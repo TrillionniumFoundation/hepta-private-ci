@@ -1,0 +1,38 @@
+--- a/ndu_time_scale_and_local_allocation_proof.md
++++ b/ndu_time_scale_and_local_allocation_proof.md
+@@ -37,7 +37,7 @@
+ 
+ ## 2. 离散NDU的单调性、不变域和稳定性
+ 
++以下固定风险系数kappa>=0。对于概率p与子值v∈I=[ell,u]，定义
+-对于概率p与子值v∈I=[ell,u]，定义
+ 
+ \[
+ C_p(v)=\mu-\kappa\operatorname{Var}_p(v),\qquad \mu=\sum_i p_i v_i.
+@@ -77,7 +77,7 @@
+ 
+ ## 3. 固定h细化时间会退化
+ 
++现有h(x)=9x/8+x^3/64。考虑常状态、无噪声、无费用与running reward，并且不允许提前STOP，终值g>0。分成N步但每步保持同一个h时，
+-现有h(x)=9x/8+x^3/64。考虑常状态、无噪声、无费用与running reward，终值g>0。分成N步但每步保持同一个h时，
+ 
+ \[
+ U_0=h^{-N}(g),\qquad 0\le U_0\le(8/9)^N g\to0.
+@@ -260,7 +260,7 @@
+ 
+ 推理固定theta，根据状态和剩余预算选w、总强度a与STOP，执行联合forward、观察实际四路提交并更新状态。例如db=-a c(w)dt会引入-a c(w)V_b，预算价格由价值函数内生决定。
+ 
++训练应让同一个根NDU穿过状态、共享主干、四头与encoder。对于固定h、固定kappa及递归U=h^-1(C_p(v))的可微有限世界，
+-训练应让同一个根NDU穿过状态、共享主干、四头与encoder。对于固定h、可微有限世界，
+ 
+ \[
+ dU=\frac{\sum_i p_i[1-2\kappa(v_i-\mu)]\,dv_i+
+@@ -268,7 +268,7 @@
+ \qquad\sum_i dp_i=0.
+ \]
+ 
++若采用第2节含running reward的算子，分子还须加入Delta dr。若h本身训练，还须在分子加入-d_theta h(U)；当前注册h固定。机会概率的参数导数不能丢弃，也不能把四个独立头loss相加当作全局递归效用。硬codec、离散选择和STOP边界的代理梯度须单独检验，不能称为真实目标的无偏梯度。
+-若h本身训练，还须在分子加入-d_theta h(U)；当前注册h固定。机会概率的参数导数不能丢弃，也不能把四个独立头loss相加当作全局递归效用。硬codec、离散选择和STOP边界的代理梯度须单独检验，不能称为真实目标的无偏梯度。
+ 
+ 固定theta，若近似continuation value相对真值有统一误差epsilon，求解动作距其近似最大值至多eta，则真值单步贪心损失至多2L_Delta epsilon+eta；再次用稳定性可逐步累积性能差。训练样本上的critic误差不等于全状态统一误差。
+ 

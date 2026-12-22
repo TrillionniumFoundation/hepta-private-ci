@@ -1,0 +1,126 @@
+{
+  "schema": "hepta-ndu-five-action-quantization-constants-audit-v1",
+  "checks": 17,
+  "utility": "U(p,x)=h^{-1}(sum p_i x_i - Var_p(x)/4), h(u)=9u/8+u^3/64; x in [0,1]",
+  "constants": {
+    "value_supnorm_L": [
+      "8",
+      "9"
+    ],
+    "probability_total_variation_L": [
+      "10",
+      "9"
+    ],
+    "two_levels_per_node_TV_L": [
+      "170",
+      "81"
+    ],
+    "hamilton_rows": [
+      {
+        "remainder_count": 0,
+        "integer_mass_TV_upper": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "remainder_count": 1,
+        "integer_mass_TV_upper": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "remainder_count": 2,
+        "integer_mass_TV_upper": [
+          "6",
+          "5"
+        ]
+      },
+      {
+        "remainder_count": 3,
+        "integer_mass_TV_upper": [
+          "6",
+          "5"
+        ]
+      },
+      {
+        "remainder_count": 4,
+        "integer_mass_TV_upper": [
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "hamilton_integer_mass_TV_max": [
+      "6",
+      "5"
+    ],
+    "coverage_scale": [
+      "11",
+      "16"
+    ],
+    "fine64_mass_quantum": [
+      "1",
+      "1152921504606846976"
+    ],
+    "max_local_TV": [
+      "33",
+      "46116860184273879040"
+    ],
+    "max_two_level_checkpoint_error": [
+      "187",
+      "124515522497539473408"
+    ],
+    "max_two_checkpoint_gap_error": [
+      "187",
+      "62257761248769736704"
+    ]
+  },
+  "counterexample": {
+    "kind": "constant-outcome local law; not a claim of reachable parameters in a specific learned model",
+    "baseline_reward": [
+      "289",
+      "512"
+    ],
+    "improved_reward": [
+      "1212153857",
+      "2147483648"
+    ],
+    "baseline_Q32_integer": "2424307712",
+    "improved_Q32_integer": "2424307714",
+    "baseline_exact_utility": [
+      "1",
+      "2"
+    ],
+    "improved_exact_utility_open_interval": [
+      [
+        "2147483649",
+        "4294967296"
+      ],
+      [
+        "65537",
+        "131072"
+      ]
+    ],
+    "real_gain_strictly_greater_than": [
+      "1",
+      "4294967296"
+    ],
+    "both_Q16_nearest_round": "32768",
+    "Q16_erases_real_gain": true
+  },
+  "limitations": [
+    "Hamilton statement assumes exact floors and ordering of the five exact fractional remainders; it does not bound arbitrary floating-point prequantization, normalization or sorting error.",
+    "Shared random/group mixing weights are fixed nonnegative convex mixtures. If they change, their own TV error must also be charged.",
+    "The 170/81 coefficient is for two risk-recursion levels, with at most epsilon conditional probability TV at each relevant node and unchanged leaf rewards.",
+    "Per-checkpoint bound does not certify a difference between two checkpoints without charging both endpoints.",
+    "No proof here connects actual PyTorch kernels, exp/tanh evaluation, codec arithmetic, or a specific controller implementation to these exact probabilities."
+  ],
+  "checker": {
+    "bytes": 4817,
+    "sha256": "73807a104ee7b75971a92f09c5409fc0a801e16ad74da658c8d6f1e093e174a6",
+    "git_blob": "17172e7dd20803a82a46410745b979fea9616f3a",
+    "normal_fullfetch": true
+  }
+}

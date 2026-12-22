@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.R24.root-lottery-portfolio-replay.v1",
+  "passed": true,
+  "mathematical_checks": 86,
+  "interface_checks": 27,
+  "whole_results_equal": true,
+  "proof": {
+    "bytes": 13727,
+    "sha256": "a2cb85d6ed929b17c5b32562bdc4eb986c112e2c64bc455ac1fd6dc787cca5a9",
+    "git_blob": "e6279515b5a26bb69d98379597304448cebc2b96"
+  },
+  "math_source": {
+    "bytes": 8086,
+    "sha256": "88e1464cf99421d00eb0449b8d620dde4559a95abd742f9e7689e873a69205e2",
+    "git_blob": "2ac21fc48a6904a89cd21a35433b685b5706c4c8"
+  },
+  "interface_source": {
+    "bytes": 5193,
+    "sha256": "ae2b466e6fef7f526044495a075d57d88aef4ae365b60b2706821f2e444c4d4b",
+    "git_blob": "4762c7ce622331783c0710f7ef4ff83a9c0c8017"
+  },
+  "results": {
+    "math": {
+      "bytes": 11915,
+      "sha256": "928d626439ffa43ede93c493553d950e9cd456025f392abf4360ea71bdfede45",
+      "git_blob": "7dcecf2b8978b7c742be526402b5f4ed679c0a36"
+    },
+    "interfaces": {
+      "bytes": 3854,
+      "sha256": "ebbcb4fd1415547c8636ec87791da8589c5abb118c21a7ed8d85c05e9d6ae3b9",
+      "git_blob": "14d371f40e0ddab4465a4eef75270d9bc3b46232"
+    }
+  },
+  "inputs": [
+    {
+      "name": "J1 core",
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    {
+      "name": "actual NDU evaluator",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    {
+      "name": "original shared model",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    {
+      "name": "J2 selected-output core",
+      "bytes": 19131,
+      "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683",
+      "git_blob": "2be8759629d71968068dab975ae034ed01e9678c"
+    },
+    {
+      "name": "J1 registration",
+      "bytes": 24159,
+      "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+      "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+    },
+    {
+      "name": "independent J1 evaluator source",
+      "bytes": 13234,
+      "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+      "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+    },
+    {
+      "name": "actual codec",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    }
+  ],
+  "native_model_calls": 0,
+  "scope": "Exact finite identities and source interfaces. Shared-neural optimizer, full-modal training and continuous-time HJB convergence not implied."
+}

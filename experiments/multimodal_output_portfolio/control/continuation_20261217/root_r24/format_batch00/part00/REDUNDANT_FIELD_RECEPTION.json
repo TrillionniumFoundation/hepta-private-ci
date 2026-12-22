@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.R24.fmt-full-content-reconstruction.v1",
+  "part": 0,
+  "original_result": {
+    "bytes": 238191,
+    "sha256": "b68b2a020c50ec44a24dfd04fd44ffc1d6b400e26a31c8a061fb05ee9b03f0b7",
+    "git_blob": "fe7bb3820436a8a42a1fd938f3cd292365352a58"
+  },
+  "original_input": {
+    "bytes": 860367,
+    "sha256": "421cebd8fb350c109a69438c42d475886c82ae6da0fffc26889f9580931aa72b",
+    "git_blob": "76156362f890f3005e7de9d9e4e0f861eefa7b5f"
+  },
+  "entries": [
+    {
+      "paths": [
+        "FORMAT_SELECTION.json"
+      ],
+      "pin": {
+        "bytes": 100832,
+        "sha256": "ba8bd4c4aa9e7f64fbef6ad1515ecd7833ae4d27da9fae9f108f8495bb1c207e",
+        "git_blob": "1a0454ab2f13416ed512dcc9db75bd30e42a45db"
+      },
+      "basis": "Exact original canonical encoding of full formatter_selection already in original RESULT",
+      "fresh_native_file_download": false
+    },
+    {
+      "paths": [
+        "git_003.stdout"
+      ],
+      "pin": {
+        "bytes": 41,
+        "sha256": "9f6ecd1461ceff11eac1139d2a32c394142f845e3bed492675c55aba8ef731e1",
+        "git_blob": "66338a1a3b1a7d38cc6fe55ad79fd2a57f0f1b39"
+      },
+      "basis": "Complete original baseline identity field from full RESULT plus terminal newline; independently matched actual whole log pin",
+      "fresh_native_file_download": false
+    },
+    {
+      "paths": [
+        "git_004.stdout"
+      ],
+      "pin": {
+        "bytes": 41,
+        "sha256": "544349a76ff31fd9e30bab04eab17faf81a84cb1bb2452c250bba16490c172a7",
+        "git_blob": "e57599a65dda6a2208bf1fa755238c78227bb404"
+      },
+      "basis": "Complete original baseline identity field from full RESULT plus terminal newline; independently matched actual whole log pin",
+      "fresh_native_file_download": false
+    },
+    {
+      "paths": [
+        "git_007.stdout",
+        "git_010.stdout"
+      ],
+      "pin": {
+        "bytes": 12065,
+        "sha256": "b10a46a183f02929a5cb1cea7a83bf12cecb97e849c197f62dad022d2682c308",
+        "git_blob": "518dcdacaf747ebde6c8bcc858b3b6fb795b0f50"
+      },
+      "basis": "Complete original untracked path bytes reconstructed from frozen full input paths; independently matched actual native whole log pin",
+      "fresh_native_file_download": false
+    }
+  ],
+  "scope": "All bytes reconstructed completely and checked against actual native size/SHA256/Git pins; these are not new H downloads. Remaining full source originals are already included in the original exact frozen request."
+}

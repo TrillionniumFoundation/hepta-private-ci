@@ -1,0 +1,741 @@
+{
+  "schema": "hepta.j2.cold-completed-verifier-full-input-map.v1",
+  "entry": "verifyJ2ColdCompleted(input,I,sources)",
+  "entry_source": {
+    "bytes": 28018,
+    "sha256": "5312637a0ab9b645d32ea7bbe1a5211c170b24e6b28a7b473a9f1df4a68613f2",
+    "git_blob": "ae93063b2945068891dffc5265e778c014c5d5a0"
+  },
+  "integrity_helper": {
+    "bytes": 3138,
+    "sha256": "3ccaaa49e1593d93b538b6edd7e2965d815389776cc4c418fdbc17fc3e3717fd",
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "sources": {
+    "warm": {
+      "bytes": 28923,
+      "sha256": "8a613f0d511865ae0102425eb750b5988668420ece54658c1bafa1588aa5d2a9",
+      "git_blob": "6637440c06470b4b1d733874f7710835e1b2c82a"
+    },
+    "math": {
+      "bytes": 13234,
+      "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+      "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+    },
+    "gzip": {
+      "bytes": 4580,
+      "sha256": "3d9b2111aa6cbd46207e00a7a0dc9f9610775c19fa7868913f92f7d1ba6c6bef",
+      "git_blob": "12e222b5b90ed8907c64b1f09ef0d65212f96904"
+    },
+    "adapter": {
+      "bytes": 13713,
+      "sha256": "770d26be21dd9f6f62e6ef2c73def015d3584ede16f19032bdca32a7fd6e3389",
+      "git_blob": "aaf813a7d9b1ec985d93a74096bfc5412e8969cb"
+    },
+    "codec": {
+      "bytes": 10696,
+      "sha256": "feba82f52d2cc6e83797742b89ff6a482ca3565fff26d483224398badb15e752",
+      "git_blob": "a32dc71ad69281bf498c947013541253c5dc2da1"
+    },
+    "media": {
+      "bytes": 10079,
+      "sha256": "05b193270788f64d42867ea88fa662ab8a6cb419cbadd685561a953e76fd7fbc",
+      "git_blob": "7a0a736fd663de215cc1d3d0163e5cab044bd6a7"
+    },
+    "builder": {
+      "bytes": 5393,
+      "sha256": "22cd8f3502513ce58fe8f6145210b0120a259d207493761cc15742c1e2233f36",
+      "git_blob": "03889e46e682e75147d90e5727e82be9cc558ee9"
+    }
+  },
+  "bankBase64": {
+    "bytes": 1197506,
+    "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+    "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/BANK_ORIGINALS.tar.gz",
+    "encoding": "base64",
+    "native_original_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/BANK_ORIGINALS.tar.gz",
+    "decoded_tar_bytes": 1914880,
+    "archive_members": 145,
+    "manifest_bytes": 61803,
+    "manifest_sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+  },
+  "warm_common_binary_inputs": {
+    "current": {
+      "bytes": 3308492,
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/CURRENT.f32",
+      "ref": "56810a62227ac14c42a47d05c9254d3a21c9f9e6"
+    },
+    "origin": {
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/recovered_inputs/THETA0.f32",
+      "ref": "56810a62227ac14c42a47d05c9254d3a21c9f9e6"
+    },
+    "priorBaseline": {
+      "bytes": 21861,
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+      "git_blob": "26ac4dad3c31a5800ac2729d33006f8036ced692",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r23/joint_price_family/local_baseline/actual/work/J1_BASELINE.json.gz",
+      "ref": "56810a62227ac14c42a47d05c9254d3a21c9f9e6"
+    }
+  },
+  "routes": [
+    {
+      "route": "identity",
+      "warmReceipt": {
+        "bytes": 25019,
+        "sha256": "53c1ade6e829ee51ac71243a024f53242f57213112dcb0241d489dd1adcc6cab",
+        "git_blob": "ddd84a030c892963dd2112a221315af8539c86d4",
+        "fully_independently_replayed_by_this_agent": true
+      },
+      "warm": {
+        "text_fields": {
+          "request": {
+            "bytes": 345816,
+            "sha256": "7fb4802f8511d80cf9b8bf8930532ca8fa3fc3d5d392b8e1fcd016b6f71000cc",
+            "git_blob": "89be1ea1628cac4b4c4a0c82abfdea1d0a424ca6"
+          },
+          "launch": {
+            "bytes": 41312,
+            "sha256": "c29b63ed518c57043973a46d4938d135c5c3acf429b4f6cab578dc4cfc9ea912",
+            "git_blob": "fecde42de8584f659f5c26738097d803749a4345"
+          },
+          "status": {
+            "bytes": 559,
+            "sha256": "ad8a0c251a5a8a75b6c942ac496859cf1a0928a1c2eebcdda04c9e425648d873",
+            "git_blob": "f86932dc26711968431d564572d1e3c1a765199e"
+          },
+          "houtput": {
+            "bytes": 2197,
+            "sha256": "357bfef85560827942ed312781c4a8c6db92a72d75bb65ab0dd033f188deba2c",
+            "git_blob": "93395b747fcb9e2caa6e7da92aa20acce9eacfcb"
+          },
+          "outer": {
+            "bytes": 23194,
+            "sha256": "5445496d62e4da315a9781e66c2dfa61febf50d0a21a24728ebdac46ab2a63ac",
+            "git_blob": "aca0eaab0d4b6a19c983d8408cfebb1468918d07"
+          },
+          "manifest": {
+            "bytes": 2557,
+            "sha256": "e6386713356759a02f46db2128c4eaf35c8f36efcfd0498bacd291fa76310ea8",
+            "git_blob": "85f83636ab61819dd3c226ffa2da62183381fa33"
+          },
+          "rawRoots": {
+            "bytes": 280644,
+            "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+            "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+          }
+        },
+        "outputs": {
+          "J2_CHILD.stdout": {
+            "bytes": 755,
+            "sha256": "016cfe30a2fa3719052194e4f3b6cc24799c820d2e94c98aa32b87f8345cdd9d",
+            "git_blob": "7292eb68b3c34750ad0610b5835de24a6d5a77a2"
+          },
+          "J2_CHILD.stderr": {
+            "bytes": 432,
+            "sha256": "a02e2559c4731467704f18d4c7a27bbde63075ad91475063cac164d535191c70",
+            "git_blob": "5825658c9ef855732eb071661a548ef7dec88322"
+          },
+          "work/hepta-input-attestation.json": {
+            "bytes": 4948,
+            "sha256": "b60698ef94503f361213f0b83009da526cc942b96e73b918e38c91436d67d7af",
+            "git_blob": "34890b6e3efc3c278fc3bb8f01c3606990c5db3c"
+          },
+          "work/hepta-process-resources.json": {
+            "bytes": 2814,
+            "sha256": "865d3d404413cf08608fa144f8969d2e6b580ea0168af3bb127c0ff7aab01d2f",
+            "git_blob": "67e5982042551d9d49c563c34ed0a3b785b5ac2a"
+          },
+          "work/J2_COHORT.json.gz": {
+            "bytes": 9068,
+            "sha256": "420432e69f5d29ed9e1f6d8ad1e3a3418838739f742da4298a8bbbf2ca5e1d35",
+            "git_blob": "5d290d246a577dc6b0f641e13b23afc344be54da"
+          },
+          "work/J2_AUDIT.json.gz": {
+            "bytes": 648029,
+            "sha256": "aaf0bd76004de5b8fcd3fda8a320ac71b1e9e4dc166a61b410e6897e8080e25d",
+            "git_blob": "7c82a84518781e48bd8ac7a9b9ccb1dffaca819c"
+          },
+          "work/J2_RESULT.json": {
+            "bytes": 26877,
+            "sha256": "a4285138ac2056fc4c42be32fd197108aaa477378505dfffdb14039f89cb5402",
+            "git_blob": "5bd482e5501ca3096caa9cd833ba59165d8b3947"
+          }
+        },
+        "binary_outputs_ref": "3c0cb855921fa76edceb0f6029c2058442b97c17",
+        "binary_outputs_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/selected_restoration/route00/actual/",
+        "common_binary_field_mapping": {
+          "currentBase64": "current",
+          "originBase64": "origin",
+          "priorBaselineBase64": "priorBaseline"
+        }
+      },
+      "cold": {
+        "request": {
+          "bytes": 401983,
+          "sha256": "d8c4c67d9de4745ae3ea911e5367be3e2be4c16743cb0bcb56437ec3a27af9c7",
+          "git_blob": "30b2a91c3b71e6d3b4056e8798c6a4fe78effdd4"
+        },
+        "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00",
+        "expected_idempotency_key": "ndu-j2-cold-forward-v1-78f7aa19a9480385a4af7ab1",
+        "native_job": null,
+        "launch": null,
+        "status": null,
+        "houtput": null,
+        "outer": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/ROG_RESULT.json",
+          "pin": null
+        },
+        "manifest": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/ROG_MANIFEST.json",
+          "pin": null
+        },
+        "outputs": {
+          "J2_COLD_CHILD.stdout": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/J2_COLD_CHILD.stdout",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "J2_COLD_CHILD.stderr": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/J2_COLD_CHILD.stderr",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-input-attestation.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work/hepta-input-attestation.json",
+            "complete_raw_bytes_max": 131072,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-process-resources.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work/hepta-process-resources.json",
+            "complete_raw_bytes_max": 65536,
+            "representation": "text",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_0.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work/J2_COLD_MEDIA_0.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_1.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work/J2_COLD_MEDIA_1.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_RESULT.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-00/work/J2_COLD_RESULT.json",
+            "complete_raw_bytes_max": 32768,
+            "representation": "text",
+            "pin": null
+          }
+        },
+        "future_values_must_come_from_original_complete_terminal_and_original_manifest": true,
+        "stale_or_partial_or_UNKNOWN_record_is_not_a_completed_input": true
+      }
+    },
+    {
+      "route": "selected_overwrite",
+      "warmReceipt": {
+        "bytes": 25641,
+        "sha256": "a91a5e0555e9c27379c43e9c2e7517b3ca4ae34faa0f42951fd13398a7c7508f",
+        "git_blob": "d931b55b8c2ea5c4312aac5a921ba5850c0d9c2a",
+        "fully_independently_replayed_by_this_agent": true
+      },
+      "warm": {
+        "text_fields": {
+          "request": {
+            "bytes": 345856,
+            "sha256": "7df243d09734024cd78c868565323903a8d57328959a6f634e4964bcb109bdbd",
+            "git_blob": "9fbf6e5107f4c4449f1b3decf94b6f71eddc535c"
+          },
+          "launch": {
+            "bytes": 41311,
+            "sha256": "cc0639dc5763790a764fd2f0ec1f4a2132d1667c275ec105ba06925cc7d07caa",
+            "git_blob": "4a17bae1c1d418ac4ac69c4d400d19c534b90ef5"
+          },
+          "status": {
+            "bytes": 730,
+            "sha256": "faa0da7a549c9060839c3d36aaeb3c5fb874c9828c2988cf51506ce090579d0d",
+            "git_blob": "71924afa72cb80f8fea51acd51cd429f9cb77d7d"
+          },
+          "houtput": {
+            "bytes": 2295,
+            "sha256": "b928e7d8f5c1b0be4fb13f25168b9616b26dcb1729a0657fb0a3b88795ae2815",
+            "git_blob": "779a7a7e98dd044b2261eab7a02fa19788217dd1"
+          },
+          "outer": {
+            "bytes": 23510,
+            "sha256": "a5b0e619b53d4925150db3ea3b7b11b51239d66a2a4c7134c434efeefd98dc43",
+            "git_blob": "46dd33cc92afc0864ab89e8f17809e7da79be5cf"
+          },
+          "manifest": {
+            "bytes": 2578,
+            "sha256": "bc2617adfaa042d60592f54d3c392072b8315027a80a4a7af611646e1683d9fe",
+            "git_blob": "7bde8637130f44d5baa00579e0b9538d37505fd0"
+          },
+          "rawRoots": {
+            "bytes": 280644,
+            "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+            "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+          }
+        },
+        "outputs": {
+          "J2_CHILD.stdout": {
+            "bytes": 756,
+            "sha256": "4987145317c8143575b96925a27757870c077e34aa4fa0522d42c31d8f7c1952",
+            "git_blob": "72fd581697f3effed2c80b566b491066d1ec8132"
+          },
+          "J2_CHILD.stderr": {
+            "bytes": 432,
+            "sha256": "7c8c2a197efbe6076b242cbebcaa1cc7dc62017b8bebf03819788b1c620c186e",
+            "git_blob": "1cdd2ed969b3072b2c4438b0ac9dce483b2e6a0a"
+          },
+          "work/hepta-input-attestation.json": {
+            "bytes": 4958,
+            "sha256": "fb53ca4a255ded88b9c3ed15518ce987cc864d7f03d9b128aca7859b0d6fcd2c",
+            "git_blob": "6d2707d4e408a9b28ac3d5d87a7115219c3efa42"
+          },
+          "work/hepta-process-resources.json": {
+            "bytes": 2824,
+            "sha256": "530e092f54d188c9e11d5f7b18d41b2e31975973c622478c5e9edb3c16158acb",
+            "git_blob": "3103d6d8ee9f384e7b1b6ec28ec81f0ca5a6106d"
+          },
+          "work/J2_COHORT.json.gz": {
+            "bytes": 17167,
+            "sha256": "40845644e3f93103a46e18432bba0bce690cf35c32cded69adbc1c7550fef0e5",
+            "git_blob": "ae34dd6063f844dd89b9e0a0cff5a72da5e84eb2"
+          },
+          "work/J2_AUDIT.json.gz": {
+            "bytes": 878238,
+            "sha256": "0f8fc306bf60829263623fe14d4363f835a5ea04e9cc442739a93ee09359de9d",
+            "git_blob": "9ae08ccf3c7f21705a7ec4d978e79774e4cff0a8"
+          },
+          "work/J2_RESULT.json": {
+            "bytes": 32123,
+            "sha256": "dfe1a8b1e6be81109818302908d83e5fc1e78c19f80f947729753ee8149474ca",
+            "git_blob": "37c9c5bfa6f7a5751fd3337783a69a2691db9cdf"
+          }
+        },
+        "binary_outputs_ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+        "binary_outputs_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/selected_restoration/route01/actual/",
+        "common_binary_field_mapping": {
+          "currentBase64": "current",
+          "originBase64": "origin",
+          "priorBaselineBase64": "priorBaseline"
+        }
+      },
+      "cold": {
+        "request": {
+          "bytes": 402732,
+          "sha256": "f34e5b962991138e71dfca4a90833751c97bdee7739e2d9f303379db3d8f46ca",
+          "git_blob": "846632d5996138af4faef5bd65700874258a9dce"
+        },
+        "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01",
+        "expected_idempotency_key": "ndu-j2-cold-forward-v1-ca5491f7bb58bf5521c6fec4",
+        "native_job": null,
+        "launch": null,
+        "status": null,
+        "houtput": null,
+        "outer": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/ROG_RESULT.json",
+          "pin": null
+        },
+        "manifest": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/ROG_MANIFEST.json",
+          "pin": null
+        },
+        "outputs": {
+          "J2_COLD_CHILD.stdout": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/J2_COLD_CHILD.stdout",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "J2_COLD_CHILD.stderr": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/J2_COLD_CHILD.stderr",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-input-attestation.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/work/hepta-input-attestation.json",
+            "complete_raw_bytes_max": 131072,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-process-resources.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/work/hepta-process-resources.json",
+            "complete_raw_bytes_max": 65536,
+            "representation": "text",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_0.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/work/J2_COLD_MEDIA_0.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_1.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/work/J2_COLD_MEDIA_1.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_RESULT.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-01/work/J2_COLD_RESULT.json",
+            "complete_raw_bytes_max": 32768,
+            "representation": "text",
+            "pin": null
+          }
+        },
+        "future_values_must_come_from_original_complete_terminal_and_original_manifest": true,
+        "stale_or_partial_or_UNKNOWN_record_is_not_a_completed_input": true
+      }
+    },
+    {
+      "route": "selected_residual_quarter",
+      "warmReceipt": {
+        "bytes": 25620,
+        "sha256": "908ba7aebcc06ecbbf63e24a93bfaabfdb7ee10e25e39eddbeaabb8bde5985a4",
+        "git_blob": "3e66f779b0b0f824f7b9171b50d3e740acd5e53f",
+        "fully_independently_replayed_by_this_agent": true
+      },
+      "warm": {
+        "text_fields": {
+          "request": {
+            "bytes": 345884,
+            "sha256": "940221142e93d908843f984e8a07a164bab5ec57e0dffae08114dc96707b22b3",
+            "git_blob": "8fea688ddff729678741047818966ec6f9d42d51"
+          },
+          "launch": {
+            "bytes": 41310,
+            "sha256": "f2533b3fb03a061a3062014c1ec3922d8ada87a6ad768638608a2eb6c7801613",
+            "git_blob": "0c44588b68260416593055aa5f0be853019c7252"
+          },
+          "status": {
+            "bytes": 558,
+            "sha256": "82f051cc24de4075764510e2965fc47d4dca32884d92712d3ac5f62967c4f7fb",
+            "git_blob": "5f1ea1a67c5f8af60f012c518d7453bd79b841cf"
+          },
+          "houtput": {
+            "bytes": 2199,
+            "sha256": "cc57317bb03df5c1214a51c2f5e9ebd7e3bbee85cdabf632d04676d0270826a5",
+            "git_blob": "57b76ea5e8338f87c7c98797e4d3c0bc95ce8541"
+          },
+          "outer": {
+            "bytes": 23534,
+            "sha256": "2991b389e5059755b742fcdd28065a163d7152c42b738c320c7a564ab33e3f3f",
+            "git_blob": "299601c4d6d7b75d6c41dac1fcc1c1b0c8e242ae"
+          },
+          "manifest": {
+            "bytes": 2592,
+            "sha256": "d58556882663d0e6149afc49d7cf45513eaa3f478187d078f1beb8d909a9a481",
+            "git_blob": "b3d3c4150c3c61725ddb02d68dd1f04489dc282a"
+          },
+          "rawRoots": {
+            "bytes": 280644,
+            "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+            "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+          }
+        },
+        "outputs": {
+          "J2_CHILD.stdout": {
+            "bytes": 756,
+            "sha256": "8ff81211fc9f2cdca41592f5ab5c127c29fa25e534b3b97f10b2f6a7d0405b07",
+            "git_blob": "aafa5aa2948cf58eb162858022f924d010bbaf64"
+          },
+          "J2_CHILD.stderr": {
+            "bytes": 432,
+            "sha256": "52f4a3ef165f0a4cec777fbbb01dc340efc962cdef25b43b43db8552f30fbdd5",
+            "git_blob": "fe8a811935b54f4f3f4e2be27c6a49946d46a410"
+          },
+          "work/hepta-input-attestation.json": {
+            "bytes": 4965,
+            "sha256": "b5a2edea653b73074e21c26fedc238e540a46d1725c21975d9236b4bd7e7ac8f",
+            "git_blob": "f4e30d4e4e2b0a83e9955b58ad465fe8e1daaebb"
+          },
+          "work/hepta-process-resources.json": {
+            "bytes": 2831,
+            "sha256": "2d4c62754a3e4fa3c5f0338e654aeb81d9834a0f06f90ea380b4fb6c488a96a0",
+            "git_blob": "7eccef1b83e3f5bf2be998adf4838b565ab0c6ca"
+          },
+          "work/J2_COHORT.json.gz": {
+            "bytes": 16978,
+            "sha256": "2f77c835b79e005c1fbd3745b8da21ab20f1cc31d0b06cdb829b66b8b134168e",
+            "git_blob": "94fe448436e2cb951a34e4f7d6a1719ae1278dde"
+          },
+          "work/J2_AUDIT.json.gz": {
+            "bytes": 882215,
+            "sha256": "6605ae6ad939ce084d006c707fd8ca925a2811181687ef1f6fc64e56b36ee166",
+            "git_blob": "ea07f0a535097d6efdd978586bdb22b6c4fcab14"
+          },
+          "work/J2_RESULT.json": {
+            "bytes": 31988,
+            "sha256": "4cd0a846cd9dd7da7041c94e4de5ef1ed7d82c0aa8b85ef3a5da529650d58a56",
+            "git_blob": "f21c44f06d58e8404f1c7bbe8104aeb8622b2507"
+          }
+        },
+        "binary_outputs_ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+        "binary_outputs_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/selected_restoration/route02/actual/",
+        "common_binary_field_mapping": {
+          "currentBase64": "current",
+          "originBase64": "origin",
+          "priorBaselineBase64": "priorBaseline"
+        }
+      },
+      "cold": {
+        "request": {
+          "bytes": 402746,
+          "sha256": "e31a576bdfa3354e39b66808301ab511c226108a161d9c7814098d7e7b3f0a8f",
+          "git_blob": "1429d3c2f5057d77b100837883cb975015a74a29"
+        },
+        "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02",
+        "expected_idempotency_key": "ndu-j2-cold-forward-v1-2dac6dc21c24dd889fce0a81",
+        "native_job": null,
+        "launch": null,
+        "status": null,
+        "houtput": null,
+        "outer": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/ROG_RESULT.json",
+          "pin": null
+        },
+        "manifest": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/ROG_MANIFEST.json",
+          "pin": null
+        },
+        "outputs": {
+          "J2_COLD_CHILD.stdout": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/J2_COLD_CHILD.stdout",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "J2_COLD_CHILD.stderr": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/J2_COLD_CHILD.stderr",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-input-attestation.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/work/hepta-input-attestation.json",
+            "complete_raw_bytes_max": 131072,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-process-resources.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/work/hepta-process-resources.json",
+            "complete_raw_bytes_max": 65536,
+            "representation": "text",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_0.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/work/J2_COLD_MEDIA_0.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_1.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/work/J2_COLD_MEDIA_1.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_RESULT.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-02/work/J2_COLD_RESULT.json",
+            "complete_raw_bytes_max": 32768,
+            "representation": "text",
+            "pin": null
+          }
+        },
+        "future_values_must_come_from_original_complete_terminal_and_original_manifest": true,
+        "stale_or_partial_or_UNKNOWN_record_is_not_a_completed_input": true
+      }
+    },
+    {
+      "route": "numeric_identity_text_head",
+      "warmReceipt": {
+        "bytes": 25342,
+        "sha256": "6c7c4931ec1aad6836d27b6312743c03746a2af4fc30f14046d5c1e6abf5e62d",
+        "git_blob": "7dc9638fd7934dd5d685f15bb7fbdb059282af51",
+        "fully_independently_replayed_by_this_agent": true
+      },
+      "warm": {
+        "text_fields": {
+          "request": {
+            "bytes": 345888,
+            "sha256": "874038d4d86682f9f0ad5c44e86f2edb85cab725fe7bbda2e57c8f90639b798c",
+            "git_blob": "035b40e516f535a477d7b65b4210651608eee5b3"
+          },
+          "launch": {
+            "bytes": 41311,
+            "sha256": "bc5a12c407b5a019c696c6f5644da7bc4e9ddccb9f6a7b06ac4bf02210801173",
+            "git_blob": "52475f1cae6529b9e17e74e5038ae46468ee20c7"
+          },
+          "status": {
+            "bytes": 558,
+            "sha256": "44b4896c8cf2002e6601d5db6e1323ca6038b4dcb438454cc2274703e68b1846",
+            "git_blob": "85280d480f55fb775d3d83caae0ec8720e33796b"
+          },
+          "houtput": {
+            "bytes": 2196,
+            "sha256": "bb12dc7fc72b0adcf5b5743d8e6928fbc0eb0fef27638dc3dd1981d1b13def5e",
+            "git_blob": "edaee816d3604e273191304b3a62a748aaa95121"
+          },
+          "outer": {
+            "bytes": 23310,
+            "sha256": "749708e9aead03f2bd9eb25a411e8890d7c3ca9916856f110979b41b1cbf68e2",
+            "git_blob": "778c48f2457db8b80d63afba6203a74bc6fc20d6"
+          },
+          "manifest": {
+            "bytes": 2593,
+            "sha256": "86ccf0c93c632de72a6e79924d414bc200866b45dafa9fc1e08cdcba9f867084",
+            "git_blob": "1d4095e4bfa0ef6929c07118e88e4678b9bc73f4"
+          },
+          "rawRoots": {
+            "bytes": 280644,
+            "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+            "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+          }
+        },
+        "outputs": {
+          "J2_CHILD.stdout": {
+            "bytes": 755,
+            "sha256": "957a21313a20b6ffb93d8cbb46f1b5d5d5c7918c22c32eff01bf801e8d3b43e0",
+            "git_blob": "bb09f57106ee476a13b872cd37aa95ee28eb195c"
+          },
+          "J2_CHILD.stderr": {
+            "bytes": 432,
+            "sha256": "47eee224022e5441a19633b9068204274cdac72cf2615490ddb6ddd4cb8000e4",
+            "git_blob": "8ce180d592cfd151df9b2a531fc0c11a611390f4"
+          },
+          "work/hepta-input-attestation.json": {
+            "bytes": 4966,
+            "sha256": "3e433d53d77f9f2fb50e3469d19ed5401d1b6e341becaa2a94daab5c42f6aaf8",
+            "git_blob": "46e34506828b912bb514815b36eea75d3c8c8d4d"
+          },
+          "work/hepta-process-resources.json": {
+            "bytes": 2832,
+            "sha256": "8a609873d17182af4276f0e988a456c936c558da9341718c49dc7afa27cd6f3b",
+            "git_blob": "0251d9b2137f870aa50c346393294973add79b1f"
+          },
+          "work/J2_COHORT.json.gz": {
+            "bytes": 9503,
+            "sha256": "1c90ba236f49274c48d7a7b12352564166660116cfa686afdd44468e05be875a",
+            "git_blob": "2c9702329e098489da46083ddb451f07d195e923"
+          },
+          "work/J2_AUDIT.json.gz": {
+            "bytes": 680141,
+            "sha256": "9a90997f1cfe8fabe607dde715181d60d28b24fe8bffe00f1e918f49d32232d1",
+            "git_blob": "283224d2b98df526cd4dd40cc9f7c10bc1800abf"
+          },
+          "work/J2_RESULT.json": {
+            "bytes": 27285,
+            "sha256": "b0c3860bfe5778048e36bc816ec8ee6818a378c5b3f4ba6c71889feae4f9d21f",
+            "git_blob": "d072dd2088a9ac6b6d096fc98bffe4cc42b1ee7e"
+          }
+        },
+        "binary_outputs_ref": "8e010c74f51a6424049fb2bffae7466c34990179",
+        "binary_outputs_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/selected_restoration/route03/actual/",
+        "common_binary_field_mapping": {
+          "currentBase64": "current",
+          "originBase64": "origin",
+          "priorBaselineBase64": "priorBaseline"
+        }
+      },
+      "cold": {
+        "request": {
+          "bytes": 402412,
+          "sha256": "94934a773ab76483a0f870d17750ac6dc2978bf0b918530690f5ff39fa7845ea",
+          "git_blob": "ad0b6f293e65630e68bad8b377e4854530dc88c8"
+        },
+        "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03",
+        "expected_idempotency_key": "ndu-j2-cold-forward-v1-ceba2ef0773701098137480d",
+        "native_job": null,
+        "launch": null,
+        "status": null,
+        "houtput": null,
+        "outer": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/ROG_RESULT.json",
+          "pin": null
+        },
+        "manifest": {
+          "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/ROG_MANIFEST.json",
+          "pin": null
+        },
+        "outputs": {
+          "J2_COLD_CHILD.stdout": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/J2_COLD_CHILD.stdout",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "J2_COLD_CHILD.stderr": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/J2_COLD_CHILD.stderr",
+            "complete_raw_bytes_max": 4194304,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-input-attestation.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/work/hepta-input-attestation.json",
+            "complete_raw_bytes_max": 131072,
+            "representation": "text",
+            "pin": null
+          },
+          "work/hepta-process-resources.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/work/hepta-process-resources.json",
+            "complete_raw_bytes_max": 65536,
+            "representation": "text",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_0.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/work/J2_COLD_MEDIA_0.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_MEDIA_1.bin": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/work/J2_COLD_MEDIA_1.bin",
+            "complete_raw_bytes_max": 3642468,
+            "representation": "base64",
+            "pin": null
+          },
+          "work/J2_COLD_RESULT.json": {
+            "native_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-cold-qualification-v1-03/work/J2_COLD_RESULT.json",
+            "complete_raw_bytes_max": 32768,
+            "representation": "text",
+            "pin": null
+          }
+        },
+        "future_values_must_come_from_original_complete_terminal_and_original_manifest": true,
+        "stale_or_partial_or_UNKNOWN_record_is_not_a_completed_input": true
+      }
+    }
+  ],
+  "collection_rules": [
+    "ROOT alone dispatches the exact original request once; no new idempotency key on UNKNOWN.",
+    "Wait for the actual child leader to be reaped and for original native terminal/H logs to be complete and durable.",
+    "Retain the original serialized launch/status/houtput records and exact ROG_RESULT/ROG_MANIFEST bytes.",
+    "Collect every listed actual file completely; media is binary and must not pass through UTF8 conversion, recompression, deduplication or a summary.",
+    "For Git fetch_file use encoding=base64 for each binary; remove only API base64 line-wrapping whitespace. The verifier recomputes the entire byte length/SHA/Git identity.",
+    "Replace null future pins only with pins obtained from complete actual bytes and compare against the original manifest before calling the verifier.",
+    "Pass the raw original file text rather than JSON.stringify of parsed native records.",
+    "Every complete input warm record is replayed first; cached full data can be reused only with the same exact pins.",
+    "A returned passed=true authenticates/validates a complete observed record; cold_qualified=true is the separate cold-equivalence and full-media/global-math conclusion.",
+    "The existing native all-three-price quality failure is preserved. Cold qualification does not make an ineligible original route eligible."
+  ],
+  "no_actual_cold_completed_record_claimed": true,
+  "H_calls": 0,
+  "refs_changed": 0
+}
