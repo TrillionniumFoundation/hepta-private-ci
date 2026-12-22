@@ -11,7 +11,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
-hia-native = ["hia-native-admission", "codex-hepta-types/hia-native"]
+hia-native = ["hia-native-admission", "codex-hepta-types/hia-native", "codex-utils-hia-native/memory-engram-resource-budget"]
 hia-native-admission = ["dep:codex-utils-hia-native", "codex-utils-hia-native/memory-candidate-admission"]
 
 [lints]

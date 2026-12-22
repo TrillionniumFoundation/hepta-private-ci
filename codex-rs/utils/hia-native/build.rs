@@ -42,6 +42,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
         link_native("memory_candidate_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_RESOURCE_BUDGET").is_some() {
+        link_native("memory_engram_resource_budget");
+    }
     if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
         link_native("knowledge_query_rules");
     }

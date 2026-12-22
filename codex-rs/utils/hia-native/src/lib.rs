@@ -64,6 +64,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-learned-order",
     feature = "tabular-grid-lookup",
     feature = "memory-candidate-admission",
+    feature = "memory-engram-resource-budget",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -372,6 +373,11 @@ pub use ndu_recursive::ndu_recursive;
 mod memory_candidate_admission;
 #[cfg(feature = "memory-candidate-admission")]
 pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "memory-engram-resource-budget")]
+mod engram_resource_budget;
+#[cfg(feature = "memory-engram-resource-budget")]
+pub use engram_resource_budget::memory_engram_resource_budget;
 
 #[cfg(feature = "tabular-grid-lookup")]
 mod tabular_grid_lookup;

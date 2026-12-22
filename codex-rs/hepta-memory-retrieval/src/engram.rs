@@ -467,31 +467,36 @@ impl EngramResourceReceiptV1 {
     }
 
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
-        if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
-            return Err(EngramErrorV1::SettlingStepLimitExceeded);
-        }
-        let candidate_records =
-            usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let expanded_nodes =
-            usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let traversed_synapses =
-            usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let active_nodes =
-            usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
-            return Err(EngramErrorV1::PolicyBoundExceeded);
-        }
-        if expanded_nodes > MAX_ENGRAM_NODES {
-            return Err(EngramErrorV1::NodeLimitExceeded);
-        }
-        if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
-            return Err(EngramErrorV1::ActiveNodeLimitExceeded);
-        }
-        let maximum_traversals = MAX_ENGRAM_SYNAPSES
-            .checked_mul(usize::from(self.settling_steps))
-            .ok_or(EngramErrorV1::Arithmetic)?;
-        if traversed_synapses > maximum_traversals {
-            return Err(EngramErrorV1::SynapseLimitExceeded);
+        #[cfg(feature = "hia-native")]
+        resource_budget::validate(self)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
+                return Err(EngramErrorV1::SettlingStepLimitExceeded);
+            }
+            let candidate_records =
+                usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let expanded_nodes =
+                usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let traversed_synapses =
+                usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let active_nodes =
+                usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
+                return Err(EngramErrorV1::PolicyBoundExceeded);
+            }
+            if expanded_nodes > MAX_ENGRAM_NODES {
+                return Err(EngramErrorV1::NodeLimitExceeded);
+            }
+            if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
+                return Err(EngramErrorV1::ActiveNodeLimitExceeded);
+            }
+            let maximum_traversals = MAX_ENGRAM_SYNAPSES
+                .checked_mul(usize::from(self.settling_steps))
+                .ok_or(EngramErrorV1::Arithmetic)?;
+            if traversed_synapses > maximum_traversals {
+                return Err(EngramErrorV1::SynapseLimitExceeded);
+            }
         }
         if self.receipt_digest != self.compute_digest() {
             return Err(EngramErrorV1::DigestMismatch("engram_resource"));
@@ -1532,6 +1537,10 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
         SynapseRelationV1::Contradicts => 7,
     }
 }
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_resource_budget.rs"]
+mod resource_budget;
 
 #[cfg(test)]
 #[path = "engram_tests.rs"]
