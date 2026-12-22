@@ -1,0 +1,844 @@
+{
+  "actual_generation_model_methods": 3248,
+  "actual_method_attempt_counters": {
+    "actual": {
+      "decode": 2336,
+      "emit": 2304,
+      "feedback": 2336,
+      "head": 2304,
+      "initial": 8,
+      "policy": 72,
+      "post_flow": 576,
+      "pre_flow": 288
+    },
+    "proxy": {
+      "backward": 8,
+      "head": 2304,
+      "initial": 8,
+      "policy": 72,
+      "post_flow": 64,
+      "pre_flow": 288
+    }
+  },
+  "actual_runtime": {
+    "actual_affinity_cpus": [
+      0
+    ],
+    "device": "cpu",
+    "python": "3.12.3",
+    "single_thread": true,
+    "torch": "2.14.1+cpu",
+    "torch_config_sha256": "cd818ce1023b8ac3851c5dfc430f9b0c42fcf72d1d3fe1caba197aae9e73e0cc"
+  },
+  "all_preceding_closed_slots": [
+    {
+      "H_job": "1a29d2be9db-d253-950f",
+      "accepted": false,
+      "next_baseline_producer_receipt_sha256": "7e1d9c8e044b46c0981c4b40dc733b6e561780321c8730b2de6a755410a3eb34",
+      "next_baseline_sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+      "next_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "receipt_sha256": "71aa481e81b7c6972a41a176a72e9577c35f2e60de6be41397f836f779115a36",
+      "report_kind": "actual_inner_report",
+      "retained_candidate": {
+        "bytes": 3308492,
+        "git_blob": "4e4b8d02f9303bc3096fa4a4d7f096572a0e952e",
+        "sha256": "1bed8ed50ad907d30ab857a6e9afe7f3bc46474746b3776262171a51ac2b6e40"
+      },
+      "slot": "price0_mean_0",
+      "slot_index": 0
+    }
+  ],
+  "backend_authentication_scope": "ROOT-frozen whole actual H receipt plus local observed runtime; no remote provider API call",
+  "backend_evidence": {
+    "bytes": 3898,
+    "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8",
+    "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1"
+  },
+  "base_transport_source": {
+    "bytes": 37466,
+    "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+    "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+  },
+  "caller_reported_cpu_seconds": 19.698887393,
+  "caller_reported_wall_seconds": 20.27428361400962,
+  "child_artifacts": [
+    {
+      "bytes": 623657,
+      "git_blob": "3c9dc41b1d00ef78890f9f78e687150a766ce5b3",
+      "name": "J1_RESULT.json",
+      "path": "work/J1_RESULT.json",
+      "sha256": "d91b5a7c687a3d864f2100a6d069d4667721614b09624cbcea7816fef6fa63c7",
+      "whole_readback": true
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "2ae56bfc452f4ff3aae45778f5ceb5d604baebb3",
+      "name": "J1_CANDIDATE.f32",
+      "path": "work/J1_CANDIDATE.f32",
+      "sha256": "4df9b6aa6939cfe31bc10a170d077b7f0e0c2f2a171e5ecd2a0231bcf3b7d078",
+      "whole_readback": true
+    },
+    {
+      "bytes": 22042,
+      "git_blob": "395d17bd9d9807d5bc9b9dfb0acde5730cd1c3a9",
+      "name": "J1_BASELINE.json.gz",
+      "path": "work/J1_BASELINE.json.gz",
+      "sha256": "a64043680e6d0c8b01de6244e87b5b37da83c685afff2819bce5cb3762944ff1",
+      "whole_readback": true
+    },
+    {
+      "bytes": 557490,
+      "git_blob": "a0b0020f0dded1531c3e22256411d9c64e20ffad",
+      "name": "J1_AUDIT.json.gz",
+      "path": "work/J1_AUDIT.json.gz",
+      "sha256": "5068e49ab06f6ad4abf129159644b3b328e7f139b68027610e8f9dd8a376fa1b",
+      "whole_readback": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-01/source/ROG_CHILD.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-01/source/J1_CALLER.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-01/work",
+      "group_sigkill_sent": true,
+      "issue": null,
+      "label": "J1_TRAIN_CHILD",
+      "output_limit_exceeded": false,
+      "pid": 2439114,
+      "reaped": true,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 426,
+        "git_blob": "0401ec6887ce3cf7bedfb8ff81ea7f9f92fafe21",
+        "path": "J1_TRAIN_CHILD.stderr",
+        "sha256": "22d82816492dee705c0aaebc14d9fd0e11e66b79fe063b18714b080aa721801c"
+      },
+      "stdout": {
+        "bytes": 896,
+        "git_blob": "44706f8f7998dc824ae24add18511e110f91ab64",
+        "path": "J1_TRAIN_CHILD.stdout",
+        "sha256": "85569e19d6c9f7fd14dd29c09ec937d4f13bd6bff7d7f563d950c94635e1b0b3"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "wall_seconds": 21.270432529971004
+    }
+  ],
+  "compiled_without_execution": [
+    "neural_media_codecs.py",
+    "neural_media_model.py",
+    "actual_ndu_assessment.py",
+    "joint_core.py",
+    "J1_CALLER.py",
+    "ROG_CHILD.py"
+  ],
+  "completed_logical_model_methods": 5984,
+  "count_scope": "One fixed slot, one8-context proposal gradient and at most one8-context actual evaluation; failures preserve actual attempted counters/artifacts. No new encoder or encoder VJP.",
+  "current_anchor": {
+    "baseline": {
+      "bytes": 21861,
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+      "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_BASELINE.json.gz"
+    },
+    "current": {
+      "bytes": 3308492,
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/CURRENT.f32"
+    },
+    "producer_receipt_sha256": "7e1d9c8e044b46c0981c4b40dc733b6e561780321c8730b2de6a755410a3eb34"
+  },
+  "envelope": {
+    "bytes": 261905,
+    "git_blob": "ba1301bc5d39d8009d5611519102b3e33f2fe4ae",
+    "sha256": "d9824821b7866393d97e0cf0be1954d224d7f0f42e4b48b511717819591b8e78"
+  },
+  "final_caller_message": {
+    "all_whole_readback": true,
+    "artifacts": [
+      {
+        "bytes": 3308492,
+        "name": "J1_CANDIDATE.f32",
+        "sha256": "4df9b6aa6939cfe31bc10a170d077b7f0e0c2f2a171e5ecd2a0231bcf3b7d078",
+        "whole_readback": true
+      },
+      {
+        "bytes": 22042,
+        "name": "J1_BASELINE.json.gz",
+        "sha256": "a64043680e6d0c8b01de6244e87b5b37da83c685afff2819bce5cb3762944ff1",
+        "whole_readback": true
+      },
+      {
+        "bytes": 557490,
+        "name": "J1_AUDIT.json.gz",
+        "sha256": "5068e49ab06f6ad4abf129159644b3b328e7f139b68027610e8f9dd8a376fa1b",
+        "whole_readback": true
+      },
+      {
+        "bytes": 623657,
+        "name": "J1_RESULT.json",
+        "sha256": "d91b5a7c687a3d864f2100a6d069d4667721614b09624cbcea7816fef6fa63c7",
+        "whole_readback": true
+      }
+    ],
+    "exit_code": 0,
+    "result": {
+      "bytes": 623657,
+      "name": "J1_RESULT.json",
+      "sha256": "d91b5a7c687a3d864f2100a6d069d4667721614b09624cbcea7816fef6fa63c7",
+      "whole_readback": true
+    },
+    "schema": "hepta.j1.private-run.v1",
+    "science_completed": true,
+    "status": "HOLD"
+  },
+  "history_audits_decompressed_before_child": false,
+  "history_provenance_scope": "ROOT authenticates original provider receipts; this carrier checks their full supplied bytes, terminal fields, whole original local artifacts and requested chronological state transitions.",
+  "host": "rog",
+  "identity": {
+    "code_sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+    "host": "rog",
+    "manifest_sha256": "00666c50394ba6eb9f5198a6f0224c3ec4477bb8f057794770e9c4634c94d164",
+    "outer_source_sha256": "a0e0165e9cce5cd25eb17c2ed5e0597a9826ebdacca2d5454d8d49a370fc9fe3",
+    "owning_task": "ndu-j1-rog-price0_mean_1-v1",
+    "provider": "local_heptaruntime",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "registration_sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+    "run_nonce": "dbd841dbf39ee817472c00a9bf10b106"
+  },
+  "input_bytes": 7999655,
+  "input_count": 10,
+  "interpreter_after": {
+    "bytes": 8020928,
+    "gid": 1000,
+    "git_blob": "6d235376c83abecfebea20ec46b105c0d21c086c",
+    "mode": 493,
+    "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "uid": 1000
+  },
+  "interpreter_before": {
+    "bytes": 8020928,
+    "gid": 1000,
+    "git_blob": "6d235376c83abecfebea20ec46b105c0d21c086c",
+    "mode": 493,
+    "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "uid": 1000
+  },
+  "local_only": true,
+  "native_full_media_cold_verification_pending": true,
+  "new_context_backward_calls": 8,
+  "new_encoder_VJP_calls": 0,
+  "new_encoder_calls": 0,
+  "new_gradient_evaluations": 1,
+  "next_baseline_identity": {
+    "baseline": {
+      "bytes": 21861,
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+      "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_BASELINE.json.gz"
+    },
+    "current": {
+      "bytes": 3308492,
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/CURRENT.f32"
+    },
+    "producer_receipt_sha256": "7e1d9c8e044b46c0981c4b40dc733b6e561780321c8730b2de6a755410a3eb34"
+  },
+  "next_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+  "observed_resource_receipt": {
+    "bytes": 2822,
+    "git_blob": "65da5604b0e5ff210839d2a9ef5729ec20dad400",
+    "name": "hepta-process-resources.json",
+    "path": "work/hepta-process-resources.json",
+    "sha256": "63f04393d000807b9e9eb40ac7a2275ca405f959016fddf58a0712fca6c5bed8",
+    "whole_readback": true
+  },
+  "observed_resources": {
+    "affinity_cpus": [
+      0
+    ],
+    "before_science_cpu_seconds": 0.03125057,
+    "cgroup_scope": "Inherited stricter H limits; RLIMIT is scientific-child per-process limits.",
+    "cloud_session_claimed": false,
+    "host": "rog",
+    "identity": {
+      "code_sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+      "host": "rog",
+      "manifest_sha256": "00666c50394ba6eb9f5198a6f0224c3ec4477bb8f057794770e9c4634c94d164",
+      "outer_source_sha256": "a0e0165e9cce5cd25eb17c2ed5e0597a9826ebdacca2d5454d8d49a370fc9fe3",
+      "owning_task": "ndu-j1-rog-price0_mean_1-v1",
+      "provider": "local_heptaruntime",
+      "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+      "registration_sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+      "run_nonce": "dbd841dbf39ee817472c00a9bf10b106"
+    },
+    "launch_contract_sha256": "a1c143a3474dbbb371df02a8effcdbcb8f04595a0c44ffecc4f6580eec0f11cc",
+    "limits_observed": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "nice": 15,
+    "outer_cgroup_additional": {
+      "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29d44ce4a-d253-9733.service",
+      "read_only": true,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_bytes": 536870912,
+      "values": {
+        "cpu.max": "100000 100000",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.max": "536870912",
+        "memory.swap.max": "max"
+      }
+    },
+    "pgid": 2439114,
+    "pid": 2439114,
+    "ppid": 2439100,
+    "profile_requested": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "affinity_count": 1,
+      "nice_minimum": 15,
+      "wall_seconds": 60
+    },
+    "provider": "local_heptaruntime",
+    "python": "3.12.3",
+    "python_executable_requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "python_executable_resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "schema": "hepta-rog-private-process-resource-v1",
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wall_enforcement_owner": "local outer sole child group60seconds"
+  },
+  "original_native_terminal_and_ROOT_whole_reception_required_before_slot_closure": true,
+  "original_source_inputs": [
+    {
+      "bytes": 37466,
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/source/ROG_OUTER.py",
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+    },
+    {
+      "bytes": 753,
+      "git_blob": "0b5eeca7c62932b4627122ae6a0100426b81d892",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/J1_BASELINE_CHILD.stdout",
+      "sha256": "e346bd0c5dd8cd81b73b9eaea259f5fbe7bacae89568d73fd44f48a7c9be06a4"
+    },
+    {
+      "bytes": 421,
+      "git_blob": "5e7eb7184affafced96510511b23eb3042272926",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/J1_BASELINE_CHILD.stderr",
+      "sha256": "495281888ca01ede93cc916cc97f26e7ee8ca87356c1008e9c65eaa01168cdb0"
+    },
+    {
+      "bytes": 3514,
+      "git_blob": "3f513952fb10dbf161472b09dc8bc7c612aea969",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/hepta-input-attestation.json",
+      "sha256": "a2d9c943d96bd70c4523595699ba1120adafcb110f6cb23e2b5c7a0c37a2cbb6"
+    },
+    {
+      "bytes": 2822,
+      "git_blob": "19d2031cdde6d47bfe4e248e8ab576ac7ee5af3d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/hepta-process-resources.json",
+      "sha256": "1d7bd6fcf7856ab834bba62ce1175eb132660cd03f862e0d993568531c518cf4"
+    },
+    {
+      "bytes": 21861,
+      "git_blob": "26ac4dad3c31a5800ac2729d33006f8036ced692",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_BASELINE.json.gz",
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed"
+    },
+    {
+      "bytes": 699346,
+      "git_blob": "0a164e719bb69a23346ab2b666c2da1fbb796893",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_AUDIT.json.gz",
+      "sha256": "345617bec303d6f629e4674059f81bd50e6c7cabb580214e4395e0779dd9a42e"
+    },
+    {
+      "bytes": 6881,
+      "git_blob": "5ee2fc42f171764308ce04cddb2fb2516294f321",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_RESULT.json",
+      "sha256": "8a3545d8f1b1b2cc8611582c6c79ba4214211c1bfe19472fa9b79b5d414f2923"
+    },
+    {
+      "bytes": 37466,
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/source/ROG_OUTER.py",
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+    },
+    {
+      "bytes": 245695,
+      "git_blob": "8ce683f2e57eea22e305b388b6a04e09f547a758",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/source/ENVELOPE.json",
+      "sha256": "6686bd582cd80b029bbc335f23d992ded5a878f50a2692c57a020c5ed35cccf4"
+    },
+    {
+      "bytes": 703,
+      "git_blob": "ac13f2d33a7c6d22a1dac7304a688c55515b88f2",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/inputs/J1_REQUEST.json",
+      "sha256": "536e9c1b647d4b4896e3937f43e9d535e51c79917ecf37e280f173aab8c39d94"
+    },
+    {
+      "bytes": 22082,
+      "git_blob": "2409ae025f1b1ec3dd3cf7abee24cc91e74011cc",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/ROG_RESULT.json",
+      "sha256": "629ee4411c6417172a532f46d46b79614214299a7eda9155dc506b7e31d76943"
+    },
+    {
+      "bytes": 2590,
+      "git_blob": "fba6a7b22a373d236d9e41699f0f2c0b2be2fef1",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/ROG_MANIFEST.json",
+      "sha256": "f4b4bce21fe4ea685d144707f620dae8703a2163b0f730703382c1fac1ebc87d"
+    },
+    {
+      "bytes": 3825,
+      "git_blob": "1302e413744107b5be3d1922f0c478e6c81d1659",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/hepta-input-attestation.json",
+      "sha256": "6824403aef8c6a277e3a41a331e3222b1a8f9f503c7dfa76939383424e5bbdee"
+    },
+    {
+      "bytes": 2823,
+      "git_blob": "489d21fe1682525f9bf49f7b2a71749580d7e351",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/hepta-process-resources.json",
+      "sha256": "b0d60c004b9c4346e34e0113b32ea51d3e16749f21fcdac55934c545c51ba7ed"
+    },
+    {
+      "bytes": 22070,
+      "git_blob": "5752ab66b4d00d0f1f5d111677150bfa1d269b73",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/J1_BASELINE.json.gz",
+      "sha256": "fa1c21f81e9192ff33981d7277b57bb7e876e34c6942a535438b4f7a6d9dc4a2"
+    },
+    {
+      "bytes": 567053,
+      "git_blob": "081169e5758666f53e0771b411bea22c7bd802f3",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/J1_AUDIT.json.gz",
+      "sha256": "e04c287ceadd9b6b8935740ff64e6acc731355cb355b8967ed642769dc4b264c"
+    },
+    {
+      "bytes": 633369,
+      "git_blob": "cba546208438730a8d38cce732611ab9b6b89289",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/J1_RESULT.json",
+      "sha256": "ffac9d6effb74e09cd1e82161cbe5b5f086929bd7110091878bf1131bf89bfd4"
+    },
+    {
+      "bytes": 896,
+      "git_blob": "9a38b280366543409e7d901f4d630baba038710d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/J1_TRAIN_CHILD.stdout",
+      "sha256": "c35193e031846fdbc011f72839ff5132d4b2b9ca754be6586121ee809b0a0653"
+    },
+    {
+      "bytes": 426,
+      "git_blob": "fd91a747603a6bd4d4b03c9cbf53f135ff32aa6c",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/J1_TRAIN_CHILD.stderr",
+      "sha256": "909e8d537f67c914bfbf72cad68dc745f6745e7075576f3e8c68e9d9e340c06a"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "4e4b8d02f9303bc3096fa4a4d7f096572a0e952e",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/work/J1_CANDIDATE.f32",
+      "sha256": "1bed8ed50ad907d30ab857a6e9afe7f3bc46474746b3776262171a51ac2b6e40"
+    },
+    {
+      "bytes": 27364,
+      "git_blob": "f2138d4ed2eacb00ad98534eebbf74f9583b35ec",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/ROG_RESULT.json",
+      "sha256": "39f0f1380674f0d48bc957eb7f82d5862269278d19026cc36dabfa978631a2d6"
+    },
+    {
+      "bytes": 2877,
+      "git_blob": "900a750b658aae7120ce0453544b0f9fc708263e",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/ROG_MANIFEST.json",
+      "sha256": "400a157471a808e1d8ec01dc870478ab5c7a7e1a42aa535c71a9de19f05c737f"
+    },
+    {
+      "bytes": 40466,
+      "git_blob": "d4ecfb94942a71c2bb8bd4244da810ddcd1ff299",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/source/ROG_OUTER.py",
+      "sha256": "a0e0165e9cce5cd25eb17c2ed5e0597a9826ebdacca2d5454d8d49a370fc9fe3"
+    },
+    {
+      "bytes": 897,
+      "git_blob": "95fa870a95f6b791c37d399bc891fe4a6a0164f0",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/inputs/J1_REQUEST.json",
+      "sha256": "3da47e1e84759443ef34b2592b7f06da422ad1cd4732a4a3633e1682c3b3e209"
+    },
+    {
+      "bytes": 254018,
+      "git_blob": "5ee5a71fb245095d3cfeda917c9ae58480f7748a",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-00/source/ENVELOPE.json",
+      "sha256": "d03f94890fb3df84c867fef07cd93aa4cc81bcf14a88756efacf7432a31de53b"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/THETA0.f32",
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/CURRENT.f32",
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "bytes": 1197506,
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-local-input-recovery-v1/BANK_ORIGINALS.tar.gz",
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52"
+    },
+    {
+      "bytes": 21861,
+      "git_blob": "26ac4dad3c31a5800ac2729d33006f8036ced692",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-baseline-v1/work/J1_BASELINE.json.gz",
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed"
+    }
+  ],
+  "original_source_postimages_whole_equal": true,
+  "outer_limits_after": {
+    "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29d44ce4a-d253-9733.service",
+    "read_only": true,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_bytes": 536870912,
+    "values": {
+      "cpu.max": "100000 100000",
+      "memory.events": "low 0\nhigh 0\nmax 61\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.swap.max": "max"
+    }
+  },
+  "outer_limits_before": {
+    "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29d44ce4a-d253-9733.service",
+    "read_only": true,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_bytes": 536870912,
+    "values": {
+      "cpu.max": "100000 100000",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.swap.max": "max"
+    }
+  },
+  "outer_peak_process_rss_bytes": 55099392,
+  "outer_peak_rss_before_child_bytes": 43286528,
+  "phase": "step_train",
+  "pool_candidate_retained": true,
+  "proposal_proxy_model_methods": 2736,
+  "provider": "local_heptaruntime",
+  "registered_slot": {
+    "arm": "mean",
+    "initial_checkpoint_sha256": null,
+    "scale": [
+      "1",
+      "1"
+    ],
+    "slot": "price0_mean_1",
+    "step": 1,
+    "step_size": [
+      "1",
+      "512"
+    ]
+  },
+  "resource_scope": "Same child RLIMIT and60wall; extra H512MiB aggregate,100percent CPU,120wall unchanged.",
+  "retained_output_errors": [],
+  "retained_output_files": [
+    {
+      "bytes": 3826,
+      "git_blob": "d9d25e8245f55959a0cbc3f5d3a111f1fc470977",
+      "name": "hepta-input-attestation.json",
+      "path": "work/hepta-input-attestation.json",
+      "sha256": "697d5703e6b1d2aae03c0579d4c81dd6fe3481203411070be1bf8e4936c08fe9",
+      "whole_readback": true
+    },
+    {
+      "bytes": 2822,
+      "git_blob": "65da5604b0e5ff210839d2a9ef5729ec20dad400",
+      "name": "hepta-process-resources.json",
+      "path": "work/hepta-process-resources.json",
+      "sha256": "63f04393d000807b9e9eb40ac7a2275ca405f959016fddf58a0712fca6c5bed8",
+      "whole_readback": true
+    },
+    {
+      "bytes": 22042,
+      "git_blob": "395d17bd9d9807d5bc9b9dfb0acde5730cd1c3a9",
+      "name": "J1_BASELINE.json.gz",
+      "path": "work/J1_BASELINE.json.gz",
+      "sha256": "a64043680e6d0c8b01de6244e87b5b37da83c685afff2819bce5cb3762944ff1",
+      "whole_readback": true
+    },
+    {
+      "bytes": 557490,
+      "git_blob": "a0b0020f0dded1531c3e22256411d9c64e20ffad",
+      "name": "J1_AUDIT.json.gz",
+      "path": "work/J1_AUDIT.json.gz",
+      "sha256": "5068e49ab06f6ad4abf129159644b3b328e7f139b68027610e8f9dd8a376fa1b",
+      "whole_readback": true
+    },
+    {
+      "bytes": 623657,
+      "git_blob": "3c9dc41b1d00ef78890f9f78e687150a766ce5b3",
+      "name": "J1_RESULT.json",
+      "path": "work/J1_RESULT.json",
+      "sha256": "d91b5a7c687a3d864f2100a6d069d4667721614b09624cbcea7816fef6fa63c7",
+      "whole_readback": true
+    },
+    {
+      "bytes": 896,
+      "git_blob": "44706f8f7998dc824ae24add18511e110f91ab64",
+      "name": "J1_TRAIN_CHILD.stdout",
+      "path": "J1_TRAIN_CHILD.stdout",
+      "sha256": "85569e19d6c9f7fd14dd29c09ec937d4f13bd6bff7d7f563d950c94635e1b0b3",
+      "whole_readback": true
+    },
+    {
+      "bytes": 426,
+      "git_blob": "0401ec6887ce3cf7bedfb8ff81ea7f9f92fafe21",
+      "name": "J1_TRAIN_CHILD.stderr",
+      "path": "J1_TRAIN_CHILD.stderr",
+      "sha256": "22d82816492dee705c0aaebc14d9fd0e11e66b79fe063b18714b080aa721801c",
+      "whole_readback": true
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "2ae56bfc452f4ff3aae45778f5ceb5d604baebb3",
+      "name": "J1_CANDIDATE.f32",
+      "path": "work/J1_CANDIDATE.f32",
+      "sha256": "4df9b6aa6939cfe31bc10a170d077b7f0e0c2f2a171e5ecd2a0231bcf3b7d078",
+      "whole_readback": true
+    }
+  ],
+  "retry_performed": false,
+  "root_created": true,
+  "schema": "hepta-j1-rog-step-run-v1",
+  "science_completed": true,
+  "scientific_registration_sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+  "slot_index": 1,
+  "staged_postimage_count": 20,
+  "staged_postimages_whole_equal": true,
+  "staged_whole_preimages": [
+    {
+      "bytes": 11489,
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "path": "inputs/neural_media_codecs.py",
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    {
+      "bytes": 42699,
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "path": "inputs/neural_media_model.py",
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+    },
+    {
+      "bytes": 21617,
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "path": "inputs/actual_ndu_assessment.py",
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"
+    },
+    {
+      "bytes": 34123,
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "path": "inputs/joint_core.py",
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b"
+    },
+    {
+      "bytes": 51958,
+      "git_blob": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946",
+      "path": "inputs/ENCODER_ACTUAL.json",
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4",
+      "path": "inputs/THETA0.f32",
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+    },
+    {
+      "bytes": 3308492,
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "path": "inputs/CURRENT.f32",
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "bytes": 1197506,
+      "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16",
+      "path": "inputs/BANK_ORIGINALS.tar.gz",
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52"
+    },
+    {
+      "bytes": 1418,
+      "git_blob": "a77c6f6137102e293403d9eee82897c4c626c2f8",
+      "path": "inputs/J1_REQUEST.json",
+      "sha256": "feb1159e4f8fd1ff309066b14036874ce6b3422b1f1ad8cc94dea0dede185be4"
+    },
+    {
+      "bytes": 21861,
+      "git_blob": "26ac4dad3c31a5800ac2729d33006f8036ced692",
+      "path": "inputs/J1_BASELINE.json.gz",
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed"
+    },
+    {
+      "bytes": 29784,
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+      "path": "source/J1_CALLER.py",
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548"
+    },
+    {
+      "bytes": 4764,
+      "git_blob": "da0e2908d7eb169a90022e96bd016ae8df29fb3a",
+      "path": "source/ROG_CHILD.py",
+      "sha256": "8be98e54ddc973fe8203d4c6f7e5a0f1a77153621b2e73dd7b7e0581718ed751"
+    },
+    {
+      "bytes": 40466,
+      "git_blob": "d4ecfb94942a71c2bb8bd4244da810ddcd1ff299",
+      "path": "source/ROG_OUTER.py",
+      "sha256": "a0e0165e9cce5cd25eb17c2ed5e0597a9826ebdacca2d5454d8d49a370fc9fe3"
+    },
+    {
+      "bytes": 24159,
+      "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd",
+      "path": "source/FAMILY_REGISTRATION.json",
+      "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b"
+    },
+    {
+      "bytes": 2761,
+      "git_blob": "317c74fce710d30cde3d47d87fd2e170c73a73db",
+      "path": "source/PRIVATE_INPUTS.json",
+      "sha256": "00666c50394ba6eb9f5198a6f0224c3ec4477bb8f057794770e9c4634c94d164"
+    },
+    {
+      "bytes": 3898,
+      "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8",
+      "path": "source/BACKEND_RECEIPT.json",
+      "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1"
+    },
+    {
+      "bytes": 261905,
+      "git_blob": "ba1301bc5d39d8009d5611519102b3e33f2fe4ae",
+      "path": "source/ENVELOPE.json",
+      "sha256": "d9824821b7866393d97e0cf0be1954d224d7f0f42e4b48b511717819591b8e78"
+    },
+    {
+      "bytes": 3826,
+      "git_blob": "d9d25e8245f55959a0cbc3f5d3a111f1fc470977",
+      "path": "work/hepta-input-attestation.json",
+      "sha256": "697d5703e6b1d2aae03c0579d4c81dd6fe3481203411070be1bf8e4936c08fe9"
+    },
+    {
+      "bytes": 2753,
+      "git_blob": "5347beae1ed2884f71a078d8706f1a6b393003cf",
+      "path": "source/CHILD_LAUNCH.json",
+      "sha256": "a1c143a3474dbbb371df02a8effcdbcb8f04595a0c44ffecc4f6580eec0f11cc"
+    },
+    {
+      "bytes": 37466,
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+      "path": "source/BASE_TRANSPORT.py",
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3"
+    }
+  ],
+  "status": "TRAIN_SLOT_COMPLETE",
+  "step_validation": {
+    "accepted": false,
+    "actual_model_methods": 3248,
+    "assessment": {
+      "all96_raw_restoration_floors_pass": false,
+      "all_control_states_distinct_at_every_node": true,
+      "domain_failure_count": 0,
+      "eligible": false,
+      "sha256": "2e640b8c52561227a8a0b89f8e571760a940f7ba64ee643fac00d10574b658f2"
+    },
+    "baseline": {
+      "bytes": 22042,
+      "git_blob": "395d17bd9d9807d5bc9b9dfb0acde5730cd1c3a9",
+      "sha256": "a64043680e6d0c8b01de6244e87b5b37da83c685afff2819bce5cb3762944ff1"
+    },
+    "candidate": {
+      "bytes": 3308492,
+      "git_blob": "2ae56bfc452f4ff3aae45778f5ceb5d604baebb3",
+      "sha256": "4df9b6aa6939cfe31bc10a170d077b7f0e0c2f2a171e5ecd2a0231bcf3b7d078"
+    },
+    "price_family_eligibility": [
+      {
+        "domain_failure_count": 0,
+        "eligible": false,
+        "scale": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "domain_failure_count": 0,
+        "eligible": false,
+        "scale": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "domain_failure_count": 0,
+        "eligible": false,
+        "scale": [
+          "1",
+          "4"
+        ]
+      }
+    ],
+    "proxy_model_methods": 2736,
+    "status": "HOLD"
+  },
+  "training_accepted": false,
+  "training_science_entry_attempts": 1,
+  "transport_complete": true,
+  "transport_source_changes_science_registration": false,
+  "whole_outer_cpu_seconds": 0.404296364,
+  "whole_outer_wall_seconds": 21.602093428140506
+}
