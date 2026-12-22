@@ -147,7 +147,9 @@ class NominalTypes:
         definition_path: str,
         target: str,
     ):
-        if not isinstance(crate_name, str) or not re.fullmatch(r"[A-Za-z_]\w*", crate_name):
+        if not isinstance(crate_name, str) or not re.fullmatch(
+            r"[A-Za-z_]\w*", crate_name
+        ):
             raise NominalTypeError("invalid nominal crate name")
         if not isinstance(target, str) or not re.fullmatch(r"[A-Za-z_]\w*", target):
             raise NominalTypeError("invalid nominal authority name")
@@ -173,18 +175,25 @@ class NominalTypes:
             previous = set(self.names)
             for code in sources.values():
                 for name in previous:
-                    self.names.update(re.findall(rf"\b{re.escape(name)}\s+as\s+(\w+)", code))
+                    self.names.update(
+                        re.findall(rf"\b{re.escape(name)}\s+as\s+(\w+)", code)
+                    )
                 for alias in re.finditer(
                     r"\btype\s+(\w+)(?:\s*<[^;{}]*>)?\s*=\s*([^;]+);", code
                 ):
-                    if any(re.search(rf"\b{re.escape(name)}\b", alias.group(2)) for name in previous):
+                    if any(
+                        re.search(rf"\b{re.escape(name)}\b", alias.group(2))
+                        for name in previous
+                    ):
                         self.names.add(alias.group(1))
             if self.names == previous:
                 break
         self._file(self.root, crate_root, ())
         for path in sources:
             if path not in self.file_scopes:
-                self._scope(("@file", path), path, 0, len(sources[path]), "", "", False, ())
+                self._scope(
+                    ("@file", path), path, 0, len(sources[path]), "", "", False, ()
+                )
         targets = {
             origin
             for scope in self.file_scopes[definition_path]
@@ -192,7 +201,9 @@ class NominalTypes:
             for origin in scope.declarations.get(target, ())
         }
         if len(targets) != 1:
-            raise NominalTypeError("authority definition has no unique registered nominal type")
+            raise NominalTypeError(
+                "authority definition has no unique registered nominal type"
+            )
         self.origin = targets.pop()
         self.other_tokens: dict[tuple[str, ...], str] = {}
         self._reject_local_shadowing()
@@ -203,9 +214,20 @@ class NominalTypes:
         directory = posixpath.dirname(path)
         base = posixpath.basename(path)
         children = directory if key == self.root or base == "mod.rs" else path[:-3]
-        self._scope(key, path, 0, len(self.sources[path]), children, directory, True, ancestors + (path,))
+        self._scope(
+            key,
+            path,
+            0,
+            len(self.sources[path]),
+            children,
+            directory,
+            True,
+            ancestors + (path,),
+        )
 
-    def _scope(self, key, path, begin, end, directory, path_base, registered, ancestors):
+    def _scope(
+        self, key, path, begin, end, directory, path_base, registered, ancestors
+    ):
         if key in self.scopes:
             raise NominalTypeError("ambiguous nominal module registration")
         scope = _Scope(key, path, begin, end, directory, path_base, registered)
@@ -233,8 +255,7 @@ class NominalTypes:
             kind = match.group(1)
             attributes = _attributes(code, self.raw_sources[path], match.start())
             conditional = any(
-                re.search(r"\b(?:cfg|cfg_attr)\b", masked)
-                for masked, _ in attributes
+                re.search(r"\b(?:cfg|cfg_attr)\b", masked) for masked, _ in attributes
             )
             if kind == "use":
                 terminal = code.find(";", match.end(), end)
@@ -279,20 +300,42 @@ class NominalTypes:
                 )
                 child = key + (child_name,)
                 scope.modules.setdefault(name, set()).add(child)
-                relative, unsupported = _path_attribute(code, self.raw_sources[path], match.start())
+                relative, unsupported = _path_attribute(
+                    code, self.raw_sources[path], match.start()
+                )
                 if unsupported or not registered:
                     continue
                 if tail.group(1) == "{":
                     closing = _closing(code, opening, "{", "}")
-                    child_dir = _join(path_base, relative) if relative else _join(directory, name)
-                    self._scope(child, path, opening + 1, closing, child_dir, child_dir, True, ancestors)
+                    child_dir = (
+                        _join(path_base, relative)
+                        if relative
+                        else _join(directory, name)
+                    )
+                    self._scope(
+                        child,
+                        path,
+                        opening + 1,
+                        closing,
+                        child_dir,
+                        child_dir,
+                        True,
+                        ancestors,
+                    )
                 else:
                     candidates = (
                         [_join(path_base, relative)]
                         if relative
-                        else [_join(directory, name + ".rs"), _join(directory, name + "/mod.rs")]
+                        else [
+                            _join(directory, name + ".rs"),
+                            _join(directory, name + "/mod.rs"),
+                        ]
                     )
-                    available = [candidate for candidate in candidates if candidate in self.sources]
+                    available = [
+                        candidate
+                        for candidate in candidates
+                        if candidate in self.sources
+                    ]
                     if len(available) > 1:
                         raise NominalTypeError("ambiguous external nominal module")
                     if available:
@@ -303,9 +346,13 @@ class NominalTypes:
                     if terminal >= 0:
                         equals = code.find("=", after_name, terminal)
                         if equals >= 0:
-                            scope.aliases.setdefault(name, []).append(code[equals + 1 : terminal])
+                            scope.aliases.setdefault(name, []).append(
+                                code[equals + 1 : terminal]
+                            )
                 else:
-                    scope.declarations.setdefault(name, set()).add(key + ("@type", name))
+                    scope.declarations.setdefault(name, set()).add(
+                        key + ("@type", name)
+                    )
 
     def _member(self, scope, name, seen):
         lookup = (scope.key, name)
@@ -382,7 +429,11 @@ class NominalTypes:
         return values
 
     def _scope_at(self, path, position):
-        matches = [scope for scope in self.file_scopes[path] if scope.begin <= position < scope.end]
+        matches = [
+            scope
+            for scope in self.file_scopes[path]
+            if scope.begin <= position < scope.end
+        ]
         deepest = max(len(scope.key) for scope in matches)
         matches = [scope for scope in matches if len(scope.key) == deepest]
         if len(matches) != 1:
@@ -417,7 +468,9 @@ class NominalTypes:
                     r"(?:^|,)\s*([A-Za-z_]\w*)(?=\s*(?::|=|,|$))", parameters
                 )
                 if self.names.intersection(declared):
-                    raise NominalTypeError("unsupported generic authority type shadowing")
+                    raise NominalTypeError(
+                        "unsupported generic authority type shadowing"
+                    )
 
     def normalize(self, path: str) -> str:
         code = self.sources[path]
@@ -439,7 +492,9 @@ class NominalTypes:
                     if origin == self.origin:
                         token = self.target
                     else:
-                        token = self.other_tokens.setdefault(origin, _PREFIX + str(len(self.other_tokens)))
+                        token = self.other_tokens.setdefault(
+                            origin, _PREFIX + str(len(self.other_tokens))
+                        )
                     return "::".join((token, *parts[length:]))
             # An unresolved alias is still a possible authority. It must never
             # be treated as an explicit unrelated type just because of spelling.

@@ -184,9 +184,7 @@ class NominalAuthorityCallTests(unittest.TestCase):
 
     def test_real_path_attribute_and_parent_glob_preserve_profile_identity(self):
         sources = self.sources("")
-        sources["src/profile.rs"] += (
-            '#[path = "retained.rs"] mod retained;'
-        )
+        sources["src/profile.rs"] += '#[path = "retained.rs"] mod retained;'
         sources["src/retained.rs"] = (
             "use super::*; fn f(value: &Gate) { value.enter(); }"
         )
@@ -289,9 +287,7 @@ class NominalAuthorityCallTests(unittest.TestCase):
             )
 
     def test_sole_conditional_export_keeps_its_concrete_identity(self):
-        sources = self.sources(
-            "use crate::Gate; fn f(value: &Gate) { value.enter(); }"
-        )
+        sources = self.sources("use crate::Gate; fn f(value: &Gate) { value.enter(); }")
         sources["src/lib.rs"] = sources["src/lib.rs"].replace(
             "pub use native::Gate;", "#[cfg(unix)] pub use native::Gate;"
         )
@@ -320,8 +316,7 @@ class NominalAuthorityCallTests(unittest.TestCase):
         with self.assertRaises(UnresolvedTypedReceiver):
             self.match(
                 self.sources(
-                    "use crate::native::Gate; "
-                    "struct Holder<Gate> { retained: Gate }"
+                    "use crate::native::Gate; struct Holder<Gate> { retained: Gate }"
                 )
             )
 
@@ -330,7 +325,6 @@ class NominalAuthorityCallTests(unittest.TestCase):
         sources["src/profile.rs"] = "pub struct Different;"
         with self.assertRaises(UnresolvedTypedReceiver):
             self.match(sources)
-
 
     def test_shared_platform_file_retains_nested_conditional_registrations(self):
         sources = self.sources(
@@ -359,11 +353,7 @@ class NominalAuthorityCallTests(unittest.TestCase):
                     "use crate::choice::nested::Gate; "
                     "fn f(value: &Gate) { value.enter(); }"
                 )
-                body = (
-                    "mod nested { pub use super::super::"
-                    + exported
-                    + "::Gate; }"
-                )
+                body = "mod nested { pub use super::super::" + exported + "::Gate; }"
                 sources["src/lib.rs"] += (
                     "#[cfg(unix)] mod choice { " + body + " }"
                     "#[cfg(windows)] mod choice { " + body + " }"
@@ -377,9 +367,7 @@ class NominalAuthorityCallTests(unittest.TestCase):
                     "use crate::choice::Gate; fn f(value: &Gate) { value.enter(); }"
                 )
                 sources["src/lib.rs"] += (
-                    "#[cfg(unix)] mod choice { pub use super::"
-                    + first
-                    + "::Gate; }"
+                    "#[cfg(unix)] mod choice { pub use super::" + first + "::Gate; }"
                     "#[cfg(windows)] mod choice { pub use super::"
                     + second
                     + "::Gate; }"
