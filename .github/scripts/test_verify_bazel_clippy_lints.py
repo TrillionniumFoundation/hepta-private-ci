@@ -93,6 +93,10 @@ DISCOVERED = [
 ]
 BASE_PATTERNS = ["//codex-rs/...", "-//codex-rs/v8-poc:all"]
 QUERY = 'kind("rust_test rule", attr(tags, "manual", //codex-rs/... except //codex-rs/v8-poc/...))'
+CONFIGURED_EXPRESSION = (
+    '("incompatible" if "IncompatiblePlatformProvider" in providers(target) '
+    'else "compatible") + "\\t" + str(target.label)'
+)
 
 
 class ClippyTargetSelectionTests(unittest.TestCase):
@@ -104,23 +108,37 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         (self.root / ".github/scripts").mkdir(parents=True)
         self.script = self.root / "scripts/list-bazel-clippy-targets.sh"
         shutil.copyfile(TARGET_LISTER, self.script)
+        shutil.copyfile(
+            REPO_ROOT / ".github/scripts/bazel_clippy_target_records.py",
+            self.root / ".github/scripts/bazel_clippy_target_records.py",
+        )
         query = self.root / ".github/scripts/run-bazel-query-ci.sh"
         query.write_text(
             "#!/usr/bin/env bash\n"
-            'if [[ "${1:-}" == "--configured" ]]; then\n'
-            '  printf "cquery\\n" >> "$QUERY_CALLS_FILE"\n'
-            '  printf "%s\\n" "$@" > "$CONFIGURED_QUERY_ARGS_FILE"\n'
-            '  cat -- "${!#}" > "$CONFIGURED_QUERY_INPUT_FILE"\n'
-            '  cat "$CONFIGURED_QUERY_TARGETS_FILE"\n'
-            "else\n"
-            '  printf "query\\n" >> "$QUERY_CALLS_FILE"\n'
-            '  printf "%s\\n" "$@" > "$QUERY_ARGS_FILE"\n'
-            '  cat "$QUERY_TARGETS_FILE"\n'
-            "fi\n"
+            "set -euo pipefail\n"
+            'printf "query\\n" >> "$QUERY_CALLS_FILE"\n'
+            'printf "%s\\n" "$@" > "$QUERY_ARGS_FILE"\n'
+            'cat "$QUERY_TARGETS_FILE"\n'
             'exit "${QUERY_EXIT_CODE:-0}"\n',
             newline="\n",
         )
         query.chmod(0o755)
+        configured = self.root / ".github/scripts/run-bazel-ci.sh"
+        configured.write_text(
+            "#!/usr/bin/env bash\n"
+            "set -euo pipefail\n"
+            'printf "cquery\\n" >> "$QUERY_CALLS_FILE"\n'
+            'printf "%s\\0" "$@" > "$CONFIGURED_QUERY_ARGS_FILE"\n'
+            'for arg in "$@"; do\n'
+            '  if [[ "$arg" == --query_file=* ]]; then\n'
+            '    cat -- "${arg#--query_file=}" > "$CONFIGURED_QUERY_INPUT_FILE"\n'
+            "  fi\n"
+            "done\n"
+            'cat "$CONFIGURED_QUERY_TARGETS_FILE"\n'
+            'exit "${QUERY_EXIT_CODE:-0}"\n',
+            newline="\n",
+        )
+        configured.chmod(0o755)
         host_env = self.root / "host-env.sh"
         host_env.write_text(
             "uname() {\n"
@@ -132,10 +150,7 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         self.targets = self.root / "targets.txt"
         self.targets.write_text("\n".join(DISCOVERED) + "\n", newline="\n")
         self.configured_targets = self.root / "configured-targets.txt"
-        self.configured_targets.write_text(
-            "\n".join([UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, "", "", ""]) + "\n",
-            newline="\n",
-        )
+        self.write_compatible_targets([UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL])
         self.query_args = self.root / "query-args.txt"
         self.configured_query_args = self.root / "configured-query-args.txt"
         self.configured_query_input = self.root / "configured-query-input.txt"
@@ -154,6 +169,20 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             QUERY_CALLS_FILE=self.query_calls.as_posix(),
             QUERY_EXIT_CODE="0",
             TEST_UNAME="Linux",
+        )
+
+    def write_compatible_targets(self, compatible):
+        # The fixture supplies Bazel's provider result for every discovered label.
+        # The real selector and parser, not a name filter in this fixture, select it.
+        self.configured_targets.write_text(
+            "".join(
+                ("compatible" if label in compatible else "incompatible")
+                + "\t"
+                + label
+                + "\n"
+                for label in self.targets.read_text().splitlines()
+            ),
+            newline="\n",
         )
 
     def invoke(self, runner_os=None, args=()):
@@ -177,53 +206,65 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             timeout=10,
         )
 
-    def assert_targets(self, result, targets, *, configured=False):
+    def assert_targets(
+        self, result, targets, *, windows=False, cross=False, local=False
+    ):
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.splitlines(), [*BASE_PATTERNS, *targets])
+        self.assertEqual(result.stdout.splitlines(), [*BASE_PATTERNS, *sorted(targets)])
         self.assertEqual(
             self.query_args.read_text().splitlines(), ["--output=label", "--", QUERY]
         )
+        self.assertEqual(self.query_calls.read_text().splitlines(), ["query", "cquery"])
+        raw_arguments = self.configured_query_args.read_bytes().split(b"\0")
+        self.assertEqual(raw_arguments[-1], b"")
+        arguments = [arg.decode("utf-8") for arg in raw_arguments[:-1]]
+        wrapper_arguments = ["--configured-query"]
+        if local:
+            wrapper_arguments.append("--local-default-config")
+        elif cross:
+            wrapper_arguments.append("--windows-cross-compile")
+        elif windows:
+            wrapper_arguments.append("--windows-msvc-host-platform")
+        bazel_arguments = ["--config=clippy"]
+        if windows and not cross and not local:
+            bazel_arguments.append("--platforms=//:windows_x86_64_msvc")
         self.assertEqual(
-            self.query_calls.read_text().splitlines(),
-            ["query", "cquery"] if configured else ["query"],
+            arguments[:-2],
+            [
+                *wrapper_arguments,
+                "--",
+                "cquery",
+                *bazel_arguments,
+                "--output=starlark",
+                "--starlark:expr=" + CONFIGURED_EXPRESSION,
+            ],
         )
-        if configured:
-            arguments = self.configured_query_args.read_text().splitlines()
-            self.assertEqual(
-                arguments[:-1],
-                [
-                    "--configured",
-                    "--config=ci-windows",
-                    "--config=clippy",
-                    "--platforms=//:windows_x86_64_msvc",
-                    "--host_platform=//:local_windows_msvc",
-                    "--output=starlark",
-                    '--starlark:expr="//%s:%s" % (target.label.package, target.label.name) if "IncompatiblePlatformProvider" not in providers(target) else ""',
-                    "--query-file",
-                ],
-            )
-            self.assertFalse(Path(arguments[-1]).is_absolute())
-            self.assertTrue(arguments[-1].startswith(".bazel-clippy-query."))
-            self.assertEqual(
-                self.configured_query_input.read_text(),
-                "config(set(\n"
-                + "".join(
-                    f'"{label}"\n' for label in self.targets.read_text().splitlines()
-                )
-                + "), target)\n",
-            )
-        else:
-            self.assertFalse(self.configured_query_args.exists())
-            self.assertFalse(self.configured_query_input.exists())
+        self.assertEqual(arguments[-1], "--")
+        self.assertTrue(arguments[-2].startswith("--query_file="))
+        query_file = arguments[-2].removeprefix("--query_file=")
+        self.assertFalse(Path(query_file).is_absolute())
+        self.assertTrue(query_file.startswith(".bazel-clippy-query."))
+        self.assertEqual(
+            self.configured_query_input.read_text(),
+            "config(set(\n"
+            + "".join(f'"{label}"\n' for label in self.targets.read_text().splitlines())
+            + "), target)\n",
+        )
         self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
 
     def test_linux_native_retains_unix_qualification_and_all_native_helpers(self):
+        self.write_compatible_targets(
+            [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, UNIX_QUALIFICATION]
+        )
         self.assert_targets(
             self.invoke("Linux"),
             [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, UNIX_QUALIFICATION],
         )
 
     def test_macos_native_retains_unix_qualification_and_all_native_helpers(self):
+        self.write_compatible_targets(
+            [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, UNIX_QUALIFICATION]
+        )
         self.assert_targets(
             self.invoke("macOS"),
             [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, UNIX_QUALIFICATION],
@@ -233,27 +274,26 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         self.assert_targets(
             self.invoke("Windows"),
             [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL],
-            configured=True,
+            windows=True,
         )
 
     def test_windows_native_normalizes_crlf_query_records_before_filtering(self):
         self.targets.write_bytes(("\r\n".join(DISCOVERED) + "\r\n").encode())
         self.configured_targets.write_bytes(
-            (
-                "\r\n".join([UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL, "", "", ""])
-                + "\r\n"
-            ).encode()
+            self.configured_targets.read_bytes().replace(b"\n", b"\r\n")
         )
         self.assert_targets(
             self.invoke("Windows"),
             [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL],
-            configured=True,
+            windows=True,
         )
 
     def test_windows_cross_keeps_existing_cross_and_unit_coverage(self):
+        self.write_compatible_targets([UNIT, OTHER_MANUAL, CROSS, OTHER_CROSS])
         self.assert_targets(
             self.invoke("Windows", ("--windows-cross-compile",)),
             [UNIT, OTHER_MANUAL, CROSS, OTHER_CROSS],
+            cross=True,
         )
 
     def test_unset_runner_os_detects_supported_hosts(self):
@@ -269,7 +309,8 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 expected = [UNIT, NATIVE, OTHER_NATIVE, OTHER_MANUAL]
                 if not is_windows:
                     expected.append(UNIX_QUALIFICATION)
-                self.assert_targets(self.invoke(), expected, configured=is_windows)
+                self.write_compatible_targets(expected)
+                self.assert_targets(self.invoke(), expected, local=True)
                 self.assertEqual(self.uname_args.read_text(), "-s\n")
 
     def test_cross_mode_rejects_non_windows_runner_before_query(self):
@@ -313,8 +354,8 @@ class ClippyTargetSelectionTests(unittest.TestCase):
     def test_exact_exclusion_does_not_match_similarly_named_native_helper(self):
         near_match = UNIX_QUALIFICATION + "-other"
         self.targets.write_text(near_match + "\n", newline="\n")
-        self.configured_targets.write_text(near_match + "\n", newline="\n")
-        self.assert_targets(self.invoke("Windows"), [near_match], configured=True)
+        self.write_compatible_targets([near_match])
+        self.assert_targets(self.invoke("Windows"), [near_match], windows=True)
 
     def test_known_exclusion_tracks_actual_unix_only_build_declaration(self):
         tree = ast.parse((REPO_ROOT / "codex-rs/hepta-agentd/BUILD.bazel").read_text())

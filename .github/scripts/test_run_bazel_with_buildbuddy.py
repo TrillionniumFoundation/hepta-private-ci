@@ -187,6 +187,44 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_test_runner_strategies_keep_availability_and_exact_arguments(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for strategy in ("TestRunner=local", "TestRunner=sandboxed"):
+            for options in ([f"--strategy={strategy}"], ["--strategy", strategy]):
+                with self.subTest(strategy=strategy, options=options):
+                    args = [
+                        "test",
+                        "--config=ci-linux-native",
+                        *options,
+                        "--nocache_test_results",
+                        "--",
+                        "//codex-rs/core:core-all-test",
+                    ]
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            args[0],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.remote_config(
+                            ["test", "--config=ci-linux", *options], env
+                        ),
+                        "buildbuddy-generic-rbe",
+                    )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",
@@ -231,6 +269,20 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ["--noremote_local_fallback"],
             ["--experimental_remote_require_cached"],
             ["--strategy=TestRunner=remote"],
+            ["--strategy", "TestRunner=remote"],
+            ["--strategy=TestRunner=dynamic"],
+            ["--strategy=TestRunner=local,remote"],
+            ["--strategy=CppCompile=local"],
+            ["--strategy=TestRunner="],
+            ["--strategy="],
+            ["--strategy"],
+            ["--strategy", "--"],
+            ["--strategy=TestRunner=local", "--strategy=TestRunner=remote"],
+            ["--strategy=TestRunner=remote", "--strategy=TestRunner=sandboxed"],
+            ["--strategy=TestRunner=local", "--remote_executor=grpcs://caller.example"],
+            ["--strategy=TestRunner=local", "--config=custom"],
+            ["--strategy_regexp=.*=local"],
+            ["--genrule_strategy=local"],
             ["--spawn_strategy", "remote"],
         ):
             with self.subTest(options=options):

@@ -188,18 +188,34 @@ pub fn verify_controlled_cell_material_v1(
     for member in &sidecar.members {
         let (size, sha, chunks) = match member.name.as_str() {
             "adapter/artifact.safetensors" => {
-                wire::measure(Cursor::new(&parameters), 2 * 1024 * 1024)?
+                wire::measure(
+                    Cursor::new(&parameters),
+                    /*maximum*/ 2 * 1024 * 1024,
+                    /*execution*/ None,
+                )?
             }
             "adapter/target-contract.json" => {
-                wire::measure(Cursor::new(&config.target_contract), 2 * 1024 * 1024)?
+                wire::measure(
+                    Cursor::new(&config.target_contract),
+                    /*maximum*/ 2 * 1024 * 1024,
+                    /*execution*/ None,
+                )?
             }
             "adapter/wrapped-adapter.json" => {
-                wire::measure(Cursor::new(&config.wrapped_adapter), 2 * 1024 * 1024)?
+                wire::measure(
+                    Cursor::new(&config.wrapped_adapter),
+                    /*maximum*/ 2 * 1024 * 1024,
+                    /*execution*/ None,
+                )?
             }
             _ => {
                 let name = member.name.strip_prefix("base/").ok_or("base path")?;
                 let file = wire::open_regular(&config.materials.join(name), 300 * 1024 * 1024)?;
-                let measured = wire::measure(file, 300 * 1024 * 1024)?;
+                let measured = wire::measure(
+                    file,
+                    /*maximum*/ 300 * 1024 * 1024,
+                    /*execution*/ None,
+                )?;
                 if name != "material-manifest.json" {
                     let expected = &family["material_pins"]["files"][name];
                     need(
@@ -338,6 +354,10 @@ fn need(value: bool, message: &str) -> Result<(), String> {
         Err(format!("controlled Cell material: {message}"))
     }
 }
+
+#[cfg(test)]
+#[path = "smollm_cell_startup_tests.rs"]
+mod startup_tests;
 
 #[cfg(test)]
 #[path = "smollm_cell_material_tests.rs"]

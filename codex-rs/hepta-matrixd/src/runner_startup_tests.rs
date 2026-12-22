@@ -440,7 +440,9 @@ async fn dispatched_source_redaction_quarantines_startup_and_late_projection() -
                 fixture
                     .trace
                     .lock()
-                    .map_err(|error| anyhow::anyhow!("trace mutex poisoned: {error}"))?
+                    .map_err(|error| {
+                        std::io::Error::other(format!("trace mutex poisoned: {error}"))
+                    })?
                     .push("sync-commit".to_string());
                 Ok(())
             },

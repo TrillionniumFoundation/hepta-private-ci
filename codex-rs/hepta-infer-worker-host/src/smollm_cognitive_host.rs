@@ -26,6 +26,7 @@ use crate::final_use_authorizer::UnixFinalUseAuthorizer;
 use crate::model_worker::ResourceGrant;
 use crate::smollm_neural_read::SmolLmNeuralReadConfigV1;
 use crate::smollm_neural_read::SmolLmNeuralReadPortV1;
+use crate::smollm_neural_read::SmolLmStartupExecutionV1;
 
 const MAX_PARAMETER_BYTES: u64 = 2 * 1024 * 1024;
 
@@ -132,8 +133,11 @@ pub async fn prepare_smollm_neural_agentd_v1(
     let worker_runtime = runtime.clone();
     let cancellation = CancellationToken::new();
     let mut pending = CancelPreparation(Some(cancellation.clone()));
+    // The original startup budget includes blocking-executor queueing and
+    // qualification. The loader must not restart it.
+    let startup = SmolLmStartupExecutionV1::new(cancellation);
     let result = runtime
-        .spawn_blocking(move || prepare(config, inputs, worker_runtime, cancellation))
+        .spawn_blocking(move || prepare(config, inputs, worker_runtime, startup))
         .await
         .map_err(|error| format!("neural composition worker: {error}"))?;
     pending.0 = None;
@@ -144,11 +148,10 @@ fn prepare(
     config: AgentdConfig,
     inputs: SmolLmCognitiveHostInputsV1,
     runtime: tokio::runtime::Handle,
-    cancellation: CancellationToken,
+    startup: SmolLmStartupExecutionV1,
 ) -> Result<PreparedSmolLmAgentdV1, String> {
-    if cancellation.is_cancelled() {
-        return Err("neural host preparation cancelled before qualification".to_owned());
-    }
+    let load_execution = startup.execution().clone();
+    load_execution.check()?;
     StableId::new(inputs.worker_id.clone()).map_err(|error| error.to_string())?;
     if !inputs.inference_journal.is_absolute()
         || !inputs.final_use_authorizer_config.is_absolute()
@@ -186,19 +189,19 @@ fn prepare(
 
     // No inference journal is opened, resource entered, issuer called or model
     // started until the original qualification and selection factories succeed.
-    if cancellation.is_cancelled() {
-        return Err("neural host preparation cancelled before inference owners".to_owned());
-    }
+    load_execution.check()?;
     let authorizer = Arc::new(
         UnixFinalUseAuthorizer::open(&inputs.final_use_authorizer_config)
             .map_err(|error| format!("neural original FinalUse owner: {error}"))?,
     );
+    // Protected owner RPCs consume the original startup window.
+    load_execution.check()?;
     let control = Arc::new(Mutex::new(
         DurableInferenceControl::open(inputs.inference_journal, inputs.inference_journal_capacity)
             .map_err(|error| format!("neural original inference.control: {error}"))?,
     ));
     let port = Arc::new(
-        SmolLmNeuralReadPortV1::start_cancellable(
+        SmolLmNeuralReadPortV1::start_with_execution(
             inputs.worker,
             pin,
             parameters,
@@ -209,14 +212,14 @@ fn prepare(
             control,
             authorizer,
             runtime.clone(),
-            cancellation.clone(),
+            startup,
         )
         .map_err(|error| format!("neural original model load: {error}"))?,
     );
-    if cancellation.is_cancelled() {
+    if let Err(error) = load_execution.check() {
         let cleanup = port.shutdown();
         return Err(format!(
-            "neural host preparation cancelled after load; terminal unload: {cleanup:?}"
+            "neural host preparation expired or cancelled after load: {error}; terminal unload: {cleanup:?}"
         ));
     }
     if slot.0.set(port.clone()).is_err() {

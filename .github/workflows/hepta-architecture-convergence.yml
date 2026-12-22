@@ -38,6 +38,64 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Pin GitHub prospective merge qualification
+        if: matrix.lane == 'base-merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$PR_NUMBER"
+          selection="$RUNNER_TEMP/hepta-command-records/prospective-selection"
+          mkdir -p "$selection"
+          # The event base can be older than GitHub's current prospective merge.
+          # Preserve it as provenance, then freeze one new qualification tuple.
+          # This metadata selection is not a passing test or merge permission.
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg pr "$PR_NUMBER" --arg repository "$REPO" \
+            '{schema:"hepta-prospective-selection-event-v1", event_source:$source,
+              event_base:$base, pull_request:$pr, repository:$repository,
+              execution_qualified:false}' > "$selection/event.json"
+          gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" \
+            > "$selection/ref.json" 2> "$selection/ref.stderr"
+          actual_sha="$(jq -er '.object.sha' "$selection/ref.json")"
+          [[ "$actual_sha" =~ ^[0-9a-f]{40}$ ]]
+          jq -e '.object.type == "commit"' "$selection/ref.json" >/dev/null
+          gh api "repos/$REPO/git/commits/$actual_sha" \
+            > "$selection/commit.json" 2> "$selection/commit.stderr"
+          commit_json="$(cat "$selection/commit.json")"
+          response_sha="$(jq -er '.sha' <<<"$commit_json")"
+          actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
+          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$commit_json")
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg actual "$actual_sha" --arg response "$response_sha" \
+            --arg tree "$actual_tree" \
+            --argjson parents "$(jq '.parents | map(.sha)' <<<"$commit_json")" \
+            '{schema:"hepta-prospective-selection-v1", event_source:$source,
+              event_base:$base, github_merge_sha:$actual, response_sha:$response,
+              qualified_base:$parents[0], qualified_source:$parents[1],
+              github_merge_tree:$tree, actual_parents:$parents,
+              two_parents:($parents|length==2), source_matches_event:($parents[1]==$source),
+              execution_qualified:false, current_main_exemption:false}' > "$selection/selection.json"
+          cat "$selection/selection.json"
+          test "$response_sha" = "$actual_sha"
+          [[ "$actual_tree" =~ ^[0-9a-f]{40}$ ]]
+          if ! test "${#parents[@]}" -eq 2; then
+            echo "::error::Prospective qualification requires exactly two ordered parents"
+            exit 1
+          fi
+          [[ "${parents[0]}" =~ ^[0-9a-f]{40}$ ]]
+          if ! test "${parents[1]}" = "$SOURCE_SHA"; then
+            echo "::error::Prospective qualification source differs from the frozen event source"
+            exit 1
+          fi
+          # All following history, identity, tree and native checks use this
+          # fixed tuple. A later main change requires a new qualification before
+          # final integration; it never changes this lane's recorded identity.
+          printf 'BASE_SHA=%s\nHEPTA_PINNED_GITHUB_MERGE_SHA=%s\n' \
+            "${parents[0]}" "$actual_sha" >> "$GITHUB_ENV"
       - name: Fetch exact qualification history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,6 +105,9 @@ jobs:
           args=(--full-history --commit "$SOURCE_SHA")
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             args+=(--commit "$BASE_SHA")
+          fi
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            args+=(--commit "$HEPTA_PINNED_GITHUB_MERGE_SHA")
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
       - name: Verify GitHub prospective merge ref matches this exact candidate
@@ -59,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$PR_NUMBER"
-          # Record the exact event identity before any network call: even
+          # Record the exact qualification identity before any network call: even
           # stale/missing GitHub merge refs must leave a non-authorizing
           # diagnostic artifact instead of an opaque exit 1 / empty upload.
           identity="$RUNNER_TEMP/hepta-command-records/merge-identity"
@@ -72,9 +133,19 @@ jobs:
             '{schema:"hepta-prospective-merge-observation-v1", expected_source:$source,
               expected_base:$base, pull_request:$pr, repository:$repository,
               current_ref_is_not_historical_run_evidence:true}' > "$identity/expected.json"
-          gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" \
-            > "$identity/ref.json" 2> "$identity/ref.stderr"
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            [[ "$HEPTA_PINNED_GITHUB_MERGE_SHA" =~ ^[0-9a-f]{40}$ ]]
+            selection="$RUNNER_TEMP/hepta-command-records/prospective-selection"
+            cp "$selection/ref.json" "$identity/ref.json"
+            cp "$selection/ref.stderr" "$identity/ref.stderr"
+          else
+            gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" \
+              > "$identity/ref.json" 2> "$identity/ref.stderr"
+          fi
           actual_sha="$(jq -er '.object.sha' "$identity/ref.json")"
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            test "$actual_sha" = "$HEPTA_PINNED_GITHUB_MERGE_SHA"
+          fi
           gh api "repos/$REPO/git/commits/$actual_sha" \
             > "$identity/commit.json" 2> "$identity/commit.stderr"
           commit_json="$(cat "$identity/commit.json")"
@@ -95,7 +166,7 @@ jobs:
           printf 'actual_base_sha=%s\nactual_source_sha=%s\n' \
             "${parents[0]}" "${parents[1]}" >> "$identity_log"
           if ! test "${parents[0]}" = "$BASE_SHA"; then
-            echo "::error title=Architecture base SHA drift::Frozen event base $BASE_SHA differs from live GitHub merge base ${parents[0]}; reject this event and requalify the new exact base"
+            echo "::error title=Architecture base SHA drift::Frozen qualification base $BASE_SHA differs from the pinned GitHub merge base ${parents[0]}; reject this candidate and requalify the new exact base"
             exit 1
           fi
           if ! test "${parents[1]}" = "$SOURCE_SHA"; then

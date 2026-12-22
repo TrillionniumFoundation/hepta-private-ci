@@ -1,5 +1,7 @@
 use std::collections::VecDeque;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 #[derive(Clone)]

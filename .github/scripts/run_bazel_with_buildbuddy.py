@@ -151,9 +151,19 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
                 value = prefix[idx + 1]
             if value not in NATIVE_CI_CONFIGS:
                 return False
+        if option == "--strategy":
+            if not separator:
+                if idx + 1 == len(prefix):
+                    return False
+                value = prefix[idx + 1]
+            # The checked-in Linux acceptance jobs only override TestRunner
+            # with these native strategies. Keep every other caller strategy
+            # under its original strict remote policy.
+            if value not in {"TestRunner=local", "TestRunner=sandboxed"}:
+                return False
+            continue
         if option in {
             "--bazelrc",
-            "--strategy",
             "--strategy_regexp",
             "--spawn_strategy",
             "--genrule_strategy",

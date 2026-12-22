@@ -360,10 +360,10 @@ pub fn route_memory_cells_v1(
     // All eligible candidates in a disputed group must abstain from routing.
     let mut contradiction_counts: BTreeMap<ContractDigestV1, u32> = BTreeMap::new();
     for candidate in &by_identity {
-        if eligible(policy, candidate) {
-            if let Some(group) = candidate.contradiction_group_digest {
-                *contradiction_counts.entry(group).or_insert(0) += 1;
-            }
+        if eligible(policy, candidate)
+            && let Some(group) = candidate.contradiction_group_digest
+        {
+            *contradiction_counts.entry(group).or_insert(0) += 1;
         }
     }
     let mut ranked = by_identity;
@@ -407,19 +407,18 @@ pub fn route_memory_cells_v1(
             if let (Some(left_group), Some(right_group)) = (
                 left.association_group_digest,
                 right.association_group_digest,
-            ) {
-                if left_group == right_group {
-                    let (first, second) = if left.manifest.cell_id < right.manifest.cell_id {
-                        (&left.manifest.cell_id, &right.manifest.cell_id)
-                    } else {
-                        (&right.manifest.cell_id, &left.manifest.cell_id)
-                    };
-                    associations.push(MemoryMetaAssociationV1 {
-                        left_cell_id: first.clone(),
-                        right_cell_id: second.clone(),
-                        association_group_digest: left_group,
-                    });
-                }
+            ) && left_group == right_group
+            {
+                let (first, second) = if left.manifest.cell_id < right.manifest.cell_id {
+                    (&left.manifest.cell_id, &right.manifest.cell_id)
+                } else {
+                    (&right.manifest.cell_id, &left.manifest.cell_id)
+                };
+                associations.push(MemoryMetaAssociationV1 {
+                    left_cell_id: first.clone(),
+                    right_cell_id: second.clone(),
+                    association_group_digest: left_group,
+                });
             }
         }
     }
@@ -695,12 +694,12 @@ impl MemoryCellNextSnapshotCandidateV1 {
                     "memory next-snapshot recycled chain evidence",
                 ));
             }
-            if let Some(topology) = candidate.topology_proposal_digest {
-                if !topology_proposals.insert(topology) {
-                    return Err(HnmfContractError::Conflict(
-                        "memory next-snapshot recycled topology",
-                    ));
-                }
+            if let Some(topology) = candidate.topology_proposal_digest
+                && !topology_proposals.insert(topology)
+            {
+                return Err(HnmfContractError::Conflict(
+                    "memory next-snapshot recycled topology",
+                ));
             }
         }
         Ok(())
