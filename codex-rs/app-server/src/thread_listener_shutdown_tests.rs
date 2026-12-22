@@ -236,3 +236,90 @@ async fn clearing_listeners_preserves_an_earlier_forced_abort_failure() {
         "explicit cleanup must not reclassify a prior forced-abort failure"
     );
 }
+
+struct ListenerOwnerRelease {
+    owner: Option<Arc<()>>,
+    released: Option<oneshot::Sender<()>>,
+}
+
+impl Drop for ListenerOwnerRelease {
+    fn drop(&mut self) {
+        drop(self.owner.take());
+        if let Some(released) = self.released.take() {
+            let _ = released.send(());
+        }
+    }
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn clearing_listeners_reports_closed_drain_to_all_waiters() {
+    let (manager, _task_owner) = ThreadStateManager::with_listener_task_owner();
+    let owner = Arc::new(());
+    let owner_after_drop = Arc::downgrade(&owner);
+    let (released_tx, released_rx) = oneshot::channel();
+    let (started_tx, started_rx) = oneshot::channel();
+    let release = ListenerOwnerRelease {
+        owner: Some(owner),
+        released: Some(released_tx),
+    };
+    assert!(manager.spawn_listener_task(async move {
+        let _release = release;
+        started_tx.send(()).expect("listener entered");
+        pending::<()>().await;
+    }));
+    started_rx.await.expect("listener is live");
+
+    // Prevent the independent drainer from completing normally. Both waiters
+    // must keep observing the same task after an explicit forced abort.
+    let blocked_state = manager.state.lock().await;
+    let mut first_waiter = Box::pin(manager.clear_all_listeners());
+    let mut second_waiter = Box::pin(manager.clear_all_listeners());
+    {
+        let mut context = Context::from_waker(Waker::noop());
+        assert_eq!(first_waiter.as_mut().poll(&mut context), Poll::Pending);
+        assert_eq!(second_waiter.as_mut().poll(&mut context), Poll::Pending);
+    }
+    manager.abort_listener_tasks();
+    drop(blocked_state);
+    let cleared = tokio::time::timeout(Duration::from_secs(5), async {
+        tokio::join!(first_waiter, second_waiter)
+    })
+    .await
+    .expect("a closed notification wakes every waiter");
+    assert_eq!(cleared, (false, false));
+    assert!(
+        !manager.drain_listener_tasks().await,
+        "the aborted independent drainer must remain a failed join"
+    );
+    tokio::time::timeout(Duration::from_secs(5), released_rx)
+        .await
+        .expect("forced cleanup disposes the listener owner")
+        .expect("listener release was observed");
+    assert!(owner_after_drop.upgrade().is_none());
+    let registry = manager.listener_tasks.upgrade().expect("live task owner");
+    let listeners = registry.lock().expect("listener registry");
+    assert!(listeners.failed);
+    assert!(listeners.shutdown_task.is_none());
+}
+
+#[tokio::test]
+async fn clearing_listeners_reports_notification_before_successful_join() {
+    let (manager, _task_owner) = ThreadStateManager::with_listener_task_owner();
+    let state = manager.thread_state(ThreadId::new()).await;
+    let owner = Arc::new(());
+    let owner_after_drop = Arc::downgrade(&owner);
+    let (started_tx, started_rx) = oneshot::channel();
+    assert!(manager.spawn_listener_task(ListenerWithLockedState {
+        _owner: owner,
+        _held_state: state.lock_owned().await,
+        started: Some(started_tx),
+    }));
+    started_rx.await.expect("listener owns the state lock");
+    assert!(
+        tokio::time::timeout(Duration::from_secs(5), manager.clear_all_listeners())
+            .await
+            .expect("normal cleanup sends its notification")
+    );
+    assert!(owner_after_drop.upgrade().is_none());
+    assert!(manager.drain_listener_tasks().await);
+}

@@ -61,6 +61,11 @@ REVIEWED_SHUTDOWN_TESTS = (
     "thread_state::listener_shutdown_tests::clearing_live_listeners_acknowledges_joined_owner_requested_cancellation",
     "thread_state::listener_shutdown_tests::clearing_listeners_preserves_an_earlier_forced_abort_failure",
     "otel_reloader::tests::failed_retired_provider_is_not_a_successful_shutdown",
+    "thread_state::listener_shutdown_tests::clearing_listeners_reports_closed_drain_to_all_waiters",
+    "thread_state::listener_shutdown_tests::clearing_listeners_reports_notification_before_successful_join",
+    "in_process::tests::in_process_shutdown_rejects_missing_ack_after_releasing_runtime_owner",
+    "in_process::tests::in_process_shutdown_rejects_runtime_panic_after_ack",
+    "in_process::tests::in_process_shutdown_timeout_still_disposes_runtime_owner",
 )
 
 
