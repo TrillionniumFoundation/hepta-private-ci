@@ -6,6 +6,7 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
+use sqlx::sqlite::SqliteConnection;
 
 #[derive(Clone, Copy)]
 enum ObservationPath {
@@ -311,22 +312,12 @@ async fn snapshot_acknowledged_holds_the_original_write_lock_through_the_current
         .recover_pending(request().expect("valid original fixture input"))
         .await
         .unwrap();
-    let competing_pool =
-        SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(fixture.temp.path()).unwrap())
-            .open_durable_evidence_pool(fixture.store.path())
-            .await
-            .unwrap();
-    let mut competing_writer = competing_pool.acquire().await.unwrap();
-    // Keep the competing connection's original fail-immediately lock behavior.
-    sqlx::query("PRAGMA busy_timeout = 0")
-        .execute(&mut *competing_writer)
-        .await
-        .unwrap();
+    let mut competing_writer = independent_writer_connection(&fixture.store).await;
     *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Hold;
     let read = tokio::spawn(async move { sender.snapshot_acknowledged(&recovered).await });
     fixture.checkpoint.entered.notified().await;
     let locked = sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *competing_writer)
+        .execute(&mut competing_writer)
         .await
         .unwrap_err();
     assert_eq!(
@@ -338,11 +329,11 @@ async fn snapshot_acknowledged_holds_the_original_write_lock_through_the_current
     assert!(acknowledged.observations.is_empty());
     assert!(!acknowledged.locally_cancelled);
     sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *competing_writer)
+        .execute(&mut competing_writer)
         .await
         .unwrap();
     sqlx::query("ROLLBACK")
-        .execute(&mut *competing_writer)
+        .execute(&mut competing_writer)
         .await
         .unwrap();
     let current = fixture.store.recovery_anchor().await.unwrap();
@@ -350,8 +341,6 @@ async fn snapshot_acknowledged_holds_the_original_write_lock_through_the_current
         fixture.checkpoint.seen.lock().unwrap().last().unwrap().0,
         current
     );
-    drop(competing_writer);
-    competing_pool.close().await;
 }
 
 #[tokio::test]
@@ -531,17 +520,7 @@ async fn checkpoint_holds_original_sqlite_write_serialization_until_acknowledgem
     let fixture = Fixture::new()
         .await
         .expect("original fixture initialization");
-    let competing_pool =
-        SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(fixture.temp.path()).unwrap())
-            .open_durable_evidence_pool(fixture.store.path())
-            .await
-            .unwrap();
-    let mut other_writer = competing_pool.acquire().await.unwrap();
-    // Keep the competing connection's original fail-immediately lock behavior.
-    sqlx::query("PRAGMA busy_timeout = 0")
-        .execute(&mut *other_writer)
-        .await
-        .unwrap();
+    let mut other_writer = independent_writer_connection(&fixture.store).await;
     *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Hold;
     let sender = fixture.sender().expect("original sender capability");
     let retain = tokio::spawn(async move {
@@ -551,7 +530,7 @@ async fn checkpoint_holds_original_sqlite_write_serialization_until_acknowledgem
     });
     fixture.checkpoint.entered.notified().await;
     let locked = sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *other_writer)
+        .execute(&mut other_writer)
         .await
         .unwrap_err();
     assert_eq!(
@@ -561,11 +540,11 @@ async fn checkpoint_holds_original_sqlite_write_serialization_until_acknowledgem
     fixture.checkpoint.release.notify_one();
     let ticket = retain.await.unwrap().unwrap();
     sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *other_writer)
+        .execute(&mut other_writer)
         .await
         .unwrap();
     sqlx::query("ROLLBACK")
-        .execute(&mut *other_writer)
+        .execute(&mut other_writer)
         .await
         .unwrap();
     assert_eq!(
@@ -574,8 +553,6 @@ async fn checkpoint_holds_original_sqlite_write_serialization_until_acknowledgem
             .expect("valid original fixture input")
             .exact_original()
     );
-    drop(other_writer);
-    competing_pool.close().await;
 }
 
 #[tokio::test]
@@ -959,4 +936,260 @@ async fn bounded_pages_recover_exact_owner_bytes_without_caller_memory_or_send_r
         fixture.writer.store.recovery_anchor().await.unwrap(),
         anchor
     );
+}
+
+async fn independent_writer_connection(store: &CognitiveStore) -> SqliteConnection {
+    let sqlite_home =
+        AbsolutePathBuf::try_from(store.path().parent().unwrap().to_path_buf()).unwrap();
+    // A separate shim-created pool supplies a genuinely independent SQLite
+    // connection, detached before closing that pool. It cannot borrow the
+    // original owner's transaction or reconnect through the owner's pool.
+    let pool = SqliteConfig::from_sqlite_home(sqlite_home)
+        .open_durable_evidence_pool(store.path())
+        .await
+        .unwrap();
+    let mut connection = pool.acquire().await.unwrap().detach();
+    pool.close().await;
+    sqlx::query("PRAGMA busy_timeout = 0")
+        .execute(&mut connection)
+        .await
+        .unwrap();
+    connection
+}
+
+#[tokio::test]
+async fn checkpoint_current_without_a_request_uses_the_original_fence_and_changes_no_rows() {
+    let fixture = Fixture::new()
+        .await
+        .expect("original fixture initialization");
+    let before = fixture.store.recovery_anchor().await.unwrap();
+    for _ in 0..2 {
+        let acknowledged = fixture
+            .writer
+            .checkpoint_current(fixture.checkpoint.as_ref(), Duration::from_secs(1))
+            .await
+            .unwrap();
+        assert_eq!(acknowledged, before);
+    }
+    assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+    let records: i64 = sqlx::query_scalar(
+        "SELECT (SELECT COUNT(*) FROM cognitive_objective_sender_requests)
+              + (SELECT COUNT(*) FROM cognitive_objective_sender_events)",
+    )
+    .fetch_one(&fixture.store.pool)
+    .await
+    .unwrap();
+    assert_eq!(records, 0);
+    let seen = fixture.checkpoint.seen.lock().unwrap();
+    assert_eq!(seen.len(), 2);
+    for (cut, fence) in seen.iter() {
+        assert_eq!(*cut, before);
+        assert_eq!(fence.owner_agent_id, *fixture.writer.owner_agent_id());
+        assert_eq!(fence.lease_id, fixture.writer.lease_id());
+        assert_eq!(fence.generation, fixture.writer.generation());
+        assert_eq!(
+            fence.authority_epoch,
+            fixture.writer.authority().authority_epoch
+        );
+        assert_eq!(fence.owner_epoch, fixture.writer.authority().owner_epoch);
+        assert_eq!(
+            fence.authority_grant_digest,
+            fixture.writer.authority().grant_digest
+        );
+        assert_eq!(
+            fence.fencing_token_digest,
+            fixture.writer.authority().fencing_token_digest().unwrap()
+        );
+        assert_eq!(
+            fence.expires_at_unix_seconds,
+            fixture.writer.authority().lease_expires_at_unix_seconds
+        );
+    }
+}
+
+#[tokio::test]
+async fn checkpoint_current_invalid_deadline_and_terminal_leases_never_call_the_publisher() {
+    let fixture = Fixture::new()
+        .await
+        .expect("original fixture initialization");
+    let before = fixture.store.recovery_anchor().await.unwrap();
+    for deadline in [Duration::ZERO, Duration::from_millis(5_001)] {
+        assert!(matches!(
+            fixture
+                .writer
+                .checkpoint_current(fixture.checkpoint.as_ref(), deadline)
+                .await,
+            Err(ObjectiveSenderError::Input(
+                ObjectiveSenderInputError::Bound
+            ))
+        ));
+    }
+    assert!(fixture.checkpoint.seen.lock().unwrap().is_empty());
+    assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+
+    for rollback in [false, true] {
+        let fixture = Fixture::new()
+            .await
+            .expect("original fixture initialization");
+        if rollback {
+            fixture.writer.rollback_lease().await.unwrap();
+        } else {
+            fixture.writer.release().await.unwrap();
+        }
+        let terminal = fixture.store.recovery_anchor().await.unwrap();
+        assert!(
+            fixture
+                .writer
+                .checkpoint_current(fixture.checkpoint.as_ref(), Duration::from_secs(1))
+                .await
+                .is_err()
+        );
+        assert!(fixture.checkpoint.seen.lock().unwrap().is_empty());
+        assert_eq!(fixture.store.recovery_anchor().await.unwrap(), terminal);
+    }
+}
+
+#[tokio::test]
+async fn checkpoint_current_refusal_timeout_mismatch_and_live_revocation_preserve_the_cut() {
+    for mode in [
+        CheckpointMode::Refuse,
+        CheckpointMode::Hold,
+        CheckpointMode::Mismatch,
+        CheckpointMode::RevokeAfterAcknowledgement,
+    ] {
+        let fixture = Fixture::new()
+            .await
+            .expect("original fixture initialization");
+        let before = fixture.store.recovery_anchor().await.unwrap();
+        *fixture.checkpoint.mode.lock().unwrap() = mode;
+        let result = fixture
+            .writer
+            .checkpoint_current(fixture.checkpoint.as_ref(), Duration::from_millis(5))
+            .await;
+        match mode {
+            CheckpointMode::RevokeAfterAcknowledgement => {
+                assert!(matches!(result, Err(ObjectiveSenderError::Writer(_))));
+            }
+            _ => assert!(matches!(
+                result,
+                Err(ObjectiveSenderError::AcknowledgementUnknown)
+            )),
+        }
+        assert_eq!(fixture.checkpoint.seen.lock().unwrap().len(), 1);
+        // This is an explicit later ACK of the original live owner, not a
+        // repeat mutation or a new Objective send opportunity.
+        fixture.verifier.revoked.store(false, Ordering::SeqCst);
+        *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Accept;
+        assert_eq!(
+            fixture
+                .writer
+                .checkpoint_current(fixture.checkpoint.as_ref(), Duration::from_secs(1))
+                .await
+                .unwrap(),
+            before
+        );
+        assert_eq!(fixture.checkpoint.seen.lock().unwrap().len(), 2);
+        assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+        assert!(fixture.writer.checkpoint_fenced());
+        assert!(matches!(
+            fixture
+                .writer
+                .admit("after-checkpoint-uncertainty", "fixture", "{}")
+                .await,
+            Err(ProductionWriterError::CheckpointFenced)
+        ));
+    }
+}
+
+#[tokio::test]
+async fn checkpoint_current_holds_the_original_write_lock_through_acknowledgement() {
+    let fixture = Fixture::new()
+        .await
+        .expect("original fixture initialization");
+    let before = fixture.store.recovery_anchor().await.unwrap();
+    let mut competing = independent_writer_connection(&fixture.store).await;
+    *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Hold;
+    let writer = Arc::clone(&fixture.writer);
+    let checkpoint = Arc::clone(&fixture.checkpoint);
+    let pending = tokio::spawn(async move {
+        writer
+            .checkpoint_current(checkpoint.as_ref(), Duration::from_secs(2))
+            .await
+    });
+    tokio::time::timeout(
+        Duration::from_secs(2),
+        fixture.checkpoint.entered.notified(),
+    )
+    .await
+    .unwrap();
+    let locked = sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut competing)
+        .await
+        .unwrap_err();
+    assert_eq!(
+        locked.as_database_error().unwrap().code().as_deref(),
+        Some("5")
+    );
+    fixture.checkpoint.release.notify_one();
+    assert_eq!(pending.await.unwrap().unwrap(), before);
+    sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut competing)
+        .await
+        .unwrap();
+    sqlx::query("ROLLBACK")
+        .execute(&mut competing)
+        .await
+        .unwrap();
+    assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+}
+
+#[tokio::test]
+async fn checkpoint_current_cancelled_future_releases_lock_without_creating_sender_state() {
+    let fixture = Fixture::new()
+        .await
+        .expect("original fixture initialization");
+    let before = fixture.store.recovery_anchor().await.unwrap();
+    *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Hold;
+    let writer = Arc::clone(&fixture.writer);
+    let checkpoint = Arc::clone(&fixture.checkpoint);
+    let pending = tokio::spawn(async move {
+        writer
+            .checkpoint_current(checkpoint.as_ref(), Duration::from_secs(2))
+            .await
+    });
+    tokio::time::timeout(
+        Duration::from_secs(2),
+        fixture.checkpoint.entered.notified(),
+    )
+    .await
+    .unwrap();
+    pending.abort();
+    assert!(matches!(pending.await, Err(error) if error.is_cancelled()));
+    assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+    *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Accept;
+    assert_eq!(
+        fixture
+            .writer
+            .checkpoint_current(fixture.checkpoint.as_ref(), Duration::from_secs(1))
+            .await
+            .unwrap(),
+        before
+    );
+    let records: i64 = sqlx::query_scalar(
+        "SELECT (SELECT COUNT(*) FROM cognitive_objective_sender_requests)
+              + (SELECT COUNT(*) FROM cognitive_objective_sender_events)",
+    )
+    .fetch_one(&fixture.store.pool)
+    .await
+    .unwrap();
+    assert_eq!(records, 0);
+    assert_eq!(fixture.checkpoint.seen.lock().unwrap().len(), 2);
+    assert!(fixture.writer.checkpoint_fenced());
+    assert!(matches!(
+        fixture
+            .writer
+            .admit("after-checkpoint-uncertainty", "fixture", "{}")
+            .await,
+        Err(ProductionWriterError::CheckpointFenced)
+    ));
 }

@@ -36,6 +36,26 @@ impl ProductionRetirementAck {
         {
             return Err("retirement ACK has invalid original application binding".into());
         }
+        let outcome = match request.topic.as_str() {
+            crate::NOTES_REPLACE_TOPIC_V1 | crate::NOTES_FENCE_TOPIC_V1 => {
+                crate::production_notes::NotesTerminalReceipt::from_json(
+                    &request.payload_json,
+                    terminal,
+                )?
+                .outcome()
+            }
+            crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+                crate::production_calculator::CalculatorTerminalReceipt::from_json(
+                    &request.payload_json,
+                    terminal,
+                )?
+                .outcome()
+            }
+            _ => return Err("retirement ACK has invalid original application binding".into()),
+        };
+        if outcome != LocalReconcileOutcome::Committed {
+            return Err("retirement ACK has no applied original application terminal".into());
+        }
         Ok(Self {
             record: RecordedRetirementAck {
                 schema_version: 1,
@@ -148,7 +168,34 @@ impl ProductionDurableWriter {
                 "terminal event digest mismatch".to_string(),
             ));
         }
-        let observation = if kind == "notes_fence_excluded" {
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        // Release this physical reader before the independent source-only
+        // record verifier acquires a reader. Never wait for our own connection.
+        let source_only_rejection = if kind == "reconcile_rejected"
+            && retained.state == LocalOutcomeState::Rejected
+        {
+            match topic {
+                crate::NOTES_REPLACE_TOPIC_V1 => {
+                    self.lease
+                        .has_retained_notes_pre_entry_rejection(operation_id, &event_payload)
+                        .await?
+                }
+                crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+                    self.lease
+                        .has_retained_calculator_pre_entry_rejection(operation_id, &event_payload)
+                        .await?
+                }
+                _ => false,
+            }
+        } else {
+            false
+        };
+        let observation = if source_only_rejection {
+            None
+        } else if kind == "notes_fence_excluded" {
             if topic != crate::NOTES_REPLACE_TOPIC_V1
                 || retained.state != LocalOutcomeState::Rejected
             {
@@ -182,10 +229,6 @@ impl ProductionDurableWriter {
             }
             Some((request, outcome, receipt))
         };
-        transaction
-            .rollback()
-            .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.verify_readonly_authority().await?;
         Ok(observation)
     }
@@ -230,23 +273,42 @@ impl ProductionDurableWriter {
         topic: &str,
     ) -> Result<bool, ProductionWriterError> {
         self.require_protected_retirement_reader().await?;
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        let retained = self
-            .lease
-            .retained_application_retirement_ack_transaction(&mut transaction, operation_id, topic)
-            .await?;
-        self.observe_bound_current_transaction(&mut transaction)
-            .await?;
-        transaction
-            .rollback()
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let observed = async {
+            let retained = self
+                .lease
+                .retained_application_retirement_ack_transaction(
+                    &mut transaction,
+                    operation_id,
+                    topic,
+                )
+                .await?;
+            self.observe_bound_current_transaction(&mut transaction)
+                .await?;
+            Ok::<_, ProductionWriterError>(retained.is_some())
+        }
+        .await;
+        #[cfg(test)]
+        if observed.is_ok() {
+            checkpoint_observation::pause_observation_settlement().await;
+        }
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        rollback_attempt.acknowledge();
         self.require_protected_retirement_reader().await?;
-        Ok(retained.is_some())
+        observed
     }
 
     pub(super) async fn finish_application_retirement(
@@ -267,20 +329,12 @@ impl ProductionDurableWriter {
                     .map_err(|error| error.to_string())
             })
             .await?;
-        // The guarded checkout performed durable Dirty before the source COMMIT.
-        // Publish the new whole owner cut through its existing bound capability.
-        // Any uncertain publication leaves the source generation fenced.
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
-            .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.acknowledge_bound_owner_transaction(&mut transaction)
-            .await?;
-        transaction
-            .rollback()
-            .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.retirement_live_check()
+        // Publish the guarded write through the same settlement-aware Current
+        // path. Unmanaged callers retain their original live-owner contract.
+        if self.store.commit_gate.is_managed() {
+            self.acknowledge_current().await
+        } else {
+            self.retirement_live_check()
+        }
     }
 }

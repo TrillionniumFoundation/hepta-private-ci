@@ -552,3 +552,234 @@ mod materialize_tests;
 
 #[path = "sqlite_recovery_windows_content_tests.rs"]
 mod content_tests;
+
+#[tokio::test]
+async fn canonical_windows_namespace_retains_the_source_bundle_and_materializes_a_new_copy()
+-> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let path = fixture.path.canonicalize()?;
+    let home = fixture.home.canonicalize()?;
+    let config = super::super::SqliteConfig::from_sqlite_home(home.as_path().abs());
+    assert_ne!(path.parent(), Some(config.home()));
+    let paths = fixture.paths();
+    let original = paths
+        .iter()
+        .map(std::fs::read)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let source_file = File::open(&fixture.path)?;
+    let source_id = identity::file_id(&source_file)?;
+
+    let guard = config.bind_existing_recovery_database(&path)?;
+    assert_eq!(
+        identity::file_id(&guard.inner.database.descriptor)?,
+        source_id
+    );
+    guard.verify_inspection_unchanged()?;
+    guard.revalidate_metadata_for(&config)?;
+    assert!(matches!(
+        config.open_immutable_recovery_pool(&guard).await,
+        Err(SqliteRecoveryError::Unavailable)
+    ));
+    assert!(matches!(
+        config
+            .open_identity_bound_durable_evidence_pool(guard.clone())
+            .await,
+        Err(SqliteRecoveryError::Unavailable)
+    ));
+
+    let outside = fixture.root.join("outside-private-home");
+    drop(codex_utils_path::open_private_state_directory(&outside)?);
+    let rejected_target = outside.join("rejected.sqlite3");
+    assert_eq!(
+        config.materialize_identity_bound_recovery_copy(&guard, &rejected_target),
+        Err(SqliteRecoveryError::Indeterminate)
+    );
+    assert!(!rejected_target.try_exists()?);
+    guard.verify_inspection_unchanged()?;
+
+    let target = home.join("canonical-copy.sqlite3");
+    config.materialize_identity_bound_recovery_copy(&guard, &target)?;
+    for (index, suffix) in [(0, ""), (1, "-wal"), (3, "-journal")] {
+        assert_eq!(
+            std::fs::read(super::super::sqlite_sidecar_path(&target, suffix))?,
+            original[index]
+        );
+    }
+    assert!(!super::super::sqlite_sidecar_path(&target, "-shm").try_exists()?);
+    assert_eq!(
+        paths
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<Vec<_>>>()?,
+        original
+    );
+    assert_eq!(identity::file_id(&source_file)?, source_id);
+    assert_eq!(identity::file_id(&File::open(&fixture.path)?)?, source_id);
+    Ok(())
+}
+
+#[tokio::test]
+async fn canonical_windows_namespace_cold_image_keeps_the_read_only_retained_copy()
+-> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    std::fs::remove_file(&fixture.path)?;
+    let source = fixture
+        .sqlite
+        .open_durable_evidence_pool(&fixture.path)
+        .await?;
+    sqlx::query("CREATE TABLE fact(value TEXT); INSERT INTO fact VALUES ('original')")
+        .execute(&source)
+        .await?;
+    source.close().await;
+
+    let path = fixture.path.canonicalize()?;
+    let home = fixture.home.canonicalize()?;
+    let config = super::super::SqliteConfig::from_sqlite_home(home.as_path().abs());
+    assert_ne!(path.parent(), Some(config.home()));
+    let original = std::fs::read(&fixture.path)?;
+    let guard = config.bind_existing_recovery_database(&path)?;
+    let pool = config.open_cold_image_read_only_pool(&guard).await?;
+    assert_eq!(std::fs::read(&fixture.path)?, original);
+    sqlx::query("PRAGMA query_only = OFF")
+        .execute(&pool)
+        .await?;
+    assert!(
+        sqlx::query("UPDATE fact SET value = 'changed'")
+            .execute(&pool)
+            .await
+            .is_err()
+    );
+    std::fs::write(&fixture.path, b"replaced source bytes")?;
+    pool.acquire().await?.close().await?;
+    let fact: String = sqlx::query_scalar("SELECT value FROM fact")
+        .fetch_one(&pool)
+        .await?;
+    assert_eq!(fact, "original");
+    pool.close().await;
+    Ok(())
+}
+
+#[test]
+fn recovery_parent_accepts_only_the_same_local_disk_namespace_and_components() {
+    let config = super::super::SqliteConfig::from_sqlite_home(Path::new(r"C:\private").abs());
+    assert!(config.has_recovery_parent(Path::new(r"C:\private\source.sqlite3")));
+    assert!(config.has_recovery_parent(Path::new(r"\\?\C:\private\source.sqlite3")));
+    for rejected in [
+        r"D:\private\source.sqlite3",
+        r"C:\other\source.sqlite3",
+        r"C:\private\nested\source.sqlite3",
+        r"C:\private\..\private\source.sqlite3",
+        r"\\?\C:\private\.\source.sqlite3",
+        r"\\.\C:\private\source.sqlite3",
+        r"\\server\share\private\source.sqlite3",
+        r"\\?\UNC\server\share\private\source.sqlite3",
+        r"\\?\Volume{00000000-0000-0000-0000-000000000000}\private\source.sqlite3",
+        r"C:private\source.sqlite3",
+        r"\private\source.sqlite3",
+        r"private\source.sqlite3",
+    ] {
+        assert!(!config.has_recovery_parent(Path::new(rejected)));
+    }
+    let network =
+        super::super::SqliteConfig::from_sqlite_home(Path::new(r"\\server\share\private").abs());
+    assert!(!network.has_recovery_parent(Path::new(r"\\server\share\private\source.sqlite3")));
+    assert!(
+        !network.has_recovery_parent(Path::new(r"\\?\UNC\server\share\private\source.sqlite3"))
+    );
+}
+
+#[test]
+fn retained_windows_guard_never_creates_missing_sources() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let original = fixture
+        .paths()
+        .iter()
+        .map(std::fs::read)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let missing = fixture.home.join("missing.sqlite3");
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        assert!(!super::super::sqlite_sidecar_path(&missing, suffix).try_exists()?);
+    }
+    assert!(matches!(
+        fixture.sqlite.bind_existing_recovery_database(&missing),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        assert!(!super::super::sqlite_sidecar_path(&missing, suffix).try_exists()?);
+    }
+    assert_eq!(
+        fixture
+            .paths()
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<Vec<_>>>()?,
+        original
+    );
+    Ok(())
+}
+
+#[test]
+fn retained_windows_sidecar_drift_refuses_before_candidate_creation() -> anyhow::Result<()> {
+    for suffix in ["-wal", "-shm", "-journal"] {
+        let fixture = Fixture::new()?;
+        let original = std::fs::read(&fixture.path)?;
+        let guard = fixture
+            .sqlite
+            .bind_existing_recovery_database(&fixture.path)?;
+        let sidecar = super::super::sqlite_sidecar_path(&fixture.path, suffix);
+        std::fs::write(&sidecar, b"appeared")?;
+        let candidate = fixture.home.join("candidate.sqlite3");
+        assert_eq!(
+            fixture
+                .sqlite
+                .materialize_identity_bound_recovery_copy(&guard, &candidate),
+            Err(SqliteRecoveryError::Indeterminate)
+        );
+        for candidate_suffix in ["", "-wal", "-shm", "-journal"] {
+            assert!(!super::super::sqlite_sidecar_path(&candidate, candidate_suffix).try_exists()?);
+        }
+        assert_eq!(std::fs::read(&fixture.path)?, original);
+        assert_eq!(std::fs::read(&sidecar)?, b"appeared");
+    }
+    Ok(())
+}
+
+#[test]
+fn retained_windows_materialization_preserves_an_occupied_target_bundle() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let original = fixture
+        .paths()
+        .iter()
+        .map(std::fs::read)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let target = fixture.home.join("occupied.sqlite3");
+    let targets = ["", "-wal", "-shm", "-journal"]
+        .map(|suffix| super::super::sqlite_sidecar_path(&target, suffix));
+    for path in &targets {
+        std::fs::write(path, b"pre-existing target bytes")?;
+    }
+    // Bind after fixture creation so refusal cannot be attributed to a stale
+    // parent-directory snapshot instead of the already occupied destination.
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    guard.verify_inspection_unchanged()?;
+    assert_eq!(
+        fixture
+            .sqlite
+            .materialize_identity_bound_recovery_copy(&guard, &target),
+        Err(SqliteRecoveryError::Indeterminate)
+    );
+    for path in &targets {
+        assert_eq!(std::fs::read(path)?, b"pre-existing target bytes");
+    }
+    assert_eq!(
+        fixture
+            .paths()
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<Vec<_>>>()?,
+        original
+    );
+    Ok(())
+}

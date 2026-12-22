@@ -74,10 +74,11 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 mod cell_evidence;
 
 struct RuntimeFixture {
-    _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
     registry: FleetRegistry,
     identity: AgentdIdentity,
+    // Close owned state before removing the temporary directory on Windows.
+    _temp: tempfile::TempDir,
 }
 
 fn runtime_fixture() -> RuntimeFixture {
@@ -92,6 +93,16 @@ fn runtime_fixture_with_setup(
         .path()
         .canonicalize()
         .expect("canonical temporary root");
+    #[cfg(windows)]
+    let root = {
+        // Keep this positive owner fixture independent of the runner's inherited ACL.
+        let private = root.join("private-fixture");
+        drop(
+            codex_utils_path::open_private_state_directory(&private)
+                .expect("new private fixture root"),
+        );
+        private
+    };
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).expect("valid fleet root");
     let registry = FleetRegistry::initialize(fleet_root.clone()).expect("initialize registry");
@@ -642,7 +653,19 @@ async fn qualification_prepare_takes_over_expired_registry_head_without_evidence
 #[tokio::test]
 async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evidence() {
     let fixture = runtime_fixture();
-    attach_runtime_prerequisites(&fixture).await;
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fixture.identity.layout)
+            .await
+            .expect("fresh qualification store");
+    let store = Arc::new(store);
+    fixture
+        .state
+        .attach_cognitive_store(Arc::clone(&store))
+        .expect("owner attachment");
+    fixture
+        .state
+        .mark_runtime_prerequisites_ready()
+        .expect("owner prerequisites");
     fixture
         .registry
         .compare_and_transition(
@@ -657,11 +680,6 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         .mark_app_server_ready()
         .expect("mark App Server ready");
 
-    let store = Arc::new(
-        CognitiveStore::open(&fixture.identity.layout)
-            .await
-            .expect("open cognitive store"),
-    );
     let fleet_generation = fixture
         .state
         .qualification_turn_authority()
@@ -674,11 +692,7 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         Sha256Digest::for_bytes(format!("qualification:logical-binding:v1:{turn_id}").as_bytes()),
     )
     .expect("logical request");
-    let expires_at = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .expect("clock")
-        .as_secs()
-        + 10;
+    let expires_at = clock.now_unix_seconds().expect("clock") + 1;
     let old = LogicalTurnAttemptRequest::new(
         "seed-terminal-attempt",
         "seed-terminal-lease",
@@ -792,11 +806,19 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
     drop(binding);
     drop(executor);
     drop(lease);
-    // Let the real fixture lease expire only after all its H7 records are written.
-    let remaining = (UNIX_EPOCH + Duration::from_secs(expires_at))
-        .duration_since(SystemTime::now())
-        .unwrap_or_default();
-    tokio::time::sleep(remaining).await;
+    // Both H7 writes completed while live; now cross the original +1 deadline.
+    clock
+        .advance_to(expires_at)
+        .expect("advance to lease expiry");
+    let expired = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect expired fixture head");
+    assert_eq!(
+        expired.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "qualification prepare must observe an already-expired active head"
+    );
 
     let result = prepare_qualification_turn_writer_input(
         Arc::clone(&fixture.state),
@@ -818,6 +840,10 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         inspected.disposition,
         LocalLeaseHeadDisposition::ExpiredActive,
         "registry-backed H7 quarantine must not mutate the active registry head"
+    );
+    assert_eq!(
+        inspected, expired,
+        "quarantine must preserve the exact head"
     );
 }
 
@@ -1158,3 +1184,31 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
 #[cfg(target_os = "linux")]
 #[path = "circuit_task_ingress_tests.rs"]
 mod circuit_task_ingress;
+
+#[path = "runtime_federation_profile_tests.rs"]
+mod federation_profile_tests;
+
+#[test]
+fn retrieval_modes_require_exact_context_composition() {
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without a context");
+    assert!(
+        require_cognitive_retrieval_context_for_mode(
+            CognitiveRetrievalMode::Compatibility,
+            /*configured*/ true,
+        )
+        .is_err()
+    );
+    for mode in [
+        CognitiveRetrievalMode::Shadow,
+        CognitiveRetrievalMode::Canary,
+        CognitiveRetrievalMode::HnmfRequired,
+    ] {
+        assert!(require_cognitive_retrieval_context_for_mode(mode, /*configured*/ false).is_err());
+        require_cognitive_retrieval_context_for_mode(mode, /*configured*/ true)
+            .expect("non-compatibility modes require and accept a context");
+    }
+}

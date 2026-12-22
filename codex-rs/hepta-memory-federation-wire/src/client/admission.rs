@@ -7,6 +7,7 @@ use super::snapshot::ClientAttemptIdentity;
 use crate::codec::decode_registered_frame_v1;
 use crate::codec::registered_codec_v1;
 use crate::protocol::FederationCancelAckMessageV1;
+use crate::protocol::FederationProtocolError;
 use crate::protocol::FederationWireMessageV1;
 use crate::protocol::VerifiedFederationFrameV1;
 use crate::recovery::DurableFederationStateV1;
@@ -29,8 +30,14 @@ where
             return Err(FederationClientError::TransportPeerMismatch);
         }
 
-        let authentication =
-            frame.authenticate(&self.local_peer_id, now_unix_ms, &self.credentials)?;
+        let authentication = frame
+            .authenticate(&self.local_peer_id, now_unix_ms, &self.credentials)
+            .map_err(|error| match error {
+                FederationProtocolError::FrontierOwnerMismatch => {
+                    FederationClientError::FrontierOwnerMismatch
+                }
+                error => FederationClientError::Protocol(error),
+            })?;
 
         let mut next = self.clone_recovery(now_unix_ms)?;
         let mut next_replay = self.replay.clone();

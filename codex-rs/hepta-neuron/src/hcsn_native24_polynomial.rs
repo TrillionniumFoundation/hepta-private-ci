@@ -117,7 +117,10 @@ impl HcsnNative24PolynomialV1 {
             }
         }
         let mut weights = [0; 9];
-        for (slot, chunk) in weights.iter_mut().zip(bytes[168..].chunks_exact(8)) {
+        for (slot, chunk) in weights
+            .iter_mut()
+            .zip(bytes[168..].as_chunks::<8>().0.iter())
+        {
             let mut bits = [0; 8];
             bits.copy_from_slice(chunk);
             *slot = u64::from_be_bytes(bits);

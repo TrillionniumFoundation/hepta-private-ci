@@ -202,8 +202,15 @@ impl NativeMemoryModelPort {
         // It neither consumes another grant nor replays the admitted read.
         current_guard(self.admission.query())?;
         self.attempted = true;
-        self.dispatches.fetch_add(/*val*/ 1, Ordering::SeqCst);
-        let output = native_memory_process::execute(&self.config, input, &self.cancellation)
+        let output =
+            native_memory_process::execute(&self.config, input, &self.cancellation, || {
+                current_guard(self.admission.query())?;
+                if self.cancellation.is_cancelled() {
+                    return Err("native owner is closed".to_string());
+                }
+                self.dispatches.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                Ok(())
+            })
             .map_err(|error| {
                 self.terminal = error.terminal;
                 error.message
@@ -342,11 +349,7 @@ impl NeuronModelPort for NativeMemoryModelPort {
             self.failure = Some("tick-bound model requires current-owner guard".to_string());
             return Err(NeuronModelError::Rejected);
         }
-        self.execute_checked(request, |_query| Ok(()))
-            .map_err(|error| {
-                self.failure = Some(error);
-                NeuronModelError::Rejected
-            })
+        self.execute_with_current_guard(request, |_query| Ok(()))
     }
 }
 

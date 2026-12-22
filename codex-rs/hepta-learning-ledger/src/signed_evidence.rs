@@ -9,7 +9,6 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::AuthenticatedPrincipalV1;
@@ -314,6 +313,16 @@ impl LearningEvidenceVerifierV1 {
         Ok(())
     }
 
+    /// Recheck an already verified payload against this current trust snapshot.
+    /// Retain the original payload, signer, role and validity-window checks.
+    pub fn revalidate(
+        &self,
+        evidence: &VerifiedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        evidence.revalidate_current(self, now)
+    }
+
     pub fn verify(
         &self,
         expected_role: LearningEvidenceRoleV1,
@@ -356,13 +365,11 @@ impl LearningEvidenceVerifierV1 {
         if Digest32::of_bytes(payload) != evidence.payload_digest {
             return Err(SignedEvidenceError::PayloadMismatch);
         }
-        VerifyingKey::from_bytes(&signer.verifying_key)
-            .map_err(|_| SignedEvidenceError::InvalidKey)?
-            .verify_strict(
-                &evidence.signing_bytes(),
-                &Signature::from_bytes(&evidence.signature),
-            )
-            .map_err(|_| SignedEvidenceError::InvalidSignature)?;
+        crate::signature_verification::verify_exact(
+            &signer.verifying_key,
+            &evidence.signing_bytes(),
+            &evidence.signature,
+        )?;
         Ok(VerifiedLearningEvidenceV1 {
             principal: signer.principal.clone(),
             controller_id: signer.controller_id.clone(),

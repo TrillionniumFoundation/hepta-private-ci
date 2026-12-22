@@ -30,6 +30,22 @@ use crate::AgentdIdentity;
 use crate::AgentdState;
 use crate::CircuitCellTimeV1;
 
+
+// HEPTA_A_EXEC_DIAGNOSTIC_BEGIN
+fn original_a_execution_phase(phase: &'static str) {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    static EVENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let event = EVENTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if event < 512 {
+        eprintln!(
+            "HEPTA_A_CIRCUIT_RUNTIME phase={phase} elapsed_us={} event={event} pid={}",
+            START.get_or_init(std::time::Instant::now).elapsed().as_micros(),
+            std::process::id()
+        );
+    }
+}
+// HEPTA_A_EXEC_DIAGNOSTIC_END
+
 struct PendingWork(Arc<AtomicUsize>);
 
 impl Drop for PendingWork {
@@ -46,6 +62,10 @@ struct Command {
     _pending: PendingWork,
 }
 
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_successor_runtime.rs"]
+mod successor;
+
 struct DirectTaskHandle {
     sender: mpsc::Sender<Command>,
     generation: u64,
@@ -54,7 +74,13 @@ struct DirectTaskHandle {
 
 #[derive(Clone)]
 enum TaskHandleRoute {
-    Direct { original: Arc<DirectTaskHandle> },
+    Direct {
+        original: Arc<DirectTaskHandle>,
+    },
+    #[cfg(target_os = "linux")]
+    OriginalQ24 {
+        slot: Arc<crate::circuit_q24_successor::SuccessorSlot>,
+    },
 }
 
 /// Submission is crate-private: the ordinary signed ingress supplies the
@@ -70,12 +96,32 @@ impl CircuitTaskHandleV1 {
     pub fn pending_count(&self) -> usize {
         match &self.route {
             TaskHandleRoute::Direct { original } => original.pending.load(Ordering::Acquire),
+            #[cfg(target_os = "linux")]
+            TaskHandleRoute::OriginalQ24 { slot } => slot.pending_count(),
         }
     }
 
     fn original_direct_handle(&self) -> Result<Arc<DirectTaskHandle>, Error> {
         match &self.route {
             TaskHandleRoute::Direct { original } => Ok(Arc::clone(original)),
+            #[cfg(target_os = "linux")]
+            TaskHandleRoute::OriginalQ24 { slot } => {
+                // Resolve before validating or queuing any request. Pending is
+                // never a queue which later executes old pre-install admission.
+                let installed = slot.actual_handle()?;
+                match installed.route {
+                    TaskHandleRoute::Direct { original } => Ok(original),
+                    TaskHandleRoute::OriginalQ24 { .. } => Err(Error::Unavailable),
+                }
+            }
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn require_direct_original_handle(&self) -> Result<(), Error> {
+        match &self.route {
+            TaskHandleRoute::Direct { .. } => Ok(()),
+            TaskHandleRoute::OriginalQ24 { .. } => Err(Error::Unavailable),
         }
     }
 
@@ -102,9 +148,12 @@ impl CircuitTaskHandleV1 {
         record: RunStartRecordV1,
         mode: CircuitTaskModeV1,
     ) -> Result<CircuitTaskReceiptV1, Error> {
+        original_a_execution_phase("call_begin"); // HEPTA_A_EXEC_PHASE_ONLY
         let original = self.original_direct_handle()?;
+        original_a_execution_phase("direct_handle_return"); // HEPTA_A_EXEC_PHASE_ONLY
         request.validate_record(&record, original.generation)?;
         let (response, receive) = oneshot::channel();
+        original_a_execution_phase("queue_send_before"); // HEPTA_A_EXEC_PHASE_ONLY
         original.pending.fetch_add(/*val*/ 1, Ordering::AcqRel);
         original
             .sender
@@ -119,6 +168,7 @@ impl CircuitTaskHandleV1 {
                 mpsc::error::TrySendError::Full(_) => Error::QueueFull,
                 mpsc::error::TrySendError::Closed(_) => Error::Unavailable,
             })?;
+        original_a_execution_phase("queue_send_return_receive_before"); // HEPTA_A_EXEC_PHASE_ONLY
         receive.await.map_err(|_| Error::CommitUncertain)?
     }
 }
@@ -188,6 +238,7 @@ where
         handle: handle.clone(),
         owner: Box::new(move |store, state, cancellation| {
             Box::pin(async move {
+                original_a_execution_phase("owner_begin"); // HEPTA_A_EXEC_PHASE_ONLY
                 let mut driver = CircuitTaskDriverV1 {
                     store,
                     fence,
@@ -195,6 +246,7 @@ where
                     inputs,
                 };
                 loop {
+                    original_a_execution_phase("command_receive_before"); // HEPTA_A_EXEC_PHASE_ONLY
                     let command = tokio::select! {
                         _ = cancellation.cancelled() => return Ok(()),
                         command = receiver.recv() => command,
@@ -203,6 +255,7 @@ where
                         cancellation.cancelled().await;
                         return Ok(());
                     };
+                    original_a_execution_phase("command_receive_return"); // HEPTA_A_EXEC_PHASE_ONLY
                     if command.response.is_closed() {
                         continue;
                     }
@@ -213,6 +266,7 @@ where
                         response,
                         _pending,
                     } = command;
+                    original_a_execution_phase("driver_execute_before"); // HEPTA_A_EXEC_PHASE_ONLY
                     let result = match request.validate_record(&record, driver.fence.generation) {
                         Err(error) => Err(error),
                         Ok(()) => {
@@ -221,9 +275,11 @@ where
                                     if cancellation.is_cancelled() {
                                         return Err(Error::Unavailable);
                                     }
+                                    original_a_execution_phase("driver_current_before"); // HEPTA_A_EXEC_PHASE_ONLY
                                     let now_ms = state
                                         .require_current_run_start(&record)
                                         .map_err(|_| Error::Unavailable)?;
+                                    original_a_execution_phase("driver_current_return"); // HEPTA_A_EXEC_PHASE_ONLY
                                     let sampled = clock();
                                     Ok(CircuitCellTimeV1 {
                                         circuit_millis: sampled.circuit_millis.max(now_ms),
@@ -233,7 +289,9 @@ where
                                 .await
                         }
                     };
+                    original_a_execution_phase("driver_execute_return_send_before"); // HEPTA_A_EXEC_PHASE_ONLY
                     let _ = response.send(result);
+                    original_a_execution_phase("response_send_return"); // HEPTA_A_EXEC_PHASE_ONLY
                     // Drop only after synchronous inference and durable driver
                     // work finish, even when the receiver was abandoned.
                     drop(_pending);
@@ -263,8 +321,11 @@ impl CircuitTaskRuntimeBootstrapV1 {
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
     ) -> Result<(), AgentdError> {
+        original_a_execution_phase("bootstrap_run_begin"); // HEPTA_A_EXEC_PHASE_ONLY
         self.require_identity(state.identity())?;
+        original_a_execution_phase("bootstrap_store_before"); // HEPTA_A_EXEC_PHASE_ONLY
         let store = state.circuit_task_store()?;
+        original_a_execution_phase("bootstrap_store_return"); // HEPTA_A_EXEC_PHASE_ONLY
         if store.owner_agent_id() != &self.identity.agent_id {
             return Err(AgentdError::GenerationFenced(
                 "Circuit task store differs from Agentd identity".into(),
@@ -273,7 +334,9 @@ impl CircuitTaskRuntimeBootstrapV1 {
         let runtime = tokio::runtime::Handle::current();
         let worker_cancellation = cancellation.child_token();
         let _cancel_on_drop = worker_cancellation.clone().drop_guard();
+        original_a_execution_phase("blocking_spawn_before"); // HEPTA_A_EXEC_PHASE_ONLY
         tokio::task::spawn_blocking(move || {
+            original_a_execution_phase("blocking_lane_enter"); // HEPTA_A_EXEC_PHASE_ONLY
             runtime.block_on((self.owner)(store, state, worker_cancellation))
         })
         .await

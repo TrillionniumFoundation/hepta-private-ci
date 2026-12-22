@@ -19,6 +19,7 @@ use codex_hepta_memory::NOTES_RESPONSE_MAX_BYTES;
 use codex_hepta_memory::NotesPrivateChannel;
 use codex_hepta_memory::NotesRecoveryChannel;
 use codex_hepta_memory::NotesTargetIdentity;
+use codex_hepta_memory::ProductionNotesRecoveryTarget;
 use codex_hepta_memory::ProductionNotesTarget;
 
 use crate::AgentdError;
@@ -217,6 +218,28 @@ impl NotesRecoveryChannel for AgentdNotesRecoveryChannel {
 }
 
 impl AgentdProductionWriterHost {
+    /// Reattach one explicitly identified original Notes operation to an
+    /// inherited recovery-only descriptor. The existing recovered owner must
+    /// still be live, and its immutable retained operation is checked before
+    /// any channel I/O. This creates no effect stream, issuer or new owner.
+    pub async fn notes_recovery_target_for_retained_operation(
+        &self,
+        identity: NotesTargetIdentity,
+        operation_id: &str,
+        recovery: UnixDatagram,
+    ) -> Result<ProductionNotesRecoveryTarget, AgentdError> {
+        if self.production_mutation().is_none() {
+            return Err(AgentdError::Invalid(
+                "Notes recovery requires the independently recovered production writer".to_string(),
+            ));
+        }
+        let channel = AgentdNotesRecoveryChannel::from_private_channel(recovery)?;
+        self.writer()
+            .notes_recovery_target_for_retained_operation(identity, operation_id, Arc::new(channel))
+            .await
+            .map_err(Into::into)
+    }
+
     /// Attach Notes to an independently recovered, live-verified writer. Every
     /// authority input and the private channel is mandatory; no issuer, store,
     /// signer or runtime is created here. An existing primary destination is

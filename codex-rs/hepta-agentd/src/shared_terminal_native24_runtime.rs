@@ -61,6 +61,6 @@ impl SharedTerminalRuntimeOwnerV1 {
         };
         Self::require_admission(state, cancellation)?;
         self.models.push(resident);
-        Ok(Reply::Native24Prediction(prediction))
+        Ok(Reply::Native24Prediction(Box::new(prediction)))
     }
 }

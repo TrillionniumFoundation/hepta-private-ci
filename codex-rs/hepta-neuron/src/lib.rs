@@ -61,13 +61,21 @@ mod cell_types;
 mod cell_update;
 mod continuous_time;
 mod deletion;
+mod diagonal_ssm_shadow;
 mod feature_control;
+mod gated_sparse_v3;
 mod hcsn_native24_compact;
 mod hcsn_native24_cyclic;
 mod hcsn_native24_polynomial;
 mod hcsn_pen_phase;
 pub mod hcsn_qvi;
+mod hcsn_recovery;
 pub mod hcsn_shadow_readout;
+mod hcsn_streaming;
+mod hcsn_streaming_cost;
+#[cfg(test)]
+mod hcsn_streaming_test_support;
+mod hcsn_streaming_update;
 mod head_learning_contract;
 mod inference_control;
 mod journal;
@@ -75,6 +83,7 @@ mod journal_lock;
 mod learned_cell_features;
 mod learned_cell_head;
 mod local_checkpoint_binding;
+mod low_rank_min_gru_shadow;
 mod memory_model;
 mod memory_population;
 mod memory_population_cache;
@@ -91,6 +100,7 @@ mod runtime_shadow_types;
 mod runtime_types;
 mod shared_encoder;
 mod sparse;
+mod sparse_memory_hold;
 mod task_head_native;
 mod trained_cell_v5;
 mod weight_edit;
@@ -379,8 +389,21 @@ pub use deletion::DeletionRebuildError;
 pub use deletion::NeuronDeletionRebuildPlanV1;
 pub use deletion::NeuronDeletionRebuildReceiptV1;
 pub use deletion::validate_deletion_rebuild;
+pub use diagonal_ssm_shadow::DiagonalSsmCheckpointV1;
+pub use diagonal_ssm_shadow::DiagonalSsmConfigV1;
+pub use diagonal_ssm_shadow::DiagonalSsmErrorV1;
+pub use diagonal_ssm_shadow::DiagonalSsmReceiptV1;
+pub use diagonal_ssm_shadow::diagonal_ssm_tick_v1;
+pub use diagonal_ssm_shadow::replay_diagonal_ssm_v1;
 pub use feature_control::ControlledNeuronFeaturePortV1;
 pub use feature_control::NeuronFeatureWorkerV1;
+pub use gated_sparse_v3::GatedSparseCheckpointV3;
+pub use gated_sparse_v3::GatedSparseConfigV3;
+pub use gated_sparse_v3::GatedSparseErrorV3;
+pub use gated_sparse_v3::GatedSparseSignalReceiptV3;
+pub use gated_sparse_v3::TemporalGateV3;
+pub use gated_sparse_v3::gated_sparse_tick_v3;
+pub use gated_sparse_v3::replay_gated_sparse_v3;
 pub use hcsn_native24_compact::HcsnNative24CompactPredictionErrorV1;
 pub use hcsn_native24_compact::HcsnNative24CompactProfileV1;
 pub use hcsn_native24_compact::HcsnNative24CompactScopeV1;
@@ -398,6 +421,20 @@ pub use hcsn_native24_polynomial::HcsnNative24PolynomialV1;
 pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
 pub use hcsn_pen_phase::HcsnPenPhaseV1;
 pub use hcsn_pen_phase::HcsnPenPredictionV1;
+pub use hcsn_recovery::HcsnOptimizerStateV2;
+pub use hcsn_recovery::HcsnRecoveryBindingV2;
+pub use hcsn_recovery::HcsnRecoveryContextV2;
+pub use hcsn_recovery::HcsnRecoveryErrorV2;
+pub use hcsn_recovery::HcsnResearchStateCodecV2;
+pub use hcsn_recovery::HcsnResearchStateV2;
+pub use hcsn_recovery::HcsnRestoredResearchStateV2;
+pub use hcsn_recovery::restore_hcsn_research_state_v2;
+pub use hcsn_streaming::HcsnStreamingCodecV1;
+pub use hcsn_streaming::HcsnStreamingStateV1;
+pub use hcsn_streaming_cost::HcsnStreamingCostV1;
+pub use hcsn_streaming_update::HcsnStreamingUpdateAdmissionV1;
+pub use hcsn_streaming_update::HcsnStreamingUpdatePortV1;
+pub use hcsn_streaming_update::hcsn_streaming_request_digest_v1;
 pub use head_learning_contract::HeadLearningContractV1;
 pub use head_learning_contract::HeadLearningErrorV1;
 pub use head_learning_contract::HeadStatisticsV1;
@@ -419,6 +456,12 @@ pub use learned_cell_head::LearnedHeadError770V1;
 pub use learned_cell_head::LearnedHeadMode770V1;
 pub use learned_cell_head::LearnedHeadPins770V1;
 pub use local_checkpoint_binding::NeuronLocalCheckpointBindingV1;
+pub use low_rank_min_gru_shadow::LowRankMinGruCheckpointV1;
+pub use low_rank_min_gru_shadow::LowRankMinGruConfigV1;
+pub use low_rank_min_gru_shadow::LowRankMinGruErrorV1;
+pub use low_rank_min_gru_shadow::LowRankMinGruReceiptV1;
+pub use low_rank_min_gru_shadow::low_rank_min_gru_tick_v1;
+pub use low_rank_min_gru_shadow::replay_low_rank_min_gru_v1;
 pub use memory_model::MAX_MEMORY_CELL_ARTIFACT_BYTES;
 pub use memory_model::MEMORY_CELL_Q12_PROFILE_V1;
 pub use memory_model::MemoryCellArtifactV1;
@@ -506,6 +549,7 @@ pub use qualification::requires_external_replay_ablation;
 pub use qualification::summarize_resource_samples;
 pub use runtime::NeuronRuntime;
 pub use runtime::NeuronShadowRuntime;
+pub use runtime::NeuronShadowRuntimeV1;
 pub use runtime_binding::NeuronRuntimeBindingErrorV2;
 pub use runtime_binding::NeuronRuntimeBindingV2;
 pub use runtime_shadow_types::NeuronShadowConfigV1;
@@ -547,6 +591,14 @@ pub use sparse::SparseError;
 pub use sparse::SparseSignalReceipt;
 pub use sparse::SparseTick;
 pub use sparse::sparse_tick;
+pub use sparse_memory_hold::SPARSE_MEMORY_HOLD_PROFILE_V1;
+pub use sparse_memory_hold::SPARSE_MEMORY_PACKET_BYTES_V1;
+pub use sparse_memory_hold::SparseMemoryErrorV1;
+pub use sparse_memory_hold::SparseMemoryFrameV1;
+pub use sparse_memory_hold::SparseMemoryObservationV1;
+pub use sparse_memory_hold::SparseMemoryPolicyV1;
+pub use sparse_memory_hold::SparseMemoryReceiverV1;
+pub use sparse_memory_hold::SparseMemorySourceV1;
 pub use task_head_native::LoadedTaskHeadV1;
 pub use task_head_native::TaskFeatureIdentityV1;
 pub use task_head_native::TaskHeadError;
@@ -749,3 +801,55 @@ mod cell_state_migration_tests;
 #[cfg(all(test, unix))]
 #[path = "cell_state_migration_positive_tests.rs"]
 mod cell_state_migration_positive_tests;
+
+#[cfg(target_os = "linux")]
+mod cell_joint_generation;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+mod cell_joint_observed;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationCommandV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationDeliveryContractV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationInputV2;
+#[cfg(target_os = "linux")]
+mod cell_joint_process;
+#[cfg(target_os = "linux")]
+mod cell_joint_protocol;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationActionV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationCommandV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationInputV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationModalityV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationSamplerV1;
+
+#[cfg(target_os = "linux")]
+mod cell_v13_assets;
+#[cfg(target_os = "linux")]
+mod cell_v13_generation;
+#[cfg(target_os = "linux")]
+mod cell_v13_process;
+#[cfg(target_os = "linux")]
+mod cell_v13_protocol;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationAssetFileV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13LearningClosureV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13TaskInputV1;

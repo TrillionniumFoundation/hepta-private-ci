@@ -248,3 +248,178 @@ fn current_typed_credit_rejects_unknown_duplicate_and_malformed_nested_fields() 
         assert!(ObjectiveSenderRequest::from_original(changed, original.origin.clone()).is_err());
     }
 }
+
+fn current_credit_ingress() -> (Envelope, ObjectiveSenderOrigin) {
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditBatchV1;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditRow;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditSplit;
+
+    let original = request().expect("valid original fixture input");
+    let mut envelope: Envelope = serde_json::from_str(&original.original).unwrap();
+    envelope.body.frozen_credit_v1 = Some(FrozenCreditBatchV1 {
+        cutoff_sequence: 3,
+        global_training_count: 1,
+        rows: vec![FrozenCreditRow {
+            action_id: "retained-credit-action".to_string(),
+            source_receipt_digest: "66".repeat(/*n*/ 32),
+            feedback_receipt_digest: "77".repeat(/*n*/ 32),
+            action_sequence: 1,
+            feedback_sequence: 2,
+            split: FrozenCreditSplit::Training,
+            signed_drive_q24: [-1_048_576, 2_097_152],
+            probability_q24: [4_194_304, 4_194_304],
+            observed_group: 2,
+        }],
+    });
+    (envelope, original.origin)
+}
+
+#[test]
+fn current_typed_frozen_credit_preserves_raw_bytes_and_canonical_body_binding() {
+    let legacy = request().expect("valid original fixture input");
+    let typed_legacy: Envelope = serde_json::from_str(&legacy.original).unwrap();
+    assert!(typed_legacy.body.frozen_credit_v1.is_none());
+    // The original ten-field canonical body remains byte-compatible when absent.
+    assert_eq!(
+        legacy.identity.signed_body_sha256.as_str(),
+        "01f0aaf7c66750d87010117325bdcca643ffba4f462b6ae83afdb9059dc8a25e"
+    );
+
+    let (envelope, origin) = current_credit_ingress();
+    let canonical_body = serde_json::to_vec(&envelope.body).unwrap();
+    let original = format!(" {} ", serde_json::to_string(&envelope).unwrap());
+    let retained = ObjectiveSenderRequest::from_original(original.clone(), origin).unwrap();
+    assert_eq!(retained.exact_original(), original.as_bytes());
+    assert_eq!(
+        retained.identity.signed_body_sha256,
+        Sha256Digest::for_bytes(&canonical_body)
+    );
+    assert_ne!(
+        retained.identity.signed_body_sha256,
+        legacy.identity.signed_body_sha256
+    );
+    let reread: Envelope = serde_json::from_slice(retained.exact_original()).unwrap();
+    assert_eq!(reread, envelope);
+    assert_eq!(reread.signature_hex, "ab".repeat(/*n*/ 64));
+}
+
+#[test]
+fn frozen_credit_fields_remain_bound_and_nested_profile_violations_are_rejected() {
+    let (envelope, origin) = current_credit_ingress();
+    let raw = serde_json::to_string(&envelope).unwrap();
+    let initial: serde_json::Value = serde_json::from_str(&raw).unwrap();
+    let retained = ObjectiveSenderRequest::from_original(raw.clone(), origin.clone()).unwrap();
+    let changes = [
+        (
+            "/body/frozen_credit_v1/cutoff_sequence",
+            serde_json::json!(4),
+        ),
+        (
+            "/body/frozen_credit_v1/global_training_count",
+            serde_json::json!(2),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/action_id",
+            serde_json::json!("other-action"),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/source_receipt_digest",
+            serde_json::json!("88".repeat(/*n*/ 32)),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/feedback_receipt_digest",
+            serde_json::json!("99".repeat(/*n*/ 32)),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/action_sequence",
+            serde_json::json!(2),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/feedback_sequence",
+            serde_json::json!(3),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/split",
+            serde_json::json!("frozen_evaluation"),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/signed_drive_q24/0",
+            serde_json::json!(-1_048_575),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/probability_q24/0",
+            serde_json::json!(4_194_305),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/observed_group",
+            serde_json::json!(1),
+        ),
+    ];
+    for (pointer, value) in changes {
+        let mut changed = initial.clone();
+        *changed.pointer_mut(pointer).unwrap() = value;
+        let observed = ObjectiveSenderRequest::from_original(
+            serde_json::to_string(&changed).unwrap(),
+            origin.clone(),
+        )
+        .unwrap();
+        assert_ne!(
+            observed.identity.signed_body_sha256,
+            retained.identity.signed_body_sha256
+        );
+        assert_ne!(
+            observed.identity.original_sha256,
+            retained.identity.original_sha256
+        );
+    }
+
+    let mut unknown_batch = initial.clone();
+    unknown_batch["body"]["frozen_credit_v1"]["unknown_authority"] = serde_json::json!(true);
+    let mut unknown_row = initial.clone();
+    unknown_row["body"]["frozen_credit_v1"]["rows"][0]["unknown_authority"] =
+        serde_json::json!(true);
+    let mut wrong_shape = initial.clone();
+    wrong_shape["body"]["frozen_credit_v1"]["rows"][0]["signed_drive_q24"] = serde_json::json!([1]);
+    let mut unknown_split = initial;
+    unknown_split["body"]["frozen_credit_v1"]["rows"][0]["split"] = serde_json::json!("unknown");
+    let duplicate = raw.replacen(
+        "\"cutoff_sequence\":3",
+        "\"cutoff_sequence\":3,\"cutoff_sequence\":3",
+        /*count*/ 1,
+    );
+    assert_ne!(duplicate, raw);
+    for malformed in [
+        serde_json::to_string(&unknown_batch).unwrap(),
+        serde_json::to_string(&unknown_row).unwrap(),
+        serde_json::to_string(&wrong_shape).unwrap(),
+        serde_json::to_string(&unknown_split).unwrap(),
+        duplicate,
+    ] {
+        assert!(matches!(
+            ObjectiveSenderRequest::from_original(malformed, origin.clone()),
+            Err(ObjectiveSenderInputError::Malformed)
+        ));
+    }
+
+    let mut over_body_bound = envelope;
+    let row = over_body_bound.body.frozen_credit_v1.as_ref().unwrap().rows[0].clone();
+    while serde_json::to_vec(&over_body_bound.body).unwrap().len() <= 48 * 1024 {
+        over_body_bound
+            .body
+            .frozen_credit_v1
+            .as_mut()
+            .unwrap()
+            .rows
+            .push(row.clone());
+    }
+    let raw = serde_json::to_string(&over_body_bound).unwrap();
+    assert!(raw.len() < MAX_ORIGINAL_BYTES);
+    assert!(matches!(
+        ObjectiveSenderRequest::from_original(raw, origin.clone()),
+        Err(ObjectiveSenderInputError::Bound)
+    ));
+    assert!(matches!(
+        ObjectiveSenderRequest::from_original(" ".repeat(MAX_ORIGINAL_BYTES + 1), origin),
+        Err(ObjectiveSenderInputError::Bound)
+    ));
+}

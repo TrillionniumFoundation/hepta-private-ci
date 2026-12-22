@@ -107,7 +107,12 @@ pub(super) fn replay_product_qualification_v1(
             .journal
             .records
             .iter()
-            .any(|record| record.plan == product_plan.frozen_plan)
+            .any(|record| match &record.plan {
+                eval::HoldoutPlanEnvelopeV2::CrossFold(plan) => {
+                    plan.as_ref() == &product_plan.frozen_plan
+                }
+                eval::HoldoutPlanEnvelopeV2::Paired(_) => false,
+            })
     {
         return Err(invalid(
             "cognitive bootstrap may only replay an exact recorded plan and fence",

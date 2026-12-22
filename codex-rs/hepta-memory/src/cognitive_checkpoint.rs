@@ -85,6 +85,10 @@ impl<T: CognitiveCheckpointTransport> ProtectedCognitiveCheckpoint<T> {
         })
     }
 
+    pub(crate) fn shares_gate(&self, gate: &CognitiveCommitGate) -> bool {
+        self.gate.shares_generation(gate)
+    }
+
     pub(crate) async fn verify_initial(&self) -> Result<(), ObjectiveSenderCheckpointError> {
         self.receipt_transaction().await.verify_initial().await
     }
@@ -331,7 +335,7 @@ impl<T: CognitiveCheckpointTransport> ProtectedReceiptTransaction<'_, T> {
             self.owner.gate.allow_dirty_commits();
             return;
         }
-        let attempt = self.owner.gate.transition_attempt();
+        let attempt = self.owner.gate.checkpoint_attempt();
         if self.receipt.head.phase != CognitiveCheckpointPhase::Current {
             return;
         }

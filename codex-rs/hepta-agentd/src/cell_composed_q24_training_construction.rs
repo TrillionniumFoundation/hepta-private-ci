@@ -29,6 +29,8 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             batch,
             rule,
             key,
+            #[cfg(target_os = "linux")]
+            source: None,
             fenced: false,
         })
     }
@@ -69,6 +71,8 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             batch,
             rule,
             key,
+            #[cfg(target_os = "linux")]
+            source: None,
             fenced: false,
         })
     }

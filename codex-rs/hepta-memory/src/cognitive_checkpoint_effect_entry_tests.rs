@@ -165,7 +165,7 @@ async fn prepared_entry(fixture: &ManagedFixture) -> PreparedEntry {
 async fn managed_effect_entry_never_dispatches_before_bound_entered_cut_ack() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     fixture
         .peer
@@ -193,7 +193,7 @@ async fn managed_effect_entry_never_dispatches_before_bound_entered_cut_ack() {
 async fn managed_effect_entry_holds_exact_entered_cut_through_synchronous_channel_entry() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     let channel = entry.channel.clone();
     let (release, receive) = std::sync::mpsc::channel();
@@ -259,38 +259,11 @@ async fn managed_effect_entry_holds_exact_entered_cut_through_synchronous_channe
         .unwrap()
         .unwrap();
     assert_eq!(receipt.state, LocalOutcomeState::Committed);
-    let admission = tokio::time::timeout(Duration::from_secs(5), competitor)
+    tokio::time::timeout(Duration::from_secs(5), competitor)
         .await
         .unwrap()
-        .unwrap();
-    if let Err(error) = admission {
-        // A connection checked out before another Current publication can
-        // lose Dirty commit permission. This is an explicit rolled-back
-        // SQLite commit, not evidence of an admitted or replayable effect.
-        assert!(
-            matches!(
-                &error,
-                ProductionWriterError::Local(crate::LocalLeaseOutboxError::Store(
-                    crate::CognitiveStoreError::Unavailable(reason)
-                )) if reason.contains("(code: 531)")
-            ),
-            "unexpected competing admission failure: {error:?}"
-        );
-        let retained: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM cognitive_local_events WHERE occurrence_key = ?",
-        )
-        .bind("effect-entry-competitor")
-        .fetch_one(fixture.store.observation_pool())
-        .await
-        .unwrap();
-        assert_eq!(retained, 0);
-        assert!(!fixture.store.commit_gate.is_fenced());
-        fixture
-            .writer
-            .admit("effect-entry-competitor", "fixture", "{}")
-            .await
-            .unwrap();
-    }
+        .unwrap()
+        .expect("the original writer must refresh Dirty after acquiring its actual SQLite lock");
     assert_eq!(
         fixture
             .writer
@@ -315,7 +288,7 @@ async fn managed_effect_entry_holds_exact_entered_cut_through_synchronous_channe
 async fn managed_effect_entry_cancelled_publication_never_replays_or_mints_rejection_proof() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     let channel = entry.channel.clone();
     let retained_queued = entry.queued.clone();
@@ -364,7 +337,7 @@ async fn managed_effect_entry_cancelled_publication_never_replays_or_mints_rejec
 async fn managed_effect_entry_revoked_after_current_ack_never_calls_channel() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     fixture
         .peer
@@ -396,7 +369,7 @@ async fn managed_effect_entry_known_final_use_rejections_release_lock_before_ori
     for expires_on_read in [1, 3] {
         let fixture = ManagedFixture::new()
             .await
-            .expect("original fixture initialization");
+            .expect("managed checkpoint fixture");
         let entry = prepared_entry(&fixture).await;
         let operation = entry.queued.occurrence_key.clone();
         entry.clock.reads.store(0, Ordering::SeqCst);
@@ -426,7 +399,7 @@ async fn managed_effect_entry_known_final_use_rejections_release_lock_before_ori
 async fn managed_effect_entry_rechecks_real_claim_expiry_after_synchronous_final_use_cost() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     let operation = entry.queued.occurrence_key.clone();
     let claim = fixture
@@ -467,7 +440,7 @@ async fn managed_effect_entry_rechecks_real_claim_expiry_after_synchronous_final
 async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispatch_event() {
     let fixture = ManagedFixture::new()
         .await
-        .expect("original fixture initialization");
+        .expect("managed checkpoint fixture");
     let entry = prepared_entry(&fixture).await;
     let claim = fixture
         .writer
@@ -504,12 +477,7 @@ async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispa
     let entered = crate::operation_claims::mark_entered(&fixture.store, &claim, now)
         .await
         .unwrap();
-    let mut transaction = fixture
-        .store
-        .observation_pool()
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .unwrap();
+    let mut transaction = fixture.store.begin_checkpoint_barrier().await.unwrap();
     crate::operation_claims::require_entered_transaction(
         &mut transaction,
         &fixture.store,
@@ -549,12 +517,7 @@ async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispa
         )
         .await
         .unwrap();
-    let mut transaction = fixture
-        .store
-        .observation_pool()
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .unwrap();
+    let mut transaction = fixture.store.begin_checkpoint_barrier().await.unwrap();
     crate::operation_claims::require_entered_transaction(
         &mut transaction,
         &fixture.store,
@@ -583,12 +546,7 @@ async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispa
         .unwrap();
     sqlx::query("UPDATE cognitive_operation_dispatch_claims SET lease_expires_at_unix_ms = lease_expires_at_unix_ms + 1 WHERE claim_sequence = 1")
         .execute(&fixture.store.pool).await.unwrap();
-    let mut transaction = fixture
-        .store
-        .observation_pool()
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .unwrap();
+    let mut transaction = fixture.store.begin_checkpoint_barrier().await.unwrap();
     assert!(
         crate::operation_claims::require_entered_transaction(
             &mut transaction,

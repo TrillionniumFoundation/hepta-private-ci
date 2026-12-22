@@ -87,12 +87,10 @@ impl RootObservationCache {
         // cannot turn scheduling order into a false clock rollback.
         let checked_before_sample = self.last_checked_ns.load(Ordering::Acquire);
         let now = read_clock().inspect_err(|_error| {
-            #[cfg(test)]
             eprintln!("ROOT_OBSERVATION_CACHE phase=accept reason=boottime-sample-failed");
             self.fence();
         })?;
         if self.fenced.load(Ordering::Acquire) {
-            #[cfg(test)]
             eprintln!(
                 "ROOT_OBSERVATION_CACHE phase=accept reason=already-fenced now={now} started={started} ended={ended}"
             );
@@ -133,7 +131,6 @@ impl RootObservationCache {
                 || observation.observed_unix_ms > project(&observation, ended)?
                 || observation.observed_unix_ms > clock.ceiling_unix_ms
             {
-                #[cfg(test)]
                 eprintln!(
                     "ROOT_OBSERVATION_CACHE phase=accept reason=sample-validation now={now} started={started} ended={ended} age_ns={:?} schema={} purpose_valid={} epoch={} head_epoch={} head_revision={} clock_schema={} boot_matches={} anchor_unix_ms={} ceiling_unix_ms={} anchor_boottime_ns={} observed_unix_ms={}",
                     now.checked_sub(started),
@@ -178,7 +175,6 @@ impl RootObservationCache {
                     || observation.observed_unix_ms < old.observed_unix_ms
                     || projected < project_unbounded(old, now)?
                 {
-                    #[cfg(test)]
                     eprintln!(
                         "ROOT_OBSERVATION_CACHE phase=accept reason=retained-validation now={now} started={started} ended={ended} old_started={} old_last_checked={} old_age_ns={:?} time_regressed={} epoch_changed={} agent_changed={} spawn_changed={} lease_changed={} lease_digest_changed={} writer_digest_changed={} owner_changed={} local_lease_changed={} local_generation_changed={} old_store_revision={} new_store_revision={} old_head_revision={} new_head_revision={} equal_revision_changed_head={} revocations_shrunk={} old_observed_unix_ms={} new_observed_unix_ms={} projected_unix_ms={projected} old_anchor_boottime_ns={} old_anchor_unix_ms={}",
                         previous.request_started_ns,
@@ -224,7 +220,6 @@ impl RootObservationCache {
             Ok(())
         })();
         if result.is_err() {
-            #[cfg(test)]
             eprintln!(
                 "ROOT_OBSERVATION_CACHE phase=accept reason=original-error-fence now={now} started={started} ended={ended}"
             );
@@ -243,14 +238,12 @@ impl RootObservationCache {
     ) -> Result<(Arc<HostAuthorityObservationResponseV2>, u64), AgentdRootAuthorityError> {
         let generation = self.update_generation.load(Ordering::Acquire);
         if self.fenced.load(Ordering::Acquire) || !generation.is_multiple_of(2) {
-            #[cfg(test)]
             eprintln!("ROOT_OBSERVATION_CACHE phase=current reason=already-fenced-or-updating");
             return Err(AgentdRootAuthorityError::Unavailable);
         }
         let slot = self.retained.load();
         let checked_before_sample = self.last_checked_ns.load(Ordering::Acquire);
         let now = read_clock().inspect_err(|_| {
-            #[cfg(test)]
             eprintln!("ROOT_OBSERVATION_CACHE phase=current reason=boottime-sample-failed");
             self.fence();
         })?;
@@ -263,14 +256,12 @@ impl RootObservationCache {
                 .as_ref()
                 .ok_or(AgentdRootAuthorityError::Unavailable)
                 .inspect_err(|_error| {
-                    #[cfg(test)]
                     eprintln!("ROOT_OBSERVATION_CACHE phase=current reason=cache-absent now={now}");
                 })?;
             if now
                 .checked_sub(retained.request_started_ns)
                 .is_none_or(|age| age > MAX_AGE_NS)
             {
-                #[cfg(test)]
                 eprintln!(
                     "ROOT_OBSERVATION_CACHE phase=current reason=retained-time now={now} last_checked={} request_started={} age_ns={:?} time_regressed={}",
                     checked_before_sample,
@@ -291,7 +282,6 @@ impl RootObservationCache {
             return Err(AgentdRootAuthorityError::Unavailable);
         }
         if result.is_err() {
-            #[cfg(test)]
             eprintln!("ROOT_OBSERVATION_CACHE phase=current reason=original-error-fence now={now}");
             self.fence();
         }
@@ -314,7 +304,6 @@ fn project(
 ) -> Result<u64, AgentdRootAuthorityError> {
     let projected = project_unbounded(value, now)?;
     if projected > value.clock.ceiling_unix_ms {
-        #[cfg(test)]
         eprintln!(
             "ROOT_OBSERVATION_CACHE phase=project reason=durable-ceiling now={now} projected_unix_ms={projected} ceiling_unix_ms={} anchor_boottime_ns={} anchor_unix_ms={}",
             value.clock.ceiling_unix_ms, value.clock.anchor_boottime_ns, value.clock.anchor_unix_ms,
@@ -331,7 +320,6 @@ fn project_unbounded(
         .checked_sub(value.clock.anchor_boottime_ns)
         .ok_or(AgentdRootAuthorityError::Unavailable)
         .inspect_err(|_error| {
-            #[cfg(test)]
             eprintln!(
                 "ROOT_OBSERVATION_CACHE phase=project reason=boottime-before-anchor now={now} anchor_boottime_ns={}",
                 value.clock.anchor_boottime_ns,
@@ -343,7 +331,6 @@ fn project_unbounded(
         .checked_add(elapsed.div_ceil(1_000_000))
         .ok_or(AgentdRootAuthorityError::Unavailable)
         .inspect_err(|_error| {
-            #[cfg(test)]
             eprintln!(
                 "ROOT_OBSERVATION_CACHE phase=project reason=unix-overflow now={now} elapsed_ns={elapsed} anchor_unix_ms={}",
                 value.clock.anchor_unix_ms,

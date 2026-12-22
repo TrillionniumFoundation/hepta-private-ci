@@ -15,6 +15,7 @@ use codex_hepta_memory::CognitiveRecoveryRequirement;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::ProductionAuthorityLease;
 use codex_hepta_memory::ProductionAuthorityToken;
+use codex_hepta_memory::ProductionAuthorityVerifier;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
 use std::assert_eq;
@@ -28,6 +29,43 @@ use crate::native_memory_shadow_namespace::tests::profile;
 use crate::native_memory_test_support::Fixture;
 use crate::native_memory_test_support::Verifier;
 use crate::state::objective_current_tests::ClockCase;
+
+// A test host explicitly binds the distinct local lease and process generation.
+// The default verifier continues to admit only the equal-generation profile.
+struct RegisteredSourceVerifier {
+    inner: Arc<Verifier>,
+    authority: ProductionAuthorityLease,
+    lease_generation: u64,
+    spawn_generation: u64,
+}
+
+impl ProductionAuthorityVerifier for RegisteredSourceVerifier {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
+        self.inner.verify(authority, owner)?;
+        if authority != &self.authority {
+            return Err("controlled registered source authority differs".into());
+        }
+        Ok(())
+    }
+
+    fn verify_sender_process_binding(
+        &self,
+        authority: &ProductionAuthorityLease,
+        owner: &AgentId,
+        lease_id: &str,
+        lease_generation: u64,
+        spawn_generation: u64,
+    ) -> Result<(), String> {
+        self.verify(authority, owner)?;
+        if lease_id != "registered-source-test"
+            || lease_generation != self.lease_generation
+            || spawn_generation != self.spawn_generation
+        {
+            return Err("controlled registered source process binding differs".into());
+        }
+        Ok(())
+    }
+}
 
 pub(super) struct FactoryFixture {
     pub(super) current: CurrentMemoryFixture,
@@ -60,6 +98,13 @@ pub(super) async fn factory_fixture_with_document(
 
 pub(super) async fn starting_factory_fixture(
     document_bytes: Vec<u8>,
+) -> anyhow::Result<FactoryFixture> {
+    starting_factory_fixture_with_lease_generation(document_bytes, 1).await
+}
+
+async fn starting_factory_fixture_with_lease_generation(
+    document_bytes: Vec<u8>,
+    lease_generation: u64,
 ) -> anyhow::Result<FactoryFixture> {
     let owner_root = tempfile::tempdir()?;
     let root = owner_root.path().canonicalize()?;
@@ -101,14 +146,24 @@ pub(super) async fn starting_factory_fixture(
         ProductionAuthorityToken::from_verified_bytes(b"registered-source-test".to_vec())?,
     )?;
     let verifier = Arc::new(Verifier(AtomicBool::default()));
+    let writer_verifier: Arc<dyn ProductionAuthorityVerifier> = if lease_generation == 1 {
+        verifier.clone()
+    } else {
+        Arc::new(RegisteredSourceVerifier {
+            inner: Arc::clone(&verifier),
+            authority: authority.clone(),
+            lease_generation,
+            spawn_generation: config.identity().spawn_generation,
+        })
+    };
     let writer = Arc::new(
         AgentdProductionWriterHost::open(
             &config,
             CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
             authority,
-            verifier.clone(),
+            writer_verifier,
             "registered-source-test",
-            /*lease_generation*/ 1,
+            lease_generation,
         )
         .await?,
     );
@@ -142,6 +197,7 @@ pub(super) async fn starting_factory_fixture(
     )
     .await;
     source.config.output_width = 5;
+    source.config.generation = writer.writer().generation();
     std::fs::create_dir_all(&source.config.checkpoint)?;
     let manifest = serde_json::to_vec(&serde_json::json!({
         "roots": [source.claim.production.source_content_sha256.as_str()], "scope": source.config.scope,
@@ -339,4 +395,67 @@ async fn factory_rejects_foreign_preparation_and_key_before_spending_grant() -> 
     assert!(owner.read(query).await.is_err());
     assert!(state.checked_current_objective("run.current").is_ok());
     Ok(())
+}
+
+#[tokio::test]
+async fn registration_preserves_distinct_authenticated_process_and_writer_generations() {
+    let f = starting_factory_fixture_with_lease_generation(
+        crate::native_memory_test_support::controlled_document_bytes(),
+        /*lease_generation*/ 7,
+    )
+    .await
+    .expect("independently bound recovered writer fixture");
+    let state = &f.current.objective.state;
+    let source_writer = f.writer.writer();
+    assert_eq!(
+        (
+            f.writer.spawn_generation(),
+            source_writer.generation(),
+            state.identity().spawn_generation,
+        ),
+        (1, 7, 1)
+    );
+    // Possession of a source lease alone still cannot authorize this split.
+    assert!(
+        f.source
+            .verifier
+            .verify_sender_process_binding(
+                source_writer.authority(),
+                source_writer.owner_agent_id(),
+                source_writer.lease_id(),
+                source_writer.generation(),
+                state.identity().spawn_generation,
+            )
+            .is_err()
+    );
+    let runtime = CancellationToken::new();
+    let _lifetime = f
+        .registration
+        .attach(state, Arc::clone(&f.writer), &runtime)
+        .expect("registration must use the authenticated process generation");
+    assert!(f.registration.host().is_ok());
+
+    // Model/source generations remain bound to the durable writer lease.
+    let cell = AgentdNativeMemoryCell::from_registered_source(
+        Arc::clone(&source_writer),
+        registered_source(&f),
+        f.source.admission.query(),
+        runtime.child_token(),
+    )
+    .await
+    .expect("the model retains the exact durable writer generation");
+    assert_eq!(cell.backend_dispatch_attempts(), 0);
+    let mut wrong_model_generation = registered_source(&f);
+    wrong_model_generation.model.generation = state.identity().spawn_generation;
+    assert!(matches!(
+        AgentdNativeMemoryCell::from_registered_source(
+            source_writer,
+            wrong_model_generation,
+            f.source.admission.query(),
+            runtime.child_token(),
+        )
+        .await,
+        Err(NativeMemoryError::Rejected(reason))
+            if reason == "native model generation differs from writer"
+    ));
 }

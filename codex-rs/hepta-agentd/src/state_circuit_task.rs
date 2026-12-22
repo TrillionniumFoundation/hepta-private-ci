@@ -6,12 +6,29 @@ use std::sync::atomic::Ordering;
 
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_learning_ledger::RunStartRecordV1;
+use codex_hepta_types::StableId;
 
 use super::AgentdState;
 use super::poisoned_state;
 use crate::AgentdError;
 use crate::CircuitTaskErrorV1;
 use crate::CircuitTaskReceiptV1;
+
+
+// HEPTA_A_EXEC_DIAGNOSTIC_BEGIN
+fn original_a_execution_phase(phase: &'static str) {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    static EVENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let event = EVENTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if event < 512 {
+        eprintln!(
+            "HEPTA_A_CIRCUIT_STATE phase={phase} elapsed_us={} event={event} pid={}",
+            START.get_or_init(std::time::Instant::now).elapsed().as_micros(),
+            std::process::id()
+        );
+    }
+}
+// HEPTA_A_EXEC_DIAGNOSTIC_END
 
 struct AdmittedTask(Arc<AtomicUsize>);
 
@@ -22,6 +39,75 @@ impl Drop for AdmittedTask {
 }
 
 impl AgentdState {
+    /// Enable completion delivery only for the explicit learning bootstrap's
+    /// sources. Ordinary tasks cannot fill a learning queue by default.
+    #[cfg(test)]
+    pub(crate) fn attach_circuit_learning_source(
+        &self,
+        source_run_id: StableId,
+    ) -> Result<(), AgentdError> {
+        self.attach_circuit_learning_sources(vec![source_run_id])
+    }
+
+    #[cfg(test)]
+    pub(crate) fn attach_circuit_learning_sources(
+        &self,
+        sources: Vec<StableId>,
+    ) -> Result<(), AgentdError> {
+        self.attach_circuit_learning_delivery(
+            sources,
+            crate::learning_iteration::CircuitLearningSourceV1::HostStageOwners,
+        )
+    }
+
+    pub(crate) fn attach_circuit_learning_delivery(
+        &self,
+        sources: Vec<StableId>,
+        origin: crate::learning_iteration::CircuitLearningSourceV1,
+    ) -> Result<(), AgentdError> {
+        if sources.is_empty()
+            || sources.len() > crate::learning_iteration::MAX_REGISTERED_CIRCUIT_LEARNING
+            || sources
+                .iter()
+                .enumerate()
+                .any(|(index, source)| sources[..index].contains(source))
+        {
+            return Err(AgentdError::Invalid(
+                "Circuit learning source registry differs".into(),
+            ));
+        }
+        self.circuit_learning_source
+            .set(
+                crate::circuit_task_learning::RegisteredCircuitLearningSourcesV1 {
+                    sources,
+                    origin,
+                    #[cfg(target_os = "linux")]
+                    retained_source: None,
+                },
+            )
+            .map_err(|_| AgentdError::Invalid("Circuit learning source already attached".into()))
+    }
+
+    #[cfg(test)]
+    pub(crate) fn circuit_learning_source(&self) -> Option<&StableId> {
+        self.circuit_learning_sources().first()
+    }
+
+    pub(crate) fn circuit_learning_sources(&self) -> &[StableId] {
+        self.circuit_learning_source
+            .get()
+            .map(|registry| registry.sources.as_slice())
+            .unwrap_or_default()
+    }
+
+    pub(crate) fn circuit_learning_origin(
+        &self,
+        source: &StableId,
+    ) -> Option<crate::learning_iteration::CircuitLearningSourceV1> {
+        let registry = self.circuit_learning_source.get()?;
+        registry.sources.contains(source).then_some(registry.origin)
+    }
+
     pub(crate) fn circuit_task_enabled(&self) -> bool {
         self.circuit_task.get().is_some() || self.circuit_task_invocation.get().is_some()
     }
@@ -80,6 +166,7 @@ impl AgentdState {
         &self,
         record: &RunStartRecordV1,
     ) -> Result<Option<CircuitTaskReceiptV1>, AgentdError> {
+        original_a_execution_phase("execute_begin"); // HEPTA_A_EXEC_PHASE_ONLY
         let (handle, provider) = match (self.circuit_task.get(), self.circuit_task_invocation.get())
         {
             (None, None) => return Ok(None),
@@ -90,12 +177,16 @@ impl AgentdState {
                 ));
             }
         };
+        original_a_execution_phase("current_before"); // HEPTA_A_EXEC_PHASE_ONLY
         self.require_current_run_start(record)?;
+        original_a_execution_phase("current_return"); // HEPTA_A_EXEC_PHASE_ONLY
         let _admitted = {
             // Serialize the entire ingress lifetime against admission close.
             // The worker's pending guard overlaps this guard and survives a
             // cancelled caller; this one also covers result publication.
+            original_a_execution_phase("admission_lock_before"); // HEPTA_A_EXEC_PHASE_ONLY
             let runtime = self.runtime.lock().map_err(poisoned_state)?;
+            original_a_execution_phase("admission_lock_acquired"); // HEPTA_A_EXEC_PHASE_ONLY
             if !runtime.admission_open
                 || runtime.fenced
                 || runtime.lifecycle != codex_hepta_fleet::AgentLifecycle::Running
@@ -109,11 +200,16 @@ impl AgentdState {
                 .fetch_add(/*val*/ 1, Ordering::AcqRel);
             AdmittedTask(Arc::clone(&self.circuit_task_admissions))
         };
+        original_a_execution_phase("provider_build_before"); // HEPTA_A_EXEC_PHASE_ONLY
         let request = provider.build(self.identity(), record)?;
+        original_a_execution_phase("provider_build_return"); // HEPTA_A_EXEC_PHASE_ONLY
         request
             .validate_record(record, record.snapshot.generation)
             .map_err(task_error)?;
+        original_a_execution_phase("current_before"); // HEPTA_A_EXEC_PHASE_ONLY
         self.require_current_run_start(record)?;
+        original_a_execution_phase("current_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        original_a_execution_phase("handle_submit_before"); // HEPTA_A_EXEC_PHASE_ONLY
         let receipt = match handle.submit(request.clone(), record.clone()).await {
             Err(CircuitTaskErrorV1::CommitUncertain) => {
                 // Observation only: never resubmit computation after ACK loss.
@@ -124,12 +220,39 @@ impl AgentdState {
             }
             result => result.map_err(task_error)?,
         };
+        original_a_execution_phase("handle_submit_return"); // HEPTA_A_EXEC_PHASE_ONLY
         if receipt.trace().run().outcome().is_none() || receipt.trace().run().unresolved() != 0 {
             return Err(task_error(CircuitTaskErrorV1::ReconciliationRequired));
         }
+        original_a_execution_phase("current_before"); // HEPTA_A_EXEC_PHASE_ONLY
         self.require_current_run_start(record)?;
+        original_a_execution_phase("current_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        original_a_execution_phase("provider_publish_before"); // HEPTA_A_EXEC_PHASE_ONLY
         provider.publish_result(self.identity(), record, &receipt)?;
+        original_a_execution_phase("provider_publish_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        original_a_execution_phase("current_before"); // HEPTA_A_EXEC_PHASE_ONLY
         self.require_current_run_start(record)?;
+        original_a_execution_phase("current_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        // Task/source publication is already committed. Learning may await
+        // independent business observation or original-owner reconciliation.
+        // Never turn that state into another task execution or a reward label.
+        original_a_execution_phase("learning_observe_before"); // HEPTA_A_EXEC_PHASE_ONLY
+        let readiness = self.observe_circuit_learning(record, receipt.trace()).await;
+        original_a_execution_phase("learning_observe_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        original_a_execution_phase("learning_enqueue_before"); // HEPTA_A_EXEC_PHASE_ONLY
+        if let Err(error) = self
+            .enqueue_original_circuit_learning(record, receipt.trace(), readiness)
+            .await
+        {
+            eprintln!(
+                "committed task learning publication remains pending (run_id={}, task_committed=true, learning_error={error})",
+                record.snapshot.run_id
+            );
+        }
+        original_a_execution_phase("current_before"); // HEPTA_A_EXEC_PHASE_ONLY
+        self.require_current_run_start(record)?;
+        original_a_execution_phase("current_return"); // HEPTA_A_EXEC_PHASE_ONLY
+        original_a_execution_phase("execution_complete"); // HEPTA_A_EXEC_PHASE_ONLY
         Ok(Some(receipt))
     }
 }

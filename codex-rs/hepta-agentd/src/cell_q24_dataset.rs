@@ -525,3 +525,9 @@ fn terminal_target(
 #[cfg(test)]
 #[path = "cell_q24_dataset_tests.rs"]
 mod tests;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_dataset_remote.rs"]
+mod remote;
+#[cfg(target_os = "linux")]
+pub(crate) use remote::OriginalCellQ24MaterialWireV1;

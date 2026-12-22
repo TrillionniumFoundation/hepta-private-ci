@@ -166,81 +166,102 @@ impl ProductionDurableWriter {
         }
         // Read the terminal payload in the same snapshot that verifies the
         // original event/outbox/operation chains and their recorded fences.
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.lease
-            .verify_current_in_transaction(&mut transaction)
-            .await?;
-        // Rebind the selected operation in this same snapshot: verifying every
-        // present ledger row alone does not prove this exact row still exists.
-        let (kind, event_payload, digest): (String, String, String) = sqlx::query_as(
-            "SELECT e.event_kind, e.payload_json, e.payload_sha256
-             FROM cognitive_local_events e
-             JOIN cognitive_operation_ledger o
-               ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
-             WHERE e.lease_id = ? AND e.occurrence_key = ?
-               AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
-               AND e.event_kind IN ('reconcile_committed', 'reconcile_rejected')
-             ORDER BY e.event_sequence DESC LIMIT 1",
-        )
-        .bind(self.lease_id())
-        .bind(operation_id)
-        .bind(request.operation_destination_id.as_str())
-        .bind(request.operation_semantic_sha256.as_str())
-        .bind(request.payload_sha256.as_str())
-        .fetch_optional(&mut *transaction)
-        .await
-        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
-        .ok_or_else(|| {
-            ProductionWriterError::Invalid("Notes terminal event is absent".to_string())
-        })?;
-        if kind != "reconcile_committed"
-            || Sha256Digest::for_bytes(event_payload.as_bytes()).as_str() != digest
-        {
-            return Err(ProductionWriterError::Invalid(
-                "Notes terminal receipt is not durably committed".to_string(),
-            ));
-        }
-        let retained = terminal_journal::committed_terminal_observation(&request, &event_payload)?;
-        let receipt = retained.receipt;
-        // This is the digest stored by the original terminal observation,
-        // not a claim that the recovered owner performed the earlier effect.
-        request.operation_digest = retained.operation_digest;
-        let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
-            .map_err(ProductionWriterError::Invalid)?;
-        if checked.outcome() != LocalReconcileOutcome::Committed {
-            return Err(ProductionWriterError::Invalid(
-                "Notes terminal event is not applied".to_string(),
-            ));
-        }
-        let already_recorded = self
-            .lease
-            .retained_application_retirement_ack_transaction(
-                &mut transaction,
-                operation_id,
-                &request.topic,
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let retirement = async {
+            self.lease
+                .verify_current_in_transaction(&mut transaction)
+                .await?;
+            // Rebind the selected operation in this same snapshot: verifying every
+            // present ledger row alone does not prove this exact row still exists.
+            let (kind, event_payload, digest): (String, String, String) = sqlx::query_as(
+                "SELECT e.event_kind, e.payload_json, e.payload_sha256
+                 FROM cognitive_local_events e
+                 JOIN cognitive_operation_ledger o
+                   ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
+                 WHERE e.lease_id = ? AND e.occurrence_key = ?
+                   AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
+                   AND e.event_kind IN ('reconcile_committed', 'reconcile_rejected')
+                 ORDER BY e.event_sequence DESC LIMIT 1",
             )
-            .await?
-            .is_some();
-        // The actual bound whole-owner capability covers this exact SQLite cut.
-        // The barrier remains held through the synchronous metadata-only ACK.
-        self.acknowledge_bound_owner_transaction(&mut transaction)
-            .await?;
-        let permit = NotesRetirementPermit { request, receipt };
-        self.retirement_live_check()?;
-        let retired = target
-            .retire_notes_receipt(&permit)
-            .map_err(ProductionWriterError::Durability);
-        transaction
-            .rollback()
+            .bind(self.lease_id())
+            .bind(operation_id)
+            .bind(request.operation_destination_id.as_str())
+            .bind(request.operation_semantic_sha256.as_str())
+            .bind(request.payload_sha256.as_str())
+            .fetch_optional(&mut *transaction)
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
+            .ok_or_else(|| {
+                ProductionWriterError::Invalid("Notes terminal event is absent".to_string())
+            })?;
+            if kind != "reconcile_committed"
+                || Sha256Digest::for_bytes(event_payload.as_bytes()).as_str() != digest
+            {
+                return Err(ProductionWriterError::Invalid(
+                    "Notes terminal receipt is not durably committed".to_string(),
+                ));
+            }
+            let retained =
+                terminal_journal::committed_terminal_observation(&request, &event_payload)?;
+            let receipt = retained.receipt;
+            // This is the digest stored by the original terminal observation,
+            // not a claim that the recovered owner performed the earlier effect.
+            request.operation_digest = retained.operation_digest;
+            let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
+                .map_err(ProductionWriterError::Invalid)?;
+            if checked.outcome() != LocalReconcileOutcome::Committed {
+                return Err(ProductionWriterError::Invalid(
+                    "Notes terminal event is not applied".to_string(),
+                ));
+            }
+            let already_recorded = self
+                .lease
+                .retained_application_retirement_ack_transaction(
+                    &mut transaction,
+                    operation_id,
+                    &request.topic,
+                )
+                .await?
+                .is_some();
+            // The actual bound whole-owner capability covers this exact SQLite cut.
+            // The barrier remains held through the synchronous metadata-only ACK.
+            self.acknowledge_bound_owner_transaction(&mut transaction)
+                .await?;
+            let permit = NotesRetirementPermit { request, receipt };
+            self.retirement_live_check()?;
+            let retired = target
+                .retire_notes_receipt(&permit)
+                .map_err(ProductionWriterError::Durability);
+            let acknowledgement = retired?;
+            acknowledgement.matches(permit.request(), permit.receipt())?;
+            Ok::<_, ProductionWriterError>((acknowledgement, already_recorded))
+        }
+        .await;
+        #[cfg(test)]
+        if retirement.is_ok()
+            && let Ok((arrived, release)) =
+                NOTES_RETIREMENT_SQL_SETTLEMENT_PAUSE.try_with(Clone::clone)
+        {
+            arrived.notify_one();
+            release.notified().await;
+        }
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        rollback_attempt.acknowledge();
         self.retirement_live_check()?;
-        let acknowledgement = retired?;
-        acknowledgement.matches(permit.request(), permit.receipt())?;
+        let (acknowledgement, already_recorded) = retirement?;
         self.finish_application_retirement(&acknowledgement, already_recorded)
             .await
     }
@@ -275,3 +296,9 @@ impl ProductionDurableWriter {
 #[cfg(test)]
 #[path = "production_notes_owner_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+tokio::task_local! {
+    pub(super) static NOTES_RETIREMENT_SQL_SETTLEMENT_PAUSE:
+        (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>);
+}

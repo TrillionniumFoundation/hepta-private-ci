@@ -8,8 +8,6 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
-use std::time::Duration;
-use std::time::Instant;
 
 use codex_hepta_learning_artifacts::*;
 use codex_hepta_neuron::*;
@@ -206,7 +204,7 @@ fn q24_rejects_unmapped_bundle_semantics_and_mismatched_effective_weights() -> a
         mutate(&mut changed.components);
         let mut manifest = config.manifest.clone();
         manifest.bundle_digest = changed.digest()?.into_array();
-        assert!(super::validate_manifest(&changed, &manifest).is_err());
+        assert!(crate::cell_composed_q24::validate_manifest(&changed, &manifest).is_err());
     }
     let mut manifest = config.manifest;
     manifest.learning = CellLearningBindingV2::Frozen { weights: [99; 32] };

@@ -3423,6 +3423,43 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-agent-components"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-authbus",
+ "codex-hepta-automation",
+ "codex-hepta-bellman-operator",
+ "codex-hepta-codex-adapter",
+ "codex-hepta-cognitive-read",
+ "codex-hepta-cognitive-store",
+ "codex-hepta-cognitive-types",
+ "codex-hepta-context-compiler",
+ "codex-hepta-contracts",
+ "codex-hepta-control-plane",
+ "codex-hepta-evidence",
+ "codex-hepta-fleet",
+ "codex-hepta-infer-core",
+ "codex-hepta-intelligence",
+ "codex-hepta-intelligence-eval",
+ "codex-hepta-intuition",
+ "codex-hepta-learning-artifacts",
+ "codex-hepta-learning-ledger",
+ "codex-hepta-memory",
+ "codex-hepta-memory-extension",
+ "codex-hepta-memory-retrieval",
+ "codex-hepta-ndu",
+ "codex-hepta-neuron",
+ "codex-hepta-objective",
+ "codex-hepta-paths",
+ "codex-hepta-plasticity",
+ "codex-hepta-prompt-optimizer",
+ "codex-hepta-prompt-registry",
+ "codex-hepta-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "codex-hepta-agent-loop"
 version = "0.0.0"
 dependencies = [
@@ -3459,6 +3496,7 @@ dependencies = [
  "codex-arg0",
  "codex-config",
  "codex-features",
+ "codex-hepta-agent-components",
  "codex-hepta-agent-protocol",
  "codex-hepta-authbus",
  "codex-hepta-automation",
@@ -3495,9 +3533,11 @@ dependencies = [
  "codex-hepta-supervisor",
  "codex-hepta-types",
  "codex-history",
+ "codex-mcp",
  "codex-model-provider",
  "codex-otel",
  "codex-protocol",
+ "codex-rmcp-client",
  "codex-state",
  "codex-uds",
  "codex-utils-absolute-path",
@@ -3507,7 +3547,10 @@ dependencies = [
  "codex-utils-path",
  "core_test_support",
  "ed25519-dalek",
+ "getrandom 0.2.17",
+ "hepta-control-core",
  "http 1.5.0",
+ "insta",
  "libc",
  "pretty_assertions",
  "rustix 1.1.6",
@@ -3521,6 +3564,7 @@ dependencies = [
  "tokio-util",
  "tracing",
  "winapi-util",
+ "windows-sys 0.52.0",
  "wiremock",
 ]
 
@@ -3698,6 +3742,7 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-hepta-wire",
+ "ed25519-dalek",
  "serde",
  "serde_json",
 ]
@@ -4104,6 +4149,7 @@ dependencies = [
  "codex-hepta-types",
  "codex-hepta-wire",
  "hmac 0.12.1",
+ "pretty_assertions",
  "rand 0.9.3",
  "serde",
  "serde_json",
@@ -4169,9 +4215,11 @@ dependencies = [
  "codex-hepta-cognitive-types",
  "codex-hepta-infer-core",
  "codex-hepta-types",
+ "hmac 0.12.1",
  "pretty_assertions",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "sha3",
 ]
 
@@ -5229,7 +5277,7 @@ dependencies = [
  "codex-git-utils",
  "codex-keyring-store",
  "i18n-config",
- "keyring",
+ "keyring-core",
  "pretty_assertions",
  "rand 0.9.3",
  "regex",
@@ -9204,6 +9252,16 @@ name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+
+[[package]]
+name = "hepta-control-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "unicode-normalization",
+]
 
 [[package]]
 name = "hermit-abi"
@@ -14914,9 +14972,9 @@ checksum = "1ee22067b7ccd072eeb64454b9c6e1b33b61cd0d49e895fd48676a184580e0c3"
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -14960,18 +15018,18 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",

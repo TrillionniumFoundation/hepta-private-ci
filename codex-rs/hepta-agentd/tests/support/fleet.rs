@@ -60,6 +60,7 @@ pub(crate) struct FleetHarness {
     supervisor_config: SupervisorConfig,
     agent_ids: Vec<AgentId>,
     started: bool,
+    failed_control_operation: Option<(AgentId, &'static str)>,
 }
 
 impl FleetHarness {
@@ -93,6 +94,7 @@ impl FleetHarness {
             supervisor_config: config,
             agent_ids: Vec::new(),
             started: false,
+            failed_control_operation: None,
         })
     }
 
@@ -335,6 +337,16 @@ impl FleetHarness {
         .map_err(Into::into)
     }
 
+    /// Emit already buffered diagnostics only after the ordinary cleanup path.
+    #[allow(dead_code)]
+    pub(crate) fn record_failed_control_operation(
+        &mut self,
+        agent_id: &AgentId,
+        operation: &'static str,
+    ) {
+        self.failed_control_operation = Some((agent_id.clone(), operation));
+    }
+
     pub(crate) async fn wait_ready(
         &mut self,
         agent: &AgentFixture,
@@ -508,6 +520,17 @@ impl Drop for FleetHarness {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
+        }
+        if let Some((agent_id, operation)) = self.failed_control_operation.as_ref() {
+            let snapshot = self.supervisor.snapshot(agent_id);
+            let diagnostics = readiness_diagnostics(
+                snapshot.as_ref(),
+                /*last_health*/ "not resampled during failed-control cleanup",
+            );
+            eprintln!(
+                "failed control operation {operation} for {agent_id}; \
+                 available diagnostics after ordinary cleanup: {diagnostics}"
+            );
         }
     }
 }

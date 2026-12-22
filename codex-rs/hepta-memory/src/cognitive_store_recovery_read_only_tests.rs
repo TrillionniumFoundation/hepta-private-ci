@@ -117,8 +117,10 @@ async fn cold_recovery_rejects_revision_change_and_forgetting_rollback() {
         .await,
         Err(CognitiveRecoveryError::AccessDenied(_))
     ));
-    let root = store.path().parent().expect("root");
-    std::fs::remove_dir_all(root).expect("remove source");
+    let root = store.path().parent().expect("root").to_path_buf();
+    // Release the retained owner directory after all rollback checks.
+    store.close().await;
+    std::fs::remove_dir_all(&root).expect("remove source");
     assert!(matches!(
         CognitiveStore::open_read_only_recovery(
             &layout(&temp, &owner),

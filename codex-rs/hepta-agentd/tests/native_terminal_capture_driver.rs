@@ -53,7 +53,9 @@ async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply()
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first_mock = mount_response(&server, "capture-first").await;
-    let mut host = DriverHost::start(&server.uri()).await?;
+    let mut host = DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("capture fixture startup: {error}"))?;
     let mut control = DurableInferenceControl::open(
         host.root.path().join("native.journal"),
         /*capacity*/ 8,
@@ -117,7 +119,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first physical capture: {error}"))?;
     assert!(result.output.succeeded());
     assert!(
         result
@@ -173,7 +176,8 @@ async fn run_fixture() -> TestResult<()> {
             /*learning*/ None,
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay without learning: {error}"))?;
     assert_eq!(absent.output, result.output);
     assert!(matches!(
         absent.capture,
@@ -190,7 +194,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&bounded),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay with bounded observer: {error}"))?;
     assert_eq!(bounded_result.output, result.output);
     assert!(matches!(
         bounded_result.capture,
@@ -218,8 +223,9 @@ async fn run_fixture() -> TestResult<()> {
         Ok::<(), tokio::time::error::Elapsed>(())
     };
     let (cancelled_result, cancel) = tokio::join!(run, cancel);
-    cancel?;
-    let cancelled_result = cancelled_result?;
+    cancel.map_err(|error| format!("cancel observer entry wait: {error}"))?;
+    let cancelled_result =
+        cancelled_result.map_err(|error| format!("cancelled capture replay: {error}"))?;
     assert_eq!(cancelled_result.output, result.output);
     assert!(matches!(
         cancelled_result.capture,
@@ -256,7 +262,8 @@ async fn run_fixture() -> TestResult<()> {
             }
             polled
         })
-        .await?
+        .await
+        .map_err(|error| format!("second physical capture and cancellation: {error}"))?
     };
     assert!(result.output.succeeded());
     let intent = match result.capture {
@@ -294,7 +301,8 @@ async fn run_fixture() -> TestResult<()> {
                 evidence: Box::new(intent.evidence),
             }),
     )
-    .await??
+    .await
+    .map_err(|error| format!("exact historical capture acknowledgement wait: {error}"))??
     else {
         return Err("exact historical capture ACK missing".into());
     };

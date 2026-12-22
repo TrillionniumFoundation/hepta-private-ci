@@ -17,13 +17,29 @@ use crate::ProductionDurableWriter;
 use crate::cognitive_test_support;
 
 pub(super) struct Fixture {
-    pub(super) directory: TempDir,
-    pub(super) store: CognitiveStore,
     pub(super) writer: Arc<ProductionDurableWriter>,
+    pub(super) store: CognitiveStore,
     pub(super) authority: ProductionAuthorityLease,
     pub(super) verifier: Arc<dyn ProductionAuthorityVerifier>,
     pub(super) live: Arc<AtomicBool>,
     pub(super) access: CognitiveAccess,
+    // Keep the root alive until all owned writer and pool handles are released.
+    pub(super) directory: TempDir,
+}
+
+impl Fixture {
+    pub(super) async fn close(self) -> Result<(), Box<dyn std::error::Error>> {
+        let Self {
+            directory,
+            store,
+            writer,
+            ..
+        } = self;
+        drop(writer);
+        store.close().await;
+        directory.close()?;
+        Ok(())
+    }
 }
 
 #[cfg(test)]

@@ -40,22 +40,6 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
-#[path = "owner_request_journal.rs"]
-mod request_journal;
-#[path = "owner_request_journal_codec.rs"]
-mod request_journal_codec;
-pub use request_journal::OwnerRequestDispositionV1;
-pub use request_journal::OwnerRequestIdentityV1;
-pub use request_journal::OwnerRequestJournalV1;
-pub use request_journal::OwnerRequestOutcomeV1;
-
-#[path = "owner_request_store.rs"]
-mod request_store;
-pub use request_store::FsOwnerDurableStoreV1;
-pub use request_store::OwnerDurableStoreV1;
-pub use request_store::OwnerJournalBindingV1;
-pub use request_store::OwnerJournalError;
-
 #[cfg(target_os = "linux")]
 #[path = "owner_service_read_channel.rs"]
 mod read_channel;
@@ -106,6 +90,38 @@ mod withdrawn_current_closure;
 #[cfg(target_os = "linux")]
 #[path = "owner_service_original_read_view.rs"]
 mod original_read_view;
+#[path = "owner_request_journal.rs"]
+mod request_journal;
+#[path = "owner_request_journal_codec.rs"]
+mod request_journal_codec;
+pub use request_journal::OwnerRequestDispositionV1;
+pub use request_journal::OwnerRequestIdentityV1;
+pub use request_journal::OwnerRequestJournalV1;
+pub use request_journal::OwnerRequestOutcomeV1;
+
+#[path = "owner_request_capability.rs"]
+mod request_capability;
+pub use request_capability::ArtifactOwnerActionV1;
+pub use request_capability::ArtifactOwnerCapabilityError;
+pub use request_capability::ArtifactOwnerClientGrantV1;
+pub use request_capability::ArtifactOwnerKeyringV1;
+pub use request_capability::SignedArtifactOwnerRequestV1;
+pub use request_capability::VerifiedArtifactOwnerRequestV1;
+
+#[path = "owner_request_store.rs"]
+mod request_store;
+pub use request_store::FsOwnerDurableStoreV1;
+pub use request_store::OwnerDurableStoreV1;
+pub use request_store::OwnerJournalBindingV1;
+pub use request_store::OwnerJournalError;
+
+#[path = "owner_service_controls.rs"]
+mod controls;
+#[path = "owner_service_durable_control.rs"]
+mod durable_control;
+#[path = "owner_service_durable_withdrawals.rs"]
+mod durable_withdrawals;
+pub(crate) use durable_withdrawals::DurableWithdrawalFloor;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
@@ -143,6 +159,7 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
     observation_guard: Option<CurrentObservationGuardV1>,
+    controls: controls::OwnerDurableControls,
     withdrawal_registry: DatasetWithdrawalRegistry,
     withdrawal_persistence_uncertain: bool,
     #[cfg(target_os = "linux")]
@@ -195,6 +212,22 @@ impl LearningArtifactOwnerService {
         config: LearningArtifactOwnerServiceConfigV1,
         complete_provenance: bool,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_with_modes(config, complete_provenance, false)
+    }
+
+    fn open_inner(
+        config: LearningArtifactOwnerServiceConfigV1,
+        require_durable_withdrawals: bool,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_with_modes(config, false, require_durable_withdrawals)
+    }
+
+    fn open_with_modes(
+        config: LearningArtifactOwnerServiceConfigV1,
+        complete_provenance: bool,
+        require_durable_withdrawals: bool,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        controls::require_platform_durability(require_durable_withdrawals)?;
         if config.storage_binding.is_zero()
             || config.withdrawal_registry.scope_digest()
                 != Some(config.trust.withdrawal_scope_digest)
@@ -267,9 +300,18 @@ impl LearningArtifactOwnerService {
             .first()
             .map(|checkpoint| checkpoint.operation_id.clone());
         host.persist_withdrawal_floor(&config.withdrawal_registry, config.storage_binding)?;
+        let controls = controls::OwnerDurableControls::open(
+            &config.root,
+            &trust,
+            config.storage_binding,
+            &config.withdrawal_registry,
+            require_durable_withdrawals,
+        )?;
+        let draining = draining || controls.initial_draining;
         let mut service = Self {
             host,
             observation_guard,
+            controls,
             withdrawal_registry: config.withdrawal_registry,
             withdrawal_persistence_uncertain: false,
             #[cfg(target_os = "linux")]
@@ -308,6 +350,7 @@ impl LearningArtifactOwnerService {
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, LearningArtifactOwnerServiceError> {
         self.require_durable_withdrawal_floor()?;
+        self.require_settled_withdrawals()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -343,6 +386,7 @@ impl LearningArtifactOwnerService {
         now: u64,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
         self.require_durable_withdrawal_floor()?;
+        self.require_settled_withdrawals()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -396,6 +440,7 @@ impl LearningArtifactOwnerService {
                 && self.observation_guard.is_none()
                 && !self.withdrawal_persistence_uncertain
                 && !self.original_preparation_fenced.load(Ordering::Acquire)
+                && self.withdrawals_settled()
                 && self.recovery_required.is_none()
                 && now >= self.last_now
                 && now >= self.lease.issued_at
@@ -410,24 +455,11 @@ impl LearningArtifactOwnerService {
         }
     }
 
-    /// Close admission for this process while retaining the writer fence. Publication takes
+    /// Close admission while retaining the writer fence. Publication takes
     /// `&mut self`, so the host serializes drain after an in-flight call. Drop
     /// the drained service only after the transport has stopped admitting work.
     pub fn begin_shutdown(&mut self) {
         self.draining = true;
-    }
-
-    /// Close admission and record the stop across restarts of this store.
-    ///
-    /// Call only after the embedding host has authorized the stop. An I/O
-    /// failure keeps admission closed in this process without acknowledging the
-    /// stop as durable. The writer fence remains held.
-    pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
-        self.begin_shutdown();
-        self.ensure_observation_guard()?;
-        self.host.persist_durable_drain(self.storage_binding)?;
-        self.release_settled_observation()?;
-        Ok(())
     }
 
     /// Install a same-scope monotonic prefix extension. Authentication and
@@ -483,6 +515,7 @@ impl LearningArtifactOwnerService {
             )?;
             self.original_withdrawal_frontier = Some(self.withdrawal_registry.clone());
         }
+        self.persist_withdrawal_frontier()?;
         self.withdrawal_persistence_uncertain = false;
         self.release_settled_observation()?;
         Ok(())
@@ -578,6 +611,7 @@ impl LearningArtifactOwnerService {
         source: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.require_durable_withdrawal_floor()?;
+        self.require_settled_withdrawals()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
@@ -1133,6 +1167,7 @@ pub enum LearningArtifactOwnerServiceError {
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
     DatasetRevocation(crate::DatasetRevocationError),
+    ControlIo(std::io::Error),
     InvalidConfiguration,
     WithdrawalFrontierConflict,
     WithdrawalDurabilityUnknown,
@@ -1185,6 +1220,9 @@ mod original_publication_tests;
 #[cfg(test)]
 #[path = "owner_service_observation_tests.rs"]
 mod observation_tests;
+#[cfg(all(test, unix))]
+#[path = "owner_service_legacy_withdrawal_tests.rs"]
+mod withdrawal_tests;
 
 #[cfg(all(test, unix))]
 #[path = "owner_request_store_tests.rs"]

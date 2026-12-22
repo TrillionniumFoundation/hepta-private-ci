@@ -73,6 +73,12 @@ mod pon_executable;
 mod pon_process;
 
 #[cfg(all(test, unix))]
+#[path = "automation_effect_host_config_tests.rs"]
+mod config_tests;
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_pon_config_tests.rs"]
+mod pon_config_tests;
+#[cfg(all(test, unix))]
 #[path = "automation_effect_host_pon_tests.rs"]
 mod pon_lifecycle_tests;
 
@@ -2276,7 +2282,7 @@ fn decode_hex_array<const N: usize>(value: &str, label: &str) -> Result<[u8; N],
         )));
     }
     let mut output = [0_u8; N];
-    for (index, pair) in value.as_bytes().as_chunks::<2>().0.iter().enumerate() {
+    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
         let high = hex_nibble(pair[0])
             .ok_or_else(|| AgentdError::Invalid(format!("{label} contains non-hex data")))?;
         let low = hex_nibble(pair[1])

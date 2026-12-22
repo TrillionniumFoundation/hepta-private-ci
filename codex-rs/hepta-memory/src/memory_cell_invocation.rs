@@ -77,12 +77,7 @@ impl ProductionDurableWriter {
         claim: &MemoryCellSourceClaimV1,
     ) -> Result<MemoryCellAdmissionV1, MemoryCellSourceError> {
         self.verify_current_authority().await?;
-        let mut tx = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut tx = self.store.begin_write_transaction().await?;
         let binding = self
             .memory_cell_source_tx(&mut tx, access, query, claim, now_unix_ms()?)
             .await?;
@@ -150,20 +145,14 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
-    /// Revalidate delivery after completion without reopening the spent nonce.
-    /// This checks only the source cut and never authorizes another callback.
+    /// Recheck a completed read's source under its original owner fence.
+    /// This does not require a pending occurrence or authorize another model
+    /// invocation: the original durable nonce remains spent.
     pub async fn revalidate_memory_cell_source(
         &self,
         admission: &MemoryCellAdmissionV1,
     ) -> Result<(), MemoryCellSourceError> {
-        // Delivery stays with the original admission owner and fence even
-        // though its nonce is already spent.
-        if self.lease_id() != admission.lease_id
-            || self.generation() != admission.generation
-            || self.lease.fencing_token() != admission.fencing_token
-        {
-            return Err(MemoryCellSourceError::Invalid("admission owner changed"));
-        }
+        self.memory_cell_admission_owner(admission)?;
         let current = self
             .authorize_memory_cell(&admission.access, &admission.query, &admission.claim)
             .await?;
@@ -184,12 +173,7 @@ impl ProductionDurableWriter {
             return Err(MemoryCellSourceError::Invalid("empty execution receipt"));
         }
         self.verify_current_authority().await?;
-        let mut tx = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut tx = self.store.begin_write_transaction().await?;
         self.memory_cell_pending_tx(&mut tx, admission).await?;
         let current = self
             .memory_cell_source_tx(
@@ -224,9 +208,8 @@ impl ProductionDurableWriter {
         })
     }
 
-    async fn memory_cell_pending_tx(
+    fn memory_cell_admission_owner(
         &self,
-        tx: &mut Transaction<'_, Sqlite>,
         admission: &MemoryCellAdmissionV1,
     ) -> Result<(), MemoryCellSourceError> {
         // A lease id survives takeover; an admission stays with its original fence.
@@ -236,6 +219,15 @@ impl ProductionDurableWriter {
         {
             return Err(MemoryCellSourceError::Invalid("admission owner changed"));
         }
+        Ok(())
+    }
+
+    async fn memory_cell_pending_tx(
+        &self,
+        tx: &mut Transaction<'_, Sqlite>,
+        admission: &MemoryCellAdmissionV1,
+    ) -> Result<(), MemoryCellSourceError> {
+        self.memory_cell_admission_owner(admission)?;
         let payload = serde_json::to_string(&admission.binding)
             .map_err(|_| MemoryCellSourceError::Invalid("admission encoding"))?;
         let rows: Vec<(String, String)> = sqlx::query_as("SELECT event_kind, payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND owner_agent_id = ?")

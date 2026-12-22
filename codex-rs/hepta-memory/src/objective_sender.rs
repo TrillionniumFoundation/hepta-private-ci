@@ -4,7 +4,6 @@ use super::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE;
 use super::PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL;
 use super::ProductionDurableWriter;
 use super::ProductionWriterError;
-#[cfg(test)]
 use crate::CognitiveRecoveryAnchor;
 use crate::CognitiveStoreError;
 use crate::ObjectiveSenderCheckpoint;
@@ -103,6 +102,87 @@ pub struct ProductionObjectiveSender<C: ObjectiveSenderCheckpoint> {
 }
 
 impl ProductionDurableWriter {
+    /// Acknowledge this original active writer's complete current recovery cut.
+    /// No Objective request, event, ticket or sending permission is created.
+    /// The caller must independently authorize the initial recovered owner.
+    /// This uses the original physical reader for preflight, then holds the
+    /// actual SQLite barrier through the exact protected acknowledgement.
+    /// The positive, at-most-five-second limit bounds the cooperative ACK,
+    /// not acquisition, cut capture, callbacks or transaction settlement.
+    pub async fn checkpoint_current<C: ObjectiveSenderCheckpoint>(
+        &self,
+        checkpoint: &C,
+        deadline: Duration,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderError> {
+        if deadline.is_zero() || deadline > MAX_CHECKPOINT_DEADLINE {
+            return Err(ObjectiveSenderInputError::Bound.into());
+        }
+        self.sender_observation_authority().await?;
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition.as_mut().await?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let current = self
+            .checkpoint_current_transaction(&mut transaction, checkpoint, deadline)
+            .await;
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending.as_mut().await.map_err(unavailable)?;
+        rollback_attempt.acknowledge();
+        let current = current?;
+        self.sender_live_check()?;
+        Ok(current)
+    }
+
+    async fn checkpoint_current_transaction<C: ObjectiveSenderCheckpoint>(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        checkpoint: &C,
+        deadline: Duration,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderError> {
+        if self.lease.binding().is_none() {
+            return Err(
+                ProductionWriterError::Local(crate::LocalLeaseOutboxError::Invalid(
+                    "owner transaction requires a host-bound lease".to_string(),
+                ))
+                .into(),
+            );
+        }
+        let lease = self
+            .lease
+            .verify_current_in_transaction(transaction)
+            .await
+            .map_err(ProductionWriterError::from)?;
+        self.sender_live_check()?;
+        let writer = model::OwnerFence {
+            owner_agent_id: self.owner_agent_id().clone(),
+            lease_id: self.lease_id().to_string(),
+            lease_sha256: lease.lease_sha256,
+            generation: self.generation(),
+            authority_epoch: self.authority.authority_epoch,
+            owner_epoch: self.authority.owner_epoch,
+            authority_grant_digest: self.authority.grant_digest.clone(),
+            fencing_token_digest: self.authority.fencing_token_digest()?,
+            expires_at_unix_seconds: self.authority.lease_expires_at_unix_seconds,
+        };
+        let current = capture_recovery_anchor(transaction, self.owner_agent_id()).await?;
+        self.sender_live_check()?;
+        let attempt = self.store.commit_gate.checkpoint_attempt();
+        let acknowledged =
+            tokio::time::timeout(deadline, checkpoint.acknowledge_current(&current, &writer))
+                .await
+                .map_err(|_| ObjectiveSenderError::AcknowledgementUnknown)?
+                .map_err(|_| ObjectiveSenderError::AcknowledgementUnknown)?;
+        if acknowledged != current {
+            return Err(ObjectiveSenderError::AcknowledgementUnknown);
+        }
+        self.sender_live_check()?;
+        attempt.acknowledge();
+        Ok(current)
+    }
+
     pub fn objective_sender<C: ObjectiveSenderCheckpoint>(
         self: &Arc<Self>,
         checkpoint: Arc<C>,
@@ -364,16 +444,24 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         self.require_ticket_owner(ticket)?;
         self.writer.sender_live_check()?;
         self.writer.sender_observation_authority().await?;
-        let mut transaction = self
-            .writer
-            .store
-            .begin_checkpoint_barrier()
-            .await
-            .map_err(unavailable)?;
-        store::require_request(&mut transaction, &ticket.request).await?;
-        let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
-        self.acknowledge_transaction(&mut transaction).await?;
-        transaction.rollback().await.map_err(unavailable)?;
+        let attempt = self.writer.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.writer.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition.as_mut().await.map_err(unavailable)?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let result = async {
+            store::require_request(&mut transaction, &ticket.request).await?;
+            let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
+            self.acknowledge_transaction(&mut transaction).await?;
+            Ok::<_, ObjectiveSenderError>(snapshot)
+        }
+        .await;
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending.as_mut().await.map_err(unavailable)?;
+        rollback_attempt.acknowledge();
+        let snapshot = result?;
         self.verify_process_binding()?;
         Ok(snapshot)
     }
@@ -493,16 +581,22 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
     }
 
     async fn acknowledge_committed(&self) -> Result<(), ObjectiveSenderError> {
-        // This is the original database-wide SQLite write serialization, not a
-        // capability-local Mutex. Intervening commits are included in capture.
-        let mut transaction = self
-            .writer
-            .store
-            .begin_checkpoint_barrier()
-            .await
-            .map_err(unavailable)?;
-        self.acknowledge_transaction(&mut transaction).await?;
-        transaction.rollback().await.map_err(unavailable)?;
+        // Retain the complete process-bound sender checks while using the same
+        // ordered SQL acquisition/settlement and protected-ACK protocol as the
+        // no-request owner checkpoint. Intervening commits enter the full cut.
+        self.verify_process_binding()?;
+        let attempt = self.writer.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.writer.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition.as_mut().await.map_err(unavailable)?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let result = self.acknowledge_transaction(&mut transaction).await;
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending.as_mut().await.map_err(unavailable)?;
+        rollback_attempt.acknowledge();
+        result?;
         self.verify_process_binding()?;
         Ok(())
     }

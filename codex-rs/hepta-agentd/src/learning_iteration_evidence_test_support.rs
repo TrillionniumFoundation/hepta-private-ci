@@ -165,6 +165,8 @@ impl Fixture {
                     transport,
                     next_request_id: 1,
                 })),
+                command: None,
+                trust_failed: AtomicBool::new(/*v*/ false),
                 initial: self.initial.clone(),
                 actor_id: self.receipt.actor_id.clone(),
                 trust: self.trust.clone(),

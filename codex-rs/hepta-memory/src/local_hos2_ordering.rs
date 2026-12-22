@@ -257,32 +257,9 @@ impl LocalLeaseOutbox {
             .ok_or_else(|| corrupt("original HOS2 sequence exhausted"))
     }
 
-    /// Verify the original terminal prefix inside its existing local barrier.
-    pub(crate) async fn hos2_durable_prefix(
-        &self,
-        through: &Hos2DeliveryId,
-    ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
-        // Preserve namespace validation before acquiring the original barrier.
-        namespace(through)?;
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let digest = self
-            .hos2_durable_prefix_in_transaction(&mut transaction, through)
-            .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(digest)
-    }
-
     /// The exact current writer reads every member of the requested prefix
     /// from its original database. No cursor or caller receipt is trusted.
-    async fn hos2_durable_prefix_in_transaction(
+    pub(crate) async fn hos2_durable_prefix_in_transaction(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         through: &Hos2DeliveryId,

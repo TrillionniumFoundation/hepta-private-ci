@@ -95,17 +95,20 @@ fn lost_retirement_ack_can_retry_the_exact_datagram_and_cannot_send_effects() ->
 fn inherited_socketpair_preserves_exact_frame_bytes() -> TestResult {
     let (owner, mut application) = UnixStream::pair()?;
     let channel = AgentdNotesChannel::from_private_channel(owner)?;
-    let peer = std::thread::spawn(move || -> io::Result<Vec<u8>> {
+    let peer = std::thread::spawn(move || -> io::Result<(Vec<u8>, UnixStream)> {
         let mut prefix = [0; 4];
         application.read_exact(&mut prefix)?;
         let mut request = vec![0; u32::from_be_bytes(prefix) as usize];
         application.read_exact(&mut request)?;
         application.write_all(&3_u32.to_be_bytes())?;
         application.write_all(b"ack")?;
-        Ok(request)
+        // Hold the live application until the complete response has been read.
+        // Darwin can reject a new SO_RCVTIMEO after the peer has closed.
+        Ok((request, application))
     });
     assert_eq!(channel.exchange(b" exact\nbytes ")?, b"ack");
-    assert_eq!(peer.join().expect("application thread")?, b" exact\nbytes ");
+    let (request, _application) = peer.join().expect("application thread")?;
+    assert_eq!(request, b" exact\nbytes ");
     Ok(())
 }
 
@@ -296,5 +299,103 @@ fn detached_recovery_handles_correlate_reads_without_retaining_effect_authority(
         assert_eq!(serde_json::from_slice::<serde_json::Value>(&raw)?, expected);
     }
     peer.join().expect("exact recovery reply peer")?;
+    Ok(())
+}
+
+#[test]
+fn recovery_handle_keeps_only_the_datagram_after_effect_owner_is_dropped() -> TestResult {
+    let (owner, mut application) = UnixStream::pair()?;
+    let (recovery, recovery_app) = UnixDatagram::pair()?;
+    let channel = AgentdNotesChannel::from_private_channels(owner, recovery)?;
+    let handle = channel.recovery_handle()?;
+    application.set_read_timeout(Some(Duration::from_secs(1)))?;
+    drop(channel);
+    assert_eq!(application.read(&mut [0_u8; 1])?, 0);
+    let request = serde_json::to_vec(&serde_json::json!({
+        "schema_version": 1, "action": "read_previous_receipt",
+        "target": {"session_instance": "1".repeat(32), "task_id": 1,
+                   "incarnation": "2".repeat(32)},
+        "request_id": "3".repeat(32)
+    }))?;
+    let expected = request.clone();
+    let peer = std::thread::spawn(move || -> io::Result<()> {
+        recovery_app.set_read_timeout(Some(Duration::from_secs(5)))?;
+        let mut bytes = [0_u8; NOTES_REQUEST_MAX_BYTES];
+        let length = recovery_app.recv(&mut bytes)?;
+        assert_eq!(&bytes[..length], expected);
+        let mut response: serde_json::Value = serde_json::from_slice(&bytes[..length])?;
+        response["action"] = serde_json::json!("previous_receipt");
+        response["pending_receipt"] = serde_json::Value::Null;
+        recovery_app.send(&serde_json::to_vec(&response)?)?;
+        Ok(())
+    });
+    let response: serde_json::Value = serde_json::from_slice(&handle.exchange(&request)?)?;
+    assert_eq!(response["action"], "previous_receipt");
+    assert!(response["pending_receipt"].is_null());
+    peer.join().expect("recovery-only peer")?;
+    Ok(())
+}
+
+#[test]
+fn read_only_recovery_correlates_exact_target_nonce_and_response_action() -> TestResult {
+    for (action, response_action) in [
+        ("read_document_state", "document_state"),
+        ("read_previous_receipt", "previous_receipt"),
+    ] {
+        let (endpoint, peer_endpoint) = UnixDatagram::pair()?;
+        let channel = AgentdNotesRecoveryChannel::from_private_channel(endpoint)?;
+        let request = serde_json::to_vec(&serde_json::json!({
+            "schema_version": 1, "action": action,
+            "target": {"session_instance": "1".repeat(32), "task_id": 1,
+                       "incarnation": "2".repeat(32)},
+            "request_id": "3".repeat(32)
+        }))?;
+        let expected = request.clone();
+        let peer = std::thread::spawn(move || -> io::Result<Vec<u8>> {
+            peer_endpoint.set_read_timeout(Some(Duration::from_secs(5)))?;
+            let mut bytes = [0_u8; NOTES_REQUEST_MAX_BYTES];
+            let length = peer_endpoint.recv(&mut bytes)?;
+            assert_eq!(&bytes[..length], expected);
+            let mut response: serde_json::Value = serde_json::from_slice(&bytes[..length])?;
+            response["action"] = serde_json::json!(response_action);
+            let exact = serde_json::to_vec(&response)?;
+            for mismatch in 0..4 {
+                let mut stale = response.clone();
+                match mismatch {
+                    0 => stale["schema_version"] = serde_json::json!(2),
+                    1 => stale["target"]["task_id"] = serde_json::json!(2),
+                    2 => stale["request_id"] = serde_json::json!("4".repeat(32)),
+                    3 => stale["action"] = serde_json::json!("unrelated"),
+                    _ => unreachable!(),
+                }
+                peer_endpoint.send(&serde_json::to_vec(&stale)?)?;
+            }
+            peer_endpoint.send(&exact)?;
+            Ok(exact)
+        });
+        let response = channel.exchange(&request)?;
+        assert_eq!(response, peer.join().expect("correlation peer")?);
+    }
+    Ok(())
+}
+
+#[test]
+fn recovery_only_descriptor_rejects_effects_before_any_datagram_is_sent() -> TestResult {
+    let (endpoint, peer) = UnixDatagram::pair()?;
+    let channel = AgentdNotesRecoveryChannel::from_private_channel(endpoint)?;
+    for action in ["replace_note", "fence_note_operation", "unknown"] {
+        let request = serde_json::to_vec(&serde_json::json!({"action": action}))?;
+        assert_eq!(
+            channel
+                .exchange(&request)
+                .expect_err("effect must be rejected"),
+            "Notes recovery cannot carry effects"
+        );
+    }
+    peer.set_nonblocking(true)?;
+    assert_eq!(
+        peer.recv(&mut [0_u8; 1]).expect_err("no datagram").kind(),
+        io::ErrorKind::WouldBlock
+    );
     Ok(())
 }

@@ -1,5 +1,6 @@
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 
 use crate::AttemptRegistryError;
 use crate::FederationAttemptRegistryV1;

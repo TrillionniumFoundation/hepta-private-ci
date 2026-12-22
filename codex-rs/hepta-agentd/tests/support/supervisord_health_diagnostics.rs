@@ -52,7 +52,7 @@ pub(super) async fn unhealthy_peer(
     )
 }
 
-fn log_tail(path: &Path) -> io::Result<String> {
+pub(super) fn log_tail(path: &Path) -> io::Result<String> {
     let mut file = File::open(path)?;
     let observed_length = file.metadata()?.len();
     let offset = observed_length.saturating_sub(LOG_TAIL_BYTES);

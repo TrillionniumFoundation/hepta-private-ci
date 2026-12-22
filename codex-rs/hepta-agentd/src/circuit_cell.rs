@@ -37,6 +37,22 @@ use crate::circuit_cell_output::encode_receipt;
 use crate::circuit_cell_ports::circuit_cell_output_schema_v2;
 use crate::circuit_cell_ports::encode_ports;
 
+
+// HEPTA_A_EXEC_DIAGNOSTIC_BEGIN
+fn original_a_execution_phase(phase: &'static str) {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    static EVENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let event = EVENTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if event < 512 {
+        eprintln!(
+            "HEPTA_A_CIRCUIT_CELL phase={phase} elapsed_us={} event={event} pid={}",
+            START.get_or_init(std::time::Instant::now).elapsed().as_micros(),
+            std::process::id()
+        );
+    }
+}
+// HEPTA_A_EXEC_DIAGNOSTIC_END
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CircuitCellErrorV1 {
     InvalidBinding,
@@ -127,6 +143,7 @@ where
         input: CellStepInputV1,
         mut clock: impl FnMut() -> CircuitCellTimeV1,
     ) -> Result<CircuitCellExecutionV1, CircuitCellErrorV1> {
+        original_a_execution_phase("execute_begin"); // HEPTA_A_EXEC_PHASE_ONLY
         let dispatch = admission.dispatch();
         let binding = self.registry.bind_input(dispatch, &input)?;
         let request_digest = canonical_cell_step_request_digest_v1(&binding.cell, &input)?;
@@ -138,7 +155,9 @@ where
         {
             return Err(CircuitCellErrorV1::ScopeMismatch);
         }
+        original_a_execution_phase("initial_clock_before"); // HEPTA_A_EXEC_PHASE_ONLY
         let time = clock();
+        original_a_execution_phase("initial_clock_return"); // HEPTA_A_EXEC_PHASE_ONLY
         if time.circuit_millis < admission.observed_at_ms() {
             return Err(CircuitCellErrorV1::ReconciliationRequired);
         }
@@ -147,6 +166,7 @@ where
             .min(admission.run_deadline_ms());
         let read_only =
             admission.reconciliation_only() || time.circuit_millis >= admission_deadline;
+        original_a_execution_phase("state_lookup_before"); // HEPTA_A_EXEC_PHASE_ONLY
         let committed =
             match self
                 .state_owner
@@ -156,12 +176,16 @@ where
                 Err(CellExecutionError::InferencePending) => None,
                 Err(error) => return Err(error.into()),
             };
+        original_a_execution_phase("state_lookup_return"); // HEPTA_A_EXEC_PHASE_ONLY
         let mut last_time = time;
         let decision = if let Some(receipt) = committed {
             receipt
         } else {
+            original_a_execution_phase("pending_lookup_before"); // HEPTA_A_EXEC_PHASE_ONLY
             let pending = self.state_owner.pending_inference(&input.scope)?;
+            original_a_execution_phase("pending_lookup_return"); // HEPTA_A_EXEC_PHASE_ONLY
             let inferred = if pending.is_some() {
+                original_a_execution_phase("recover_inference_before"); // HEPTA_A_EXEC_PHASE_ONLY
                 recover_cell_inference(
                     &binding.cell,
                     &self.state_owner,
@@ -174,6 +198,7 @@ where
                 if read_only {
                     return Err(CircuitCellErrorV1::ReconciliationRequired);
                 }
+                original_a_execution_phase("enter_cell_before"); // HEPTA_A_EXEC_PHASE_ONLY
                 match enter_cell_step(
                     &binding.cell,
                     &self.state_owner,
@@ -182,6 +207,7 @@ where
                     time.cell_micros,
                 )? {
                     CellStepEntryV1::Ready(prepared) => {
+                        original_a_execution_phase("enter_cell_ready"); // HEPTA_A_EXEC_PHASE_ONLY
                         let sampled = Cell::new(time);
                         // The inference entry samples immediately after durable
                         // admission. Use that same live sample for the Circuit
@@ -195,6 +221,7 @@ where
                             input.deadline_micros,
                         );
                         let mut invalid_clock = false;
+                        original_a_execution_phase("infer_before"); // HEPTA_A_EXEC_PHASE_ONLY
                         let inferred = infer_cell_with_clock(
                             *prepared,
                             &mut self.state_owner,
@@ -213,6 +240,7 @@ where
                                 now.cell_micros
                             },
                         );
+                        original_a_execution_phase("infer_return"); // HEPTA_A_EXEC_PHASE_ONLY
                         if invalid_clock {
                             return Err(CircuitCellErrorV1::ReconciliationRequired);
                         }
@@ -227,21 +255,30 @@ where
                     }
                 }
             };
+            original_a_execution_phase("decide_clock_before"); // HEPTA_A_EXEC_PHASE_ONLY
             let decided_at = clock();
+            original_a_execution_phase("decide_clock_return"); // HEPTA_A_EXEC_PHASE_ONLY
             if decided_at.circuit_millis < last_time.circuit_millis
                 || decided_at.cell_micros < last_time.cell_micros
             {
                 return Err(CircuitCellErrorV1::ReconciliationRequired);
             }
+            original_a_execution_phase("decide_before"); // HEPTA_A_EXEC_PHASE_ONLY
             let proposal = decide_cell(inferred, decided_at.cell_micros)?;
+            original_a_execution_phase("decide_return"); // HEPTA_A_EXEC_PHASE_ONLY
             let committed_at = clock();
             if committed_at.circuit_millis < decided_at.circuit_millis
                 || committed_at.cell_micros < decided_at.cell_micros
             {
                 return Err(CircuitCellErrorV1::ReconciliationRequired);
             }
-            commit_cell_step(&mut self.state_owner, proposal, committed_at.cell_micros)?
+            original_a_execution_phase("commit_before"); // HEPTA_A_EXEC_PHASE_ONLY
+            commit_cell_step(&mut self.state_owner, proposal, committed_at.cell_micros)
+                .inspect_err(|error| {
+                    eprintln!("HEPTA_A_COMMIT_ERROR phase=cell_step error={error:?}");
+                })?
         };
+        original_a_execution_phase("decision_ready_finish_before"); // HEPTA_A_EXEC_PHASE_ONLY
         finish(binding, dispatch, &input, decision)
     }
 }

@@ -24,7 +24,6 @@ pub use dataset::CellQ24DatasetErrorV1;
 pub use dataset::CellQ24DatasetProjectionV1;
 pub use dataset::CellQ24DatasetTaskV1;
 pub use dataset::cell_q24_dataset_run_snapshot_digest_v1;
-pub(crate) use dataset::project_original_q24_dataset_v1;
 
 #[path = "cell_q24_training_fit.rs"]
 mod fit;
@@ -33,6 +32,32 @@ mod fit;
 mod source_read;
 pub(crate) use source_read::OriginalQ24DatasetReadV1;
 pub(crate) use source_read::OriginalQ24OwnerReadV1;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_learning_preparation.rs"]
+mod preparation;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24DatasetFreezePreparationV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24FrozenDatasetV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24LearningPreparationConfigV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24LearningPreparationErrorV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24PreparedLearningFactsV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24PreparedLearningV1;
+#[cfg(target_os = "linux")]
+pub use preparation::CellQ24PreparedTrainingMaterialV1;
+#[cfg(target_os = "linux")]
+pub use preparation::OriginalCellQ24DatasetFreezeErrorV1;
+#[cfg(target_os = "linux")]
+pub use preparation::OriginalCellQ24DatasetFreezeOwnerV1;
+#[cfg(target_os = "linux")]
+pub use preparation::OriginalCellQ24DatasetFreezeSigningConfigV1;
+#[cfg(target_os = "linux")]
+pub(crate) use preparation::OriginalPreparedReadV1;
 
 const LIMIT: i64 = 8 * codec::Q;
 

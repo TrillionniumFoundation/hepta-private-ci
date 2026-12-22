@@ -7,10 +7,12 @@ static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(1);
 
 fn test_root() -> PathBuf {
     let id = NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed);
-    std::env::temp_dir().join(format!(
-        "hepta-artifact-durability-{}-{id}",
-        std::process::id()
-    ))
+    fs::canonicalize(std::env::temp_dir())
+        .expect("canonical temporary parent")
+        .join(format!(
+            "hepta-artifact-durability-{}-{id}",
+            std::process::id()
+        ))
 }
 
 #[test]

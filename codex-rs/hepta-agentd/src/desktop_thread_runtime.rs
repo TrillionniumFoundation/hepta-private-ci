@@ -7,6 +7,25 @@ use codex_app_server_protocol::DynamicToolCallResponse;
 use codex_app_server_protocol::ServerRequest;
 use tokio_util::sync::CancellationToken;
 
+// Bound the complete model-visible item, including escaped original receipts.
+const MAX_MODEL_VISIBLE_RESPONSE_BYTES: usize = 16_384;
+
+fn bounded_model_response(
+    value: &Value,
+    success: bool,
+) -> Result<DynamicToolCallResponse, AgentdError> {
+    let text = serde_json::to_string(value)?;
+    if text.len() > MAX_MODEL_VISIBLE_RESPONSE_BYTES {
+        return Err(invalid(
+            "original Desktop result exceeds bounded Core output",
+        ));
+    }
+    Ok(DynamicToolCallResponse {
+        content_items: vec![DynamicToolCallOutputContentItem::InputText { text }],
+        success,
+    })
+}
+
 fn fenced_response(callback: Value, original_reference: Value, original_operation: Value) -> Value {
     json!({"status":"fenced","write_admission":"refused_later_effect_in_original_turn",
         "requested_effect_performed":false,"callback":callback,
@@ -182,16 +201,7 @@ impl AgentdDesktopThreadToolRuntime {
             value["human_input"] = json!(human_observation);
             value["callback"] = json!({"thread_id":self.route.thread_id,"app_server_session_id":self.route.app_server_session_id,
                 "turn_id":params.turn_id,"call_id":params.call_id,"tool":params.tool});
-            let text = serde_json::to_string(&value)?;
-            if text.len() > 16_384 {
-                return Err(invalid(
-                    "original Desktop result exceeds bounded Core output",
-                ));
-            }
-            let response = DynamicToolCallResponse {
-                content_items: vec![DynamicToolCallOutputContentItem::InputText { text }],
-                success,
-            };
+            let response = bounded_model_response(&value, success)?;
             // Exactly the callback received on this original physical connection.
             // A missing acknowledgement exits the required task without replay.
             tokio::time::timeout(

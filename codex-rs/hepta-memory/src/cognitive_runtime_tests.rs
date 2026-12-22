@@ -1,6 +1,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use futures::StreamExt;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
@@ -451,33 +452,47 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
         .await
         .expect("consumer store");
     let consumer_workspace = workspace("runtime-v2-peer-truncation");
-    let mut owner_layouts = Vec::new();
-    for raw_id in 1..=17 {
-        let owner_id = agent_id(raw_id);
-        let owner_layout = layout(&temp, &owner_id);
-        let owner = CognitiveStore::open(&owner_layout)
-            .await
-            .expect("owner store");
-        let owner_access = CognitiveAccess::agent_private(owner_id);
-        owner
-            .grant_federated_recall(
-                &owner_access,
-                &FederationGrantRequest {
-                    consumer_agent_id: consumer_id.clone(),
-                    scope: FederationGrantScope::new(
-                        CognitiveScope::AgentPrivate,
-                        consumer_workspace.clone(),
-                    ),
-                    effective_at_unix_seconds: 100,
-                    expires_at_unix_seconds: 1_000,
-                },
-            )
-            .await
-            .expect("grant");
-        // Finish fixture writes and release their SQLite workers before read-only discovery.
-        owner.close().await;
-        owner_layouts.push(owner_layout);
-    }
+    // Build distinct durable owners two at a time; every public open, grant,
+    // and awaited close finishes before the unchanged read-only fanout begins.
+    let owner_inputs = (1..=17)
+        .map(|raw_id| {
+            let owner_id = agent_id(raw_id);
+            let owner_layout = layout(&temp, &owner_id);
+            (owner_id, owner_layout)
+        })
+        .collect::<Vec<_>>();
+    let owner_layouts = futures::stream::iter(owner_inputs)
+        .map(|(owner_id, owner_layout)| {
+            let consumer_id = consumer_id.clone();
+            let consumer_workspace = consumer_workspace.clone();
+            async move {
+                let owner = CognitiveStore::open(&owner_layout)
+                    .await
+                    .expect("owner store");
+                let owner_access = CognitiveAccess::agent_private(owner_id);
+                owner
+                    .grant_federated_recall(
+                        &owner_access,
+                        &FederationGrantRequest {
+                            consumer_agent_id: consumer_id.clone(),
+                            scope: FederationGrantScope::new(
+                                CognitiveScope::AgentPrivate,
+                                consumer_workspace.clone(),
+                            ),
+                            effective_at_unix_seconds: 100,
+                            expires_at_unix_seconds: 1_000,
+                        },
+                    )
+                    .await
+                    .expect("grant");
+                // Finish fixture writes and release their SQLite workers before read-only discovery.
+                owner.close().await;
+                owner_layout
+            }
+        })
+        .buffered(/*n*/ 2)
+        .collect::<Vec<_>>()
+        .await;
 
     // Request budgets are clamped to the installed host profile. Give this
     // fanout fixture its intended budget while retaining every default limit.

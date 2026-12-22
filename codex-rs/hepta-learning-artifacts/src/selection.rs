@@ -15,7 +15,6 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactKind;
@@ -341,13 +340,19 @@ impl ArtifactSelectionVerifierV1 {
         {
             return Err(ArtifactSelectionError::SelectorRevoked);
         }
-        VerifyingKey::from_bytes(&selector.verifying_key)
-            .map_err(|_| ArtifactSelectionError::InvalidKey)?
-            .verify_strict(
-                &signed.signing_bytes(),
-                &Signature::from_bytes(&signed.signature),
-            )
-            .map_err(|_| ArtifactSelectionError::InvalidSignature)?;
+        crate::signature_verification::verify_exact(
+            &selector.verifying_key,
+            &signed.signing_bytes(),
+            &signed.signature,
+        )
+        .map_err(|error| match error {
+            crate::signature_verification::SignatureVerificationError::InvalidKey => {
+                ArtifactSelectionError::InvalidKey
+            }
+            crate::signature_verification::SignatureVerificationError::InvalidSignature => {
+                ArtifactSelectionError::InvalidSignature
+            }
+        })?;
 
         let mut digest_bytes = signed.signing_bytes();
         digest_bytes.extend_from_slice(&signed.signature);
@@ -969,6 +974,63 @@ mod tests {
             ));
             must(std::fs::remove_dir_all(directory));
         }
+    }
+
+    #[test]
+    fn artifact_signature_scope_preserves_selection_clock_revocation_and_current() {
+        use pretty_assertions::assert_eq;
+
+        let owner_key = SigningKey::from_bytes(&[13; 32]);
+        let owner_trust = owner_trust(&owner_key);
+        let selector_key = SigningKey::from_bytes(&[47; 32]);
+        let manifest = manifest(id("producer"));
+        let current = current_view(&manifest, &owner_trust, &owner_key);
+        let mut changed_manifest = manifest.clone();
+        changed_manifest.content_digest = digest("changed real snapshot payload");
+        let changed_current = current_view(&changed_manifest, &owner_trust, &owner_key);
+        let verifier = must(ArtifactSelectionVerifierV1::new(
+            trust(&selector_key, id("selector")),
+            &owner_trust,
+        ));
+        let signed = signed_selection(&selector_key, id("selector"), &manifest, &current);
+        let mut revoked_trust = trust(&selector_key, id("selector"));
+        revoked_trust.selectors[0].revoked_at = Some(32);
+        let revoked = must(ArtifactSelectionVerifierV1::new(
+            revoked_trust,
+            &owner_trust,
+        ));
+        let mut later_epoch = trust(&selector_key, id("selector"));
+        later_epoch.minimum_authority_epoch = 5;
+        let later_epoch = must(ArtifactSelectionVerifierV1::new(later_epoch, &owner_trust));
+        let start = crate::signature_verification::strict_verifications();
+        crate::with_artifact_signature_verification_scope(|| {
+            must(verifier.verify(&signed, &current, /*now*/ 30));
+            must(verifier.verify(&signed, &current, /*now*/ 31));
+            assert_eq!(
+                crate::signature_verification::strict_verifications() - start,
+                1,
+            );
+            assert!(matches!(
+                verifier.verify(&signed, &current, /*now*/ 81),
+                Err(ArtifactSelectionError::SelectionContext),
+            ));
+            assert!(matches!(
+                revoked.verify(&signed, &current, /*now*/ 32),
+                Err(ArtifactSelectionError::SelectorRevoked),
+            ));
+            assert!(matches!(
+                later_epoch.verify(&signed, &current, /*now*/ 31),
+                Err(ArtifactSelectionError::SelectionContext),
+            ));
+            assert!(matches!(
+                verifier.verify(&signed, &changed_current, /*now*/ 31),
+                Err(ArtifactSelectionError::CurrentHeadMismatch),
+            ));
+            assert_eq!(
+                crate::signature_verification::strict_verifications() - start,
+                1,
+            );
+        });
     }
 }
 

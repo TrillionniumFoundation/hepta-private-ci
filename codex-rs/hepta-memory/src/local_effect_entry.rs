@@ -10,6 +10,11 @@ impl LocalLeaseOutbox {
         dispatch_event_id: &str,
         operation_digest: &Sha256Digest,
     ) -> Result<(), LocalLeaseOutboxError> {
+        if self.binding().is_none() {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "owner transaction requires a host-bound lease".to_string(),
+            ));
+        }
         self.verify_current_in_transaction(transaction).await?;
         let event = latest_occurrence_event(
             transaction,

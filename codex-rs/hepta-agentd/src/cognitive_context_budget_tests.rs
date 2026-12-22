@@ -51,9 +51,9 @@ impl CurrentCognitiveRegistry for CurrentView {
     }
 }
 
-struct RankerFixture {
+pub(super) struct RankerFixture {
     _directory: tempfile::TempDir,
-    ranker: Arc<PinnedCognitiveRanker>,
+    pub(super) ranker: Arc<PinnedCognitiveRanker>,
 }
 
 fn id(value: &str) -> StableId {
@@ -64,7 +64,11 @@ fn hash(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn fitted_ranker(owner: AgentId, items: &[CognitiveContextItem], scores: &[i64]) -> RankerFixture {
+pub(super) fn fitted_ranker(
+    owner: AgentId,
+    items: &[CognitiveContextItem],
+    scores: &[i64],
+) -> RankerFixture {
     assert_eq!(items.len(), scores.len());
     let directory = tempfile::tempdir().unwrap();
     let sensor = cognitive_sensor_id("lemon").unwrap();

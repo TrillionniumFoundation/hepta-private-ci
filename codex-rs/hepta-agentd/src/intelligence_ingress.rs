@@ -6,8 +6,10 @@
 //! those inputs from the already-durable RunStart record and the current owner
 //! generation.
 
+use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CanonicalPolicyProfileV1;
 use codex_hepta_intuition::ScoringCommitmentV2;
@@ -35,6 +37,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 
@@ -147,47 +152,5 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
 }
 
 #[cfg(test)]
-mod tests {
-    use std::sync::Arc;
-
-    use super::*;
-
-    #[test]
-    fn repository_supplies_separated_authoritative_provider_composition() {
-        let provider = AgentdIntelligenceInvocationV1::authoritative_provider(
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "request owner unavailable".to_string(),
-                ))
-            },
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "objective owner unavailable".to_string(),
-                ))
-            },
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "utility owner unavailable".to_string(),
-                ))
-            },
-            |_, _| Err(AgentdError::Invalid("neuron owner unavailable".to_string())),
-            |_, _| Err(AgentdError::Invalid("prompt owner unavailable".to_string())),
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "intuition owner unavailable".to_string(),
-                ))
-            },
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "context owner unavailable".to_string(),
-                ))
-            },
-            |_, _| {
-                Err(AgentdError::Invalid(
-                    "evaluation owner unavailable".to_string(),
-                ))
-            },
-        );
-        let _: Arc<dyn AgentdIntelligenceInvocationProviderV1> = provider;
-    }
-}
+#[path = "intelligence_ingress_tests.rs"]
+mod tests;

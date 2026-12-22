@@ -28,4 +28,14 @@ pub trait AgentdCircuitTaskInvocationProviderV1: Send + Sync {
         record: &RunStartRecordV1,
         receipt: &CircuitTaskReceiptV1,
     ) -> Result<(), AgentdError>;
+
+    /// Learning is opt-in through the original registered source owner.
+    fn observe_learning(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+        _trace: &codex_hepta_automation::CircuitCommittedTraceV2,
+    ) -> crate::CircuitTaskLearningReadinessV1 {
+        crate::CircuitTaskLearningReadinessV1::NonLearning
+    }
 }

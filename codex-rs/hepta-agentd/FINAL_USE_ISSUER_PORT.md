@@ -1,5 +1,9 @@
 # Agentd final-use issuer transport
 
+> Source integration note: this document retains the original recovered Rust interface
+> description and the later current-source adaptations. Test descriptions identify
+> coverage in source; current execution results belong to exact-revision gate receipts.
+
 `AgentdUnixFinalUseGrantProvider` implements the existing
 `AgentdFinalUseGrantProvider` seam for the original production writer. It
 transports an original `FinalUseBinding` to an independent issuer and returns

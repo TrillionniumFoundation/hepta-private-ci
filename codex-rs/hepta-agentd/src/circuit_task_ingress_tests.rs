@@ -39,6 +39,10 @@ const ISSUER: &str = "circuit-objective-test-issuer";
 
 #[path = "circuit_task_drain_ingress_tests.rs"]
 mod drain_tests;
+#[path = "circuit_learning_source_tests.rs"]
+mod learning_source_tests;
+#[path = "circuit_q24_successor_runtime_tests.rs"]
+mod successor_tests;
 
 #[path = "circuit_task_runtime_tests.rs"]
 mod runtime_tests;
@@ -535,3 +539,6 @@ async fn ordinary_ingress_rejects_invalid_trust_generation_and_deadline_before_c
     }
     Ok(())
 }
+
+#[path = "circuit_q24_task_ingress_tests.rs"]
+mod q24_tests;

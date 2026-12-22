@@ -262,112 +262,129 @@ impl LocalLeaseOutbox {
                 "retirement ACK belongs to another writer".into(),
             ));
         }
-        // This is the original guarded writable pool. Managed checkout first
-        // durably invalidates Current; the lock-only barrier is never upgraded.
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with(/*statement*/ "BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let existing = self
-            .retained_application_retirement_ack_transaction(
+        let attempt = self.store.commit_gate.transition_attempt();
+        // The original guarded writable checkout durably invalidates Current.
+        // A completed lock-only observation is never upgraded to a writer.
+        let mut acquisition = Box::pin(self.store.begin_write_transaction());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition.as_mut().await?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let append = async {
+            let existing = self
+                .retained_application_retirement_ack_transaction(
+                    &mut transaction,
+                    &record.operation_id,
+                    &record.topic,
+                )
+                .await?;
+            if let Some(existing) = existing {
+                if existing != *record {
+                    return Err(corrupt("retirement replay changed its source binding"));
+                }
+                return Ok(false);
+            }
+            let outbox = find_outbox(
                 &mut transaction,
+                &self.lease_id,
                 &record.operation_id,
-                &record.topic,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("retirement original outbox disappeared"))?;
+            let terminal = find_transition(
+                &mut transaction,
+                &self.lease_id,
+                &record.operation_id,
+                "reconcile_committed",
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("retirement original terminal disappeared"))?;
+            let stored = find_operation(&mut transaction, &record.operation_id)
+                .await?
+                .ok_or_else(|| corrupt("retirement original operation disappeared"))?;
+            // The earlier retained lookup verified this selected row with its
+            // admission/outbox in this same immediate transaction.
+            let (destination, terminal_receipt_sha256) = checked_terminal_destination(
+                &outbox.topic,
+                &outbox.payload_json,
+                &terminal.payload_json,
+                &stored,
+                &self.lease_id,
+            )?;
+            if record.schema_version != 1
+                || record.destination_id != destination
+                || record.payload_sha256 != outbox.payload_sha256
+                || record.terminal_receipt_sha256 != terminal_receipt_sha256
+            {
+                return Err(corrupt(
+                    "validated target ACK changed before its source COMMIT",
+                ));
+            }
+            let payload = serde_json::to_string(record)
+                .map_err(|error| LocalLeaseOutboxError::Invalid(error.to_string()))?;
+            let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
+            let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
+            let previous = event_head(&mut transaction, &self.lease_id).await?;
+            let event_id = journal_row_id("event", &self.lease_id, sequence);
+            let digest = event_digest(
+                &self.lease_id,
+                sequence,
+                &event_id,
+                &record.operation_id,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                RETIREMENT_ACK_KIND,
+                &payload_sha256,
+                &previous,
+            );
+            insert_event(
+                &mut transaction,
+                EventInsert {
+                    lease_id: &self.lease_id,
+                    sequence,
+                    event_id: &event_id,
+                    occurrence_key: &record.operation_id,
+                    owner: &self.owner_agent_id,
+                    generation: self.generation,
+                    fencing_token: &self.fencing_token,
+                    kind: RETIREMENT_ACK_KIND,
+                    payload_json: &payload,
+                    payload_sha256: &payload_sha256,
+                    previous_sha256: &previous,
+                    event_sha256: &digest,
+                },
             )
             .await?;
-        if let Some(existing) = existing {
-            if existing != *record {
-                return Err(corrupt("retirement replay changed its source binding"));
+            live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
+            self.verify_current_in_transaction(&mut transaction).await?;
+            live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
+            Ok::<_, LocalLeaseOutboxError>(true)
+        }
+        .await;
+        match append {
+            Ok(true) => {
+                let mut pending = Box::pin(transaction.commit());
+                let commit_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                commit_attempt.acknowledge();
+                Ok(())
             }
-            transaction
-                .rollback()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(());
+            result => {
+                let mut pending = Box::pin(transaction.rollback());
+                let rollback_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                rollback_attempt.acknowledge();
+                result.map(|_| ())
+            }
         }
-        let outbox = find_outbox(
-            &mut transaction,
-            &self.lease_id,
-            &record.operation_id,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("retirement original outbox disappeared"))?;
-        let terminal = find_transition(
-            &mut transaction,
-            &self.lease_id,
-            &record.operation_id,
-            "reconcile_committed",
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("retirement original terminal disappeared"))?;
-        let stored = find_operation(&mut transaction, &record.operation_id)
-            .await?
-            .ok_or_else(|| corrupt("retirement original operation disappeared"))?;
-        // The earlier retained lookup verified this selected row with its
-        // admission/outbox in this same immediate transaction.
-        let (destination, terminal_receipt_sha256) = checked_terminal_destination(
-            &outbox.topic,
-            &outbox.payload_json,
-            &terminal.payload_json,
-            &stored,
-            &self.lease_id,
-        )?;
-        if record.schema_version != 1
-            || record.destination_id != destination
-            || record.payload_sha256 != outbox.payload_sha256
-            || record.terminal_receipt_sha256 != terminal_receipt_sha256
-        {
-            return Err(corrupt(
-                "validated target ACK changed before its source COMMIT",
-            ));
-        }
-        let payload = serde_json::to_string(record)
-            .map_err(|error| LocalLeaseOutboxError::Invalid(error.to_string()))?;
-        let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
-        let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
-        let previous = event_head(&mut transaction, &self.lease_id).await?;
-        let event_id = journal_row_id("event", &self.lease_id, sequence);
-        let digest = event_digest(
-            &self.lease_id,
-            sequence,
-            &event_id,
-            &record.operation_id,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            RETIREMENT_ACK_KIND,
-            &payload_sha256,
-            &previous,
-        );
-        insert_event(
-            &mut transaction,
-            EventInsert {
-                lease_id: &self.lease_id,
-                sequence,
-                event_id: &event_id,
-                occurrence_key: &record.operation_id,
-                owner: &self.owner_agent_id,
-                generation: self.generation,
-                fencing_token: &self.fencing_token,
-                kind: RETIREMENT_ACK_KIND,
-                payload_json: &payload,
-                payload_sha256: &payload_sha256,
-                previous_sha256: &previous,
-                event_sha256: &digest,
-            },
-        )
-        .await?;
-        live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
-        self.verify_current_in_transaction(&mut transaction).await?;
-        live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(())
     }
 }

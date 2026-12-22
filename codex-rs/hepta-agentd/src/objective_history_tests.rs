@@ -258,3 +258,70 @@ fn abstention_and_conflict_remain_distinct_historical_publications() {
         }
     );
 }
+
+#[test]
+fn history_binds_optional_frozen_credit_and_keeps_live_generation_and_anchor_bounds() {
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditBatchV1;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditRow;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditSplit;
+
+    let root = tempfile::tempdir().expect("owner");
+    let owner = identity(root.path());
+    let (mut query, mut record) = retained(&owner, "run.history.credit");
+    query.request.body.frozen_credit_v1 = Some(FrozenCreditBatchV1 {
+        cutoff_sequence: 2,
+        global_training_count: 1,
+        rows: vec![FrozenCreditRow {
+            action_id: "action.history.1".to_string(),
+            source_receipt_digest: digest("document-token").to_string(),
+            feedback_receipt_digest: digest("label").to_string(),
+            action_sequence: 1,
+            feedback_sequence: 2,
+            split: FrozenCreditSplit::Training,
+            signed_drive_q24: [1 << 24, -(1 << 24)],
+            probability_q24: [1 << 22, 1 << 22],
+            observed_group: 1,
+        }],
+    });
+    let signed_body = serde_json::to_vec(&query.request.body).expect("typed signed body");
+    assert_eq!(
+        objective_body_payload(&query.request.body).expect("historical body"),
+        signed_body
+    );
+    assert!(objective_payload(&owner, &query.request.body, owner.spawn_generation).is_err());
+    record.authentication.signed_body_digest = Digest32::of_bytes(&signed_body);
+    let expected_digest = record.authentication.signed_body_digest;
+    let (_journal, state) = state_with(record);
+    let publication = state
+        .read_publication(&owner, digest("profile"), query.clone())
+        .expect("retained typed request");
+    assert_eq!(publication.signed_body_digest, expected_digest.to_string());
+
+    let mut changed = query.clone();
+    changed.request.body.frozen_credit_v1 = None;
+    assert_eq!(
+        state.read_publication(&owner, digest("profile"), changed),
+        Err(Unknown::NoMatchingPublication)
+    );
+    let mut changed = query.clone();
+    changed
+        .request
+        .body
+        .frozen_credit_v1
+        .as_mut()
+        .expect("retained credit")
+        .rows[0]
+        .feedback_receipt_digest = digest("other label").to_string();
+    assert_eq!(
+        state.read_publication(&owner, digest("profile"), changed),
+        Err(Unknown::NoMatchingPublication)
+    );
+    query.anchor = Some(ObjectiveJournalAnchor {
+        sequence: MAX_RUN_START_RECORDS as u64 + 1,
+        chain_digest: publication.chain_digest,
+    });
+    assert_eq!(
+        state.read_publication(&owner, digest("profile"), query),
+        Err(Unknown::InvalidQuery)
+    );
+}

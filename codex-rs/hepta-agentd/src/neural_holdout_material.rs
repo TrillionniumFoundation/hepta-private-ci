@@ -165,6 +165,7 @@ pub(super) fn training(
                 );
             }
             LedgerEvent::RetrievalAssignment(_)
+            | LedgerEvent::RetrievalPrepared(_)
             | LedgerEvent::Credit(_)
             | LedgerEvent::PromptDelivery(_)
             | LedgerEvent::Revocation(_)

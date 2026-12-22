@@ -131,8 +131,7 @@ async fn ask(
     send: &mpsc::Sender<Request>,
     draft: AutomationTaskDraft,
     fault: Fault,
-) -> Result<Result<StandaloneAutomationOperationReceipt, AutomationError>, oneshot::error::RecvError>
-{
+) -> Result<Result<StandaloneAutomationOperationReceipt, AutomationError>, oneshot::error::RecvError> {
     let (reply, result) = oneshot::channel();
     send.send(Request {
         draft,
@@ -256,9 +255,7 @@ async fn worker(root: &Path, stage: &str) {
             )
             .expect("intent");
             assert_eq!(
-                store
-                    .create_task_from_standalone_qualification_operation(&intent, &fresh)
-                    .await,
+                store.create_task_from_standalone_qualification_operation(&intent, &fresh).await,
                 Err(AutomationError::TimerFenced)
             );
             let next_name = format!("optional.timer.{}", initial.writer_epoch + 1);
@@ -317,9 +314,7 @@ async fn worker(root: &Path, stage: &str) {
             )
             .expect("intent");
             assert_eq!(
-                store
-                    .create_task_from_standalone_qualification_operation(&intent, &fresh)
-                    .await,
+                store.create_task_from_standalone_qualification_operation(&intent, &fresh).await,
                 Err(AutomationError::TimerFenced)
             );
             // Deliberately lose the process after durable cutover but before

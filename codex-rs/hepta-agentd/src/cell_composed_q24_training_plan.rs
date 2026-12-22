@@ -25,10 +25,6 @@ mod training;
 pub use owner::CellQ24TrainingObservationV2;
 pub use owner::CellQ24TrainingOwnerErrorV1;
 pub use owner::CellQ24TrainingOwnerV1;
-pub(crate) use owner::OriginalQ24TrainingWorkDataV1;
-pub(crate) use owner::OriginalQ24TrainingWorkObservedV1;
-#[cfg(test)]
-pub(crate) use owner::original_q24_work_contract;
 pub use training::CellQ24DatasetErrorV1;
 pub use training::CellQ24DatasetProjectionV1;
 pub use training::CellQ24DatasetTaskV1;
@@ -42,7 +38,29 @@ pub use training::CellQ24TrainingSampleV1;
 pub(crate) use training::OriginalQ24DatasetReadV1;
 pub(crate) use training::OriginalQ24OwnerReadV1;
 pub use training::cell_q24_dataset_run_snapshot_digest_v1;
-pub(crate) use training::project_original_q24_dataset_v1;
+
+#[cfg(target_os = "linux")]
+pub use training::CellQ24DatasetFreezePreparationV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24FrozenDatasetV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24LearningPreparationConfigV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24LearningPreparationErrorV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24PreparedLearningFactsV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24PreparedLearningV1;
+#[cfg(target_os = "linux")]
+pub use training::CellQ24PreparedTrainingMaterialV1;
+#[cfg(target_os = "linux")]
+pub use training::OriginalCellQ24DatasetFreezeErrorV1;
+#[cfg(target_os = "linux")]
+pub use training::OriginalCellQ24DatasetFreezeOwnerV1;
+#[cfg(target_os = "linux")]
+pub use training::OriginalCellQ24DatasetFreezeSigningConfigV1;
+#[cfg(target_os = "linux")]
+pub(crate) use training::OriginalPreparedReadV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum CellQ24TrainingPlanErrorV1 {

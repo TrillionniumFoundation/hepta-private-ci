@@ -29,6 +29,30 @@ impl AgentdLearningPlasticityProducerV1 {
         Self { handle }
     }
 
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_topology(submission, now, cancellation)
+            .await
+    }
+
     pub(crate) async fn submit_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,

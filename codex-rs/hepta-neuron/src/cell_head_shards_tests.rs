@@ -332,10 +332,8 @@ fn owned_workers_execute_after_full_head_drop() {
     assert!(full_weights.upgrade().is_none());
     drop(full_weights);
     let parts = std::thread::scope(|scope| {
-        let handles: Vec<_> = workers
-            .into_iter()
-            .map(|(shard, slice)| scope.spawn(move || shard.evaluate_feature_slice(&slice)))
-            .collect();
+        let handles =
+            workers.map(|(shard, slice)| scope.spawn(move || shard.evaluate_feature_slice(&slice)));
         handles
             .into_iter()
             .rev()

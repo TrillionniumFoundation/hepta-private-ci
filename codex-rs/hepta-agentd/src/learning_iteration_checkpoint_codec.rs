@@ -9,9 +9,7 @@ use super::LearningIterationCheckpointErrorV1 as Error;
 
 #[path = "learning_iteration_bundle_data.rs"]
 mod bundle_data;
-#[cfg(test)]
 pub(crate) use bundle_data::decode_original_bundle_data;
-#[cfg(test)]
 pub(crate) use bundle_data::encode_original_bundle_data;
 
 pub(super) const MAX_BYTES: usize = 8192;

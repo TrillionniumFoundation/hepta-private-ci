@@ -1,25 +1,29 @@
 //! Protect the original entered claim before any synchronous external entry.
 
 use super::*;
-use crate::cognitive_store::CheckpointAttempt;
+use crate::cognitive_store::TransactionAttempt;
 use sqlx::Sqlite;
 use sqlx::Transaction;
 
 /// Field order makes cancellation fence the owner before releasing SQLite.
 /// This contains no new effect permit, authority or durable state.
 pub(super) struct BoundEffectEntry {
-    attempt: CheckpointAttempt,
+    attempt: TransactionAttempt,
     transaction: Transaction<'static, Sqlite>,
 }
 impl BoundEffectEntry {
     /// Called only after a known synchronous entry or FinalUse non-entry result.
     /// No publisher remains pending; release SQLite before original writeback.
     pub(super) async fn release(self) -> Result<(), ProductionWriterError> {
-        self.attempt.acknowledge();
-        self.transaction
-            .rollback()
+        let transaction = self.transaction;
+        let mut pending = Box::pin(transaction.rollback());
+        let settlement = self.attempt;
+        pending
+            .as_mut()
             .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        Ok(())
     }
 }
 
@@ -37,13 +41,15 @@ impl ProductionDurableWriter {
         // Before the lock no Current proposal exists, so this pre-lock fence
         // cannot cause an older cut to be published after a concurrent commit.
         let attempt = self.store.commit_gate.transition_attempt();
-        let transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        drop(acquisition);
         let mut entry = BoundEffectEntry {
-            attempt,
+            attempt: acquisition_attempt,
             transaction,
         };
         operation_claims::require_entered_transaction(&mut entry.transaction, &self.store, entered)

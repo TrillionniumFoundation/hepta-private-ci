@@ -44,6 +44,9 @@ use crate::ProductionAuthorityVerifier;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_legacy_transition.rs"]
+mod legacy_transition;
+
 #[path = "cognitive_store_recovery_read_only.rs"]
 mod read_only;
 pub use read_only::RecoveredCognitiveReadOnly;
@@ -313,7 +316,9 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
                 commit_gate,
+                federation_peer_pools: std::sync::Arc::default(),
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                local_lease_clock: super::lease_clock::LocalLeaseClock::default(),
             })
         }
         .await;
@@ -415,7 +420,36 @@ pub(crate) async fn capture(
     connection: &mut SqliteConnection,
     owner: &AgentId,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-    let mut schema = REQUIRED_SCHEMA_OBJECTS.to_vec();
+    capture_registered(
+        connection,
+        owner,
+        REQUIRED_SCHEMA_OBJECTS,
+        REQUIRED_SCHEMA_ORACLE_SHA256,
+    )
+    .await
+}
+
+pub(super) async fn capture_legacy(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    prefix: super::legacy_lineage::LegacyPrefix,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    capture_registered(
+        connection,
+        owner,
+        &prefix.schema_objects(),
+        prefix.schema_digest(),
+    )
+    .await
+}
+
+async fn capture_registered(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    required_schema: &[(&str, &str)],
+    expected_schema_digest: &str,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    let mut schema = required_schema.to_vec();
     schema.sort_unstable_by_key(|(name, _)| *name);
     let mut schema_hasher = Sha256::new();
     frame_part(
@@ -453,7 +487,7 @@ pub(crate) async fn capture(
         frame_part(&mut schema_hasher, sql.as_bytes());
     }
     let schema_digest = Sha256Digest::from_sha256_output(schema_hasher.finalize());
-    if schema_digest.as_str() != REQUIRED_SCHEMA_ORACLE_SHA256 {
+    if schema_digest.as_str() != expected_schema_digest {
         return Err(CognitiveStoreError::Corrupt(
             "cognitive recovery schema mismatch".to_string(),
         ));

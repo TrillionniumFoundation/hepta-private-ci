@@ -17,6 +17,19 @@ use crate::production_notes::NotesTerminalReceipt;
 const PAGE_SIZE: i64 = 64;
 const MAX_READ_FLOOR_ROWS: usize = 1024;
 
+type NotesReadFloorRow = (
+    String,
+    i64,
+    String,
+    String,
+    String,
+    String,
+    String,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+);
+
 impl ProductionDurableWriter {
     /// Reject a document older than this original owner's known committed
     /// Notes results, or conflicting content at an already committed revision.
@@ -52,11 +65,15 @@ impl ProductionDurableWriter {
         Sha256Digest::parse(document.text_sha256.as_str())
             .map_err(ProductionWriterError::Invalid)?;
         self.verify_readonly_authority().await?;
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
         let checked = async {
             self.lease.verify_current_in_transaction(&mut transaction).await?;
             let mut cursor = (String::new(), 0_i64);
@@ -64,7 +81,7 @@ impl ProductionDurableWriter {
             let mut verified_leases = BTreeSet::new();
             let mut count = 0_usize;
             loop {
-                let rows: Vec<(String, i64, String, String, String, String, String, Option<String>, Option<String>, Option<String>)> = sqlx::query_as(
+                let rows: Vec<NotesReadFloorRow> = sqlx::query_as(
                     "SELECT e.lease_id, e.event_sequence, e.occurrence_key,
                             b.payload_json, b.payload_sha256, e.payload_json, e.payload_sha256,
                             o.destination_id, o.semantic_sha256, o.payload_sha256
@@ -170,10 +187,13 @@ impl ProductionDurableWriter {
             self.lease.verify_current_in_transaction(&mut transaction).await?;
             Ok(())
         }.await;
-        transaction
-            .rollback()
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        rollback_attempt.acknowledge();
         self.retirement_live_check()?;
         checked
     }

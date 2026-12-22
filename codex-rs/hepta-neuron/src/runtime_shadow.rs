@@ -29,6 +29,10 @@ use crate::runtime_types::*;
 #[path = "runtime_shadow_output.rs"]
 mod output;
 
+#[path = "runtime_shadow_tick.rs"]
+mod versioned;
+pub use versioned::NeuronShadowRuntimeV1;
+
 pub struct NeuronShadowRuntime<W: AnchorWitnessStore> {
     profile: NeuronShadowConfigV1,
     owner_incarnation: Arc<()>,
@@ -50,6 +54,15 @@ struct PreparedShadowTickV1 {
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    /// Calibrated owners cannot be relabelled as shadow owners.
+    pub fn tick_shadow(
+        &mut self,
+        _model: &mut impl NeuronModelPort,
+        _input: NeuronTickInputV1,
+    ) -> Result<NeuronShadowOutputV1, NeuronRuntimeError> {
+        Err(NeuronRuntimeError::InvalidConfig)
+    }
+
     /// Open a fresh uncalibrated runtime in a host-authorized private namespace.
     /// This returns a distinct type without calibrated publication methods.
     pub fn bootstrap_shadow(
@@ -80,6 +93,15 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
 }
 
 impl<W: AnchorWitnessStore> NeuronShadowRuntime<W> {
+    /// Uncalibrated owners cannot publish calibrated output.
+    pub fn tick(
+        &mut self,
+        _model: &mut impl NeuronModelPort,
+        _input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        Err(NeuronRuntimeError::InvalidCalibration)
+    }
+
     fn bootstrap(
         file: File,
         native: SparseConfig,

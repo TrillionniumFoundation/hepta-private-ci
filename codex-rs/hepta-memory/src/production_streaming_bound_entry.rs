@@ -1,7 +1,7 @@
 //! Retain the original streaming cut through its exact SQLite completion.
 
 use super::*;
-use crate::cognitive_store::CheckpointAttempt;
+use crate::cognitive_store::TransactionAttempt;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
@@ -18,7 +18,7 @@ enum CompletionCommand {
 /// Field order fences abandonment before the sole command sender is dropped.
 /// All SQLite work stays in the real owning task and existing barrier pool.
 pub(super) struct StreamingBoundEffectEntry {
-    attempt: CheckpointAttempt,
+    attempt: TransactionAttempt,
     commands: mpsc::UnboundedSender<CompletionCommand>,
     owner: JoinHandle<Result<(), ProductionWriterError>>,
 }

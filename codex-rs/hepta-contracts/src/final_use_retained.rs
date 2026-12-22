@@ -17,7 +17,19 @@ use crate::VerifiedUseAuthorityRefV1;
 use crate::VerifiedUseBoundaryV1;
 use crate::VerifiedUseTokenWitnessV1;
 
+#[path = "final_use_retained_signature_scope.rs"]
+mod signature_scope;
+
 impl FinalUseAuthority {
+    /// Reuse only identical positive signature computations during this
+    /// synchronous read. Every retained-use call still checks its complete
+    /// witness and the actual live journal, frontier, epoch and consumed nonce.
+    /// This scope grants no authority, does not affect new claims or effects,
+    /// and drops its bounded memo on return or unwind. Nested scopes are separate.
+    pub fn with_retained_use_signature_scope<T>(&self, read: impl FnOnce() -> T) -> T {
+        signature_scope::with_scope(self, read)
+    }
+
     /// Require the existing independent frontier and compare it with this
     /// exact live owner. Compatibility owners without that frontier fail.
     pub fn current_external_frontier(&self) -> Result<FinalUseFrontier, FinalUseError> {
@@ -97,7 +109,7 @@ impl<'a> RetainedUse<'a> {
         if !issuer_keys.iter().any(|key| {
             signed.grant.authority_epoch >= key.not_before_authority_epoch
                 && signed.grant.authority_epoch <= key.not_after_authority_epoch
-                && key.key.verify(&input, &signed.signature)
+                && signature_scope::verify(key, &input, &signed.signature)
         }) {
             return Err(FinalUseError::InvalidSignature);
         }

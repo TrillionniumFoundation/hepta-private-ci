@@ -65,6 +65,9 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
+#[path = "support/cognitive_kg_scope_tests.rs"]
+mod kg_scope_tests;
+
 mod support;
 
 #[path = "support/automation_listing_product.rs"]
@@ -751,6 +754,12 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
     let stale = control
         .cognitive_context(QUERY.to_string(), /*limit*/ 4)
         .await
+        .inspect_err(|_| {
+            fleet.record_failed_control_operation(
+                &agent.agent_id,
+                /*operation*/ "read the owner cut before the tombstone",
+            );
+        })
         .context("read the owner cut before the tombstone")?;
     ensure!(
         stale.items.iter().any(|item| item.content == MEMORY),
@@ -2393,9 +2402,8 @@ async fn read_kg_sqlite_evidence(
             && immutable_relation_count == immutable_relations,
         "immutable KG fact rows did not match their fact-set receipt"
     );
-    // This fresh, single-memory fixture uses G14 revision facts instead of
-    // copying kg_nodes and kg_edges. Require their storage witness and count
-    // active cited facts directly, keeping tombstones out of the projection.
+    // Require the revision-fact storage witness and independently count the
+    // full active generation cut. The exact trigger source was verified above.
     let (
         generation,
         receipt_fact_set_sha256,
@@ -2423,63 +2431,50 @@ async fn read_kg_sqlite_evidence(
         i64,
         i64,
     ) = sqlx::query_as(
-        // New generations store an immutable revision-fact cut, not legacy
-        // graph copies. Count its physical facts with the exact generation,
-        // memory, and source bindings before checking the receipt below.
-        "SELECT r.generation, r.fact_set_sha256, r.input_heads_sha256, r.output_sha256,
+        // Compact generations retain immutable revision facts instead of
+        // duplicating kg_nodes and kg_edges for every generation. Select
+        // each memory's last published revision at the current generation, and
+        // count the complete active projection independently of its receipt.
+        // The immutable-fact checks above still require the exact tool source.
+        "WITH selected_heads AS (
+             SELECT h.projection_scope, h.trigger_memory_id AS memory_id,
+                    h.trigger_memory_revision AS memory_revision
+             FROM kg_projection_generation_receipts AS h
+             JOIN kg_projection AS p ON p.projection_scope = h.projection_scope
+             WHERE h.generation = (
+                 SELECT MAX(x.generation) FROM kg_projection_generation_receipts AS x
+                 WHERE x.projection_scope = h.projection_scope
+                   AND x.trigger_memory_id = h.trigger_memory_id
+                   AND x.generation <= p.generation
+             )
+         )
+         SELECT r.generation, r.fact_set_sha256, r.input_heads_sha256, r.output_sha256,
                 s.generation_sha256, s.publication_sha256,
                 r.entity_count, r.relation_count, r.node_count, r.edge_count,
-                (SELECT COUNT(*) FROM kg_revision_entities AS n
-                 JOIN kg_projection_generation_receipts AS h
-                   ON h.projection_scope = r.projection_scope
-                  AND h.trigger_memory_id = n.memory_id
-                  AND h.trigger_memory_revision = n.memory_revision
-                  AND h.generation = (
-                      SELECT MAX(x.generation)
-                      FROM kg_projection_generation_receipts AS x
-                      WHERE x.projection_scope = r.projection_scope
-                        AND x.trigger_memory_id = n.memory_id
-                        AND x.generation <= r.generation
-                  )
+                (SELECT COUNT(*) FROM selected_heads AS h
                  JOIN memory_revisions AS m
-                   ON m.memory_id = h.trigger_memory_id
-                  AND m.revision = h.trigger_memory_revision
-                 WHERE m.verification = 'verified' AND m.lifecycle = 'active'
-                   AND n.memory_id = r.trigger_memory_id
-                   AND n.memory_revision = r.trigger_memory_revision
-                   AND n.source_id = ? AND n.source_revision = 1),
-                (SELECT COUNT(*) FROM kg_revision_relations AS e
-                 JOIN kg_projection_generation_receipts AS h
-                   ON h.projection_scope = r.projection_scope
-                  AND h.trigger_memory_id = e.memory_id
-                  AND h.trigger_memory_revision = e.memory_revision
-                  AND h.generation = (
-                      SELECT MAX(x.generation)
-                      FROM kg_projection_generation_receipts AS x
-                      WHERE x.projection_scope = r.projection_scope
-                        AND x.trigger_memory_id = e.memory_id
-                        AND x.generation <= r.generation
-                  )
+                   ON m.memory_id = h.memory_id AND m.revision = h.memory_revision
+                 JOIN kg_revision_entities AS n
+                   ON n.memory_id = h.memory_id AND n.memory_revision = h.memory_revision
+                 WHERE h.projection_scope = r.projection_scope
+                   AND m.verification = 'verified' AND m.lifecycle = 'active'),
+                (SELECT COUNT(*) FROM selected_heads AS h
                  JOIN memory_revisions AS m
-                   ON m.memory_id = h.trigger_memory_id
-                  AND m.revision = h.trigger_memory_revision
-                 WHERE m.verification = 'verified' AND m.lifecycle = 'active'
-                   AND e.memory_id = r.trigger_memory_id
-                   AND e.memory_revision = r.trigger_memory_revision
-                   AND e.source_id = ? AND e.source_revision = 1)
+                   ON m.memory_id = h.memory_id AND m.revision = h.memory_revision
+                 JOIN kg_revision_relations AS e
+                   ON e.memory_id = h.memory_id AND e.memory_revision = h.memory_revision
+                 WHERE h.projection_scope = r.projection_scope
+                   AND m.verification = 'verified' AND m.lifecycle = 'active')
          FROM kg_projection_generation_receipts AS r
          JOIN kg_projection_generation_semantics AS s
            ON s.projection_scope = r.projection_scope AND s.generation = r.generation
+         JOIN kg_projection_generation_storage AS t
+           ON t.projection_scope = r.projection_scope AND t.generation = r.generation
          JOIN kg_projection AS p
            ON p.projection_scope = r.projection_scope AND p.generation = r.generation
-         JOIN kg_projection_generation_storage AS storage
-           ON storage.projection_scope = r.projection_scope
-          AND storage.generation = r.generation
-         WHERE storage.storage_mode = 'revision_facts_v1'
-           AND r.trigger_memory_id = ? AND r.trigger_memory_revision = ?",
+         WHERE r.trigger_memory_id = ? AND r.trigger_memory_revision = ?
+           AND t.storage_mode = 'revision_facts_v1'",
     )
-    .bind(expected_source_id)
-    .bind(expected_source_id)
     .bind(memory_id)
     .bind(memory_revision)
     .fetch_one(&pool)

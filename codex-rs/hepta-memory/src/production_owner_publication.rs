@@ -6,6 +6,14 @@ use crate::cognitive_store::capture_recovery_anchor;
 use sqlx::Sqlite;
 use sqlx::Transaction;
 
+#[cfg(test)]
+tokio::task_local! {
+    // A test-only cut after the actual protected protocol ACK, while the actual
+    // SQLite barrier is still held and before its rollback has settled.
+    pub(super) static CURRENT_ACK_SETTLEMENT_PAUSE:
+        (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>);
+}
+
 impl ProductionDurableWriter {
     /// Acknowledge this original managed owner's exact current cut without
     /// sending an Objective or retiring native history. The same live authority,
@@ -29,17 +37,33 @@ impl ProductionDurableWriter {
             ));
         }
         self.verify_readonly_authority().await?;
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.acknowledge_bound_owner_transaction(&mut transaction)
-            .await?;
-        transaction
-            .rollback()
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let publication = self
+            .acknowledge_bound_owner_transaction(&mut transaction)
+            .await;
+        #[cfg(test)]
+        if publication.is_ok()
+            && let Ok((arrived, release)) = CURRENT_ACK_SETTLEMENT_PAUSE.try_with(Clone::clone)
+        {
+            arrived.notify_one();
+            release.notified().await;
+        }
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        rollback_attempt.acknowledge();
+        publication?;
         self.retirement_live_check()
     }
 
@@ -106,18 +130,30 @@ impl ProductionDurableWriter {
         &self,
     ) -> Result<crate::CognitiveCheckpointReceipt, ProductionWriterError> {
         self.require_protected_retirement_reader().await?;
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
         let observed = self
             .observe_bound_current_transaction(&mut transaction)
-            .await?;
-        transaction
-            .rollback()
+            .await;
+        #[cfg(test)]
+        if observed.is_ok() {
+            checkpoint_observation::pause_observation_settlement().await;
+        }
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        rollback_attempt.acknowledge();
+        let observed = observed?;
         self.require_protected_retirement_reader().await?;
         Ok(observed)
     }

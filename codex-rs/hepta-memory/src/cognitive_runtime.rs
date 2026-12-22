@@ -63,6 +63,9 @@ use crate::RetrievalRequest;
 
 #[path = "cognitive_runtime_identity.rs"]
 mod identity;
+#[path = "cognitive_runtime_owner_budget.rs"]
+mod owner_budget;
+pub use owner_budget::MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET;
 
 pub const MAX_PRODUCT_FEDERATION_TOTAL_BUDGET: Duration = Duration::from_secs(30);
 pub const MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS: usize = 128;
@@ -79,6 +82,7 @@ const PRODUCT_FEDERATION_PURPOSE: &[u8] = b"hepta.cognitive.federated-recall.pro
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MemoryFederationHostProfile {
     total_budget: Duration,
+    per_owner_budget: Duration,
     max_owner_candidates: usize,
     max_admitted_peers: usize,
     discovery_concurrency: usize,
@@ -137,6 +141,7 @@ impl MemoryFederationHostProfile {
         }
         Ok(Self {
             total_budget,
+            per_owner_budget: total_budget.min(MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET),
             max_owner_candidates,
             max_admitted_peers,
             discovery_concurrency,
@@ -188,6 +193,7 @@ impl Default for MemoryFederationHostProfile {
     fn default() -> Self {
         Self {
             total_budget: Duration::from_secs(2),
+            per_owner_budget: Duration::from_secs(2),
             max_owner_candidates: MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS,
             max_admitted_peers: MAX_FEDERATION_SOURCES_PER_AGENT,
             discovery_concurrency: 8,
@@ -449,6 +455,7 @@ impl CognitiveRuntime {
     ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
         match self {
             Self::AvailableFederatedV2 {
+                store,
                 consumer_agent_id,
                 owner_layouts,
                 omitted_owner_candidates,
@@ -456,10 +463,13 @@ impl CognitiveRuntime {
                 ..
             } => {
                 retrieve_federated_product(
-                    consumer_agent_id,
-                    owner_layouts.as_slice(),
-                    *omitted_owner_candidates,
-                    host_profile,
+                    FederatedProductContext {
+                        pools: &store.federation_peer_pools,
+                        consumer_agent_id,
+                        owner_layouts: owner_layouts.as_slice(),
+                        omitted_owner_candidates: *omitted_owner_candidates,
+                        host_profile,
+                    },
                     access,
                     request,
                     budget,
@@ -507,12 +517,14 @@ impl CognitiveRuntime {
     ) -> Result<Vec<FederatedRevalidationStatus>, CognitiveStoreError> {
         match self {
             Self::AvailableFederatedV2 {
+                store,
                 consumer_agent_id,
                 owner_layouts,
                 host_profile,
                 ..
             } => {
                 revalidate_federated_product_batch(
+                    &store.federation_peer_pools,
                     consumer_agent_id,
                     owner_layouts.as_slice(),
                     host_profile,
@@ -547,12 +559,14 @@ impl CognitiveRuntime {
                     .await
             }
             Self::AvailableFederatedV2 {
+                store,
                 consumer_agent_id,
                 owner_layouts,
                 host_profile,
                 ..
             } => {
                 revalidate_federated_product(
+                    &store.federation_peer_pools,
                     consumer_agent_id,
                     owner_layouts.as_slice(),
                     host_profile,
@@ -629,15 +643,27 @@ impl CognitiveRuntime {
     }
 }
 
-async fn retrieve_federated_product(
-    consumer_agent_id: &AgentId,
-    owner_layouts: &[HeptaAgentLayout],
+struct FederatedProductContext<'a> {
+    pools: &'a crate::cognitive_federation_pool::FederationPeerPools,
+    consumer_agent_id: &'a AgentId,
+    owner_layouts: &'a [HeptaAgentLayout],
     omitted_owner_candidates: u32,
-    host_profile: &MemoryFederationHostProfile,
+    host_profile: &'a MemoryFederationHostProfile,
+}
+
+async fn retrieve_federated_product(
+    context: FederatedProductContext<'_>,
     access: &FederationConsumerAccess,
     request: &RetrievalRequest,
     budget: Duration,
 ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
+    let FederatedProductContext {
+        pools,
+        consumer_agent_id,
+        owner_layouts,
+        omitted_owner_candidates,
+        host_profile,
+    } = context;
     if access.agent_id() != consumer_agent_id {
         return Err(CognitiveStoreError::AccessDenied(
             "memory federation caller does not match the product consumer".to_string(),
@@ -655,12 +681,23 @@ async fn retrieve_federated_product(
         let discovery_deadline = tokio::time::Instant::from_std(started_at + budget / 2);
         let discovery = stream::iter(owner_layouts.iter().cloned())
             .map(|owner_layout| async move {
-                let outcome = FederatedMemoryReader::discover(
-                    &owner_layout,
-                    consumer_agent_id,
-                    request.now_unix_seconds(),
-                )
-                .await;
+                let outcome = host_profile
+                    .bound_owner_operation(
+                        discovery_deadline,
+                        FederatedMemoryReader::discover_with_pools(
+                            pools,
+                            &owner_layout,
+                            consumer_agent_id,
+                            request.now_unix_seconds(),
+                        ),
+                    )
+                    .await
+                    .map_err(|_| {
+                        CognitiveStoreError::Unavailable(
+                            "memory federation owner discovery timed out".to_string(),
+                        )
+                    })
+                    .and_then(|result| result);
                 (owner_layout, outcome)
             })
             .buffer_unordered(host_profile.discovery_concurrency());
@@ -742,6 +779,7 @@ async fn retrieve_federated_product(
                 captured: Arc::clone(&captured),
             };
             let authority = ProductReaderAuthority {
+                pools,
                 owner_layout: &owner_layout,
                 consumer_agent_id,
                 expected_capability: reader.capability(),
@@ -864,11 +902,12 @@ where
 {
     futures::pin_mut!(discovery);
     let mut outcomes = Vec::with_capacity(expected_outcomes);
-    loop {
+    while tokio::time::Instant::now() < deadline {
         match tokio::time::timeout_at(deadline, discovery.next()).await {
-            Ok(Some(outcome)) => outcomes.push(outcome),
-            Ok(None) => break,
-            Err(_) => break,
+            Ok(Some(outcome)) if tokio::time::Instant::now() < deadline => {
+                outcomes.push(outcome);
+            }
+            Ok(Some(_)) | Ok(None) | Err(_) => break,
         }
     }
     let timed_out = expected_outcomes.saturating_sub(outcomes.len());
@@ -969,6 +1008,7 @@ fn record_product_failure(failures: &mut FederatedFailureCoverageV2, error: &Fed
 }
 
 async fn revalidate_federated_product(
+    pools: &crate::cognitive_federation_pool::FederationPeerPools,
     consumer_agent_id: &AgentId,
     owner_layouts: &[HeptaAgentLayout],
     host_profile: &MemoryFederationHostProfile,
@@ -977,6 +1017,7 @@ async fn revalidate_federated_product(
     now_unix_seconds: i64,
 ) -> Result<FederatedRevalidationStatus, CognitiveStoreError> {
     revalidate_federated_product_batch(
+        pools,
         consumer_agent_id,
         owner_layouts,
         host_profile,
@@ -994,6 +1035,7 @@ async fn revalidate_federated_product(
 }
 
 async fn revalidate_federated_product_batch(
+    pools: &crate::cognitive_federation_pool::FederationPeerPools,
     consumer_agent_id: &AgentId,
     owner_layouts: &[HeptaAgentLayout],
     host_profile: &MemoryFederationHostProfile,
@@ -1057,7 +1099,8 @@ async fn revalidate_federated_product_batch(
                     .map(|(_, binding)| binding)
                     .collect::<Vec<_>>();
                 let operation = async {
-                    let readers = FederatedMemoryReader::discover(
+                    let readers = FederatedMemoryReader::discover_with_pools(
+                        pools,
                         &owner_layout,
                         &consumer_agent_id,
                         now_unix_seconds,
@@ -1078,7 +1121,10 @@ async fn revalidate_federated_product_batch(
                         .revalidate_many(&access, &group_bindings, now_unix_seconds)
                         .await
                 };
-                let statuses = match tokio::time::timeout_at(deadline, operation).await {
+                let statuses = match host_profile
+                    .bound_owner_operation(deadline, operation)
+                    .await
+                {
                     Err(_) => vec![
                         FederatedRevalidationStatus::Stale(
                             FederationRevalidationDrift::TimedOut,
@@ -1112,14 +1158,25 @@ async fn revalidate_federated_product_batch(
             statuses[index] = Some(status);
         }
     }
-    Ok(statuses
+    let statuses = statuses
         .into_iter()
         .map(|status| {
             status.unwrap_or(FederatedRevalidationStatus::Stale(
                 FederationRevalidationDrift::CapabilityMissing,
             ))
         })
-        .collect())
+        .collect();
+    // Do not publish an otherwise ready group result after the common
+    // final-use deadline. Preserve one typed timeout for each input binding.
+    if tokio::time::Instant::now() >= deadline {
+        return Ok(vec![
+            FederatedRevalidationStatus::Stale(
+                FederationRevalidationDrift::TimedOut
+            );
+            bindings.len()
+        ]);
+    }
+    Ok(statuses)
 }
 
 struct ProductReaderTransport<'a> {
@@ -1180,6 +1237,7 @@ impl FederationTransportV2 for ProductReaderTransport<'_> {
 }
 
 struct ProductReaderAuthority<'a> {
+    pools: &'a crate::cognitive_federation_pool::FederationPeerPools,
     owner_layout: &'a HeptaAgentLayout,
     consumer_agent_id: &'a AgentId,
     expected_capability: &'a FederationCapability,
@@ -1198,7 +1256,8 @@ impl FederationAuthorityV2 for ProductReaderAuthority<'_> {
                 elapsed_logical_ms(self.logical_start_ms, self.started_at);
             let discovery_unix_seconds = i64::try_from(observation_started_unix_ms / 1_000)
                 .map_err(|_| FederationV2Error::AuthorityRevalidationFailed)?;
-            let readers = FederatedMemoryReader::discover(
+            let readers = FederatedMemoryReader::discover_with_pools(
+                self.pools,
                 self.owner_layout,
                 self.consumer_agent_id,
                 discovery_unix_seconds,

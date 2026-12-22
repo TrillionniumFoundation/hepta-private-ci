@@ -96,6 +96,8 @@ async fn update_withdraws_dependent_memory_and_preserves_unrelated_source() -> T
             .is_err()
     );
     assert_eq!(fixture.writer.recovery_anchor().await?, before);
+    drop(capability);
+    fixture.close().await?;
     Ok(())
 }
 
@@ -204,6 +206,8 @@ async fn source_and_writer_revocation_roll_back_all_native_changes() -> TestResu
             .is_err()
     );
     assert_eq!(fixture.writer.recovery_anchor().await?, before);
+    drop(capability);
+    fixture.close().await?;
     Ok(())
 }
 
@@ -277,6 +281,8 @@ async fn historical_or_incoherent_source_states_cannot_overwrite_native_heads() 
             .is_err()
     );
     assert_eq!(fixture.writer.recovery_anchor().await?, after_owner);
+    drop(capability);
+    fixture.close().await?;
     Ok(())
 }
 
@@ -303,6 +309,7 @@ async fn actual_python_unicode_export_preserves_exact_observed_fact_bytes() -> T
         receipt.snapshot_sha256,
         "fb4e834f9e8d6cec04fcbbfa7c20b11f7f42aac1e9385754d336e2825581032e"
     );
+    fixture.close().await?;
     Ok(())
 }
 
@@ -378,6 +385,8 @@ async fn changed_source_admission_cannot_reuse_an_old_canonical_binding() -> Tes
             .is_err()
     );
     assert_eq!(fixture.writer.recovery_anchor().await?, before);
+    drop(capability);
+    fixture.close().await?;
     Ok(())
 }
 
@@ -446,5 +455,7 @@ async fn custody_preserves_provisional_state_and_cannot_upgrade_it_on_replay() -
             .is_err()
     );
     assert_eq!(fixture.writer.recovery_anchor().await?, before);
+    drop(capability);
+    fixture.close().await?;
     Ok(())
 }

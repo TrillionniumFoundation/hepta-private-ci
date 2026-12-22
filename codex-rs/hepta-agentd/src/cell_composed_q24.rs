@@ -59,15 +59,39 @@ pub use training_plan::CellQ24TrainingOwnerErrorV1;
 pub use training_plan::CellQ24TrainingOwnerV1;
 pub use training_plan::CellQ24TrainingPlanErrorV1;
 pub use training_plan::CellQ24TrainingSampleV1;
-pub(crate) use training_plan::OriginalQ24DatasetReadV1;
-pub(crate) use training_plan::OriginalQ24OwnerReadV1;
-pub(crate) use training_plan::OriginalQ24TrainingWorkDataV1;
-pub(crate) use training_plan::OriginalQ24TrainingWorkObservedV1;
 pub use training_plan::cell_q24_dataset_run_snapshot_digest_v1;
 pub use training_plan::cell_q24_single_head_update_rule_v1;
-#[cfg(test)]
-pub(crate) use training_plan::original_q24_work_contract;
-pub(crate) use training_plan::project_original_q24_dataset_v1;
+
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24DatasetFreezePreparationV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24FrozenDatasetV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24LearningPreparationConfigV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24LearningPreparationErrorV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24PreparedLearningFactsV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24PreparedLearningV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::CellQ24PreparedTrainingMaterialV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::OriginalCellQ24DatasetFreezeErrorV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::OriginalCellQ24DatasetFreezeOwnerV1;
+#[cfg(target_os = "linux")]
+pub use training_plan::OriginalCellQ24DatasetFreezeSigningConfigV1;
+#[cfg(target_os = "linux")]
+pub(crate) use training_plan::OriginalPreparedReadV1;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_candidate_material.rs"]
+mod candidate_material;
+#[cfg(target_os = "linux")]
+pub use candidate_material::OriginalCellQ24CandidateMaterialErrorV1;
+#[cfg(target_os = "linux")]
+pub use candidate_material::OriginalCellQ24CandidateMaterialV1;
 
 pub struct CellQ24ModelFilesV1 {
     pub base: File,
@@ -107,11 +131,8 @@ pub struct CellQ24GenerationWorkerV1 {
 mod benchmark;
 #[path = "cell_composed_q24_candidate_data.rs"]
 mod candidate_data;
-#[cfg(target_os = "linux")]
+#[cfg(all(test, target_os = "linux"))]
 pub(crate) use benchmark::OriginalQ24BenchmarkMeterV1;
-#[cfg(target_os = "linux")]
-pub(crate) use benchmark::original_q24_benchmark_meter_contract;
-pub(crate) use candidate_data::require_original_head_data;
 
 impl LoadedCellQ24ModelV1 {
     /// Consume already opened files. No path is reopened and no executable is

@@ -36,6 +36,14 @@ use crate::cognitive_store::unavailable;
 
 pub const MAX_MEMORY_CELL_OWNER_HEADS: usize = 512;
 
+/// Request, readout, and selected bundle identity supplied to the owner check.
+pub struct MemoryCellReadoutValidationV1<'a> {
+    pub request: &'a MemoryRequestV1,
+    pub readout: &'a MemoryReadoutV1,
+    pub generation: ContractGenerationV1,
+    pub bundle_digest: ContractDigestV1,
+}
+
 /// Canonical Lane C scope address. Deriving an address conveys no source access;
 /// callers still need the real owner or a current federation capability.
 pub fn memory_cell_scope_id(
@@ -348,12 +356,15 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         scope: &CognitiveScope,
         acquired: &MemoryCellOwnerSnapshotV1,
-        request: &MemoryRequestV1,
-        readout: &MemoryReadoutV1,
-        generation: ContractGenerationV1,
-        bundle_digest: ContractDigestV1,
+        validation: MemoryCellReadoutValidationV1<'_>,
         now_unix_seconds: i64,
     ) -> Result<(), CognitiveStoreError> {
+        let MemoryCellReadoutValidationV1 {
+            request,
+            readout,
+            generation,
+            bundle_digest,
+        } = validation;
         request.validate().map_err(invalid)?;
         readout.validate().map_err(invalid)?;
         let current = self

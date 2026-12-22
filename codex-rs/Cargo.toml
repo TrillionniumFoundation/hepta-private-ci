@@ -47,6 +47,7 @@ members = [
     "hooks",
     "hepta-agent-loop",
     "hepta-agent-protocol",
+    "hepta-agent-components",
     "hepta-agentd",
     "hepta-automation",
     "hepta-compiled-use",
@@ -197,6 +198,7 @@ members = [
     "codex-experimental-api-macros",
     "plugin",
     "model-provider",
+    "third_party/i18n-config-0.4.8",
 ]
 resolver = "2"
 
@@ -245,6 +247,7 @@ codex-code-mode-runtime = { path = "code-mode-runtime" }
 codex-home = { path = "codex-home" }
 codex-http-client = { path = "http-client" }
 codex-hepta-agent-protocol = { path = "hepta-agent-protocol" }
+codex-hepta-agent-components = { path = "hepta-agent-components" }
 codex-hepta-agentd = { path = "hepta-agentd" }
 codex-hepta-automation = { path = "hepta-automation" }
 codex-hepta-operations = { path = "hepta-operations" }
@@ -661,11 +664,56 @@ opt-level = 3
 debug-assertions = true
 overflow-checks = true
 
+# Original content-digest callers resolve the separately locked sha2 0.10.9.
+# Keep that unchanged implementation optimized with the same dev checks.
+[profile.dev.package."sha2@0.10.9"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+# Original authority sessions verify signed inputs under fixed deadlines.
+# Optimize the unchanged library implementations while keeping dev checks.
+[profile.dev.package."curve25519-dalek@5.1.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."ed25519-dalek@3.0.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+# Original bounded authority requests decode their full physical JSON records.
+# Keep those reads and checks unchanged while optimizing the JSON implementation.
+[profile.dev.package."serde_json@1.0.157"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
 debug = "none"
 strip = "symbols"
+
+# Keep full signature verification practical in test fixtures without changing
+# test assertions, overflow checks, CPU features, or any production profile.
+[profile.test.package.curve25519-dalek]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+[profile.test.package.ed25519-dalek]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+# Keep full image decoding and resampling practical in tests while preserving
+# debug assertions, overflow checks, CPU features, and production profiles.
+[profile.test.package.image]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
 
 [profile.release]
 lto = "thin"

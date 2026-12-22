@@ -594,7 +594,19 @@ async fn original_final_use_rejection_preserves_notes_no_entry_settlement() -> T
         let reason: String = sqlx::query_scalar(
             "SELECT payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_rejected'",
         ).bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
-        assert!(reason.starts_with(&format!("final-use {stage} rejected:")));
+        let rejection: serde_json::Value = serde_json::from_str(&reason)?;
+        assert_eq!(rejection["namespace"], "notes_source_pre_entry_rejection");
+        assert!(
+            rejection["reason"]
+                .as_str()
+                .ok_or("source rejection reason")?
+                .starts_with(&format!("final-use {stage} rejected:"))
+        );
+        assert_eq!(rejection["operation_id"], operation);
+        assert_eq!(
+            writer.retained_notes_terminal_receipt(&operation).await?,
+            None
+        );
         assert_eq!(
             (
                 target.observations.load(Ordering::SeqCst),

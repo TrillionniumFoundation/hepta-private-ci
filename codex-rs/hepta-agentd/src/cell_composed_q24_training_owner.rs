@@ -47,6 +47,9 @@ pub enum CellQ24TrainingOwnerErrorV1 {
     Witness(#[from] WitnessStoreError),
     #[error("Q24 training: {0}")]
     Training(#[from] CellQ24TrainingErrorV1),
+    #[cfg(target_os = "linux")]
+    #[error("original live training source: {0}")]
+    Source(#[from] crate::OriginalCellQ24TrainingSourceErrorV1),
 }
 
 type Error = CellQ24TrainingOwnerErrorV1;
@@ -61,10 +64,10 @@ pub use observation::CellQ24TrainingObservationV2;
 mod result_data;
 #[path = "cell_composed_q24_training_work.rs"]
 mod work;
-pub(crate) use work::OriginalQ24TrainingWorkDataV1;
-pub(crate) use work::OriginalQ24TrainingWorkObservedV1;
-#[cfg(test)]
-pub(crate) use work::original_q24_work_contract;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_training_source_owner.rs"]
+mod source;
 
 #[cfg(test)]
 #[path = "cell_composed_q24_training_owner_test_support.rs"]
@@ -80,6 +83,8 @@ pub struct CellQ24TrainingOwnerV1<W: AnchorWitnessStore> {
     batch: CellQ24TrainingBatchV1,
     rule: CellQ24SgdRuleV1,
     key: ProductEvaluationExecutionKeyV1,
+    #[cfg(target_os = "linux")]
+    source: Option<std::sync::Arc<crate::OriginalCellQ24TrainingSourceV1>>,
     fenced: bool,
 }
 
@@ -176,6 +181,20 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         source: &impl OriginalQ24DatasetReadV1,
     ) -> Result<CellQ24TrainingOutcomeV1, Error> {
         self.require_current_with_source(source)?;
+        #[cfg(target_os = "linux")]
+        if self.source.is_some() {
+            self.require_live_source_if_captured()?;
+            // The original source/evidence reads can block. Revalidate the
+            // locked native journal before using any cached operation state.
+            self.require_current_with_source(source)?;
+            match self.journal.readback(&self.key) {
+                Ok(state) => return self.decode_state(state),
+                Err(ProductEvaluationExecutionStoreErrorV1::Missing) => {
+                    self.require_captured_work_deadline()?;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
         let before = anchor(self.journal.anchor());
         match self.journal.claim(&self.key)? {
             ProductEvaluationExecutionClaimV1::Existing(state) => return self.decode_state(state),
@@ -191,7 +210,11 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         // Validate exactly the bytes that will be persisted, using the same
         // reconstruction as cold readback, before committing a terminal result.
         self.decode(&payload)?;
+        #[cfg(target_os = "linux")]
+        self.require_live_source_if_captured()?;
         self.require_current_with_source(source)?;
+        #[cfg(target_os = "linux")]
+        self.require_captured_work_deadline()?;
         let before = anchor(self.journal.anchor());
         self.journal.complete(&self.key, &payload)?;
         self.anchor_append(before)?;
@@ -227,6 +250,12 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
     }
 
     fn require_current(&mut self) -> Result<(), Error> {
+        #[cfg(target_os = "linux")]
+        if self.source.as_ref().is_some_and(|source| {
+            crate::OriginalCellQ24TrainingSourceV1::source_operation_fenced(source)
+        }) {
+            self.fenced = true;
+        }
         if self.fenced {
             return Err(Error::CommitUncertain);
         }

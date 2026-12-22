@@ -167,9 +167,7 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
             )
             .unwrap();
             assert_eq!(
-                store
-                    .create_task_from_standalone_qualification_operation(&intent, &new_effect)
-                    .await,
+                store.create_task_from_standalone_qualification_operation(&intent, &new_effect).await,
                 Err(AutomationError::TimerFenced)
             );
             store = next;

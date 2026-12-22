@@ -25,6 +25,27 @@ use serde::Serialize;
 
 #[path = "learning_iteration_checkpoint_codec.rs"]
 mod codec;
+pub(crate) use codec::decode_original_bundle_data;
+pub(crate) use codec::encode_original_bundle_data;
+
+#[path = "learning_iteration_checkpoint_ports.rs"]
+mod ports;
+#[cfg(target_os = "linux")]
+pub(crate) use ports::OriginalRootQ24CheckpointV1;
+
+#[cfg(target_os = "linux")]
+#[path = "authority_host_learning_profile.rs"]
+mod profile;
+#[cfg(target_os = "linux")]
+pub use profile::HOST_AUTHORITY_LEARNING_BOOTSTRAP_V1;
+#[cfg(target_os = "linux")]
+pub use profile::HOST_AUTHORITY_LEARNING_BOOTSTRAP_V2;
+#[cfg(target_os = "linux")]
+pub use profile::HostAuthorityLearningBootstrapV1;
+#[cfg(target_os = "linux")]
+pub use profile::HostAuthorityLearningProfileV1;
+#[cfg(target_os = "linux")]
+pub use profile::HostAuthorityLearningScopeV2;
 
 #[cfg(target_os = "linux")]
 #[path = "learning_iteration_checkpoint_transport.rs"]
@@ -104,7 +125,8 @@ enum Store {
 }
 
 /// Consumes the original concrete Root CAS capability, pinned to one exact
-/// request and owner set. This capability never issues learning attestations.
+/// request and owner set. Compose it with the original stage owners through
+/// `with_stage_owners`; this capability never issues learning attestations.
 pub struct LearningIterationCheckpointOwnerV1 {
     owner_id: String,
     store: Store,
@@ -417,8 +439,16 @@ mod bundle_data_tests;
 mod tests;
 
 #[cfg(all(test, target_os = "linux"))]
+#[path = "ordinary_q24_checkpoint_observer_tests.rs"]
+pub(crate) mod ordinary_observer;
+
+#[cfg(all(test, target_os = "linux"))]
 #[path = "authority_host_learning_test_support.rs"]
 pub(crate) mod learning_test_support;
+
+#[cfg(test)]
+#[path = "learning_iteration_checkpoint_ports_tests.rs"]
+mod ports_tests;
 
 #[cfg(test)]
 #[path = "learning_iteration_checkpoint_profile_tests.rs"]

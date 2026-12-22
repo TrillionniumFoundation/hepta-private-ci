@@ -34,10 +34,24 @@ pub(crate) fn open_at(dir: &File, name: &std::ffi::OsStr, flags: i32) -> std::io
 pub(crate) fn directory(path: &Path) -> anyhow::Result<File> {
     ensure!(path.is_absolute(), "absolute material path required");
     let mut fd = File::open("/")?;
-    for component in path.components() {
+    let mut components = path.components().peekable();
+    while let Some(component) = components.next() {
         match component {
             Component::RootDir => {}
-            Component::Normal(name) => fd = open_at(&fd, name, libc::O_RDONLY | libc::O_DIRECTORY)?,
+            Component::Normal(name) => {
+                // Intermediate Linux directories need search permission only.
+                // The final descriptor remains readable for owner metadata
+                // and fsync; every component still has DIRECTORY and NOFOLLOW.
+                #[cfg(target_os = "linux")]
+                let access = if components.peek().is_some() {
+                    libc::O_PATH
+                } else {
+                    libc::O_RDONLY
+                };
+                #[cfg(not(target_os = "linux"))]
+                let access = libc::O_RDONLY;
+                fd = open_at(&fd, name, access | libc::O_DIRECTORY)?;
+            }
             _ => anyhow::bail!("non-normal path component"),
         }
     }

@@ -34,6 +34,9 @@ use crate::circuit_task::driver::CircuitTaskDriverV1;
 
 type Source = DurableCircuitTaskSourceV1<FileAnchorWitnessStore>;
 
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_source_data_tests.rs"]
+pub(crate) mod data;
 #[path = "circuit_task_source_history_tests.rs"]
 mod history;
 

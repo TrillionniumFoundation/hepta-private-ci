@@ -437,6 +437,13 @@ async fn run_outbound_router(
 }
 
 async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
+    start_uninitialized_with_processor(args, MessageProcessor::new).await
+}
+
+async fn start_uninitialized_with_processor(
+    args: InProcessStartArgs,
+    build_processor: impl FnOnce(MessageProcessorArgs) -> MessageProcessor + Send + 'static,
+) -> IoResult<InProcessClientHandle> {
     args.config.auth_config().validate()?;
     let channel_capacity = args.channel_capacity.max(1);
     let installation_id = resolve_installation_id(&args.config.codex_home).await?;
@@ -492,7 +499,7 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
         );
         let (processor_tx, mut processor_rx) = mpsc::channel::<ProcessorCommand>(channel_capacity);
         let mut processor_handle = tokio::spawn(async move {
-            let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
+            let processor = Arc::new(build_processor(MessageProcessorArgs {
                 outgoing: Arc::clone(&processor_outgoing),
                 analytics_events_client,
                 arg0_paths: args.arg0_paths,
@@ -1103,3 +1110,7 @@ mod tests {
 
 #[path = "in_process_delivery.rs"]
 mod delivery;
+
+#[cfg(all(test, unix))]
+#[path = "in_process_recovery_tests.rs"]
+mod recovery_tests;

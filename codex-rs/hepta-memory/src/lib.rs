@@ -14,6 +14,8 @@ mod cognitive_checkpoint;
 mod cognitive_checkpoint_wire;
 mod cognitive_compact;
 mod cognitive_federation;
+mod cognitive_federation_maintenance;
+mod cognitive_federation_pool;
 mod cognitive_intelligence_writer;
 mod cognitive_kg_store;
 mod cognitive_memory_store;
@@ -123,8 +125,10 @@ pub use production_writer::Hos2RetirementPermit;
 pub use production_writer::NotesRetirementPermit;
 pub use production_writer::ProductionRetirementAck;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
@@ -230,6 +234,7 @@ pub use cognitive_runtime::CognitiveUnavailableReason;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_ATTEMPT_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_DISCOVERY_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS;
+pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_REVALIDATION_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_TOTAL_BUDGET;
 pub use cognitive_runtime::MemoryFederationHostProfile;
@@ -242,6 +247,8 @@ pub use cognitive_store::CognitiveStore;
 pub use cognitive_store::CognitiveStoreError;
 #[cfg(target_os = "linux")]
 pub use cognitive_store::InstalledRootCheckpointImage;
+#[cfg(any(test, feature = "qualification-lease-clock"))]
+pub use cognitive_store::QualificationLeaseClock;
 pub use cognitive_store::RecoveredCognitiveReadOnly;
 pub use compact_persistence::COMPACT_PERSISTENCE_EXTERNAL_EFFECTS;
 pub use compact_persistence::COMPACT_PERSISTENCE_KG_WRITE_AUTHORITY;
@@ -442,6 +449,7 @@ pub use memory_cell_owner::MAX_MEMORY_CELL_OWNER_HEADS;
 pub use memory_cell_owner::MemoryCellAddressV1;
 pub use memory_cell_owner::MemoryCellOwnerRecordV1;
 pub use memory_cell_owner::MemoryCellOwnerSnapshotV1;
+pub use memory_cell_owner::MemoryCellReadoutValidationV1;
 pub use memory_cell_owner::MemoryCellRecordV1;
 pub use memory_cell_owner::memory_cell_scope_id;
 pub use memory_cell_write::MemoryCellWriteModeV1;
@@ -556,12 +564,14 @@ pub use production_writer::ProductionScopeClaim;
 pub use production_writer::ProductionScopeClaimState;
 pub use production_writer::ProductionScopeFrontier;
 pub use production_writer::ProductionScopeOperation;
+pub use production_writer::ProductionTargetEntry;
 pub use production_writer::ProductionTargetOutcome;
 pub use production_writer::ProductionTerminalObservation;
 pub use production_writer::ProductionTerminalObservationFuture;
 pub use production_writer::ProductionTerminalReceiptProtocol;
 pub use production_writer::ProductionUnusedScope;
 pub use production_writer::ProductionWriterError;
+pub use production_writer::decode_retained_memory_cell_source_claim_v1;
 pub use recall::RECALL_OBSERVATION_SCHEMA_VERSION;
 pub use recall::RecallCandidate;
 pub use recall::RecallCounts;
@@ -673,3 +683,16 @@ mod lane_c_snapshot_tests;
 #[cfg(test)]
 #[path = "memory_cell_owner_tests.rs"]
 mod memory_cell_owner_tests;
+
+mod production_android;
+pub use production_android::ANDROID_SET_TEXT_TOPIC_V1;
+pub use production_android::OriginalAndroidTextDevice;
+pub use production_android::ProductionAndroidTextTarget;
+pub use production_android::android_text_operation_intent;
+mod production_android_wire;
+pub use production_android_wire::AndroidApplicationGeneration;
+pub use production_android_wire::AndroidCellGeneration;
+pub use production_android_wire::AndroidNativeTextNode;
+pub use production_android_wire::AndroidNativeTextObservation;
+pub use production_android_wire::AndroidNativeWindow;
+pub use production_android_wire::AndroidSetTextV1;

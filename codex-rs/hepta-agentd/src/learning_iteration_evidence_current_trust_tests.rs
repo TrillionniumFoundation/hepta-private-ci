@@ -117,3 +117,25 @@ async fn distribution_expiring_during_reply_rejects_live_signature_and_consumes_
     ));
     Ok(())
 }
+
+#[tokio::test]
+async fn failed_current_trust_consumes_idle_lane_and_cannot_be_reactivated_by_an_earlier_time()
+-> anyhow::Result<()> {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
+    let activated_at = now - 120;
+    let fixture = Fixture::with_distribution_window(activated_at, now - 60)?;
+    require_live_raw_signature(&fixture)?;
+    assert!(fixture.trust.is_current_at(activated_at));
+    let (client, mut server) = fixture.client()?;
+    assert!(matches!(
+        client.require_current_trust_at(now),
+        Err(Error::Evidence(SignedEvidenceError::InvalidTrust))
+    ));
+    assert_eq!(server.read(&mut [0])?, 0);
+    assert!(matches!(
+        client.require_current_trust_at(activated_at),
+        Err(Error::Evidence(SignedEvidenceError::InvalidTrust))
+    ));
+    assert!(client.channel.lock().expect("evidence lane").is_none());
+    Ok(())
+}

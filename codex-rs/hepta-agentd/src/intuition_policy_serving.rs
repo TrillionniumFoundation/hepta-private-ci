@@ -80,8 +80,9 @@ pub(crate) fn authenticate_canonical_intuition(
     episode_id: StableId,
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
-    now: u64,
+    mut current_run_start: impl FnMut() -> Result<u64, AgentdError>,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+    let now = current_run_start()?;
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -146,7 +147,12 @@ pub(crate) fn authenticate_canonical_intuition(
 
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
+            .commit_intuition_policy_v3(
+                policy_prepared,
+                expected_ledger_head,
+                decision_evidence,
+                current_run_start,
+            )
             .map_err(AgentdError::from)?;
         let final_check = (|| {
             require_outcome_parity(
@@ -173,7 +179,7 @@ pub(crate) fn authenticate_canonical_intuition(
         if let Err(source) = final_check {
             return Err(
                 crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                    receipt: committed,
+                    receipt: Box::new(committed),
                     source: Box::new(source),
                 }
                 .into(),
@@ -314,7 +320,9 @@ const fn agentd_error_class(error: &AgentdError) -> &'static str {
         AgentdError::GenerationFenced(_) => "generation_fenced",
         AgentdError::ProductionOwnerShutdown { .. } => "production_owner_shutdown",
         AgentdError::CognitiveWriteRuntimeUnavailable => "runtime_unavailable",
-        AgentdError::Protocol(_) | AgentdError::Compaction(_) => "protocol",
+        AgentdError::Protocol(_)
+        | AgentdError::Compaction(_)
+        | AgentdError::CompactionSourceUse(_) => "protocol",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",
@@ -340,11 +348,14 @@ fn require_outcome_parity(
     propensities: &[codex_hepta_intuition::CalibratedCandidatePropensityV1],
 ) -> Result<(), AgentdError> {
     let matches = match canonical {
-        AgentdIntelligenceProductOutcomeV1::Ready(prepared) => require_decision_parity(
-            &prepared.envelope.decision.decision,
-            authenticated,
-            propensities,
-        ),
+        AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+            prepared.validate_integrity().is_ok()
+                && require_decision_parity(
+                    &prepared.envelope.decision.decision,
+                    authenticated,
+                    propensities,
+                )
+        }
         AgentdIntelligenceProductOutcomeV1::Abstained => {
             matches!(authenticated, ProductionDispositionV1::Abstained(_))
         }

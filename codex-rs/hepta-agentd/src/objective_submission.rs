@@ -6,6 +6,38 @@
 
 use super::*;
 
+struct OriginalObjectiveDiagnostic {
+    started: std::time::Instant,
+    phase: &'static str,
+}
+
+impl OriginalObjectiveDiagnostic {
+    fn start() -> Self {
+        let mut value = Self { started: std::time::Instant::now(), phase: "begin" };
+        value.mark("begin");
+        value
+    }
+
+    fn mark(&mut self, phase: &'static str) {
+        self.phase = phase;
+        eprintln!("HEPTA_A_OBJECTIVE phase={} elapsed_us={}", phase, self.started.elapsed().as_micros());
+    }
+
+    fn returned<T, E>(&mut self, phase: &'static str, result: &Result<T, E>) {
+        self.mark(phase);
+        match result {
+            Ok(_) => eprintln!("HEPTA_A_OBJECTIVE result={} ok=true", phase),
+            Err(error) => eprintln!("HEPTA_A_OBJECTIVE result={} ok=false variant={:?}", phase, std::mem::discriminant(error)),
+        }
+    }
+}
+
+impl Drop for OriginalObjectiveDiagnostic {
+    fn drop(&mut self) {
+        eprintln!("HEPTA_A_OBJECTIVE phase=scope_drop last={} elapsed_us={}", self.phase, self.started.elapsed().as_micros());
+    }
+}
+
 /// An internal composition decision, never supplied in an IPC request.
 trait ObjectiveExecutionProfile {
     fn require_ready(agentd: &AgentdState) -> Result<(), AgentdError>;
@@ -196,7 +228,9 @@ impl ObjectiveRuntimeHost {
         request: AuthBusObjectiveIngress,
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
+        let mut diagnostic = OriginalObjectiveDiagnostic::start();
         P::require_ready(agentd)?;
+        diagnostic.mark("first_profile_ready");
         let now_ms = authbus_ingress::now_ms()?;
         let payload = objective_payload(agentd.identity(), &request.body, current_generation)?;
         if request.expires_at_ms <= now_ms || request.expires_at_ms.saturating_sub(now_ms) > 300_000
@@ -221,8 +255,10 @@ impl ObjectiveRuntimeHost {
             )
             .map_err(|error| invalid(&format!("objective signature: {error}")))?;
 
+        diagnostic.mark("authbus_authenticated");
         let source = decode_source_envelope_json_v1(request.body.source_envelope_json.as_bytes())
             .map_err(|error| invalid(&format!("objective source: {error}")))?;
+        diagnostic.mark("notes_source_await_before");
         agentd
             .validate_notes_source(
                 self.profile_digest,
@@ -230,6 +266,8 @@ impl ObjectiveRuntimeHost {
                 source.structured_intent.provenance.source_digest,
             )
             .await?;
+        diagnostic.mark("notes_source_await_return");
+        diagnostic.mark("desktop_source_await_before");
         agentd
             .validate_desktop_source(
                 self.profile_digest,
@@ -238,6 +276,7 @@ impl ObjectiveRuntimeHost {
                 &request.body.source_envelope_json,
             )
             .await?;
+        diagnostic.mark("desktop_source_await_return");
         let now_unix_micros = now_ms
             .checked_mul(/*rhs*/ 1_000)
             .ok_or_else(|| invalid("objective host clock overflow"))?;
@@ -292,13 +331,16 @@ impl ObjectiveRuntimeHost {
 
         // Durable publication and replay-frontier mutation remain serialized,
         // but the guard is deliberately dropped before seven-owner execution.
+        diagnostic.mark("journal_lock_before");
         let (published, record) = {
             let mut state = self.state.lock().map_err(|_| {
                 AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
             })?;
+            diagnostic.mark("journal_lock_acquired");
             require_replay_admission(&state, &authentication, &run_id)?;
 
             let expected_run_start_head = state.journal.head_digest();
+            diagnostic.mark("publish_before");
             let published = match compile_and_publish_objective_run_v1(
                 &source,
                 &self.profile,
@@ -350,6 +392,7 @@ impl ObjectiveRuntimeHost {
                 }
             };
 
+            diagnostic.mark("publish_return");
             let record = state
                 .journal
                 .get(&run_id)
@@ -368,7 +411,9 @@ impl ObjectiveRuntimeHost {
             (published, record)
         };
 
+        diagnostic.mark("journal_guard_dropped");
         P::require_ready(agentd)?;
+        diagnostic.mark("second_profile_ready");
         let current = authbus.trust(agentd)?;
         if !authentication_is_current(
             &record,
@@ -381,6 +426,7 @@ impl ObjectiveRuntimeHost {
             ));
         }
 
+        diagnostic.mark("fresh_authentication_return");
         if frozen_credit_preview_v1.is_some()
             && record.authentication.signed_body_digest != signed_body_digest
         {
@@ -392,6 +438,7 @@ impl ObjectiveRuntimeHost {
         // This is the only constructor boundary for typed objective observations.
         // The exact record was published/read back and its real AuthBus identity
         // was revalidated above. Capture does not claim later turn execution.
+        diagnostic.mark("typed_observation_before");
         if let Some(owner) = agentd.objective_input_owner.get() {
             match owner.observe(
                 agentd.identity(),
@@ -410,7 +457,19 @@ impl ObjectiveRuntimeHost {
             }
         }
 
-        let disposition = P::execute(agentd, &record).await?;
+        diagnostic.mark("typed_observation_return");
+        #[cfg(target_os = "linux")]
+        {
+            diagnostic.mark("retention_await_before");
+            let result = self.retain_original_run_start_before_execution(agentd, &record, &published).await;
+            diagnostic.returned("retention_await_return", &result);
+            result?;
+        }
+
+        diagnostic.mark("execute_await_before");
+        let result = P::execute(agentd, &record).await;
+        diagnostic.returned("execute_await_return", &result);
+        let disposition = result?;
 
         Ok(ObjectiveStartResult::Admitted(ObjectiveRunAdmission {
             run_id: published.run_start.run_id.to_string(),

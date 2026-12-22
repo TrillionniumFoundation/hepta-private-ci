@@ -158,6 +158,8 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 }
 
 pub(crate) struct MessageProcessor {
+    #[cfg(all(test, unix))]
+    pub(crate) thread_manager: Arc<ThreadManager>,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
     turn_cost_worker: Option<TurnCostWorker>,
@@ -301,6 +303,18 @@ impl MessageProcessor {
     /// Create a new `MessageProcessor`, retaining a handle to the outgoing
     /// `Sender` so handlers can enqueue messages to be written to stdout.
     pub(crate) fn new(args: MessageProcessorArgs) -> Self {
+        // Bind the process-scoped storage boundary before assembling handlers.
+        let thread_store = codex_core::thread_store_from_config(
+            args.config.as_ref(),
+            args.state_db.clone(),
+        );
+        Self::with_thread_store(args, thread_store)
+    }
+
+    pub(crate) fn with_thread_store(
+        args: MessageProcessorArgs,
+        thread_store: Arc<dyn codex_thread_store::ThreadStore>,
+    ) -> Self {
         let MessageProcessorArgs {
             outgoing,
             analytics_events_client,
@@ -328,7 +342,6 @@ impl MessageProcessor {
         // The thread store is intentionally process-scoped. Config reloads can
         // affect per-thread behavior, but they must not move newly started,
         // resumed, or forked threads to a different persistence backend/root.
-        let thread_store = codex_core::thread_store_from_config(config.as_ref(), state_db.clone());
         // Queue persistence requires SQLite, so in-memory thread stores and
         // app servers without a state database do not have a queue backend.
         let queue_store: Option<Arc<dyn QueueStore>> = match &config.experimental_thread_store {
@@ -611,6 +624,8 @@ impl MessageProcessor {
         );
 
         Self {
+            #[cfg(all(test, unix))]
+            thread_manager,
             outgoing,
             models_refresh_worker,
             turn_cost_worker,

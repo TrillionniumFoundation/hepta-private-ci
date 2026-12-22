@@ -26,7 +26,7 @@ impl AgentdState {
             NativeMemoryOperation::Start(request) => owner.start(request).await,
             NativeMemoryOperation::Status(id) => owner.status(id).await,
         };
-        self.refresh_generation()?;
+        self.refresh_generation_async().await?;
         self.require_native_memory_ready()?;
         Ok(match result {
             Ok(snapshot) => AgentdPayload::MemoryCellRead(snapshot),

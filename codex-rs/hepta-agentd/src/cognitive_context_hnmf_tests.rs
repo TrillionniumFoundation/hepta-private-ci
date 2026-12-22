@@ -35,6 +35,12 @@ use crate::CurrentMemoryRetrievalContext;
 use crate::cognitive_context::CognitiveContextError;
 use crate::cognitive_context::read_with_retrieval_context;
 
+#[path = "cognitive_context_lease_tests.rs"]
+mod lease;
+
+#[path = "cognitive_context_modes_tests.rs"]
+mod modes;
+
 #[derive(Clone)]
 struct SwitchingContext {
     owner: AgentId,

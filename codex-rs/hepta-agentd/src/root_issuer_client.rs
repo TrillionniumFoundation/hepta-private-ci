@@ -13,12 +13,15 @@ const SIGNED_OBJECTIVE: &str = "runtime.authbus.objective.signed.v1";
 #[path = "root_human_text_client.rs"]
 mod human;
 
-#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum TextIssuerOperation {
-    Sign,
-    Lookup,
-}
+pub use crate::deployment_issuer::TextIssuerOperation;
+
+#[path = "root_model_version_issuer.rs"]
+mod model_version;
+pub(crate) use model_version::OriginalRootModelVersionIssuerV1;
+
+#[path = "root_retained_version_issuer.rs"]
+mod retained_version;
+pub(crate) use retained_version::OriginalRootRetainedVersionIssuerV1;
 
 impl AgentdUnixFinalUseGrantProvider {
     /// Typed text signing/lookup over the SAME pre-held registered Root lane.

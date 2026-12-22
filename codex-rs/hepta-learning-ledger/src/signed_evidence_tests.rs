@@ -655,3 +655,273 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
         Err(SignedEvidenceError::UnknownSigner)
     );
 }
+
+#[test]
+fn learning_evidence_signature_scope_rechecks_original_live_admission() {
+    use crate::signature_verification::strict_verifications;
+    use crate::with_learning_evidence_signature_verification_scope;
+
+    let verifier = must(
+        LearningEvidenceVerifierV1::new(trust()),
+        "actual host trust",
+    );
+    let payload = b"same original learning evidence payload";
+    let evidence = sign(
+        &verifier,
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        /*seed*/ 1,
+        payload,
+    );
+    let start = strict_verifications();
+    with_learning_evidence_signature_verification_scope(|| {
+        let first = must(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 50,
+            ),
+            "original actual signature",
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 51
+            ),
+            Ok(first),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 91
+            ),
+            Err(SignedEvidenceError::ValidityWindow),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 19
+            ),
+            Err(SignedEvidenceError::ValidityWindow),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Evaluator,
+                &evidence,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::RoleMismatch),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                b"changed physical payload",
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::PayloadMismatch),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                &vec![0; MAX_PAYLOAD_BYTES + 1],
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::PayloadLimit),
+        );
+        let mut changed_epoch = evidence.clone();
+        changed_epoch.authority_epoch += 1;
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &changed_epoch,
+                payload,
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::ContextMismatch),
+        );
+        let mut unknown = evidence.clone();
+        unknown.principal_id = id("unknown-real-signer");
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &unknown,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::UnknownSigner),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+
+        let mut revoked_host = trust();
+        revoked_host.signers[0].revoked_at = Some(60);
+        let revoked = must(
+            LearningEvidenceVerifierV1::new(revoked_host),
+            "scheduled revocation",
+        );
+        let scheduled = sign(
+            &revoked,
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            /*seed*/ 1,
+            payload,
+        );
+        must(
+            revoked.verify(
+                LearningEvidenceRoleV1::Generator,
+                &scheduled,
+                payload,
+                /*now*/ 50,
+            ),
+            "real signature before scheduled revocation",
+        );
+        let after_scheduled_signature = strict_verifications();
+        assert_eq!(
+            revoked.verify(
+                LearningEvidenceRoleV1::Generator,
+                &scheduled,
+                payload,
+                /*now*/ 60
+            ),
+            Err(SignedEvidenceError::Revoked),
+        );
+        assert_eq!(strict_verifications(), after_scheduled_signature);
+
+        let mut current_host = trust();
+        current_host.authority_epoch += 1;
+        for signer in &mut current_host.signers {
+            signer.principal.authority_epoch = current_host.authority_epoch;
+        }
+        let current = must(
+            LearningEvidenceVerifierV1::new(current_host),
+            "actual new host epoch",
+        );
+        assert_eq!(
+            current.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::ContextMismatch),
+        );
+        assert_eq!(strict_verifications(), after_scheduled_signature);
+
+        let mut corrupt = evidence.clone();
+        corrupt.signature[0] ^= 1;
+        for _ in 0..2 {
+            assert_eq!(
+                verifier.verify(
+                    LearningEvidenceRoleV1::Generator,
+                    &corrupt,
+                    payload,
+                    /*now*/ 50
+                ),
+                Err(SignedEvidenceError::InvalidSignature),
+            );
+        }
+        assert_eq!(strict_verifications() - after_scheduled_signature, 2);
+    });
+    let after_scope = strict_verifications();
+    must(
+        verifier.verify(
+            LearningEvidenceRoleV1::Generator,
+            &evidence,
+            payload,
+            /*now*/ 50,
+        ),
+        "a later phase executes strict verification again",
+    );
+    assert_eq!(strict_verifications() - after_scope, 1);
+}
+
+#[test]
+fn learning_evidence_signature_context_pending_rechecks_live_admission() {
+    use std::cell::Cell;
+    use std::future::Future;
+    use std::future::poll_fn;
+    use std::task::Context;
+    use std::task::Poll;
+    use std::task::Waker;
+
+    use crate::LearningEvidenceSignatureContextV1;
+    use crate::signature_verification::strict_verifications;
+
+    for scheduled_revocation in [true, false] {
+        let mut configured = trust();
+        if scheduled_revocation {
+            configured.signers[0].revoked_at = Some(60);
+        }
+        let verifier = must(
+            LearningEvidenceVerifierV1::new(configured),
+            "actual original signer registry",
+        );
+        let payload = b"original evidence survives suspension but not expired authority";
+        let signed = sign(
+            &verifier,
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            /*seed*/ 1,
+            payload,
+        );
+        let now = Cell::new(/*value*/ 50);
+        let mut first_poll = true;
+        let mut signature_context = LearningEvidenceSignatureContextV1::new();
+        let start = strict_verifications();
+        let mut future = Box::pin(signature_context.run_future(poll_fn(|_| {
+            let result = verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &signed,
+                payload,
+                now.get(),
+            );
+            if first_poll {
+                first_poll = false;
+                must(result, "actual strict signature before suspension");
+                Poll::Pending
+            } else {
+                Poll::Ready(result)
+            }
+        })));
+        let mut task = Context::from_waker(Waker::noop());
+        assert!(matches!(future.as_mut().poll(&mut task), Poll::Pending));
+        assert_eq!(strict_verifications() - start, 1);
+        now.set(if scheduled_revocation { 60 } else { 91 });
+        let rejected = match future.as_mut().poll(&mut task) {
+            Poll::Ready(result) => result,
+            Poll::Pending => panic!("the second original verification completes synchronously"),
+        };
+        let expected = if scheduled_revocation {
+            SignedEvidenceError::Revoked
+        } else {
+            SignedEvidenceError::ValidityWindow
+        };
+        assert_eq!(rejected, Err(expected));
+        assert_eq!(strict_verifications() - start, 1);
+        drop(future);
+        assert_eq!(
+            signature_context.run(|| verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &signed,
+                payload,
+                now.get(),
+            )),
+            Err(if scheduled_revocation {
+                SignedEvidenceError::Revoked
+            } else {
+                SignedEvidenceError::ValidityWindow
+            }),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+    }
+}

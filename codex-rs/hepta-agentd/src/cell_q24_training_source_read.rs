@@ -44,3 +44,22 @@ impl OriginalQ24DatasetReadV1 for OriginalQ24OwnerReadV1 {
         batch.require_original_dataset_provenance()
     }
 }
+
+#[cfg(target_os = "linux")]
+impl private::Sealed for super::OriginalPreparedReadV1<'_> {}
+#[cfg(target_os = "linux")]
+impl OriginalQ24DatasetReadV1 for super::OriginalPreparedReadV1<'_> {
+    fn require_current_batch(
+        &self,
+        batch: &CellQ24TrainingBatchV1,
+    ) -> Result<(), CellQ24TrainingErrorV1> {
+        super::OriginalPreparedReadV1::require_training_batch(self, batch)
+    }
+
+    fn require_original_batch(
+        &self,
+        batch: &CellQ24TrainingBatchV1,
+    ) -> Result<(), CellQ24TrainingErrorV1> {
+        super::OriginalPreparedReadV1::require_training_batch(self, batch)
+    }
+}

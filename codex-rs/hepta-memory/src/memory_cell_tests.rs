@@ -169,6 +169,12 @@ END";
         ))
     ));
     assert!(matches!(
+        f.writer.revalidate_memory_cell_source(&admission).await,
+        Err(MemoryCellSourceError::Provenance(
+            ProductionCognitiveReadbackError::UnprovenHistoricalCommit
+        ))
+    ));
+    assert!(matches!(
         f.writer
             .finish_memory_cell(&admission, Digest32::of_bytes(b"receipt"))
             .await,

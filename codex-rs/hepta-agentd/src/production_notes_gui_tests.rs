@@ -4,17 +4,15 @@ use super::*;
 use crate::AgentdNotesChannel;
 use codex_hepta_memory::NotesPrivateChannel;
 use pretty_assertions::assert_eq;
-use std::io::BufRead;
-use std::io::BufReader;
+
+#[path = "production_notes_crash_owner_tests.rs"]
+mod crash_owner_tests;
 use std::os::fd::OwnedFd;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
-
-#[path = "production_notes_crash_owner_tests.rs"]
-mod crash_owner_tests;
 
 #[derive(Default)]
 struct NotesReplyLossProbe {
@@ -115,7 +113,26 @@ struct OwnedSession {
 }
 
 impl OwnedSession {
-    fn wait_for_notes_layout(&self, identity: &NotesTargetIdentity) -> Result<u64, Box<dyn Error>> {
+    async fn connect_before(&self, deadline: Instant) -> std::io::Result<UnixStream> {
+        let channel = tokio::time::timeout_at(
+            tokio::time::Instant::from_std(deadline),
+            tokio::net::UnixStream::connect(&self.socket),
+        )
+        .await
+        .map_err(|_| {
+            std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                "owned-Session connection deadline",
+            )
+        })??;
+        let channel = channel.into_std()?;
+        channel.set_nonblocking(false)?;
+        Ok(channel)
+    }
+    async fn wait_for_notes_layout(
+        &self,
+        identity: &NotesTargetIdentity,
+    ) -> Result<u64, Box<dyn Error>> {
         let deadline = Instant::now() + Duration::from_secs(10);
         loop {
             let exchange_deadline = deadline.min(Instant::now() + Duration::from_secs(2));
@@ -131,7 +148,7 @@ impl OwnedSession {
                     })
             };
             remaining()?;
-            let mut channel = UnixStream::connect(&self.socket)?;
+            let mut channel = self.connect_before(exchange_deadline).await?;
             channel.set_write_timeout(Some(remaining()?))?;
             channel.write_all(b"{\"type\":\"snapshot\"}\n")?;
             let mut response = Vec::new();
@@ -188,26 +205,48 @@ impl OwnedSession {
         }
     }
 
-    fn cancel_notes(&self) -> Result<(), Box<dyn Error>> {
+    async fn cancel_notes(&self) -> Result<(), Box<dyn Error>> {
         let instance = self
             .instance
             .as_ref()
             .ok_or("Session identity not accepted")?;
-        let mut channel = UnixStream::connect(&self.socket)?;
-        channel.set_read_timeout(Some(Duration::from_secs(2)))?;
-        channel.set_write_timeout(Some(Duration::from_secs(2)))?;
+        let exchange_deadline = Instant::now() + Duration::from_secs(2);
+        let remaining = || {
+            exchange_deadline
+                .checked_duration_since(Instant::now())
+                .filter(|left| !left.is_zero())
+                .ok_or_else(|| {
+                    std::io::Error::new(
+                        std::io::ErrorKind::TimedOut,
+                        "owned-Session cleanup exchange deadline",
+                    )
+                })
+        };
+        let mut channel = self.connect_before(exchange_deadline).await?;
         let request = serde_json::to_vec(
             &serde_json::json!({"type":"cancel","id":1,"expected_instance":instance}),
         )?;
+        channel.set_write_timeout(Some(remaining()?))?;
         channel.write_all(&request)?;
+        channel.set_write_timeout(Some(remaining()?))?;
         channel.write_all(b"\n")?;
         let mut response = Vec::new();
-        BufReader::new(channel)
-            .take(65_537)
-            .read_until(b'\n', &mut response)?;
-        if response.len() > 65_536 || !response.ends_with(b"\n") {
-            return Err("invalid owned-Session cleanup response".into());
+        loop {
+            channel.set_read_timeout(Some(remaining()?))?;
+            let mut bytes = [0_u8; 4_096];
+            let count = match channel.read(&mut bytes) {
+                Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+                result => result?,
+            };
+            if count == 0 || response.len() + count > 65_536 {
+                return Err("invalid owned-Session cleanup response".into());
+            }
+            response.extend_from_slice(&bytes[..count]);
+            if response.ends_with(b"\n") {
+                break;
+            }
         }
+        remaining()?;
         let response: serde_json::Value = serde_json::from_slice(&response)?;
         if response["type"] == "error" {
             return Err("owned Session refused Notes cleanup".into());
@@ -232,7 +271,8 @@ impl OwnedSession {
 
 impl Drop for OwnedSession {
     fn drop(&mut self) {
-        let _ = self.cancel_notes();
+        // Successful qualification awaits bounded public-IPC cleanup explicitly.
+        // Failure cleanup only signals the process group owned by this fixture.
         // This child was created in its own process group and has not been
         // reaped, so the group id remains tied to this test-owned Session.
         // The fallback also stops its own App if an assertion failed before
@@ -327,7 +367,7 @@ async fn notes_actual_ui_original_owner_roundtrip() -> Result<(), Box<dyn Error>
     // Private attachment precedes the App's first event-loop iteration. Wait
     // for that same live target's layout before starting the unchanged bounded
     // effect exchange; readiness itself neither grants nor dispatches anything.
-    let first_frame_unix_ms = session.wait_for_notes_layout(&identity)?;
+    let first_frame_unix_ms = session.wait_for_notes_layout(&identity).await?;
     let text = "Hepta original writer -> live Notes / 中文";
     let payload = serde_json::to_string(&serde_json::json!({
         "schema_version":1,"action":"replace_note","operation_id":"notes-real-ui-fixture",
@@ -569,6 +609,6 @@ async fn notes_actual_ui_original_owner_roundtrip() -> Result<(), Box<dyn Error>
         fs::write(path, serde_json::to_vec_pretty(&evidence)?)?;
     }
     eprintln!("HEPTA_NOTES_ACTUAL_UI_QUALIFICATION={evidence}");
-    session.cancel_notes()?;
+    session.cancel_notes().await?;
     Ok(())
 }

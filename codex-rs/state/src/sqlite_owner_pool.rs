@@ -4,9 +4,11 @@
 //! install connection policy; they do not construct or activate a Memory owner.
 
 use super::SqliteConfig;
+use super::commit_guard;
+use super::durable_evidence_path_options;
+use super::observe_sqlite_startup_phase;
 use log::LevelFilter;
 use sqlx::ConnectOptions;
-use sqlx::Connection;
 use sqlx::Error;
 use sqlx::SqlitePool;
 use sqlx::sqlite::SqliteConnectOptions;
@@ -14,10 +16,53 @@ use sqlx::sqlite::SqliteJournalMode;
 use sqlx::sqlite::SqlitePoolOptions;
 use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
-use std::sync::Arc;
 use std::time::Duration;
+use std::time::Instant;
 
 impl SqliteConfig {
+    /// Open an owner's evidence pool without changing its concurrency budget.
+    /// Schema initialization and recovery remain the original owner's responsibility.
+    /// Retain the current durable profile, including recursive triggers on each
+    /// new connection; this helper does not create an owner or a recovery fence.
+    pub async fn open_owner_durable_evidence_pool(
+        path: &Path,
+        max_connections: u32,
+    ) -> Result<SqlitePool, Error> {
+        if max_connections == 0 {
+            return Err(Error::Protocol(
+                "SQLite pool requires a connection".to_string(),
+            ));
+        }
+        SqlitePoolOptions::new()
+            .max_connections(max_connections)
+            .connect_with(durable_evidence_path_options(path))
+            .await
+    }
+
+    /// Observe an existing owner database with bounded contention and concurrency.
+    /// This never creates the database, initializes schema or advances an owner clock.
+    pub async fn open_owner_read_only_pool(
+        path: &Path,
+        max_connections: u32,
+        busy_timeout: Duration,
+    ) -> Result<SqlitePool, Error> {
+        if max_connections == 0 || busy_timeout.as_millis() > i32::MAX as u128 {
+            return Err(Error::Protocol(
+                "invalid SQLite reader pool limits".to_string(),
+            ));
+        }
+        let options = SqliteConnectOptions::new()
+            .filename(path)
+            .create_if_missing(/*create*/ false)
+            .read_only(/*read_only*/ true)
+            .busy_timeout(busy_timeout)
+            .log_statements(LevelFilter::Off);
+        SqlitePoolOptions::new()
+            .max_connections(max_connections)
+            .connect_with(options)
+            .await
+    }
+
     /// Open a FULL-durability pool whose every connection checks the same
     /// owner-supplied guard at SQLite's commit boundary, including implicit
     /// transactions and connections created after the pool was opened.
@@ -52,9 +97,6 @@ impl SqliteConfig {
         C: Fn() -> Fut + Send + Sync + 'static,
         Fut: std::future::Future<Output = ()> + Send + 'static,
     {
-        let commit_allowed = Arc::new(commit_allowed);
-        let before_checkout = Arc::new(before_checkout);
-        let before_reuse = Arc::clone(&before_checkout);
         let options = SqliteConnectOptions::new()
             .filename(path)
             .create_if_missing(/*create*/ true)
@@ -67,36 +109,13 @@ impl SqliteConfig {
             .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(/*secs*/ 5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
-            .max_connections(/*max*/ 5)
-            .after_connect(move |connection, _metadata| {
-                let commit_allowed = Arc::clone(&commit_allowed);
-                let before_checkout = Arc::clone(&before_checkout);
-                Box::pin(async move {
-                    connection
-                        .lock_handle()
-                        .await?
-                        .set_commit_hook(move || commit_allowed());
-                    before_checkout().await;
-                    Ok(())
-                })
-            })
-            .before_acquire(move |connection, _metadata| {
-                let before_checkout = Arc::clone(&before_reuse);
-                Box::pin(async move {
-                    // A refused commit hook can make SQLite roll back before SQLx
-                    // processes its queued rollback, leaving a stale depth. The
-                    // pool has drained that queue before reuse; discard the handle
-                    // before any owner checkout work instead of retrying a write.
-                    if connection.is_in_transaction() {
-                        return Ok(false);
-                    }
-                    before_checkout().await;
-                    Ok(true)
-                })
-            })
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = commit_guard::coordinated_pool_options(commit_allowed, before_checkout)
             .connect_with(options)
-            .await
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
     }
 
     /// Open an existing Codex SQLite database without creating or modifying it.
@@ -115,14 +134,7 @@ impl SqliteConfig {
             .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(/*secs*/ 5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
-            .max_connections(/*max*/ 5)
-            .after_connect(|connection, _metadata| {
-                Box::pin(async move {
-                    connection.lock_handle().await?.set_commit_hook(|| false);
-                    Ok(())
-                })
-            })
+        commit_guard::pool_options(|| false)
             .connect_with(options)
             .await
     }
@@ -136,3 +148,7 @@ impl SqliteConfig {
         Self::open_durable_evidence_url(database_url).await
     }
 }
+
+#[cfg(test)]
+#[path = "sqlite_owner_pool_tests.rs"]
+mod tests;

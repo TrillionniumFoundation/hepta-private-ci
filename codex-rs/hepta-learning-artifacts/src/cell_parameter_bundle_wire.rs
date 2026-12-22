@@ -7,6 +7,8 @@
 
 use std::error::Error as StdError;
 use std::fmt;
+use std::io;
+use std::io::Write;
 use std::str::FromStr;
 
 use codex_hepta_types::AuthorityPosture;
@@ -27,7 +29,7 @@ use super::cell_parameter_bundle::CellParameterBundleReceiptV1;
 use super::cell_parameter_bundle::CellParameterBundleV1;
 use super::cell_parameter_bundle_owner::CellParameterBundleOwnerV1;
 
-const MAX_WIRE_BYTES: usize = 256 * 1024;
+pub(super) const MAX_WIRE_BYTES: usize = 256 * 1024;
 const MAX_RECORDS: usize = 4_096;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -156,6 +158,7 @@ pub enum CellParameterBundleWireErrorV1 {
     InvalidField(&'static str),
     Bundle(CellParameterBundleErrorV1),
     ReceiptMismatch,
+    SnapshotDigestMismatch,
 }
 
 impl fmt::Display for CellParameterBundleWireErrorV1 {
@@ -239,11 +242,31 @@ pub fn decode_cell_parameter_bundle_owner_snapshot_v1(
 }
 
 fn bounded_json<T: Serialize>(value: &T) -> Result<Vec<u8>, CellParameterBundleWireErrorV1> {
-    let bytes = serde_json::to_vec(value).map_err(|_| CellParameterBundleWireErrorV1::Json)?;
-    if bytes.len() > MAX_WIRE_BYTES {
-        return Err(CellParameterBundleWireErrorV1::TooLarge);
+    let mut output = BoundedWireBytes(Vec::new());
+    serde_json::to_writer(&mut output, value).map_err(|error| {
+        if error.is_io() {
+            CellParameterBundleWireErrorV1::TooLarge
+        } else {
+            CellParameterBundleWireErrorV1::Json
+        }
+    })?;
+    Ok(output.0)
+}
+
+struct BoundedWireBytes(Vec<u8>);
+
+impl Write for BoundedWireBytes {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if bytes.len() > MAX_WIRE_BYTES - self.0.len() {
+            return Err(io::Error::other("bundle wire size limit exceeded"));
+        }
+        self.0.extend_from_slice(bytes);
+        Ok(bytes.len())
     }
-    Ok(bytes)
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
 }
 
 fn decode_json<T: for<'de> Deserialize<'de>>(

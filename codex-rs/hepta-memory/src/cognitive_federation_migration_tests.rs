@@ -98,7 +98,9 @@ async fn legacy_owner(
         owner_agent_id: owner.clone(),
         path: owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME),
         commit_gate: CognitiveCommitGate::default(),
+        federation_peer_pools: std::sync::Arc::default(),
         _open_guard: None,
+        local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
     };
     (store, owner_layout)
 }

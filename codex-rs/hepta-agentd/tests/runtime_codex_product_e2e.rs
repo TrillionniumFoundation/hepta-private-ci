@@ -74,132 +74,140 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
     MockResponsesConfig::new(&provider.uri()).write(agent.layout.home_root())?;
     mount_terminal_response(&provider).await;
 
-    fleet.start(&agent)?;
-    let (_, health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
-    ensure!(health.ready && !health.fenced);
+    // Keep an earlier Result error visible before the mock's Drop verification.
+    let outcome: Result<()> = async {
+        fleet.start(&agent)?;
+        let (_, health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
+        ensure!(health.ready && !health.fenced);
 
-    let authority_root = tempfile::tempdir()?;
-    std::fs::set_permissions(
-        authority_root.path(),
-        std::fs::Permissions::from_mode(0o700),
-    )?;
-    let authority_socket = authority_root.path().join("final-use.sock");
-    let listener = UnixListener::bind(&authority_socket)?;
-    std::fs::set_permissions(&authority_socket, std::fs::Permissions::from_mode(0o660))?;
-    let issuer_uid = std::fs::metadata(&authority_socket)?.uid();
+        let authority_root = tempfile::tempdir()?;
+        std::fs::set_permissions(
+            authority_root.path(),
+            std::fs::Permissions::from_mode(0o700),
+        )?;
+        let authority_socket = authority_root.path().join("final-use.sock");
+        let listener = UnixListener::bind(&authority_socket)?;
+        std::fs::set_permissions(&authority_socket, std::fs::Permissions::from_mode(0o660))?;
+        let issuer_uid = std::fs::metadata(&authority_socket)?.uid();
 
-    let signer = SigningKey::from_bytes(&[73; 32]);
-    let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
-        issuer_socket: authority_socket,
-        issuer_uid,
-        signer_id: "authority-owner".to_string(),
-        verifying_key: signer.verifying_key().to_bytes(),
-        authority_state_dir: authority_root.path().join("authority-state"),
-        authority_epoch: 9,
-        revocation_revision: 1,
-        revoked_grant_ids: BTreeSet::new(),
-        issuer_timeout_ms: 2_000,
-        issuer_process_identity: None,
-    })
-    .map_err(|error| anyhow::anyhow!(error.to_string()))?;
-
-    let issuer = tokio::spawn(async move { serve_one_grant(listener, signer).await });
-
-    let driver = AppServerModelDriver::new(NativeWorkerConfig {
-        agentd_socket: agent.layout.agentd_control_socket().to_path_buf(),
-        agent_id: agent.agent_id.clone(),
-        generation: 1,
-        model: MODEL.to_string(),
-        timeout: Duration::from_secs(20),
-    })
-    .map_err(|error| anyhow::anyhow!(error.to_string()))?
-    .with_turn_start_authorizer(Arc::new(authorizer));
-
-    let journal_root = tempfile::tempdir()?;
-    let journal = journal_root.path().join("runtime-codex.journal");
-    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
-    let cancellation = CancellationToken::new();
-    let output = driver
-        .run(
-            &mut control,
-            NativeAdmission {
-                request_id: REQUEST_ID.to_string(),
-                maximum_in_flight: 1,
-            },
-            "Return the exact phrase runtime codex e2e.".to_string(),
-            /*context_query*/ None,
-            &cancellation,
-        )
-        .await
+        let signer = SigningKey::from_bytes(&[73; 32]);
+        let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
+            issuer_socket: authority_socket,
+            issuer_uid,
+            signer_id: "authority-owner".to_string(),
+            verifying_key: signer.verifying_key().to_bytes(),
+            authority_state_dir: authority_root.path().join("authority-state"),
+            authority_epoch: 9,
+            revocation_revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+            issuer_timeout_ms: 2_000,
+            issuer_process_identity: None,
+        })
         .map_err(|error| anyhow::anyhow!(error.to_string()))?;
 
-    issuer
-        .await
-        .context("final-use issuer task failed to join")??;
+        let issuer = tokio::spawn(async move { serve_one_grant(listener, signer).await });
 
-    ensure!(output.status == NativeRunStatus::Completed);
-    ensure!(output.boundary_status == NativeBoundaryStatus::Succeeded);
-    ensure!(output.terminal_observed);
-    ensure!(
-        output
-            .codex_terminal_correlation_digest
-            .as_deref()
-            .is_some_and(|digest| digest.len() == 64),
-        "terminal success omitted its exact Codex correlation digest"
-    );
+        let driver = AppServerModelDriver::new(NativeWorkerConfig {
+            agentd_socket: agent.layout.agentd_control_socket().to_path_buf(),
+            agent_id: agent.agent_id.clone(),
+            generation: 1,
+            model: MODEL.to_string(),
+            timeout: Duration::from_secs(20),
+        })
+        .map_err(|error| anyhow::anyhow!(error.to_string()))?
+        .with_turn_start_authorizer(Arc::new(authorizer));
 
-    let record = control
-        .native_record(REQUEST_ID)
-        .context("durable runtime.codex record disappeared")?;
-    ensure!(
-        record
+        let journal_root = tempfile::tempdir()?;
+        let journal = journal_root.path().join("runtime-codex.journal");
+        let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        let cancellation = CancellationToken::new();
+        let output = driver
+            .run(
+                &mut control,
+                NativeAdmission {
+                    request_id: REQUEST_ID.to_string(),
+                    maximum_in_flight: 1,
+                },
+                "Return the exact phrase runtime codex e2e.".to_string(),
+                /*context_query*/ None,
+                &cancellation,
+            )
+            .await
+            .map_err(|error| anyhow::anyhow!(error.to_string()))?;
+
+        issuer
+            .await
+            .context("final-use issuer task failed to join")??;
+
+        ensure!(output.status == NativeRunStatus::Completed);
+        ensure!(output.boundary_status == NativeBoundaryStatus::Succeeded);
+        ensure!(output.terminal_observed);
+        ensure!(
+            output
+                .codex_terminal_correlation_digest
+                .as_deref()
+                .is_some_and(|digest| digest.len() == 64),
+            "terminal success omitted its exact Codex correlation digest"
+        );
+
+        let record = control
+            .native_record(REQUEST_ID)
+            .context("durable runtime.codex record disappeared")?;
+        ensure!(
+            record
+                .dispatch
+                .as_ref()
+                .and_then(|dispatch| dispatch.codex_authority_witness_sha256.as_deref())
+                .is_some_and(|digest| digest.len() == 64),
+            "durable dispatch omitted the final-use authority witness"
+        );
+        let dispatch = record
             .dispatch
             .as_ref()
-            .and_then(|dispatch| dispatch.codex_authority_witness_sha256.as_deref())
-            .is_some_and(|digest| digest.len() == 64),
-        "durable dispatch omitted the final-use authority witness"
-    );
-    let dispatch = record
-        .dispatch
-        .as_ref()
-        .context("durable runtime.codex dispatch disappeared")?;
-    ensure!(
-        dispatch.codex_authority_epoch == Some(9),
-        "durable dispatch omitted or changed the final-use authority epoch"
-    );
-    ensure!(
-        dispatch.codex_revocation_revision == Some(1),
-        "durable dispatch omitted or changed the final-use revocation revision"
-    );
-    ensure!(
-        dispatch
-            .codex_revocation_head_sha256
-            .as_deref()
-            .is_some_and(|digest| digest.len() == 64),
-        "durable dispatch omitted the exact final-use revocation-head digest"
-    );
-    ensure!(
-        record
-            .observation
-            .as_ref()
-            .is_some_and(|observed| observed.terminal_observed),
-        "durable owner did not persist the terminal observation"
-    );
+            .context("durable runtime.codex dispatch disappeared")?;
+        ensure!(
+            dispatch.codex_authority_epoch == Some(9),
+            "durable dispatch omitted or changed the final-use authority epoch"
+        );
+        ensure!(
+            dispatch.codex_revocation_revision == Some(1),
+            "durable dispatch omitted or changed the final-use revocation revision"
+        );
+        ensure!(
+            dispatch
+                .codex_revocation_head_sha256
+                .as_deref()
+                .is_some_and(|digest| digest.len() == 64),
+            "durable dispatch omitted the exact final-use revocation-head digest"
+        );
+        ensure!(
+            record
+                .observation
+                .as_ref()
+                .is_some_and(|observed| observed.terminal_observed),
+            "durable owner did not persist the terminal observation"
+        );
 
-    let physical_sends = provider
-        .received_requests()
-        .await
-        .unwrap_or_default()
-        .into_iter()
-        .filter(|request| request.url.path().ends_with("/responses"))
-        .count();
-    ensure!(
-        physical_sends == 1,
-        "runtime.codex product caller sent {physical_sends} physical provider requests instead of exactly one"
-    );
+        let physical_sends = provider
+            .received_requests()
+            .await
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|request| request.url.path().ends_with("/responses"))
+            .count();
+        ensure!(
+            physical_sends == 1,
+            "runtime.codex product caller sent {physical_sends} physical provider requests instead of exactly one"
+        );
 
-    drop(fleet);
-    Ok(())
+        drop(fleet);
+        Ok(())
+    }
+    .await;
+    if let Err(error) = &outcome {
+        eprintln!("runtime.codex product fixture failed before mock verification: {error:#}");
+    }
+    outcome
 }
 
 async fn mount_terminal_response(server: &wiremock::MockServer) {

@@ -30,7 +30,6 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactEvent;
@@ -81,8 +80,15 @@ pub use read_channel::RootArtifactCurrentReadV1;
 
 #[path = "owner_acknowledgement.rs"]
 mod acknowledgement;
+#[path = "owner_retained_fence.rs"]
+mod retained_fence;
+pub(crate) use retained_fence::RetainedArtifactOwnerFence;
+
 #[path = "owner_current_reader.rs"]
 mod current_reader;
+#[path = "owner_record_decode_scope.rs"]
+mod record_decode_scope;
+pub use record_decode_scope::with_artifact_record_decode_scope;
 #[path = "owner_observation.rs"]
 pub(crate) mod owner_observation;
 
@@ -114,7 +120,7 @@ mod pft_sidecars;
 #[path = "owner_publication_suffix.rs"]
 mod publication_suffix;
 #[path = "owner_withdrawal_floor.rs"]
-mod withdrawal_floor;
+pub(crate) mod withdrawal_floor;
 
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
@@ -526,6 +532,8 @@ impl LearningArtifactOwnerHost {
         required_current_head: Option<SignedCurrentArtifactHeadV1>,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
+        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
+        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         // Creation permissions must not depend on the service manager's umask.
         // DirBuilder leaves existing paths and their permissions unchanged.
         let mut directories = fs::DirBuilder::new();
@@ -544,8 +552,6 @@ impl LearningArtifactOwnerHost {
         ] {
             ensure_real_directory(&root, directory)?;
         }
-        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
-        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
         match owner_file_metadata(&fence_path) {
             Ok(_) | Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
@@ -1345,6 +1351,12 @@ fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
 fn decode_checkpoint(
     bytes: &[u8],
 ) -> Result<ArtifactOwnerPublicationCheckpointV1, ArtifactOwnerHostError> {
+    record_decode_scope::decode_checkpoint(bytes, || decode_checkpoint_uncached(bytes))
+}
+
+fn decode_checkpoint_uncached(
+    bytes: &[u8],
+) -> Result<ArtifactOwnerPublicationCheckpointV1, ArtifactOwnerHostError> {
     let text =
         std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
     let fields = text.lines().collect::<Vec<_>>();
@@ -1435,6 +1447,12 @@ fn encode_signed_head(value: &SignedCurrentArtifactHeadV1) -> Vec<u8> {
 }
 
 fn decode_signed_head(bytes: &[u8]) -> Result<SignedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
+    record_decode_scope::decode_head(bytes, || decode_signed_head_uncached(bytes))
+}
+
+fn decode_signed_head_uncached(
+    bytes: &[u8],
+) -> Result<SignedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
     let text =
         std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::CurrentHeadContext)?;
     let fields = text.lines().collect::<Vec<_>>();
@@ -1519,10 +1537,16 @@ fn verify_signature(
     message: &[u8],
     signature: &[u8; 64],
 ) -> Result<(), ArtifactOwnerHostError> {
-    VerifyingKey::from_bytes(verifying_key)
-        .map_err(|_| ArtifactOwnerHostError::InvalidKey)?
-        .verify_strict(message, &Signature::from_bytes(signature))
-        .map_err(|_| ArtifactOwnerHostError::InvalidSignature)
+    crate::signature_verification::verify_exact(verifying_key, message, signature).map_err(
+        |error| match error {
+            crate::signature_verification::SignatureVerificationError::InvalidKey => {
+                ArtifactOwnerHostError::InvalidKey
+            }
+            crate::signature_verification::SignatureVerificationError::InvalidSignature => {
+                ArtifactOwnerHostError::InvalidSignature
+            }
+        },
+    )
 }
 
 fn digest_signer_set(bytes: &mut Vec<u8>, signers: &[TrustedArtifactSignerV1]) {
@@ -2566,6 +2590,100 @@ mod tests {
             ArtifactOwnerHostError::InvalidSignature
         ));
     }
+
+    #[test]
+    fn artifact_signature_scope_preserves_physical_head_reads_and_current_expiry() {
+        use pretty_assertions::assert_eq;
+
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope_digest = withdrawal_scope().digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("owner");
+        let head = signed_head(&key, scope_digest, digest("head"));
+        owner
+            .persist_signed_head_record(&head)
+            .fixture("persist real signed head");
+        let path = owner.signed_head_record_path(&head);
+        let rewrite = |bytes: &[u8]| {
+            let mut file = OpenOptions::new()
+                .write(true)
+                .truncate(true)
+                .open(&path)
+                .fixture("open original head for fixture mutation");
+            file.write_all(bytes).fixture("write original head bytes");
+            file.sync_all().fixture("sync original head mutation");
+        };
+        let start = crate::signature_verification::strict_verifications();
+        crate::with_artifact_signature_verification_scope(|| {
+            assert_eq!(
+                owner
+                    .discover_current_head(/*now*/ 20)
+                    .fixture("discover real head")
+                    .fixture("head exists")
+                    .signed,
+                head,
+            );
+            owner
+                .discover_current_head(/*now*/ 30)
+                .fixture("read the same physical head again")
+                .fixture("head still exists");
+            assert_eq!(
+                crate::signature_verification::strict_verifications() - start,
+                1,
+            );
+            assert!(matches!(
+                owner.discover_current_head(/*now*/ 1_001),
+                Err(ArtifactOwnerHostError::CurrentHeadExpired),
+            ));
+            let mut revoked = trust(&key, scope_digest);
+            revoked.head_signers[0].revoked_at = Some(40);
+            let revoked = ArtifactOwnerVerifierV1::new(revoked).fixture("revoked signer context");
+            let requirement = RegistryHeadRequirementV1 {
+                registry_id: id("learning-artifacts"),
+                minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
+                expected_predecessor_head_digest: Digest32::ZERO,
+                minimum_authority_epoch: 1,
+                now: 40,
+            };
+            assert!(matches!(
+                revoked.verify_signed_head(
+                    &head,
+                    &requirement,
+                    /*require_current_signer*/ true,
+                ),
+                Err(ArtifactOwnerHostError::SignerRevoked),
+            ));
+            let mut changed = head.clone();
+            changed.signature[0] ^= 1;
+            rewrite(&encode_signed_head(&changed));
+            assert!(matches!(
+                owner.discover_current_head(/*now*/ 30),
+                Err(ArtifactOwnerHostError::InvalidSignature),
+            ));
+            rewrite(&encode_signed_head(&head));
+            assert_eq!(
+                owner
+                    .discover_current_head(/*now*/ 30)
+                    .fixture("restored original file is read")
+                    .fixture("restored head exists")
+                    .signed,
+                head,
+            );
+            fs::remove_file(&path).fixture("remove actual head");
+            assert!(
+                owner
+                    .discover_current_head(/*now*/ 30)
+                    .fixture("read the now empty real head directory")
+                    .is_none()
+            );
+        });
+    }
 }
 
 #[cfg(test)]
@@ -2576,6 +2694,9 @@ mod current_reader_tests;
 #[path = "owner_nofollow_tests.rs"]
 mod nofollow_tests;
 
+#[cfg(test)]
+#[path = "owner_host_open_tests.rs"]
+mod open_tests;
 #[cfg(all(test, windows))]
 #[path = "owner_recovered_sync_tests.rs"]
 mod recovered_sync_tests;

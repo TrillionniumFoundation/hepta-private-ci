@@ -285,6 +285,10 @@ impl ProductionOutboxTarget for ProductionHos2Target {
 }
 
 impl FinalUseProductionOutboxTarget for ProductionHos2Target {
+    fn protected_entry(&self) -> crate::ProductionTargetEntry<'_> {
+        crate::ProductionTargetEntry::hos2(self)
+    }
+
     fn destination_id(&self) -> &str {
         HOS2_DESTINATION_V1
     }
