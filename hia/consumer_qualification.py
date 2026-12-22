@@ -3,6 +3,7 @@
 All tests still run through the repository's original just/nextest commands.
 Historical capsules are identity obligations, never previous passing results.
 """
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -387,6 +388,59 @@ def p3_raw_result(path, kind, repo, native, rustc, lock, record):
 
 
 
+def learned_order_source_inventory(repo, directory, value):
+    """Bind the complete current-source declaration already checked by the raw gate."""
+    driver = repo / 'hia/tests/test_cognitive_learned_order_abi.py'
+    contract_path = repo / 'hia/cognitive_learned_order.buffer_contract.json'
+    source = repo / 'hia/cognitive_learned_order.hepta'
+    # Read the producer's literal declaration as data; do not execute a second
+    # copy of its gate or trust the report to choose its own expected inputs.
+    C.identity(driver)
+    declarations = [node.value for node in ast.parse(driver.read_bytes()).body
+                    if isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id == 'QUALIFICATION_PATHS']
+    C.require(len(declarations) == 1, 'learned-order producer source declaration differs')
+    paths = ast.literal_eval(declarations[0])
+    C.require(isinstance(paths, tuple) and paths
+              and all(isinstance(name, str) and name for name in paths)
+              and len(paths) == len(set(paths)),
+              'learned-order producer source paths must be unique')
+    contract_identity, source_identity = C.identity(contract_path), C.identity(source)
+    contract = json.loads(contract_path.read_bytes())
+    rows = contract.get('qualification_sources')
+    C.require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+              and [row.get('path') for row in rows] == list(paths),
+              'learned-order contract and producer source inventory differ')
+    C.require(value.get('current_qualification_sources') == rows,
+              'learned-order reported current source inventory differs')
+    C.require(type(contract.get('source_bytes')) is int
+              and contract['source_bytes'] == source_identity['bytes']
+              and contract.get('source_sha256') == source_identity['sha256'],
+              'learned-order current selector source differs')
+    expected = {str(contract_path): contract_identity['sha256'],
+                str(source): source_identity['sha256']}
+    for row in rows:
+        C.require(set(row) == {'path', 'bytes', 'sha256'} and type(row['bytes']) is int
+                  and row['bytes'] >= 0 and isinstance(row['sha256'], str),
+                  'learned-order qualification source fields differ')
+        relative = Path(row['path'])
+        path = repo / relative
+        C.require(not relative.is_absolute() and '..' not in relative.parts
+                  and relative.as_posix() == row['path']
+                  and path.resolve(strict=True).is_relative_to(repo.resolve(strict=True)),
+                  'learned-order qualification source leaves the frozen repository')
+        identity = C.identity(path)
+        C.require(identity['bytes'] == row['bytes'] and identity['sha256'] == row['sha256'],
+                  'learned-order qualification source bytes differ: ' + row['path'])
+        expected[str(path)] = identity['sha256']
+    library = directory / 'libcodex_hia_cognitive_learned_order.so'
+    expected[str(library)] = C.identity(library)['sha256']
+    C.require(value.get('source_and_library') == expected,
+              'learned-order original source and library inventory differs')
+    return expected
+
+
 def admit_learned_order_result(path, native, record, repo, rustc, lock):
     """Bind the original fresh comparator differential to the current full bundle."""
     value = json.loads(path.read_bytes())
@@ -442,12 +496,7 @@ def admit_learned_order_result(path, native, record, repo, rustc, lock):
         C.require(source.is_relative_to(repo) or source.is_relative_to(directory),
                 'learned-order current input leaves the frozen source/native scope')
         record(source, digest)
-    sources = value['source_and_library']
-    C.require(set(sources) == {str(repo / 'hia/cognitive_learned_order.hepta'),
-                            str(directory / 'libcodex_hia_cognitive_learned_order.so'),
-                            str(repo / 'hia/tests/test_cognitive_learned_order_abi.py'),
-                            str(repo / 'hia/tests/cognitive_learned_order_original.py')},
-            'learned-order original source and library inventory differs')
+    sources = learned_order_source_inventory(repo, directory, value)
     for name, digest in sources.items():
         record(Path(name), digest)
     C.require(work.is_dir() and not work.is_symlink(), 'fresh learned-order oracle output missing')
