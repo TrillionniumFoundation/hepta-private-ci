@@ -97,14 +97,52 @@ impl CognitiveStore {
     /// Capture one coherent bounded owner cut. The host retains/authenticates it
     /// independently; this method does not publish an acknowledgement witness.
     pub async fn recovery_anchor(&self) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(anchor)
+        // A dropped reader must not leave an untracked acquisition or release
+        // this store generation before SQLite finishes the coherent read.
+        // Reading does not acquire write authority or fence later owner writes.
+        let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
+        let pool = self.pool.clone();
+        let open_guard = self._open_guard.clone();
+        let owner = self.owner_agent_id.clone();
+        let (mut reply, pending) = tokio::sync::oneshot::channel();
+        drop(tokio::spawn(async move {
+            let _task = task;
+            let _open_guard = open_guard;
+            let result = async {
+                let mut transaction = pool
+                    .begin_with("BEGIN IMMEDIATE")
+                    .await
+                    .map_err(unavailable)?;
+                // Stop issuing read work after caller cancellation, while
+                // retaining the acquired transaction through rollback ACK.
+                let captured = tokio::select! {
+                    biased;
+                    () = reply.closed() => None,
+                    result = capture(&mut transaction, &owner) => Some(result),
+                };
+                match captured {
+                    Some(Ok(anchor)) => {
+                        transaction.commit().await.map_err(unavailable)?;
+                        Ok(Some(anchor))
+                    }
+                    Some(Err(error)) => match transaction.rollback().await {
+                        Ok(()) => Err(error),
+                        Err(rollback_error) => Err(CognitiveStoreError::Unavailable(format!(
+                            "SQLite rollback was not acknowledged after recovery anchor error ({error}): {rollback_error}"
+                        ))),
+                    },
+                    None => {
+                        transaction.rollback().await.map_err(unavailable)?;
+                        Ok(None)
+                    }
+                }
+            }
+            .await;
+            if let Some(result) = result.transpose() {
+                let _ = reply.send(result);
+            }
+        }));
+        pending.await.map_err(unavailable)?
     }
 
     /// Recover one exact current owner cut into a new writable generation.
@@ -631,3 +669,7 @@ async fn capture(
 #[cfg(test)]
 #[path = "cognitive_store_recovery_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_anchor_lifecycle_tests.rs"]
+mod anchor_lifecycle_tests;
