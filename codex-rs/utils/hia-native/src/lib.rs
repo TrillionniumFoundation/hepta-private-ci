@@ -456,3 +456,8 @@ pub use ndu_preference::ndu_preference;
 mod ndu_aggregation;
 #[cfg(feature = "ndu-aggregation")]
 pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "artifact-lifecycle")]
+mod artifact_lifecycle;
+#[cfg(feature = "artifact-lifecycle")]
+pub use artifact_lifecycle::artifact_lifecycle;

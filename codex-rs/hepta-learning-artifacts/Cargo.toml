@@ -15,7 +15,7 @@ workspace = true
 
 [features]
 default = []
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/artifact-registry-decision"]
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/artifact-registry-decision", "codex-hepta-types/hia-native", "codex-utils-hia-native/artifact-lifecycle"]
 
 [dependencies]
 codex-utils-hia-native = { workspace = true, optional = true }

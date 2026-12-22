@@ -1335,6 +1335,16 @@
         {
           "package": "codex-app-server",
           "path": "codex-rs/app-server"
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-app-server",
+              "path": "codex-rs/app-server"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_app_thread_status_abi.py",
@@ -3218,6 +3228,48 @@
       "authored_from_revision": "9139986e187d767b541c1bd58835a32dd6950afe",
       "integration_parent": "2d228e56bb01826fd9c22e7f02b011319649640b",
       "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
+    },
+    {
+      "module": "artifact_lifecycle",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_lifecycle.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original lifecycle and bounded iteration state-validation predicates only; existing typed owners retain metadata, authority, error ordering and single-writer persistence. Registry production decisions remain in the separate artifact_registry_decision module and its original typed owner. The retained artifact_lifecycle raw oracle still covers the historical registry predicate without selecting it for the current production registry path.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_artifact_lifecycle_abi.py",
+      "source_revision": "c2de36a0ab2b2a8dee9e5c3ec30654cf59a8f60c",
+      "source_git_blob": "5bb74236cce8f9cfc306cacbad0042aad5fdd200",
+      "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b"
     }
   ],
   "platform_components": [
