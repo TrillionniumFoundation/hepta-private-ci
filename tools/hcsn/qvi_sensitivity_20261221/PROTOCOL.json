@@ -1,0 +1,35 @@
+{
+  "schema": "hcsn.qvi.native-sensitivity.protocol.v1",
+  "base_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+  "primal": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+  "target": "exact finite HCSNQ001 Euler/FIFO/B3 law",
+  "models": [
+    "teacher",
+    "trained_raw",
+    "trained_anchored_folded",
+    "teacher_one_initial_B3_knot"
+  ],
+  "sequence_steps": 80,
+  "parameter_coordinates": 166,
+  "input_coordinate_directions": 15,
+  "mixed_parameter_input_directions": 1,
+  "central_difference_steps": [
+    1e-05,
+    1e-06
+  ],
+  "scaled_error": "abs(analytic-fd)/(1+abs(analytic)+abs(fd))",
+  "scaled_error_limit": 5e-06,
+  "mass_tangent_limit": 1e-10,
+  "B3_knot_absolute_error_limit": 2e-08,
+  "outputs_checked": [
+    "all final boundaries",
+    "all active masses",
+    "all refractory masses",
+    "escape ledger",
+    "features",
+    "logits",
+    "cumulative events"
+  ],
+  "data_role": "deterministic numerical verification; no task accuracy or generalization claim",
+  "production_activation": false
+}
