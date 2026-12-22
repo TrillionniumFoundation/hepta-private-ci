@@ -58,10 +58,39 @@ assigning the measurement to a different source hash.
 
 This is a derivative of the particular Euler/FIFO/B3 finite-dimensional model.
 It establishes neither a continuum convergence theorem nor a task-quality or
-training-speed advantage. Earlier project branches already contain automatic
-differentiation and other HCSN variants; the new implementation is specifically
-a hand-written native sensitivity of this retained inference law. The older
+training-speed advantage. In addition to automatic differentiation and other
+HCSN variants, commit
+[`c3a090dc`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c3a090dc05ece8a6c821cd9fc39fd489ec33d38b/research/hcsn_continuous_boundary/mathematics/fv_adjoint/full_network_adjoint.py)
+already contains a hand-written NumPy reverse sweep for this same FV/B3/FIFO
+model, with all 76 hidden and 90 head coordinates. Its
+[`FULL_FEEDBACK_ADJOINT.md`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c3a090dc05ece8a6c821cd9fc39fd489ec33d38b/research/hcsn_continuous_boundary/mathematics/fv_adjoint/FULL_FEEDBACK_ADJOINT.md)
+also develops a conditional full-horizon continuum gradient argument. The new
+contribution is the std-only native Rust implementation, qualification of the
+retained binary format, and actual fixed-head training comparison. It is not
+the first complete derivative of the project model. The older
 R19 max-QVI model and its failed nonsmooth gradient gate remain separate.
 
 Detailed source review, the reverse sweep and a fixed-readout body training
 comparison are maintained as additional stages in this research directory.
+
+## Reverse sensitivities and actual training
+
+`reverse.rs` implements one backward sweep of the retained primal trajectory.
+It returns derivatives of all 166 parameters and every input frame for a logit
+cotangent. It does not call `jvp` once per coordinate. The reset, refractory,
+transport and observation terms are derived in
+[REVERSE_DERIVATION.md](REVERSE_DERIVATION.md).
+
+The completed real-data pilot checked its CE gradient at original fit example
+17, against all 166 parameter coordinates and two central-difference steps.
+All 332 checks passed; maximum scaled error was `4.311203900466541e-9`.
+`training_preflight.rs` executes this check and stops before training on a
+failure. `training_common.rs` supplies the unchanged input and CE conventions.
+The same pilot compared reverse, four JVP directions and central differences
+through 25 equal-SGD updates; see [TRAINING_REPORT.md](TRAINING_REPORT.md).
+
+An earlier, separate synthetic reverse-verifier launch has no confirmed
+terminal result. Its intended four-model validation is not counted as passed.
+The successful pilot's real-data gradient and update-path checks have their
+own execution and saved-observation records. All methods retain the primal
+history; this implementation makes no constant-memory claim.

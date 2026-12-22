@@ -5,6 +5,20 @@ This research executable extends R22's `x >= 0.005` financial value channels to
 coordinates. `DERIVATION.md` proves the near-boundary representation and
 distinguishes equity smooth pasting from first-passage risk gradients.
 
+## Provenance and contribution
+
+The project already implemented the same boundary-inclusive physical domain
+and ten-coordinate derivatives in
+[`equity_near_boundary.rs` at 0640b7a9](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0640b7a9b7aa07a98cb56abc32f734222229cc51/tools/hcsn/native_value_channels_r22_20261102/equity_near_boundary.rs).
+That implementation uses a tenth-order local ODE expansion and a C2 blend;
+its independent verifier already uses the same `expm1` Green representation.
+The present tool directly evaluates that representation with 16-point Gaussian
+quadrature, and independently qualifies it against the original pricing formula
+at 80 decimal digits. It adds a reproducible implementation to this main-line
+research directory. It does not establish priority for the formula, a new
+physical model, or a speed/accuracy advantage over the older implementation.
+The older binary was not rerun in this comparison.
+
 Build on a host with Rust and a compatible scalar libm ABI:
 
 ```sh

@@ -162,3 +162,13 @@ without modification.
 The extension closes the finite financial channel's missing boundary domain.
 Moving-boundary probability transport, renewal/reset gradients, neural task
 quality and native HIA execution are separate model and runtime questions.
+# Provenance note
+
+The near-boundary ODE and Green representation below have an existing project
+precedent at commit `0640b7a9b7aa07a98cb56abc32f734222229cc51`, under
+`tools/hcsn/native_value_channels_r22_20261102`. Its native implementation uses
+an ODE Taylor expansion and C2 blend, while its verifier already uses this
+`expm1` Green integral. This note provides the derivation needed to review the
+present direct-quadrature implementation; it does not claim a newly discovered
+financial formula. See [README.md](README.md) for the precise contribution.
+
