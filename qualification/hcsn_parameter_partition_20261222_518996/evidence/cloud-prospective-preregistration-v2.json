@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.hcsn-fixed-export-partition.preregistration.v2",
+  "status": "PROSPECTIVE_NOT_STAGED_NOT_PLANNED_NOT_EXECUTED",
+  "request_id": "hcsn-part-v2-20261221-518996-350bab82",
+  "source": {
+    "name": "entrypoint.py",
+    "bytes": 40660,
+    "sha256": "350bab82c434f6e9199844b35fe42035b891c20ecbbd7cbf75264debbdf5c915"
+  },
+  "source_components": {
+    "layout_diagnostic_v1": {
+      "bytes": 10094,
+      "sha256": "cc4c4007f8c6b94cce0ef72c654713b25fd27f62bbfdc411c8c0cde374166c47"
+    },
+    "partition_codec_v1": {
+      "bytes": 8467,
+      "sha256": "6346f6c0178b1064d116b4f64a43d4b981490789ffd9539524c964f5d3dd4899"
+    },
+    "finite_experiment_v1": {
+      "bytes": 12737,
+      "sha256": "5d790f2be9f341b8f4f76db4b261679a00e63c2db9770bd4500fc7c10022e3db"
+    },
+    "partition_proof_v1": {
+      "bytes": 9078,
+      "sha256": "cd8b3deccd3d28c90363086e3dd66308ac0fede6fbb8bdab21d88a0cc2947209"
+    }
+  },
+  "verbatim_v1_blocks": {
+    "imports_and_input_pins": {
+      "bytes": 392,
+      "sha256": "678ed97a85e8e222d922ece406c4241ce38e38cc126f82f3916ec7b14429b7be"
+    },
+    "helpers": {
+      "bytes": 3320,
+      "sha256": "958a2e6fb7b474eab88f0ae352945f57b86ae960348a5e5ee158701269e81d44"
+    },
+    "layout_and_diagnostic_core": {
+      "bytes": 4135,
+      "sha256": "c1a1ff3a6c9ab554cb604be8421ae16d3c086a9962778f78f5085a92b1353585"
+    }
+  },
+  "inputs": [
+    {
+      "name": "hcsn-pen-phase-v1.bin",
+      "path": "/home/qian-qi/hepta-hcsn-partition-20261221-518996-colab-v2-idfix/inputs/hcsn-pen-phase-v1.bin",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "name": "hcsn-pen-phase-v1-rows.bin",
+      "path": "/home/qian-qi/hepta-hcsn-partition-20261221-518996-colab-v2-idfix/inputs/hcsn-pen-phase-v1-rows.bin",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_ref": "0ddf21584f78206eeadfb46951a8c6f8d38fa204",
+  "input_readback_origin": "/home/qian-qi/hepta-hcsn-file-20261221-518996/repo",
+  "frozen_v1_request": {
+    "id": "hcsn-fixed-export-closure-v1-20261221-518996-cc4c4007",
+    "state": "NEVER_STAGED_NEVER_PLANNED_NEVER_EXECUTED",
+    "modified": false
+  },
+  "profile_expected": {
+    "name": "private-cpu-process-60-v1",
+    "wall_seconds": 60,
+    "cpu_soft_seconds": 45,
+    "cpu_hard_seconds": 46,
+    "address_space_bytes": 1073741824,
+    "max_single_file_bytes": 4194304,
+    "affinity_cpus": 1
+  },
+  "protocol_sha256_expected": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+  "normal_entrypoint": "/home/qian-qi/.local/bin/hepta-compute",
+  "actual_admission_required": true,
+  "readiness_is_not_admission": true,
+  "named_case_groups": {
+    "coverage": 1,
+    "component_oracle": 25,
+    "positive_assembly": 2,
+    "missing_component": 25,
+    "changed_component": 25,
+    "invalid_component_return": 75,
+    "synthetic_mixed_component": 25,
+    "adjacent_cell_swap": 24,
+    "invalid_metadata": 25,
+    "invalid_budget": 4,
+    "invalid_manifest_pin": 1,
+    "invalid_callback": 1,
+    "callback_failure": 1,
+    "invalid_producer_input": 6,
+    "immutability": 1
+  },
+  "named_case_total": 241,
+  "pass_conditions": [
+    "Exact original input lengths/pins and all original fixed-layout checks",
+    "All eight original rows retained with every float64 diagnostic difference",
+    "Independent field-word oracle and all original bytes covered exactly once",
+    "Exact full-image restoration from 25 logical component references",
+    "All 241 named positive/refusal cases complete with original expected errors",
+    "Metadata/budget refusals precede callbacks; other original I/O errors preserved",
+    "Original input bytes and embedded module sources unchanged after execution",
+    "Complete original runtime terminal, no hidden rerun or cancelled attempt promoted"
+  ],
+  "numerical_comparison": "Descriptive float64 only; no native-f32 equivalence or threshold fitted from observations.",
+  "failure_contract": "Stop on first original exception; record phase, last announced case, type/message and full traceback; re-raise unchanged. Announcements are not success records. Reporting errors do not replace the first failure.",
+  "forced_termination_boundary": "Runtime status and full logs remain authoritative when termination or output storage prevents in-process artifacts.",
+  "artifact_names": [
+    "hcsn_partition_outcome.json",
+    "hcsn_partition_progress.jsonl",
+    "hcsn_partition_execution.json"
+  ],
+  "artifact_total_max_bytes": 65536,
+  "progress_max_bytes": 24576,
+  "adapter_attestations": "Preserve full input/resource/plan/execute/collect observations separately; the scientific-artifact cap does not replace them.",
+  "resource_and_call_limits": "One finite invocation, at most 25 logical references per assembly, fixed 10664-byte logical model budget. Callback allocation/read/deadline limits remain separate.",
+  "scope": "One existing 24-cell, ten-class, eight-point HCSNPD01 numerical backend; local callback store only.",
+  "no_training_or_quality_trial": true,
+  "no_current_owner_or_adoption": true,
+  "no_network_availability_or_throughput_result": true,
+  "no_complete_hepta_or_llm_claim": true,
+  "synthetic_re_pinned_negatives_are_trained_versions": false,
+  "execution_policy": "After full review, normal shim plan, exact actual admission, then one explicit execute of this new identity. Never modify profile/auth/cancellation or rerun uncertain execution.",
+  "preparation_lineage": {
+    "original_job": "1a29cfa704c-d253-90d1",
+    "original_history": "unknown",
+    "future_original_launch_fenced": true,
+    "fence_sha256": "1266c5c59d47022d2c53f70230b980f064f61a7295bcd87c52dec3acbda1fea0",
+    "original_job_replayed": false,
+    "new_output_namespace": "combined-v2-idfix"
+  },
+  "reporting_revision": {
+    "prior_unexecuted_entrypoint_sha256": "c2f67a4ab57affa4d6359c6d137d8b0e2e68aa02be788e601db57c96bc1476f0",
+    "prior_package_preserved": true,
+    "reason": "Best-effort diagnostic formatting/write/flush and close-error reporting must not replace the original exception.",
+    "science_sources_inputs_gates_profile_changed": false
+  },
+  "request_id_revision": {
+    "original_request_id": "hcsn-fixed-export-partition-v2-20261221-518996-reportfix-350bab82",
+    "original_stage_job": "1a29d0bf0a9-d253-9261",
+    "original_plan_job": "1a29d0d52c9-d253-927d",
+    "original_plan_exit": 2,
+    "original_error": "INVALID_REQUEST_ID",
+    "original_id_characters": 65,
+    "deployed_safe_id_regex": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\Z",
+    "new_id_characters": 37,
+    "original_admission_received": false,
+    "original_failure_record": "/home/qian-qi/hepta-hcsn-partition-review-20261221-518996/original-stage-plan-id-rejection-v1.private.json",
+    "original_failure_record_sha256": "fe89106f2ded2d2a21092e86d42605b6cc78d779d6394ee058ebc259889cd968",
+    "scientific_source_inputs_gates_and_profile_changed": false
+  }
+}
