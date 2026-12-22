@@ -34,6 +34,15 @@ The first qualification passed eight tests in 1.965 seconds, original job
 the test assertion is subsequently changed to detach before formatting its diagnostic.
 New adversarial/checkpoint tests require another frozen qualification before training.
 
+The independent adversarial run `1a29b38c3f5-d253-6c97` actually failed four of six tests
+before training: frozen-parameter momentum, legal actor underflow, exception restoration,
+and overlapping counter wrappers. The original source and failure logs are retained.
+Repairs skip/clear frozen gradients and use per-call shallow module views with shared
+immutable parameter references, rather than mutating the original instance's methods.
+The dense reference rejects underflow on its full finite law; selected checks visited
+states only. These are not identical global admission domains. Pairing is qualified on
+the fixed positive-law model, and the dense timing includes its explicit full-law guards.
+
 ## Six paired fits
 
 Three batch seeds: 4103, 5207, 6301. Each uses the same 60 batches of 32 and four iid draws.
