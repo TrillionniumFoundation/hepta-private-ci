@@ -198,3 +198,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [Source-aware Circuit 候选与中断证据](circuit_pending_evidence_20261221/README.md) 保存12文件完整增量、编译与实际取消日志。完整行为门槛尚未通过，联合新进程恢复路径另行验收；本快照未替换生产源码。
 
 [最新 main 研究增量审计](latest_main_research_20261221/README.md) 固定95db28a，核对新增1233条路径和52份README全文，保留现有SCAN局部成功、head196七臂质量拒绝与HIA功能结果的实际边界；包内原始来源和完整研究树可核验。
+
+[保存策略的精确 regret 分解](ownc196_saved_regret_20261221/PUBLISHED.md) 对原305世界的2135候选根值与305个E6根值进行精确自洽核验，保留每策略自身占用、分层差异、原始失败及未执行v2修正。完整结果和原始来源依赖均可重查。

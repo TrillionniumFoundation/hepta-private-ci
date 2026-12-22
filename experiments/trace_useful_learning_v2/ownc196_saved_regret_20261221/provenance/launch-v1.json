@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/python3 -B - <<'PY'\\nfrom pathlib import Path\\nimport hashlib\\nsource=Path('/home/qian-qi/ownc196_regret_audit_d01ae8c518bc_v1.py')\\nraw=source.read_bytes()\\nassert len(raw)==20436 and hashlib.sha256(raw).hexdigest()=='ee00d52b0f1b303a727892a322280e8223e4b796fc4017b95189228ab41013a2'\\nfor name,sha in [('ownc196_regret_protocol_d01ae8c518bc_v1.json','651cd91b5f24de7aa439be9b33d9d48c279e6b9b9e0c5832bd46a729646984b5'),('ownc196_regret_scope_addendum_d01ae8c518bc_v1.json','023dfc99d3fa32bafee94a40a5453a0cc9bbefce7a6cfb9cc99ca240443ca004')]:\\n assert hashlib.sha256((source.parent/name).read_bytes()).hexdigest()==sha\\nexec(compile(raw,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\\nPY\"\n    ],\n    \"created_unix_ms\": 1797901712483,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29b4afc63-d253-6e3a\",\n    \"idempotency_key\": \"ownc196-saved-exact-regret-audit-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29b4afc63-d253-6e3a\",\n    \"request_digest\": \"40de9860d08f943fd94e792bb8d12bbae93f539012b849c38c9631bee23d6ff7\",\n    \"request_fingerprint\": 4674341004840506431,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29b4afc63-d253-6e3a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29b4afc63-d253-6e3a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,10 @@
+--- a/ownc196_regret_audit.py
++++ b/ownc196_regret_audit.py
+@@ -227,6 +227,7 @@
+                     aggregate_display={a:{k:v['display'] for k,v in x.get('mean_candidate_minus_E6_channels',{}).items()} for a,x in aggregate['all'].items()})
+         need(not any(x in sys.modules for x in ('numpy','torch','value_core','exact_graph','head_common')),'no scientific/model module import')
+     except BaseException as e:
++        result['completed']=False
+         result['error']={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()}
+     result.update(counts=dict(counts),CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-start,
+         max_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,output_bytes_before_final_metadata=total_output,

@@ -1,0 +1,384 @@
+{
+  "schema_actual": {
+    "archive": "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+    "archive_expected_sha256": "0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641",
+    "archive_current_bytes": 152472944,
+    "archive_index": {
+      "bytes": 15339331,
+      "sha256": "05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553",
+      "schema": "hepta.immutable-logical-file-cas-archive.v1",
+      "logical_files": 41050,
+      "assets": 20219
+    },
+    "world_count": 305,
+    "state_count": 134211,
+    "regret_logical_count": 2135,
+    "regret_compressed_bytes": 7557841,
+    "regret_example": {
+      "keys": [
+        "summary",
+        "terms"
+      ],
+      "summary": {
+        "continuation": {
+          "display": 6.938893903907228e-18,
+          "exact": "1/144115188075855872"
+        },
+        "scope": "same normalized legacy own-C/learned graph only",
+        "terminal": {
+          "display": 0,
+          "exact": "0"
+        },
+        "total": {
+          "display": 6.938893903907228e-18,
+          "exact": "1/144115188075855872"
+        }
+      },
+      "terms": 368,
+      "first_term": {
+        "action": 1,
+        "contribution": "0",
+        "gap": "0",
+        "occupancy": "1",
+        "state": 0
+      }
+    },
+    "case_example": {
+      "case_id": "old33_00_old_00",
+      "fit": true,
+      "forward50": "inputs/cases/development_000/E6_FORWARD50.f64le.gz",
+      "group": "development177",
+      "head_producer": "original AST @; prior epoch241",
+      "ordinal": 0,
+      "output_name": "development_000",
+      "source_ordinal": 0,
+      "split": "old",
+      "states": 368,
+      "teacher_graph": "inputs/cases/development_000/C_RAW_OWN_GRAPH.json.gz",
+      "teacher_optimal": "inputs/cases/development_000/C_OPTIMAL.json.gz",
+      "world": "inputs/cases/development_000/WORLD.json.gz"
+    },
+    "evaluation_case_example": {
+      "baselines": {
+        "e6": {
+          "actions": "/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/e6_ACTIONS.u8",
+          "canonical": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_CANONICAL_VALUES.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_CANONICAL_VALUES.json.gz"
+          },
+          "legacy": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_LEGACY_VALUES.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_LEGACY_VALUES.json.gz"
+          },
+          "pmf": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_COMPLETE_PMF.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_COMPLETE_PMF.json.gz"
+          }
+        },
+        "r3": {
+          "actions": "/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/r3_ACTIONS.u8",
+          "canonical": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_CANONICAL_VALUES.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_CANONICAL_VALUES.json.gz"
+          },
+          "legacy": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_LEGACY_VALUES.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_LEGACY_VALUES.json.gz"
+          },
+          "pmf": {
+            "independent": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_COMPLETE_PMF.json.gz",
+            "learned": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_COMPLETE_PMF.json.gz"
+          }
+        }
+      },
+      "output_name": "development_000",
+      "source_root": "/tmp/wsp0b80-six-arm-rog-v1",
+      "summary": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/SUMMARY.json",
+      "world": "/tmp/wsp0b80-six-arm-rog-v1/evaluation_inputs/development_000/WORLD.json.gz"
+    },
+    "C_optimal_keys": [
+      "gaps",
+      "normalization",
+      "optimal_actions_bitset",
+      "q",
+      "raw_graph_sha256",
+      "schema",
+      "values"
+    ],
+    "C_optimal_count": 368,
+    "C_optimal_root": "4938640643257399344604073938322571/10384593717069535209109325470498816",
+    "C_first_gap": [
+      "4938640643257399344604073938322571/10384593717069535209109325470498816",
+      "0",
+      "475565344816843593579900186979553533403005058307825699992105718420699956788039452445/3885337784451333263365961573303903305669079112784017814080912482326461908769512095744",
+      null,
+      "2201138878528079613640373179168715/10384593717069535209109325470498816",
+      "7676142407986719075567774697476427/10384593717069535209109325470498816"
+    ],
+    "candidate_value_root": "1234660160814349818136619975098867/2596148429267383802277331367624704",
+    "candidate_pmf_keys": [
+      "bucket_entries",
+      "calls",
+      "continuation",
+      "cvar95",
+      "firsthit_exact",
+      "mean",
+      "occupancy_exact",
+      "path_edges",
+      "payoff",
+      "task_fees"
+    ],
+    "candidate_occupancy_count": 368,
+    "baseline_keys": [
+      "bucket_entries",
+      "cvar95",
+      "firsthit_exact",
+      "mean",
+      "occupancy_exact",
+      "path_edges",
+      "payoff"
+    ],
+    "baseline_occupancy_count": 368,
+    "baseline_actions_bytes": 368,
+    "baseline_value_root": "15392354605319379/72057594037927936",
+    "world_keys": [
+      "masks",
+      "public",
+      "root",
+      "states"
+    ],
+    "verified_assets": [
+      {
+        "logical": "v3/INPUT_MANIFEST.json",
+        "bytes": 2220166,
+        "sha256": "9befdfc51df8ad9ddd74362041a842a6cb052589bd3742e742c4511d29da1368",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/INPUT_MANIFEST.json"
+      },
+      {
+        "logical": "v3/EVALUATION_DECLARED_INPUTS.json",
+        "bytes": 1443187,
+        "sha256": "d91124774eaf4749953d270de64bc32171d7d82c523bfc05d8ff39ebf2f4192a",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/EVALUATION_DECLARED_INPUTS.json"
+      },
+      {
+        "logical": "v3/evaluation/development_000/direct_joint196_C_REGRET.json.gz",
+        "bytes": 2090,
+        "sha256": "a6379f5dcc1b24c244ded5a13fe56018252abfea8848f412ddb3cc495c55c1bb",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_C_REGRET.json.gz"
+      },
+      {
+        "logical": "v3/evaluation/development_000/direct_joint196_learned_COMPLETE_PMF.json.gz",
+        "bytes": 517,
+        "sha256": "ffa491f7ee8f66dcc5f775e00f4fbb0a63634be0dc86eaf62a05025b91642ba2",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_learned_COMPLETE_PMF.json.gz"
+      },
+      {
+        "logical": "v3/evaluation/development_000/direct_joint196_learned_LEGACY_VALUES.json.gz",
+        "bytes": 2585,
+        "sha256": "047da286f212131e840258a37d3adac7ba2af80995e1e2dc000397741ac60cdb",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_learned_LEGACY_VALUES.json.gz"
+      },
+      {
+        "logical": "v3/inputs/cases/development_000/C_OPTIMAL.json.gz",
+        "bytes": 16635,
+        "sha256": "ef0ca3179a3c212f23e350ad54e9b3ede04ce7a1982b55909de768fcf25ad9fc",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/inputs/cases/development_000/C_OPTIMAL.json.gz"
+      },
+      {
+        "logical": "v3/inputs/cases/development_000/WORLD.json.gz",
+        "bytes": 2690,
+        "sha256": "cb0b6c26b460e8d05c39c2199381aecd612408c7bb9a222d8a06cf8e77085908",
+        "source_path": "/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/inputs/cases/development_000/WORLD.json.gz"
+      },
+      {
+        "logical": "evaluation_inputs/01511",
+        "bytes": 283,
+        "sha256": "643b34df251a6a410faca8754a0a836453eecae169223a8663689ab5574b5980",
+        "source_path": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_COMPLETE_PMF.json.gz"
+      },
+      {
+        "logical": "evaluation_inputs/01024",
+        "bytes": 368,
+        "sha256": "05ac8258596d6faa64867a83e7865b4474c7c4cd9b8b03520b33f6171b947e19",
+        "source_path": "/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/e6_ACTIONS.u8"
+      },
+      {
+        "logical": "evaluation_inputs/01512",
+        "bytes": 2218,
+        "sha256": "f4b87207e24fc4a7ceb4d804bb6090862eecac604e744efd5ddf935a22e8242e",
+        "source_path": "/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_LEGACY_VALUES.json.gz"
+      }
+    ],
+    "new_Actor": 0,
+    "new_fit": 0,
+    "new_DP": 0,
+    "wall_seconds": 0.1308215009048581
+  },
+  "schema_v1": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797901138478,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a29b42365f-d253-6d86\",\n  \"launch_nonce\": \"f39dfa6f37037fe068321220480e8fbb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 318,\n      \"stored\": 318\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b42365f-d253-6d86\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737464696e3e222c206c696e652031352c20696e203c6d6f64756c653e0a202046696c6520223c737464696e3e222c206c696e652031302c20696e20726a0a202046696c6520222f7573722f6c69622f707974686f6e332e31342f6a736f6e2f5f5f696e69745f5f2e7079222c206c696e65203334372c20696e206c6f6164730a2020202073203d20732e6465636f6465286465746563745f656e636f64696e672873292c2027737572726f676174657061737327290a556e69636f64654465636f64654572726f723a20277574662d382720636f6465632063616e2774206465636f64652062797465203078386220696e20706f736974696f6e20313a20696e76616c696420737461727420627974650a\",\n    \"eof\": true,\n    \"next_offset\": 318,\n    \"offset\": 0,\n    \"size\": 318,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 15, in <module>\\n  File \\\"<stdin>\\\", line 10, in rj\\n  File \\\"/usr/lib/python3.14/json/__init__.py\\\", line 347, in loads\\n    s = s.decode(detect_encoding(s), 'surrogatepass')\\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "schema_v2": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797901175491,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29b42c721-d253-6d92\",\n  \"launch_nonce\": \"efbe94ecb59bb83d37c1902f3124139a\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 7357,\n      \"stored\": 7357\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b42c721-d253-6d92\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6d706c657465642d617263686976652d32303236313232312f48657074615f4f776e435f486561643139365f436f6d706c6574655f436f6d70617269736f6e5f32303236313232315f306238302e707269766174652e7a6970222c2022617263686976655f65787065637465645f736861323536223a202230353736633164373132636538623835323734323235306432353562376464346139653131313132316138613539636464636537326664633666316334363431222c2022617263686976655f63757272656e745f6279746573223a203135323437323934342c2022617263686976655f696e646578223a207b226279746573223a2031353333393333312c2022736861323536223a202230356564613936616238343161383132323730353334376231306634323935326561306634636231353632613833356230373437666431613536653164353533222c2022736368656d61223a202268657074612e696d6d757461626c652d6c6f676963616c2d66696c652d6361732d617263686976652e7631222c20226c6f676963616c5f66696c6573223a2034313035302c2022617373657473223a2032303231397d2c2022776f726c645f636f756e74223a203330352c202273746174655f636f756e74223a203133343231312c20227265677265745f6c6f676963616c5f636f756e74223a20323133352c20227265677265745f636f6d707265737365645f6279746573223a20373535373834312c20227265677265745f6578616d706c65223a207b226b657973223a205b2273756d6d617279222c20227465726d73225d2c202273756d6d617279223a207b22636f6e74696e756174696f6e223a207b22646973706c6179223a20362e393338383933393033393037323238652d31382c20226578616374223a2022312f313434313135313838303735383535383732227d2c202273636f7065223a202273616d65206e6f726d616c697a6564206c6567616379206f776e2d432f6c6561726e6564206772617068206f6e6c79222c20227465726d696e616c223a207b22646973706c6179223a20302e302c20226578616374223a202230227d2c2022746f74616c223a207b22646973706c6179223a20362e393338383933393033393037323238652d31382c20226578616374223a2022312f313434313135313838303735383535383732227d7d2c20227465726d73223a203336382c202266697273745f7465726d223a207b22616374696f6e223a20312c2022636f6e747269627574696f6e223a202230222c2022676170223a202230222c20226f63637570616e6379223a202231222c20227374617465223a20307d7d2c2022636173655f6578616d706c65223a207b22636173655f6964223a20226f6c6433335f30305f6f6c645f3030222c2022666974223a20747275652c2022666f72776172643530223a2022696e707574732f63617365732f646576656c6f706d656e745f3030302f45365f464f525741524435302e6636346c652e677a222c202267726f7570223a2022646576656c6f706d656e74313737222c2022686561645f70726f6475636572223a20226f726967696e616c2041535420403b207072696f722065706f6368323431222c20226f7264696e616c223a20302c20226f75747075745f6e616d65223a2022646576656c6f706d656e745f303030222c2022736f757263655f6f7264696e616c223a20302c202273706c6974223a20226f6c64222c2022737461746573223a203336382c2022746561636865725f6772617068223a2022696e707574732f63617365732f646576656c6f706d656e745f3030302f435f5241575f4f574e5f47524150482e6a736f6e2e677a222c2022746561636865725f6f7074696d616c223a2022696e707574732f63617365732f646576656c6f706d656e745f3030302f435f4f5054494d414c2e6a736f6e2e677a222c2022776f726c64223a2022696e707574732f63617365732f646576656c6f706d656e745f3030302f574f524c442e6a736f6e2e677a227d2c20226576616c756174696f6e5f636173655f6578616d706c65223a207b22626173656c696e6573223a207b226536223a207b22616374696f6e73223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f616c6c6f7765642f646576656c6f706d656e745f3030302f65365f414354494f4e532e7538222c202263616e6f6e6963616c223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f696e646570656e64656e745f43414e4f4e4943414c5f56414c5545532e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f6c6561726e65645f43414e4f4e4943414c5f56414c5545532e6a736f6e2e677a227d2c20226c6567616379223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f696e646570656e64656e745f4c45474143595f56414c5545532e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f6c6561726e65645f4c45474143595f56414c5545532e6a736f6e2e677a227d2c2022706d66223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f696e646570656e64656e745f434f4d504c4554455f504d462e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f6c6561726e65645f434f4d504c4554455f504d462e6a736f6e2e677a227d7d2c20227233223a207b22616374696f6e73223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f616c6c6f7765642f646576656c6f706d656e745f3030302f72335f414354494f4e532e7538222c202263616e6f6e6963616c223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f696e646570656e64656e745f43414e4f4e4943414c5f56414c5545532e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f6c6561726e65645f43414e4f4e4943414c5f56414c5545532e6a736f6e2e677a227d2c20226c6567616379223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f696e646570656e64656e745f4c45474143595f56414c5545532e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f6c6561726e65645f4c45474143595f56414c5545532e6a736f6e2e677a227d2c2022706d66223a207b22696e646570656e64656e74223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f696e646570656e64656e745f434f4d504c4554455f504d462e6a736f6e2e677a222c20226c6561726e6564223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f72335f6c6561726e65645f434f4d504c4554455f504d462e6a736f6e2e677a227d7d7d2c20226f75747075745f6e616d65223a2022646576656c6f706d656e745f303030222c2022736f757263655f726f6f74223a20222f746d702f777370306238302d7369782d61726d2d726f672d7631222c202273756d6d617279223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f53554d4d4152592e6a736f6e222c2022776f726c64223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e5f696e707574732f646576656c6f706d656e745f3030302f574f524c442e6a736f6e2e677a227d2c2022435f6f7074696d616c5f6b657973223a205b2267617073222c20226e6f726d616c697a6174696f6e222c20226f7074696d616c5f616374696f6e735f626974736574222c202271222c20227261775f67726170685f736861323536222c2022736368656d61222c202276616c756573225d2c2022435f6f7074696d616c5f636f756e74223a203336382c2022435f6f7074696d616c5f726f6f74223a2022343933383634303634333235373339393334343630343037333933383332323537312f3130333834353933373137303639353335323039313039333235343730343938383136222c2022435f66697273745f676170223a205b22343933383634303634333235373339393334343630343037333933383332323537312f3130333834353933373137303639353335323039313039333235343730343938383136222c202230222c20223437353536353334343831363834333539333537393930303138363937393535333533333430333030353035383330373832353639393939323130353731383432303639393935363738383033393435323434352f33383835333337373834343531333333323633333635393631353733333033393033333035363639303739313132373834303137383134303830393132343832333236343631393038373639353132303935373434222c206e756c6c2c2022323230313133383837383532383037393631333634303337333137393136383731352f3130333834353933373137303639353335323039313039333235343730343938383136222c2022373637363134323430373938363731393037353536373737343639373437363432372f3130333834353933373137303639353335323039313039333235343730343938383136225d2c202263616e6469646174655f76616c75655f726f6f74223a2022313233343636303136303831343334393831383133363631393937353039383836372f32353936313438343239323637333833383032323737333331333637363234373034222c202263616e6469646174655f706d665f6b657973223a205b226275636b65745f656e7472696573222c202263616c6c73222c2022636f6e74696e756174696f6e222c2022637661723935222c202266697273746869745f6578616374222c20226d65616e222c20226f63637570616e63795f6578616374222c2022706174685f6564676573222c20227061796f6666222c20227461736b5f66656573225d2c202263616e6469646174655f6f63637570616e63795f636f756e74223a203336382c2022626173656c696e655f6b657973223a205b226275636b65745f656e7472696573222c2022637661723935222c202266697273746869745f6578616374222c20226d65616e222c20226f63637570616e63795f6578616374222c2022706174685f6564676573222c20227061796f6666225d2c2022626173656c696e655f6f63637570616e63795f636f756e74223a203336382c2022626173656c696e655f616374696f6e735f6279746573223a203336382c2022626173656c696e655f76616c75655f726f6f74223a202231353339323335343630353331393337392f3732303537353934303337393237393336222c2022776f726c645f6b657973223a205b226d61736b73222c20227075626c6963222c2022726f6f74222c2022737461746573225d2c202276657269666965645f617373657473223a205b7b226c6f676963616c223a202276332f494e5055545f4d414e49464553542e6a736f6e222c20226279746573223a20323232303136362c2022736861323536223a202239626566646663353164663861643964646437343336323034316138343261366362303532353839626433373432653734326334353131643239646131333638222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f494e5055545f4d414e49464553542e6a736f6e227d2c207b226c6f676963616c223a202276332f4556414c554154494f4e5f4445434c415245445f494e505554532e6a736f6e222c20226279746573223a20313434333138372c2022736861323536223a202264393131323437373465616634373439393533643237306465363462633332313731643764383263353233626663303564386666333965626632663431393261222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f4556414c554154494f4e5f4445434c415245445f494e505554532e6a736f6e227d2c207b226c6f676963616c223a202276332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f435f5245475245542e6a736f6e2e677a222c20226279746573223a20323039302c2022736861323536223a202261363337396635646363316232346332343464656435613133666535363031383235326162666561383834386634313264646233636334393563353563316262222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f435f5245475245542e6a736f6e2e677a227d2c207b226c6f676963616c223a202276332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f6c6561726e65645f434f4d504c4554455f504d462e6a736f6e2e677a222c20226279746573223a203531372c2022736861323536223a202266666134393166376565386636366463633566373735653030663466626230613633363334626530646338366561663632613035303235623931363432626132222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f6c6561726e65645f434f4d504c4554455f504d462e6a736f6e2e677a227d2c207b226c6f676963616c223a202276332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f6c6561726e65645f4c45474143595f56414c5545532e6a736f6e2e677a222c20226279746573223a20323538352c2022736861323536223a202230343764613238366632313231333165383430323538613337643361646163376261326166383039393565316532646330303033393737343161633630636462222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f6576616c756174696f6e2f646576656c6f706d656e745f3030302f6469726563745f6a6f696e743139365f6c6561726e65645f4c45474143595f56414c5545532e6a736f6e2e677a227d2c207b226c6f676963616c223a202276332f696e707574732f63617365732f646576656c6f706d656e745f3030302f435f4f5054494d414c2e6a736f6e2e677a222c20226279746573223a2031363633352c2022736861323536223a202265663063613331373961336332313266323365333530616435346539623365646530346365376131393832623535393039646537363866636632356164396663222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f696e707574732f63617365732f646576656c6f706d656e745f3030302f435f4f5054494d414c2e6a736f6e2e677a227d2c207b226c6f676963616c223a202276332f696e707574732f63617365732f646576656c6f706d656e745f3030302f574f524c442e6a736f6e2e677a222c20226279746573223a20323639302c2022736861323536223a202263623062366332366234363065386430356333396332313939333831616563643631323430386337626239613232326438613036636638653737303835393038222c2022736f757263655f70617468223a20222f686f6d652f7169616e2d71692f777370306238302d6f776e632d686561643139362d636f6e74696e756174696f6e2d76332f696e707574732f63617365732f646576656c6f706d656e745f3030302f574f524c442e6a736f6e2e677a227d2c207b226c6f676963616c223a20226576616c756174696f6e5f696e707574732f3031353131222c20226279746573223a203238332c2022736861323536223a202236343362333464663235316136613431306661636138373534613061383336343533656563616531363932323361383636333638396162353537346235393830222c2022736f757263655f70617468223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f6c6561726e65645f434f4d504c4554455f504d462e6a736f6e2e677a227d2c207b226c6f676963616c223a20226576616c756174696f6e5f696e707574732f3031303234222c20226279746573223a203336382c2022736861323536223a202230356163383235383539366436666161363438363761383365373836356234343734633763346364396238623033353230623333663631373162393437653139222c2022736f757263655f70617468223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f616c6c6f7765642f646576656c6f706d656e745f3030302f65365f414354494f4e532e7538227d2c207b226c6f676963616c223a20226576616c756174696f6e5f696e707574732f3031353132222c20226279746573223a20323231382c2022736861323536223a202266346238373230376532346663346137636562346438303462623630393038363265656361633630346537343465666435646466393335613232653832343265222c2022736f757263655f70617468223a20222f746d702f777370306238302d7369782d61726d2d726f672d76312f6576616c756174696f6e2f646576656c6f706d656e745f3030302f65365f6c6561726e65645f4c45474143595f56414c5545532e6a736f6e2e677a227d5d2c20226e65775f4163746f72223a20302c20226e65775f666974223a20302c20226e65775f4450223a20302c202277616c6c5f7365636f6e6473223a20302e313330383231353030393034383538317d0a\",\n    \"eof\": true,\n    \"next_offset\": 7357,\n    \"offset\": 0,\n    \"size\": 7357,\n    \"text\": \"{\\\"archive\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\\\", \\\"archive_expected_sha256\\\": \\\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\\\", \\\"archive_current_bytes\\\": 152472944, \\\"archive_index\\\": {\\\"bytes\\\": 15339331, \\\"sha256\\\": \\\"05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553\\\", \\\"schema\\\": \\\"hepta.immutable-logical-file-cas-archive.v1\\\", \\\"logical_files\\\": 41050, \\\"assets\\\": 20219}, \\\"world_count\\\": 305, \\\"state_count\\\": 134211, \\\"regret_logical_count\\\": 2135, \\\"regret_compressed_bytes\\\": 7557841, \\\"regret_example\\\": {\\\"keys\\\": [\\\"summary\\\", \\\"terms\\\"], \\\"summary\\\": {\\\"continuation\\\": {\\\"display\\\": 6.938893903907228e-18, \\\"exact\\\": \\\"1/144115188075855872\\\"}, \\\"scope\\\": \\\"same normalized legacy own-C/learned graph only\\\", \\\"terminal\\\": {\\\"display\\\": 0.0, \\\"exact\\\": \\\"0\\\"}, \\\"total\\\": {\\\"display\\\": 6.938893903907228e-18, \\\"exact\\\": \\\"1/144115188075855872\\\"}}, \\\"terms\\\": 368, \\\"first_term\\\": {\\\"action\\\": 1, \\\"contribution\\\": \\\"0\\\", \\\"gap\\\": \\\"0\\\", \\\"occupancy\\\": \\\"1\\\", \\\"state\\\": 0}}, \\\"case_example\\\": {\\\"case_id\\\": \\\"old33_00_old_00\\\", \\\"fit\\\": true, \\\"forward50\\\": \\\"inputs/cases/development_000/E6_FORWARD50.f64le.gz\\\", \\\"group\\\": \\\"development177\\\", \\\"head_producer\\\": \\\"original AST @; prior epoch241\\\", \\\"ordinal\\\": 0, \\\"output_name\\\": \\\"development_000\\\", \\\"source_ordinal\\\": 0, \\\"split\\\": \\\"old\\\", \\\"states\\\": 368, \\\"teacher_graph\\\": \\\"inputs/cases/development_000/C_RAW_OWN_GRAPH.json.gz\\\", \\\"teacher_optimal\\\": \\\"inputs/cases/development_000/C_OPTIMAL.json.gz\\\", \\\"world\\\": \\\"inputs/cases/development_000/WORLD.json.gz\\\"}, \\\"evaluation_case_example\\\": {\\\"baselines\\\": {\\\"e6\\\": {\\\"actions\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/e6_ACTIONS.u8\\\", \\\"canonical\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_CANONICAL_VALUES.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_CANONICAL_VALUES.json.gz\\\"}, \\\"legacy\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_LEGACY_VALUES.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_LEGACY_VALUES.json.gz\\\"}, \\\"pmf\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_independent_COMPLETE_PMF.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_COMPLETE_PMF.json.gz\\\"}}, \\\"r3\\\": {\\\"actions\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/r3_ACTIONS.u8\\\", \\\"canonical\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_CANONICAL_VALUES.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_CANONICAL_VALUES.json.gz\\\"}, \\\"legacy\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_LEGACY_VALUES.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_LEGACY_VALUES.json.gz\\\"}, \\\"pmf\\\": {\\\"independent\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_independent_COMPLETE_PMF.json.gz\\\", \\\"learned\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/r3_learned_COMPLETE_PMF.json.gz\\\"}}}, \\\"output_name\\\": \\\"development_000\\\", \\\"source_root\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1\\\", \\\"summary\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/SUMMARY.json\\\", \\\"world\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation_inputs/development_000/WORLD.json.gz\\\"}, \\\"C_optimal_keys\\\": [\\\"gaps\\\", \\\"normalization\\\", \\\"optimal_actions_bitset\\\", \\\"q\\\", \\\"raw_graph_sha256\\\", \\\"schema\\\", \\\"values\\\"], \\\"C_optimal_count\\\": 368, \\\"C_optimal_root\\\": \\\"4938640643257399344604073938322571/10384593717069535209109325470498816\\\", \\\"C_first_gap\\\": [\\\"4938640643257399344604073938322571/10384593717069535209109325470498816\\\", \\\"0\\\", \\\"475565344816843593579900186979553533403005058307825699992105718420699956788039452445/3885337784451333263365961573303903305669079112784017814080912482326461908769512095744\\\", null, \\\"2201138878528079613640373179168715/10384593717069535209109325470498816\\\", \\\"7676142407986719075567774697476427/10384593717069535209109325470498816\\\"], \\\"candidate_value_root\\\": \\\"1234660160814349818136619975098867/2596148429267383802277331367624704\\\", \\\"candidate_pmf_keys\\\": [\\\"bucket_entries\\\", \\\"calls\\\", \\\"continuation\\\", \\\"cvar95\\\", \\\"firsthit_exact\\\", \\\"mean\\\", \\\"occupancy_exact\\\", \\\"path_edges\\\", \\\"payoff\\\", \\\"task_fees\\\"], \\\"candidate_occupancy_count\\\": 368, \\\"baseline_keys\\\": [\\\"bucket_entries\\\", \\\"cvar95\\\", \\\"firsthit_exact\\\", \\\"mean\\\", \\\"occupancy_exact\\\", \\\"path_edges\\\", \\\"payoff\\\"], \\\"baseline_occupancy_count\\\": 368, \\\"baseline_actions_bytes\\\": 368, \\\"baseline_value_root\\\": \\\"15392354605319379/72057594037927936\\\", \\\"world_keys\\\": [\\\"masks\\\", \\\"public\\\", \\\"root\\\", \\\"states\\\"], \\\"verified_assets\\\": [{\\\"logical\\\": \\\"v3/INPUT_MANIFEST.json\\\", \\\"bytes\\\": 2220166, \\\"sha256\\\": \\\"9befdfc51df8ad9ddd74362041a842a6cb052589bd3742e742c4511d29da1368\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/INPUT_MANIFEST.json\\\"}, {\\\"logical\\\": \\\"v3/EVALUATION_DECLARED_INPUTS.json\\\", \\\"bytes\\\": 1443187, \\\"sha256\\\": \\\"d91124774eaf4749953d270de64bc32171d7d82c523bfc05d8ff39ebf2f4192a\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/EVALUATION_DECLARED_INPUTS.json\\\"}, {\\\"logical\\\": \\\"v3/evaluation/development_000/direct_joint196_C_REGRET.json.gz\\\", \\\"bytes\\\": 2090, \\\"sha256\\\": \\\"a6379f5dcc1b24c244ded5a13fe56018252abfea8848f412ddb3cc495c55c1bb\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_C_REGRET.json.gz\\\"}, {\\\"logical\\\": \\\"v3/evaluation/development_000/direct_joint196_learned_COMPLETE_PMF.json.gz\\\", \\\"bytes\\\": 517, \\\"sha256\\\": \\\"ffa491f7ee8f66dcc5f775e00f4fbb0a63634be0dc86eaf62a05025b91642ba2\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_learned_COMPLETE_PMF.json.gz\\\"}, {\\\"logical\\\": \\\"v3/evaluation/development_000/direct_joint196_learned_LEGACY_VALUES.json.gz\\\", \\\"bytes\\\": 2585, \\\"sha256\\\": \\\"047da286f212131e840258a37d3adac7ba2af80995e1e2dc000397741ac60cdb\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/evaluation/development_000/direct_joint196_learned_LEGACY_VALUES.json.gz\\\"}, {\\\"logical\\\": \\\"v3/inputs/cases/development_000/C_OPTIMAL.json.gz\\\", \\\"bytes\\\": 16635, \\\"sha256\\\": \\\"ef0ca3179a3c212f23e350ad54e9b3ede04ce7a1982b55909de768fcf25ad9fc\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/inputs/cases/development_000/C_OPTIMAL.json.gz\\\"}, {\\\"logical\\\": \\\"v3/inputs/cases/development_000/WORLD.json.gz\\\", \\\"bytes\\\": 2690, \\\"sha256\\\": \\\"cb0b6c26b460e8d05c39c2199381aecd612408c7bb9a222d8a06cf8e77085908\\\", \\\"source_path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-continuation-v3/inputs/cases/development_000/WORLD.json.gz\\\"}, {\\\"logical\\\": \\\"evaluation_inputs/01511\\\", \\\"bytes\\\": 283, \\\"sha256\\\": \\\"643b34df251a6a410faca8754a0a836453eecae169223a8663689ab5574b5980\\\", \\\"source_path\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_COMPLETE_PMF.json.gz\\\"}, {\\\"logical\\\": \\\"evaluation_inputs/01024\\\", \\\"bytes\\\": 368, \\\"sha256\\\": \\\"05ac8258596d6faa64867a83e7865b4474c7c4cd9b8b03520b33f6171b947e19\\\", \\\"source_path\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/allowed/development_000/e6_ACTIONS.u8\\\"}, {\\\"logical\\\": \\\"evaluation_inputs/01512\\\", \\\"bytes\\\": 2218, \\\"sha256\\\": \\\"f4b87207e24fc4a7ceb4d804bb6090862eecac604e744efd5ddf935a22e8242e\\\", \\\"source_path\\\": \\\"/tmp/wsp0b80-six-arm-rog-v1/evaluation/development_000/e6_learned_LEGACY_VALUES.json.gz\\\"}], \\\"new_Actor\\\": 0, \\\"new_fit\\\": 0, \\\"new_DP\\\": 0, \\\"wall_seconds\\\": 0.1308215009048581}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "archive_current_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\",\"sha256\":\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\",\"size\":152472944,\"version\":\"66306:34771687:152472944:1797895111121768337:1797895111121768337\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "archive_current_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/ARCHIVE_RECEIPT.json\",\"sha256\":\"796ed37afede85e033558a061af9feb2cfc8f5a5dbfdf346ca2fae79e63a4f98\",\"size\":704,\"text\":\"{\\\"CPU_seconds\\\":4.764131049,\\\"all_assets_readback_verified\\\":true,\\\"archive\\\":\\\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\\\",\\\"bytes\\\":152472944,\\\"counts\\\":{\\\"applied_manifest_files\\\":5573,\\\"evaluation_manifest_files\\\":15558,\\\"fit_manifest_files\\\":958},\\\"index\\\":{\\\"bytes\\\":15339331,\\\"sha256\\\":\\\"05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553\\\"},\\\"logical_bytes\\\":363315495,\\\"logical_files\\\":41050,\\\"max_RSS_KiB\\\":297276,\\\"new_DP\\\":0,\\\"new_fit_steps\\\":0,\\\"new_model_calls\\\":0,\\\"sha256\\\":\\\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\\\",\\\"unique_asset_bytes\\\":193074282,\\\"unique_assets\\\":20219,\\\"wall_seconds\\\":5.661513046128675}\\n\",\"version\":\"66306:34771689:704:1797895112029375295:1797895112029375295\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "current_library_metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "meta": {
+        "_codex_apps": {
+          "file_retrieval": {
+            "version": 1,
+            "complete": false,
+            "product_experience": "work",
+            "requests": [
+              []
+            ]
+          }
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "api_tool_source": "files/search",
+        "results": [
+          {
+            "read_locator": null,
+            "result_index": 0,
+            "result_id": "library:libfile_fde3_f-83be4f07cb1481919f6b2c8a8b95f721_8da960a3c0b48191a74898256d846263:0",
+            "file_id": "file_00000000157c81f5b4a42039548759fb",
+            "version_id": "0",
+            "library_file_id": "libfile_fde3_f-83be4f07cb1481919f6b2c8a8b95f721_8da960a3c0b48191a74898256d846263",
+            "library_file_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-83be4f07cb1481919f6b2c8a8b95f721_8da960a3c0b48191a74898256d846263&account_id=personal",
+            "name": "Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+            "mime_type": "application/zip",
+            "score": null,
+            "snippets": [],
+            "locators": [],
+            "document_chunk_id": null,
+            "created_at": "2026-12-21T23:24:40.858461Z",
+            "modified_at": "2026-12-21T23:24:40.858461Z",
+            "size_bytes": 152472944,
+            "image_taken_at": null,
+            "image_location": null,
+            "surface": "library",
+            "metadata": {
+              "id": "file_00000000157c81f5b4a42039548759fb",
+              "kind": "file",
+              "name": "Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+              "path": "/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+              "file_id": "file_00000000157c81f5b4a42039548759fb",
+              "library_file_id": "libfile_fde3_f-83be4f07cb1481919f6b2c8a8b95f721_8da960a3c0b48191a74898256d846263",
+              "library_artifact_type": "other",
+              "version_id": "0",
+              "mime_type": "application/zip",
+              "size_bytes": 152472944,
+              "created_at": "2026-12-21T23:24:40.858461Z",
+              "modified_at": "2026-12-21T23:24:40.858461Z",
+              "model_generated": true,
+              "surface": "library"
+            },
+            "match_source": "library_metadata_filename"
+          }
+        ],
+        "retrieval_title_results": [],
+        "next_cursor": null,
+        "warnings": [
+          "No search results were found. A zero-result search does not establish that the searched content lacks the answer: the query may not match indexed text, parsed text may be missing, or retrieval may have failed. Retry once with a simpler question-equivalent query or an alternate short query. If results remain empty or parsed text appears unavailable, use `files.read` to inspect page images, or use the container tool to extract, render, or otherwise process the file(s); first use `files.materialize` for any file that is not already present in the container."
+        ],
+        "external_connectors_accessed": false
+      },
+      "isError": false
+    },
+    "isError": false
+  },
+  "old_inventory_retirement": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1797901107453,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 66306,\n    \"inode\": 42903543,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 818,\n  \"fence_sha256\": \"6d95ce0d9806f22ded4c50de776c3c36f239f03c22cb3b7c625841ad3c06ec51\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29b3e7ed6-d253-6d36\",\n  \"job_id\": \"1a29b3e7ed6-d253-6d36\",\n  \"launch_lock_identity\": {\n    \"device\": 66306,\n    \"inode\": 42903544,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"request_digest\": \"e0d6079eb46c5882bf385e7cebd46744349fc1cf4d360285934ef5bc8fe8e88f\",\n  \"retirement_observed_unix_ms\": 1797901107456,\n  \"retirement_publication_confirmed\": true,\n  \"reused_retirement\": false,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"unit\": \"hepta-runtime-job-1a29b3e7ed6-d253-6d36\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

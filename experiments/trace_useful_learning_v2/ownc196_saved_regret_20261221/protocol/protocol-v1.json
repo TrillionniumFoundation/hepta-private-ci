@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.ownc196.saved-regret-review.protocol.v1",
+  "status": "FROZEN_FOR_ONE_READONLY_POSTPROCESS",
+  "source": {
+    "path": "/home/qian-qi/ownc196_regret_audit_d01ae8c518bc_v1.py",
+    "bytes": 20436,
+    "sha256": "ee00d52b0f1b303a727892a322280e8223e4b796fc4017b95189228ab41013a2"
+  },
+  "input_archive": {
+    "path": "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+    "bytes": 152472944,
+    "sha256": "0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641",
+    "index_sha256": "05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553"
+  },
+  "output": "/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1",
+  "expected": {
+    "worlds": 305,
+    "states": 134211,
+    "candidate_worlds": 2135,
+    "candidate_state_terms": 939477,
+    "baseline_state_terms_if_available": 134211
+  },
+  "arms": [
+    "direct_q147",
+    "direct_belief49",
+    "direct_joint196",
+    "pgd20",
+    "pgd100",
+    "pgd500",
+    "pgd2000"
+  ],
+  "groups": [
+    "all",
+    "development177",
+    "previous_validation64",
+    "new_confirmation64",
+    "old",
+    "iid",
+    "ood"
+  ],
+  "calculation": "Verify every stored action, occupancy, C-gap and product; terminal actions {0,4,5} versus continuation {1,2,3}. Each candidate total equals C-root minus saved legacy-root. If all305 archived E6 actions/occupancy/legacy values exist, calculate E6 channels; E6 regret minus candidate regret must equal saved candidate minus E6 return. Equal world-weight group means. No new policy evaluation.",
+  "scope": "Previously exposed normalized learned/own-C legacy graph only. Algebraic saved-policy attribution; not interventional causality, independent-law, CVaR, NDU or new generalization.",
+  "limits": {
+    "CPU_soft_seconds": 240,
+    "CPU_hard_seconds": 270,
+    "alarm_wall_seconds": 360,
+    "supervisor_seconds": 390,
+    "AS_MiB": 512,
+    "one_cpu": true,
+    "nice_increment": 15,
+    "single_output_MiB": 16,
+    "total_reserved_output_MiB": 64
+  },
+  "forbidden_new_work": [
+    "Actor",
+    "fit",
+    "policy_DP",
+    "new_worlds",
+    "candidate_parameters",
+    "production_mutation"
+  ],
+  "automatic_retry": false,
+  "history": {
+    "schema_v1_failed": "1a29b42365f-d253-6d86: numeric CAS names concealed gzip suffix; decode failed without any scientific computation.",
+    "schema_v2_complete": "1a29b42c721-d253-6d92: actual gzip magic detected; 0 Actor/fit/DP.",
+    "old_inventory_launch_unknown": "1a29b3e7ed6-d253-6d36: future launch fenced; historical outcome remains unknown; no replay."
+  },
+  "authorization": "Parent /root explicitly authorized bounded archived C_REGRET verification and optional E6 channel differences after exact archive identity confirmation."
+}
