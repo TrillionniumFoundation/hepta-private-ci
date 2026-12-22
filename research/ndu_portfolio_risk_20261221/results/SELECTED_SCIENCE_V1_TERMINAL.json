@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ndu.selected-risk-terminal.v1",
+  "job_id": "1a29b3a779f-d253-6ccd",
+  "state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "source": {
+    "path": "/workspace/scratch/988f44533aa1/selected_science_v1.py",
+    "bytes": 293776,
+    "sha256": "3a0649f2e23391f4c9d056a7f7761d4c0af8d7d3a83ed1d5421695a0deddafb2",
+    "bundle_sha256": "ac5ca19476cd42130598a67c1710b0ae60a120051bf60458f875f7b03162b537"
+  },
+  "summary": {
+    "schema": "hepta.ndu.selected-risk-pipeline.v1",
+    "completed": true,
+    "qualification": {
+      "modules": [
+        "test_selected_risk",
+        "test_selected_risk_adversarial",
+        "test_selected_state",
+        "test_gradient_moments"
+      ],
+      "tests_run": 38,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    },
+    "fits": 6,
+    "new_model_updates": 360,
+    "selected_model_updates": 180,
+    "replay_model_updates": 90,
+    "covariance_inputs": 32,
+    "covariance_parameters": 14471,
+    "covariance_gradient_max_error": 6.661338147750939e-16
+  }
+}

@@ -286,6 +286,35 @@ class NumpyCheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluator.compare_metrics(final["metrics"], changed)
 
+    def test_selected_schema_requires_both_backends_and_consistent_seed_inventory(self):
+        generator, actor, data, critic = fixture()
+        initial_model = evaluator.NumpyModel(generator, actor)
+        evaluation = evaluator.evaluate(initial_model, data)
+        training = Path("/virtual/selected")
+        result = dict(schema="hepta.ndu.selected-risk-training.v1", completed=True,
+                      training_inputs=len(data["x"]), seeds=[4103], fits=[
+                          dict(seed=4103, arm=arm, initial=evaluation["metrics"], final=evaluation["metrics"])
+                          for arm in ("dense", "selected")])
+        files = {training / f"4103_{arm}_{kind}.npz": npz_payload(arrays)
+                 for arm in ("dense", "selected") for kind, arrays in (("generator", generator), ("actor", actor))}
+
+        def verify():
+            files[training / "RESULT.json"] = json.dumps(result).encode()
+            with patch.object(Path, "read_bytes", autospec=True, side_effect=lambda path: files[path]):
+                with patch.object(Path, "is_file", autospec=True, side_effect=lambda path: path in files):
+                    return evaluator.verify_training("selected", training, data, initial_model, evaluation)
+
+        report = verify()
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["fit_count"], 2)
+        result["batch_seeds"] = [5207]
+        with self.assertRaises(ValueError):
+            verify()
+        result.pop("batch_seeds")
+        result["fits"].pop()
+        with self.assertRaises(ValueError):
+            verify()
+
     def test_source_identity_checks_payload_hashes_and_commit_without_execution(self):
         generator, actor, data, critic = fixture()
         source = Path("/virtual/source")

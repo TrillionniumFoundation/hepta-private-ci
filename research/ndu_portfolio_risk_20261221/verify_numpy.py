@@ -293,7 +293,12 @@ def verify_training(label, training, data, initial_model, initial_evaluation):
     result = json.loads(read_payload(training / "RESULT.json", hashes))
     if result.get("completed") is not True or result.get("training_inputs") != len(data["x"]):
         raise ValueError("Incomplete cohort or different input count")
-    seeds, arms = result["batch_seeds"], result["arms"]
+    if result.get("schema") == "hepta.ndu.selected-risk-training.v1":
+        seeds, arms = result["seeds"], ["dense", "selected"]
+        if result.get("batch_seeds", seeds) != seeds or result.get("arms", arms) != arms:
+            raise ValueError("Conflicting selected-cohort declarations")
+    else:
+        seeds, arms = result["batch_seeds"], result["arms"]
     if not seeds or not arms or len(set(seeds)) != len(seeds) or len(set(arms)) != len(arms):
         raise ValueError("Empty or duplicate cohort definitions")
     if any(type(seed) is not int or seed < 0 for seed in seeds):
