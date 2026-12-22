@@ -1,6 +1,6 @@
 # Coupled reflected network and its reverse pass
 
-This is a separate, untrained eight-cell research network with 166 trainable
+This is a separate, qualified eight-cell research network with 166 trainable
 controller/readout parameters and fixed physical constants. It connects the
 new reflected analytic phase fields to the boundary controller, finite-volume
 probability law, deterministic refractory queue, and ten-logit readout.
@@ -9,7 +9,33 @@ The profile is
 `hepta.hcsn.reflected-network.fixed-physics.8cell-166parameter.research.v1`.
 The numerical fields and law are imported from
 [`reflected_boundary_20261221`](../reflected_boundary_20261221/README.md).
-That profile's files and the original `hcsn_qvi.rs` are unchanged by this work.
+That profile's numerical implementation and the original `hcsn_qvi.rs` are
+unchanged by this network execution.
+
+## Recorded execution status
+
+The frozen CPU execution passed 750 whole-network and 134 local derivative
+comparisons, then completed 24 full-parameter SGD updates from the explicitly
+transferred numerical initializer. All 76 body and 90 readout parameters changed.
+Development CE changed from .8831609066 to .8798503951 and correct predictions
+from 1135 to 1138 out of 1495. Fit CE also decreased, while fit correct predictions
+changed from 195 to 194 out of 256. This is one warm-start pilot on an exposed
+development set, without a matched architecture or from-scratch comparison.
+
+The [result report](RESULT_REPORT.md), [independent saved-data audit](SAVED_RESULTS_AUDIT.md),
+[comparison scope](COMPARISON_SCOPE.md), and [full raw archive](RAW_RESULTS.zip)
+contain the measured work and evidence boundaries. The archive has 76 members
+and SHA-256 `94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd`.
+Its source snapshot includes the original pre-execution README; this status
+section was added afterwards. Frozen numerical sources and raw results are retained.
+
+[STATIONARY_VERIFICATION.md](STATIONARY_VERIFICATION.md) separately proves the
+single-cell, fixed-environment delayed-impulse control result. It does not
+assert optimality of this learned moving-boundary network.
+
+[BOUNDARY_COST_SENSITIVITY.md](BOUNDARY_COST_SENSITIVITY.md) proves strict
+cost/threshold monotonicity and a differentiable inverse when the physical
+upper wall is fixed. That parameterization differs from this fixed-L network.
 
 ## Explicit initializer and parameter layout
 
