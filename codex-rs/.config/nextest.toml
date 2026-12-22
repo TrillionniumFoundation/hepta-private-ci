@@ -127,3 +127,12 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# Limit simultaneous Memory owner test processes. Each test keeps its original
+# watchdog, complete workload, and internal readers or child-process schedule.
+[test-groups.hepta_memory_owner]
+max-threads = 4
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-memory)'
+test-group = 'hepta_memory_owner'
