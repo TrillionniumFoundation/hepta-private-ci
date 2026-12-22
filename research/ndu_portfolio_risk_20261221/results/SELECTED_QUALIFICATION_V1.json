@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.ndu.selected-risk-qualification.v1",
+  "job_id": "1a29b31e40a-d253-6b9d",
+  "state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "tests_run": 8,
+  "tests_passed": 8,
+  "reported_unittest_seconds": 1.965,
+  "source_sha256": "f6b0e56ef13e0a8a0edfa33164483a45cce38333504e24c481c088be1b531842",
+  "bundle_sha256": "adfb9b5f424e2ac2ef79999f8276758f7f042b6ddbef671f9c1bb31ef5eff67d",
+  "stdout": "{\"schema\": \"hepta.ndu.selected-risk-execution.v1\", \"source_bundle_sha256\": \"adfb9b5f424e2ac2ef79999f8276758f7f042b6ddbef671f9c1bb31ef5eff67d\", \"command\": [\"-m\", \"unittest\", \"-v\", \"test_selected_risk\"], \"child_exit_code\": 0, \"child_waited\": true, \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderr_sha256\": \"79420045e2657bf0ac048865e75c27b692f06981445b0eb9eec25f4d094f1afb\", \"sources_unchanged\": true}\n\n",
+  "stderr": "test_all_320_forced_rewards_probabilities_and_costs (test_selected_risk.SelectedRiskTests.test_all_320_forced_rewards_probabilities_and_costs) ... /home/qian-qi/ndu-risk-selected-988f-qual-v1/source/test_selected_risk.py:41: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  float((actual - expected).abs().max()))\nok\ntest_all_model_and_critic_gradients_match (test_selected_risk.SelectedRiskTests.test_all_model_and_critic_gradients_match) ... ok\ntest_iid_leave_one_out_unbiased_with_shared_reward_probability_parameter (test_selected_risk.SelectedRiskTests.test_iid_leave_one_out_unbiased_with_shared_reward_probability_parameter) ... ok\ntest_invalid_oce_inputs_fail_closed (test_selected_risk.SelectedRiskTests.test_invalid_oce_inputs_fail_closed) ... ok\ntest_selected_hot_path_never_calls_full_tree (test_selected_risk.SelectedRiskTests.test_selected_hot_path_never_calls_full_tree) ... ok\ntest_sequential_draws_and_rng_are_strongly_coupled (test_selected_risk.SelectedRiskTests.test_sequential_draws_and_rng_are_strongly_coupled) ... ok\ntest_targets_cannot_change_sampled_history (test_selected_risk.SelectedRiskTests.test_targets_cannot_change_sampled_history) ... ok\ntest_zero_completion_preserves_adam_state_for_unvisited_refiners (test_selected_risk.SelectedRiskTests.test_zero_completion_preserves_adam_state_for_unvisited_refiners) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.965s\n\nOK\n\n",
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "later_test_only_change": "detach tensor before diagnostic scalar formatting; no objective or assertion tolerance change"
+}
