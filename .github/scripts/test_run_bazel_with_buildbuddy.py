@@ -286,6 +286,55 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     "buildbuddy-generic-rbe",
                 )
 
+    def test_explicit_circuit_breaker_policy_remains_owned_by_the_caller(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for options in (
+            ["--experimental_circuit_breaker_strategy=failure"],
+            ["--experimental_circuit_breaker_strategy", "failure"],
+            ["--experimental_remote_failure_rate_threshold=0"],
+            ["--experimental_remote_failure_window_interval", "0s"],
+        ):
+            with self.subTest(options=options):
+                args = [
+                    "build",
+                    "--config=ci-linux-native",
+                    *options,
+                    "--",
+                    "//tool:main",
+                ]
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                    [
+                        args[0],
+                        "--config=buildbuddy-generic",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        *args[1:],
+                    ],
+                )
+                payload = [
+                    "run",
+                    "--config=ci-linux-native",
+                    "//tool:main",
+                    "--",
+                    *options,
+                ]
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        payload, env
+                    ),
+                    [
+                        payload[0],
+                        "--config=buildbuddy-generic-native",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        *payload[1:],
+                    ],
+                )
+
     def test_same_repository_pull_request_selects_openai_host(self) -> None:
         with TemporaryDirectory() as temp_dir:
             self.assertEqual(

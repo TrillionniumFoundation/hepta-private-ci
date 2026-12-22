@@ -157,6 +157,7 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
             "--strategy_regexp",
             "--spawn_strategy",
             "--genrule_strategy",
+            "--experimental_circuit_breaker_strategy",
         }:
             return False
         if option.startswith(
