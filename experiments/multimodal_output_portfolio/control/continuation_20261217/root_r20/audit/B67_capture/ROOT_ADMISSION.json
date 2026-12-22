@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.B67.capture-only.ROOT-admission.v1",
+  "base_commit": "f6d5c02486119978e146d2bfaa59567c45fba503",
+  "result": {
+    "bytes": 122056,
+    "sha256": "6bf3e4c8565d9219b5755fd38b29adf87025ebc1cbc8f3546c676f63556cf490",
+    "git_blob": "85471294517ddb9eb0ce263c36ab280569f01cfc"
+  },
+  "manifest": {
+    "bytes": 9973,
+    "sha256": "e4d05b101cbfbee768737acf6e7d90b67bcb8ade252486affee085127f74c253",
+    "git_blob": "525c1f710f25f71d0c8f62819d128ca0c2c4f60e"
+  },
+  "native_status": {
+    "bytes": 730,
+    "sha256": "09ccae057346b98869752728f3212bd7b74a3bbb3e371217f40081cb27670b55",
+    "git_blob": "9333a34d3f339ae431d8b39878e986494cebf37b"
+  },
+  "peer_review": "e69f386c726f3e2fb9cd5d508bf18d68f2b8f488",
+  "native_product_gate_closed": true,
+  "actual_old_memory_peaks": [
+    {
+      "current": 10534,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "peak": 16820285
+    },
+    {
+      "current": 10615,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "peak": 16820374
+    },
+    {
+      "current": 10943,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "peak": 16820678
+    }
+  ],
+  "actual_after_memory_peaks": [
+    {
+      "current": 9469,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "peak": 328943
+    },
+    {
+      "current": 9493,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "peak": 328951
+    },
+    {
+      "current": 9549,
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "peak": 328983
+    }
+  ],
+  "changes": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "new": true,
+      "before": null,
+      "bytes": 5549,
+      "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a",
+      "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "new": false,
+      "before": {
+        "bytes": 2402,
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4"
+      },
+      "bytes": 2440,
+      "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00",
+      "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "new": false,
+      "before": {
+        "bytes": 50890,
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4"
+      },
+      "bytes": 50922,
+      "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7",
+      "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed"
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "new": false,
+      "before": {
+        "bytes": 9560,
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a"
+      },
+      "bytes": 9776,
+      "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f",
+      "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+      "new": true,
+      "before": null,
+      "bytes": 7323,
+      "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985",
+      "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+      "new": true,
+      "before": null,
+      "bytes": 3044,
+      "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b",
+      "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+      "normal_fullfetch": true
+    }
+  ],
+  "required_fmt_actual_exit": 0,
+  "no_tests_after_fmt": true,
+  "strong_sandbox_qualified": false,
+  "dependent_04_06_05_qualified": false,
+  "readback": "Root received every44 complete originals and created ordinary Git blobs; peer independently full-read all44."
+}

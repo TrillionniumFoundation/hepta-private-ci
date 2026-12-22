@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.LM19.fmt_only.actual_peer_review.v1",
+  "reviewer": "/root/native_review_r20",
+  "decision": "PASS_LM19_FORMAT_GATE_WITH_UNCHANGED_PREVIOUS_NATIVE_EVIDENCE",
+  "actual_job": "rog 1a29c084d27-d253-7cae",
+  "evidence": {
+    "format_delivery": "12536393ce62128ac9678ed152da6f741ed67c13",
+    "result": {
+      "bytes": 28674,
+      "sha256": "e9fac1200954b71557eeb43751f93e3ad01d395f0bde55cba284de9abd6005d2",
+      "git_blob": "36ddb16f1cb14b2372e79b40e5000c1a005e3fa1"
+    },
+    "manifest": {
+      "bytes": 6423,
+      "sha256": "0415f3648e935100acb6ce0d980ef32ed4da1ec86e97c3cb1d9ea4c6a9670783",
+      "git_blob": "2475ac6316976997de3f358c2c0203f60e83decb"
+    },
+    "original_native_result": {
+      "bytes": 66522,
+      "git_blob": "b9e0229637ef9167d206458c3405e56b2515fd66",
+      "sha256": "51b06da6777c52df8a63e9facd9b0a85a57694b4a58de121e55a4e3dc92b3e5d"
+    },
+    "original_native_manifest": {
+      "bytes": 5093,
+      "git_blob": "6a332089f433e9dc0f22de12299b0bc9a8d869f1",
+      "sha256": "b139b6901ef0b6ed6c1da077468b48f99d2bbce8071a48e7b730c1f1b1e22474"
+    },
+    "source_delivery": "132a23e8ce87fd0802cfbc496883bd1a43d17bea"
+  },
+  "readback": {
+    "files": 28,
+    "unique": 12,
+    "ok": 12,
+    "bytes": 82349,
+    "failures": []
+  },
+  "eligibility": {
+    "scope": "Exact evaluator vector-shape rejection and14-test regression module; unchanged real helper dependencies required.",
+    "changed_paths": [
+      "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+      "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py"
+    ],
+    "postimages": [
+      {
+        "bytes": 8792,
+        "git_blob": "2b19012e42f8787312eb435ec956a97d037fa0b3",
+        "path": "formatted/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+        "sha256": "25eac8a1b313ab67bc67e40a6f6b73d0b5aa3a422405934aefd491d62f30828a"
+      },
+      {
+        "bytes": 12369,
+        "git_blob": "5a486644e68d7056ec1f60098c74ca1cc09730c0",
+        "path": "formatted/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py",
+        "sha256": "8860d03350df006ef7ecdeeaec6a63072e9717f4b2da8472ff1c13cbb99d90c9"
+      },
+      {
+        "bytes": 14774,
+        "git_blob": "fd4927702f51bd967e63cc4268b864bb7b062d1c",
+        "path": "formatted/research/wsp_root_exposure_20261221_0b80/residual_all177/source/value_core.py",
+        "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+      },
+      {
+        "bytes": 9466,
+        "git_blob": "ce48b8886785020cf10683745b52ee9c4ce7ebcc",
+        "path": "formatted/research/wsp_root_exposure_20261221_0b80/residual_all177/source/residual_gate_core.py",
+        "sha256": "7ca98afac33fc20e39a53af476539de1221eb50927dc3a6af79976b0067da95f"
+      }
+    ],
+    "publication_context_reported_by_ROOT": "fresh main dc6deeb06c42da6d304a80c97817fe3ef43f577a",
+    "not_an_audit_of_live_branch_state": true
+  },
+  "observed": {
+    "previous_native_tests": {
+      "old_positive": 2,
+      "old_negative_required_failures": 3,
+      "after_successes": 14,
+      "errors": 0,
+      "skips": 0,
+      "repeated_now": false
+    },
+    "actual_formatter": {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-fmt-only-v1/repo/codex-rs",
+      "returncode": 0,
+      "timeout": false,
+      "overflow": false,
+      "stderr_bytes": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+    },
+    "four_formatted_sources_equal_tested": true,
+    "seven_tested_root_product_sources_unchanged": true,
+    "four_support_files_unchanged": true,
+    "four_tools_unchanged": true,
+    "fixture_baseline_tree_independently_recomputed": "7fca3c962469c57eb2978004ce2a6736893c57d2",
+    "work_wall_seconds": 0.4174560569226742,
+    "publication_wall_seconds": 0.4298988238442689
+  },
+  "all_checks_passed": 26,
+  "checks": [
+    {
+      "name": "input exact dispatched source pin",
+      "passed": true
+    },
+    {
+      "name": "prior actual native RESULT pin unchanged",
+      "passed": true
+    },
+    {
+      "name": "prior actual native MANIFEST pin unchanged",
+      "passed": true
+    },
+    {
+      "name": "actual native reports old2 pass old3 required fail after14 pass",
+      "passed": true
+    },
+    {
+      "name": "formatter baseline recomputed from original3 + support4",
+      "passed": true,
+      "detail": {
+        "tree": "7fca3c962469c57eb2978004ce2a6736893c57d2"
+      }
+    },
+    {
+      "name": "exact four tested source bytes before formatting",
+      "passed": true
+    },
+    {
+      "name": "exact four tested source bytes after formatting",
+      "passed": true
+    },
+    {
+      "name": "exact two product/test changes detected",
+      "passed": true
+    },
+    {
+      "name": "four formatted full outputs exact tested bytes",
+      "passed": true
+    },
+    {
+      "name": "seven actual tested root source files unchanged",
+      "passed": true
+    },
+    {
+      "name": "four exact formatter support files unchanged",
+      "passed": true
+    },
+    {
+      "name": "four exact tool binaries unchanged",
+      "passed": true
+    },
+    {
+      "name": "real just fmt exact argv and codex-rs cwd",
+      "passed": true
+    },
+    {
+      "name": "actual formatter exit0 and supervisor clean",
+      "passed": true
+    },
+    {
+      "name": "actual finite default-scope formatter stdout identity",
+      "passed": true
+    },
+    {
+      "name": "no tests rerun by any command",
+      "passed": true
+    },
+    {
+      "name": "all command outcomes clean within bounded wall",
+      "passed": true
+    },
+    {
+      "name": "whole work/publication within requested bounds",
+      "passed": true
+    },
+    {
+      "name": "no historical result modification or scientific promotion",
+      "passed": true
+    },
+    {
+      "name": "all manifest entries full normal-Git readback",
+      "passed": true
+    },
+    {
+      "name": "each command stdout/stderr matches separately read manifest entry",
+      "passed": true
+    },
+    {
+      "name": "actual private baseline commit/tree stdout agrees",
+      "passed": true
+    },
+    {
+      "name": "manifest byte total and unique file paths",
+      "passed": true
+    },
+    {
+      "name": "git_006+git_007 raw Git status exact two changed paths",
+      "passed": true
+    },
+    {
+      "name": "git_009+git_010 raw Git status exact two changed paths",
+      "passed": true
+    },
+    {
+      "name": "prior native three exact shape semantic failures retained",
+      "passed": true
+    }
+  ],
+  "boundaries": [
+    "All28 format manifest files (82349 B) and their12 unique payload identities were fully read from normal Git; command stdout/stderr pins and raw two-path Git changes were checked.",
+    "Original LM19 native RESULT was inspected again and bound by unchanged full-file identity; original native tests were not rerun.",
+    "Formatting used a private baseline of original evaluator+two real dependencies+four formatter support files, followed by the exact two tested changes.",
+    "The actual default changed-file formatter excludes research paths in its present dispatcher. Actual required-command completion is proven; no full-tree or research Python formatting coverage is claimed.",
+    "This review makes no claim to have audited or mutated fresh main. ROOT must keep the exact source/dependency preimages when applying the two-file fix; the research branch lacks this dependency closure.",
+    "No training,177-world replay,scientific full-scale qualification,H launch,ref update or publication was performed by this review."
+  ]
+}

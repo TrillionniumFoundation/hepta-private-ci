@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.LM19-01.complete-minimal-source-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author": "/root/independent_review",
+  "status": "SOURCE_CANDIDATE_NORMAL_GIT_SAVED; independent peer/native pending",
+  "fixed_source": {
+    "commit": "20b364bbb7d36da37a7d2015134468322d637412",
+    "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+    "evaluator_before": {
+      "bytes": 8506,
+      "sha256": "e9ed88509973c2e5cbfbffeffb09a7be976f26c679c825fa35d0a4208430b390",
+      "git_blob": "03a7712e99faa54b454832b8d3c62415f04fb7ec"
+    },
+    "direct_tree_chain": [
+      {
+        "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+        "name": "research",
+        "type": "tree",
+        "mode": "040000",
+        "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+      },
+      {
+        "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+        "name": "wsp_root_aware_three_arm_20261221_0b80",
+        "type": "tree",
+        "mode": "040000",
+        "sha": "f092c90d6cde40c4a12e7841c90d10118f584bf9"
+      },
+      {
+        "tree": "f092c90d6cde40c4a12e7841c90d10118f584bf9",
+        "name": "root_aware_edit",
+        "type": "tree",
+        "mode": "040000",
+        "sha": "7af0be3bdbab528fb5228f854f603becb23b81eb"
+      },
+      {
+        "tree": "7af0be3bdbab528fb5228f854f603becb23b81eb",
+        "name": "evaluate.py",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "03a7712e99faa54b454832b8d3c62415f04fb7ec",
+        "bytes": 8506
+      }
+    ]
+  },
+  "publication_parent_commit": null,
+  "finding_report": "85d53eb4d8ada02ec7c208accfa4c11b01d64443",
+  "finding": "LM19-01: compare(v, base) previously used zip without nonempty/equal/world-state cardinality admission. A short nonempty saved reference could omit a real later-state regression.",
+  "change_scope": {
+    "modified": [
+      {
+        "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+        "before": {
+          "bytes": 8506,
+          "sha256": "e9ed88509973c2e5cbfbffeffb09a7be976f26c679c825fa35d0a4208430b390",
+          "git_blob": "03a7712e99faa54b454832b8d3c62415f04fb7ec"
+        },
+        "after": {
+          "bytes": 8792,
+          "sha256": "25eac8a1b313ab67bc67e40a6f6b73d0b5aa3a422405934aefd491d62f30828a",
+          "git_blob": "2b19012e42f8787312eb435ec956a97d037fa0b3"
+        }
+      }
+    ],
+    "added": [
+      {
+        "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py",
+        "bytes": 12369,
+        "sha256": "8860d03350df006ef7ecdeeaec6a63072e9717f4b2da8472ff1c13cbb99d90c9",
+        "git_blob": "5a486644e68d7056ec1f60098c74ca1cc09730c0"
+      }
+    ],
+    "product_source_delta": {
+      "reversible_spans": 3,
+      "added_lines": 5,
+      "removed_lines": 2,
+      "old_lines": 109,
+      "new_lines": 112
+    },
+    "behavior": [
+      "compare retains its two-argument call form but requires nonempty equal lengths; optional expected_states binds both vectors to a positive non-boolean integer.",
+      "main verifies each case's declared state count against the actual decoded world state array, then passes that count to both E6/R3 comparisons for each law.",
+      "The exact arithmetic/comparison output dictionary, laws, candidates, thresholds, harmful-action reporting, 177-world / 76,984-state completion gate and other source bytes are unchanged."
+    ],
+    "not_changed": [
+      "Historical EVALUATION_PROTOCOL.json, RESULT/ALL_CASES/manifests/archives",
+      "No quality floor, objective, optimizer, data, original source helper or scientific result",
+      "No Rust source copy or product adapter/compiler"
+    ]
+  },
+  "call_relation": {
+    "entry": "evaluate.py: main() → real residual_gate_core.forward()/first_legal() → value_core.parse_law()/evaluate_policy() → compare(v, E6/R3 reference, n) → per-world and aggregate qualification.",
+    "reference_loading": "E6 is read from the original parent ZIP, R3 from its complete pinned gzip file; original byte identity checks remain. Shape is now admitted separately.",
+    "same_blob_Rust_copies": [
+      {
+        "research_path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs",
+        "actual_path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+        "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+        "kind": "exact existing source identity; separate new research pathname",
+        "changed": false,
+        "relation": "These Rust product/snapshot identities contain no evaluate.py dependency or compare(v,base) call; unrelated to this Python consumer fix."
+      },
+      {
+        "research_path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs",
+        "actual_path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+        "git_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+        "kind": "exact existing source identity; separate new research pathname",
+        "changed": false,
+        "relation": "These Rust product/snapshot identities contain no evaluate.py dependency or compare(v,base) call; unrelated to this Python consumer fix."
+      }
+    ],
+    "same_blob_evaluator_in_complete_new_or_modified_list": [
+      "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py"
+    ],
+    "no_exhaustive_unique_path_claim_for_unchanged_subtrees": true,
+    "helper_identity": "The real helper bytes used by regression are exactly those named by the original evaluator's saved EVALUATION_PROTOCOL. Other archived same-blob helper copies are unchanged; the defect is in this consumer comparison.",
+    "sync_decision": "Only this evaluator and one new adjacent test module are patched. No historical protocol or unrelated duplicate source is synchronized."
+  },
+  "tests": {
+    "source": {
+      "bytes": 12369,
+      "sha256": "8860d03350df006ef7ecdeeaec6a63072e9717f4b2da8472ff1c13cbb99d90c9",
+      "git_blob": "5a486644e68d7056ec1f60098c74ca1cc09730c0"
+    },
+    "case_count": 14,
+    "case_names": [
+      "test_valid_full_vector_preserves_exact_result_and_two_argument_api",
+      "test_complete_reference_reports_tail_regression",
+      "test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+      "test_longer_reference_is_not_silently_truncated",
+      "test_short_candidate_is_not_silently_truncated",
+      "test_empty_vectors_are_rejected_as_invalid_comparison",
+      "test_equal_short_vectors_do_not_satisfy_actual_state_count",
+      "test_equal_long_vectors_do_not_satisfy_actual_state_count",
+      "test_declared_state_count_is_a_positive_nonboolean_integer",
+      "test_single_state_is_a_complete_vector",
+      "test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+      "test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+      "test_main_rejects_case_count_that_differs_from_actual_world",
+      "test_valid_small_world_retains_all_states_and_original_full_run_gate"
+    ],
+    "uses_real_residual_forward_and_exact_DP": true,
+    "no_numerical_gate_or_DP_mock": true,
+    "fixture": "Real local files, actual gzip and ZIP readers, two terminal states with true values [1,-1], actual frozen residual gate and Fraction DP. Only ROOT location and a transparent module-loader observer are patched. The loader always returns the real module.",
+    "fixture_scope": "One two-state unit world is intentionally rejected by the unchanged final complete-evaluation gate; successful unit assertions are not scientific qualification.",
+    "old_source_negative_controls": [
+      {
+        "id": "EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+        "expected": "Assertion failure, not import/fixture/environment error",
+        "witness": "ValueError not raised: old [1,-1] vs [0] falsely reports no negative state."
+      },
+      {
+        "id": "EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+        "expected": "Assertion failure, not import/fixture/environment error",
+        "witness": "Old actual main writes a per-world comparison and reaches 'complete evaluation'; new validation must instead reject short E6 before SUMMARY, after two real residual forwards and one real backward pass."
+      },
+      {
+        "id": "EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+        "expected": "Assertion failure, not import/fixture/environment error",
+        "witness": "Old actual main writes a per-world comparison and reaches 'complete evaluation'; new validation must instead reject short R3 before SUMMARY, after two real residual forwards and one real backward pass."
+      }
+    ],
+    "old_and_after_positive_controls": [
+      "EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression",
+      "EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+    ],
+    "same_correct_input_expected": "Full [1,-1] vs [0,0] produces root +1, one positive and one negative state, negative index [1], under both actual independent/learned laws and both references. The incomplete unit run remains exit1 / completed=false with 'complete evaluation'.",
+    "after_gate": "All 14 unique named tests must pass with zero errors/skips. Native compile/import and test success are pending; no execution is inferred from source or JS checks."
+  },
+  "native_candidate_plan": {
+    "owner": "ROOT only; no H request was authored or dispatched here",
+    "filesystem": "Use two new isolated ordinary directories with the exact repository relative paths. Both receive the same new test plus two frozen unchanged helpers; control receives evaluator_before, after receives evaluator_after. Do not overwrite or rerun any historical task root.",
+    "minimum_source_payloads_per_arm": [
+      "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+      "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py",
+      "research/wsp_root_exposure_20261221_0b80/residual_all177/source/value_core.py",
+      "research/wsp_root_exposure_20261221_0b80/residual_all177/source/residual_gate_core.py"
+    ],
+    "preflight": "ROOT binds actual available Linux CPython and source byte pins; fresh private TMP; keep full stdout/stderr, selected test IDs and exit status. Test setUpClass verifies both helper SHA256 values.",
+    "old_positive": {
+      "argv_tail": [
+        "EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression",
+        "EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+      ],
+      "expected_tests": 2,
+      "expected_exit": 0
+    },
+    "old_negative": {
+      "argv_tail": [
+        "EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+        "EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+        "EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp"
+      ],
+      "expected_tests": 3,
+      "expected_exit": 1,
+      "require_assertion_failures": 3,
+      "require_errors": 0,
+      "require_skips": 0
+    },
+    "after": {
+      "argv_tail": [],
+      "expected_tests": 14,
+      "expected_exit": 0,
+      "require_failures": 0,
+      "require_errors": 0,
+      "require_skips": 0
+    },
+    "invocation": "[fixed_python, '-I', '-B', '<isolated repo>/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py', *argv_tail]",
+    "publication": "Confirm post-run source/helper identities and retain original logs. Follow the repository's applicable formatter gate separately; do not assume just fmt covers research files.",
+    "not_authorized_by_this_artifact": "No new 177-world research run, change to historical result, branch update or publication; ROOT retains those decisions."
+  },
+  "historical_protocol_boundary": {
+    "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/EVALUATION_PROTOCOL.json",
+    "bytes": 4609,
+    "sha256": "2ead902e5740119e418f298bb763f353e7ebe029f4519aac415e403bd9191fee",
+    "git_blob": "1dcc5f3a8bf5ba7a64f84c281d92d0f51acc1f2d",
+    "preserved": true,
+    "why": "It binds the historical 8,506-byte evaluator. The patch is a new version: its 8,792 bytes must not be substituted into that historical run while claiming identical source. A future scientific rerun needs a separately frozen new protocol/output identity; this delivery only proposes functional regressions."
+  },
+  "source_dependencies": [
+    {
+      "path": "research/wsp_root_exposure_20261221_0b80/residual_all177/source/value_core.py",
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f",
+      "git_blob": "fd4927702f51bd967e63cc4268b864bb7b062d1c",
+      "semantic_ranges": [
+        [
+          1,
+          292
+        ]
+      ],
+      "whole_semantic_read": true,
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_exposure_20261221_0b80",
+          "sha": "d405b7f4f03d45f2bf089e38764be4520e9f9f67",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "d405b7f4f03d45f2bf089e38764be4520e9f9f67",
+          "name": "residual_all177",
+          "sha": "8d8ab6a8054e29b1fe994d5457c0d42205e5a385",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "8d8ab6a8054e29b1fe994d5457c0d42205e5a385",
+          "name": "source",
+          "sha": "c854cda7fab9d6cd652511632318910af8bcc324",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "c854cda7fab9d6cd652511632318910af8bcc324",
+          "name": "value_core.py",
+          "sha": "fd4927702f51bd967e63cc4268b864bb7b062d1c",
+          "type": "blob",
+          "mode": "100644",
+          "bytes": 14774
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_root_exposure_20261221_0b80/residual_all177/source/residual_gate_core.py",
+      "bytes": 9466,
+      "sha256": "7ca98afac33fc20e39a53af476539de1221eb50927dc3a6af79976b0067da95f",
+      "git_blob": "ce48b8886785020cf10683745b52ee9c4ce7ebcc",
+      "semantic_ranges": [
+        [
+          1,
+          226
+        ]
+      ],
+      "whole_semantic_read": true,
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_exposure_20261221_0b80",
+          "sha": "d405b7f4f03d45f2bf089e38764be4520e9f9f67",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "d405b7f4f03d45f2bf089e38764be4520e9f9f67",
+          "name": "residual_all177",
+          "sha": "8d8ab6a8054e29b1fe994d5457c0d42205e5a385",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "8d8ab6a8054e29b1fe994d5457c0d42205e5a385",
+          "name": "source",
+          "sha": "c854cda7fab9d6cd652511632318910af8bcc324",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "tree": "c854cda7fab9d6cd652511632318910af8bcc324",
+          "name": "residual_gate_core.py",
+          "sha": "ce48b8886785020cf10683745b52ee9c4ce7ebcc",
+          "type": "blob",
+          "mode": "100644",
+          "bytes": 9466
+        }
+      ]
+    }
+  ],
+  "additional_context_readset": [
+    {
+      "name": "EVALUATION_PROTOCOL",
+      "bytes": 4609,
+      "sha256": "2ead902e5740119e418f298bb763f353e7ebe029f4519aac415e403bd9191fee",
+      "git_blob": "1dcc5f3a8bf5ba7a64f84c281d92d0f51acc1f2d",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "README",
+      "bytes": 2937,
+      "sha256": "3360945721c2511c958ed4583ed7bedc0cb1f42db5bba4f34bc8394b319ecd1c",
+      "git_blob": "0eb5c8212056dd4f5d6a0a4eff0f018fc4827ed7",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "DATA_LINKS",
+      "bytes": 620,
+      "sha256": "9b579a072f4ff4440dd640357093a64ff5bdc07e58495275bc31ff996b00be5b",
+      "git_blob": "fb87bbae81aca902d684b73a2ce85bfa82a9172a",
+      "normal_fullfetch": true
+    }
+  ],
+  "static_checks": {
+    "checks": 16,
+    "rows": [
+      {
+        "check": "normal before Git",
+        "passed": true
+      },
+      {
+        "check": "whole after reconstruction",
+        "passed": true
+      },
+      {
+        "check": "three reversible source spans",
+        "passed": true
+      },
+      {
+        "check": "two-argument API preserved",
+        "passed": true
+      },
+      {
+        "check": "explicit actual count passed for both references",
+        "passed": true
+      },
+      {
+        "check": "case count matches actual world",
+        "passed": true
+      },
+      {
+        "check": "completion76984/177 unchanged",
+        "passed": true
+      },
+      {
+        "check": "valid output dictionary remains exact",
+        "passed": true
+      },
+      {
+        "check": "14 behavior tests",
+        "passed": true
+      },
+      {
+        "check": "no mocks of numerical gate or DP",
+        "passed": true
+      },
+      {
+        "check": "real frozen helper pin value_core.py",
+        "passed": true
+      },
+      {
+        "check": "real frozen helper pin residual_gate_core.py",
+        "passed": true
+      },
+      {
+        "check": "original historical protocol untouched",
+        "passed": true
+      },
+      {
+        "check": "helper byte identity equals original protocol",
+        "passed": true
+      },
+      {
+        "check": "unrelated Rust source copy codex-rs/hepta-control-plane/src/planner_weight.rs",
+        "passed": true
+      },
+      {
+        "check": "unrelated Rust source copy codex-rs/hepta-neuron/src/weight_edit.rs",
+        "passed": true
+      }
+    ],
+    "language": "pure JavaScript; no Python compile or execution",
+    "source_line_counts": [
+      109,
+      112
+    ],
+    "test_line_count": 246,
+    "diff_apply_assertions": 26,
+    "diff_full_after_equal": true
+  },
+  "exact_diff": {
+    "bytes": 15401,
+    "sha256": "2b42a5545d249df887b65b5f3e18f5eb0ba28d604871b41cde02f628152f9f5d",
+    "git_blob": "bc146cd08da5c6c03dd173ccce7f9dfe31d5aa14",
+    "hunks": 4,
+    "added_lines": 251,
+    "removed_lines": 2,
+    "whole_forward_apply_equal": true,
+    "whole_reverse_source_equal": true
+  },
+  "payloads": [
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+      "bytes": 8792,
+      "sha256": "25eac8a1b313ab67bc67e40a6f6b73d0b5aa3a422405934aefd491d62f30828a",
+      "git_blob": "2b19012e42f8787312eb435ec956a97d037fa0b3",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py",
+      "bytes": 12369,
+      "sha256": "8860d03350df006ef7ecdeeaec6a63072e9717f4b2da8472ff1c13cbb99d90c9",
+      "git_blob": "5a486644e68d7056ec1f60098c74ca1cc09730c0",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "LM19_01.diff",
+      "bytes": 15401,
+      "sha256": "2b42a5545d249df887b65b5f3e18f5eb0ba28d604871b41cde02f628152f9f5d",
+      "git_blob": "bc146cd08da5c6c03dd173ccce7f9dfe31d5aa14",
+      "normal_fullfetch": true
+    }
+  ],
+  "payload_count": 3,
+  "payload_bytes": 36562,
+  "independent_peer_received": false,
+  "native_confirmed": false,
+  "Python_compile": 0,
+  "H_calls": 0,
+  "refs_changed": 0,
+  "formal_coverage_increment": 0,
+  "closing_rule": "LM19-01 remains source-fixed candidate until independent peer and the real old-positive/old-negative/after14 gates are accepted. The original full-state scientific results are not invalidated solely by this static finding."
+}

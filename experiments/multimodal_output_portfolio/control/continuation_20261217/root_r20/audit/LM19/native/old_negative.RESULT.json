@@ -1,0 +1,323 @@
+{
+  "arm": "control",
+  "collected_test_names": [
+    "test_complete_reference_reports_tail_regression",
+    "test_declared_state_count_is_a_positive_nonboolean_integer",
+    "test_empty_vectors_are_rejected_as_invalid_comparison",
+    "test_equal_long_vectors_do_not_satisfy_actual_state_count",
+    "test_equal_short_vectors_do_not_satisfy_actual_state_count",
+    "test_longer_reference_is_not_silently_truncated",
+    "test_main_rejects_case_count_that_differs_from_actual_world",
+    "test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+    "test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+    "test_short_candidate_is_not_silently_truncated",
+    "test_single_state_is_a_complete_vector",
+    "test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+    "test_valid_full_vector_preserves_exact_result_and_two_argument_api",
+    "test_valid_small_world_retains_all_states_and_original_full_run_gate"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss"
+    },
+    {
+      "event": "failure",
+      "exception_message": "ValueError not raised",
+      "exception_type": "AssertionError",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py\", line 162, in test_truncated_reference_rejects_instead_of_hiding_tail_loss\n    with self.assertRaisesRegex(ValueError, \"comparison state vector length mismatch\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 272, in __exit__\n    self._raiseFailure(\"{} not raised\".format(exc_name))\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 209, in _raiseFailure\n    raise self.test_case.failureException(msg)\nAssertionError: ValueError not raised\n"
+    },
+    {
+      "event": "stop",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss"
+    },
+    {
+      "event": "start",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp"
+    },
+    {
+      "event": "failure",
+      "exception_message": "'complete evaluation' != 'comparison state vector length mismatch'\n- complete evaluation\n+ comparison state vector length mismatch\n",
+      "exception_type": "AssertionError",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py\", line 209, in test_main_rejects_short_e6_reference_after_real_gate_and_dp\n    self.assert_reference_rejected_before_world_summary(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.run_small_world(e6_values=(\"0\",))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py\", line 203, in assert_reference_rejected_before_world_summary\n    self.assertEqual(observed[\"result\"][\"error\"][\"message\"], \"comparison state vector length mismatch\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1291, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'complete evaluation' != 'comparison state vector length mismatch'\n- complete evaluation\n+ comparison state vector length mismatch\n\n"
+    },
+    {
+      "event": "stop",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp"
+    },
+    {
+      "event": "start",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp"
+    },
+    {
+      "event": "failure",
+      "exception_message": "'complete evaluation' != 'comparison state vector length mismatch'\n- complete evaluation\n+ comparison state vector length mismatch\n",
+      "exception_type": "AssertionError",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py\", line 214, in test_main_rejects_short_r3_reference_after_real_gate_and_dp\n    self.assert_reference_rejected_before_world_summary(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.run_small_world(r3_values=(\"0\",))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py\", line 203, in assert_reference_rejected_before_world_summary\n    self.assertEqual(observed[\"result\"][\"error\"][\"message\"], \"comparison state vector length mismatch\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1291, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'complete evaluation' != 'comparison state vector length mismatch'\n- complete evaluation\n+ comparison state vector length mismatch\n\n"
+    },
+    {
+      "event": "stop",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 3,
+  "fixtures": [
+    {
+      "args": [],
+      "kwargs": {
+        "e6_values": [
+          "0"
+        ]
+      },
+      "observed": {
+        "backward_passes": 2,
+        "exit_code": 1,
+        "gate_calls": 2,
+        "result": {
+          "completed": false,
+          "cpu_seconds": 0.005000194000000006,
+          "error": {
+            "message": "complete evaluation",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 84, in main\n    need(start==76984 and len(summaries)==177,'complete evaluation')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 8, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: complete evaluation\n",
+            "type": "ValueError"
+          },
+          "fresh_holdout": false,
+          "max_rss_kib": 29512,
+          "new_training": 0,
+          "parent_actor_calls": 0,
+          "production_authorization": false,
+          "protocol": {
+            "bytes": 3623,
+            "sha256": "52112f4319fe0371c8daf69f5cf3972817880d1528d47b70c1a1c4c874601b2a"
+          },
+          "wall_seconds": 0.004830660996958613
+        },
+        "summary": {
+          "arms": {
+            "fixture": {
+              "activated_states": 0,
+              "changed_actions": 0,
+              "changed_state_indices": [],
+              "gate_trace_sha256": "ac601d468fbaf1af4a768dcb12893119c5ef3ef16cdb3cc28136986c2bdd6e7b",
+              "harmful_action_changes": 0,
+              "laws": {
+                "independent": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": 1.0,
+                      "negative_state_indices": [],
+                      "negative_states": 0,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                },
+                "learned": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": 1.0,
+                      "negative_state_indices": [],
+                      "negative_states": 0,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                }
+              }
+            }
+          },
+          "case_id": "fixture",
+          "cohort": "unit",
+          "ordinal": 0,
+          "source_group": "unit",
+          "states": 2,
+          "stratum": "unit"
+        }
+      },
+      "test_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+      "wall_seconds": 0.006083938991650939
+    },
+    {
+      "args": [],
+      "kwargs": {
+        "r3_values": [
+          "0"
+        ]
+      },
+      "observed": {
+        "backward_passes": 2,
+        "exit_code": 1,
+        "gate_calls": 2,
+        "result": {
+          "completed": false,
+          "cpu_seconds": 0.0040017760000000055,
+          "error": {
+            "message": "complete evaluation",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 84, in main\n    need(start==76984 and len(summaries)==177,'complete evaluation')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 8, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: complete evaluation\n",
+            "type": "ValueError"
+          },
+          "fresh_holdout": false,
+          "max_rss_kib": 29768,
+          "new_training": 0,
+          "parent_actor_calls": 0,
+          "production_authorization": false,
+          "protocol": {
+            "bytes": 3623,
+            "sha256": "9b56a06e6503aeb595b3e90c6334a837b63886bfba0b3cfc5bef14b165cb4578"
+          },
+          "wall_seconds": 0.004268848104402423
+        },
+        "summary": {
+          "arms": {
+            "fixture": {
+              "activated_states": 0,
+              "changed_actions": 0,
+              "changed_state_indices": [],
+              "gate_trace_sha256": "ac601d468fbaf1af4a768dcb12893119c5ef3ef16cdb3cc28136986c2bdd6e7b",
+              "harmful_action_changes": 0,
+              "laws": {
+                "independent": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": 1.0,
+                      "negative_state_indices": [],
+                      "negative_states": 0,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                },
+                "learned": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": 1.0,
+                      "negative_state_indices": [],
+                      "negative_states": 0,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                }
+              }
+            }
+          },
+          "case_id": "fixture",
+          "cohort": "unit",
+          "ordinal": 0,
+          "source_group": "unit",
+          "states": 2,
+          "stratum": "unit"
+        }
+      },
+      "test_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+      "wall_seconds": 0.005107630044221878
+    }
+  ],
+  "historical_run_invoked": false,
+  "input_sha256": "e95dd53d493ae5946d57e7d36780dcc4d15e956388e3b37d758ac4e8177c729e",
+  "label": "old_negative",
+  "observer": "actual immutable fixture return recorded; unchanged numerical functions",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.LM19.shape-native.worker-result.v1",
+  "selected_test_ids": [
+    "lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+    "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+    "lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp"
+  ],
+  "skips": 0,
+  "successes": 0,
+  "testsRun": 3,
+  "unexpected_successes": 0,
+  "wall_seconds": 0.039361807983368635,
+  "wasSuccessful": false,
+  "worker_exit_code": 1
+}

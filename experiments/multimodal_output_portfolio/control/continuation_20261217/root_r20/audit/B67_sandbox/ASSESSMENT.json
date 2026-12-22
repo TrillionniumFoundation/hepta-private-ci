@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.b67.admission_resource_review.v1",
+  "status": "evidence_review_not_product_qualification",
+  "original_job": "1a29bdc5268-d253-79c4",
+  "diagnostic_job": "1a29bec3191-d253-7ac0",
+  "evidence": [
+    {
+      "kind": "original_old_result",
+      "bytes": 5884,
+      "sha256": "96d57b257048ab532a133e243f3700a1a8c21f67cddae50c793e4f193894a18b",
+      "git_blob": "fdf4a0f9300ef106178c79e96e200db15c36575c"
+    },
+    {
+      "kind": "diagnostic_result",
+      "bytes": 13505,
+      "sha256": "1c0593489a76c5e3ffeb71477e599d513730edaa3ac899821ed8eb7239c845a2",
+      "git_blob": "179ec123dc64d05a19243d9fb0ceaf30728eca18"
+    },
+    {
+      "kind": "diagnostic_manifest",
+      "bytes": 1271,
+      "sha256": "e6f4a8d4256b1012e918160f2734fde313ceb62db0412d2b9fbf84cef4045a7c",
+      "git_blob": "e569549f25366f6076eb843287d513a142630c0e"
+    },
+    {
+      "kind": "stderr",
+      "bytes": 71,
+      "sha256": "4c3f257165f772a36b3ab46ed42d9202c9d1108dd374053c9971c37780338fa3",
+      "git_blob": "9590b4d7883080297f4b04bbafa0a98cf4c8ef89"
+    }
+  ],
+  "note": {
+    "bytes": 16586,
+    "sha256": "1b38aa32d5a3b0ce39a28ca19f86a7450dc2652bc73347bcf8f9356119654b16",
+    "git_blob": "351858b58880513c99c02346dc24562743a4a581",
+    "normal_fullfetch": true
+  },
+  "observed": {
+    "stage": "adapter_namespace_setup",
+    "popen_exception": null,
+    "returncode": 1,
+    "timeout": false,
+    "output_overflow": false,
+    "wall_seconds": 0.02073342795483768,
+    "stderr_text": "bwrap: Creating new namespace failed: Resource temporarily unavailable\n",
+    "direct_syscall_errno_observed": false,
+    "requested_child_nproc": [
+      128,
+      128
+    ],
+    "inherited_parent_nproc": [
+      447411,
+      447411
+    ],
+    "visible_uid_processes": 181,
+    "visible_uid_threads": 1922,
+    "uid_scan_atomic": false,
+    "uid_scan_partitioned_by_user_namespace": false,
+    "job_leaf_pids_current": 4,
+    "job_leaf_pids_max": 134223,
+    "job_leaf_pids_events_max_before": 0,
+    "job_leaf_pids_events_max_after": 0
+  },
+  "assessment": {
+    "public_legacy_code": "network_isolation_unavailable",
+    "diagnostic_category": "adapter_namespace_setup_failed",
+    "message_interpretation": "resource_unavailable_EAGAIN_spelling",
+    "cause_ranking": [
+      {
+        "cause": "uid_accounting_scope_vs_NPROC128",
+        "rank": 1,
+        "proven_unique": false
+      }
+    ],
+    "cause_certainty": "strong_support_not_unique_proof",
+    "real_probe_admission_established": false,
+    "target_semantic_failure_established": false,
+    "resource_limiter_injection_reached": false
+  },
+  "unresolved": [
+    "installed_kernel_and_bwrap_source_mapping",
+    "executed_adapter_file_capabilities_and_LSM_label",
+    "ancestor_cgroup_pids_constraints_and_event_semantics",
+    "global_threads_max_and_pid_max",
+    "scheduler_policy",
+    "exact_concurrent_user_namespace_ucount"
+  ],
+  "safeguards": {
+    "limits_widened": false,
+    "system_settings_changed": false,
+    "new_native_probe_launched_by_reviewer": false,
+    "product_source_changed_by_this_review": false,
+    "after37_executed": false,
+    "old_semantic_gate_redefined": false,
+    "dependent_05_qualified": false,
+    "capacity_preflight_can_certify_success": false,
+    "per_job_cap_change_implemented": false
+  },
+  "correction_contract": {
+    "retain_fail_closed": true,
+    "separate_actual_exit_from_supervisory_failure": true,
+    "preserve_bounded_original_logs": true,
+    "preserve_original_negative_semantics": true,
+    "preflight_mode": "read_only_bounded_observation_and_advisory_rejection",
+    "required_actual_success_gate": "unchanged_strong_admission_probe",
+    "per_job_design": "trusted_runtime_cgroup_pids_boundary_with_verified_placement_and_readback_separate_from_uid_NPROC"
+  },
+  "primary_sources": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrlimit.2.html",
+      "web_ref": "turn275389144view0"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+      "web_ref": "turn275389144view2"
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "web_ref": "turn275389144view1"
+    },
+    {
+      "key": "bwrap",
+      "url": "https://raw.githubusercontent.com/containers/bubblewrap/main/bubblewrap.c",
+      "bytes": 115701,
+      "sha256": "4e9fddbb0e0813f7c0a16c8ed0d7e33f3c7d156a7abd54bdc658c1e0431310f3",
+      "git_blob": "0fc778e3b70d138628812c8955c2ed33aadbb23d",
+      "installed_source_binding": false
+    },
+    {
+      "key": "fork",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/kernel/fork.c",
+      "bytes": 87600,
+      "sha256": "d68d20a3a2cd9a0d6e001b63b13f37a09fb8744d46d4d453ce8ca0531c5112c1",
+      "git_blob": "bff74c011b1dec5c7b818ba2bbf8b3436c067199",
+      "installed_source_binding": false
+    },
+    {
+      "key": "ucount",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/kernel/ucount.c",
+      "bytes": 9658,
+      "sha256": "262a7296d795e0ca2bbdc19e983ad94c1fb88cf8f4ea6189f83a348674704603",
+      "git_blob": "94b70502dc9ded4de4a946b73141119efc3a26fe",
+      "installed_source_binding": false
+    },
+    {
+      "key": "userns",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/kernel/user_namespace.c",
+      "bytes": 38210,
+      "sha256": "e5777e16f961f889f24b2a622f160b5f58e783a352aa6ad2b0b848d3ce2a89f6",
+      "git_blob": "2a5ae7f338f969a3f37311e9dc9124de44d4f5ab",
+      "installed_source_binding": false
+    },
+    {
+      "key": "cred",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/kernel/cred.c",
+      "bytes": 22268,
+      "sha256": "2584a6c3c09952d22d9a6f75d8c47ac17f6cfa3af18bd37f62e57843dc7ba177",
+      "git_blob": "5e10e0bdd11e93fc039ebe4cf130d7243aa9c8b7",
+      "installed_source_binding": false
+    }
+  ]
+}

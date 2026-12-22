@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.b67.capture-bounds.source-delivery.v1",
+  "status": "source_only_native_unrun_not_published",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "f6d5c02486119978e146d2bfaa59567c45fba503",
+  "base_tree": "cfdccacde2d2cca7d1c1cebd2806512f0b2b6826",
+  "scope": "tools/hepta-engineering-control",
+  "addressed": "B67-01 output capture before byte limit (ambient Git environment already accepted in R19)",
+  "products": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "new": true,
+      "before": null,
+      "bytes": 4912,
+      "sha256": "d7903dbe624cbc42361ff6a0073c973e2ed591efa389fbbfb6df469d7bd75b6c",
+      "git_blob": "887a22f65f8efd89b8685b1f7166a993d0fdd9a3",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "new": false,
+      "before": {
+        "bytes": 2402,
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4"
+      },
+      "bytes": 2440,
+      "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00",
+      "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "new": false,
+      "before": {
+        "bytes": 50890,
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4"
+      },
+      "bytes": 50922,
+      "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7",
+      "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "new": false,
+      "before": {
+        "bytes": 9560,
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a"
+      },
+      "bytes": 9776,
+      "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f",
+      "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+      "normal_fullfetch": true
+    }
+  ],
+  "regressions": [
+    {
+      "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+      "new": true,
+      "before": null,
+      "bytes": 7323,
+      "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985",
+      "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+      "normal_fullfetch": true
+    }
+  ],
+  "patch": {
+    "bytes": 16974,
+    "sha256": "3f54db110868a7e90e39cf99e0d382e1b6f5bf95d1080d7c9fc2286444ad99bb",
+    "git_blob": "10c26b5fd024191bf457242da736acbc4177c25e",
+    "normal_fullfetch": true
+  },
+  "old_negative_controls": [
+    {
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "required_failure_text": "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+      "setup": "Only stage the new test module into the original R19 product. It imports no new helper until after-only tests. Real finite 8MiB stdout producer replaces only Git argv through Popen, exercising each original capture path with cap=4096. Must obtain assertion failure at traced parent peak >=1MiB, not import/setup/error/skip."
+    },
+    {
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "required_failure_text": "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+      "setup": "Only stage the new test module into the original R19 product. It imports no new helper until after-only tests. Real finite 8MiB stdout producer replaces only Git argv through Popen, exercising each original capture path with cap=4096. Must obtain assertion failure at traced parent peak >=1MiB, not import/setup/error/skip."
+    },
+    {
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "required_failure_text": "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+      "setup": "Only stage the new test module into the original R19 product. It imports no new helper until after-only tests. Real finite 8MiB stdout producer replaces only Git argv through Popen, exercising each original capture path with cap=4096. Must obtain assertion failure at traced parent peak >=1MiB, not import/setup/error/skip."
+    }
+  ],
+  "candidate_tests": [
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+    "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+    "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output",
+    "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+    "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+    "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+    "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+    "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit"
+  ],
+  "additional_regression_modules": [
+    "test_git_environment",
+    "test_candidate_changeset",
+    "test_candidate_sandbox_hardening",
+    "test_deployment_inventory"
+  ],
+  "static_checks": {
+    "normal_blob_upload_and_full_exact_readback": true,
+    "diff_additions": 355,
+    "diff_deletions": 16,
+    "new_helper_contains_PIPE_capture": false,
+    "bounded_final_read": "at most maximum_output_bytes+1 per stream; both stdout and stderr checked before returning",
+    "finite_process_cleanup_seconds": 1,
+    "real_exit_codes": "CompletedProcess.returncode; no synthesized 124/125/127",
+    "new_future_import": false,
+    "native_tests_run": false,
+    "python_syntax_compile_run": false
+  },
+  "compatibility": {
+    "linux_waitid": "WNOWAIT retains leader until killpg then wait; ChildProcessError fails without signalling potentially reused PID/PGID",
+    "fallback": "No WNOWAIT or Windows: Popen-owned direct-child kill/wait only; no claimed descendant process-group cleanup",
+    "disk_limit": "polling guard, writer may exceed the disk threshold before observation; this is a bounded-memory guarantee, not a strict disk quota",
+    "deadline": "local subprocess timeout plus separate finite cleanup grace; shared controller deadline belongs to the next B67-05 stage",
+    "candidate_0406": "This candidate postimage is over published R19 only, NOT over unqualified 04/06 candidate 9b2a6aa5b48fad102118b2b2eb582c2cbf9bb50b"
+  }
+}

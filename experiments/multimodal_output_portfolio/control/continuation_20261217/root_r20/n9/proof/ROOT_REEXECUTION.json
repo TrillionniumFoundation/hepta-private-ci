@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.N9.root-exact-necessary-bound-reexecution.v1",
+  "checker": {
+    "bytes": 9724,
+    "sha256": "a31717ca3b5ac94896bf26d2387ddb3ffcbc8d37d3c19f902961bb3980294d46",
+    "git_blob": "bf4a115fbe3ac8b475d689070d587218a9715a3b"
+  },
+  "original_proof": {
+    "bytes": 81950,
+    "sha256": "f1c5cb4a8a282c3c4f18e24dc895ec4acf5c22e16f97788ed99a1770306f0542",
+    "git_blob": "eeefebc8ff04cb42041ded79882c70cd93c48c0e"
+  },
+  "whole_input_pins": {
+    "actual_compact": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    "compact_target": {
+      "bytes": 18804,
+      "sha256": "a29ea70041980cea987a9acf8d5be776f7a875e35f427de2fa56f22db695b9f5",
+      "git_blob": "7d7b23de124af50330b6585d1f38bfa6173315c6"
+    },
+    "full_original_target": {
+      "bytes": 141879,
+      "sha256": "6cfcde516561b79554595790554fc30cc90c0f3acb6993d852a63e60f10063e8",
+      "git_blob": "582faafc88c368e2c8a99ac01ce3074e3cd5c6b5"
+    },
+    "original_core": {
+      "bytes": 28275,
+      "sha256": "6ae7c4acf611cb07c0042fc02e143035b063e71257d60b943192d31c1ad45419",
+      "git_blob": "76bcbba8c8005233c99e9fa951f1c01b3b3845fd"
+    },
+    "geometry": {
+      "bytes": 6580,
+      "sha256": "c02dadbcbcc76e91e649518966f304070fa0199fc12436c5f50f634bc6bdf27e",
+      "git_blob": "4caf88b18e7bb1019ee3bb5270567f69ebf0b192"
+    }
+  },
+  "all_top_level_fields_reproduced": 12,
+  "per_node_rows": 72,
+  "violated_J_rows": 56,
+  "exp_intervals": 14,
+  "vertices": 12,
+  "conclusion": {
+    "each_nonstop_probability_at_least": [
+      "16",
+      "175"
+    ],
+    "count1_requires_probability_strictly_below": [
+      "1",
+      "11"
+    ],
+    "probability_margin": [
+      "1",
+      "1925"
+    ],
+    "guarded_probability_upper": [
+      "4095",
+      "45056"
+    ],
+    "every_selected_guarded_row_residual_at_most": [
+      "-4271",
+      "716800"
+    ],
+    "fixed_1152_row_hinge_loss_at_least": [
+      "34005190971609",
+      "39406496739491840000"
+    ],
+    "fixed_real_J_in_original_ball_excluded": true
+  },
+  "proof_method": "Pure JavaScript BigInt rational arithmetic; exact binary32 decoding; outward Taylor/reciprocal/tanh intervals and exhaustive polytope vertices. ROOT fully read the proof logic and independently executed the frozen checker.",
+  "root_interpretation": "The prepared J analytic optimizer has no feasible target under its unchanged sphere and frozen generator. Do not dispatch that optimizer. Continue attainable-policy filtering and new finite-union numerical method under the original quality/resource constraints.",
+  "actual_F32_roundoff_bridge_proved": false,
+  "cloud_plan_issued": false,
+  "cloud_execute_issued": false,
+  "local_private_staging_only": true,
+  "new_model_or_solver_calls": 0
+}

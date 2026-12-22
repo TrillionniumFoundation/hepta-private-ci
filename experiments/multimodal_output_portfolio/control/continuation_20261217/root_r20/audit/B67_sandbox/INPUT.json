@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.B67.original-admission-diagnostic.input.v1",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-original-sandbox-probe-v1",
+  "original_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-start-native-v1",
+  "limits": {
+    "probe_timeout_seconds": 20,
+    "memory_bytes": 536870912,
+    "processes": 128,
+    "cpu_soft": 20,
+    "cpu_hard": 21,
+    "file_size": 2097152,
+    "open_files": 256,
+    "H_cpu_quota_percent": 100,
+    "H_memory_max_bytes": 536870912,
+    "H_nice": 15,
+    "work_seconds": 50,
+    "publication_seconds": 70,
+    "H_timeout_seconds": 90
+  },
+  "source_files": {
+    "candidate": {
+      "path": "control/tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "bytes": 50890,
+      "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+      "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4"
+    },
+    "control_plane": {
+      "path": "control/tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "bytes": 45679,
+      "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e",
+      "git_blob": "3676bf3172d859902450c58fc971181443e72f9e"
+    },
+    "original_negative_test": {
+      "path": "control/tools/hepta-engineering-control/test_mutation_process_start.py",
+      "bytes": 8279,
+      "sha256": "8617d7c089e3d4e9e298ba34f485d606ec6228a2e1c171192621020f509c123b",
+      "git_blob": "f4991ad15441fa57d790b1d6270a2922b969d4b6"
+    },
+    "old_tests_result": {
+      "path": "old_tests.RESULT.json",
+      "bytes": 5884,
+      "sha256": "96d57b257048ab532a133e243f3700a1a8c21f67cddae50c793e4f193894a18b",
+      "git_blob": "fdf4a0f9300ef106178c79e96e200db15c36575c"
+    }
+  },
+  "original_RESULT": {
+    "bytes": 135976,
+    "sha256": "c6d98a1dc86f4f95790a14330ba9d0a9a14390e21a9a0c0a61151f36e5ec5450",
+    "git_blob": "5bcbfdc334c3a1b0fb368f6d4e2798aa6722f366"
+  },
+  "python": {
+    "bytes": 7477160,
+    "gid": 0,
+    "git_blob": "7b80a4c7dd84e362a605aa22d30e46309ef2e460",
+    "mode": 493,
+    "requested": "/usr/bin/python3",
+    "resolved": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "uid": 0
+  },
+  "probe_script": {
+    "bytes": 238,
+    "sha256": "2318a12561dc234e90dc5fd724ccd989fab348ba4730968a0f6ac5c2ed699dd4",
+    "git_blob": "164fc8c94d940d4b04bc32c90c1572221cf95bb4"
+  },
+  "carrier_source": {
+    "bytes": 21858,
+    "sha256": "52468ffaed3f657cff453b9b49c518684a1f800597c49ecc55689c8dc27283ff",
+    "git_blob": "22efe0ef4357714ccff72d14087038f2d571dd78",
+    "normal_fullfetch": true
+  },
+  "scope": "One original Bubblewrap admission probe only. Three exact original AST functions, original EngineeringError class, and exact full original probe bytes. No training, tests, dependencies, ref mutations, namespace settings or limit widening.",
+  "tools": "/usr/bin/python3 and /usr/bin/bwrap must equal original RESULT.tools_before before and after. The original RESULT full bytes are bound transitively to its actual saved manifest.",
+  "environment": "Original carrier fixed nonsecret Python/Git/PATH variables are repeated; process environment values and commands of other processes are never read or dumped.",
+  "readonly_observation_bounds": {
+    "self_status_bytes": 16384,
+    "own_cgroup_files": 6,
+    "own_cgroup_file_max_bytes": 4096,
+    "uid_status_entries": 4096,
+    "uid_scan_seconds": 3
+  },
+  "blocked_original_regression": "After37 did not run. This diagnostic cannot qualify it regardless of probe outcome."
+}

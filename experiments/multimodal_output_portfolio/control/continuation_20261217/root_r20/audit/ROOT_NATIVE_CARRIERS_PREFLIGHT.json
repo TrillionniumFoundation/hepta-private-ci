@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.r20.root-native-carriers-prelaunch.v1",
+  "native_execution_claim": false,
+  "checks": [
+    {
+      "what": "LM19_FMT source identity",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT input identity",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT host/executable",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT full argv binding",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT complete stdin",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT bounded host controls",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT bound timeout",
+      "passed": true
+    },
+    {
+      "what": "LM19_FMT original runtime constraints unchanged",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE source identity",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE input identity",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE host/executable",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE full argv binding",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE complete stdin",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE bounded host controls",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE bound timeout",
+      "passed": true
+    },
+    {
+      "what": "B67_CAPTURE original runtime constraints unchanged",
+      "passed": true
+    },
+    {
+      "what": "worker identity",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/test_git_capture_bounds.py",
+      "passed": true
+    },
+    {
+      "what": "payload tools/hepta-engineering-control/test_process_capture_ownership.py",
+      "passed": true
+    }
+  ],
+  "carriers": [
+    "12536393ce62128ac9678ed152da6f741ed67c13",
+    "140577eb9754ccbee46c9ae7260f22c3300b6810"
+  ],
+  "review": "Full sources read; immutable prior actual roots and exact source identities; fresh private outputs; actual before/after sentinels; original just fmt after tests, no tests rerun after formatter; no bwrap/security settings changes.",
+  "root_reviewed": true
+}

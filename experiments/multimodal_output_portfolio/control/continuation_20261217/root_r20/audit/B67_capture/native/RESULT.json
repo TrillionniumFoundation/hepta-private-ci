@@ -1,0 +1,2763 @@
+{
+  "ROOT_acceptance_pending": true,
+  "after": {
+    "actual_completed_runs": [
+      {
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "str",
+        "stdout": {
+          "bytes": 209,
+          "git_blob": "4d8a16bf6baf692ddead251fe5e26f3bcc2000a2",
+          "sha256": "d330c190d80545d071cbc7740a85a8ff151cace997aa820c4975c044261e70bc"
+        },
+        "stdout_small_text": "{\"disposition_restored\": true, \"exception_message\": \"default SIGCHLD disposition required for owned subprocess capture\", \"exception_type\": \"ProcessOwnershipError\", \"mode\": \"custom\", \"spawn_boundary_calls\": 0}\n",
+        "stdout_type": "str"
+      },
+      {
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "str",
+        "stdout": {
+          "bytes": 210,
+          "git_blob": "d8cf6d6a229d0aeaa1cc947c137027c1577d30e2",
+          "sha256": "99f15f8acebb380966c3bfde47ee2b0cc1032e2e974969d75d9fb85b14ed4a44"
+        },
+        "stdout_small_text": "{\"disposition_restored\": true, \"exception_message\": \"default SIGCHLD disposition required for owned subprocess capture\", \"exception_type\": \"ProcessOwnershipError\", \"mode\": \"ignored\", \"spawn_boundary_calls\": 0}\n",
+        "stdout_type": "str"
+      }
+    ],
+    "actual_tracemalloc": [
+      {
+        "current": 9469,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "peak": 328943
+      },
+      {
+        "current": 9493,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+        "peak": 328951
+      },
+      {
+        "current": 9549,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "peak": 328983
+      }
+    ],
+    "arm": "after",
+    "collected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+      "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+      "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+      "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+      "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+      "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+      "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output",
+      "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn",
+      "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+    ],
+    "errors": 0,
+    "events": [
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure"
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure (stream=1)",
+        "successful": true
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure (stream=2)",
+        "successful": true
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized"
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized (code=7)",
+        "successful": true
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized (code=124)",
+        "successful": true
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized (code=125)",
+        "successful": true
+      },
+      {
+        "event": "subtest",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+        "subtest_id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized (code=127)",
+        "successful": true
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+      },
+      {
+        "event": "start",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn"
+      },
+      {
+        "event": "success",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn"
+      },
+      {
+        "event": "stop",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn"
+      },
+      {
+        "event": "start",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+      },
+      {
+        "event": "success",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+      },
+      {
+        "event": "stop",
+        "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+      }
+    ],
+    "expected_failures": 0,
+    "failures": 0,
+    "input_sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a",
+    "label": "after",
+    "no_strong_sandbox_claim": true,
+    "observer": "real tracemalloc getter and real subprocess.run return values only; unchanged returned objects",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "hepta.B67.capture-only.worker-result.v1",
+    "selected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+      "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+      "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+      "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+      "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+      "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+      "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output",
+      "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn",
+      "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+    ],
+    "skips": 0,
+    "successes": 14,
+    "testsRun": 14,
+    "unexpected_successes": 0,
+    "wall_seconds": 0.685083732008934,
+    "wasSuccessful": true,
+    "worker_exit_code": 0
+  },
+  "after14_confirmed": true,
+  "after_fmt": {
+    "after": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50922,
+        "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2440,
+        "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 5549,
+        "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+        "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9776,
+        "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      },
+      {
+        "bytes": 3044,
+        "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+        "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+        "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b"
+      }
+    ],
+    "control": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50890,
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2402,
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9560,
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      }
+    ]
+  },
+  "after_tests": {
+    "after": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50922,
+        "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2440,
+        "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 5549,
+        "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+        "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9776,
+        "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      },
+      {
+        "bytes": 3044,
+        "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+        "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+        "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b"
+      }
+    ],
+    "control": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50890,
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2402,
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9560,
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      }
+    ]
+  },
+  "changed_before_tests": [
+    "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+    "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+    "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+    "tools/hepta-engineering-control/deployment_inventory.py",
+    "tools/hepta-engineering-control/test_git_capture_bounds.py",
+    "tools/hepta-engineering-control/test_process_capture_ownership.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "init",
+        "--quiet",
+        "--template=",
+        "--initial-branch=fixture"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_000",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_000.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_000.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.013338888995349407
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "add",
+        "--all"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_001",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_001.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_001.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.01214626501314342
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "commit",
+        "--quiet",
+        "-m",
+        "exact pinned R19 source and formatter subset"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_002",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_002.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_002.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012103514047339559
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_003",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_003.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "0d043077702c89d9af2b84ec05f782aaed744d79",
+        "path": "git_003.stdout",
+        "sha256": "9b1cf607bbc9ff4712457f01993c704178d8e9467e6ebfa4a48b7f480d7df249"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.01210451708175242
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_004",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_004.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "f6e08b1595c4a2bc871e00da51c1f854fb2cf5c6",
+        "path": "git_004.stdout",
+        "sha256": "fb2e3f28ae83f47b0bac70e6f3b4e5e13e9352e8dc365389ee3b9f1be01cbe4e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011326985899358988
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_005",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_005.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_005.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012274052016437054
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_006",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_006.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 195,
+        "git_blob": "d67a5459f4c73384956d2593f21a3146fa61d49a",
+        "path": "git_006.stdout",
+        "sha256": "2f12d38f38c678c8b68d3c3c683fc152e160394a1b47ae584ec9a21f11f9a958"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012978927930817008
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_007",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_007.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 199,
+        "git_blob": "b3741419ea84108a280b8fc62eb09abbf02548d7",
+        "path": "git_007.stdout",
+        "sha256": "e308a4aaadb1c0afe2ca30705d34539f23a12d87bc6597faab08a91816782201"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.01240858412347734
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/WORKER.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+        "old_positive",
+        "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control",
+      "issue": null,
+      "label": "old_positive",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 254,
+        "git_blob": "a4048e43406724c202fb6af4121fce5cff6e58dd",
+        "path": "old_positive.stderr",
+        "sha256": "41ed7a11786086fc18dabc86bdf1b5e3fb01a5e7ec42ff9ba0a7a5f46bdfdff9"
+      },
+      "stdout": {
+        "bytes": 225,
+        "git_blob": "ee8e1cb28ee30e91c63b4b08b31d1e96d868b875",
+        "path": "old_positive.stdout",
+        "sha256": "fe3330a478e30fa01c13faed2ee96173efa9462bee28995570fe0f05090b0e68"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.15340188099071383
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/WORKER.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+        "old_negative",
+        "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control",
+      "issue": null,
+      "label": "old_negative",
+      "output_limit_exceeded": false,
+      "returncode": 1,
+      "stderr": {
+        "bytes": 4242,
+        "git_blob": "61ca77e98012b0b56167891e061ea0e3403a330b",
+        "path": "old_negative.stderr",
+        "sha256": "2fc91766dfbfddcb00165c3c5b0ea2226c64683c53b54efe4e31d3e1ac1164d3"
+      },
+      "stdout": {
+        "bytes": 227,
+        "git_blob": "cc442e35962056ecf8a1d2fa634afae7608877b1",
+        "path": "old_negative.stdout",
+        "sha256": "1fd6c1e83ed67efb7db73d503629ad7294e4041ee764fee887e54919998f2cd6"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.1935921050608158
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/WORKER.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+        "after",
+        "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after/tools/hepta-engineering-control",
+      "issue": null,
+      "label": "after",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 2149,
+        "git_blob": "06adf8102f9a845fe2939cb8c87f3caad4f5e42f",
+        "path": "after.stderr",
+        "sha256": "293d80c2371bae6d9fb4ef926d148b3d1f536c71596efce7e166d9a72bf8726d"
+      },
+      "stdout": {
+        "bytes": 220,
+        "git_blob": "44ed4cd4932ad32a677983febebdd85229767490",
+        "path": "after.stdout",
+        "sha256": "5c2853537f4d5c80d6e8710edbdff8b80963240242d352485ef71f4d37c9849c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.7387255250941962
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_011",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_011.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 195,
+        "git_blob": "d67a5459f4c73384956d2593f21a3146fa61d49a",
+        "path": "git_011.stdout",
+        "sha256": "2f12d38f38c678c8b68d3c3c683fc152e160394a1b47ae584ec9a21f11f9a958"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012721768114715815
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_012",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_012.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 199,
+        "git_blob": "b3741419ea84108a280b8fc62eb09abbf02548d7",
+        "path": "git_012.stdout",
+        "sha256": "e308a4aaadb1c0afe2ca30705d34539f23a12d87bc6597faab08a91816782201"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012302014976739883
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after/codex-rs",
+      "issue": null,
+      "label": "required_fmt",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "required_fmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 73,
+        "git_blob": "3c392c1e9260334291874d1c0eaad4cb4d7c054e",
+        "path": "required_fmt.stdout",
+        "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.07277583796530962
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_014",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_014.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 195,
+        "git_blob": "d67a5459f4c73384956d2593f21a3146fa61d49a",
+        "path": "git_014.stdout",
+        "sha256": "2f12d38f38c678c8b68d3c3c683fc152e160394a1b47ae584ec9a21f11f9a958"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012402042048051953
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+      "issue": null,
+      "label": "git_015",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_015.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 199,
+        "git_blob": "b3741419ea84108a280b8fc62eb09abbf02548d7",
+        "path": "git_015.stdout",
+        "sha256": "e308a4aaadb1c0afe2ca30705d34539f23a12d87bc6597faab08a91816782201"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.012373168021440506
+    }
+  ],
+  "exit_code": 0,
+  "fixture_baseline_commit": "698a712e498c27fea5bb4f7b112e41bd8951121e",
+  "fixture_baseline_tree": "1f4ad2de8dd97ab0d903b7c33ca576bd42bbca4b",
+  "fixture_scope": "minimal exact R19 source dependency closure; only six new product/test paths differ",
+  "format_exit_code": 0,
+  "format_scope": "actual default changed-file just fmt; tools paths outside current formatter groups",
+  "formatted_equal_tested": true,
+  "formatted_sources": [
+    {
+      "bytes": 5549,
+      "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+      "path": "formatted/tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a"
+    },
+    {
+      "bytes": 2440,
+      "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+      "path": "formatted/tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00"
+    },
+    {
+      "bytes": 50922,
+      "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+      "path": "formatted/tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7"
+    },
+    {
+      "bytes": 9776,
+      "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+      "path": "formatted/tools/hepta-engineering-control/deployment_inventory.py",
+      "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f"
+    },
+    {
+      "bytes": 7323,
+      "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+      "path": "formatted/tools/hepta-engineering-control/test_git_capture_bounds.py",
+      "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+    },
+    {
+      "bytes": 3044,
+      "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+      "path": "formatted/tools/hepta-engineering-control/test_process_capture_ownership.py",
+      "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b"
+    }
+  ],
+  "input": {
+    "bytes": 124429,
+    "git_blob": "f0d6b430110ecebe9bc7fa55210007e0b807d07a",
+    "sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a"
+  },
+  "new_training": 0,
+  "no_bubblewrap_requested": true,
+  "old3_semantic_confirmed": true,
+  "old_negative": {
+    "actual_completed_runs": [
+      {
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "bytes",
+        "stdout": {
+          "bytes": 8388608,
+          "git_blob": "1f6907f8a73acbeff2b1264800de17aa2cfc7b16",
+          "sha256": "0c77bc0a0795a93612d45256897456d0fcb24f151c44c150d07ecd03f4ef5168"
+        },
+        "stdout_type": "bytes"
+      },
+      {
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "bytes",
+        "stdout": {
+          "bytes": 8388608,
+          "git_blob": "1f6907f8a73acbeff2b1264800de17aa2cfc7b16",
+          "sha256": "0c77bc0a0795a93612d45256897456d0fcb24f151c44c150d07ecd03f4ef5168"
+        },
+        "stdout_type": "bytes"
+      },
+      {
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "bytes",
+        "stdout": {
+          "bytes": 8388608,
+          "git_blob": "1f6907f8a73acbeff2b1264800de17aa2cfc7b16",
+          "sha256": "0c77bc0a0795a93612d45256897456d0fcb24f151c44c150d07ecd03f4ef5168"
+        },
+        "stdout_type": "bytes"
+      }
+    ],
+    "actual_tracemalloc": [
+      {
+        "current": 10534,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "peak": 16820285
+      },
+      {
+        "current": 10615,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "peak": 16820374
+      },
+      {
+        "current": 10943,
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+        "peak": 16820678
+      }
+    ],
+    "arm": "control",
+    "collected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+      "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+      "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+      "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+      "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+      "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+      "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+    ],
+    "errors": 0,
+    "events": [
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "failure",
+        "exception_message": "16820285 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        "exception_type": "AssertionError",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 65, in test_security_capture_is_bounded_before_rejection\n    self._assert_parent_memory_bounded(\"security\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 58, in _assert_parent_memory_bounded\n    self.assertLess(\n    ~~~~~~~~~~~~~~~^\n        peak,\n        ^^^^^\n        1024 * 1024,\n        ^^^^^^^^^^^^\n        \"B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1297, in assertLess\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 16820285 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\n"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "failure",
+        "exception_message": "16820374 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        "exception_type": "AssertionError",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 68, in test_candidate_capture_is_bounded_before_rejection\n    self._assert_parent_memory_bounded(\"candidate\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 58, in _assert_parent_memory_bounded\n    self.assertLess(\n    ~~~~~~~~~~~~~~~^\n        peak,\n        ^^^^^\n        1024 * 1024,\n        ^^^^^^^^^^^^\n        \"B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1297, in assertLess\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 16820374 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\n"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      },
+      {
+        "event": "failure",
+        "exception_message": "16820678 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        "exception_type": "AssertionError",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 71, in test_inventory_capture_is_bounded_before_rejection\n    self._assert_parent_memory_bounded(\"inventory\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py\", line 58, in _assert_parent_memory_bounded\n    self.assertLess(\n    ~~~~~~~~~~~~~~~^\n        peak,\n        ^^^^^\n        1024 * 1024,\n        ^^^^^^^^^^^^\n        \"B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1297, in assertLess\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 16820678 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory\n"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      }
+    ],
+    "expected_failures": 0,
+    "failures": 3,
+    "input_sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a",
+    "label": "old_negative",
+    "no_strong_sandbox_claim": true,
+    "observer": "real tracemalloc getter and real subprocess.run return values only; unchanged returned objects",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "hepta.B67.capture-only.worker-result.v1",
+    "selected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+    ],
+    "skips": 0,
+    "successes": 0,
+    "testsRun": 3,
+    "unexpected_successes": 0,
+    "wall_seconds": 0.13983613811433315,
+    "wasSuccessful": false,
+    "worker_exit_code": 1
+  },
+  "old_positive": {
+    "actual_completed_runs": [
+      {
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+        "returncode": 7,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "bytes",
+        "stdout": {
+          "bytes": 4,
+          "git_blob": "1cff52e8f9895f9fc09c3ba990196819913e9c83",
+          "sha256": "79f076abdd19a752db7267bfff2f9022161d120dea919fdaca2ffdfc24ca8c96"
+        },
+        "stdout_small_text": "kept",
+        "stdout_type": "bytes"
+      },
+      {
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+        "returncode": 7,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr_small_text": "",
+        "stderr_type": "bytes",
+        "stdout": {
+          "bytes": 4,
+          "git_blob": "1cff52e8f9895f9fc09c3ba990196819913e9c83",
+          "sha256": "79f076abdd19a752db7267bfff2f9022161d120dea919fdaca2ffdfc24ca8c96"
+        },
+        "stdout_small_text": "kept",
+        "stdout_type": "bytes"
+      }
+    ],
+    "actual_tracemalloc": [],
+    "arm": "control",
+    "collected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+      "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+      "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+      "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+      "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+      "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+      "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+      "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+    ],
+    "errors": 0,
+    "events": [
+      {
+        "event": "start",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      },
+      {
+        "event": "success",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      },
+      {
+        "event": "stop",
+        "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      }
+    ],
+    "expected_failures": 0,
+    "failures": 0,
+    "input_sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a",
+    "label": "old_positive",
+    "no_strong_sandbox_claim": true,
+    "observer": "real tracemalloc getter and real subprocess.run return values only; unchanged returned objects",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "hepta.B67.capture-only.worker-result.v1",
+    "selected_test_ids": [
+      "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+    ],
+    "skips": 0,
+    "successes": 1,
+    "testsRun": 1,
+    "unexpected_successes": 0,
+    "wall_seconds": 0.09892648202367127,
+    "wasSuccessful": true,
+    "worker_exit_code": 0
+  },
+  "old_positive_confirmed": true,
+  "original_after": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql": {
+      "bytes": 10593,
+      "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+      "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/__init__.py": {
+      "bytes": 8322,
+      "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+      "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/__main__.py": {
+      "bytes": 99,
+      "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+      "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/assimilation.py": {
+      "bytes": 17612,
+      "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+      "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/candidate.py": {
+      "bytes": 50890,
+      "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+      "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/cli.py": {
+      "bytes": 7342,
+      "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+      "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/closure.py": {
+      "bytes": 6904,
+      "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+      "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/control_plane.py": {
+      "bytes": 45679,
+      "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+      "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/evidence.py": {
+      "bytes": 11329,
+      "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+      "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/external_controls.py": {
+      "bytes": 32836,
+      "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+      "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/facade.py": {
+      "bytes": 4981,
+      "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+      "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/git_security.py": {
+      "bytes": 2402,
+      "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+      "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/hardening.py": {
+      "bytes": 20395,
+      "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+      "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py": {
+      "bytes": 37968,
+      "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+      "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py": {
+      "bytes": 7615,
+      "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+      "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/orchestration.py": {
+      "bytes": 28244,
+      "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/path_policy.py": {
+      "bytes": 3719,
+      "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+      "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/product_gate.py": {
+      "bytes": 47906,
+      "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+      "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py": {
+      "bytes": 8497,
+      "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+      "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/production.py": {
+      "bytes": 10117,
+      "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+      "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py": {
+      "bytes": 15269,
+      "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+      "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py": {
+      "bytes": 7814,
+      "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+      "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/seal.py": {
+      "bytes": 16415,
+      "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+      "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py": {
+      "bytes": 41722,
+      "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+      "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+    },
+    "tools/hepta-engineering-control/deployment_inventory.py": {
+      "bytes": 9560,
+      "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+      "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78"
+    }
+  },
+  "original_before": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql": {
+      "bytes": 10593,
+      "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+      "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/__init__.py": {
+      "bytes": 8322,
+      "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+      "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/__main__.py": {
+      "bytes": 99,
+      "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+      "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/assimilation.py": {
+      "bytes": 17612,
+      "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+      "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/candidate.py": {
+      "bytes": 50890,
+      "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+      "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/cli.py": {
+      "bytes": 7342,
+      "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+      "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/closure.py": {
+      "bytes": 6904,
+      "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+      "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/control_plane.py": {
+      "bytes": 45679,
+      "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+      "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/evidence.py": {
+      "bytes": 11329,
+      "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+      "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/external_controls.py": {
+      "bytes": 32836,
+      "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+      "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/facade.py": {
+      "bytes": 4981,
+      "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+      "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/git_security.py": {
+      "bytes": 2402,
+      "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+      "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/hardening.py": {
+      "bytes": 20395,
+      "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+      "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py": {
+      "bytes": 37968,
+      "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+      "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py": {
+      "bytes": 7615,
+      "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+      "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/orchestration.py": {
+      "bytes": 28244,
+      "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/path_policy.py": {
+      "bytes": 3719,
+      "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+      "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/product_gate.py": {
+      "bytes": 47906,
+      "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+      "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py": {
+      "bytes": 8497,
+      "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+      "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/production.py": {
+      "bytes": 10117,
+      "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+      "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py": {
+      "bytes": 15269,
+      "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+      "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py": {
+      "bytes": 7814,
+      "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+      "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/seal.py": {
+      "bytes": 16415,
+      "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+      "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+    },
+    "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py": {
+      "bytes": 41722,
+      "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+      "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+    },
+    "tools/hepta-engineering-control/deployment_inventory.py": {
+      "bytes": 9560,
+      "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+      "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78"
+    }
+  },
+  "product_gate_complete": true,
+  "required_fmt_confirmed": true,
+  "schema": "hepta.B67.capture-only.native-result.v1",
+  "source_before": {
+    "after": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50922,
+        "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2440,
+        "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 5549,
+        "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+        "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9776,
+        "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      },
+      {
+        "bytes": 3044,
+        "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+        "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+        "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b"
+      }
+    ],
+    "control": [
+      {
+        "bytes": 8322,
+        "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+        "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0"
+      },
+      {
+        "bytes": 99,
+        "git_blob": "d2f542e2df46da8a0b6a650948cbe03170b80d86",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+        "sha256": "c80891a91388f4595ce740dc208c80bb158ecc0fb782a45d3e372f3532457a3f"
+      },
+      {
+        "bytes": 17612,
+        "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+        "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9"
+      },
+      {
+        "bytes": 50890,
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722"
+      },
+      {
+        "bytes": 7342,
+        "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+        "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c"
+      },
+      {
+        "bytes": 6904,
+        "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+        "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972"
+      },
+      {
+        "bytes": 45679,
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e"
+      },
+      {
+        "bytes": 11329,
+        "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290"
+      },
+      {
+        "bytes": 32836,
+        "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46"
+      },
+      {
+        "bytes": 4981,
+        "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+        "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5"
+      },
+      {
+        "bytes": 2402,
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1"
+      },
+      {
+        "bytes": 20395,
+        "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+        "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8"
+      },
+      {
+        "bytes": 37968,
+        "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83"
+      },
+      {
+        "bytes": 7615,
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4"
+      },
+      {
+        "bytes": 28244,
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e"
+      },
+      {
+        "bytes": 3719,
+        "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+        "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c"
+      },
+      {
+        "bytes": 47906,
+        "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff"
+      },
+      {
+        "bytes": 8497,
+        "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7"
+      },
+      {
+        "bytes": 10117,
+        "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+        "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9"
+      },
+      {
+        "bytes": 15269,
+        "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f"
+      },
+      {
+        "bytes": 7814,
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24"
+      },
+      {
+        "bytes": 10593,
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60"
+      },
+      {
+        "bytes": 16415,
+        "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e"
+      },
+      {
+        "bytes": 41722,
+        "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+        "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f"
+      },
+      {
+        "bytes": 9560,
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      }
+    ]
+  },
+  "source_context": {
+    "R19_commit": "f6d5c02486119978e146d2bfaa59567c45fba503",
+    "R19_scope_tree": "229b54c849a96e28a1575d8b8a9418c081b29803",
+    "R19_tree": "cfdccacde2d2cca7d1c1cebd2806512f0b2b6826",
+    "capture_delivery": {
+      "bytes": 7283,
+      "git_blob": "6342475987a1220a789e8f6ad3a31f1989120b0a",
+      "sha256": "d560e98b58f466f828500febd89159df897248fee8b50c9a5bd2acde3903582a"
+    },
+    "independent_review": {
+      "bytes": 10494,
+      "git_blob": "ad595dd6dd1e4ad7a48dd0f1245e3ac4a6895b47",
+      "normal_fullfetch": true,
+      "sha256": "1f85b861222ed400e189ae5050a34b4448532e40f84a39222e5ecd255d9363f0"
+    },
+    "ownership_delivery": {
+      "bytes": 3504,
+      "git_blob": "9981c20b14fd2aff655332cd8744b9eacad46a55",
+      "normal_fullfetch": true,
+      "sha256": "41f8fb260b7e9e89f7263bb485356adedc6161e447005550d2338fbf6539593f"
+    },
+    "provenance": {
+      "bytes": 57207,
+      "git_blob": "b2dff38a8a71f20c5a02e9dbd4faf28287712b87",
+      "normal_fullfetch": true,
+      "sha256": "a98ed4750ef191ab56b9400f016ec1e78a343c3d01f8b319bd5b14c1f0d56208"
+    },
+    "scope": "Only R19 product preimages, three changed Git entrypoints, new bounded capture helper and two regression modules; no unqualified04/06/05 postimage."
+  },
+  "strong_sandbox_qualified": false,
+  "syntax_compiled": [
+    "control/tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/cli.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/closure.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/facade.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/production.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/seal.py",
+    "control/tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+    "control/tools/hepta-engineering-control/deployment_inventory.py",
+    "control/tools/hepta-engineering-control/test_git_capture_bounds.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/cli.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/closure.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/facade.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/production.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/seal.py",
+    "after/tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+    "after/tools/hepta-engineering-control/deployment_inventory.py",
+    "after/tools/hepta-engineering-control/test_git_capture_bounds.py",
+    "after/tools/hepta-engineering-control/test_process_capture_ownership.py"
+  ],
+  "tools_after": {
+    "/home/qian-qi/.cargo/bin/just": {
+      "bytes": 6215008,
+      "gid": 1000,
+      "git_blob": "ca1853a70018ea085682b5cc7a0cbb6f76b06036",
+      "mode": 509,
+      "requested": "/home/qian-qi/.cargo/bin/just",
+      "resolved": "/home/qian-qi/.cargo/bin/just",
+      "sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+      "uid": 1000
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv": {
+      "bytes": 38861440,
+      "gid": 1000,
+      "git_blob": "caa89568249e5cb4c287ce1b8cbffe80fc76683f",
+      "mode": 448,
+      "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "sha256": "e930174cfb1365088be3adfe0c11fc34bf7416696210a38d696fc028c9b0d001",
+      "uid": 1000
+    },
+    "/usr/bin/git": {
+      "bytes": 4551864,
+      "gid": 0,
+      "git_blob": "d52eac4dcf8192c30c94d21f05520622b67d9b8f",
+      "mode": 493,
+      "requested": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7",
+      "uid": 0
+    },
+    "/usr/bin/python3": {
+      "bytes": 7477160,
+      "gid": 0,
+      "git_blob": "7b80a4c7dd84e362a605aa22d30e46309ef2e460",
+      "mode": 493,
+      "requested": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "uid": 0
+    }
+  },
+  "tools_before": {
+    "/home/qian-qi/.cargo/bin/just": {
+      "bytes": 6215008,
+      "gid": 1000,
+      "git_blob": "ca1853a70018ea085682b5cc7a0cbb6f76b06036",
+      "mode": 509,
+      "requested": "/home/qian-qi/.cargo/bin/just",
+      "resolved": "/home/qian-qi/.cargo/bin/just",
+      "sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+      "uid": 1000
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv": {
+      "bytes": 38861440,
+      "gid": 1000,
+      "git_blob": "caa89568249e5cb4c287ce1b8cbffe80fc76683f",
+      "mode": 448,
+      "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "sha256": "e930174cfb1365088be3adfe0c11fc34bf7416696210a38d696fc028c9b0d001",
+      "uid": 1000
+    },
+    "/usr/bin/git": {
+      "bytes": 4551864,
+      "gid": 0,
+      "git_blob": "d52eac4dcf8192c30c94d21f05520622b67d9b8f",
+      "mode": 493,
+      "requested": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7",
+      "uid": 0
+    },
+    "/usr/bin/python3": {
+      "bytes": 7477160,
+      "gid": 0,
+      "git_blob": "7b80a4c7dd84e362a605aa22d30e46309ef2e460",
+      "mode": 493,
+      "requested": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "uid": 0
+    }
+  },
+  "unqualified_04_06_05_products_loaded": false,
+  "wall_seconds_before_publication": 1.5804987999144942
+}

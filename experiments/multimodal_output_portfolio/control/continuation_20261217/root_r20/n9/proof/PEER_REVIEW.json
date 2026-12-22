@@ -1,0 +1,217 @@
+{
+  "schema": "N9.independent-exact-necessary-bound-review.v1",
+  "reviewer": "/root/policy_geometry_r20",
+  "decision": "VERIFIED_FOR_FIXED_EXACT_REAL_CHART_ONLY_DO_NOT_RUN_OLD_J_OPTIMIZATION",
+  "input_pins": {
+    "actual_compact": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616",
+      "normal_fullfetch": true
+    },
+    "compact_J": {
+      "bytes": 18804,
+      "sha256": "a29ea70041980cea987a9acf8d5be776f7a875e35f427de2fa56f22db695b9f5",
+      "git_blob": "7d7b23de124af50330b6585d1f38bfa6173315c6",
+      "normal_fullfetch": true
+    },
+    "original_J": {
+      "bytes": 141879,
+      "sha256": "6cfcde516561b79554595790554fc30cc90c0f3acb6993d852a63e60f10063e8",
+      "git_blob": "582faafc88c368e2c8a99ac01ce3074e3cd5c6b5",
+      "normal_fullfetch": true
+    },
+    "producer_checker": {
+      "bytes": 9724,
+      "sha256": "a31717ca3b5ac94896bf26d2387ddb3ffcbc8d37d3c19f902961bb3980294d46",
+      "git_blob": "bf4a115fbe3ac8b475d689070d587218a9715a3b",
+      "normal_fullfetch": true
+    },
+    "producer_result": {
+      "bytes": 81950,
+      "sha256": "f1c5cb4a8a282c3c4f18e24dc895ec4acf5c22e16f97788ed99a1770306f0542",
+      "git_blob": "eeefebc8ff04cb42041ded79882c70cd93c48c0e",
+      "normal_fullfetch": true
+    }
+  },
+  "independent_work": {
+    "complete_producer_result_reproduced_except_input_pin_wrapper": true,
+    "actual_origin_box_checker": {
+      "bytes": 3345,
+      "sha256": "87c45f18a729cf5e949b54a1acf4f2e1b016be363245258bf494ee4b8eea9fc2",
+      "git_blob": "a5644ddd8997a08c3d589a496bd3b5ec233de068",
+      "normal_fullfetch": true
+    },
+    "origin_checks": {
+      "schema": "N9.independent-actual-origin-box-subllemma.v1",
+      "success": true,
+      "checks": 506,
+      "maximum_B_X_squared": [
+        "1964040538952382254465342368697143656155914292653601378277",
+        "25108406941546723055343157692830665664409421777856138051584"
+      ],
+      "maximum_B_X_squared_approx": 0.07822242739353155,
+      "nonStop_z_min": [
+        "-14842205471060096085",
+        "2361183241434822606848"
+      ],
+      "nonStop_z_max": [
+        "-111440795569565218973",
+        "18889465931478580854784"
+      ],
+      "stop_z_min": [
+        "2416905041650197071859",
+        "2361183241434822606848"
+      ],
+      "stop_z_max": [
+        "2420550563644073801113",
+        "2361183241434822606848"
+      ],
+      "preactivation_radius_bound": [
+        "7",
+        "25"
+      ],
+      "excluded_candidate_count1_requirements": 56,
+      "inference_scope": "Exact actual inputs and polynomial geometry only; transcendental bounds independently pending.",
+      "actual_model_calls": 0,
+      "solver_calls": 0,
+      "global_infeasibility_claimed": false
+    },
+    "independent_simplex_checker": {
+      "bytes": 3313,
+      "sha256": "a8a6db45b78cf42832a1358b06d4fbc594d0a735e159a7d240d839590ae0113d",
+      "git_blob": "d06ac70d5012f56ed821bdaee50f16e2c4157542",
+      "normal_fullfetch": true
+    },
+    "simplex_result": {
+      "schema": "N9.independent-conditional-gradient-polytope-subllemma.v1",
+      "success": true,
+      "vertices_enumerated": 32,
+      "feasible_unique_vertices": 12,
+      "maximum_conditional_gradient_squared": [
+        "580304297",
+        "1250000000"
+      ],
+      "maximum_approx": 0.4642434376,
+      "maximizer": [
+        [
+          "89",
+          "1000"
+        ],
+        [
+          "139",
+          "500"
+        ],
+        [
+          "269",
+          "1000"
+        ],
+        [
+          "91",
+          "250"
+        ]
+      ],
+      "full_gradient_squared_upper": [
+        "3392804297",
+        "1250000000"
+      ],
+      "Lipschitz_bound": [
+        "33",
+        "20"
+      ],
+      "maximum_logodds_drop": [
+        "231",
+        "500"
+      ],
+      "probability_lower_conditional_on_transcendental_bounds": [
+        "16",
+        "175"
+      ],
+      "scope": "Exact convex-quadratic maximum on claimed conditional-weight box/simplex. Transcendental box and exp bounds must still be independently established.",
+      "global_infeasibility_claimed": false,
+      "actual_model_calls": 0,
+      "solver_calls": 0
+    }
+  },
+  "logic_review": [
+    "32nd-order exp sum is a lower bound for x>=0; term33 geometric tail ratio x/34 bounds all later ratios for 0<=x<=3",
+    "Negative exp uses reciprocal positive interval in reversed endpoint order, with outward1e-18 rational grid",
+    "tanh is increasing in exp(2x); positive stop lower bound makes1-tanh_lower² an upper bound for sech²",
+    "Conditional weights use numerator-monotone/other-denominator-antitone bounds for three remaining nonstops plus stop",
+    "Convex quadratic maximum over four-weight simplex-box occurs at a vertex; all32 three-bound/free-coordinate possibilities enumerated,12 unique feasible",
+    "The original115-word shared total policy ball maps into each5-logit ball using operator norm||X23||; fixed generator makes the actual72 features invariant",
+    "Logodds gradient has one donor derivative and four conditional-weight derivatives; integrates over the convex mapped ball",
+    "D0<=25/4 and exp(231/500)<159/100 imply each nonStop probability>=16/175>1/11"
+  ],
+  "conclusion": {
+    "each_nonstop_probability_at_least": [
+      "16",
+      "175"
+    ],
+    "count1_requires_probability_strictly_below": [
+      "1",
+      "11"
+    ],
+    "probability_margin": [
+      "1",
+      "1925"
+    ],
+    "guarded_probability_upper": [
+      "4095",
+      "45056"
+    ],
+    "every_selected_guarded_row_residual_at_most": [
+      "-4271",
+      "716800"
+    ],
+    "fixed_1152_row_hinge_loss_at_least": [
+      "34005190971609",
+      "39406496739491840000"
+    ],
+    "fixed_real_J_in_original_ball_excluded": true
+  },
+  "old_four_target_corollaries": [
+    {
+      "label": "J",
+      "root_count1_rows": 8,
+      "child_count1_rows": 48,
+      "total_excluded_real_count1_rows": 56,
+      "original_native_failure_record_preserved": true,
+      "actual_F32_exclusion_claimed": false
+    },
+    {
+      "label": "A",
+      "root_count1_rows": 8,
+      "child_count1_rows": 0,
+      "total_excluded_real_count1_rows": 8,
+      "original_native_failure_record_preserved": true,
+      "actual_F32_exclusion_claimed": false
+    },
+    {
+      "label": "B",
+      "root_count1_rows": 0,
+      "child_count1_rows": 48,
+      "total_excluded_real_count1_rows": 48,
+      "original_native_failure_record_preserved": true,
+      "actual_F32_exclusion_claimed": false
+    },
+    {
+      "label": "R",
+      "root_count1_rows": 8,
+      "child_count1_rows": 64,
+      "total_excluded_real_count1_rows": 72,
+      "original_native_failure_record_preserved": true,
+      "actual_F32_exclusion_claimed": false
+    }
+  ],
+  "limits": {
+    "F32_kernel_roundoff_bridge_proved": false,
+    "actual_F32_shared_model_infeasibility_claimed": false,
+    "global_framework_impossibility_claimed": false,
+    "generator_or_encoder_variations_excluded": false,
+    "remaining117_reachable_claimed": false,
+    "original96_fee_ball_modified": false,
+    "new_optimizer_model_native_or_cloud_calls": 0
+  },
+  "next": "Filter original441 count-event catalogue by the proven necessary no-nonstop-count1 condition; retain full rejected evidence, rank all117 with original exact mean/NDU/fee data, then freeze a new explicit target only after remaining feasibility review."
+}

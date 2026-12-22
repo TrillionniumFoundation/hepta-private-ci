@@ -1,0 +1,68 @@
+test_security_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection) ... FAIL
+test_candidate_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection) ... FAIL
+test_inventory_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection) ... FAIL
+
+======================================================================
+FAIL: test_security_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 65, in test_security_capture_is_bounded_before_rejection
+    self._assert_parent_memory_bounded("security")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 58, in _assert_parent_memory_bounded
+    self.assertLess(
+    ~~~~~~~~~~~~~~~^
+        peak,
+        ^^^^^
+        1024 * 1024,
+        ^^^^^^^^^^^^
+        "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 16820285 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory
+
+======================================================================
+FAIL: test_candidate_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 68, in test_candidate_capture_is_bounded_before_rejection
+    self._assert_parent_memory_bounded("candidate")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 58, in _assert_parent_memory_bounded
+    self.assertLess(
+    ~~~~~~~~~~~~~~~^
+        peak,
+        ^^^^^
+        1024 * 1024,
+        ^^^^^^^^^^^^
+        "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 16820374 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory
+
+======================================================================
+FAIL: test_inventory_capture_is_bounded_before_rejection (test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 71, in test_inventory_capture_is_bounded_before_rejection
+    self._assert_parent_memory_bounded("inventory")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/control/tools/hepta-engineering-control/test_git_capture_bounds.py", line 58, in _assert_parent_memory_bounded
+    self.assertLess(
+    ~~~~~~~~~~~~~~~^
+        peak,
+        ^^^^^
+        1024 * 1024,
+        ^^^^^^^^^^^^
+        "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 16820678 not less than 1048576 : B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.066s
+
+FAILED (failures=3)

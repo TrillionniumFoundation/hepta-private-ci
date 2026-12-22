@@ -1,0 +1,89 @@
+{
+  "actual_completed_runs": [
+    {
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "returncode": 7,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_small_text": "",
+      "stderr_type": "bytes",
+      "stdout": {
+        "bytes": 4,
+        "git_blob": "1cff52e8f9895f9fc09c3ba990196819913e9c83",
+        "sha256": "79f076abdd19a752db7267bfff2f9022161d120dea919fdaca2ffdfc24ca8c96"
+      },
+      "stdout_small_text": "kept",
+      "stdout_type": "bytes"
+    },
+    {
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+      "returncode": 7,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_small_text": "",
+      "stderr_type": "bytes",
+      "stdout": {
+        "bytes": 4,
+        "git_blob": "1cff52e8f9895f9fc09c3ba990196819913e9c83",
+        "sha256": "79f076abdd19a752db7267bfff2f9022161d120dea919fdaca2ffdfc24ca8c96"
+      },
+      "stdout_small_text": "kept",
+      "stdout_type": "bytes"
+    }
+  ],
+  "actual_tracemalloc": [],
+  "arm": "control",
+  "collected_test_ids": [
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+    "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+    "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+    "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+    "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+    "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+    "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+    "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+    },
+    {
+      "event": "success",
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+    },
+    {
+      "event": "stop",
+      "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 0,
+  "input_sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a",
+  "label": "old_positive",
+  "no_strong_sandbox_claim": true,
+  "observer": "real tracemalloc getter and real subprocess.run return values only; unchanged returned objects",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.B67.capture-only.worker-result.v1",
+  "selected_test_ids": [
+    "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+  ],
+  "skips": 0,
+  "successes": 1,
+  "testsRun": 1,
+  "unexpected_successes": 0,
+  "wall_seconds": 0.09892648202367127,
+  "wasSuccessful": true,
+  "worker_exit_code": 0
+}

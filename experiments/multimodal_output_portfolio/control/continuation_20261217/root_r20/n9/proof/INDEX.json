@@ -1,0 +1,115 @@
+{
+  "schema": "N9.frozen-real-J-necessary-certificate-delivery.v1",
+  "checker": {
+    "bytes": 9724,
+    "sha256": "a31717ca3b5ac94896bf26d2387ddb3ffcbc8d37d3c19f902961bb3980294d46",
+    "git_blob": "bf4a115fbe3ac8b475d689070d587218a9715a3b",
+    "normal_fullfetch": true
+  },
+  "proof": {
+    "bytes": 2472,
+    "sha256": "b7349922305d17be842e613d73bdb432fea0875e3fc9d2faa653a9bff26415cd",
+    "git_blob": "e3d705df9d003cd5b662dac10346703b23ea82bc",
+    "normal_fullfetch": true
+  },
+  "result": {
+    "bytes": 81950,
+    "sha256": "f1c5cb4a8a282c3c4f18e24dc895ec4acf5c22e16f97788ed99a1770306f0542",
+    "git_blob": "eeefebc8ff04cb42041ded79882c70cd93c48c0e",
+    "normal_fullfetch": true
+  },
+  "inputs": {
+    "actual_compact": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    "compact_target": {
+      "bytes": 18804,
+      "sha256": "a29ea70041980cea987a9acf8d5be776f7a875e35f427de2fa56f22db695b9f5",
+      "git_blob": "7d7b23de124af50330b6585d1f38bfa6173315c6"
+    },
+    "full_original_target": {
+      "bytes": 141879,
+      "sha256": "6cfcde516561b79554595790554fc30cc90c0f3acb6993d852a63e60f10063e8",
+      "git_blob": "582faafc88c368e2c8a99ac01ce3074e3cd5c6b5"
+    },
+    "original_core": {
+      "bytes": 28275,
+      "sha256": "6ae7c4acf611cb07c0042fc02e143035b063e71257d60b943192d31c1ad45419",
+      "git_blob": "76bcbba8c8005233c99e9fa951f1c01b3b3845fd"
+    },
+    "geometry": {
+      "bytes": 6580,
+      "sha256": "c02dadbcbcc76e91e649518966f304070fa0199fc12436c5f50f634bc6bdf27e",
+      "git_blob": "4caf88b18e7bb1019ee3bb5270567f69ebf0b192"
+    }
+  },
+  "invoke": "Verify whole source and three JSON input pins first. Evaluate checker text as a function, then call certify(JSON.parse(actual_compact), JSON.parse(compact_target), JSON.parse(full_original_target)). The returned object equals result except the external input_pins provenance wrapper.",
+  "verified": "Executable checker ran in functions JavaScript with BigInt arithmetic. No Python/NumPy/native actor/optimizer/H call; no Git ref mutation.",
+  "peer": "policy_geometry_r20 independently read the full checker, reran it on the same three real inputs and reproduced every returned field; normal-Git peer record requested separately.",
+  "frozen_real_chart_conclusion": {
+    "each_nonstop_probability_at_least": [
+      "16",
+      "175"
+    ],
+    "count1_requires_probability_strictly_below": [
+      "1",
+      "11"
+    ],
+    "probability_margin": [
+      "1",
+      "1925"
+    ],
+    "guarded_probability_upper": [
+      "4095",
+      "45056"
+    ],
+    "every_selected_guarded_row_residual_at_most": [
+      "-4271",
+      "716800"
+    ],
+    "fixed_1152_row_hinge_loss_at_least": [
+      "34005190971609",
+      "39406496739491840000"
+    ],
+    "fixed_real_J_in_original_ball_excluded": true
+  },
+  "scope": {
+    "fixed_generator": true,
+    "original_theta0_policy_ball": true,
+    "nodes": 72,
+    "feature_groups": 59,
+    "node_indexed_count1_constraints": 56,
+    "distinct_alias_action_pairs": 51,
+    "original_constraints": 1152
+  },
+  "first_sufficient_necessary_row": {
+    "node": 0,
+    "context": 0,
+    "stage_node": 0,
+    "feature_group": 0,
+    "donor": 3,
+    "local_row": 7
+  },
+  "proof_chain": [
+    "Exact original115 Frobenius sphere induces ||Delta z||<=7/25 for every fixed node.",
+    "Rational exp/tanh intervals imply the stated conditional-softmax weight box and stop derivative bound.",
+    "All32 box-simplex vertex specifications give12 feasible vertices and maximum580304297/1250000000.",
+    "Log-odds gradient norm<=33/20, so drop<=231/500.",
+    "Origin odds denominator<=25/4; exp(231/500)<159/100; every nonstop p>=16/175.",
+    "Count1 requires p<1/11; the fixed J count1 row at node0/action3 already contradicts the lower bound."
+  ],
+  "not_claimed": {
+    "actual_F32_actor_acceptance_excluded": false,
+    "actual_F32_forward_roundoff_bound_proved": false,
+    "conditional_F32_bridge": "A separate uniform |normalized actual F32 p_d-real-chart p_d|<=1/1925 bound would transfer count1 exclusion; NOT established here.",
+    "other_targets_or_parameter_balls_excluded": false,
+    "generator_or_encoder_changes_excluded": false,
+    "global_framework_impossibility_claimed": false,
+    "new_optimizer_calls": 0,
+    "native_actor_calls": 0,
+    "Python_executions": 0
+  },
+  "original_provider_work": "The ROOT reported that the prospective J optimizer had not been dispatched when this certificate was produced. This certificate provides a reason not to run that exact analytic J feasibility search, without substituting for actual F32 acceptance evidence."
+}

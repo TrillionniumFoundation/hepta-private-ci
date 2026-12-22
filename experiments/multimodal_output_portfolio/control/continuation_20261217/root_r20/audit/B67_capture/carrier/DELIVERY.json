@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.B67.capture-only.native-delivery.v1",
+  "status": "prepared_not_launched",
+  "runner": {
+    "bytes": 19289,
+    "sha256": "ee9567be84a5c6167f3ec424f24fce9058bff0a2bc987a7eeff1f8331cb00ee6",
+    "git_blob": "b78e3623f0cb0f982712dde8a1db1a37d3b420e7",
+    "normal_fullfetch": true
+  },
+  "worker": {
+    "bytes": 6435,
+    "sha256": "d6c45cfaac0c2c819e2a02cad9ae9efd2a24f90feb002b7a521ad144faa3cacf",
+    "git_blob": "0fd30c2b1bf17645bd280aabd4de3dd7058fad5b",
+    "normal_fullfetch": true
+  },
+  "input": {
+    "bytes": 124429,
+    "sha256": "8b52cc8a10743844bd51627b35e015d213e9102266ff7947c55b45871cb3e82a",
+    "git_blob": "f0d6b430110ecebe9bc7fa55210007e0b807d07a",
+    "normal_fullfetch": true
+  },
+  "request": {
+    "bytes": 154082,
+    "sha256": "adae9eeb52a417b05594b39d6c32822e5a6026113f3daace22df6a8ec9422072",
+    "git_blob": "6ba2328215261d560bc40ead74ca7a036f63e45d",
+    "normal_fullfetch": true
+  },
+  "static_review": {
+    "bytes": 4632,
+    "sha256": "939b44feef92a33702332d57826feef8cc5f409eae9103329c55fda1b457b966",
+    "git_blob": "fd13ed5dc7f0ada3ae9d52b0e0e4367b69cdc5b7",
+    "normal_fullfetch": true
+  },
+  "provenance": {
+    "bytes": 57207,
+    "sha256": "a98ed4750ef191ab56b9400f016ec1e78a343c3d01f8b319bd5b14c1f0d56208",
+    "git_blob": "b2dff38a8a71f20c5a02e9dbd4faf28287712b87",
+    "normal_fullfetch": true
+  },
+  "static_checks": 26,
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+  "plans": {
+    "old_positive": {
+      "tests": [
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout"
+      ],
+      "exit_code": 0
+    },
+    "old_negative": {
+      "tests": [
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection"
+      ],
+      "exit_code": 1
+    },
+    "after": {
+      "tests": [
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_allowed_nonzero_git_exit_keeps_bounded_stdout",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_stderr_is_also_bounded",
+        "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+        "test_git_capture_bounds.ProcessCaptureTests.test_deadline_terminates_the_owned_direct_child",
+        "test_git_capture_bounds.ProcessCaptureTests.test_each_overflow_is_a_supervision_failure",
+        "test_git_capture_bounds.ProcessCaptureTests.test_exact_limit_is_accepted_for_both_streams",
+        "test_git_capture_bounds.ProcessCaptureTests.test_fallback_preserves_real_exit",
+        "test_git_capture_bounds.ProcessCaptureTests.test_real_failure_exit_codes_are_not_synthesized",
+        "test_git_capture_bounds.ProcessCaptureTests.test_start_failure_does_not_become_real_exit_127",
+        "test_git_capture_bounds.ProcessCaptureTests.test_zero_limit_accepts_empty_output",
+        "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn",
+        "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn"
+      ],
+      "exit_code": 0
+    }
+  },
+  "limits": {
+    "work_seconds": 180,
+    "publication_seconds": 200,
+    "H_timeout_seconds": 210,
+    "child_wall_seconds": 30,
+    "child_cpu_soft": 60,
+    "child_cpu_hard": 61,
+    "memory_bytes": 536870912,
+    "child_file_size": 16777216,
+    "child_open_files": 256,
+    "H_cpu_quota_percent": 100,
+    "H_nice": 15
+  },
+  "formatter_required": true,
+  "after_tests_are_final_tests": true,
+  "source_boundary": "R19-only preimages; exact 3 entrypoint updates + guarded capture helper +2 test modules; no04/06/05",
+  "launch_authority": "ROOT only"
+}

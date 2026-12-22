@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 from .control_plane import EngineeringError
+from .process_capture import OutputLimitExceeded, run_spooled
 
 DEFAULT_MAX_OUTPUT_BYTES = 1_048_576
 
@@ -36,15 +37,13 @@ def run_git_bytes(
     timeout_seconds: int = 30,
 ) -> bytes:
     try:
-        result = subprocess.run(
+        result = run_spooled(
             ["git", "-C", str(root), *args],
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
             env=git_environment(),
             timeout=timeout_seconds,
+            maximum_output_bytes=maximum_output_bytes,
         )
-    except (OSError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired, OutputLimitExceeded):
         raise EngineeringError("git_read_failed") from None
     if (
         result.returncode != 0

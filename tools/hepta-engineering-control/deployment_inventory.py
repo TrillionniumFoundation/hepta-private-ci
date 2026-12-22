@@ -15,6 +15,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 
 from control_engineering_v2.git_security import git_environment
+from control_engineering_v2.process_capture import OutputLimitExceeded, run_spooled
 
 REGISTRIES = {
     "modules": "docs/modules/MODULES.json",
@@ -58,12 +59,16 @@ def duplicate_keys(items: list[tuple]) -> dict:
 
 
 def git(root: Path, *args: str) -> bytes:
-    result = subprocess.run(
-        ["git", "-C", str(root), *args], check=False,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
-        env=git_environment(),
-    )
-    if result.returncode != 0 or len(result.stdout) > MAX_BYTES:
+    try:
+        result = run_spooled(
+            ["git", "-C", str(root), *args],
+            timeout=60,
+            maximum_output_bytes=MAX_BYTES,
+            env=git_environment(),
+        )
+    except (OSError, subprocess.TimeoutExpired, OutputLimitExceeded):
+        raise InventoryError("Git read failed or exceeded inventory budget") from None
+    if result.returncode != 0:
         raise InventoryError("Git read failed or exceeded inventory budget")
     return result.stdout
 

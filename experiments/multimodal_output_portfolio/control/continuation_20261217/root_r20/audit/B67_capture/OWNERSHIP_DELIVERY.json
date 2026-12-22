@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.B67.capture-sigchld-ownership.minimal-source-delivery.v1",
+  "status": "prepared_unrun",
+  "variants": [
+    {
+      "variant": "capture01",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "before": {
+        "bytes": 4912,
+        "sha256": "d7903dbe624cbc42361ff6a0073c973e2ed591efa389fbbfb6df469d7bd75b6c",
+        "git_blob": "887a22f65f8efd89b8685b1f7166a993d0fdd9a3"
+      },
+      "after": {
+        "bytes": 5549,
+        "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a",
+        "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+        "normal_fullfetch": true
+      },
+      "helper_added_lines": 12,
+      "helper_deleted_lines": 0,
+      "patch": {
+        "bytes": 9452,
+        "sha256": "ce9f18fc4b72a593eb1c8a0550a1190e8619f416e2a303e14c0e6364d3e6a89d",
+        "git_blob": "535014b20361272a690daaf0ef1a46bce1a78d33",
+        "normal_fullfetch": true
+      },
+      "whole_patch_readback_reapplied": true
+    },
+    {
+      "variant": "capture05",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+      "before": {
+        "bytes": 5107,
+        "sha256": "5639a9a49b4d7360671c29b5887a02c1b4136fd2c7d7d74e50813b0d964c4d49",
+        "git_blob": "a6cbc08fa8261f8c20e7ccec5e2a2360cd2ba31f"
+      },
+      "after": {
+        "bytes": 5744,
+        "sha256": "88d0f79e2d62ece1fb2ebd469f6a83d0fbd81109b4871822d78d5cef41ba5d10",
+        "git_blob": "4438234a5ab55e97ff8f32f2257ed96bc03f6932",
+        "normal_fullfetch": true
+      },
+      "helper_added_lines": 12,
+      "helper_deleted_lines": 0,
+      "patch": {
+        "bytes": 9654,
+        "sha256": "08eae34f7b5665798613127b790ab7e2453ea1f57068f62ccef5f5865920c692",
+        "git_blob": "5d57abdf7d12ed818d514ac6c3c0b71fd443cab9",
+        "normal_fullfetch": true
+      },
+      "whole_patch_readback_reapplied": true
+    }
+  ],
+  "regression": {
+    "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+    "bytes": 3044,
+    "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b",
+    "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+    "normal_fullfetch": true,
+    "test_count": 2
+  },
+  "independent_source_review": {
+    "bytes": 10494,
+    "sha256": "1f85b861222ed400e189ae5050a34b4448532e40f84a39222e5ecd255d9363f0",
+    "git_blob": "ad595dd6dd1e4ad7a48dd0f1245e3ac4a6895b47",
+    "normal_fullfetch": true
+  },
+  "test_method": "Each new unit test changes SIGCHLD only inside a separate Python process. A forbidden Popen boundary records attempted admission and raises without spawning; no unsafe old child cleanup is executed. New helper must report ProcessOwnershipError and boundary_calls0. This does not replace the 12 real subprocess tests.",
+  "old_guard_unit_controls": "Prior01/05 helper plus only new test must produce two AssertionErrors with B67_CAPTURE_SIGNAL_OWNERSHIP marker. This optional control is distinct from the R19 old3 memory controls.",
+  "variant_instructions": "Choose 01-only or combined05 final helper by matching exact predecessor. These two patches are alternatives, not sequential patches.",
+  "POSIX_scope": "Default SIGCHLD required for both retained-group and portable POSIX path; Windows unchanged. Direct-child fallback with default disposition remains covered by original real exit23 test.",
+  "native_unrun": true,
+  "python_compile_unrun": true,
+  "H_calls": 0,
+  "refs_changed": false
+}

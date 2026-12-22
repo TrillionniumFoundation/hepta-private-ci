@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.b67.resource_diagnosis.delivery.v1",
+  "status": "source_and_actual_evidence_review_only",
+  "files": [
+    {
+      "path": "B67_RESOURCE_ADMISSION_DIAGNOSIS.md",
+      "bytes": 16586,
+      "sha256": "1b38aa32d5a3b0ce39a28ca19f86a7450dc2652bc73347bcf8f9356119654b16",
+      "git_blob": "351858b58880513c99c02346dc24562743a4a581",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "B67_RESOURCE_ADMISSION_ASSESSMENT.json",
+      "bytes": 5838,
+      "sha256": "7931cbfdf1fa59d67cc8046b76892458b8b5592a5994297d448233f43c60f1b3",
+      "git_blob": "9ab8a8e9cbec8350b2e238a543700b0ec2d569c2",
+      "normal_fullfetch": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "actual returncode 1",
+      "passed": true
+    },
+    {
+      "name": "no Popen exception",
+      "passed": true
+    },
+    {
+      "name": "no timeout or overflow",
+      "passed": true
+    },
+    {
+      "name": "one original probe",
+      "passed": true
+    },
+    {
+      "name": "no settings or limit mutation",
+      "passed": true
+    },
+    {
+      "name": "no after37 qualification",
+      "passed": true
+    },
+    {
+      "name": "parent limit exact",
+      "passed": true
+    },
+    {
+      "name": "original callback exact",
+      "passed": true
+    },
+    {
+      "name": "UID process/thread observations stable",
+      "passed": true
+    },
+    {
+      "name": "leaf pids readings stable",
+      "passed": true
+    },
+    {
+      "name": "no fabricated numeric errno",
+      "passed": true
+    },
+    {
+      "name": "preflight cannot certify success",
+      "passed": true
+    },
+    {
+      "name": "unique cause not claimed",
+      "passed": true
+    }
+  ],
+  "root_execution_required": false,
+  "product_qualification_added": false,
+  "followup": "ROOT may integrate this evidence and correction contract; original 04/06 and dependent 05 native gates stay open."
+}

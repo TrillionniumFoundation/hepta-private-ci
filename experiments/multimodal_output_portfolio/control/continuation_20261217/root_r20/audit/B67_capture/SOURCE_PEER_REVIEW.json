@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.B67.capture-and-deadline.independent-source-review.v1",
+  "reviewer": "native_review_r20",
+  "status": "source_review_complete_ownership_fix_prepared_native_unrun",
+  "deliveries": [
+    "6342475987a1220a789e8f6ad3a31f1989120b0a",
+    "6e1e95a7449fa689da37913f16420d8890744829"
+  ],
+  "exact_patches": [
+    {
+      "name": "01",
+      "delivery": "6342475987a1220a789e8f6ad3a31f1989120b0a",
+      "paths": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+          "before": null,
+          "after": {
+            "bytes": 4912,
+            "sha256": "d7903dbe624cbc42361ff6a0073c973e2ed591efa389fbbfb6df469d7bd75b6c",
+            "git_blob": "887a22f65f8efd89b8685b1f7166a993d0fdd9a3"
+          },
+          "additions": 145,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+          "before": {
+            "bytes": 2402,
+            "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+            "git_blob": "5933cc597384bb769e56372637192549e2406bf4"
+          },
+          "after": {
+            "bytes": 2440,
+            "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00",
+            "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2"
+          },
+          "additions": 4,
+          "deletions": 5,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "before": {
+            "bytes": 50890,
+            "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+            "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4"
+          },
+          "after": {
+            "bytes": 50922,
+            "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7",
+            "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed"
+          },
+          "additions": 4,
+          "deletions": 5,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/deployment_inventory.py",
+          "before": {
+            "bytes": 9560,
+            "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+            "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a"
+          },
+          "after": {
+            "bytes": 9776,
+            "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f",
+            "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c"
+          },
+          "additions": 11,
+          "deletions": 6,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+          "before": null,
+          "after": {
+            "bytes": 7323,
+            "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985",
+            "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951"
+          },
+          "additions": 191,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        }
+      ]
+    },
+    {
+      "name": "05",
+      "delivery": "6e1e95a7449fa689da37913f16420d8890744829",
+      "paths": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/controller_deadline.py",
+          "before": null,
+          "after": {
+            "bytes": 2763,
+            "sha256": "64236775d73ed34f6dea46c02dfa7679c0b27e01095935e4976f548c9e9b573a",
+            "git_blob": "92ef2f3d673f3e3f571852ee65136c5bb064d22f"
+          },
+          "additions": 81,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "before": {
+            "bytes": 51679,
+            "sha256": "5fc9236fabadbfdd7f8920a06475bdc6b0cfbe3873ab71700ed84979af848c55",
+            "git_blob": "4906f94bca1ba0752375ff78b0fde88721d478af"
+          },
+          "after": {
+            "bytes": 51162,
+            "sha256": "7e7a9cc24cc32f5d8551095340a8c6cff551d3b0c242d457f03e38110f48e029",
+            "git_blob": "d9a371534108705e7675b367491d94f869e3aed3"
+          },
+          "additions": 166,
+          "deletions": 170,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+          "before": {
+            "bytes": 7844,
+            "sha256": "e76beba4e8b883341f348d4b22e2be202829118d043594a6d847e95d4c3ac4dd",
+            "git_blob": "eb40da9047f5c3fb8d57a4f5d3e3bbec24399976"
+          },
+          "after": {
+            "bytes": 8069,
+            "sha256": "6975d64ba0273e9e19516846900f6eedf60882ab8b063040b7fa1af3b6e276b9",
+            "git_blob": "46318c2854eb57edfbf190df76a158023d1a892e"
+          },
+          "additions": 6,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+          "before": {
+            "bytes": 2440,
+            "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00",
+            "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2"
+          },
+          "after": {
+            "bytes": 2566,
+            "sha256": "2208d8368d6f264cbc2188f76ad8c656596602a0b37ee936ff9f57d61d1b3255",
+            "git_blob": "1df223de4b27a64bebcf0e3ca676b5d39d7c016d"
+          },
+          "additions": 4,
+          "deletions": 1,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+          "before": {
+            "bytes": 4912,
+            "sha256": "d7903dbe624cbc42361ff6a0073c973e2ed591efa389fbbfb6df469d7bd75b6c",
+            "git_blob": "887a22f65f8efd89b8685b1f7166a993d0fdd9a3"
+          },
+          "after": {
+            "bytes": 5107,
+            "sha256": "5639a9a49b4d7360671c29b5887a02c1b4136fd2c7d7d74e50813b0d964c4d49",
+            "git_blob": "a6cbc08fa8261f8c20e7ccec5e2a2360cd2ba31f"
+          },
+          "additions": 7,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_controller_deadline.py",
+          "before": null,
+          "after": {
+            "bytes": 11723,
+            "sha256": "d396ac163b0e2fc67e0673b55623eea9770abb88e81c17fb165de7a23eecd946",
+            "git_blob": "3ec71d3f4c3ef00d62fa0094644affccad050a3b"
+          },
+          "additions": 310,
+          "deletions": 0,
+          "patch_reproduces_whole_after": true
+        }
+      ]
+    }
+  ],
+  "finding": {
+    "id": "R20-OWN-01",
+    "severity": "must_close_before_retained_process_group_ownership_claim",
+    "problem": "Original retained-group capability flag does not reject SIGCHLD=SIG_IGN or a custom reaping handler. ChildProcessError detection only covers the observed waitid call; an auto/asynchronous reaper can violate leader retention before killpg.",
+    "fix": "Add 12 lines to each helper variant: distinct ProcessOwnershipError(OSError), pre-Popen POSIX default-SIGCHLD guard, and exclusive wait/reap + stable disposition lifetime contract.",
+    "residual_contract": "Entry guard cannot fence arbitrary external waitpid(-1), or later signal changes by unrelated code. Child PID must remain exclusively owned."
+  },
+  "capture_review": [
+    "Both streams use real temporary spool files; fstat checks occur before capped final reads. In-memory reads are at most cap+1 per stream, while disk overshoot remains a documented limitation.",
+    "Real subprocess status is returned unchanged, including 124/125/127; timeout, overflow, startup and cleanup failures are exception paths.",
+    "WNOWAIT main path keeps leader unreaped until killpg then finite wait, subject to the fixed ownership contract. Fallback only owns direct child.",
+    "Three old 8MiB producers are real Popen children; only argv is substituted. tracemalloc threshold exposes old parent-buffer allocation. A failing import or unrelated error cannot satisfy the semantic gate.",
+    "All 5-path diff postimages were independently reconstructed exactly; 355 added / 16 deleted lines match delivery."
+  ],
+  "deadline_review": [
+    "One ContextVar budget wraps coordinator entry (envelope argument2) and direct sandbox entry (argument1); nested calls inherit earliest deadline and original start; token reset is in finally.",
+    "Normalization, admission, retries and post-call cleanup are inside cooperative acceptance budget. Each retry checks residual time; elapsed receipt duration includes directory cleanup and inherited prior work.",
+    "Git batch input/output use private regular spools. Header cap128, chunked bodies1MiB, total4GiB plus bounded header overhead; child execution precedes parsing. No live pipe read remains.",
+    "Timeout/output/start/cleanup distinctions are maintained and shared-deadline exhaustion propagates rather than becoming a numeric semantic mutant failure.",
+    "Five old controls use targeted actual fixture/clock witnesses. The tests explicitly use fixture-only execution or substituted control-flow receipts; they do not establish strong sandbox/model success.",
+    "All 6-path diff postimages were independently reconstructed exactly; 574 added / 171 deleted lines match delivery."
+  ],
+  "native_status": {
+    "capture01": "unrun; independent 01-only carrier next, R19 predecessor only",
+    "deadline05": "unrun and depends on unqualified04/06 plus01; not mergeable as qualified product",
+    "strong04_06": "original admission gate failed; unchanged"
+  },
+  "limits": [
+    "Cooperative deadlines do not preempt arbitrary iterator callbacks, blocking filesystem/kernel calls, Popen/preexec handshakes or directory cleanup.",
+    "Process cleanup adds an explicit one-second grace. Disk spool bounds are polled, not strict per-job disk quota.",
+    "No local Python compiler/native executor is available in this reviewer session. No compile or tests passed claim.",
+    "Review scope is changed code plus its frozen dependencies and tested call relation, not another full repository audit."
+  ],
+  "H_calls": 0,
+  "ref_updates": 0
+}

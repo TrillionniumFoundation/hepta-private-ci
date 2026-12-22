@@ -1,0 +1,55 @@
+test_truncated_reference_rejects_instead_of_hiding_tail_loss (lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss) ... FAIL
+test_main_rejects_short_e6_reference_after_real_gate_and_dp (lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp) ... FAIL
+test_main_rejects_short_r3_reference_after_real_gate_and_dp (lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp) ... FAIL
+
+======================================================================
+FAIL: test_truncated_reference_rejects_instead_of_hiding_tail_loss (lm19_shape_tests.EvaluationVectorShapeTests.test_truncated_reference_rejects_instead_of_hiding_tail_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py", line 162, in test_truncated_reference_rejects_instead_of_hiding_tail_loss
+    with self.assertRaisesRegex(ValueError, "comparison state vector length mismatch"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_main_rejects_short_e6_reference_after_real_gate_and_dp (lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_e6_reference_after_real_gate_and_dp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py", line 209, in test_main_rejects_short_e6_reference_after_real_gate_and_dp
+    self.assert_reference_rejected_before_world_summary(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.run_small_world(e6_values=("0",))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py", line 203, in assert_reference_rejected_before_world_summary
+    self.assertEqual(observed["result"]["error"]["message"], "comparison state vector length mismatch")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'complete evaluation' != 'comparison state vector length mismatch'
+- complete evaluation
++ comparison state vector length mismatch
+
+
+======================================================================
+FAIL: test_main_rejects_short_r3_reference_after_real_gate_and_dp (lm19_shape_tests.EvaluationVectorShapeTests.test_main_rejects_short_r3_reference_after_real_gate_and_dp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py", line 214, in test_main_rejects_short_r3_reference_after_real_gate_and_dp
+    self.assert_reference_rejected_before_world_summary(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.run_small_world(r3_values=("0",))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/test_evaluation_vector_shape.py", line 203, in assert_reference_rejected_before_world_summary
+    self.assertEqual(observed["result"]["error"]["message"], "comparison state vector length mismatch")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'complete evaluation' != 'comparison state vector length mismatch'
+- complete evaluation
++ comparison state vector length mismatch
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+FAILED (failures=3)

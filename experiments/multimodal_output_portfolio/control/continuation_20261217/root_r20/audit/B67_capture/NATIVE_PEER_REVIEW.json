@@ -1,0 +1,434 @@
+{
+  "schema": "hepta.B67.capture_only.actual_peer_review.v1",
+  "reviewer": "/root/native_review_r20",
+  "decision": "PASS_EXACT_B67_01_SCOPE",
+  "actual_job": "rog 1a29c086474-d253-7cb1",
+  "evidence": {
+    "delivery": "140577eb9754ccbee46c9ae7260f22c3300b6810",
+    "result": {
+      "bytes": 122056,
+      "sha256": "6bf3e4c8565d9219b5755fd38b29adf87025ebc1cbc8f3546c676f63556cf490",
+      "git_blob": "85471294517ddb9eb0ce263c36ab280569f01cfc"
+    },
+    "manifest": {
+      "bytes": 9973,
+      "sha256": "e4d05b101cbfbee768737acf6e7d90b67bcb8ade252486affee085127f74c253",
+      "git_blob": "525c1f710f25f71d0c8f62819d128ca0c2c4f60e"
+    },
+    "source_review": "ad595dd6dd1e4ad7a48dd0f1245e3ac4a6895b47",
+    "ownership_delivery": "9981c20b14fd2aff655332cd8744b9eacad46a55"
+  },
+  "readback": {
+    "files": 44,
+    "unique": 24,
+    "ok": 24,
+    "bytes": 369383,
+    "failures": []
+  },
+  "eligibility": {
+    "base_commit": "f6d5c02486119978e146d2bfaa59567c45fba503",
+    "product_and_test_paths": [
+      {
+        "bytes": 5549,
+        "git_blob": "4f807e62cee1ee434689f315fa22ba0616004aae",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/process_capture.py",
+        "sha256": "77614fe7e7c343213fb04fc3a79f0d8eca79162e28081a775dbd522dda81423a"
+      },
+      {
+        "bytes": 2440,
+        "git_blob": "15baf1c441ea427c1a3657faa10d32c0f2522fb2",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "sha256": "ec10b737f6d6171a4d5bafde8b241b7b4f67d23c988cc21a487034307408eb00"
+      },
+      {
+        "bytes": 50922,
+        "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7"
+      },
+      {
+        "bytes": 9776,
+        "git_blob": "8c21a50f06d4808c659efb1200e19ddc5481f82c",
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "sha256": "afa0a58e602f9de9c5e828eece28f22498301724814c71c8eebd4fffc2dac98f"
+      },
+      {
+        "bytes": 7323,
+        "git_blob": "f4af4464752ef61697c46d7e33d1ad54cdc73951",
+        "path": "tools/hepta-engineering-control/test_git_capture_bounds.py",
+        "sha256": "b2e79c69ee63a43505b676a2c7e8f1e9679b1d341af79dff72a4ea20eb93c985"
+      },
+      {
+        "bytes": 3044,
+        "git_blob": "73f389875569bf22a29de2b57ba46ca3dc3ffbc0",
+        "path": "tools/hepta-engineering-control/test_process_capture_ownership.py",
+        "sha256": "9362cf16b54fde3c7587e4a5cdba4eab3c97e0ab9b94efda7ebad5da0154c79b"
+      }
+    ],
+    "requires_exact_preimages": true,
+    "scope": "Three Git capture entrypoints, bounded spool helper with ownership admission, capture12 tests and two isolated SIGCHLD guard tests."
+  },
+  "observed": {
+    "old_positive": {
+      "testsRun": 1,
+      "successes": 1,
+      "real_exit7_completed_processes": 2,
+      "stdout": "kept"
+    },
+    "old_negative": {
+      "testsRun": 3,
+      "failures": 3,
+      "exception_type": "AssertionError",
+      "required_sentinel": "B67_CAPTURE_BEFORE_LIMIT: whole child output entered parent memory",
+      "actual_output_pin": {
+        "bytes": 8388608,
+        "sha256": "0c77bc0a0795a93612d45256897456d0fcb24f151c44c150d07ecd03f4ef5168",
+        "git_blob": "1f6907f8a73acbeff2b1264800de17aa2cfc7b16"
+      },
+      "real_producer_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "peaks": [
+        {
+          "current": 10534,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+          "peak": 16820285
+        },
+        {
+          "current": 10615,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+          "peak": 16820374
+        },
+        {
+          "current": 10943,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+          "peak": 16820678
+        }
+      ],
+      "independent_fixed_output_digest_recomputed": true
+    },
+    "after": {
+      "testsRun": 14,
+      "successes": 14,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "peaks": [
+        {
+          "current": 9469,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_candidate_capture_is_bounded_before_rejection",
+          "peak": 328943
+        },
+        {
+          "current": 9493,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_inventory_capture_is_bounded_before_rejection",
+          "peak": 328951
+        },
+        {
+          "current": 9549,
+          "id": "test_git_capture_bounds.GitCaptureMemoryTests.test_security_capture_is_bounded_before_rejection",
+          "peak": 328983
+        }
+      ],
+      "guard_records": [
+        {
+          "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_custom_sigchld_rejected_before_spawn",
+          "returncode": 0,
+          "stdout": {
+            "bytes": 209,
+            "git_blob": "4d8a16bf6baf692ddead251fe5e26f3bcc2000a2",
+            "sha256": "d330c190d80545d071cbc7740a85a8ff151cace997aa820c4975c044261e70bc"
+          },
+          "record": {
+            "disposition_restored": true,
+            "exception_message": "default SIGCHLD disposition required for owned subprocess capture",
+            "exception_type": "ProcessOwnershipError",
+            "mode": "custom",
+            "spawn_boundary_calls": 0
+          }
+        },
+        {
+          "id": "test_process_capture_ownership.ProcessCaptureOwnershipTests.test_ignored_sigchld_rejected_before_spawn",
+          "returncode": 0,
+          "stdout": {
+            "bytes": 210,
+            "git_blob": "d8cf6d6a229d0aeaa1cc947c137027c1577d30e2",
+            "sha256": "99f15f8acebb380966c3bfde47ee2b0cc1032e2e974969d75d9fb85b14ed4a44"
+          },
+          "record": {
+            "disposition_restored": true,
+            "exception_message": "default SIGCHLD disposition required for owned subprocess capture",
+            "exception_type": "ProcessOwnershipError",
+            "mode": "ignored",
+            "spawn_boundary_calls": 0
+          }
+        }
+      ],
+      "real_exit_subtests": [
+        7,
+        124,
+        125,
+        127
+      ],
+      "portable_fallback_real_exit": 23,
+      "timeout_cleanup_test_passed": true,
+      "stdout_and_stderr_limit_tests_passed": true
+    },
+    "formatter": {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1/after/codex-rs",
+      "actual_exit": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "tested_source_bytes_preserved": true
+    },
+    "fixture_baseline_tree_independently_recomputed": "1f4ad2de8dd97ab0d903b7c33ca576bd42bbca4b",
+    "work_wall_seconds": 1.5804987999144942,
+    "publication_wall_seconds": 1.5840539939235896
+  },
+  "all_checks_passed": 56,
+  "checks": [
+    {
+      "name": "normal INPUT identity matches dispatched input",
+      "passed": true
+    },
+    {
+      "name": "private Git baseline tree recomputed from exact25 R19 and4 support files",
+      "passed": true,
+      "detail": {
+        "expected": "1f4ad2de8dd97ab0d903b7c33ca576bd42bbca4b",
+        "actual": "1f4ad2de8dd97ab0d903b7c33ca576bd42bbca4b"
+      }
+    },
+    {
+      "name": "old/control complete source identities",
+      "passed": true
+    },
+    {
+      "name": "after complete source identities",
+      "passed": true
+    },
+    {
+      "name": "tests did not alter any fixture source",
+      "passed": true
+    },
+    {
+      "name": "formatter did not alter any fixture source",
+      "passed": true
+    },
+    {
+      "name": "original source/support29 identities preserved",
+      "passed": true
+    },
+    {
+      "name": "actual four tools stable and exact pinned",
+      "passed": true
+    },
+    {
+      "name": "six actual changed paths match fixed payloads",
+      "passed": true
+    },
+    {
+      "name": "six formatted postimages match source-reviewed payloads",
+      "passed": true
+    },
+    {
+      "name": "source lineage is exactly published R19",
+      "passed": true
+    },
+    {
+      "name": "old_positive exact selected and collected IDs",
+      "passed": true
+    },
+    {
+      "name": "old_positive zero skip/errors/expected failure/unexpected success",
+      "passed": true
+    },
+    {
+      "name": "old_positive actual worker exit/no timeout/overflow/issue",
+      "passed": true
+    },
+    {
+      "name": "old_positive input receipt identity",
+      "passed": true
+    },
+    {
+      "name": "old_negative exact selected and collected IDs",
+      "passed": true
+    },
+    {
+      "name": "old_negative zero skip/errors/expected failure/unexpected success",
+      "passed": true
+    },
+    {
+      "name": "old_negative actual worker exit/no timeout/overflow/issue",
+      "passed": true
+    },
+    {
+      "name": "old_negative input receipt identity",
+      "passed": true
+    },
+    {
+      "name": "after exact selected and collected IDs",
+      "passed": true
+    },
+    {
+      "name": "after zero skip/errors/expected failure/unexpected success",
+      "passed": true
+    },
+    {
+      "name": "after actual worker exit/no timeout/overflow/issue",
+      "passed": true
+    },
+    {
+      "name": "after input receipt identity",
+      "passed": true
+    },
+    {
+      "name": "old three exact AssertionError semantic witnesses",
+      "passed": true
+    },
+    {
+      "name": "old finite8MiB producers really completed rc0 with exact pins",
+      "passed": true
+    },
+    {
+      "name": "old real tracing peaks exceed sentinel",
+      "passed": true
+    },
+    {
+      "name": "old positive one success and two real exit7 kept outputs",
+      "passed": true
+    },
+    {
+      "name": "after14 all successful",
+      "passed": true
+    },
+    {
+      "name": "after3 real tracing peaks below1MiB",
+      "passed": true
+    },
+    {
+      "name": "two real isolated SIGCHLD probes zero spawn boundary entries",
+      "passed": true
+    },
+    {
+      "name": "genuine7 124 125 127 subtests successful",
+      "passed": true
+    },
+    {
+      "name": "both stream overflow subtests successful",
+      "passed": true
+    },
+    {
+      "name": "actual required formatter exact argv/cwd exit0",
+      "passed": true
+    },
+    {
+      "name": "all actual command outcomes supervisory-clean",
+      "passed": true
+    },
+    {
+      "name": "finite total wall under180s and publication under200s",
+      "passed": true
+    },
+    {
+      "name": "no unqualified dependency or strong-sandbox/training claim",
+      "passed": true
+    },
+    {
+      "name": "independent fixed repeated-x8MiB digest reconstruction",
+      "passed": true
+    },
+    {
+      "name": "every old failure exact peak-to-message association",
+      "passed": true
+    },
+    {
+      "name": "all expected Python sources actually syntax compiled",
+      "passed": true
+    },
+    {
+      "name": "manifest byte sum is exact",
+      "passed": true
+    },
+    {
+      "name": "manifest44 paths unique",
+      "passed": true
+    },
+    {
+      "name": "all manifest entries full normal-Git readback",
+      "passed": true
+    },
+    {
+      "name": "each command stdout/stderr matches separately read manifest entry",
+      "passed": true
+    },
+    {
+      "name": "actual private baseline commit/tree stdout agrees",
+      "passed": true
+    },
+    {
+      "name": "manifest byte total and unique file paths",
+      "passed": true
+    },
+    {
+      "name": "old_positive standalone RESULT equals embedded report",
+      "passed": true
+    },
+    {
+      "name": "old_positive raw stdout receipt binds standalone RESULT",
+      "passed": true
+    },
+    {
+      "name": "old_negative standalone RESULT equals embedded report",
+      "passed": true
+    },
+    {
+      "name": "old_negative raw stdout receipt binds standalone RESULT",
+      "passed": true
+    },
+    {
+      "name": "after standalone RESULT equals embedded report",
+      "passed": true
+    },
+    {
+      "name": "after raw stdout receipt binds standalone RESULT",
+      "passed": true
+    },
+    {
+      "name": "git_006+git_007 raw Git status exact six changed paths",
+      "passed": true
+    },
+    {
+      "name": "git_011+git_012 raw Git status exact six changed paths",
+      "passed": true
+    },
+    {
+      "name": "git_014+git_015 raw Git status exact six changed paths",
+      "passed": true
+    },
+    {
+      "name": "raw unittest stderr confirms exact old failures and14pass",
+      "passed": true
+    },
+    {
+      "name": "two isolated guard stdout pins independently recomputed",
+      "passed": true
+    }
+  ],
+  "boundaries": [
+    "All44 manifest files (369383 B) and their24 unique payload identities were fully read from normal Git; all command logs and three standalone worker reports agree with RESULT.",
+    "Finite8MiB producer output is measured and hashed from real CompletedProcess; repeated-x bytes were independently reconstructed for digest verification, not duplicated as native logs.",
+    "Git producer fixtures replace only Popen argv with real Python subprocesses; the memory tracing and return values are real. SIGCHLD guard tests use real isolated Python processes and a forbidden-spawn sentinel within them.",
+    "The signal guard rejects known nondefault SIGCHLD before spawn. Caller still owes exclusive child ownership and stable signal behavior; this is not protection from arbitrary concurrent external reapers.",
+    "Peak figures are actual traced Python allocations for these fixtures. Spooling bounds in-memory capture; disk threshold may be overshot between checks.",
+    "Actual default changed-file formatter ran; its current dispatch excludes these tools paths. No full-tree or Python-format coverage claim.",
+    "No H launch, new native test, dependency install, ref mutation or publication was performed by this review.",
+    "No B67-04/06/05 postimage was loaded. Strong sandbox and dependent05 remain unqualified."
+  ]
+}

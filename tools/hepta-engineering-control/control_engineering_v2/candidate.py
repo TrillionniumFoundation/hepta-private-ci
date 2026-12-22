@@ -38,6 +38,7 @@ from .control_plane import (
     semantic_digest,
 )
 from .git_security import git_environment
+from .process_capture import OutputLimitExceeded, run_spooled
 
 MAX_CANDIDATES = 32
 MAX_CHANGED_FILES = 100
@@ -428,7 +429,7 @@ def _git_bytes(
     maximum_output: int = MAX_GIT_OUTPUT_BYTES,
 ) -> bytes:
     try:
-        result = subprocess.run(
+        result = run_spooled(
             [
                 "git",
                 "-c",
@@ -439,13 +440,11 @@ def _git_bytes(
                 str(root),
                 *args,
             ],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
             env=_git_environment(),
             timeout=60,
-            check=False,
+            maximum_output_bytes=maximum_output,
         )
-    except (OSError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired, OutputLimitExceeded):
         raise EngineeringError("git_operation_failed") from None
     if len(result.stdout) > maximum_output or len(result.stderr) > maximum_output:
         raise EngineeringError("git_operation_failed")

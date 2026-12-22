@@ -1,0 +1,39 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,os,resource,sys\nfrom pathlib import Path\nraw=sys.stdin.buffer.read(20001)\nif len(raw)!=14389 or hashlib.sha256(raw).hexdigest()!=sys.argv[1]: raise ValueError(\"complete frozen extractor\")\nos.umask(0o077)\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-n9-private-compact-extract-v1\")\nif not root.parent.is_dir() or root.parent.resolve()!=root.parent or root.exists() or root.is_symlink(): raise ValueError(\"fresh ordinary task root\")\nroot.mkdir(mode=0o700)\nsource=root/\"extractor.py\"\nwith source.open(\"xb\") as f:\n f.write(raw);f.flush();os.fsync(f.fileno())\nif source.read_bytes()!=raw: raise ValueError(\"whole source readback\")\nfor rid,limits in [(resource.RLIMIT_CPU,(35,36)),(resource.RLIMIT_AS,(536870912,536870912)),(resource.RLIMIT_FSIZE,(1048576,1048576)),(resource.RLIMIT_NOFILE,(64,64)),(resource.RLIMIT_CORE,(0,0))]:\n current=resource.getrlimit(rid);hard=limits[1] if current[1]==resource.RLIM_INFINITY else min(current[1],limits[1]);soft=min(limits[0],hard);soft=soft if current[0]==resource.RLIM_INFINITY else min(current[0],soft);resource.setrlimit(rid,(soft,hard))\nsys.argv=[str(source),\"--input\",\"/home/qian-qi/HeptaRuntimeTasks/ndu-dynamic-policy-family-v1/actual_one/solver_request/INPUT.json\",\"--out\",str(root/\"compact.json\")]\nexec(compile(raw,str(source),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(source)})\n",
+      "01d4a80b530ba79bbcbb95a36f0848221cc235c2dea3852606febf250abea254"
+    ],
+    "created_unix_ms": 1797912363591,
+    "cwd": "/",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONNOUSERSITE"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a29bed8247-d253-7ad9",
+    "idempotency_key": "ndu-n9-private-compact-extract-v1-01d4a80b530b-93b9e96c0d92",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29bed8247-d253-7ad9",
+    "request_digest": "21556e17f15caf54a52cc795c97e8995eac01c2a9018cfc50800a3b92f7e32e3",
+    "request_fingerprint": 2401947025384714000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29bed8247-d253-7ad9"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29bed8247-d253-7ad9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

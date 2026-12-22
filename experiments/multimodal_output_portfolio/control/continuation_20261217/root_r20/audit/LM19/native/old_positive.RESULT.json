@@ -1,0 +1,208 @@
+{
+  "arm": "control",
+  "collected_test_names": [
+    "test_complete_reference_reports_tail_regression",
+    "test_declared_state_count_is_a_positive_nonboolean_integer",
+    "test_empty_vectors_are_rejected_as_invalid_comparison",
+    "test_equal_long_vectors_do_not_satisfy_actual_state_count",
+    "test_equal_short_vectors_do_not_satisfy_actual_state_count",
+    "test_longer_reference_is_not_silently_truncated",
+    "test_main_rejects_case_count_that_differs_from_actual_world",
+    "test_main_rejects_short_e6_reference_after_real_gate_and_dp",
+    "test_main_rejects_short_r3_reference_after_real_gate_and_dp",
+    "test_short_candidate_is_not_silently_truncated",
+    "test_single_state_is_a_complete_vector",
+    "test_truncated_reference_rejects_instead_of_hiding_tail_loss",
+    "test_valid_full_vector_preserves_exact_result_and_two_argument_api",
+    "test_valid_small_world_retains_all_states_and_original_full_run_gate"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression"
+    },
+    {
+      "event": "success",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression"
+    },
+    {
+      "event": "stop",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression"
+    },
+    {
+      "event": "start",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+    },
+    {
+      "event": "subtest",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate",
+      "subtest_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate (law='independent', baseline='e6')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate",
+      "subtest_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate (law='independent', baseline='r3')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate",
+      "subtest_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate (law='learned', baseline='e6')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate",
+      "subtest_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate (law='learned', baseline='r3')",
+      "successful": true
+    },
+    {
+      "event": "success",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+    },
+    {
+      "event": "stop",
+      "id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 0,
+  "fixtures": [
+    {
+      "args": [],
+      "kwargs": {},
+      "observed": {
+        "backward_passes": 2,
+        "exit_code": 1,
+        "gate_calls": 2,
+        "result": {
+          "completed": false,
+          "cpu_seconds": 0.004886922000000002,
+          "error": {
+            "message": "complete evaluation",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 84, in main\n    need(start==76984 and len(summaries)==177,'complete evaluation')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lm19-shape-native-v1/control/research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py\", line 8, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: complete evaluation\n",
+            "type": "ValueError"
+          },
+          "fresh_holdout": false,
+          "max_rss_kib": 28972,
+          "new_training": 0,
+          "parent_actor_calls": 0,
+          "production_authorization": false,
+          "protocol": {
+            "bytes": 3623,
+            "sha256": "f923c4ca2770b2698f9672870ffbd58bef280d9120506422b038072ea5abc8fb"
+          },
+          "wall_seconds": 0.005130944075062871
+        },
+        "summary": {
+          "arms": {
+            "fixture": {
+              "activated_states": 0,
+              "changed_actions": 0,
+              "changed_state_indices": [],
+              "gate_trace_sha256": "ac601d468fbaf1af4a768dcb12893119c5ef3ef16cdb3cc28136986c2bdd6e7b",
+              "harmful_action_changes": 0,
+              "laws": {
+                "independent": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                },
+                "learned": {
+                  "break_even_per_call_display": 1.0,
+                  "break_even_per_call_exact": "1",
+                  "comparisons": {
+                    "e6": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    },
+                    "r3": {
+                      "minimum_display": -1.0,
+                      "negative_state_indices": [
+                        1
+                      ],
+                      "negative_states": 1,
+                      "positive_states": 1,
+                      "root_delta_display": 1.0,
+                      "root_delta_exact": "1",
+                      "zero_states": 0
+                    }
+                  },
+                  "expected_calls_display": 1.0,
+                  "expected_calls_exact": "1",
+                  "first_hit_changed_display": 0.0,
+                  "first_hit_changed_exact": "0",
+                  "root_value_display": 1.0,
+                  "root_value_exact": "1"
+                }
+              }
+            }
+          },
+          "case_id": "fixture",
+          "cohort": "unit",
+          "ordinal": 0,
+          "source_group": "unit",
+          "states": 2,
+          "stratum": "unit"
+        }
+      },
+      "test_id": "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate",
+      "wall_seconds": 0.0063732711132615805
+    }
+  ],
+  "historical_run_invoked": false,
+  "input_sha256": "e95dd53d493ae5946d57e7d36780dcc4d15e956388e3b37d758ac4e8177c729e",
+  "label": "old_positive",
+  "observer": "actual immutable fixture return recorded; unchanged numerical functions",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.LM19.shape-native.worker-result.v1",
+  "selected_test_ids": [
+    "lm19_shape_tests.EvaluationVectorShapeTests.test_complete_reference_reports_tail_regression",
+    "lm19_shape_tests.EvaluationVectorShapeTests.test_valid_small_world_retains_all_states_and_original_full_run_gate"
+  ],
+  "skips": 0,
+  "successes": 2,
+  "testsRun": 2,
+  "unexpected_successes": 0,
+  "wall_seconds": 0.03404729184694588,
+  "wasSuccessful": true,
+  "worker_exit_code": 0
+}
