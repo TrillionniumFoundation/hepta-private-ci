@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.j2.linear-base64-transport.source-regression.v1",
+  "passed": true,
+  "inputs": {
+    "oldZlib": {
+      "bytes": 4525,
+      "sha256": "91c466eec17197a46377a24cc52e0663d62519f6c7dd2c20babd878825c7e5f2",
+      "git_blob": "851e2eafd68210b5b8551c72819fc09da1de7668"
+    },
+    "newZlib": {
+      "bytes": 4683,
+      "sha256": "2597718ad12742606633e2f00e41b87561791cd40ebd0eba48578247d425106d",
+      "git_blob": "7d8fa84c79ae71ece3411608737778ba93cfece0"
+    },
+    "oldReceiver": {
+      "bytes": 7628,
+      "sha256": "0ad87525ab6bbb095e0cd382f6b027b8d08e93aba722e3d15588601831e02581",
+      "git_blob": "73f691785658f771688cbfeeb478c57506b99549"
+    },
+    "newReceiver": {
+      "bytes": 7628,
+      "sha256": "7c0c55253d592e261e5df6bf383f9c6f2e92c84408b7a9a0a33322502a626a0e",
+      "git_blob": "48fef7373ca5a2ac5f02a3291a4ab46c2e66cde9"
+    },
+    "delta": {
+      "bytes": 802,
+      "sha256": "fd026fb091c394c39167e1e5df6dfc2cfd3b9c3020281323e59b39217c5f56bb",
+      "git_blob": "a0069ea4c335f87510ae7a9d69dc5edd94e413ee"
+    },
+    "encoder": {
+      "bytes": 303,
+      "sha256": "421252e16dcc6cea3a4f5d470d23d529e38df8ea0087aa465a14ccbb2b396e7f",
+      "git_blob": "4bde7b8625f0a313d1cb8cdae80837332847936c"
+    }
+  },
+  "checks": 4384,
+  "short_cases": 4112,
+  "all256_one_byte_cases": true,
+  "large_base64": [
+    {
+      "encoded_bytes": 5353080,
+      "decoded_bytes": 4014810,
+      "sha256": "cc724d72adf73596d464e4dadd7dbe3329e0eacf08fb8ac94c592c3286f571d5"
+    },
+    {
+      "encoded_bytes": 5353084,
+      "decoded_bytes": 4014811,
+      "sha256": "63ece6348b45123b6a67f5d319eab424d8c067a0011dea85ab0b400d4d0d88a0"
+    },
+    {
+      "encoded_bytes": 5353084,
+      "decoded_bytes": 4014812,
+      "sha256": "61438ff2255d14b133cde3c53b9a85eaaed74cac6f736e70e14d6d7be6f4cf84"
+    }
+  ],
+  "synthetic_large_zlib": {
+    "compressed_bytes": 4015127,
+    "base64_bytes": 5353504,
+    "raw_bytes": 4014811,
+    "blocks": 62,
+    "adler32": 3715845596,
+    "raw_sha256": "11d0d94b0b43779fe48bf22c6f276896d7048962b54a154b107a8b687c48d45b"
+  },
+  "unchanged_DEFLATE_and_Adler_bodies": true,
+  "unchanged_receiver_except_fixed_decoder_pin": true,
+  "source_scope": "Only iterative canonical base64 framing validation and preallocation cap. Original scientific input/result bytes, all math/gates, native sources and requests are untouched.",
+  "H_calls": 0,
+  "new_model_calls": 0,
+  "refs_changed": 0,
+  "synthetic_regression_not_actual_scientific_result": true
+}

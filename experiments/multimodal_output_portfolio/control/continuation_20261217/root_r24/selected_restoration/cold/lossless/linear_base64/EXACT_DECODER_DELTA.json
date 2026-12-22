@@ -1,0 +1,4 @@
+{
+  "before": "  need(typeof t===\"string\"&&t.length%4===0&&/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(t),\"canonical base64 alphabet/padding\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0,n=t.length/4*3-pad;need(n<=cap,\"base64 cap\");const out=new Uint8Array(n);let j=0;",
+  "after": "  need(typeof t===\"string\"&&t.length%4===0,\"canonical base64 alphabet/padding\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0,n=t.length/4*3-pad;need(n>=0&&n<=cap,\"base64 cap\");\n  const contentEnd=t.length-pad;\n  for(let i=0;i<contentEnd;i++)need(alphabet.indexOf(t[i])>=0,\"canonical base64 alphabet/padding\");\n  for(let i=contentEnd;i<t.length;i++)need(t[i]===\"=\",\"canonical base64 alphabet/padding\");\n  const out=new Uint8Array(n);let j=0;"
+}

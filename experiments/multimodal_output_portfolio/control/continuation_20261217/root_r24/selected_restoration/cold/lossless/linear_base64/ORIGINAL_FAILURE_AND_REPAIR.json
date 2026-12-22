@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.j2.large-cold-reception-original-failure.v1",
+  "route_index": 1,
+  "original_receiver": {
+    "bytes": 7628,
+    "sha256": "0ad87525ab6bbb095e0cd382f6b027b8d08e93aba722e3d15588601831e02581",
+    "git_blob": "73f691785658f771688cbfeeb478c57506b99549"
+  },
+  "original_decoder": {
+    "bytes": 4525,
+    "sha256": "91c466eec17197a46377a24cc52e0663d62519f6c7dd2c20babd878825c7e5f2",
+    "git_blob": "851e2eafd68210b5b8551c72819fc09da1de7668"
+  },
+  "original_receipt": {
+    "bytes": 29354,
+    "sha256": "cf31fdb4c1c27e58a89dd506703c5d2b01b116094f22d2e19207afa3b4fe5189",
+    "git_blob": "3cd079ce2f688cbde0b8fd116694221c53cee7d2"
+  },
+  "complete_chunk_count": 90,
+  "original_error": "RangeError: Maximum call stack size exceeded\n    at RegExp.test (<anonymous>)\n    at unbase64 (eval at receiveJ2ColdLossless (eval at finalizeColdRoute (eval at <anonymous> (exec_main.mjs:3:14))), <anonymous>:5:112)\n    at decodePinnedJ2ZlibBase64 (eval at receiveJ2ColdLossless (eval at finalizeColdRoute (eval at <anonymous> (exec_main.mjs:3:14))), <anonymous>:10:13)\n    at receiveJ2ColdLossless (eval at finalizeColdRoute (eval at <anonymous> (exec_main.mjs:3:14)), <anonymous>:44:39)\n    at finalizeColdRoute (eval at <anonymous> (exec_main.mjs:3:14), <anonymous>:15:101)\n    at exec_main.mjs:3:56\n    at exec_main.mjs:8:72\n    at Array.map (<anonymous>)\n    at exec_main.mjs:8:39",
+  "scientific_reruns": 0,
+  "new_decoder": {
+    "bytes": 4683,
+    "sha256": "2597718ad12742606633e2f00e41b87561791cd40ebd0eba48578247d425106d",
+    "git_blob": "7d8fa84c79ae71ece3411608737778ba93cfece0"
+  },
+  "new_receiver": {
+    "bytes": 7628,
+    "sha256": "7c0c55253d592e261e5df6bf383f9c6f2e92c84408b7a9a0a33322502a626a0e",
+    "git_blob": "48fef7373ca5a2ac5f02a3291a4ab46c2e66cde9"
+  },
+  "regression": {
+    "bytes": 2498,
+    "sha256": "a3aadc4884fb12f69d13a71084d9e99cc6ec0ad4f075db62c69d33865ea9c917",
+    "git_blob": "2a798fe738d056b2cbbe98ce69e1362b6c8a5478"
+  },
+  "scientific_sources_unchanged": true
+}
