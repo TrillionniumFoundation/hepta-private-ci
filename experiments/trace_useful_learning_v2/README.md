@@ -194,3 +194,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [最新主线静态审计](HEPTA_MAIN_DELTA_STATIC_AUDIT_20261221.md) 核对了本轮期间 main 的6个提交/10文件变化，以及真实共同祖先下的研究分叉。研究侧 ridge 求解器与 artifact 是独有增量；不能用主线覆盖，也不能把无直接覆盖视为已完成合并兼容。完整固定对象与未应用的三方预览保存在[证据包](main_delta_evidence/README.md)。
 
 [完整三方整合候选](main_merge_preview_20261221/README.md) 已在独立索引重放并独立核对全仓路径，保留研究增量与主线功能。它尚未应用到生产源码；随后 main95db28a 的完整根树核查只发现 research 子树推进，新增研究内容另行审阅。
+
+[Source-aware Circuit 候选与中断证据](circuit_pending_evidence_20261221/README.md) 保存12文件完整增量、编译与实际取消日志。完整行为门槛尚未通过，联合新进程恢复路径另行验收；本快照未替换生产源码。
