@@ -1,0 +1,36 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-hepta-cell-roles"
+version.workspace = true
+publish = false
+
+[lib]
+name = "codex_hepta_cell_roles"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+hia-native = [
+    "codex-hepta-bellman-operator/hia-native",
+    "codex-hepta-intuition/hia-native",
+    "codex-hepta-memory-retrieval/hia-native",
+    "codex-hepta-ndu/hia-native",
+    "codex-hepta-neuron/hia-native",
+    "codex-hepta-types/hia-native",
+]
+
+[dependencies]
+codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
+codex-hepta-intuition = { path = "../hepta-intuition" }
+codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
+codex-hepta-ndu = { path = "../hepta-ndu" }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

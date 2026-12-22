@@ -1,0 +1,56 @@
+//! Thin, typed adapters for the semantic cell roles.
+//!
+//! This crate deliberately owns no runtime, store, route, authority, artifact,
+//! or promotion lifecycle.  It converts receipts from existing owners into the
+//! shared [`codex_hepta_types::CellStepReceiptV1`] contract so a circuit can compose
+//! Representation, MemoryRead, Predictor, Value, and Evaluator roles without
+//! making each role a new process or persistence owner.
+#![forbid(unsafe_code)]
+
+mod adapter_context;
+mod role_gates;
+mod metric_policy;
+mod role_split_admission;
+mod role_split_metrics;
+mod proposal_planner;
+
+pub use adapter_context::CELL_ROLE_ADAPTER_SCHEMA_V1;
+pub use adapter_context::CellAdapterContextV1;
+pub use adapter_context::CellRoleAdapterErrorV1;
+pub use adapter_context::CellRoleStepV1;
+pub use role_gates::CellRoleGateErrorV1;
+pub use role_gates::CellRoleMetricKindV1;
+pub use role_gates::CellRoleMetricProfileV1;
+pub use role_gates::CellRoleMetricReceiptV1;
+pub use role_gates::CellRoleMetricUnitV1;
+pub use role_gates::CellRoleMetricV1;
+pub use role_gates::CellRoleStateTransformKindV1;
+pub use role_gates::CellRoleStateTransformV1;
+pub use role_gates::CellRoleTransitionModeV1;
+pub use role_gates::CellRoleTransitionV1;
+pub use role_gates::ROLE_GATES_SCHEMA_V1;
+pub use metric_policy::ROLE_METRIC_DECISION_SCHEMA_V1;
+pub use metric_policy::ROLE_METRIC_POLICY_SCHEMA_V1;
+pub use metric_policy::RoleMetricAcceptancePolicyV1;
+pub use metric_policy::RoleMetricDecisionDispositionV1;
+pub use metric_policy::RoleMetricDecisionReceiptV1;
+pub use metric_policy::RoleMetricDirectionV1;
+pub use metric_policy::RoleMetricPolicyErrorV1;
+pub use metric_policy::RoleMetricThresholdV1;
+pub use role_split_admission::ROLE_SPLIT_ADMISSION_SCHEMA_V1;
+pub use role_split_admission::RoleSplitAdmissionErrorV1;
+pub use role_split_admission::RoleSplitAdmissionEvidenceV1;
+pub use role_split_admission::RoleSplitAdmissionReceiptV1;
+pub use role_split_admission::RoleSplitAdmissionV1;
+pub use role_split_metrics::ROLE_SPLIT_METRIC_BINDING_SCHEMA_V1;
+pub use role_split_metrics::RoleSplitMetricAdmissionReceiptV1;
+pub use role_split_metrics::RoleSplitMetricAdmissionV1;
+pub use role_split_metrics::RoleSplitMetricBindingErrorV1;
+pub use role_split_metrics::RoleSplitMetricBindingSetV1;
+pub use role_split_metrics::RoleSplitMetricObservationBindingV1;
+pub use proposal_planner::CELL_SPLIT_PROPOSAL_PLANNER_SCHEMA_V1;
+pub use proposal_planner::CELL_SPLIT_PROPOSAL_SIGNAL_SCHEMA_V1;
+pub use proposal_planner::CellSplitProposalGovernanceV1;
+pub use proposal_planner::CellSplitProposalPlannerErrorV1;
+pub use proposal_planner::CellSplitProposalPlannerV1;
+pub use proposal_planner::CellSplitProposalSignalV1;
