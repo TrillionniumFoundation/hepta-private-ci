@@ -430,3 +430,502 @@ def _digest_entry(
     None when the checkpoint has no entry at all, which is what leaves `verify_digests` its own
     environment fallback; `{}` for an entry that names no files, whether that is the placeholder a
     nested `LAYA_SHA256_DIGESTS` left or a `None` a caller wrote.
+
+    Read here rather than decided once at construction, because `sha256_digests` is a public mutable
+    attribute: a per-checkpoint pin assigned to it -- or added to an existing entry in place -- after
+    `Router(...)` has to count, and deciding from a key set frozen at construction dropped exactly
+    that.
+    """
+    if key not in digests:
+        return None
+    entry = digests[key]
+    return {} if entry is None else entry
+
+
+def _merge_expected_digests(
+    shared: Optional[Dict[str, str]],
+    per_model: Optional[Dict[str, str]],
+) -> Optional[Dict[str, str]]:
+    """The `expected_sha256` one checkpoint is built with, out of the two channels that pin it.
+
+    `shared` is `agent_kwargs["expected_sha256"]`, which the class docstring advertises and which
+    reaches every checkpoint the Router builds. `per_model` is this checkpoint's own entry: None when
+    it has none at all, and `{}` for the placeholder a nested `LAYA_SHA256_DIGESTS` leaves for a
+    checkpoint it does not name.
+
+    None -- both channels silent -- means "pass no `expected_sha256`", which leaves `verify_digests`
+    its own `LAYA_SHA256_DIGESTS` fallback and keeps an unconfigured load byte for byte what it was.
+    An empty `{}` is **not** the same thing and must still reach `Agent`: it masks that fallback,
+    which for a *nested* variable would otherwise be read as an artifact map and raise
+    `cannot verify 'english': no such file` on a checkpoint the variable never named.
+
+    A value that is not a mapping is handed on untouched, so `verify_digests` keeps ownership of the
+    "expected_sha256 must be a mapping" message rather than this layer growing a second copy.
+
+    The two channels are merged file by file, because each names files and a digest is a claim about
+    one file -- dropping either half would verify less than the caller asked for. **For a file both
+    name, the per-checkpoint entry wins.** They are not equally specific: `shared` reaches every
+    checkpoint, and `model.safetensors` is the one name every checkpoint uses for a *different* file,
+    so a shared entry for it cannot be a correct claim about all of them at once. Refusing that
+    overlap as a contradiction broke the ordinary shape it appears in -- a shared pin plus a
+    per-checkpoint override, which loaded correctly before this function existed.
+
+    An empty placeholder therefore needs no special case: merging it changes nothing.
+    """
+    if per_model is not None and not isinstance(per_model, dict):
+        return per_model
+    if shared is not None and not isinstance(shared, dict):
+        return shared
+    if shared is None and per_model is None:
+        return None
+    merged = dict(shared or {})
+    merged.update(per_model or {})
+    return merged
+
+
+class _InFlightBuild:
+    """Private synchronization descriptor for an in-flight checkpoint build.
+
+    `done` is signalled once the build finishes (or fails), releasing callers waiting
+    for this specific checkpoint. `error` records any exception raised during the build
+    so concurrent waiting callers unblock and receive the failure instead of deadlocking.
+    """
+    __slots__ = ("done", "error")
+
+    def __init__(self):
+        self.done = threading.Event()
+        self.error: Optional[BaseException] = None
+
+
+class Router(HookRegistry):
+    """Lazily loads Laya checkpoints and sends each request to the right one.
+
+        from laya import Router
+
+        r = Router()
+        r.predict({"message": "Mein Konto wurde zweimal belastet"}, questions)   # -> multilingual
+        r.predict({"message": "I was charged twice"}, questions)                 # -> english
+        r.predict(state, questions, model="typed-decisions")                     # explicit
+
+    Models are downloaded and built on first use. `max_loaded` caps how many stay resident
+    (least-recently-used is evicted), because all three together are ~1.16B parameters.
+
+    The default is 2, because automatic routing only ever chooses between `english` and
+    `multilingual`: a cap of one rebuilds the checkpoint it just evicted on every script switch,
+    which is seconds per request on exactly the traffic the Router exists for. Traffic that only
+    ever sees one language never builds the second checkpoint, so the default costs it nothing.
+    Lower it to 1 for a memory-constrained host, and raise it to 3 (or preload) when
+    `auto_task_detection`, an explicit `model=` or an explicit `task=` can reach
+    `typed-decisions` as well.
+
+    For a server or a demo, preload instead: a cold load costs seconds, while detection costs
+    microseconds, so even the default still pays a load the first time a language appears.
+
+        r = Router(preload=True)                    # all three resident, routing is free
+        r = Router(preload=True, device="cuda")
+        r.preload(["english", "multilingual"])      # or just the two you serve
+
+    Hub revisions are opt-in. `revision` applies one commit to every model;
+    `revisions={"english": "...", "multilingual": "..."}` overrides that per model,
+    which is useful when standalone repositories were reviewed at different commits.
+    Without either, huggingface_hub's normal default and existing offline cache are used.
+
+    A `revisions` entry that is `None` or blank is "no override for this model", so the model
+    inherits `revision` -- the shape `{"english": os.environ.get("EN_SHA")}` writes when the
+    variable is unset, which must not cost the caller the pin it did ask for. Nothing in
+    `revisions` can unpin one model while `revision` pins the rest; leave `revision` unset and
+    name the models you want pinned instead.
+
+    A blank `revision` is read the same way, which is a deliberate change in what the Router
+    passes on: `Router(revision="   ")` used to reach `resolve_revision`, where a truthy but blank
+    string suppressed the `LAYA_REVISION` fallback and left huggingface_hub's default, and is now
+    dropped before it gets there, so a Router configured with whitespace behaves like one
+    configured with nothing and `$LAYA_REVISION` applies. That is what "this configuration line was
+    never filled in" has to mean if `revision` and a `revisions` entry are to be read the same way.
+
+    It is one of two places a weaker source ends up ahead of an explicit argument. The other is a
+    per-checkpoint digest entry from `LAYA_SHA256_DIGESTS`, which wins over an `expected_sha256`
+    passed through `agent_kwargs`; see the class docstring.
+
+    Anything else `laya.Agent` accepts is reachable through `agent_kwargs`, which is merged into
+    every checkpoint the Router builds:
+
+        Router(agent_kwargs={"lang_temperatures": {"de": {"temperature": [1.0, 1.4, 2.0]}}})
+        Router(agent_kwargs={"expected_sha256": {"model.safetensors": "a3f1..."}})
+        Router(agent_kwargs={"fast": True})
+
+    `expected_sha256` there pins the same files on every checkpoint, which is what a single
+    resident checkpoint or a shared `tokenizer.json` wants. It is never discarded wholesale by a
+    checkpoint's own digests: where one also has an entry, from `sha256_digests` or from a
+    **per-checkpoint** `LAYA_SHA256_DIGESTS`, the two maps are merged **file by file**, so a file
+    only one of them names is still verified.
+
+    Two exceptions, both deliberate and both tested, because "merged file by file" is not the whole
+    story and the difference is a supply-chain control:
+
+    * A **flat** `LAYA_SHA256_DIGESTS` -- `{artifact: digest}` rather than `{model: {...}}` -- is
+      not a layer here at all. `verify_digests` applies it itself, but only when nothing else pins
+      (`if expected is None`), so ANY `expected_sha256` reaching `Agent`, from here or from a
+      checkpoint entry, means the flat variable is not consulted for that load. Verified on real
+      files: a flat variable pinning `model.safetensors` plus an `agent_kwargs` map pinning
+      `tokenizer.json` loads a tampered `model.safetensors`. Use the per-checkpoint shape, or name
+      every file you care about in one map, if you need both. This is unchanged from `main`.
+    * An explicit `{}` or `None` entry MASKS what would otherwise apply -- that is what "load this
+      one unverified" has to mean, and `test_an_explicit_none_entry_masks_a_flat_environment_map`
+      pins it.
+
+    And the precedence is per-checkpoint over shared regardless of where each came from, so a
+    per-checkpoint entry synthesised from `LAYA_SHA256_DIGESTS` wins over an `expected_sha256`
+    passed here in code. An environment variable beating an explicit argument is worth stating
+    plainly on a control like this; `test_an_environment_pin_overrides_the_shared_one_per_checkpoint`
+    is where that is pinned.
+
+    For a file both name, the per-checkpoint entry wins. The two are not equally specific: the
+    `agent_kwargs` map reaches every checkpoint the Router builds, and `model.safetensors` is the one
+    name every checkpoint uses for a *different* file, so a shared entry for it cannot be a correct
+    claim about all of them at once. **Nothing raises over that overlap** -- refusing it would reject
+    a shared pin plus a per-checkpoint override, which is the ordinary shape and which loaded
+    correctly before any of this existed. If you need to know which digest a checkpoint was verified
+    against, read it back: the map handed to each `Agent` is the merge described above.
+
+    Both `agent_kwargs` and `sha256_digests` are public and mutable, and a checkpoint's entry is read
+    on the load rather than at construction, so a pin assigned afterwards -- or added to an
+    existing entry in place -- counts.
+
+    The names the Router sets for itself -- `model_id_or_path`, `device`, `token`, `subfolder`,
+    `revision` and the hook arguments -- are refused here rather than silently shadowed, and the
+    remaining names are checked against `Agent.__init__` at construction, so a misspelled option
+    fails on the `Router(...)` line instead of on the first request.
+
+    Artifact digests are opt-in and always per model: `sha256_digests={"english": {...}}`
+    passes that `{path relative to the checkpoint dir: hexdigest}` map to the `Agent` that
+    loads it, so a tampered or substituted weight file is refused before it is parsed. There
+    is no Router-wide equivalent of `revision` because digests, unlike a commit SHA, are not
+    shareable: the bundled repository ships a separate `model.safetensors` for each of
+    `english`, `multilingual` and `typed-decisions`, so one flat map can only ever match one
+    of them. A model listed with `None` or `{}` adds no files of its own, which loads it
+    unverified unless `agent_kwargs["expected_sha256"]` pins it; it still masks a flat
+    `LAYA_SHA256_DIGESTS`, which is what listing it that way is for.
+
+    The same split is available to a process configured only by environment: when
+    `LAYA_SHA256_DIGESTS` holds a model-keyed map (`{"english": {...}, "multilingual": {...}}`)
+    this seeds it per checkpoint, so a server that keeps several resident can pin each with its
+    own digests instead of refusing to start on the second one. A flat `LAYA_SHA256_DIGESTS`
+    keeps its existing meaning, applied by `laya.revisions` to every checkpoint the process
+    loads, which is right for a single-checkpoint one. An argument entry wins over the
+    environment for the model it names. A nested variable that names some checkpoints and not
+    others says nothing about the others: they keep whatever `agent_kwargs["expected_sha256"]`
+    pins them with, because pinning one checkpoint from the environment is not a request to stop
+    verifying the rest.
+
+    Hooks are opt-in and run at the Router level: `on_route` sees the routing decision,
+    `on_load` / `on_evict` see model lifecycle, and `on_predict_start` / `on_predict_end`
+    wrap the whole route+infer call. See `laya.hooks`.
+    """
+
+    # Opt-in defaults so a hand-built instance (`Router.__new__` in tests) works unset.
+    # `hooks`/`_hooks_mutex` come from HookRegistry.
+    hooks_raise = True
+    hooks_concurrent = True
+    hooks_timeout = None
+    _hooks_lock = None
+    agent_kwargs: Dict[str, Any] = {}
+
+    def __init__(
+        self,
+        models: Optional[Dict[str, str]] = None,
+        device: Optional[str] = None,
+        token: Optional[str] = None,
+        revision: Optional[str] = None,
+        revisions: Optional[Dict[str, Optional[str]]] = None,
+        max_loaded: int = 2,
+        default: str = "english",
+        auto_task_detection: bool = False,
+        standalone_repos: bool = False,
+        preload: bool = False,
+        lang_guess: Optional[Any] = None,
+        hooks=None,
+        on_predict_start=None,
+        on_predict_end=None,
+        hooks_raise: bool = True,
+        hooks_concurrent: bool = True,
+        hooks_timeout: Optional[float] = None,
+        agent_kwargs: Optional[Dict[str, Any]] = None,
+        sha256_digests: Optional[Dict[str, Optional[Dict[str, str]]]] = None,
+    ):
+        self.hooks = normalise_hooks(hooks, on_predict_start, on_predict_end)
+        self.hooks_raise = bool(hooks_raise)
+        self.hooks_concurrent = bool(hooks_concurrent)
+        self.hooks_timeout = None if hooks_timeout is None else validate_timeout(hooks_timeout)
+        self._hooks_lock = threading.RLock() if not hooks_concurrent else None
+        self._hooks_mutex = threading.Lock()
+        # The registry: built-in names first, then whatever the caller adds. A key that is a
+        # built-in name re-points that checkpoint (a fine-tune standing in for `english`); any
+        # other key registers a checkpoint of the caller's own, served beside the built-ins and
+        # named in `model=` like one of them.
+        self.models: Dict[str, Any] = dict(STANDALONE_MODELS if standalone_repos else DEFAULT_MODELS)
+        # Free text per registered checkpoint, reported by `registered`; a public mutable attribute
+        # like `sha256_digests`, filled by `register`.
+        self.descriptions: Dict[str, str] = {}
+        for k, v in (models or {}).items():
+            self._add(k, v)
+        self.device = device
+        self.token = token or os.environ.get("HF_TOKEN")
+        # Optional Hub revision (commit SHA/branch/tag) applied to every checkpoint load.
+        # `revisions` overrides it per normalized model name, for standalone repos whose
+        # reviewed commits differ.
+        self.revision = revision
+        self.revisions: Dict[str, Optional[str]] = {
+            self.resolve(k): v for k, v in (revisions or {}).items()
+        }
+        # Options forwarded to every `Agent` this Router builds, checked now so a bad name fails on
+        # this line rather than the first request that happens to load a checkpoint.
+        self.agent_kwargs: Dict[str, Any] = dict(agent_kwargs or {})
+        if self.agent_kwargs:
+            check_agent_kwargs(self.agent_kwargs)
+        # Per checkpoint SHA-256 map: seeded from a model-named `LAYA_SHA256_DIGESTS`, then
+        # overridden checkpoint by checkpoint by the argument. Keyed and normalised exactly like
+        # `revisions`, so a misspelled model name fails here rather than leaving that checkpoint
+        # unverified.
+        self.sha256_digests: Dict[str, Optional[Dict[str, str]]] = _digests_from_env(self.models, self.resolve)
+        argument = {self.resolve(k): v for k, v in (sha256_digests or {}).items()}
+        self.sha256_digests.update(argument)
+        self.max_loaded = max(1, int(max_loaded))
+        self.default = self.resolve(default)
+        self.auto_task_detection = bool(auto_task_detection)
+        # An opt-in language hint installed for every request: a code, or a callable taking the
+        # state and returning one (or None to abstain). Checked before the built-in detection,
+        # never before an explicit `model`, `task` or `lang`. The default path is unchanged, so
+        # the heuristic stays dependency-free; this is the seam for a real LID model.
+        self.lang_guess = lang_guess
+        self._agents: Dict[str, Any] = {}
+        self._order: List[str] = []          # least-recently-used first
+        # Synchronization invariants:
+        # - `_lock`: Re-entrant lock guarding Router shared state: `_agents`, `_order`,
+        #   the `_loading` registry, and lifecycle bookkeeping. Never held during expensive
+        #   checkpoint construction (Agent download/init), nor while waiting on in-flight events.
+        # - `_build_lock`: Non-reentrant lock serializing expensive Agent construction globally
+        #   (one build at a time across all checkpoints to preserve peak memory bounds).
+        #   Acquired outside `_lock` (never inside) to prevent deadlocks, and released before
+        #   dispatching lifecycle hooks.
+        # - `_loading[name]`: Private per-checkpoint in-flight build registry. Maps normalized
+        #   model names to their `_InFlightBuild` descriptor so concurrent loads deduplicate (#95)
+        #   and `unload(name)` waits only for builds of the SAME checkpoint without stalling
+        #   on unrelated builds holding `_build_lock`.
+        self._lock = threading.RLock()
+        self._build_lock = threading.Lock()
+        self._loading: Dict[str, _InFlightBuild] = {}
+        if preload:
+            self.preload()
+
+    # ------------------------------------------------------------------ registry
+    def resolve(self, name: Any) -> str:
+        """Canonical key of a checkpoint this Router knows: built-in, aliased, or registered.
+
+        The instance counterpart of :func:`normalise_name`. Everything on the Router that takes a
+        checkpoint name goes through here, so a checkpoint registered under `papers` is accepted
+        wherever `english` is: `model=`, `task=`, `load`, `unload`, `preload`, `revisions`.
+        """
+        key = canonical_name(name)
+        if key in self.models:
+            return key
+        raise ValueError("unknown model %r; choose one of %s (or an alias: %s)"
+                         % (name, sorted(self.models), sorted(_ALIASES)))
+
+    def register(self, name: str, source: Any, description: Optional[str] = None) -> str:
+        """Add a checkpoint under `name`, to be served beside the built-in ones.
+
+        `source` is what `laya.load` accepts: a Hub repo id, a `(repo, subfolder)` pair, or a local
+        directory holding `model.safetensors` and `rl_agent_config.json` -- a fine-tune exported by
+        the training recipe, for instance. Nothing is downloaded or built here; the checkpoint loads
+        on first use like the built-ins, is evicted and unloaded like them, and counts toward
+        `max_loaded` like them.
+
+        `description` is free text about the checkpoint for whoever reads `registered`.
+
+        A nested `LAYA_SHA256_DIGESTS` entry for this name is picked up here; an entry for a name the
+        constructor did not know still fails at construction, as before.
+
+        Returns the canonical name. Registering an existing name replaces its source and unloads the
+        resident Agent, so the next load builds from the new source.
+        """
+        with self._lock:
+            key = canonical_name(name)
+            missing = object()      # a present None (an opted-out digest entry) is not an absent key
+            before = (self.models.get(key, missing), self.sha256_digests.get(key, missing),
+                      self.descriptions.get(key, missing))
+            try:
+                key = self._add(name, source)
+                if key not in self.sha256_digests:
+                    # A nested LAYA_SHA256_DIGESTS names no file of this checkpoint: the `{}` placeholder
+                    # the constructor gives every model keeps `verify_digests` off the nested map.
+                    from_env = _digests_from_env([key], canonical_name).get(key)
+                    if from_env is not None:
+                        self.sha256_digests[key] = from_env
+                if description is not None:
+                    self.descriptions[key] = str(description)
+            except BaseException:       # a refused register() leaves the router as it was
+                for table, old in ((self.models, before[0]), (self.sha256_digests, before[1]),
+                                   (self.descriptions, before[2])):
+                    if old is missing:
+                        table.pop(key, None)
+                    else:
+                        table[key] = old
+                raise
+            replaced = before[0] is not missing and before[0] != self.models[key]
+        if replaced:
+            freed = self._unload_key(key)       # outside the lock, waiting for a build of the old source
+            if freed:
+                self._dispatch_lifecycle("on_evict", freed)
+        return key
+
+    def unregister(self, name: str) -> None:
+        """Remove a registered checkpoint: its source, description, revision and digest entries, and resident Agent.
+
+        A built-in name is refused (re-point it with `register`, it cannot be removed), and so is a
+        name the router does not know. A resident Agent is unloaded first, waiting for an in-flight
+        build of it, so a request that already holds it finishes; a request that names it afterwards
+        gets the usual unknown-model error.
+        """
+        key = self.resolve(name)
+        if key in DEFAULT_MODELS:
+            raise ValueError("%r is a built-in checkpoint and cannot be unregistered" % key)
+        if key == self.default:
+            raise ValueError("%r is this Router's default checkpoint; set another default before "
+                             "unregistering it" % key)
+        with self._lock:
+            self.models.pop(key, None)      # first, so no new load can start a build of it
+        freed = self._unload_key(key)       # waits for a build that had already read its source
+        with self._lock:
+            for table in (self.descriptions, self.sha256_digests, self.revisions):
+                table.pop(key, None)
+            self._agents.pop(key, None)
+            if key in self._order:
+                self._order.remove(key)
+        self._dispatch_lifecycle("on_evict", freed)
+
+    @property
+    def registered(self) -> Dict[str, Dict[str, Any]]:
+        """The checkpoints registered beside the built-ins: name -> source and description.
+
+        Serialisable as it is.
+        """
+        with self._lock:
+            return {
+                name: {
+                    "source": _repo_str(spec),
+                    "description": self.descriptions.get(name),
+                }
+                for name, spec in self.models.items() if name not in DEFAULT_MODELS
+            }
+
+    def _add(self, name: Any, source: Any) -> str:
+        """`register` without the lock, for the constructor."""
+        key = canonical_name(name)
+        if key not in DEFAULT_MODELS:
+            if not isinstance(name, str) or not _NAME_RE.match(key):
+                raise ValueError("invalid checkpoint name %r: use lowercase letters, digits, '.', '_' or '-', "
+                                 "starting with a letter or digit" % (name,))
+            if key == "auto":
+                raise ValueError("invalid checkpoint name %r: 'auto' means automatic routing in every "
+                                 "model= argument" % (name,))
+        if source is not None and not isinstance(source, (str, tuple, list)):
+            raise TypeError("checkpoint source for %r must be a repo id, a local path or a (repo, subfolder) "
+                            "pair, got %s" % (name, type(source).__name__))
+        if isinstance(source, str) and source.startswith("~"):
+            source = os.path.expanduser(source)     # a local path, never a Hub repo id
+        self.models[key] = source
+        return key
+
+    # ------------------------------------------------------------------ loading
+    def load(self, name: str):
+        """Return the Agent for `name`, downloading and building it on first use.
+
+        Concurrent callers share a single Agent instead of building duplicates.
+        """
+        key = self.resolve(name)
+        while True:
+            with self._lock:
+                if key in self._agents:
+                    self._touch(key)
+                    return self._agents[key]
+                inflight = self._loading.get(key)
+                if inflight is None:
+                    inflight = _InFlightBuild()
+                    self._loading[key] = inflight
+                    break
+            inflight.done.wait()
+            if inflight.error is not None:
+                raise inflight.error
+
+        agent = None
+        evicted = []
+        try:
+            with self._build_lock:
+                with self._lock:
+                    # Built (or attached) while this caller waited for the build lock.
+                    if key in self._agents:
+                        self._touch(key)
+                        agent = self._agents[key]
+                        if self._loading.get(key) is inflight:
+                            self._loading.pop(key, None)
+                        inflight.done.set()
+                        return agent
+                built_agent = self._build(key)
+                with self._lock:
+                    if key in self._agents:      # attached while it was building: keep that one
+                        self._touch(key)
+                        agent = self._agents[key]
+                    else:
+                        agent = built_agent
+                        self._agents[key] = agent
+                        self._order.append(key)
+                        evicted = self._evict_locked()
+                    if self._loading.get(key) is inflight:
+                        self._loading.pop(key, None)
+                    inflight.done.set()
+        except BaseException as e:
+            with self._lock:
+                if self._loading.get(key) is inflight:
+                    self._loading.pop(key, None)
+                inflight.error = e
+                inflight.done.set()
+            raise
+
+        # Lifecycle hooks fire after the lock is released, so a hook can safely call the Router.
+        self._dispatch_lifecycle("on_evict", evicted)
+        dispatch(compose_hooks(self.hooks), "on_load",
+                 PredictContext(states=[], questions={}, model=key, agent=agent, router=self),
+                 raise_errors=self.hooks_raise, lock=self._hooks_lock, timeout=self.hooks_timeout)
+        return agent
+
+    def _build(self, key: str):
+        """Construct the Agent for `key`: config is read under `_lock`, the build runs outside it."""
+        from .agent import Agent
+        with self._lock:
+            if self.models.get(key) is None:
+                raise ValueError("checkpoint %r has no source to load from: it was attached as a built Agent "
+                                 "and is no longer resident; attach it again, or register a path or repo" % key)
+            repo, sub = _split(self.models[key])
+            kwargs = {"device": self.device, "token": self.token, "subfolder": sub}
+            # A None or blank entry in `revisions` is "no pin of its own", so the checkpoint
+            # inherits `revision`. Reading it as a pin of nothing dropped the caller's `revision`
+            # and handed that one checkpoint to `$LAYA_REVISION` instead, which is the opposite of
+            # what asking for a pin means.
+            model_revision = _revision_pin(self.revisions.get(key)) or _revision_pin(self.revision)
+            if model_revision is not None:
+                kwargs["revision"] = model_revision
+            # Safe to merge last for the names above, which `agent_kwargs` refuses -- but not for
+            # `expected_sha256`, which is deliberately reachable through `agent_kwargs` and is
+            # therefore merged with this checkpoint's entry rather than replaced by it.
+            kwargs.update(self.agent_kwargs)
+            expected = _merge_expected_digests(kwargs.pop("expected_sha256", None),
+                                               _digest_entry(self.sha256_digests, key))
+            if expected is not None:
+                kwargs["expected_sha256"] = expected
+        return Agent(repo, **kwargs)
+
+    def _touch(self, key: str):
+        with self._lock:
+            if key in self._order:
+                self._order.remove(key)
