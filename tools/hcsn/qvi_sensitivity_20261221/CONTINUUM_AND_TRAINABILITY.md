@@ -260,6 +260,50 @@ existing finite test horizons. It establishes the asymptotic model identity:
 permanent escape is not sustained regeneration of the whole population.
 Changing that behavior would require an explicit upper-boundary model change.
 
+### Short-horizon escape bound for the continuous target
+
+The preceding infinite-time statement does not quantify escape during the
+current duration-one task. A small explicit upper bound is available for the
+**continuous target law**. Suppose boundaries are continuous and nonanticipating,
+the driving noise is Brownian in the same filtration, and every active episode
+starts at the fixed absolute reset `X=.2`. Lower hits are stopping times; their
+release times after the fixed delay `.1` are therefore also stopping times.
+The actual boundary ODE with deterministic inputs satisfies these requirements;
+adapted inputs are also allowed if they preserve the Brownian-noise assumption.
+
+During activity, absolute position obeys `dX=-.5 dt+.25 dW`, independently of the
+coordinate velocity `dot b`. Every upper endpoint satisfies `b(t)+L>=1.55`.
+Thus upper escape within an episode implies that this drifted Brownian motion
+crosses the fixed level 1.55. Strong Markov at the episode start gives the
+conditional bound
+
+\[
+\Pr(\hbox{upper escape in episode}\mid\mathcal F_{\rm start})
+\le\exp\!\left(\frac{2\,MU(1.55-.2)}{SIGMA^2}\right)
+=e^{-21.6}=4.161397394224149\,10^{-10}.
+\]
+
+For completeness, `exp(kappa*(X-.2))` with `kappa=-2*MU/SIGMA^2=16` is a
+nonnegative martingale during an unrestricted active segment. Its maximal
+inequality bounds hitting 1.55 by `exp(-16*1.35)`. Stopping earlier at the
+lower boundary can only remove possible upper hits. This comparison remains
+valid for a moving adapted boundary and does not require independence between
+successive episodes.
+
+By time T=1, the delay permits at most `1+floor(T/.1)=11` active starts, including
+the initial episode. A conditional union bound therefore yields, per cell,
+
+\[
+e(1)\le11e^{-21.6}=4.577537133646563\,10^{-9}.
+\]
+
+This bound assumes the continuous point reset and initial reset atom. It is
+not a proved numerical bound for the present centered FV stencil and finite-width
+B3 deposits. It also is not an eight-cell coupled output-error bound: translating
+an escape estimate into a feedback/readout perturbation needs a separate
+stability argument. Permanent escape changes the asymptotic model, while this
+continuous-law estimate is compatible with very small short-horizon escape.
+
 ## 5. A concrete family that retains the same physical experiment
 
 Keep `L=2`, `tau=.1`, the eight-cell topology, 166 weights, and physical input

@@ -4,6 +4,8 @@
 
 ## 阅读入口
 
+- [RESEARCH_REPORT_ZH.md](RESEARCH_REPORT_ZH.md)：完整研究判断、金融模型映射、当前原生导数与实际训练、v2/v3内部编辑、历史多模态比较、权重编辑文献和HIA作用。
+- [HCSN_EVIDENCE_20261221.pdf](HCSN_EVIDENCE_20261221.pdf)：由本轮保留数据生成的收敛、时间与编辑结果图；对应 [PNG](HCSN_EVIDENCE_20261221.png)、[绘图源](plot_evidence.py) 和 [输入/输出身份](PLOT_MANIFEST.json)。
 - [HCSN_Branch_Audit_20261221_ZH.md](HCSN_Branch_Audit_20261221_ZH.md)：已有分支成果、精确来源与本轮贡献边界。已确认同模型 NumPy 手工 reverse、全有限时域敏感度论证，以及旧原生近边界稳定实现；当前新增工具属于原生移植、独立实现和当前格式资格。
 - [HCSN_HX_Prior_Comparisons_20261221_ZH.md](HCSN_HX_Prior_Comparisons_20261221_ZH.md)：HX 多模态对照、同质量时间与失败项。全部数值来自明确标注的历史报告，本次分支审计未重跑这些训练。
 - [HCSN_Repository_Audit_20261221_ZH.md](HCSN_Repository_Audit_20261221_ZH.md)：固定 main 的完整结构清单和早期专项审阅。它形成于分支审阅及本轮新增实现之前，所述“当前 main 缺少”只适用于上述基准，不能解释为项目所有分支或后续实现都不存在。
