@@ -479,3 +479,8 @@ pub use intuition_routing::intuition_routing;
 mod revalidation;
 #[cfg(feature = "cognitive-revalidation")]
 pub use revalidation::cognitive_revalidation;
+
+#[cfg(feature = "memory-candidate-admission")]
+mod memory_candidate_admission;
+#[cfg(feature = "memory-candidate-admission")]
+pub use memory_candidate_admission::memory_candidate_admission;

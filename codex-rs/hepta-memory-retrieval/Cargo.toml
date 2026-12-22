@@ -15,6 +15,7 @@ workspace = true
 
 [features]
 hia-native = [
+    "hia-native-admission",
     "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/cognitive-learned-order",
@@ -22,6 +23,8 @@ hia-native = [
     "codex-utils-hia-native/memory-engram-path-compare",
     "codex-utils-hia-native/memory-engram-resource-budget",
 ]
+
+hia-native-admission = ["dep:codex-utils-hia-native", "codex-utils-hia-native/memory-candidate-admission"]
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }

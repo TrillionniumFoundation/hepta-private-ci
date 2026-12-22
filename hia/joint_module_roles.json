@@ -3395,6 +3395,52 @@
       "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8",
       "authored_from_revision": "8ac08058580e8546e7aa8433dbaf05cec4c57db6",
       "abi_contract": "hia/cognitive_revalidation.buffer_contract.json"
+    },
+    {
+      "module": "memory_candidate_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_candidate_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original generation-bound and Engram retrieval score/OOD inclusion over the validated ordered Q32 candidate union. HIA preserves both admitted populations and the 512-candidate budget. Existing owners retain score creation, identity, ordering, graph settling, observations, assignment publication and the sole authoritative writer; native failures propagate before publication.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_candidate_admission_abi.py",
+      "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
+      "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
+      "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
     }
   ],
   "platform_components": [

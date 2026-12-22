@@ -1,0 +1,66 @@
+{
+  "schema": "codex.hia.memory-admission.original-rust-reference.v1",
+  "fixture": {
+    "path": "hia/tests/fixtures/memory_candidate_admission_original.rs",
+    "bytes": 2586,
+    "sha256": "2117a9bd2d5a52a49823a436a4e0ddcc1a1e5a6ec1063fbf37c495fb797caca7"
+  },
+  "original_source": {
+    "commit": "b8b247e78c23f90ed9b23d9bf8cca3b158a2ca17",
+    "tree": "017b4cff91703f5c05e67a1d8b9404a309d7796c",
+    "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "bytes": 47485,
+    "sha256": "0faffa1ed962b78b20b207bc5c16a4e3d6f00352e2fc998ad8ba8ebbcca0dd03"
+  },
+  "exact_functions": [
+    {
+      "name": "score_admitted_entries",
+      "bytes": 278,
+      "sha256": "3f74b382d218deda1853844df28cfa35f3ceb3515bad28863cd1b4cd4b953659",
+      "literal_original_body": true
+    },
+    {
+      "name": "risk_admitted_entries",
+      "bytes": 285,
+      "sha256": "eecbf38813d2a390ea7d605e12ef847ef2482dd324d3f4bb6da615de119a9c9f",
+      "literal_original_body": true
+    }
+  ],
+  "projected_scalar_contract": "FixedQ32(i64) and ProbabilityQ32(u64) retain their original derived Ord/PartialOrd comparison; policy/entry projection carries only the two fields used by the original unchanged filter bodies.",
+  "original_execution": {
+    "job_id": "1a28e7d861a-774e-8b67",
+    "receipt_bytes": 43504,
+    "receipt_sha256": "163f80441ceef435c829365ce4afced181620732d79a68548e33ae5c8cbc179c",
+    "opt_levels": [
+      0,
+      3
+    ],
+    "compiler": "rustc 1.96.0",
+    "valid_cases": 166,
+    "malformed_cases": 94,
+    "native_calls": 686
+  },
+  "whole_crate_or_product_qualification_claimed": false,
+  "original_execution_fixture": {
+    "bytes": 2372,
+    "sha256": "7bcf596ce8b7417b84143de8b810e3ff38032972bced8da1a0a02bdf901d3da8"
+  },
+  "post_extraction_format": {
+    "job_id": "1a28ebac58b-774e-8dac",
+    "receipt_bytes": 7089,
+    "receipt_sha256": "b7960bc5f563281ea3f65168cb5cd530917834074738c5cf936eb06033275e0f",
+    "tool": {
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "bytes": 5288720,
+      "sha256": "342c3d56e8958da0b108108a39e37ceac64ebdd42e6eefafa237d219e5b7eb0c"
+    },
+    "edition": "2021",
+    "configuration": "imports_granularity=Item,skip_children=true",
+    "original_two_predicates_byte_unchanged": true,
+    "original_format_and_check_exit_codes": [
+      0,
+      0
+    ],
+    "formatted_fixture_behavior_requires_current_O0_O3_execution": true
+  }
+}
