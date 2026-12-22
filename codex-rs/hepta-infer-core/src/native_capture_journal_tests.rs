@@ -507,7 +507,7 @@ fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
         request: capture.clone(),
     })?;
     let pending_feature = owner.neuron_feature_record(&feature)?.cloned();
-    let original_bytes = fs::read(directory.path())?;
+    let original_bytes = super::super::tests::journal_bytes(&owner.file)?;
     let pending_receipt_bytes = owner.neuron.pending_receipt_bytes();
     assert!(pending_receipt_bytes > 0);
 
@@ -528,7 +528,10 @@ fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
         owner.neuron_feature_record(&feature)?.cloned(),
         pending_feature
     );
-    assert_eq!(fs::read(directory.path())?, original_bytes);
+    assert_eq!(
+        super::super::tests::journal_bytes(&owner.file)?,
+        original_bytes
+    );
 
     let receipt = owner.record_neuron_feature_observation(
         &feature,
@@ -549,7 +552,7 @@ fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
     let accepted = owner.begin_native_capture(capture.clone())?;
     assert_eq!(accepted.request, capture);
     assert_eq!(accepted.response, None);
-    let bytes = fs::read(directory.path())?;
+    let bytes = super::super::tests::journal_bytes(&owner.file)?;
     drop(owner);
 
     let reopened = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
@@ -560,7 +563,7 @@ fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
             .and_then(|record| record.receipt.as_ref()),
         Some(&receipt)
     );
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(super::super::tests::journal_bytes(&reopened.file)?, bytes);
     Ok(())
 }
 
