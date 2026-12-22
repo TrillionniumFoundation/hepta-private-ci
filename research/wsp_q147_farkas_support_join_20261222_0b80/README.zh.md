@@ -18,6 +18,23 @@
 
 `RESULT.json` 保留全部23行的原行号、世界 ordinal、状态索引、teacher/competitor 和对应 λ 的原 F64 字。世界身份由原 development177 索引 SHA `d95fdaad744e47fffafc4be0e9e5a607b5590489b393803503f1e59baae7b093` 绑定；没有推测公共世界名称。
 
+## 动作码和受保护槽的实际源码依据
+
+原 `joint_task.py` 的 `ACTIONS` 明确为 `(STOP, WAIT, READ, REPAIR, SUBMIT_0, SUBMIT_1)`，对应0至5；本任务不是直接买卖指令。源级映射如下。
+
+|动作码|原动作名|本147参数族中的评分关系|
+|---:|---|---|
+|0|STOP|固定0，受保护|
+|1|WAIT|可变 Continuation Q1，49词 affine 头|
+|2|READ|可变 Continuation Q2，49词 affine 头|
+|3|REPAIR|可变 Continuation Q3，49词 affine 头|
+|4|SUBMIT_0|受保护的父终点评分|
+|5|SUBMIT_1|受保护的父终点评分|
+
+`teacher_geometry.py::affine_state` 只对1至3建立可变系数；0为0，4/5直接取保存父评分。`geometry` 要求49个 Belief 词原字不变。原 `policy_flow.py::root_flow` 将0/4/5作为终点，4/5分别用1−posterior/posterior作为正确率。三个来源的精确SHA在 `SOURCE_SEMANTIC_PINS.json`。这些是结果后的只读语义解释，不回填原事件输入或增加科学计算。
+
+因此这份λ支持的是 WAIT、REPAIR 以及与两个提交动作之间的指定比较。没有根据23条支持行把 READ 头排除为整个系统的潜在障碍，更没有把这些比较称为全部无解原因。
+
 ## 身份和执行
 
 原 `prepare_matrix.py` 明确写入四个 little-endian u32，依次为 `(case.ordinal, state, selected, competitor)`。原 seal 绑定 ROW_AXIS 73,104B / SHA `4e9570988fd889524360007481df6c49cfa79fb19f2a2d53a5db91f5b2f7d362`；实际 verified 结果绑定 λ 36,552B / SHA `3e8a932602e5b7927687b4ff9dbac9797bffd991e32ffddc40ed95b86423d02f`。两者均来自原已封存输出。ROW_AXIS 按同一远端 version 两块正规回收，完整 SHA 核对后才进入新 join。
