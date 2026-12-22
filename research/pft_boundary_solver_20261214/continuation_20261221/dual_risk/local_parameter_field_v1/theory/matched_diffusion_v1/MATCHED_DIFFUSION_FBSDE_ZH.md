@@ -96,7 +96,7 @@ D^2\mathcal V=\frac{G^{-1}}\tau
 \tag{7}
 \]
 
-沿最优过程，P_t=∇V(t,X_t) 满足 dP_t=Z_t dB_t、P_T=λ∇L(X_T)，且 dX_t=−GP_tdt+√εG^{1/2}dB_t，正是原文 FBSDE 的匹配扩散子类。伴随是终端损失梯度的条件期望，已知 token 不会直接提供其数值。
+沿最优过程，P_t=∇V(t,X_t) 满足 dP_t=Z_t dB_t、P_T=λ∇L(X_T)，且 dX_t=−GP_tdt+√εG^{1/2}dB_t。这是本研究[共享核场推导](../shared_kernel_field_v2/SHARED_KERNEL_FIELD_ZH.md)所定义 FBSDE 的匹配扩散子类；尚未证明与 hepta-papers 的真实优化器或强耦合系数族等同，具体变量对应见[论文来源审计](../../audit_20261221_0bf8/PFT_PAPER_SOURCE_ALIGNMENT_ZH.md)。伴随是终端损失梯度的条件期望，已知 token 不会直接提供其数值。
 
 若真实协方差 Q≠εG，却仍套式(4)，其真实 HJB 残差为
 
