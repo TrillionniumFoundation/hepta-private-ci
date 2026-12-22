@@ -5,7 +5,7 @@ import json
 
 HERE=Path(__file__).resolve().parent
 WORK=HERE.parent
-REMOTE='/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v1'
+REMOTE='/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v2'
 
 
 def pin(raw):
@@ -43,7 +43,7 @@ def main():
     total=old['inputs']['total_pinned_input_bytes']+sum(metadata[k]['bytes'] for k in (
         'producer_schema','proposal_result','proposal_manifest','proposal_H_status','proposal_H_log'))+candidate['bytes']
     protocol=dict(schema='hepta.original177-fixed-ray-actual-producer.v1',status='DRAFT',
-        event='wsp0b80-development177-safe-ray-actual-producer-once-v1',remote_root=REMOTE,
+        event='wsp0b80-development177-safe-ray-actual-producer-once-v2',remote_root=REMOTE,
         reward_root=old['reward_root'],gate_root=old['gate_root'],sources=sources,
         metadata_inputs=metadata,candidate=candidate,original_receipt_bytes=original_receipts,
         inputs=dict(metadata_files=19,science_file_reads=888,file_reads=907,total_pinned_input_bytes=total,

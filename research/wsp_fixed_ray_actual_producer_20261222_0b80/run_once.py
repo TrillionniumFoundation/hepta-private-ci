@@ -10,7 +10,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parent
-EVENT='wsp0b80-development177-safe-ray-actual-producer-once-v1'
+EVENT='wsp0b80-development177-safe-ray-actual-producer-once-v2'
 CAP=32<<20
 RESERVE=1<<20
 
