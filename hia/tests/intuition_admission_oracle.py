@@ -139,13 +139,17 @@ def compile_originals(work, rustc, report, *, cargo=None):
     generated.write_text(text, encoding="utf-8")
     cargo_manifest = project / "Cargo.toml"
     cargo_manifest.write_text(CARGO_MANIFEST, encoding="utf-8")
-    lock_seed = ROOT / "codex-rs/Cargo.lock"
+    lock_seed = MANIFEST.parent / "original.Cargo.lock"
     seed_before = identity(lock_seed)
     seed_bytes = lock_seed.read_bytes()
+    assert authority["original_revision"] == REVISION
+    assert all(seed_before[key] == authority["original_lock"][key]
+               for key in ("bytes", "sha256", "git_blob")), "complete original Cargo lock differs"
+    report["inputs"][str(lock_seed)] = seed_before["sha256"]
     sha2_rows = [p for p in tomllib.loads(seed_bytes.decode())["package"]
                  if p["name"] == "sha2" and p["version"] == "0.10.9"]
     original_sha2 = [p for p in authority["allowed_packages"] if p["name"] == "sha2"]
-    assert sha2_rows == original_sha2, "current seed must retain the original sha2 package"
+    assert sha2_rows == original_sha2, "frozen seed must retain the original sha2 package"
     lock = project / "Cargo.lock"
     lock.write_bytes(seed_bytes)
     target = project / "target"
@@ -187,7 +191,7 @@ def compile_originals(work, rustc, report, *, cargo=None):
         binary = Path(matches[0]["executable"]).resolve(strict=True)
         assert binary.is_relative_to(target.resolve(strict=True)), binary
         assert identity(lock) == frozen_lock, "locked oracle build changed dependencies"
-        assert identity(lock_seed) == seed_before, "oracle modified workspace lock"
+        assert identity(lock_seed) == seed_before, "oracle modified frozen historical lock"
         binaries[profile] = binary
         report.setdefault("original_binaries", {})[profile] = identity(binary)
         report["inputs"][str(binary)] = identity(binary)["sha256"]

@@ -8,6 +8,9 @@ import re
 import subprocess
 import tarfile
 import tomllib
+import time
+
+import frozen_oracle_workspace as frozen_dependencies
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -186,11 +189,13 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     original_lock = tomllib.loads(sources["codex-rs/Cargo.lock"].decode())
-    current_lock = tomllib.loads((root / "codex-rs/Cargo.lock").read_text())
     def locked(lock):
         return {(p["name"], p["version"], p.get("source"), p.get("checksum"))
                 for p in lock["package"] if p.get("source")}
-    require(locked(current_lock) <= locked(original_lock), "oracle dependency lock drift")
+    if dependency_target is not None:
+        current_lock = tomllib.loads((root / "codex-rs/Cargo.lock").read_text())
+        require(locked(current_lock) <= locked(original_lock), "oracle dependency lock drift")
+    dependency_state = None
     env = dict(os.environ)
     for key in ("HIA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD"):
         env.pop(key, None)
@@ -202,15 +207,27 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
     if dependency_target is None:
         target = output / "dependency-target"
         env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0")
+        dependency_root, dependency_state = frozen_dependencies.prepare(
+            "cognitive", sources, output / "dependency-source")
+        dependency_started = time.monotonic()
+        metadata = subprocess.run(["cargo", "+1.96.0", "metadata", "--format-version=1"],
+                                  cwd=dependency_root / "codex-rs", env=env,
+                                  capture_output=True, timeout=900)
+        (output / "dependency-metadata.stdout").write_bytes(metadata.stdout)
+        (output / "dependency-metadata.stderr").write_bytes(metadata.stderr)
+        require(metadata.returncode == 0, "original dependency resolution failed")
+        frozen_dependencies.seal_lock(dependency_state)
+        remaining = 900 - (time.monotonic() - dependency_started)
+        require(remaining > 0, "original dependency build budget expired")
         dependency_command = ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-contracts",
                               "--no-default-features", "--lib", "--message-format=json"]
-        result = subprocess.run(dependency_command, cwd=root / "codex-rs", env=env,
-                                capture_output=True, timeout=900)
+        result = subprocess.run(dependency_command, cwd=dependency_root / "codex-rs", env=env,
+                                capture_output=True, timeout=remaining)
         (output / "dependencies.stdout").write_bytes(result.stdout)
         (output / "dependencies.stderr").write_bytes(result.stderr)
         require(result.returncode == 0, "original oracle dependency build failed")
         libraries, dependency_selection, dependency_units = cargo_dependency_libraries(
-            output / "dependencies.stdout", target, root, names)
+            output / "dependencies.stdout", target, dependency_root, names)
     else:
         target = Path(dependency_target).resolve()
         # A Cargo test target can retain host/target or earlier feature variants.
@@ -252,7 +269,11 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
             "original dependencies changed during compilation")
     require(all(sha(Path(name).read_bytes()) == expected for name, expected in dependency_selection.items()),
             "original dependency selection changed during compilation")
+    if dependency_state is not None:
+        frozen_dependencies.recheck(dependency_state)
     receipt = {
+        "dependency_workspace": None if dependency_state is None else
+            {key: value for key, value in dependency_state.items() if key != "original_lock"},
         "passed": True, "original_revision": REVISION, "complete_original_files": len(sources),
         "original_archive_sha256": inventory["archive_sha256"], "original_manifest_sha256": MANIFEST_SHA,
         "commands": commands, "dependency_command": dependency_command,

@@ -217,6 +217,7 @@ jobs:
           python3 hia/tests/test_memory_owner_runtime.py
           python3 hia/tests/test_cognitive_revision_cli.py
           python3 hia/tests/test_cognitive_revision_dependencies.py
+          python3 hia/tests/test_frozen_oracle_workspace.py
           python3 hia/tests/test_validation_paths.py
           python3 hia/tests/test_operations_claim_transition_workspace.py
 
@@ -276,7 +277,7 @@ jobs:
         timeout-minutes: 2
         run: |
           python3 - <<'PY'
-          import hashlib, itertools, json, os, stat
+          import hashlib, itertools, json, os, stat, subprocess
           from pathlib import Path
           temporary = Path(os.environ["RUNNER_TEMP"])
           mode, run, attempt = (os.environ[key] for key in
@@ -340,8 +341,16 @@ jobs:
                       row["omitted"] = type(error).__name__
               if len(rows) == entry_limit:
                   break
+          try:
+              source_revision = subprocess.check_output(
+                  ["git", "-C", str(Path(os.environ["GITHUB_WORKSPACE"]) / "source"),
+                   "rev-parse", "--verify", "HEAD^{commit}"], text=True,
+                  stderr=subprocess.DEVNULL, timeout=10).strip()
+          except (KeyError, OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+              source_revision = None
           manifest = {"schema": "hia.native.diagnostics.v1", "consumer": mode,
-                      "source_revision": os.environ["GITHUB_SHA"], "complete_qualification_evidence": False,
+                      "source_revision": source_revision, "trigger_revision": os.environ["GITHUB_SHA"],
+                      "complete_qualification_evidence": False,
                       "file_byte_limit": file_limit, "total_payload_byte_limit": total_limit,
                       "entry_limit": entry_limit, "entry_limit_reached": len(rows) == entry_limit,
                       "copied_bytes": total, "searches": searches, "files": rows}

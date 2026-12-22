@@ -14,8 +14,7 @@ use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Generation;
 use ed25519_dalek::SigningKey;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
+use tempfile::TempDir;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("stable id")
@@ -125,17 +124,12 @@ impl RoleQualificationStepExecutorV1 for FixtureExecutor {
     }
 }
 
-fn setup() -> (
-    ProductionRoleQualificationOwnerV1<FixtureExecutor>,
-    std::path::PathBuf,
-) {
-    static NEXT_FIXTURE: AtomicU64 = AtomicU64::new(0);
-    let root = std::env::temp_dir().join(format!(
-        "hepta-production-role-qualification-{}",
-        NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
-    ));
-    let _ = std::fs::remove_dir_all(&root);
-    std::fs::create_dir_all(&root).expect("artifact root");
+fn setup() -> (ProductionRoleQualificationOwnerV1<FixtureExecutor>, TempDir) {
+    let directory = tempfile::Builder::new()
+        .prefix("hepta-production-role-qualification-")
+        .tempdir()
+        .expect("artifact root");
+    let root = directory.path();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
     let mut definition = definition();
@@ -172,7 +166,7 @@ fn setup() -> (
     let artifact_write = artifact_owner
         .write_candidate(
             id("write.rep"),
-            &root,
+            root,
             &artifact_relative,
             &registry,
             &manifest.artifact_id,
@@ -228,7 +222,7 @@ fn setup() -> (
         artifact_owner,
         artifact_write,
         registry,
-        &root,
+        root,
         artifact_relative,
         state_owner,
         state_path,
@@ -238,7 +232,7 @@ fn setup() -> (
         None,
     )
     .expect("qualification owner");
-    (owner, root)
+    (owner, directory)
 }
 
 #[test]
@@ -261,7 +255,7 @@ fn qualification_owner_reloads_cas_commits_runtime_state_and_restarts() {
         .expect("restart");
     assert!(restart.recovered);
     assert!(!restart.no_resurrection_verified);
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
 }
 
 #[test]
@@ -282,5 +276,5 @@ fn qualification_owner_rollback_uses_checkpoint_owner_and_rejects_unsupported_fa
         owner.exercise_fault(RoleQualificationFaultKindV1::PowerLossRecovery),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
     );
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
 }

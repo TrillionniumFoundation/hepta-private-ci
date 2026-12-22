@@ -15,6 +15,10 @@ def exercise(library, work, report, dependency_target=None):
     work.mkdir(parents=True, exist_ok=False)
     original, original_receipt = build_original(work / "original", dependency_target)
     report["original"] = original_receipt
+    workspace = original_receipt.get("dependency_workspace")
+    if workspace is not None:
+        report.setdefault("inputs", {}).update(workspace["fixture_inputs"])
+        report.setdefault("inputs", {}).update(workspace["files"])
     rows = list(corpus())
     require(bool(rows), "empty original corpus")
     input_path = work / "cases.jsonl"
@@ -41,6 +45,10 @@ def exercise(library, work, report, dependency_target=None):
                 "case": label, "input": value, "expected": reference, "actual": actual}, indent=2) + "\n")
             raise RuntimeError("complete original mismatch: " + label)
     checks = invalid_checks(native)
+    if workspace is not None:
+        require(all(sha(Path(path).read_bytes()) == expected
+                    for path, expected in {**workspace["fixture_inputs"], **workspace["files"]}.items()),
+                "historical dependency inputs changed during ABI qualification")
     report.update(native_calls=native.calls, checks=native.calls, skipped=0,
                   malformed_frame_checks=checks, maximum_source_bytes=maximum_source)
     require(native.calls > len(rows) and report["completed_cases"] == len(rows),
