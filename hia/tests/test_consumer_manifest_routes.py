@@ -2,14 +2,18 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "hia"))
 from consumer_manifest import select_consumers
+import test_hia_bridge_feature_routes as bridge_features
 
 
 class ConsumerManifestRoutes(unittest.TestCase):
@@ -215,6 +219,154 @@ class CurrentBufferContractInputs(unittest.TestCase):
                                              row["path"])
                         checked += 1
         self.assertGreater(checked, 0, "no current qualification inputs were checked")
+
+
+class BridgeFeatureDependencies(unittest.TestCase):
+    def test_cargo_timeout_terminates_its_live_child_before_returning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            child = root / "child.py"
+            child.write_text("import pathlib,time,os\n"
+                             "p=pathlib.Path(__file__).parent\n"
+                             "(p/'child-ready').write_text(str(os.getpid()))\n"
+                             "time.sleep(5)\n"
+                             "(p/'child-finished').write_text('unexpected completion')\n")
+            parent = root / "parent.py"
+            parent.write_text("import pathlib,signal,subprocess,sys,time\n"
+                              "p=pathlib.Path(__file__).parent\n"
+                              "child=subprocess.Popen([sys.executable,str(p/'child.py')])\n"
+                              "def term(signum,frame):\n"
+                              "    child.wait(timeout=2)\n"
+                              "    raise SystemExit(0)\n"
+                              "signal.signal(signal.SIGTERM,term)\n"
+                              "time.sleep(20)\n")
+            owner = {}
+            with (root / "stdout").open("xb") as out, (root / "stderr").open("xb") as err:
+                bridge_features.cargo_process([sys.executable, str(parent)], cwd=root,
+                                              stdout=out, stderr=err, environment=os.environ.copy(),
+                                              owner=owner, timeout_seconds=2)
+            self.assertTrue((root / "child-ready").is_file(), "fixture child never started")
+            self.assertFalse((root / "child-finished").exists())
+            self.assertTrue(owner["timed_out"])
+            self.assertTrue(owner["direct_process_reaped"])
+            self.assertTrue(owner["cleanup"]["complete"])
+
+    def test_cargo_cleanup_failure_cannot_continue_as_a_completed_timeout(self):
+        process = Mock(pid=43001)
+        process.wait.side_effect = [subprocess.TimeoutExpired(["cargo"], 60), 0]
+        owner = {}
+        with patch.object(bridge_features.sys, "platform", "linux"), \
+                patch.object(bridge_features.subprocess, "Popen", return_value=process), \
+                patch.object(bridge_features.os, "killpg", side_effect=PermissionError("refused")):
+            with self.assertRaisesRegex(RuntimeError, "stop subsequent features"):
+                bridge_features.cargo_process(["cargo"], cwd=Path("."), stdout=None, stderr=None,
+                                              environment={}, owner=owner)
+        self.assertTrue(owner["timed_out"])
+        self.assertFalse(owner["cleanup"]["complete"])
+        process.kill.assert_called_once_with()
+
+    def test_windows_cargo_timeout_terminates_tree_before_reaping(self):
+        events = []
+        process = Mock(pid=43002, returncode=1)
+        def wait(*, timeout):
+            events.append("wait")
+            if len(events) == 1:
+                raise subprocess.TimeoutExpired(["cargo"], 60)
+            return 1
+        process.wait.side_effect = wait
+        def terminate(command, **kwargs):
+            events.append("tree")
+            self.assertEqual(command, ["taskkill", "/F", "/T", "/PID", "43002"])
+            self.assertGreater(kwargs["timeout"], 0)
+            self.assertLessEqual(kwargs["timeout"], 3)
+            return subprocess.CompletedProcess(command, 0)
+        owner = {}
+        with patch.object(bridge_features.sys, "platform", "win32"), \
+                patch.object(bridge_features.subprocess, "CREATE_NEW_PROCESS_GROUP", 512, create=True), \
+                patch.object(bridge_features.subprocess, "Popen", return_value=process) as spawned, \
+                patch.object(bridge_features.subprocess, "run", side_effect=terminate):
+            bridge_features.cargo_process(["cargo"], cwd=Path("."), stdout=None, stderr=None,
+                                          environment={}, owner=owner)
+        self.assertEqual(events, ["wait", "tree", "wait"])
+        self.assertEqual(spawned.call_args.kwargs["creationflags"], 512)
+        self.assertTrue(owner["cleanup"]["complete"])
+        process.kill.assert_not_called()
+
+    def test_optional_aliases_are_separate_from_transitive_features(self):
+        features = {"capture": ["base", "dep:public_alias"], "base": ["capture"]}
+        dependencies = {"public_alias": {"package": "actual-package", "optional": True}}
+        self.assertEqual(bridge_features.closure(features, ["capture"], dependencies),
+                         (["base", "capture"], ["public_alias"]))
+        self.assertEqual(bridge_features.closure(features, [], dependencies), ([], []))
+        for token, declaration in [
+            ("dep:actual-package", dependencies),
+            ("dep:public_alias", {}),
+            ("dep:public_alias", {"public_alias": {"optional": False}}),
+            ("dep:public_alias", {"public_alias": {"optional": 1}}),
+            ("dep:public_alias", {"public_alias": "1.0"}),
+            ("dep:public_alias/feature", dependencies),
+        ]:
+            with self.subTest(token=token, declaration=declaration):
+                with self.assertRaisesRegex(ValueError, "explicitly declared optional"):
+                    bridge_features.closure({"capture": [token]}, ["capture"], declaration)
+
+    def cargo_fixture(self, root):
+        bridge = root / "bridge"
+        (bridge / "src").mkdir(parents=True)
+        (bridge / "Cargo.toml").write_text('[package]\nname = "codex-utils-hia-native"\n')
+        (bridge / "src/lib.rs").write_text("// Parser fixture; no compiler or build script runs.\n")
+        target = root / "target"
+        target.mkdir()
+        metadata = target / "libcodex_utils_hia_native.rmeta"
+        metadata.write_bytes(b"parser-fixture-metadata")
+        events = [{"reason": "compiler-artifact", "manifest_path": str(bridge / "Cargo.toml"),
+                   "target": {"name": "codex_utils_hia_native", "kind": ["lib"],
+                              "src_path": str(bridge / "src/lib.rs")},
+                   "fresh": False, "features": ["capture", "hia-native"],
+                   "filenames": [str(metadata)]}, {"reason": "build-finished", "success": True}]
+        return bridge, target, metadata, events
+
+    def test_cargo_success_requires_exact_source_and_isolated_features(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bridge, target, metadata, events = self.cargo_fixture(Path(directory).resolve())
+            enabled = ["capture", "hia-native"]
+            self.assertEqual(bridge_features.cargo_metadata(events, bridge, target, enabled),
+                             (metadata, events[0]))
+            other_source = bridge / "src/other.rs"
+            other_source.write_text("// Other source\n")
+            other_manifest = bridge / "other.toml"
+            other_manifest.write_text("// Other manifest\n")
+            for field, replacement in [("features", ["capture"]), ("fresh", True),
+                                       ("manifest_path", str(other_manifest)), ("filenames", [])]:
+                with self.subTest(field=field):
+                    changed = deepcopy(events)
+                    changed[0][field] = replacement
+                    with self.assertRaises(ValueError):
+                        bridge_features.cargo_metadata(changed, bridge, target, enabled)
+            changed = deepcopy(events)
+            changed[0]["target"]["src_path"] = str(other_source)
+            with self.assertRaisesRegex(ValueError, "different bridge source"):
+                bridge_features.cargo_metadata(changed, bridge, target, enabled)
+            outside = bridge / "outside.rmeta"
+            outside.write_bytes(b"outside-target")
+            changed = deepcopy(events)
+            changed[0]["filenames"] = [str(outside)]
+            with self.assertRaisesRegex(ValueError, "outside its private target"):
+                bridge_features.cargo_metadata(changed, bridge, target, enabled)
+            metadata.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "empty"):
+                bridge_features.cargo_metadata(events, bridge, target, enabled)
+
+    def test_cargo_failed_or_incomplete_stream_is_not_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bridge, target, metadata, events = self.cargo_fixture(Path(directory).resolve())
+            for changed in [events[:-1], events + [events[-1]],
+                            [events[0], {"reason": "build-finished", "success": False}],
+                            events + [{"reason": "compiler-message"}],
+                            [events[-1]], [events[0], events[0], events[-1]]]:
+                with self.subTest(events=changed):
+                    with self.assertRaises(ValueError):
+                        bridge_features.cargo_metadata(changed, bridge, target, ["capture", "hia-native"])
 
 
 if __name__ == "__main__":
