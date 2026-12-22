@@ -1,3 +1,4 @@
+#[cfg(test)]
 #[path = "desktop_capability.rs"]
 mod capability;
 #[path = "desktop_acl.rs"]
@@ -9,6 +10,7 @@ use crate::token::get_logon_sid_bytes;
 use crate::winutil::format_last_error;
 use crate::winutil::to_wide;
 use anyhow::Result;
+#[cfg(test)]
 pub use capability::DesktopCapability;
 use native_acl::DesktopAcl;
 use rand::RngCore;
@@ -74,6 +76,7 @@ const DESKTOP_ALL_ACCESS: u32 = DESKTOP_READOBJECTS
     | DESKTOP_WRITE_DAC
     | DESKTOP_WRITE_OWNER;
 
+#[cfg(test)]
 const DESKTOP_PROCESS_ACCESS: u32 = DESKTOP_READOBJECTS
     | DESKTOP_CREATEWINDOW
     | DESKTOP_CREATEMENU
@@ -89,6 +92,7 @@ pub struct LaunchDesktop {
 impl LaunchDesktop {
     /// Requires the exact independent session role in the actual restricted
     /// token. Filesystem SIDs are never promoted into desktop authority.
+    #[cfg(test)]
     pub(crate) fn prepare_for_capability(
         h_token: HANDLE,
         capability: &DesktopCapability,

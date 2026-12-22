@@ -8,7 +8,9 @@
 
 use crate::desktop::LaunchDesktop;
 use crate::proc_thread_attr::ProcThreadAttributeList;
+#[cfg(test)]
 use crate::process::PreparedFilesystemOwners;
+#[cfg(test)]
 use crate::process::PreparedProcessContext;
 use crate::winutil::format_last_error;
 use crate::winutil::quote_windows_arg;
@@ -20,6 +22,7 @@ use codex_utils_pty::PsuedoCon;
 use codex_utils_pty::RawConPty;
 use std::collections::HashMap;
 use std::ffi::c_void;
+#[cfg(test)]
 use std::os::windows::io::AsHandle;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::IntoRawHandle;
@@ -49,11 +52,13 @@ pub struct ConptyInstance {
 
 /// Local prepared ownership; the legacy ConPTY transport stays independently Send.
 /// Pipe extraction never extracts this transport or its original proof owners.
+#[cfg(test)]
 pub(crate) struct PreparedConptyInstance {
     transport: ConptyInstance,
     _owners: Box<PreparedFilesystemOwners>,
 }
 
+#[cfg(test)]
 impl PreparedConptyInstance {
     pub(crate) fn raw_handle(&self) -> Option<HANDLE> {
         self.transport.raw_handle()
@@ -153,6 +158,7 @@ pub fn spawn_conpty_process_as_user(
 
 /// ConPTY launch retaining prepared owners with atomic non-breakaway containment.
 /// This mechanism does not provide production admission or terminal proof.
+#[cfg(test)]
 pub(crate) fn spawn_conpty_process_prepared(
     context: PreparedProcessContext,
     argv: &[String],
@@ -241,3 +247,7 @@ fn spawn_on_desktop<Owners>(
     }
     Ok((pi, conpty, owners))
 }
+
+#[cfg(test)]
+#[path = "prepared_conpty_tests.rs"]
+mod prepared_tests;

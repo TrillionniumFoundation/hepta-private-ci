@@ -3,6 +3,7 @@ use crate::winutil::to_wide;
 pub(crate) mod fresh_managed_base;
 #[path = "token_full_restriction.rs"]
 mod full_restriction;
+#[cfg(test)]
 #[path = "token_prepared_filesystem.rs"]
 mod prepared_filesystem;
 #[path = "token_query.rs"]
@@ -10,6 +11,7 @@ mod token_query;
 use anyhow::Result;
 use anyhow::anyhow;
 pub use full_restriction::UnqualifiedFullRestrictionToken;
+#[cfg(test)]
 pub(crate) use prepared_filesystem::PreparedFilesystemToken;
 use std::ffi::c_void;
 pub(crate) use token_query::TokenBytes;
@@ -117,6 +119,12 @@ unsafe fn set_default_dacl(h_token: HANDLE, sids: &[*mut c_void]) -> Result<()> 
     Ok(())
 }
 
+/// Returns the well-known Everyone SID in an owned byte buffer.
+///
+/// # Safety
+/// There are no additional caller preconditions: the Windows calls use buffers
+/// owned by this function. Any raw SID pointer derived from the returned buffer
+/// must remain within that buffer's lifetime.
 pub unsafe fn world_sid() -> Result<Vec<u8>> {
     let mut size: u32 = 0;
     CreateWellKnownSid(
@@ -202,6 +210,12 @@ pub unsafe fn get_current_token_for_restriction() -> Result<HANDLE> {
     Ok(h)
 }
 
+/// Copies the logon SID from the supplied token or its linked token.
+///
+/// # Safety
+/// `h_token` must be a valid token handle with `TOKEN_QUERY` access and must
+/// remain open for the entire call. The caller retains ownership of that handle;
+/// the returned buffer owns its copied SID bytes independently.
 pub unsafe fn get_logon_sid_bytes(h_token: HANDLE) -> Result<Vec<u8>> {
     unsafe fn scan_token_groups_for_logon(h: HANDLE) -> Option<Vec<u8>> {
         let mut needed: u32 = 0;
@@ -571,6 +585,10 @@ mod delete_authorization_tests;
 #[cfg(test)]
 #[path = "token_full_restriction_tests.rs"]
 mod full_restriction_tests;
+
+#[cfg(test)]
+#[path = "prepared_launch_test_support.rs"]
+pub(crate) mod prepared_launch_test_support;
 
 #[cfg(test)]
 #[path = "token_prepared_filesystem_tests.rs"]

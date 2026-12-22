@@ -87,7 +87,7 @@ impl ProductQualificationEvidenceSinkV1 for Sink {
 }
 
 pub(super) fn evaluate(
-    plan: CrossFoldPlanV1,
+    mut plan: CrossFoldPlanV1,
     roles: Vec<MetricRoleContractV2>,
     snapshot_ids: Vec<StableId>,
     future_window_ids: Vec<StableId>,
@@ -111,6 +111,43 @@ pub(super) fn evaluate(
         plan.final_holdout_digest,
         plan.final_holdout_window_id.clone(),
     );
+    // Declare the provider's synthetic cohort before freezing the plan.
+    // Its final window already comes from the plan.
+    let inputs = provider
+        .inputs
+        .as_ref()
+        .unwrap_or_else(|| panic!("synthetic holdout inputs"));
+    let final_window_id = &plan.final_holdout_window_id;
+    let final_fold = plan
+        .folds
+        .iter_mut()
+        .find(|fold| fold.holdout_windows.contains(final_window_id))
+        .unwrap_or_else(|| panic!("synthetic final holdout fold"));
+    final_fold.training_principals = inputs
+        .training
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.training_episodes = inputs
+        .training
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+    final_fold.training_windows = inputs
+        .training
+        .iter()
+        .map(|row| row.window_id.clone())
+        .collect();
+    final_fold.holdout_principals = inputs
+        .targets
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.holdout_episodes = inputs
+        .targets
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
     let frozen =
         freeze_product_evaluation_plan_v1(plan, roles, sources, &candidate_plan, &baseline_plan)
             .unwrap();

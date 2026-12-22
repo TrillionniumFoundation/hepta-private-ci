@@ -2573,7 +2573,13 @@ mod tests {
         let first = DurablePromptRegistry::open_state_dir(&root, 64).must("first owner");
         let before = first.registry().must("first registry").snapshot_digest();
         // A duplicate retains the same open file description as a forked child.
-        let retained = first.store._lock.try_clone().must("retain descriptor");
+        let retained = first
+            .store
+            ._lock
+            .as_ref()
+            .must("first owner retains its lock")
+            .try_clone()
+            .must("retain descriptor");
         assert!(matches!(
             DurablePromptRegistry::open_state_dir(&root, 64),
             Err(DurableRegistryError::StateLocked)

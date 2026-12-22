@@ -16,32 +16,49 @@ use std::os::windows::io::OwnedHandle;
 use std::path::Path;
 use std::path::PathBuf;
 use windows_sys::Win32::Foundation::LocalFree;
+#[cfg(test)]
 use windows_sys::Win32::Security::ACCESS_ALLOWED_ACE;
+#[cfg(test)]
 use windows_sys::Win32::Security::ACE_HEADER;
+#[cfg(test)]
 use windows_sys::Win32::Security::ACL;
+#[cfg(test)]
 use windows_sys::Win32::Security::ACL_SIZE_INFORMATION;
 use windows_sys::Win32::Security::AccessCheck;
+#[cfg(test)]
 use windows_sys::Win32::Security::AclSizeInformation;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::EXPLICIT_ACCESS_W;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::GRANT_ACCESS;
 use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
 use windows_sys::Win32::Security::Authorization::SE_FILE_OBJECT;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::SetEntriesInAclW;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::SetSecurityInfo;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::TRUSTEE_IS_SID;
+#[cfg(test)]
 use windows_sys::Win32::Security::Authorization::TRUSTEE_W;
+#[cfg(test)]
 use windows_sys::Win32::Security::CONTAINER_INHERIT_ACE;
 use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::DuplicateToken;
+#[cfg(test)]
 use windows_sys::Win32::Security::EqualSid;
 use windows_sys::Win32::Security::GENERIC_MAPPING;
 use windows_sys::Win32::Security::GROUP_SECURITY_INFORMATION;
+#[cfg(test)]
 use windows_sys::Win32::Security::GetAce;
+#[cfg(test)]
 use windows_sys::Win32::Security::GetAclInformation;
 use windows_sys::Win32::Security::GetLengthSid;
 use windows_sys::Win32::Security::GetSecurityDescriptorLength;
 use windows_sys::Win32::Security::IsValidSecurityDescriptor;
+#[cfg(test)]
 use windows_sys::Win32::Security::IsValidSid;
+#[cfg(test)]
 use windows_sys::Win32::Security::OBJECT_INHERIT_ACE;
 use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::PRIVILEGE_SET;
@@ -55,13 +72,18 @@ use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
+#[cfg(test)]
 use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandle;
+#[cfg(test)]
 use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
+#[cfg(test)]
 use windows_sys::Win32::Storage::FileSystem::SYNCHRONIZE;
+#[cfg(test)]
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 
 const RX: u32 = FILE_GENERIC_READ | FILE_GENERIC_EXECUTE;
+#[cfg(test)]
 const QUERY: u32 = READ_CONTROL | FILE_READ_ATTRIBUTES | SYNCHRONIZE;
 // Directory DELETE_CHILD would bypass a protected child's DELETE denial.
 const WRITE: u32 = RX | FILE_GENERIC_WRITE | DELETE;
@@ -168,6 +190,7 @@ fn require_access(file: &File, token: BorrowedHandle<'_>, desired: u32) -> Resul
     Ok(())
 }
 
+#[cfg(test)]
 fn grant(file: &File, subject: &LocalSid, mask: u32) -> Result<()> {
     let mut raw_descriptor = std::ptr::null_mut();
     let mut previous = std::ptr::null_mut();
@@ -228,6 +251,7 @@ fn grant(file: &File, subject: &LocalSid, mask: u32) -> Result<()> {
     Ok(())
 }
 
+#[cfg(test)]
 fn require_bounded_grant(file: &File, subject: &LocalSid, maximum: u32) -> Result<()> {
     let mut raw_descriptor = std::ptr::null_mut();
     let mut dacl: *mut ACL = std::ptr::null_mut();
@@ -309,6 +333,7 @@ pub(crate) struct PreparedFilesystemAclContext {
 }
 
 impl PreparedFilesystemAclContext {
+    #[cfg(test)]
     pub(crate) fn prepare(
         home: &Path,
         plan: &FilesystemCapabilityPlan,
@@ -368,6 +393,7 @@ impl PreparedFilesystemAclContext {
         Ok(output)
     }
 
+    #[cfg(test)]
     pub(crate) fn filesystem_sids(&self) -> Result<Vec<LocalSid>> {
         ensure!(
             !self.refused,
@@ -421,6 +447,7 @@ impl PreparedFilesystemAclContext {
         Ok(())
     }
 
+    #[cfg(test)]
     pub(crate) fn require_token_access(&mut self, token: BorrowedHandle<'_>) -> Result<()> {
         self.revalidate()?;
         self.refused = true;

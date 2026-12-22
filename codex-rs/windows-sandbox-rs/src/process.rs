@@ -1,5 +1,6 @@
 #[path = "owned_child_stdio.rs"]
 mod owned_child_stdio;
+#[cfg(test)]
 #[path = "prepared_process_context.rs"]
 mod prepared_context;
 
@@ -14,10 +15,13 @@ use anyhow::Result;
 use anyhow::anyhow;
 use codex_utils_pty::JobObject;
 use owned_child_stdio::OwnedChildStdio;
+#[cfg(test)]
 pub(crate) use prepared_context::PreparedFilesystemOwners;
+#[cfg(test)]
 pub use prepared_context::PreparedProcessContext;
 use std::collections::HashMap;
 use std::ffi::c_void;
+#[cfg(test)]
 use std::os::windows::io::AsHandle;
 use std::os::windows::io::AsRawHandle;
 use std::path::Path;
@@ -46,6 +50,7 @@ pub struct CreatedProcess {
 
 /// Keeps the original prepared owners local with their exact process transport.
 /// This wrapper cannot release the transport or promote it to launch authority.
+#[cfg(test)]
 pub(crate) struct PreparedCreatedProcess {
     transport: CreatedProcess,
     owners: Box<PreparedFilesystemOwners>,
@@ -134,6 +139,7 @@ pub unsafe fn create_process_as_user(
 /// # Safety
 /// All explicitly supplied stdio handles must remain valid until return.
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 pub(crate) unsafe fn create_process_as_user_prepared(
     context: PreparedProcessContext,
     argv: &[String],
@@ -264,11 +270,13 @@ pub struct PipeSpawnHandles {
 
 /// Borrowing endpoints does not transfer or discard the original proof owners.
 /// The ordinary legacy transport keeps its original layout and auto-traits.
+#[cfg(test)]
 pub(crate) struct PreparedPipeSpawnHandles {
     transport: PipeSpawnHandles,
     _owners: Box<PreparedFilesystemOwners>,
 }
 
+#[cfg(test)]
 impl PreparedPipeSpawnHandles {
     pub(crate) fn handles(&self) -> &PipeSpawnHandles {
         &self.transport
@@ -326,6 +334,7 @@ pub fn spawn_process_with_pipes(
 
 /// Pipe launch retaining the prepared owners and the same EOF/output contracts.
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 pub(crate) fn spawn_process_with_pipes_prepared(
     context: PreparedProcessContext,
     argv: &[String],
@@ -499,3 +508,7 @@ mod tests {
         ));
     }
 }
+
+#[cfg(test)]
+#[path = "prepared_process_tests.rs"]
+mod prepared_tests;

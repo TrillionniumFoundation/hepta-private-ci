@@ -1,6 +1,8 @@
 //! Real SQLite and independent-file custody tests. The verifier/host below are
 //! explicit test issuers; this does not install or qualify a production issuer.
 
+#![cfg(test)]
+
 use std::fs::File;
 use std::io::Write;
 use std::path::Path;
