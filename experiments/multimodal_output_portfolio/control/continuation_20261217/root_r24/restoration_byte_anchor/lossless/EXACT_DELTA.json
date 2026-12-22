@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.r1.phase-lossless-exact-deltas.v1",
+  "packer": {
+    "before": {
+      "bytes": 4175,
+      "sha256": "b8a432138932c7ee954adbc85709aaa1e6a8fc3c2455b4064a99aca889108a0d",
+      "git_blob": "21d094f039c9e0b1edac3ab1197359d77fae776d"
+    },
+    "after": {
+      "bytes": 4756,
+      "sha256": "e667e2d6a831bf8988d0e8ae5899ed62880fb2dc850635cad876c8a85a33e73e",
+      "git_blob": "47fcf2b753198999bb0948552c4aeab02a92f9bc"
+    },
+    "edits": [
+      {
+        "before": "c=json.loads(raw);i=c[\"slot_index\"];assert c[\"schema\"]==\"hepta.lossless-j1-reception.v1\" and type(i) is int and 0<=i<24",
+        "after": "c=json.loads(raw);i=c[\"slot_index\"];assert c[\"schema\"]==\"hepta.lossless-r1-phase-reception.v1\" and type(i) is int and 0<=i<96"
+      },
+      {
+        "before": "root=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-\"+str(i).zfill(2));assert c[\"root\"]==str(root) and root.resolve(strict=True)==root",
+        "after": "j=i%48;family_index=j//24;price_index=(j//8)%3;arm_index=(j//4)%2;step=j%4\nphase=\"step_train\" if i<48 else \"pool_train\"\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/\"+(\"ndu-r1-train-v1-\" if i<48 else \"ndu-r1-pool-v1-\")+\"-\".join(map(str,(family_index,price_index,arm_index,step))));assert c[\"root\"]==str(root) and root.resolve(strict=True)==root"
+      },
+      {
+        "before": "allowed={\"ROG_RESULT.json\",\"ROG_MANIFEST.json\",\"work/hepta-input-attestation.json\",\"work/hepta-process-resources.json\",\"work/J1_BASELINE.json.gz\",\"work/J1_AUDIT.json.gz\",\"work/J1_RESULT.json\",\"J1_TRAIN_CHILD.stdout\",\"J1_TRAIN_CHILD.stderr\",\"work/J1_CANDIDATE.f32\"}",
+        "after": "allowed={\"ROG_RESULT.json\",\"ROG_MANIFEST.json\",\"work/hepta-input-attestation.json\",\"work/hepta-process-resources.json\",\"work/R1_COHORT.json.gz\",\"work/R1_AUDIT.json.gz\",\"work/R1_RESULT.json\",\"R1_PHASE_CHILD.stdout\",\"R1_PHASE_CHILD.stderr\",\"work/R1_CANDIDATE.f32\"}"
+      },
+      {
+        "before": "m=json.loads(originals[\"ROG_MANIFEST.json\"])",
+        "after": "m=json.loads(originals[\"ROG_MANIFEST.json\"])\nassert m[\"schema\"]==\"hepta-r1-rog-phase-output-manifest-v1\" and m[\"phase\"]==phase and m[\"owning_task\"]==root.name and m[\"allocation_family\"]==(\"adaptive_vertex\",\"simultaneous_dyadic16\")[family_index]\nassert pin(originals[\"ROG_RESULT.json\"])=={k:m[\"result\"][k] for k in (\"bytes\",\"sha256\",\"git_blob\")}"
+      },
+      {
+        "before": "header={\"schema\":c[\"schema\"],\"slot_index\":i,\"base\":pin(base),\"files\":[]}",
+        "after": "header={\"schema\":c[\"schema\"],\"slot_index\":i,\"phase\":phase,\"source_root\":str(root),\"base\":pin(base),\"files\":[]}"
+      },
+      {
+        "before": "if row[\"path\"]==\"work/J1_CANDIDATE.f32\":",
+        "after": "if row[\"path\"]==\"work/R1_CANDIDATE.f32\":"
+      },
+      {
+        "before": "frame=b\"HEPTA-J1-ORIGINALS-V1\\n\"+",
+        "after": "frame=b\"HEPTA-R1-PHASE-ORIGINALS-V1\\n\"+"
+      },
+      {
+        "before": "out=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-r24-lossless-slot\"",
+        "after": "out=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-r24-lossless-r1-slot\""
+      },
+      {
+        "before": "r={\"schema\":c[\"schema\"],\"status\":\"LOSSLESS_TRANSPORT_READY\",\"slot_index\":i,",
+        "after": "r={\"schema\":c[\"schema\"],\"status\":\"LOSSLESS_TRANSPORT_READY\",\"slot_index\":i,\"phase\":phase,\"source_root\":str(root),"
+      }
+    ]
+  },
+  "restore": {
+    "before": {
+      "bytes": 3615,
+      "sha256": "8c160fb4f2a6a0c7304409eaa5abf2c048da44235165efa36681f401acbf76b3",
+      "git_blob": "28ce616d3d8dc592ea871e1e2ff60bbaf6d2fcb7"
+    },
+    "after": {
+      "bytes": 4576,
+      "sha256": "9bc44111b9ab0afefa1513bd13237de7292d7369ae1e511272300dcf917a9131",
+      "git_blob": "33f5ce5ab2f47bc05f21248827aaa70dd19dea22"
+    },
+    "edits": [
+      {
+        "before": "function restoreJ1Lossless(",
+        "after": "function restoreR1PhaseLossless("
+      },
+      {
+        "before": "r.schema===\"hepta.lossless-j1-reception.v1\"",
+        "after": "r.schema===\"hepta.lossless-r1-phase-reception.v1\""
+      },
+      {
+        "before": "r.slot_index<24&&r.chunks.length>0",
+        "after": "r.slot_index<96&&r.chunks.length>0"
+      },
+      {
+        "before": " const seen=new Set(),encoded=",
+        "after": " const slot=r.slot_index%48,familyIndex=Math.floor(slot/24),priceIndex=Math.floor(slot/8)%3,armIndex=Math.floor(slot/4)%2,step=slot%4,phase=r.slot_index<48?\"step_train\":\"pool_train\";\n const sourceRoot=\"/home/qian-qi/HeptaRuntimeTasks/\"+(r.slot_index<48?\"ndu-r1-train-v1-\":\"ndu-r1-pool-v1-\")+[familyIndex,priceIndex,armIndex,step].join(\"-\");\n need(r.phase===phase&&r.source_root===sourceRoot&&r.git_ref_changes===0&&m.schema===\"hepta-r1-rog-phase-output-manifest-v1\"&&m.phase===phase&&m.owning_task===sourceRoot.split(\"/\").at(-1)&&m.allocation_family===[\"adaptive_vertex\",\"simultaneous_dyadic16\"][familyIndex]&&samePin(m.result,outerPin),\"same exact R1 phase/root/original result\");\n need(I.pinText(decodeSource).git_blob===\"1f7fd883c99822917f67fd5785273376147ba699\",\"whole fixed linear-base64 decoder\");\n const seen=new Set(),encoded="
+      },
+      {
+        "before": "I.utf8(\"HEPTA-J1-ORIGINALS-V1\\n\")",
+        "after": "I.utf8(\"HEPTA-R1-PHASE-ORIGINALS-V1\\n\")"
+      },
+      {
+        "before": "need(samePin(B.pinBytes(base),r.base)&&samePin(head.base,r.base)&&head.slot_index===r.slot_index&&head.schema===r.schema,\"same whole original current\");",
+        "after": "need(base.length===3308492&&samePin(B.pinBytes(base),r.base)&&samePin(head.base,r.base)&&head.slot_index===r.slot_index&&head.schema===r.schema&&head.phase===phase&&head.source_root===sourceRoot,\"same whole original current and R1 phase\");"
+      },
+      {
+        "before": "row.path===\"work/J1_CANDIDATE.f32\"",
+        "after": "row.path===\"work/R1_CANDIDATE.f32\""
+      },
+      {
+        "before": " return {files,receipt:I.pinText(receiptText),",
+        "after": " return {phase,slot_index:r.slot_index,source_root:sourceRoot,files,receipt:I.pinText(receiptText),"
+      }
+    ]
+  },
+  "decoder": {
+    "before": {
+      "bytes": 4440,
+      "sha256": "5f143ed47c428ce271fc05a4708c7b8bf33f6423210518d245faaa17a174d2e3",
+      "git_blob": "83e0a6223765cf593a90637f95c4f2fab8df8768"
+    },
+    "after": {
+      "bytes": 4598,
+      "sha256": "6e9c5af8119056d01272f93c1295c45921c9bb6640609dda35ca6c3d83eb0e09",
+      "git_blob": "1f7fd883c99822917f67fd5785273376147ba699"
+    },
+    "edits": [
+      {
+        "before": " function unbase64(t,cap){\n  need(typeof t===\"string\"&&t.length%4===0&&/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(t),\"canonical base64 alphabet/padding\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0,n=t.length/4*3-pad;need(n<=cap,\"base64 cap\");const out=new Uint8Array(n);let j=0;\n  for(let i=0;i<t.length;i+=4){const a=alphabet.indexOf(t[i]),b=alphabet.indexOf(t[i+1]),c=t[i+2]===\"=\"?0:alphabet.indexOf(t[i+2]),d=t[i+3]===\"=\"?0:alphabet.indexOf(t[i+3]);const word=(a<<18)|(b<<12)|(c<<6)|d;out[j++]=(word>>>16)&255;if(j<n)out[j++]=(word>>>8)&255;if(j<n)out[j++]=word&255;if(i+4===t.length)need((pad!==2||(b&15)===0)&&(pad!==1||(c&3)===0),\"canonical pad bits\");}return out;\n }",
+        "after": " function unbase64(t,cap){\n  need(typeof t===\"string\"&&t.length%4===0,\"canonical base64 alphabet/padding\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0,n=t.length/4*3-pad;need(n>=0&&n<=cap,\"base64 cap\");\n  const contentEnd=t.length-pad;\n  for(let i=0;i<contentEnd;i++)need(alphabet.indexOf(t[i])>=0,\"canonical base64 alphabet/padding\");\n  for(let i=contentEnd;i<t.length;i++)need(t[i]===\"=\",\"canonical base64 alphabet/padding\");\n  const out=new Uint8Array(n);let j=0;\n  for(let i=0;i<t.length;i+=4){const a=alphabet.indexOf(t[i]),b=alphabet.indexOf(t[i+1]),c=t[i+2]===\"=\"?0:alphabet.indexOf(t[i+2]),d=t[i+3]===\"=\"?0:alphabet.indexOf(t[i+3]);const word=(a<<18)|(b<<12)|(c<<6)|d;out[j++]=(word>>>16)&255;if(j<n)out[j++]=(word>>>8)&255;if(j<n)out[j++]=word&255;if(i+4===t.length)need((pad!==2||(b&15)===0)&&(pad!==1||(c&3)===0),\"canonical pad bits\");}return out;\n }"
+      }
+    ]
+  },
+  "apply": "Each before must occur exactly once; ordered replacements give the complete after source. Reverse after/before edits in reverse order recover the complete original. No other source delta."
+}

@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.j4.seven-leaf-adapter-source-check.v1",
+  "status": "PASS_JS_FUNCTIONAL_AND_SOURCE_BINDINGS_NATIVE_PENDING",
+  "input_pins": {
+    "python": {
+      "bytes": 32310,
+      "sha256": "52e440779971eebe429ba2c1ed061aa32237c9e1d1e316ff9fd9c06467bee4dd",
+      "git_blob": "5adbfcbce4319044168a6b88d31a0bca19af472b"
+    },
+    "adapter": {
+      "bytes": 16260,
+      "sha256": "108164e24bab56061de3a77d29063c58ce64c569b0e341cf6bd6e54ae09e7d80",
+      "git_blob": "628f1daf308de48e8dd0599f72b484161da394cc"
+    },
+    "math": {
+      "bytes": 13234,
+      "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+      "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+    },
+    "ndu": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "interface": {
+      "bytes": 10682,
+      "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96",
+      "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c"
+    }
+  },
+  "checks": 1863,
+  "closed_form_price_law_rows": 9,
+  "complete_legacy_stop_count_tuples": 1728,
+  "positive_functional_cases": [
+    {
+      "name": "vertex_constant",
+      "all_three_logically_eligible_in_synthetic_fixture": true,
+      "result_sha256": "2780ea76916b9e21a83e616076e9ed706600fce678782773aedd0349106e44b6",
+      "actual_neural_tree_or_candidate": false,
+      "per_price_exact_work": [
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        },
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        },
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        }
+      ]
+    },
+    {
+      "name": "simultaneous_constant",
+      "all_three_logically_eligible_in_synthetic_fixture": true,
+      "result_sha256": "4500339eee5d446118e750fb3d77b5affbb388955accc7760059a1ed1858f109",
+      "actual_neural_tree_or_candidate": false,
+      "per_price_exact_work": [
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        },
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        },
+        {
+          "inverse_calls": 96,
+          "inverse_comparisons": 7680,
+          "local_evaluations": 168
+        }
+      ]
+    },
+    {
+      "name": "aliased_constant",
+      "all_three_logically_eligible_in_synthetic_fixture": true,
+      "result_sha256": "fd3c85bc46119e47170e0f4fe96f5c3a9aa9393e72b1fce701cb92842c8cd4f6",
+      "actual_neural_tree_or_candidate": false,
+      "per_price_exact_work": [
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        },
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        },
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        }
+      ]
+    },
+    {
+      "name": "aliased_equal_mean_risk",
+      "all_three_logically_eligible_in_synthetic_fixture": true,
+      "result_sha256": "b92dcbd5957eaf1d29e5cd1d693d3bc8c202cd2a32bd0cb201fc68ff7f060654",
+      "actual_neural_tree_or_candidate": false,
+      "per_price_exact_work": [
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        },
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        },
+        {
+          "inverse_calls": 72,
+          "inverse_comparisons": 5760,
+          "local_evaluations": 120
+        }
+      ]
+    }
+  ],
+  "empty_text_audit": {
+    "schema": "hepta.j4.seven-leaf-audit-structural-check.v1",
+    "passed": true,
+    "contexts": 8,
+    "physical_leaves": 56,
+    "payload_instances": 224,
+    "payload_bytes": 2678592,
+    "actual_raw_payloads_decoded_here": false,
+    "literal_public_history_rebuilt_here": false,
+    "full_media_and_native_provenance_still_required": true,
+    "new_model_calls": 0,
+    "H_calls": 0
+  },
+  "rejected_payload_descriptors": [
+    {
+      "name": "negative text bytes",
+      "rejected": true,
+      "error": "bounded full actual payload descriptor"
+    },
+    {
+      "name": "text exceeds63",
+      "rejected": true,
+      "error": "canonical UTF8 permits an empty text payload"
+    },
+    {
+      "name": "empty numeric image",
+      "rejected": true,
+      "error": "bounded full actual payload descriptor"
+    },
+    {
+      "name": "empty PCM",
+      "rejected": true,
+      "error": "bounded full actual payload descriptor"
+    },
+    {
+      "name": "empty AVI",
+      "rejected": true,
+      "error": "bounded full actual payload descriptor"
+    },
+    {
+      "name": "fractional byte length",
+      "rejected": true,
+      "error": "bounded full actual payload descriptor"
+    }
+  ],
+  "logical_negative_cases": [
+    "quality",
+    "domain",
+    "controls"
+  ],
+  "rejected_malformed_compacts": [
+    {
+      "name": "altered represented F32 normalization",
+      "rejected": true,
+      "error": "independent represented-F32 exact normalization"
+    },
+    {
+      "name": "altered actual Hamilton count",
+      "rejected": true,
+      "error": "independent full Hamilton16 count vector"
+    },
+    {
+      "name": "missing physical branch",
+      "rejected": true,
+      "error": "full compact seven-leaf dimensions"
+    },
+    {
+      "name": "different allocation",
+      "rejected": true,
+      "error": "actual control state and allocation linkage"
+    },
+    {
+      "name": "private-label split of canonical alias",
+      "rejected": true,
+      "error": "canonical literal-public class index"
+    },
+    {
+      "name": "inconsistent tied-history leaf quality",
+      "rejected": true,
+      "error": "deterministic aliased subtree, both physical masses kept"
+    },
+    {
+      "name": "forged vertex distinctness",
+      "rejected": true,
+      "error": "literal vertex distinctness"
+    },
+    {
+      "name": "unbounded latent",
+      "rejected": true,
+      "error": "bounded actual F32 state"
+    }
+  ],
+  "pairwise_component_sha256": "8ccb7a073898b4611733ebfa2d90d2e5d37d96c93983d93c631c205e76589073",
+  "source_primitive_function_bodies_unchanged": true,
+  "Python_compilation_or_execution": false,
+  "actual_J4_model_calls": 0,
+  "H_calls": 0,
+  "refs_changed": 0,
+  "scope": "Deterministic synthetic evaluator fixtures, exact closed-form/reference topology checks and reversible source linkage only. No fixture is a real shared-model output, a feasible neural candidate, a training result, an actual H receipt, a F32 backend bridge or a full-media/cold qualification."
+}

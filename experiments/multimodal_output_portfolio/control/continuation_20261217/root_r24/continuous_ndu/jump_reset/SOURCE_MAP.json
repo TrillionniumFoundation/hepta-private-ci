@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.ndu.jump-supplement.source-map.v1",
+  "fixed_repo": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "sources": [
+    {
+      "label": "S1",
+      "title": "continuous_time.rs",
+      "bytes": 17052,
+      "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+      "git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "read_scope": "whole",
+      "snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda"
+    },
+    {
+      "label": "S2",
+      "title": "hcsn_pen_phase.rs",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "read_scope": "whole",
+      "snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda"
+    },
+    {
+      "label": "S3",
+      "title": "hcsn_qvi.rs",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "read_scope": "whole",
+      "snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda"
+    },
+    {
+      "label": "S4",
+      "title": "stationary reflected delayed-impulse verification",
+      "bytes": 10444,
+      "sha256": "a6016bccee6b381b70c5ad3b49513fe5ad44c01563932c6606f5c50c5a54ed18",
+      "git_blob": "de40037a9ebff0cc26dc003469ae026d3343b4fb",
+      "read_scope": "whole",
+      "snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda"
+    },
+    {
+      "label": "S5",
+      "title": "NDU_FBSDE_SPEC.md",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "read_scope": "scoped martingale/state/jump passages",
+      "snapshot": "22e9f7df460818ba9aaeadd0e08961ca1e81abda"
+    },
+    {
+      "label": "S6",
+      "title": "frozen J1 scientific core",
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "read_scope": "prior whole read; h and CE reconfirmed here",
+      "snapshot": "already frozen J1"
+    }
+  ],
+  "rational_helper": {
+    "bytes": 2880,
+    "sha256": "6d23f76fc1cf1f8b2ad8639c00a6b6bf1d3e4e72b07d55227efdbbc8f5363ef3",
+    "git_blob": "73f1a54100fbd54d31e521007cb88a7853704537"
+  },
+  "checker": {
+    "bytes": 6024,
+    "sha256": "f395cdb8f74e8a8c975753cc26d92c7425162b7bacd40614051ab24b998166f3",
+    "git_blob": "5c22c6fb8e5b3867d64f8bc3384fbd993885217e",
+    "normal_fullfetch": true
+  },
+  "expected_result": {
+    "bytes": 22264,
+    "sha256": "36b1a632fbd719eeb75fa2f8022cdc21da5372d7c78d9787fc2b2fafb9ebe388",
+    "git_blob": "2a40c5a01b9c5220cf9156e25dea3d77ce3b8ce6",
+    "normal_fullfetch": true
+  },
+  "call": "eval('('+checker_source+')')(eval('('+rational_helper_source+')'))",
+  "new_semantic_coverage_credit": 0,
+  "original_protocols_modified": false,
+  "native_executed": false,
+  "H_calls": false
+}

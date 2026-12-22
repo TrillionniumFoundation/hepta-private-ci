@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.reference-head.core-checks.v1",
+  "checks": 24905,
+  "counts": {
+    "primitive_boundary": 16428,
+    "primitive_deterministic": 6144,
+    "activation": 583,
+    "algebra": 14,
+    "counterexamples": 5
+  },
+  "failures": [],
+  "arithmetic_result": "all independent exact-oracle comparisons passed",
+  "analytic_values": {
+    "r_endpoint": [
+      "603",
+      "728"
+    ],
+    "activation_analytic_error": [
+      "27",
+      "512"
+    ],
+    "six_step_rounding_bound": [
+      "341",
+      "56623104"
+    ],
+    "total_activation_bound": [
+      "6913",
+      "131072"
+    ],
+    "gamma32": [
+      "1",
+      "524287"
+    ],
+    "row_absolute_sum_bound": [
+      "2084700749",
+      "2147483648"
+    ],
+    "affine_error_bound": [
+      "21648770300035804399566838933733769434628095",
+      "11691990797902024815006337126011991508885954363392"
+    ]
+  },
+  "discriminators": {
+    "ordered_sum": {
+      "weights": [
+        "3e800000",
+        "32800000",
+        "be800000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "inputs": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "bias": "00000000",
+      "sequential": "00000000",
+      "widened_then_round": "32800000"
+    },
+    "fma": {
+      "a": "3e800001",
+      "b": "3f7ffffe",
+      "bias": "be800000",
+      "separate": "00000000",
+      "fused": "a7800000"
+    }
+  },
+  "limitations": [
+    "JS was executed; Rust was not compiled or executed",
+    "finite comparisons do not exhaust binary32 inputs; universal case proof is separate",
+    "no historical MKL path or model-training result is certified"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.j4.seven-and-r1.source-input-map.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "integrity_helper": {
+    "bytes": 3138,
+    "sha256": "3ccaaa49e1593d93b538b6edd7e2965d815389776cc4c418fdbc17fc3e3717fd",
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "j4": {
+    "checker": {
+      "bytes": 15221,
+      "sha256": "3e04cdaaad0ed6beb126963a5275a4783ec52141e4cbea2bec6870841fe48bed",
+      "git_blob": "108dfe6ebf4f97c20130ed2f0fba90df625a5f25",
+      "normal_fullfetch": true
+    },
+    "entry": "checkJ4SevenAdapter(input, I)",
+    "inputs": {
+      "python": {
+        "bytes": 32310,
+        "sha256": "52e440779971eebe429ba2c1ed061aa32237c9e1d1e316ff9fd9c06467bee4dd",
+        "git_blob": "5adbfcbce4319044168a6b88d31a0bca19af472b"
+      },
+      "adapter": {
+        "bytes": 16260,
+        "sha256": "108164e24bab56061de3a77d29063c58ce64c569b0e341cf6bd6e54ae09e7d80",
+        "git_blob": "628f1daf308de48e8dd0599f72b484161da394cc"
+      },
+      "math": {
+        "bytes": 13234,
+        "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+        "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+      },
+      "ndu": {
+        "bytes": 21617,
+        "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+        "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+      },
+      "interface": {
+        "bytes": 10682,
+        "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96",
+        "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c"
+      }
+    },
+    "expected": {
+      "bytes": 6949,
+      "sha256": "feb9a021eb67098900ffaa0b4aef5537bd644400c29944008e496f2d79d2088e",
+      "git_blob": "6f03c85feef8cf268356abf79cdf0ea1ce2e5414",
+      "normal_fullfetch": true
+    },
+    "node_law_four_deltas": {
+      "bytes": 690,
+      "sha256": "17843aba73faec84c1c98291ac4289c3443a8c7f1a269a6ea5c66fc226b0b7fe",
+      "git_blob": "f95ec3d1f644331becad4625824c298f4eeb9290",
+      "normal_fullfetch": true
+    }
+  },
+  "r1": {
+    "checker": {
+      "bytes": 8918,
+      "sha256": "9d35672a8be696011f9aeda6e1e36fbe94eaffb31707f4dfac3c869c9ebd7b76",
+      "git_blob": "16d1e16053aa4366c08df1e5caa7fe1eb3497c48",
+      "normal_fullfetch": true
+    },
+    "entry": "checkR1ResidualPrimitive(input, I)",
+    "inputs": {
+      "source": {
+        "bytes": 7519,
+        "sha256": "c25998dc3cb7fbb6cbec9097dbd7ce1c14a5580388f21584a59cb34121510318",
+        "git_blob": "8c9bb85bed6b3d75958f12baaa44781765dc377f"
+      },
+      "original": {
+        "bytes": 19131,
+        "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683",
+        "git_blob": "2be8759629d71968068dab975ae034ed01e9678c"
+      },
+      "anchor": {
+        "bytes": 80903,
+        "sha256": "ed70c6917e0c6c0adcf991671c10326331484648643d79b32006dd1b639acd55",
+        "git_blob": "8fb6bb0d5686fe0d8a50374078181fe9dff24b79"
+      },
+      "raw": {
+        "bytes": 280644,
+        "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+        "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+      },
+      "math": {
+        "bytes": 13234,
+        "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+        "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+      }
+    },
+    "expected": {
+      "bytes": 2578,
+      "sha256": "5222a827e3f460724d4333aa1c66b416496e88c4f0ef4a5647b230c54199afd4",
+      "git_blob": "615f1ddfd53f4da58505b081c0ee2fe57d84da9d",
+      "normal_fullfetch": true
+    }
+  },
+  "protocol": {
+    "bytes": 8145,
+    "sha256": "7aaa8cf7a839c6a651fd80cf7e5e2b211717827d8d29d962d48f68b092cbcc8f",
+    "git_blob": "8337621c20f912d537ae9a701a3b06f5f3d31933",
+    "normal_fullfetch": true
+  },
+  "execution": {
+    "H_calls": 0,
+    "Python_calls": 0,
+    "new_model_calls": 0,
+    "new_training_calls": 0,
+    "refs_changed": 0
+  },
+  "replay": "Fetch every complete UTF8 source by exact Git blob; check size/SHA256/git_blob; construct named input objects with literal whole texts. Evaluate each checker as a JS function with the exact integrity helper. Compare JSON.stringify(result,null,2)+'\\n' to the complete expected text. Do not provide ROOT's future model outputs as premises."
+}

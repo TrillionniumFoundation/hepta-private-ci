@@ -1,0 +1,81 @@
+diff --git tested/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/tested/tools/research/reference_head_rne_v1/reference_head.rs formatted/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/formatted/tools/research/reference_head_rne_v1/reference_head.rs
+index 9130f00..682a59a 100644
+--- tested/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/tested/tools/research/reference_head_rne_v1/reference_head.rs
++++ formatted/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/formatted/tools/research/reference_head_rne_v1/reference_head.rs
+@@ -22,10 +22,22 @@ const LIMIT: u32 = 0x3f90_0000; // exact 9/8
+ const NINE: u32 = 0x4110_0000;
+ const TWENTY_SEVEN: u32 = 0x41d8_0000;
+ pub const DELTA_BITS: [u32; WIDTH] = [
+-    0xbd80_0000, 0xbd5d_ddde, 0xbd3b_bbbc, 0xbd19_999a,
+-    0xbcee_eeef, 0xbcaa_aaab, 0xbc4c_cccd, 0xbb88_8889,
+-    0x3b88_8889, 0x3c4c_cccd, 0x3caa_aaab, 0x3cee_eeef,
+-    0x3d19_999a, 0x3d3b_bbbc, 0x3d5d_ddde, 0x3d80_0000,
++    0xbd80_0000,
++    0xbd5d_ddde,
++    0xbd3b_bbbc,
++    0xbd19_999a,
++    0xbcee_eeef,
++    0xbcaa_aaab,
++    0xbc4c_cccd,
++    0xbb88_8889,
++    0x3b88_8889,
++    0x3c4c_cccd,
++    0x3caa_aaab,
++    0x3cee_eeef,
++    0x3d19_999a,
++    0x3d3b_bbbc,
++    0x3d5d_ddde,
++    0x3d80_0000,
+ ];
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+@@ -203,7 +215,11 @@ pub fn rational_tanh_bits(x: u32) -> Result<u32, Error> {
+ }
+ 
+ /// Bias first, then exactly 16 rounded products and 16 rounded additions.
+-pub fn affine16_bits(weights: &[u32; WIDTH], inputs: &[u32; WIDTH], bias: u32) -> Result<u32, Error> {
++pub fn affine16_bits(
++    weights: &[u32; WIDTH],
++    inputs: &[u32; WIDTH],
++    bias: u32,
++) -> Result<u32, Error> {
+     parts(bias)?;
+     let mut sum = bias;
+     for index in 0..WIDTH {
+@@ -214,13 +230,22 @@ pub fn affine16_bits(weights: &[u32; WIDTH], inputs: &[u32; WIDTH], bias: u32) -
+ }
+ 
+ fn read_word(bytes: &[u8], offset: usize) -> u32 {
+-    u32::from_le_bytes([bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]])
++    u32::from_le_bytes([
++        bytes[offset],
++        bytes[offset + 1],
++        bytes[offset + 2],
++        bytes[offset + 3],
++    ])
+ }
+ 
+ /// Fixed parameter wire: W[3072][16] row-major, then b[3072], all LE words.
+ /// Public input is a finite cube; sigma is -1, 0 or 1. Parameter identity and
+ /// whole-theta ball qualification are external mandatory protocol conditions.
+-pub fn image_head_bits(parameters: &[u8], h: &[u32; WIDTH], sigma: i32) -> Result<[u32; OUTPUTS], Error> {
++pub fn image_head_bits(
++    parameters: &[u8],
++    h: &[u32; WIDTH],
++    sigma: i32,
++) -> Result<[u32; OUTPUTS], Error> {
+     if parameters.len() != PARAMETER_BYTES {
+         return Err(Error::Shape);
+     }
+@@ -262,7 +287,10 @@ pub fn image_head_bits(parameters: &[u8], h: &[u32; WIDTH], sigma: i32) -> Resul
+ /// Safe host byte adapter; no raw pointers, files, schema changes or dispatch.
+ /// On any rejection response bytes remain untouched.
+ pub fn run_bytes(parameters: &[u8], request: &[u8], response: &mut [u8]) -> Result<(), Error> {
+-    if parameters.len() != PARAMETER_BYTES || request.len() != REQUEST_BYTES || response.len() != RESPONSE_BYTES {
++    if parameters.len() != PARAMETER_BYTES
++        || request.len() != REQUEST_BYTES
++        || response.len() != RESPONSE_BYTES
++    {
+         return Err(Error::Shape);
+     }
+     if &request[..4] != b"HRF1" {

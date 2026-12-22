@@ -1,0 +1,106 @@
+diff --git tested/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/tested/tools/research/reference_head_rne_v1/reference_head_tests.rs formatted/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/formatted/tools/research/reference_head_rne_v1/reference_head_tests.rs
+index 2a88102..68540c5 100644
+--- tested/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/tested/tools/research/reference_head_rne_v1/reference_head_tests.rs
++++ formatted/home/qian-qi/HeptaRuntimeTasks/ndu-reference-head-rne-native-v1/formatted/tools/research/reference_head_rne_v1/reference_head_tests.rs
+@@ -4,7 +4,12 @@
+ #[path = "reference_head.rs"]
+ mod head;
+ 
+-use head::{Error, OUTPUTS, PARAMETER_BYTES, REQUEST_BYTES, RESPONSE_BYTES, WIDTH};
++use head::Error;
++use head::OUTPUTS;
++use head::PARAMETER_BYTES;
++use head::REQUEST_BYTES;
++use head::RESPONSE_BYTES;
++use head::WIDTH;
+ 
+ const PARAMETERS: &[u8] = include_bytes!("THETA0_IMAGE_HEAD.f32");
+ const PRIMITIVES: &str = include_str!("PRIMITIVES.tsv");
+@@ -108,7 +113,11 @@ fn actual_fixed_head_matches_all_four_complete_oracles() {
+         assert_eq!(EXPECTED[index].len(), RESPONSE_BYTES);
+         std::fs::write(format!("actual-head-{index}.bin"), &actual)
+             .expect("write complete actual head response");
+-        assert_eq!(actual.as_slice(), EXPECTED[index], "complete head vector {index}");
++        assert_eq!(
++            actual.as_slice(),
++            EXPECTED[index],
++            "complete head vector {index}"
++        );
+     }
+ }
+ 
+@@ -117,34 +126,64 @@ fn validation_and_late_failure_leave_response_unchanged() {
+     let valid = request([0_u32; WIDTH], 0);
+     let mut response = [0xa5_u8; RESPONSE_BYTES];
+     let sentinel = response;
+-    assert_eq!(head::run_bytes(&PARAMETERS[..PARAMETER_BYTES - 1], &valid, &mut response), Err(Error::Shape));
++    assert_eq!(
++        head::run_bytes(&PARAMETERS[..PARAMETER_BYTES - 1], &valid, &mut response),
++        Err(Error::Shape)
++    );
+     assert_eq!(response, sentinel);
+-    assert_eq!(head::run_bytes(PARAMETERS, &valid[..REQUEST_BYTES - 1], &mut response), Err(Error::Shape));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &valid[..REQUEST_BYTES - 1], &mut response),
++        Err(Error::Shape)
++    );
+     assert_eq!(response, sentinel);
+-    assert_eq!(head::run_bytes(PARAMETERS, &valid, &mut response[..RESPONSE_BYTES - 1]), Err(Error::Shape));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &valid, &mut response[..RESPONSE_BYTES - 1]),
++        Err(Error::Shape)
++    );
+     assert_eq!(response, sentinel);
+     let mut wrong_magic = valid;
+     wrong_magic[0] = b'X';
+-    assert_eq!(head::run_bytes(PARAMETERS, &wrong_magic, &mut response), Err(Error::InvalidRequest));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &wrong_magic, &mut response),
++        Err(Error::InvalidRequest)
++    );
+     assert_eq!(response, sentinel);
+-    assert_eq!(head::run_bytes(PARAMETERS, &request([0; WIDTH], 2), &mut response), Err(Error::InvalidRequest));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &request([0; WIDTH], 2), &mut response),
++        Err(Error::InvalidRequest)
++    );
+     assert_eq!(response, sentinel);
+     let mut h = [0_u32; WIDTH];
+     h[7] = 0x7f80_0000;
+-    assert_eq!(head::run_bytes(PARAMETERS, &request(h, 0), &mut response), Err(Error::NonFinite));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &request(h, 0), &mut response),
++        Err(Error::NonFinite)
++    );
+     assert_eq!(response, sentinel);
+     h[7] = 0x3f80_0001;
+-    assert_eq!(head::run_bytes(PARAMETERS, &request(h, 0), &mut response), Err(Error::OutOfDomain));
++    assert_eq!(
++        head::run_bytes(PARAMETERS, &request(h, 0), &mut response),
++        Err(Error::OutOfDomain)
++    );
+     assert_eq!(response, sentinel);
+     let mut changed = PARAMETERS.to_vec();
+     changed[..4].copy_from_slice(&0x7fc0_0001_u32.to_le_bytes());
+-    assert_eq!(head::run_bytes(&changed, &valid, &mut response), Err(Error::NonFinite));
++    assert_eq!(
++        head::run_bytes(&changed, &valid, &mut response),
++        Err(Error::NonFinite)
++    );
+     assert_eq!(response, sentinel);
+     changed[..4].copy_from_slice(&0x4080_0001_u32.to_le_bytes());
+-    assert_eq!(head::run_bytes(&changed, &valid, &mut response), Err(Error::ParameterRange));
++    assert_eq!(
++        head::run_bytes(&changed, &valid, &mut response),
++        Err(Error::ParameterRange)
++    );
+     assert_eq!(response, sentinel);
+     changed.copy_from_slice(PARAMETERS);
+     changed[PARAMETER_BYTES - 4..].copy_from_slice(&0x4080_0000_u32.to_le_bytes());
+-    assert_eq!(head::run_bytes(&changed, &valid, &mut response), Err(Error::OutOfDomain));
++    assert_eq!(
++        head::run_bytes(&changed, &valid, &mut response),
++        Err(Error::OutOfDomain)
++    );
+     assert_eq!(response, sentinel);
+ }
