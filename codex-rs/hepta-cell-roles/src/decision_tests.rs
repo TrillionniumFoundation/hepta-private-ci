@@ -1,6 +1,6 @@
-use pretty_assertions::assert_eq;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::ProbabilityQ32;
+use pretty_assertions::assert_eq;
 
 use super::*;
 use codex_hepta_intuition::AssignmentModeV1;
@@ -92,8 +92,7 @@ fn fixture() -> (CalibratedIntuitionReceiptV1, DecisionExecutionBindingV1) {
             generation: 7,
             valid_from_sequence: 1,
             expires_after_sequence: 100,
-            maximum_in_domain_score: ProbabilityQ32::from_raw(1_u64 << 30)
-                .expect("probability"),
+            maximum_in_domain_score: ProbabilityQ32::from_raw(1_u64 << 30).expect("probability"),
             measured_false_acceptance_ppm: 1_000,
         },
         assignment: AssignmentModeV1::Deterministic,

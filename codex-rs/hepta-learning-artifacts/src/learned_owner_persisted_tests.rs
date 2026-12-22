@@ -58,12 +58,9 @@ fn stale_persisted_wrapper_leaves_memory_and_newer_file_unchanged() {
     let path = directory.path().join("state.snapshot");
     let definition = definition();
     let key = SigningKey::from_bytes(&[77; 32]);
-    let mut owner = DurableLearnedRoleOwnerV1::new(
-        definition.clone(),
-        id("durable.regression.learned"),
-        key,
-    )
-    .expect("owner");
+    let mut owner =
+        DurableLearnedRoleOwnerV1::new(definition.clone(), id("durable.regression.learned"), key)
+            .expect("owner");
     let genesis = owner
         .seed_initial_state_persisted(
             &path,

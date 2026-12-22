@@ -1,14 +1,14 @@
-use std::error::Error as StdError;
-use std::fmt;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellDefinitionV2;
 use codex_hepta_types::CellRoleContractErrorV1;
+use codex_hepta_types::CellRoleGateErrorV1;
 use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::CellStepReceiptV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use codex_hepta_types::CellRoleGateErrorV1;
+use std::error::Error as StdError;
+use std::fmt;
 
 pub const ROLE_QUALIFICATION_HARNESS_SCHEMA_V1: &str = "hepta.cell-role.qualification-harness.v1";
 
@@ -413,7 +413,10 @@ fn require_id(id: &StableId, label: &'static str) -> Result<(), RoleQualificatio
     }
 }
 
-pub(super) fn require_digest(digest: Digest32, label: &'static str) -> Result<(), RoleQualificationErrorV1> {
+pub(super) fn require_digest(
+    digest: Digest32,
+    label: &'static str,
+) -> Result<(), RoleQualificationErrorV1> {
     if digest.is_zero() {
         Err(RoleQualificationErrorV1::EmptyDigest(label))
     } else {
@@ -429,4 +432,3 @@ pub(super) fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
     }
     Digest32::of_bytes(&bytes)
 }
-

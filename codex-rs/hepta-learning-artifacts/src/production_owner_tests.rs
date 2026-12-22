@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use crate::ArtifactRegistry;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellDefinitionV2;
 use codex_hepta_types::Digest32;
@@ -9,7 +9,7 @@ use codex_hepta_types::PhaseMetricSinkV1;
 use codex_hepta_types::StableId;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
-use crate::ArtifactRegistry;
+use std::sync::Arc;
 
 use super::*;
 use codex_hepta_types::CellCapabilityProfileV1;
@@ -224,8 +224,7 @@ fn rejected_first_commit_does_not_create_a_ghost_cell() {
 #[test]
 fn idempotent_state_operation_cannot_change_attestation_or_predecessor() {
     let key = SigningKey::from_bytes(&[53; 32]);
-    let mut owner =
-        StateCheckpointOwnerV1::new(id("state.owner.idempotent"), key).expect("owner");
+    let mut owner = StateCheckpointOwnerV1::new(id("state.owner.idempotent"), key).expect("owner");
     let cell = id("cell.idempotent");
     let operation = id("operation.idempotent");
     let generation = Generation::new(1).expect("generation");
@@ -295,8 +294,7 @@ fn serving_reload_requires_current_state_and_current_generation() {
     let schema = Digest32::of_bytes(b"schema");
     let gen1 = Generation::new(1).expect("generation");
     let gen2 = Generation::new(2).expect("generation");
-    let mut owner =
-        StateCheckpointOwnerV1::new(id("state.owner.active-only"), key).expect("owner");
+    let mut owner = StateCheckpointOwnerV1::new(id("state.owner.active-only"), key).expect("owner");
     let first = owner
         .commit(
             id("operation.active.1"),
@@ -498,7 +496,7 @@ fn reopen_rejects_signed_history_gap_or_duplicate_head() {
     owner
         .commit(
             id("operation.chain.2"),
-            cell.clone(),
+            cell,
             generation,
             schema,
             first.state_digest,
@@ -515,8 +513,7 @@ fn reopen_rejects_signed_history_gap_or_duplicate_head() {
         .active_heads
         .push(duplicate.active_heads[0].clone());
     assert!(
-        StateCheckpointOwnerV1::from_snapshot(duplicate, owner_id.clone(), key.clone())
-            .is_err()
+        StateCheckpointOwnerV1::from_snapshot(duplicate, owner_id.clone(), key.clone()).is_err()
     );
     let mut reordered = owner.snapshot();
     reordered.entries.reverse();
@@ -604,9 +601,8 @@ fn state_commit_reloads_rolls_back_and_tombstones() {
         ),
         Err(ProductionOwnerError::StateTombstoned(_))
     ));
-    let reopened =
-        StateCheckpointOwnerV1::from_snapshot(snapshot, id("state.owner"), key.clone())
-            .expect("reopen before tombstone");
+    let reopened = StateCheckpointOwnerV1::from_snapshot(snapshot, id("state.owner"), key.clone())
+        .expect("reopen before tombstone");
     assert_eq!(
         reopened
             .reload(&id("cell.state"), &rolled_forward)

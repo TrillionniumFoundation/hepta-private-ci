@@ -60,7 +60,12 @@ impl RoleMetricDirectionV1 {
         threshold: i64,
         tolerance: i64,
     ) -> Result<bool, RoleMetricPolicyErrorV1> {
-        self.accepts_native_with(actual, threshold, tolerance, crate::hia_native_fixed::evaluate)
+        self.accepts_native_with(
+            actual,
+            threshold,
+            tolerance,
+            crate::hia_native_fixed::evaluate,
+        )
     }
 
     #[cfg(feature = "hia-native")]
@@ -84,10 +89,12 @@ impl RoleMetricDirectionV1 {
                 (Self::AtLeast, false) | (Self::AtMost, true) => i64::MIN,
                 (Self::AtLeast, true) | (Self::AtMost, false) => i64::MAX,
             },
-            Err(error @ (FixedQ32Error::NativeBoundary
+            Err(
+                error @ (FixedQ32Error::NativeBoundary
                 | FixedQ32Error::DivisionByZero
                 | FixedQ32Error::InvalidRange
-                | FixedQ32Error::ProbabilityOutOfRange(_))) => {
+                | FixedQ32Error::ProbabilityOutOfRange(_)),
+            ) => {
                 return Err(RoleMetricPolicyErrorV1::NativeArithmetic(error));
             }
         };

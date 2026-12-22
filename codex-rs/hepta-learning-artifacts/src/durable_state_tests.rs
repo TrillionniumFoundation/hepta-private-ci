@@ -119,12 +119,9 @@ fn fenced_snapshot_persist_rejects_stale_predecessor() {
             None,
         )
         .expect("successor");
-    let second_digest = DurableStateOwnerV1::persist_if_digest(
-        &path,
-        &successor.snapshot(),
-        Some(first_digest),
-    )
-    .expect("successor fenced persist");
+    let second_digest =
+        DurableStateOwnerV1::persist_if_digest(&path, &successor.snapshot(), Some(first_digest))
+            .expect("successor fenced persist");
     assert_ne!(first_digest, second_digest);
 
     let stale =

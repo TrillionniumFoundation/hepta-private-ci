@@ -56,10 +56,10 @@ impl PlasticityCandidatePhaseV1 {
 #[path = "plasticity_owner_receipts.rs"]
 mod receipts;
 
-pub use receipts::PlasticityCandidateMaterializationReceiptV1;
 pub use receipts::PlasticityCandidateDispositionReceiptV1;
-pub use receipts::PlasticityCandidateRollbackReceiptV1;
+pub use receipts::PlasticityCandidateMaterializationReceiptV1;
 pub use receipts::PlasticityCandidateOwnerErrorV1;
+pub use receipts::PlasticityCandidateRollbackReceiptV1;
 
 /// Candidate-specific owner that joins CAS materialization and registry
 /// lifecycle under one expected-head fence.

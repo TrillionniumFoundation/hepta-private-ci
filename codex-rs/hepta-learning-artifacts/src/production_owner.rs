@@ -8,20 +8,22 @@
 //! without both bindings is a source qualification witness, never a production
 //! qualification.
 
+use crate::ArtifactStorageError;
+use codex_hepta_types::StableId;
 use std::error::Error;
 use std::fmt;
-use codex_hepta_types::StableId;
-use crate::ArtifactStorageError;
 
+#[path = "production_cas.rs"]
+mod cas;
 #[path = "production_definition.rs"]
 mod definition;
 #[path = "production_receipts.rs"]
 mod receipts;
-#[path = "production_cas.rs"]
-mod cas;
 #[path = "production_state.rs"]
 mod state;
 
+pub use cas::ArtifactCasLatencySnapshotV1;
+pub use cas::ArtifactCasOwnerV1;
 pub use definition::CellDefinitionOwnerV1;
 pub use definition::CellDefinitionPublicationReceiptV1;
 pub use definition::CellDefinitionRecordV1;
@@ -31,8 +33,6 @@ pub use receipts::ArtifactLoadReceiptV1;
 pub use receipts::ArtifactWriteReceiptV1;
 pub use receipts::StateCommitReceiptV1;
 pub use receipts::StateTombstoneReceiptV1;
-pub use cas::ArtifactCasLatencySnapshotV1;
-pub use cas::ArtifactCasOwnerV1;
 pub use state::StateCheckpointOwnerV1;
 pub use state::StateCheckpointSnapshotV1;
 

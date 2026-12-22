@@ -280,8 +280,7 @@ fn durable_state_owner_reopens_rolls_back_and_tombstones_memory_read() {
     // generation rather than silently reopening the exact same owner.
     future_generation.generation = Generation::new(3).expect("future generation");
     assert!(
-        DurableMemoryReadStateOwnerV1::reopen(&path, future_generation, owner_id, key,)
-            .is_err()
+        DurableMemoryReadStateOwnerV1::reopen(&path, future_generation, owner_id, key,).is_err()
     );
     reopened
         .rollback_persisted(&path, &initial)

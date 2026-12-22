@@ -1,12 +1,12 @@
-use pretty_assertions::assert_eq;
+use crate::adapter_context::step_receipt;
+use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
-use crate::adapter_context::step_receipt;
+use pretty_assertions::assert_eq;
 
 use super::*;
 use codex_hepta_intuition::AssignmentModeV1;
@@ -147,8 +147,7 @@ fn calibrated_owner_receipt(risk_class: RiskClass) -> CalibratedIntuitionReceipt
             generation: 7,
             valid_from_sequence: 1,
             expires_after_sequence: 100,
-            maximum_in_domain_score: ProbabilityQ32::from_raw(1_u64 << 30)
-                .expect("probability"),
+            maximum_in_domain_score: ProbabilityQ32::from_raw(1_u64 << 30).expect("probability"),
             measured_false_acceptance_ppm: 1_000,
         },
         assignment: AssignmentModeV1::Deterministic,

@@ -50,12 +50,9 @@ fn predecessor_comparison_binds_memory_and_preserves_initial_materialization() {
             /*observer_evidence_digest*/ None,
         )
         .expect("successor");
-    let second_digest = DurableStateOwnerV1::persist_if_digest(
-        &path,
-        &successor.snapshot(),
-        Some(first_digest),
-    )
-    .expect("second");
+    let second_digest =
+        DurableStateOwnerV1::persist_if_digest(&path, &successor.snapshot(), Some(first_digest))
+            .expect("second");
     let disk_before = fs::read(&path).expect("disk");
     assert!(matches!(
         DurableStateOwnerV1::expected_predecessor(&path, &original_snapshot),
@@ -77,7 +74,10 @@ fn directory_sync_failure_does_not_acknowledge_replaced_state() {
         Err(io::Error::other("injected directory sync failure"))
     });
     assert!(matches!(result, Err(DurableStateError::Indeterminate(_))));
-    assert_eq!(DurableStateOwnerV1::load(&path).expect("recover bytes"), snapshot);
+    assert_eq!(
+        DurableStateOwnerV1::load(&path).expect("recover bytes"),
+        snapshot
+    );
 }
 
 #[test]
@@ -92,6 +92,9 @@ fn oversized_state_file_is_rejected_without_loading_its_payload() {
         DurableStateOwnerV1::snapshot_digest(&path),
         Err(DurableStateError::TooLarge)
     ));
-    assert!(matches!(DurableStateOwnerV1::load(&path), Err(DurableStateError::TooLarge)));
+    assert!(matches!(
+        DurableStateOwnerV1::load(&path),
+        Err(DurableStateError::TooLarge)
+    ));
     assert_eq!(fs::metadata(&path).expect("metadata").len(), oversized);
 }

@@ -1,4 +1,6 @@
-use std::collections::BTreeMap;
+use super::ProductionOwnerError;
+use super::StateCommitReceiptV1;
+use super::StateTombstoneReceiptV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -6,9 +8,7 @@ use codex_hepta_types::LogicalSequence;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use super::ProductionOwnerError;
-use super::StateCommitReceiptV1;
-use super::StateTombstoneReceiptV1;
+use std::collections::BTreeMap;
 
 #[derive(Clone, Debug)]
 struct StateEntryV1 {
@@ -117,7 +117,7 @@ impl StateCheckpointOwnerV1 {
             return Err(ProductionOwnerError::StateConflict(cell_id));
         }
         let sequence = LogicalSequence::new(
-            u64::try_from(history.map_or(0, |history| history.len()))
+            u64::try_from(history.map_or(0, std::vec::Vec::len))
                 .map_err(|_| ProductionOwnerError::InvalidSequence)?
                 .checked_add(1)
                 .ok_or(ProductionOwnerError::InvalidSequence)?,
@@ -255,10 +255,10 @@ impl StateCheckpointOwnerV1 {
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateTombstoneReceiptV1, ProductionOwnerError> {
         if reason_digest.is_zero()
-            || !self
+            || self
                 .entries
                 .get(&cell_id)
-                .is_some_and(|history| !history.is_empty())
+                .is_none_or(|history| history.is_empty())
         {
             return Err(ProductionOwnerError::StateNotFound(cell_id));
         }

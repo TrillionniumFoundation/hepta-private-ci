@@ -250,8 +250,7 @@ fn cas_execute_persist_reopen_and_tombstone_round_trip() {
         origin: RoleQualificationEvidenceOriginV1::RepositoryQualification,
     };
     let state_path = artifact_root.join("state.snapshot");
-    DurableStateOwnerV1::persist(&state_path, &state_owner.snapshot())
-        .expect("persist initial");
+    DurableStateOwnerV1::persist(&state_path, &state_owner.snapshot()).expect("persist initial");
     let mut owner = DecisionCellOwnerV1::new(
         definition.clone(),
         profile.clone(),

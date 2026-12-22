@@ -175,5 +175,4 @@ impl DecisionCellOwnerV1 {
         *self = candidate;
         Ok(receipt)
     }
-
 }

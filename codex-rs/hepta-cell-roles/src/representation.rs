@@ -1,14 +1,14 @@
+use crate::CellAdapterContextV1;
+use crate::CellRoleAdapterErrorV1;
+use crate::CellRoleStepV1;
+use crate::adapter_context::digest_bytes;
+use crate::adapter_context::digest_u64s;
+use crate::adapter_context::step_receipt;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_types::CellRoleContractErrorV1;
 use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::Digest32;
-use crate::CellAdapterContextV1;
-use crate::CellRoleAdapterErrorV1;
-use crate::CellRoleStepV1;
-use crate::adapter_context::step_receipt;
-use crate::adapter_context::digest_bytes;
-use crate::adapter_context::digest_u64s;
 
 fn validate_representation_output(
     output: &NeuronRuntimeOutputV1,
@@ -125,4 +125,3 @@ impl RepresentationAdapterV1 {
         Ok(CellRoleStepV1 { result, receipt })
     }
 }
-

@@ -316,8 +316,7 @@ fn production_artifact_state_lifecycle_binds_as_one_role_owner_input() {
             observer,
         )
         .expect("state commit");
-    let owner =
-        TypedRoleArtifactOwnerV1::new(id("owner.typed-role.production")).expect("owner");
+    let owner = TypedRoleArtifactOwnerV1::new(id("owner.typed-role.production")).expect("owner");
     let (artifact, receipt) = owner
         .bind_production(
             &registry,
@@ -368,8 +367,7 @@ fn evaluation_binds_role_baseline_future_window_and_independent_evaluator() {
         evidence_digest: digest(70),
         authority: AuthorityPosture::DENY_ALL,
     };
-    let evaluator =
-        TypedRoleEvaluationOwnerV1::new(id("observer.typed-role")).expect("evaluator");
+    let evaluator = TypedRoleEvaluationOwnerV1::new(id("observer.typed-role")).expect("evaluator");
     let receipt = evaluator
         .record(&artifact, &profile, &metrics)
         .expect("evaluation");

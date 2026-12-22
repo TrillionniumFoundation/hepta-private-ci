@@ -1,5 +1,3 @@
-use std::error::Error as StdError;
-use std::fmt;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellRoleContractErrorV1;
 use codex_hepta_types::CellRoleV1;
@@ -8,6 +6,8 @@ use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use std::error::Error as StdError;
+use std::fmt;
 
 pub const CELL_ROLE_ADAPTER_SCHEMA_V1: &str = "hepta.cell-role-adapter.v1";
 
@@ -155,4 +155,3 @@ pub(super) fn append_field(bytes: &mut Vec<u8>, field: &[u8]) {
 pub(super) fn append_digest_field(bytes: &mut Vec<u8>, digest: Digest32) {
     append_field(bytes, digest.as_array());
 }
-

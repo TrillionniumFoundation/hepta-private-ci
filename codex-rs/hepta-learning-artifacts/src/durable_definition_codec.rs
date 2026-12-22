@@ -1,3 +1,9 @@
+use super::DurableDefinitionOwnerError;
+use super::MAGIC;
+use super::MAX_FILE_BYTES;
+use super::MAX_RECORD_BYTES;
+use super::MAX_RECORDS;
+use crate::CellDefinitionOwnerV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellCapabilityProfileV1;
 use codex_hepta_types::CellDefinitionV2;
@@ -7,12 +13,6 @@ use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use super::DurableDefinitionOwnerError;
-use super::MAGIC;
-use super::MAX_FILE_BYTES;
-use super::MAX_RECORD_BYTES;
-use super::MAX_RECORDS;
-use crate::CellDefinitionOwnerV1;
 
 pub(super) fn encode_snapshot(
     records: &[crate::CellDefinitionRecordV1],
@@ -38,7 +38,9 @@ pub(super) fn encode_snapshot(
     Ok(output)
 }
 
-pub(super) fn decode_snapshot(bytes: &[u8]) -> Result<CellDefinitionOwnerV1, DurableDefinitionOwnerError> {
+pub(super) fn decode_snapshot(
+    bytes: &[u8],
+) -> Result<CellDefinitionOwnerV1, DurableDefinitionOwnerError> {
     if bytes.len() > MAX_FILE_BYTES as usize {
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(
             "snapshot too large",

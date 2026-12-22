@@ -1,14 +1,14 @@
-use codex_hepta_intuition::CalibratedDispositionV1;
-use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
-use codex_hepta_types::StableId;
-use codex_hepta_types::CellRoleV1;
-use codex_hepta_types::CellStepStatusV1;
-use codex_hepta_types::Digest32;
 use crate::CellAdapterContextV1;
 use crate::CellRoleAdapterErrorV1;
 use crate::CellRoleStepV1;
-use crate::adapter_context::step_receipt;
 use crate::adapter_context::digest_bytes;
+use crate::adapter_context::step_receipt;
+use codex_hepta_intuition::CalibratedDispositionV1;
+use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
+use codex_hepta_types::CellRoleV1;
+use codex_hepta_types::CellStepStatusV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 fn digest_evaluator_result(result: &EvaluatorResultV1) -> Digest32 {
     let selected = result
@@ -106,4 +106,3 @@ impl EvaluatorAdapterV1 {
         })
     }
 }
-

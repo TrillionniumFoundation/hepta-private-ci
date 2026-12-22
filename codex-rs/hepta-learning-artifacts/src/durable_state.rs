@@ -135,7 +135,7 @@ impl DurableStateOwnerV1 {
         if metadata.len() > MAX_BYTES as u64 {
             return Err(DurableStateError::TooLarge);
         }
-        let encoded = read_snapshot_bytes(path.as_ref())?;
+        let encoded = read_snapshot_bytes(path)?;
         // Validate before exposing a predecessor digest.  A corrupt file must
         // never become an accepted predecessor for a later publication.
         decode(&encoded)?;

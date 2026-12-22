@@ -1,11 +1,11 @@
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_bellman_operator::TransitionBranchV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("stable id")

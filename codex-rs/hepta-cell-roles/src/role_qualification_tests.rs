@@ -1,10 +1,10 @@
-use pretty_assertions::assert_eq;
+use crate::RoleIndependentEvaluatorDispositionV1;
+use crate::RoleQualificationEvidenceOriginV1;
+use crate::RoleQualificationOwnerErrorV1;
 use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use crate::RoleQualificationOwnerErrorV1;
-use crate::RoleQualificationEvidenceOriginV1;
-use crate::RoleIndependentEvaluatorDispositionV1;
+use pretty_assertions::assert_eq;
 
 use super::*;
 use crate::role_gates::CellRoleMetricKindV1;
@@ -170,8 +170,7 @@ impl RoleQualificationOwnerV1 for FixtureOwner {
 #[test]
 fn harness_joins_owner_artifact_step_metrics_fault_and_evaluator() {
     let definition = definition();
-    let harness =
-        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut owner = FixtureOwner { definition };
     let receipt = harness
         .qualify(
@@ -194,8 +193,7 @@ fn harness_joins_owner_artifact_step_metrics_fault_and_evaluator() {
 #[test]
 fn harness_rejects_owner_definition_mismatch() {
     let definition = definition();
-    let harness =
-        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut owner = FixtureOwner {
         definition: {
             let mut value = definition;
@@ -234,8 +232,7 @@ fn target_host_origin_does_not_create_acceptance_flag() {
 #[test]
 fn typed_independent_evaluator_path_binds_pre_evaluator_evidence() {
     let definition = definition();
-    let harness =
-        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut evidence_owner = FixtureOwner {
         definition: definition.clone(),
     };
@@ -276,8 +273,7 @@ fn typed_independent_evaluator_path_binds_pre_evaluator_evidence() {
 #[test]
 fn typed_independent_evaluator_rejects_self_evaluation() {
     let definition = definition();
-    let harness =
-        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut evidence_owner = FixtureOwner {
         definition: definition.clone(),
     };
@@ -413,8 +409,7 @@ fn evidence_digest_rejects_step_scope_and_capability_substitution() {
 #[test]
 fn harness_rejects_a_different_fault_than_requested() {
     let definition = definition();
-    let harness =
-        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut owner = SubstitutingOwner {
         original: FixtureOwner { definition },
         substitution: ReceiptSubstitution::FaultKind,

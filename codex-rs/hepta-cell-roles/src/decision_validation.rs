@@ -1,4 +1,5 @@
-use std::collections::BTreeSet;
+use crate::DecisionAdapterErrorV1;
+use crate::DecisionExecutionBindingV1;
 use codex_hepta_intuition::AbstentionReasonV1;
 use codex_hepta_intuition::CalibratedDispositionV1;
 use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
@@ -7,8 +8,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
-use crate::DecisionAdapterErrorV1;
-use crate::DecisionExecutionBindingV1;
+use std::collections::BTreeSet;
 
 pub(super) fn validate_intuition_receipt(
     intuition: &CalibratedIntuitionReceiptV1,
@@ -138,4 +138,3 @@ const fn abstention_tag(reason: AbstentionReasonV1) -> u8 {
         AbstentionReasonV1::RandomizedAbstain => 1,
     }
 }
-

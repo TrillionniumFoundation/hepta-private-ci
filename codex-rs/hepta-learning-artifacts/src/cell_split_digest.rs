@@ -78,7 +78,10 @@ pub(super) fn event_id(
     .map_err(|_| CellArtifactOwnerErrorV1::ManifestBinding(child.clone()))
 }
 
-pub(super) fn format_id(prefix: &str, child: &StableId) -> Result<StableId, CellArtifactOwnerErrorV1> {
+pub(super) fn format_id(
+    prefix: &str,
+    child: &StableId,
+) -> Result<StableId, CellArtifactOwnerErrorV1> {
     StableId::new(format!("{prefix}:{}", child.as_str()))
         .map_err(|_| CellArtifactOwnerErrorV1::ManifestBinding(child.clone()))
 }

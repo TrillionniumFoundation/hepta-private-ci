@@ -47,11 +47,11 @@ pub const DURABLE_MEMORY_READ_STATE_OWNER_SCHEMA_V1: &str =
 #[path = "memory_read_models.rs"]
 mod models;
 
-pub use models::MemoryReadArtifactV1;
 pub use models::MemoryReadArtifactReceiptV1;
-pub use models::MemoryReadStepReceiptV1;
-pub use models::MemoryReadExecutionV1;
+pub use models::MemoryReadArtifactV1;
 pub use models::MemoryReadEvaluationReceiptV1;
+pub use models::MemoryReadExecutionV1;
+pub use models::MemoryReadStepReceiptV1;
 
 /// Production-side owner facade. It validates external materialization and
 /// delegates retrieval semantics to the existing role adapter.
@@ -174,8 +174,8 @@ impl MemoryReadArtifactOwnerV1 {
 #[path = "memory_read_state.rs"]
 mod state;
 
-pub use state::DurableMemoryReadStateOwnerV1;
 pub use state::DurableMemoryReadStateOwnerErrorV1;
+pub use state::DurableMemoryReadStateOwnerV1;
 
 /// Evaluation owner seam. It records evidence but deliberately does not
 /// decide retention, activation or promotion.

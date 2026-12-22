@@ -1,9 +1,9 @@
-use std::fs::File;
-use std::path::Path;
-use std::sync::Arc;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
-use std::time::Instant;
+use super::ArtifactLoadReceiptV1;
+use super::ArtifactWriteReceiptV1;
+use super::ProductionOwnerError;
+use crate::ArtifactRegistry;
+use crate::read_candidate_payload;
+use crate::write_candidate_payload_beneath;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::PhaseLatencyHistogramV1;
@@ -14,12 +14,12 @@ use codex_hepta_types::PhaseMetricSinkV1;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use super::ArtifactLoadReceiptV1;
-use super::ArtifactWriteReceiptV1;
-use super::ProductionOwnerError;
-use crate::ArtifactRegistry;
-use crate::read_candidate_payload;
-use crate::write_candidate_payload_beneath;
+use std::fs::File;
+use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::Instant;
 
 #[derive(Clone, Debug)]
 pub struct ArtifactCasOwnerV1 {
@@ -99,8 +99,8 @@ impl ArtifactCasOwnerV1 {
             &self.signature_latency
         };
         histogram.observe(latency, result.is_ok());
-        if let Some(sink) = &self.metrics {
-            if sink
+        if let Some(sink) = &self.metrics
+            && sink
                 .record(PhaseMetricEventV1 {
                     scope_digest: scope,
                     operation_digest: operation,
@@ -109,9 +109,8 @@ impl ArtifactCasOwnerV1 {
                     succeeded: result.is_ok(),
                 })
                 .is_err()
-            {
-                self.failed_metric_records.fetch_add(1, Ordering::Release);
-            }
+        {
+            self.failed_metric_records.fetch_add(1, Ordering::Release);
         }
         result
     }

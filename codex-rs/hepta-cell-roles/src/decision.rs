@@ -7,8 +7,15 @@
 //! A target-host owner must supply the policy/evidence binding and the committed
 //! successor state digest.
 
-use std::error::Error as StdError;
-use std::fmt;
+use crate::CellAdapterContextV1;
+use crate::CellRoleAdapterErrorV1;
+use crate::CellRoleStepV1;
+use crate::adapter_context::digest_bytes;
+use crate::adapter_context::step_receipt;
+use crate::decision_validation::digest_disposition;
+use crate::decision_validation::digest_propensities;
+use crate::decision_validation::selected_propensity;
+use crate::decision_validation::validate_intuition_receipt;
 use codex_hepta_intuition::CalibratedDispositionV1;
 use codex_hepta_intuition::CalibratedIntuitionReceiptV1;
 use codex_hepta_types::AuthorityPosture;
@@ -16,15 +23,8 @@ use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use crate::CellAdapterContextV1;
-use crate::CellRoleAdapterErrorV1;
-use crate::CellRoleStepV1;
-use crate::adapter_context::digest_bytes;
-use crate::adapter_context::step_receipt;
-use crate::decision_validation::validate_intuition_receipt;
-use crate::decision_validation::selected_propensity;
-use crate::decision_validation::digest_propensities;
-use crate::decision_validation::digest_disposition;
+use std::error::Error as StdError;
+use std::fmt;
 
 /// Versioned schema for the typed Decision result and its receipt binding.
 pub const DECISION_SCHEMA_V1: &str = "hepta.cell-role.decision.v1";

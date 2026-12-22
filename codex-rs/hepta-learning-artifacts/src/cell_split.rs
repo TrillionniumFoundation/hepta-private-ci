@@ -68,12 +68,12 @@ impl CellArtifactPublicationStateV1 {
 #[path = "cell_split_models.rs"]
 mod models;
 
+pub use models::CellArtifactCasReceiptV1;
+pub use models::CellArtifactOwnerErrorV1;
+pub use models::CellArtifactPublicationReceiptV1;
+pub use models::CellArtifactRegistryReceiptV1;
 pub use models::CellParameterBundleManifestV1;
 pub use models::CellParameterBundleMaterializationV1;
-pub use models::CellArtifactCasReceiptV1;
-pub use models::CellArtifactRegistryReceiptV1;
-pub use models::CellArtifactPublicationReceiptV1;
-pub use models::CellArtifactOwnerErrorV1;
 
 /// A fenced all-or-nothing artifact publication owner.  It has no signing or
 /// filesystem authority; those are supplied by the host that produces the CAS
@@ -467,8 +467,8 @@ mod digest;
 
 use digest::digest_binding;
 use digest::digest_fence;
-use digest::digest_registry_receipt;
 use digest::digest_publication_receipt;
+use digest::digest_registry_receipt;
 use digest::event_id;
 use digest::format_id;
 use digest::push_id;

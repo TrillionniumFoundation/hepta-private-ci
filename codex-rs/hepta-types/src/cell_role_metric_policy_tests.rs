@@ -155,7 +155,10 @@ fn minimum_and_maximum_thresholds_share_the_receipt_validation_path() {
 fn native_metric_arithmetic_errors_are_not_saturated_or_accepted() {
     use crate::FixedQ32Error;
 
-    for direction in [RoleMetricDirectionV1::AtLeast, RoleMetricDirectionV1::AtMost] {
+    for direction in [
+        RoleMetricDirectionV1::AtLeast,
+        RoleMetricDirectionV1::AtMost,
+    ] {
         for error in [
             FixedQ32Error::NativeBoundary,
             FixedQ32Error::DivisionByZero,
@@ -186,16 +189,12 @@ fn native_metric_overflow_saturates_only_in_the_operation_direction() {
         (RoleMetricDirectionV1::AtMost, i64::MAX, i64::MAX, 0),
     ] {
         for tolerance in [1, i64::MAX] {
-            let result = direction.accepts_native_with(
-                actual,
-                threshold,
-                tolerance,
-                |op, a, b, c| {
+            let result =
+                direction.accepts_native_with(actual, threshold, tolerance, |op, a, b, c| {
                     assert!(op == operation && a == threshold as u64);
                     assert!(b == tolerance as u64 && c == 0);
                     Err(FixedQ32Error::Overflow)
-                },
-            );
+                });
             assert!(matches!(result, Ok(true)));
         }
     }

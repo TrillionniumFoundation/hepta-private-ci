@@ -8,21 +8,21 @@
 //! evidence boundary.  Target-host and observer facts remain external inputs;
 //! this type never manufactures them or marks a role production qualified.
 
-use codex_hepta_types::AuthorityPosture;
-use codex_hepta_types::CellDefinitionV2;
-use codex_hepta_types::CellStepReceiptV1;
-use codex_hepta_types::Digest32;
-use codex_hepta_types::CellRoleMetricProfileV1;
-use codex_hepta_types::CellRoleMetricReceiptV1;
+use crate::RoleIndependentEvaluatorReceiptV1;
+use crate::RoleQualificationArtifactReceiptV1;
+use crate::RoleQualificationErrorV1;
+use crate::RoleQualificationFaultKindV1;
+use crate::RoleQualificationFaultReceiptV1;
 use crate::RoleQualificationOwnerV1;
 use crate::RoleQualificationReceiptV1;
-use crate::RoleQualificationArtifactReceiptV1;
-use crate::RoleQualificationFaultReceiptV1;
-use crate::RoleQualificationFaultKindV1;
-use crate::RoleIndependentEvaluatorReceiptV1;
-use crate::RoleQualificationErrorV1;
-use crate::qualification_records::require_digest;
 use crate::qualification_records::digest_parts;
+use crate::qualification_records::require_digest;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::CellDefinitionV2;
+use codex_hepta_types::CellRoleMetricProfileV1;
+use codex_hepta_types::CellRoleMetricReceiptV1;
+use codex_hepta_types::CellStepReceiptV1;
+use codex_hepta_types::Digest32;
 
 /// Parameterized qualification harness shared by all role owners.
 #[derive(Clone, Debug, Eq, PartialEq)]

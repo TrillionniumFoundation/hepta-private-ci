@@ -85,10 +85,10 @@ pub const fn is_generic_learned_role(role: CellRoleV1) -> bool {
 #[path = "typed_role_models.rs"]
 mod models;
 
-pub use models::TypedRoleArtifactV1;
 pub use models::TypedRoleArtifactReceiptV1;
-pub use models::TypedRoleStepReceiptV1;
+pub use models::TypedRoleArtifactV1;
 pub use models::TypedRoleEvaluationReceiptV1;
+pub use models::TypedRoleStepReceiptV1;
 
 /// Reusable owner facade for Representation/Predictor/Value/Decision/Evaluator.
 #[derive(Clone, Debug, Eq, PartialEq)]

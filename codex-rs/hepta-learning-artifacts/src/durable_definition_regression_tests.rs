@@ -53,10 +53,14 @@ fn stale_owner_cannot_publish_or_replay_over_a_newer_file() {
     let directory = tempfile::tempdir().expect("directory");
     let path = directory.path().join("definition.snapshot");
     let mut original = DurableCellDefinitionOwnerV1::open(&path).expect("open");
-    original.publish(definition(/*generation*/ 1)).expect("first");
+    original
+        .publish(definition(/*generation*/ 1))
+        .expect("first");
     let mut stale = original.clone();
     let stale_snapshot = stale.snapshot();
-    original.publish(definition(/*generation*/ 2)).expect("second");
+    original
+        .publish(definition(/*generation*/ 2))
+        .expect("second");
     let disk_before = fs::read(&path).expect("disk");
     let latest_snapshot = original.snapshot();
 
@@ -71,7 +75,9 @@ fn stale_owner_cannot_publish_or_replay_over_a_newer_file() {
     assert_eq!(stale.snapshot(), stale_snapshot);
     assert_eq!(fs::read(&path).expect("unchanged"), disk_before);
     assert_eq!(
-        DurableCellDefinitionOwnerV1::open(&path).expect("reopen").snapshot(),
+        DurableCellDefinitionOwnerV1::open(&path)
+            .expect("reopen")
+            .snapshot(),
         latest_snapshot
     );
 }
@@ -83,14 +89,21 @@ fn directory_sync_failure_is_indeterminate_after_real_replacement() {
     let original = DurableCellDefinitionOwnerV1::open(&path).expect("open");
     let original_snapshot = original.snapshot();
     let mut candidate = original.owner.clone();
-    candidate.publish(definition(/*generation*/ 1)).expect("candidate");
+    candidate
+        .publish(definition(/*generation*/ 1))
+        .expect("candidate");
     let result = persist_snapshot_with_sync(&path, &candidate, |_| {
         Err(std::io::Error::other("injected directory sync failure"))
     });
-    assert!(matches!(result, Err(DurableDefinitionOwnerError::Indeterminate(_))));
+    assert!(matches!(
+        result,
+        Err(DurableDefinitionOwnerError::Indeterminate(_))
+    ));
     assert_eq!(original.snapshot(), original_snapshot);
     assert_eq!(
-        DurableCellDefinitionOwnerV1::open(&path).expect("reopen").snapshot(),
+        DurableCellDefinitionOwnerV1::open(&path)
+            .expect("reopen")
+            .snapshot(),
         candidate.snapshot()
     );
 }
@@ -106,5 +119,8 @@ fn oversized_definition_file_is_rejected_without_loading_its_payload() {
         DurableCellDefinitionOwnerV1::open(&path),
         Err(DurableDefinitionOwnerError::InvalidSnapshot(_))
     ));
-    assert_eq!(fs::metadata(&path).expect("metadata").len(), MAX_FILE_BYTES + 1);
+    assert_eq!(
+        fs::metadata(&path).expect("metadata").len(),
+        MAX_FILE_BYTES + 1
+    );
 }

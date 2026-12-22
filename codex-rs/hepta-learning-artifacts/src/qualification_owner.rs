@@ -47,11 +47,11 @@ pub const PRODUCTION_ROLE_QUALIFICATION_OWNER_SCHEMA_V1: &str =
 #[path = "qualification_executor.rs"]
 mod executor;
 
-pub use executor::RoleQualificationStepExecutorV1;
-pub use executor::RoleQualificationExecutionV1;
-pub use executor::RoleQualificationExecutorErrorV1;
 pub use executor::AdapterRoleQualificationExecutorV1;
 pub use executor::ProductionRoleQualificationOwnerErrorV1;
+pub use executor::RoleQualificationExecutionV1;
+pub use executor::RoleQualificationExecutorErrorV1;
+pub use executor::RoleQualificationStepExecutorV1;
 
 /// A learned-role qualification owner that executes against immutable CAS
 /// bytes and the durable checkpoint owner.  `E` is the actual role runtime;

@@ -39,8 +39,7 @@ fn fixture() -> (
         evidence_digest: digest(70),
         authority: AuthorityPosture::DENY_ALL,
     };
-    let evaluator =
-        TypedRoleEvaluationOwnerV1::new(id("observer.typed-role")).expect("evaluator");
+    let evaluator = TypedRoleEvaluationOwnerV1::new(id("observer.typed-role")).expect("evaluator");
     (artifact, profile, metrics, evaluator)
 }
 
@@ -94,15 +93,14 @@ fn evaluation_policy_preserves_signed_saturating_bounds_and_complete_receipts() 
         let expected_evaluation = evaluator
             .record(&artifact, &profile, &metrics)
             .expect("evaluation");
-        for direction in [RoleMetricDirectionV1::AtLeast, RoleMetricDirectionV1::AtMost] {
+        for direction in [
+            RoleMetricDirectionV1::AtLeast,
+            RoleMetricDirectionV1::AtMost,
+        ] {
             for threshold in values {
                 for tolerance in [0, 1, i64::MAX] {
                     let policy = policy_with_bias(
-                        &profile,
-                        direction,
-                        threshold,
-                        tolerance,
-                        /*minimum_sample_count*/ 2,
+                        &profile, direction, threshold, tolerance, /*minimum_sample_count*/ 2,
                     );
                     let bound = match direction {
                         RoleMetricDirectionV1::AtLeast => {
@@ -168,9 +166,18 @@ fn evaluation_policy_preserves_validation_and_insufficient_evidence_order() {
     let (_, decision) = evaluator
         .evaluate_policy(&artifact, &profile, &policy, &metrics)
         .expect("policy evaluation");
-    assert_eq!(decision.disposition, RoleMetricDecisionDispositionV1::InsufficientEvidence);
-    assert_eq!(decision.failed_metrics, [CellRoleMetricKindV1::ValueBellmanResidual]);
-    assert_eq!(decision.insufficient_metrics, [CellRoleMetricKindV1::ValueBias]);
+    assert_eq!(
+        decision.disposition,
+        RoleMetricDecisionDispositionV1::InsufficientEvidence
+    );
+    assert_eq!(
+        decision.failed_metrics,
+        [CellRoleMetricKindV1::ValueBellmanResidual]
+    );
+    assert_eq!(
+        decision.insufficient_metrics,
+        [CellRoleMetricKindV1::ValueBias]
+    );
     assert_eq!(decision.authority, AuthorityPosture::DENY_ALL);
     decision
         .validate_against(&policy, &profile, &metrics)
@@ -186,15 +193,15 @@ fn evaluation_policy_preserves_validation_and_insufficient_evidence_order() {
     invalid_policy.policy_digest = invalid_policy.content_digest();
     assert_eq!(
         evaluator.evaluate_policy(&artifact, &profile, &invalid_policy, &metrics),
-        Err(TypedRoleOwnerErrorV1::Policy(RoleMetricPolicyErrorV1::InvalidThreshold(
-            CellRoleMetricKindV1::ValueBias
-        )))
+        Err(TypedRoleOwnerErrorV1::Policy(
+            RoleMetricPolicyErrorV1::InvalidThreshold(CellRoleMetricKindV1::ValueBias)
+        ))
     );
     metrics.metrics[0].sample_count = 0;
     assert_eq!(
         evaluator.evaluate_policy(&artifact, &profile, &invalid_policy, &metrics),
-        Err(TypedRoleOwnerErrorV1::Metric(CellRoleGateErrorV1::ZeroSampleCount(
-            CellRoleMetricKindV1::ValueBellmanResidual
-        )))
+        Err(TypedRoleOwnerErrorV1::Metric(
+            CellRoleGateErrorV1::ZeroSampleCount(CellRoleMetricKindV1::ValueBellmanResidual)
+        ))
     );
 }

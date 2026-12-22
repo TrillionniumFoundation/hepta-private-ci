@@ -1,15 +1,15 @@
-use codex_hepta_bellman_operator::WorldModelPredictionV1;
-use codex_hepta_types::CellRoleContractErrorV1;
-use codex_hepta_types::StableId;
-use codex_hepta_types::CellRoleV1;
-use codex_hepta_types::CellStepStatusV1;
-use codex_hepta_types::Digest32;
 use crate::CellAdapterContextV1;
 use crate::CellRoleAdapterErrorV1;
 use crate::CellRoleStepV1;
-use crate::adapter_context::step_receipt;
-use crate::adapter_context::append_field;
 use crate::adapter_context::append_digest_field;
+use crate::adapter_context::append_field;
+use crate::adapter_context::step_receipt;
+use codex_hepta_bellman_operator::WorldModelPredictionV1;
+use codex_hepta_types::CellRoleContractErrorV1;
+use codex_hepta_types::CellRoleV1;
+use codex_hepta_types::CellStepStatusV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 /// Typed prediction result backed by the action-conditioned Bellman world
 /// model. `synthetic` is preserved so predictions cannot become factual
@@ -111,4 +111,3 @@ impl PredictorAdapterV1 {
         Ok(CellRoleStepV1 { result, receipt })
     }
 }
-

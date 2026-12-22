@@ -1,3 +1,7 @@
+use super::ARTIFACT_LOAD_RECEIPT_SCHEMA_V1;
+use super::ARTIFACT_WRITE_RECEIPT_SCHEMA_V1;
+use super::ProductionOwnerError;
+use super::STATE_COMMIT_RECEIPT_SCHEMA_V1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -5,10 +9,6 @@ use codex_hepta_types::LogicalSequence;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
-use super::ARTIFACT_LOAD_RECEIPT_SCHEMA_V1;
-use super::ARTIFACT_WRITE_RECEIPT_SCHEMA_V1;
-use super::ProductionOwnerError;
-use super::STATE_COMMIT_RECEIPT_SCHEMA_V1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ArtifactWriteReceiptV1 {

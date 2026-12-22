@@ -1,13 +1,13 @@
-use codex_hepta_ndu::NduEvaluationReceiptV2;
-use codex_hepta_types::StableId;
-use codex_hepta_types::CellRoleV1;
-use codex_hepta_types::CellStepStatusV1;
-use codex_hepta_types::Digest32;
 use crate::CellAdapterContextV1;
 use crate::CellRoleAdapterErrorV1;
 use crate::CellRoleStepV1;
-use crate::adapter_context::step_receipt;
 use crate::adapter_context::digest_bytes;
+use crate::adapter_context::step_receipt;
+use codex_hepta_ndu::NduEvaluationReceiptV2;
+use codex_hepta_types::CellRoleV1;
+use codex_hepta_types::CellStepStatusV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 fn digest_value_result(result: &ValueResultV1, base_digest: Digest32) -> Digest32 {
     let evaluated_count = result.evaluated_candidate_count.to_be_bytes();
@@ -90,4 +90,3 @@ impl ValueAdapterV1 {
         })
     }
 }
-

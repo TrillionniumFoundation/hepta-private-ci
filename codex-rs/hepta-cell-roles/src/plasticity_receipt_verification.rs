@@ -36,7 +36,9 @@ pub fn verify_plasticity_candidate_qualification_v1(
         || receipt.qualification_digest.is_zero()
         || receipt.qualification_digest != digest_qualification(receipt)
     {
-        return Err(PlasticityCandidateQualificationVerificationErrorV1::QualificationDigestMismatch);
+        return Err(
+            PlasticityCandidateQualificationVerificationErrorV1::QualificationDigestMismatch,
+        );
     }
     if receipt.candidate_snapshot_digest == receipt.selected_snapshot_digest
         || receipt.rollback_predecessor_digest != receipt.selected_snapshot_digest

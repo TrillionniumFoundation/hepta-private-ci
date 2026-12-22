@@ -169,9 +169,9 @@ fn reject_symlink(path: &Path) -> Result<(), DurableDefinitionOwnerError> {
         Ok(metadata) if metadata.file_type().is_symlink() => Err(
             DurableDefinitionOwnerError::InvalidSnapshot("symlink registry path"),
         ),
-        Ok(metadata) if !metadata.is_file() => Err(
-            DurableDefinitionOwnerError::InvalidSnapshot("registry path is not a file"),
-        ),
+        Ok(metadata) if !metadata.is_file() => Err(DurableDefinitionOwnerError::InvalidSnapshot(
+            "registry path is not a file",
+        )),
         Ok(_) => Ok(()),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
         Err(error) => Err(error.into()),

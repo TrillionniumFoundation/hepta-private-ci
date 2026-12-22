@@ -122,14 +122,12 @@ fn state_owner_commits_reloads_persists_and_reopens() {
     let mut foreign = definition.clone();
     foreign.cell_id = id("cell.foreign");
     assert!(
-        DurableLearnedRoleOwnerV1::reopen(&path, foreign, id("owner.rep"), key.clone(),)
-            .is_err()
+        DurableLearnedRoleOwnerV1::reopen(&path, foreign, id("owner.rep"), key.clone(),).is_err()
     );
     let mut next_generation = definition;
     next_generation.generation = Generation::new(2).expect("generation");
     assert!(
-        DurableLearnedRoleOwnerV1::reopen(&path, next_generation, id("owner.rep"), key,)
-            .is_err()
+        DurableLearnedRoleOwnerV1::reopen(&path, next_generation, id("owner.rep"), key,).is_err()
     );
     let _ = std::fs::remove_file(path);
 }
