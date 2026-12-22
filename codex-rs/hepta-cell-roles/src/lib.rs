@@ -99,6 +99,16 @@ pub use proposal_planner::CellSplitProposalPlannerErrorV1;
 pub use proposal_planner::CellSplitProposalPlannerV1;
 pub use proposal_planner::CellSplitProposalSignalV1;
 
+mod learned_runtime;
+mod plasticity_receipt;
+
+pub use learned_runtime::LearnedRoleDecisionInputV1;
+pub use learned_runtime::LearnedRoleRuntimeErrorV1;
+pub use learned_runtime::LearnedRoleRuntimeExecutionV1;
+pub use learned_runtime::LearnedRoleRuntimeInputV1;
+pub use learned_runtime::LearnedRoleRuntimeOutputV1;
+pub use plasticity_receipt::PlasticityCandidateQualificationReceiptV1;
+
 #[cfg(test)]
 #[path = "adapter_tests.rs"]
 mod tests;
