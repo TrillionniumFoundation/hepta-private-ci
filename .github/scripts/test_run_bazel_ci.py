@@ -1247,6 +1247,8 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
 
     def test_authenticated_linux_explicit_target_follows_ci_default(self) -> None:
         self.env["RUNNER_OS"] = "Linux"
+        # Preserve Bazel labels when this Linux fixture runs under Git Bash.
+        self.env["MSYS2_ARG_CONV_EXCL"] = "//"
         self.env["BUILDBUDDY_API_KEY"] = "test-only-token"
         for platform in (
             "//:local_linux",
@@ -1274,6 +1276,8 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
 
     def test_keyless_linux_preserves_explicit_target_and_gnu_host_default(self) -> None:
         self.env["RUNNER_OS"] = "Linux"
+        # Preserve Bazel labels when this Linux fixture runs under Git Bash.
+        self.env["MSYS2_ARG_CONV_EXCL"] = "//"
         for platform in (
             "//:local_linux",
             "@rules_rs//rs/platforms:x86_64-unknown-linux-musl",

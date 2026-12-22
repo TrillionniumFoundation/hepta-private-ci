@@ -420,6 +420,34 @@ QUALIFICATION_SOURCE_SHA256 = {
         "qualification/hcsn_adaptive/evidence/20261120-1d88/"
         "runtime-evidence-v1.tar.gz.part-19"
     ): "bc66f3864cf1c0732fb61a9e5828893713dad688fc9cc0c72bd4ade6952a5ba7",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/edit/"
+        "cost.csv.z.b64"
+    ): "3655ef681bf13d84fd6e8dd218d4969a0fca7d1f307835a52b439000227be8fe",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/edit/"
+        "first.csv.z.b64"
+    ): "449cce6918ac78925252a32f2ecc44094105156404f3c10dfb8e4267acc0e0b8",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/retrieve/"
+        "pred.z.b64"
+    ): "bacf9e5cb8a6bb8eff064275464bc30bed2054b909e6c5fb401153bd45e0d947",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/refit/"
+        "actions.z.b64"
+    ): "67d1d93292464ca2db7126ae49ba24eabdc8e7a5f5d04ef1b25783c56c4f5b83",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/refit/"
+        "matched.z.b64"
+    ): "bc434c8634c8f8d7716c299d30cf87631a41758d0b485a331d93e3a307398c1c",
+    (
+        "qualification/decentralized-cell-learning-r15-20261213/utility/"
+        "scores.z.b64"
+    ): "f321a83b748f1fde0315b34e37749c676d07fc95f26e4cceaca84834d03a015c",
+    (
+        "qualification/decentralized-cell-learning-r20-20261214/graph/"
+        "decisions.npz.zlib.b64.txt"
+    ): "21c52ef6cd003684acf2c88bdf8bc46c74d927cedb33a32d4d359c48dd17a8c9",
 }
 
 

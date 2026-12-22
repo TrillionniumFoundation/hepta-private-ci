@@ -397,7 +397,7 @@ def glob_path_matches(pattern, exact):
     )
 
 
-def canonical_exact_path(value, label):
+def canonical_exact_path(value, label, *, git_path=False):
     need(isinstance(value, str) and value, label + " missing")
     need(value == value.strip(), label + " surrounding whitespace")
     need(
@@ -405,7 +405,7 @@ def canonical_exact_path(value, label):
         and not value.endswith("/")
         and "\\" not in value
         and "//" not in value
-        and not any(char in value for char in "*?[]{}!%"),
+        and (git_path or not any(char in value for char in "*?[]{}!%")),
         label + " must be a canonical exact POSIX path",
     )
     parts = value.split("/")
@@ -628,7 +628,10 @@ def validate_path_leases(
 
     touched_leases = 0
     if changed_paths is not None:
-        changed = {canonical_exact_path(path, "changed path") for path in changed_paths}
+        changed = {
+            canonical_exact_path(path, "changed path", git_path=True)
+            for path in changed_paths
+        }
         for pair, paths in declared.items():
             path_set = set(paths)
             if changed & path_set:
@@ -638,7 +641,10 @@ def validate_path_leases(
             prefix_aliases = {
                 path
                 for path in changed
-                if any(overlaps(path, leased) and path != leased for leased in path_set)
+                if any(
+                    path.startswith(leased + "/") or leased.startswith(path + "/")
+                    for leased in path_set
+                )
             }
             need(not prefix_aliases, "changed path prefix aliases a lease")
             touched = changed & path_set
@@ -707,7 +713,7 @@ def pull_request_changed_paths():
     except UnicodeDecodeError as exc:
         die("pull-request changed path is not UTF-8: " + str(exc))
     return {
-        canonical_exact_path(path, "pull-request changed path")
+        canonical_exact_path(path, "pull-request changed path", git_path=True)
         for path in raw.split("\0")
         if path
     }
@@ -1967,6 +1973,24 @@ def self_test():
         "ordinary development does not activate a historical external lease",
     )
     cases.append("ordinary_development_reports_touch_without_lease_activation")
+    literal_git_paths = {
+        "vendor/Symbol List%3A Methods.tmPreferences",
+        "vendor/Thread_start-{-__-}.sublime-snippet",
+        "vendor/array[0].txt",
+        "vendor/hash!.txt",
+        "vendor/literal*.txt",
+    }
+    need(
+        validate_path_leases(
+            fixture_registry,
+            fixture_packages,
+            fixture_reach,
+            fixture_reach,
+            literal_git_paths,
+        )["touchedLeaseCount"] == 0,
+        "unrelated literal Git filenames do not activate a path lease",
+    )
+    cases.append("literal_git_filenames_preserve_lease_boundary")
 
     def cloned(value):
         return json.loads(json.dumps(value))

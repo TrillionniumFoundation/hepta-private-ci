@@ -2,10 +2,12 @@
 
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/hepta-contract-gate.yml"
@@ -91,6 +93,70 @@ class BranchPolicyTests(unittest.TestCase):
             "on:\n  push:\n    branches: [not-integration/example, vnext-main-suffix]\n"
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+
+class LiteralGitPathTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.docs = runpy.run_path(str(ROOT / "scripts/hepta-docs.py"))
+
+    def test_real_git_diff_preserves_metacharacters_as_literal_filenames(self):
+        paths = {
+            "vendor/Symbol List%3A Methods.tmPreferences",
+            "vendor/Thread_start-{-__-}.sublime-snippet",
+            "vendor/array[0].txt",
+            "vendor/hash!.txt",
+        }
+        with tempfile.TemporaryDirectory(prefix="hepta-literal-git-paths-") as directory:
+            root = Path(directory)
+            command = [
+                "git", "-C", str(root),
+                "-c", "user.name=Hepta path test",
+                "-c", "user.email=hepta-path-test@invalid",
+                "-c", "commit.gpgsign=false",
+                "-c", f"core.hooksPath={root / 'unused-hooks'}",
+            ]
+
+            def git(*args):
+                return subprocess.check_output(command + list(args), text=True).strip()
+
+            git("init", "-q")
+            git("commit", "--allow-empty", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            for path in paths:
+                destination = root / path
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_text("literal filename\n", encoding="utf-8")
+            git("add", "--all")
+            git("commit", "-qm", "literal filenames")
+            source = git("rev-parse", "HEAD")
+            context = {
+                "base": base, "source": source, "number": 1,
+                "event": {"repository": {
+                    "id": self.docs["REPO_ID"],
+                    "full_name": self.docs["REPO"],
+                }},
+            }
+            namespace = self.docs["pull_request_changed_paths"].__globals__
+            with patch.dict(namespace, {"ROOT": root, "event_context": lambda: context}):
+                observed = self.docs["pull_request_changed_paths"]()
+
+        self.assertEqual(observed, paths)
+        for path in paths:
+            with self.subTest(path=path), self.assertRaises(SystemExit):
+                self.docs["canonical_exact_path"](path, "lease path")
+
+    def test_literal_git_paths_still_reject_aliases_and_controls(self):
+        for path in (
+            "", "/absolute/file", "~user/file", "a//b", "a/../b", "a/./b",
+            ".git/config", "a\\b", "a/\x00b", "a/\nb", "a/\x7fb", " a", "a ",
+        ):
+            with self.subTest(path=repr(path)), self.assertRaises(SystemExit):
+                self.docs["canonical_exact_path"](path, "Git path", git_path=True)
+
+    def test_existing_exact_lease_regressions_remain_required(self):
+        self.assertEqual(self.docs["self_test"](), 0)
 
 
 if __name__ == "__main__":

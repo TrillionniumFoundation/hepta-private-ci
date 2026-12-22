@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 DEFAULT_MAX_BYTES = 500 * 1024
+MAX_SUMMARY_BYTES = 512 * 1024
 
 
 @dataclass(frozen=True)
@@ -147,13 +148,42 @@ def write_step_summary(
                 "| --- | --- | ---: | --- |",
             ]
         )
-        for blob in blobs:
+        violation_paths = {blob.path for blob in violations}
+        ordered_blobs = violations + [
+            blob for blob in blobs if blob.path not in violation_paths
+        ]
+        footer = [
+            "",
+            f"Changed-file rows omitted from summary: `{len(blobs)}`.",
+            "See the job log for all checked-file rows and all violations.",
+        ]
+        # Reserve the footer with the largest possible omitted-row count.
+        remaining_bytes = MAX_SUMMARY_BYTES - len(
+            ("\n".join(lines + footer) + "\n").encode("utf-8")
+        )
+        omitted = 0
+        for blob in ordered_blobs:
             status = "allowlisted" if blob.is_allowlisted else "ok"
-            if blob in violations:
+            if blob.path in violation_paths:
                 status = "blocked"
             kind = "binary" if blob.is_binary else "non-binary"
-            lines.append(
-                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes ({format_kib(blob.size_bytes)}) | {status} |"
+            row = (
+                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes "
+                f"({format_kib(blob.size_bytes)}) | {status} |"
+            )
+            row_bytes = len((row + "\n").encode("utf-8"))
+            if row_bytes > remaining_bytes:
+                omitted += 1
+                continue
+            lines.append(row)
+            remaining_bytes -= row_bytes
+        if omitted:
+            lines.extend(
+                [
+                    "",
+                    f"Changed-file rows omitted from summary: `{omitted}`.",
+                    footer[-1],
+                ]
             )
     else:
         lines.append("No changed files were detected.")
