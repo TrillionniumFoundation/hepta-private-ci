@@ -1,3 +1,4 @@
+use std::time::Duration;
 use std::time::Instant;
 
 use codex_hepta_contracts::AgentId;
@@ -14,8 +15,20 @@ use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
 use crate::runtime::DeferredAgentActionKind;
 use crate::runtime::RuntimePhase;
+use crate::runtime::bounded_message;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
+
+#[path = "control_pending.rs"]
+pub(crate) mod pending;
+
+#[cfg(test)]
+#[path = "control_retry_tests.rs"]
+mod tests;
+
+#[cfg(test)]
+#[path = "control_durable_restart_tests.rs"]
+mod durable_restart_tests;
 
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn drain_slot(
@@ -59,19 +72,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                 lifecycle.lifecycle
             )));
         }
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Draining {
+        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Drain {
+                spawn_generation,
                 deadline: deadline(now, self.config.drain_timeout)?,
-            };
-            runtime
-                .process
-                .request_drain()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::DrainRequested);
-        Ok(())
+            },
+        )?;
+        pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
     pub(crate) fn stop_slot(
@@ -79,6 +89,27 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
+    ) -> Result<(), SupervisorError> {
+        self.stop_slot_inner(agent_id, slot, now, /*cancel_restart*/ true)
+    }
+
+    /// Restart and a deferred companion continuation already own their intent.
+    /// Continuing their stop must not cancel the canonical restart claim.
+    pub(crate) fn stop_runtime_slot(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+    ) -> Result<(), SupervisorError> {
+        self.stop_slot_inner(agent_id, slot, now, /*cancel_restart*/ false)
+    }
+
+    fn stop_slot_inner(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+        cancel_restart: bool,
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
@@ -88,25 +119,38 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
-        slot.restart_pending = false;
+        if cancel_restart {
+            self.cancel_pending_restart(agent_id, slot)?;
+        }
         if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
             return Ok(());
         }
         slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Stopping {
+        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Stop {
+                spawn_generation,
                 deadline: deadline(now, self.config.stop_grace)?,
-            };
-            runtime
-                .process
-                .request_stop()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::StopRequested);
-        Ok(())
+            },
+        )?;
+        pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
+    }
+
+    fn cancel_pending_restart(
+        &self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+    ) -> Result<(), SupervisorError> {
+        slot.restart_pending = false;
+        slot.restart_not_before = None;
+        let record = self.record(agent_id)?;
+        // This clears only pending work. It does not erase attempts or claim
+        // that the retained process has exited or its launch ACK completed.
+        crate::restart_budget::cancel_restart(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))
     }
 
     pub(crate) fn kill_slot(
@@ -122,21 +166,49 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
-        slot.restart_pending = false;
+        let cancellation = self.cancel_pending_restart(agent_id, slot);
         slot.deferred_agent_action = None;
-        self.kill_matrix_now(agent_id, slot)?;
-        self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Killing;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
+        // Collect every outcome: a failed durable cancellation or companion
+        // signal must not abandon the already-owned main process.
+        let companion = self.kill_matrix_now(agent_id, slot);
+        let preparation = self.prepare_termination(agent_id, slot);
+        let main = if cancellation.is_err()
+            || companion.is_err()
+            || preparation.is_err()
+            || slot.runtime.as_ref().is_some_and(|runtime| runtime.fenced)
+        {
+            slot.pending_control = None;
+            if let Some(runtime) = slot.runtime.as_mut() {
+                runtime.healthy = false;
+                runtime.fenced = true;
+            }
+            kill_retained_main(agent_id, slot, self.config.stop_grace)
+        } else {
+            let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+            pending::stage(
+                agent_id,
+                slot,
+                pending::PendingControl::Kill { spawn_generation },
+            )
+            .and_then(|()| {
+                pending::apply_to_slot(agent_id, slot, Instant::now(), self.config.stop_grace)
+            })
         };
-        slot.event(generation, SupervisorEventKind::KillRequested);
-        Ok(())
+        for fault in [
+            cancellation.as_ref().err(),
+            companion.as_ref().err(),
+            preparation.as_ref().err(),
+            main.as_ref().err(),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            slot.event(
+                0,
+                SupervisorEventKind::DriverFault(bounded_message(fault.to_string())),
+            );
+        }
+        cancellation.and(companion).and(preparation).and(main)
     }
 
     pub(crate) fn restart_slot(
@@ -187,13 +259,21 @@ impl<D: ProcessDriver> Supervisor<D> {
         ) {
             self.drain_slot(agent_id, slot, now)
         } else {
-            self.stop_slot(agent_id, slot, now)
+            self.stop_runtime_slot(agent_id, slot, now)
         };
-        result?;
-        slot.restart_pending = true;
-        let generation = active_runtime(agent_id, slot)?.generation;
-        slot.event(generation, SupervisorEventKind::RestartQueued);
-        Ok(())
+        // A failed driver call retains its exact pending signal and durable
+        // restart. Preflight failures do not create an in-memory restart.
+        let retryable_driver_failure = matches!(&result, Err(SupervisorError::Driver { .. }))
+            && slot.runtime.as_ref().is_some_and(|runtime| {
+                slot.pending_control
+                    .is_some_and(|pending| pending.applies_to(runtime))
+            });
+        if result.is_ok() || retryable_driver_failure {
+            slot.restart_pending = true;
+            let generation = active_runtime(agent_id, slot)?.generation;
+            slot.event(generation, SupervisorEventKind::RestartQueued);
+        }
+        result
     }
 
     fn prepare_termination(
@@ -265,4 +345,22 @@ fn active_runtime<'a, P>(
     slot.runtime
         .as_mut()
         .ok_or_else(|| SupervisorError::Invalid(format!("agent {agent_id} is not active")))
+}
+
+fn kill_retained_main<P: ManagedProcess>(
+    agent_id: &AgentId,
+    slot: &mut AgentSlot<P>,
+    stop_grace: Duration,
+) -> Result<(), SupervisorError> {
+    let runtime = active_runtime(agent_id, slot)?;
+    runtime.healthy = false;
+    if matches!(runtime.phase, RuntimePhase::Killing) {
+        slot.pending_control = None;
+        return Ok(());
+    }
+    let spawn_generation = runtime.spawn_generation;
+    // Retain an exact-owner Kill before attempting it. A failed signal leaves
+    // the acknowledged phase unchanged and remains retryable while fenced.
+    pending::stage(agent_id, slot, pending::PendingControl::Kill { spawn_generation })?;
+    pending::apply_to_slot(agent_id, slot, Instant::now(), stop_grace)
 }

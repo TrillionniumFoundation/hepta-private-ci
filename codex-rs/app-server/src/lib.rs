@@ -29,15 +29,15 @@ use crate::connection_cleanup::ConnectionCleanupTasks;
 use crate::extensions::HeptaExtensionBindings;
 use crate::message_processor::MessageProcessor;
 use crate::message_processor::MessageProcessorArgs;
+use crate::outbound_router::OutboundControlEvent;
+use crate::outbound_router::run_outbound_router;
 use crate::outgoing_message::ConnectionId;
 use crate::outgoing_message::OutgoingEnvelope;
 use crate::outgoing_message::OutgoingMessageSender;
-use crate::outgoing_message::QueuedOutgoingMessage;
 use crate::runtime_lifecycle::OwnedTransportTasks;
 use crate::transport::CHANNEL_CAPACITY;
 use crate::transport::ConnectionOrigin;
 use crate::transport::ConnectionState;
-use crate::transport::OutboundConnectionState;
 use crate::transport::RemoteControlPolicy;
 use crate::transport::RemoteControlStartConfig;
 use crate::transport::TransportEvent;
@@ -45,9 +45,8 @@ use crate::transport::acquire_app_server_startup_lock;
 use crate::transport::app_server_startup_lock_path;
 use crate::transport::auth::policy_from_settings;
 use crate::transport::prepare_control_socket_path;
-use crate::transport::route_outgoing_envelope;
 use crate::transport::start_control_socket_acceptor;
-use crate::transport::start_inherited_control_socket_acceptor;
+use crate::transport::start_inherited_control_socket_acceptor_with_connection_shutdown;
 use crate::transport::start_remote_control;
 use crate::transport::start_stdio_connection;
 use crate::transport::start_websocket_acceptor;
@@ -128,6 +127,7 @@ mod message_processor;
 mod models;
 mod models_refresh_worker;
 mod otel_reloader;
+mod outbound_router;
 mod outgoing_message;
 mod request_processors;
 mod request_serialization;
@@ -181,31 +181,6 @@ enum LogFormat {
 }
 
 type StderrLogLayer = Box<dyn Layer<Registry> + Send + Sync + 'static>;
-
-/// Control-plane messages from the processor/transport side to the outbound router task.
-///
-/// `run_main_with_transport_options` uses two loops/tasks:
-/// - processor loop: handles incoming JSON-RPC and request dispatch
-/// - outbound loop: performs potentially slow writes to per-connection writers
-///
-/// `OutboundControlEvent` keeps those loops coordinated without sharing mutable
-/// connection state directly. In particular, the outbound loop needs to know
-/// when a connection opens/closes so it can route messages correctly.
-enum OutboundControlEvent {
-    /// Register a new writer for an opened connection.
-    Opened {
-        connection_id: ConnectionId,
-        writer: mpsc::Sender<QueuedOutgoingMessage>,
-        disconnect_sender: Option<CancellationToken>,
-        initialized: Arc<AtomicBool>,
-        experimental_api_enabled: Arc<AtomicBool>,
-        opted_out_notification_methods: Arc<RwLock<HashSet<String>>>,
-    },
-    /// Remove state for a closed/disconnected connection.
-    Closed { connection_id: ConnectionId },
-    /// Disconnect all connection-oriented clients during graceful restart.
-    DisconnectAll,
-}
 
 #[derive(Default)]
 struct ShutdownState {
@@ -669,8 +644,8 @@ async fn run_main_with_transport_options_inner(
     )?;
     let (transport_event_tx, mut transport_event_rx) =
         mpsc::channel::<TransportEvent>(CHANNEL_CAPACITY);
-    let (outgoing_tx, mut outgoing_rx) = mpsc::channel::<OutgoingEnvelope>(CHANNEL_CAPACITY);
-    let (outbound_control_tx, mut outbound_control_rx) =
+    let (outgoing_tx, outgoing_rx) = mpsc::channel::<OutgoingEnvelope>(CHANNEL_CAPACITY);
+    let (outbound_control_tx, outbound_control_rx) =
         mpsc::channel::<OutboundControlEvent>(CHANNEL_CAPACITY);
 
     // Parse CLI overrides once and derive the base Config eagerly so later
@@ -947,6 +922,11 @@ async fn run_main_with_transport_options_inner(
     // Cancellation and early startup errors cancel every opened transport.
     // The inherited listener keeps its existing pathname cleanup ownership.
     let _transport_shutdown_guard = transport_shutdown_token.clone().drop_guard();
+    // Graceful drain stops admission first. Retain established inherited
+    // connections until final replies drain, while early returns still close them.
+    let inherited_connection_shutdown_token = CancellationToken::new();
+    let _inherited_connection_shutdown_guard =
+        inherited_connection_shutdown_token.clone().drop_guard();
     let mut transport_accept_handles = OwnedTransportTasks::default();
 
     let single_client_mode = matches!(&transport, AppServerTransport::Stdio);
@@ -973,10 +953,11 @@ async fn run_main_with_transport_options_inner(
         }
         AppServerTransport::UnixSocket { socket_path } => {
             let accept_handle = match inherited_socket.take() {
-                Some(socket) => start_inherited_control_socket_acceptor(
+                Some(socket) => start_inherited_control_socket_acceptor_with_connection_shutdown(
                     socket,
                     transport_event_tx.clone(),
                     transport_shutdown_token.clone(),
+                    inherited_connection_shutdown_token.clone(),
                 ),
                 None => {
                     startup_phase("listener-bind-begin");
@@ -1088,60 +1069,10 @@ async fn run_main_with_transport_options_inner(
         transport_shutdown_token.clone(),
     ));
 
-    let outbound_handle = AbortOnDropHandle::new(tokio::spawn(async move {
-        let mut outbound_connections = HashMap::<ConnectionId, OutboundConnectionState>::new();
-        loop {
-            tokio::select! {
-                    biased;
-                    event = outbound_control_rx.recv() => {
-                        let Some(event) = event else {
-                            break;
-                        };
-                        match event {
-                            OutboundControlEvent::Opened {
-                                connection_id,
-                                writer,
-                                disconnect_sender,
-                                initialized,
-                                experimental_api_enabled,
-                                opted_out_notification_methods,
-                            } => {
-                                outbound_connections.insert(
-                                    connection_id,
-                                    OutboundConnectionState::new(
-                                        writer,
-                                        initialized,
-                                        experimental_api_enabled,
-                                        opted_out_notification_methods,
-                                        disconnect_sender,
-                                    ),
-                                );
-                            }
-                            OutboundControlEvent::Closed { connection_id } => {
-                                outbound_connections.remove(&connection_id);
-                            }
-                            OutboundControlEvent::DisconnectAll => {
-                                info!(
-                                    "disconnecting {} outbound websocket connection(s) for graceful restart",
-                                    outbound_connections.len()
-                                );
-                                for connection_state in outbound_connections.values() {
-                                    connection_state.request_disconnect();
-                                }
-                                outbound_connections.clear();
-                            }
-                        }
-                    }
-                    envelope = outgoing_rx.recv() => {
-                    let Some(envelope) = envelope else {
-                        break;
-                    };
-                    route_outgoing_envelope(&mut outbound_connections, envelope).await;
-                }
-            }
-        }
-        info!("outbound router task exited (channel closed)");
-    }));
+    let outbound_handle = AbortOnDropHandle::new(tokio::spawn(run_outbound_router(
+        outbound_control_rx,
+        outgoing_rx,
+    )));
 
     let app_server_completion = runtime_options.graceful_drain.clone();
     let processor_handle = AbortOnDropHandle::new(tokio::spawn({
@@ -1211,9 +1142,11 @@ async fn run_main_with_transport_options_inner(
                     ShutdownAction::Finish
                 ) {
                     transport_shutdown_token.cancel();
-                    let _ = outbound_control_tx
-                        .send(OutboundControlEvent::DisconnectAll)
-                        .await;
+                    if shutdown_state.forced() {
+                        let _ = outbound_control_tx
+                            .send(OutboundControlEvent::DisconnectAll)
+                            .await;
+                    }
                     if let Some(handle) = graceful_drain.as_ref() {
                         handle.mark_drained();
                     }
@@ -1259,7 +1192,7 @@ async fn run_main_with_transport_options_inner(
                         let running_turn_count = *running_turn_count_rx.borrow();
                         shutdown_state.on_signal(signal, connections.len(), running_turn_count);
                     }
-                    changed = running_turn_count_rx.changed(), if graceful_signal_restart_enabled && shutdown_state.requested() => {
+                    changed = running_turn_count_rx.changed(), if shutdown_state.requested() => {
                         if changed.is_err() {
                             warn!("running-turn watcher closed during graceful restart drain");
                         }
@@ -1495,9 +1428,10 @@ async fn run_main_with_transport_options_inner(
     drop(transport_event_tx);
 
     let clean_processor = processor_handle.await.is_ok_and(std::convert::identity);
-    let clean_outbound = outbound_handle.await.is_ok();
+    let clean_outbound = outbound_handle.await.is_ok_and(std::convert::identity);
 
     transport_shutdown_token.cancel();
+    inherited_connection_shutdown_token.cancel();
     let clean_telemetry = otel_reloader_handle.await.is_ok();
     let mut clean_transports = true;
     while let Some(handle) = transport_accept_handles.0.pop() {

@@ -2,6 +2,7 @@ use crate::message_processor::ConnectionSessionState;
 use crate::outgoing_message::OutgoingEnvelope;
 use codex_app_server_protocol::ExperimentalApi;
 use codex_app_server_protocol::ServerRequest;
+use codex_app_server_transport::WriteCompletionSender;
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::sync::Arc;
@@ -9,6 +10,7 @@ use std::sync::RwLock;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 use tokio::sync::mpsc;
+use tokio::sync::oneshot;
 use tokio_util::sync::CancellationToken;
 use tracing::warn;
 
@@ -32,7 +34,7 @@ pub(crate) use codex_app_server_transport::app_server_startup_lock_path;
 pub use codex_app_server_transport::auth;
 pub(crate) use codex_app_server_transport::prepare_control_socket_path;
 pub(crate) use codex_app_server_transport::start_control_socket_acceptor;
-pub(crate) use codex_app_server_transport::start_inherited_control_socket_acceptor;
+pub(crate) use codex_app_server_transport::start_inherited_control_socket_acceptor_with_connection_shutdown;
 pub(crate) use codex_app_server_transport::start_remote_control;
 pub(crate) use codex_app_server_transport::start_stdio_connection;
 pub(crate) use codex_app_server_transport::start_websocket_acceptor;
@@ -69,6 +71,7 @@ pub(crate) struct OutboundConnectionState {
     pub(crate) opted_out_notification_methods: Arc<RwLock<HashSet<String>>>,
     pub(crate) writer: mpsc::Sender<QueuedOutgoingMessage>,
     disconnect_sender: Option<CancellationToken>,
+    last_write: Option<oneshot::Receiver<()>>,
 }
 
 impl OutboundConnectionState {
@@ -85,6 +88,14 @@ impl OutboundConnectionState {
             opted_out_notification_methods,
             writer,
             disconnect_sender,
+            last_write: None,
+        }
+    }
+
+    pub(crate) async fn wait_for_last_write(&mut self) -> bool {
+        match self.last_write.take() {
+            Some(completed) => completed.await.is_ok(),
+            None => true,
         }
     }
 
@@ -141,7 +152,7 @@ async fn send_message_to_connection(
     message: OutgoingMessage,
     write_complete_tx: Option<tokio::sync::oneshot::Sender<()>>,
 ) -> bool {
-    let Some(connection_state) = connections.get(&connection_id) else {
+    let Some(connection_state) = connections.get_mut(&connection_id) else {
         warn!("dropping message for disconnected connection: {connection_id:?}");
         return false;
     };
@@ -151,11 +162,14 @@ async fn send_message_to_connection(
     }
 
     let writer = connection_state.writer.clone();
+    let can_disconnect = connection_state.can_disconnect();
+    let (completion, observed) = WriteCompletionSender::with_observer(write_complete_tx);
+    connection_state.last_write = Some(observed);
     let queued_message = QueuedOutgoingMessage {
         message,
-        write_complete_tx,
+        write_complete_tx: Some(completion),
     };
-    if connection_state.can_disconnect() {
+    if can_disconnect {
         match writer.try_send(queued_message) {
             Ok(()) => false,
             Err(mpsc::error::TrySendError::Full(_)) => {

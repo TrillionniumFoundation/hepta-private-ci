@@ -10,6 +10,7 @@ use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control::pending;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
@@ -273,6 +274,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             // The retained owner already proved this exact terminal outcome.
             // Retry only durable cleanup, never a signal or another driver poll.
             self.finalize_exit(agent_id, slot, runtime, exit)?;
+            slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
@@ -295,10 +297,28 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
-        let observation = runtime
-            .process
-            .poll(self.config.driver_poll_batch)
-            .map_err(|error| driver_error(agent_id, error))?;
+        let retrying_control = slot
+            .pending_control
+            .is_some_and(|pending| pending.applies_to(runtime));
+        // Keep the current exact-exit ordering: a successful terminal poll
+        // reaches durable cleanup without sending another control signal.
+        let observation = match runtime.process.poll(self.config.driver_poll_batch) {
+            Ok(observation) => observation,
+            Err(error) => {
+                // A failed probe is not evidence of exit and cannot suppress
+                // an already-owned pending signal, including emergency Kill.
+                if let Ok(Some(event)) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                ) {
+                    slot.events.push(event);
+                }
+                return Err(driver_error(agent_id, error));
+            }
+        };
         self.push_logs(slot, observation.logs);
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
             runtime.healthy = false;
@@ -313,6 +333,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 && matches!(runtime.phase, RuntimePhase::Running)
                 && slot.release_change.is_none()
                 && !slot.restart_pending
+                && !retrying_control
             {
                 self.queue_automatic_restart_before_exit(agent_id, slot, now)
             } else {
@@ -330,22 +351,42 @@ impl<D: ProcessDriver> Supervisor<D> {
             slot.observed_exit = Some(exit);
             slot.observed_exit_restart_fault = restart_fault;
             self.finalize_exit(agent_id, slot, runtime, exit)?;
+            slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
         if runtime.fenced {
-            // A failed signal is still an owned stopping process. Retry only
-            // after polling proves it has not exited; observed exits above
-            // never receive another signal.
+            // Keep an already-owned emergency Kill across failures. Weaker
+            // requests cannot apply to a fenced owner. Exact exits above still
+            // finish cleanup before another signal is attempted.
             if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
-                runtime
-                    .process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                runtime.phase = RuntimePhase::Killing;
-                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+                slot.pending_control = Some(pending::PendingControl::Kill {
+                    spawn_generation: runtime.spawn_generation,
+                });
             }
+            if let Some(event) = pending::apply(
+                agent_id,
+                runtime,
+                &mut slot.pending_control,
+                now,
+                self.config.stop_grace,
+            )? {
+                slot.events.push(event);
+            }
+            return Ok(RuntimeTickOutcome::Keep);
+        }
+        if let Some(event) = pending::apply(
+            agent_id,
+            runtime,
+            &mut slot.pending_control,
+            now,
+            self.config.stop_grace,
+        )? {
+            slot.events.push(event);
+        }
+        if retrying_control {
+            // Retry/acknowledge termination before interpreting fresh health.
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
@@ -378,34 +419,45 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
             RuntimePhase::AwaitingHealth { deadline: limit } if now >= limit => {
+                let stop_deadline = deadline(now, self.config.stop_grace)?;
                 let next = self.registry.compare_and_transition(
                     agent_id,
                     runtime.generation,
                     AgentLifecycle::Failed,
                 )?;
                 runtime.generation = next.generation;
-                runtime.phase = RuntimePhase::Stopping {
-                    deadline: deadline(now, self.config.stop_grace)?,
-                };
-                runtime
-                    .process
-                    .request_stop()
-                    .map_err(|error| driver_error(agent_id, error))?;
                 slot.event(
                     next.generation,
                     SupervisorEventKind::Lifecycle(AgentLifecycle::Failed),
                 );
-                slot.event(next.generation, SupervisorEventKind::StopRequested);
+                slot.pending_control = Some(pending::PendingControl::Stop {
+                    spawn_generation: runtime.spawn_generation,
+                    deadline: stop_deadline,
+                });
+                if let Some(event) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                )? {
+                    slot.events.push(event);
+                }
             }
             RuntimePhase::Draining { deadline: limit } if drained || now >= limit => {
-                runtime.phase = RuntimePhase::Stopping {
+                slot.pending_control = Some(pending::PendingControl::Stop {
+                    spawn_generation: runtime.spawn_generation,
                     deadline: deadline(now, self.config.stop_grace)?,
-                };
-                runtime
-                    .process
-                    .request_stop()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                slot.event(runtime.generation, SupervisorEventKind::StopRequested);
+                });
+                if let Some(event) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                )? {
+                    slot.events.push(event);
+                }
             }
             RuntimePhase::Stopping { deadline: limit } if now >= limit => {
                 runtime

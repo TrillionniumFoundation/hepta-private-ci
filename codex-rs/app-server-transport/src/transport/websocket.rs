@@ -179,11 +179,29 @@ pub(crate) async fn run_websocket_connection<M, SinkError, StreamError>(
     SinkError: Send + 'static,
     StreamError: std::fmt::Display + Send + 'static,
 {
+    run_websocket_connection_with_shutdown(
+        websocket_writer,
+        websocket_reader,
+        transport_event_tx,
+        CancellationToken::new(),
+    )
+    .await;
+}
+
+pub(crate) async fn run_websocket_connection_with_shutdown<M, SinkError, StreamError>(
+    websocket_writer: impl futures::sink::Sink<M, Error = SinkError> + Send + 'static,
+    websocket_reader: impl futures::stream::Stream<Item = Result<M, StreamError>> + Send + 'static,
+    transport_event_tx: mpsc::Sender<TransportEvent>,
+    disconnect_token: CancellationToken,
+) where
+    M: AppServerWebSocketMessage + Send + 'static,
+    SinkError: Send + 'static,
+    StreamError: std::fmt::Display + Send + 'static,
+{
     let connection_id = next_connection_id();
     let (writer_tx, writer_rx) =
         mpsc::channel::<QueuedOutgoingMessage>(WEBSOCKET_OUTBOUND_CHANNEL_CAPACITY);
     let writer_tx_for_reader = writer_tx.clone();
-    let disconnect_token = CancellationToken::new();
     let _disconnect_on_drop = disconnect_token.clone().drop_guard();
     if transport_event_tx
         .send(TransportEvent::ConnectionOpened {

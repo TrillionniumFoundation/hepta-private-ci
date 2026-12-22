@@ -5,6 +5,7 @@ use std::path::Path;
 
 use super::TransportEvent;
 use crate::transport::websocket::run_websocket_connection;
+use crate::transport::websocket::run_websocket_connection_with_shutdown;
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -55,11 +56,29 @@ pub fn start_inherited_control_socket_acceptor(
     transport_event_tx: mpsc::Sender<TransportEvent>,
     shutdown_token: CancellationToken,
 ) -> JoinHandle<()> {
+    start_inherited_control_socket_acceptor_with_connection_shutdown(
+        socket,
+        transport_event_tx,
+        shutdown_token.clone(),
+        shutdown_token,
+    )
+}
+
+/// Stop accepting and upgrading new connections independently from established
+/// connections. The embedding must cancel both tokens on startup failure or
+/// cancellation, and cancel the connection token after graceful drain completes.
+pub fn start_inherited_control_socket_acceptor_with_connection_shutdown(
+    socket: InheritedControlSocket,
+    transport_event_tx: mpsc::Sender<TransportEvent>,
+    shutdown_token: CancellationToken,
+    connection_shutdown_token: CancellationToken,
+) -> JoinHandle<()> {
     info!(socket_path = %socket.socket_path.display(), "app-server inherited control socket listening");
     tokio::spawn(run_control_socket_acceptor(
         socket.listener,
         transport_event_tx,
         shutdown_token,
+        Some(connection_shutdown_token),
         /*socket_guard*/ None,
     ))
 }
@@ -82,6 +101,7 @@ pub async fn start_control_socket_acceptor(
         listener,
         transport_event_tx,
         shutdown_token,
+        /*connection_shutdown_token*/ None,
         Some(socket_guard),
     )))
 }
@@ -90,6 +110,7 @@ async fn run_control_socket_acceptor(
     mut listener: UnixListener,
     transport_event_tx: mpsc::Sender<TransportEvent>,
     shutdown_token: CancellationToken,
+    connection_shutdown_token: Option<CancellationToken>,
     socket_guard: Option<ControlSocketFileGuard>,
 ) {
     let inherited = socket_guard.is_none();
@@ -131,27 +152,42 @@ async fn run_control_socket_acceptor(
         }
 
         let transport_event_tx = transport_event_tx.clone();
-        let connection_shutdown = inherited.then(|| shutdown_token.clone());
+        let acceptor_shutdown = shutdown_token.clone();
+        let connection_shutdown = connection_shutdown_token
+            .as_ref()
+            .map(CancellationToken::child_token);
         tokio::spawn(async move {
-            let serve = async {
-                let websocket_stream = match accept_async(stream).await {
-                    Ok(websocket_stream) => websocket_stream,
-                    Err(err) => {
-                        warn!("failed to upgrade control socket websocket connection: {err}");
-                        return;
-                    }
-                };
-                let (websocket_writer, websocket_reader) = websocket_stream.split();
-                run_websocket_connection(websocket_writer, websocket_reader, transport_event_tx)
-                    .await;
+            let upgrade = tokio::select! {
+                biased;
+                _ = acceptor_shutdown.cancelled(), if inherited => return,
+                result = accept_async(stream) => result,
             };
+            let websocket_stream = match upgrade {
+                Ok(websocket_stream) => websocket_stream,
+                Err(err) => {
+                    warn!("failed to upgrade control socket websocket connection: {err}");
+                    return;
+                }
+            };
+            let (websocket_writer, websocket_reader) = websocket_stream.split();
             match connection_shutdown {
-                Some(shutdown) => tokio::select! {
-                    biased;
-                    _ = shutdown.cancelled() => {}
-                    _ = serve => {}
-                },
-                None => serve.await,
+                Some(disconnect_token) => {
+                    run_websocket_connection_with_shutdown(
+                        websocket_writer,
+                        websocket_reader,
+                        transport_event_tx,
+                        disconnect_token,
+                    )
+                    .await;
+                }
+                None => {
+                    run_websocket_connection(
+                        websocket_writer,
+                        websocket_reader,
+                        transport_event_tx,
+                    )
+                    .await;
+                }
             }
         });
     }

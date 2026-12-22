@@ -131,6 +131,21 @@ fn claim_restart_at(
     })
 }
 
+/// Cancel the pending main restart in the existing shared restart record.
+/// This preserves attempts, window origin, eligibility and the companion
+/// domain. It is not proof of process exit or a terminal lifecycle receipt.
+/// The caller must hold the existing lifecycle owner serialization boundary.
+pub(crate) fn cancel_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
+    let Some(mut state) = read_restart_budget(run_root)? else {
+        return Ok(());
+    };
+    if !state.pending {
+        return Ok(());
+    }
+    state.pending = false;
+    write_restart_budget(run_root, &state)
+}
+
 pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
     let Some(mut state) = read_restart_budget(run_root)? else {
         return Ok(());
