@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.native226.bp92.execution-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "source_manifest": "SOURCE_MANIFEST.json",
+  "scientific_authorization": "candidate preparation only; execution to be reviewed by root",
+  "compiler": {
+    "version": "1.95.0",
+    "edition": "2021",
+    "optimization": 3,
+    "command": [
+      "rustc",
+      "+1.95.0",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "source/bp226.rs",
+      "-o",
+      "NEW_BUILD_DIR/bp226"
+    ],
+    "binary_sha256": null,
+    "actual_version": null
+  },
+  "qualification": {
+    "mode": "qualify",
+    "sample": 17,
+    "h": [
+      1e-05,
+      1e-06
+    ],
+    "abs_tolerance": 2e-06,
+    "rel_tolerance": 0.002,
+    "fd_models": 2,
+    "coordinates": 92,
+    "expected_226_forwards": 763,
+    "expected_original166_forwards": 1,
+    "expected_vjps": 3,
+    "expected_reverse_steps": 240,
+    "training_after_failure": false
+  },
+  "training": {
+    "mode": "train-exposed",
+    "requires_current_source_qualified": true,
+    "actual_qualification_receipt": null,
+    "updates": 24,
+    "rate": 0.01,
+    "rows": 32,
+    "expected_forwards": 800,
+    "expected_vjps": 768,
+    "expected_reverse_steps": 61440,
+    "endpoint_selection": 24,
+    "no_new_direct_fit": true,
+    "no_new_confirmation": true
+  },
+  "resources": {
+    "runtime_allocated": false,
+    "host": null,
+    "cpu_cores": 1,
+    "memory_max_bytes": 536870912,
+    "qualification": {
+      "cpu_seconds": 60,
+      "wall_seconds": 90
+    },
+    "training": {
+      "cpu_seconds": 120,
+      "wall_seconds": 180
+    },
+    "max_total_output_bytes": 33554432,
+    "max_file_bytes": 4194304,
+    "retired_target_reuse": false,
+    "requires_actual_legal_profile": true
+  },
+  "counts_scope": "expected successful-path source counts; no execution evidence yet",
+  "branch_scope": [
+    "clip",
+    "sigmoid/target",
+    "B3 new-boundary floor",
+    "three specified phase source conditions"
+  ],
+  "velocity": "linear centered law, sign counts are diagnostics not piece gate",
+  "not_covered": "libm internal branches; global differentiability; exact interval proof; fresh generalization"
+}

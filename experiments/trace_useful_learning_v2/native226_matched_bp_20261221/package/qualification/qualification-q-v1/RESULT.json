@@ -1,0 +1,127 @@
+{
+  "schema": "native226.bp92.managed-q-result.v1",
+  "status": "PASS",
+  "native_exit": 0,
+  "stop_reason": null,
+  "post_identity_error": null,
+  "native_result_error": null,
+  "native_result": {
+    "schema": "hepta.native226.bp92.result.v1",
+    "mode": "qualify",
+    "status": "PASS",
+    "error": null,
+    "wall_seconds_before_result_write": 0.377778833,
+    "forward_attempts": 763,
+    "forward_completed": 763,
+    "original166_forwards": 1,
+    "vjp_attempts": 3,
+    "vjp_completed": 3,
+    "reverse_steps": 240,
+    "models_constructed": 765,
+    "initial_attempts": 763,
+    "initial_completed": 763,
+    "step_attempts": 61040,
+    "steps_completed": 61040,
+    "feature_rows": 244160,
+    "feature_products": 3662400,
+    "extension_terms": 1827520,
+    "checks": 484,
+    "failed_checks": 0,
+    "fresh_confirmation": false,
+    "new_direct_targets": 0,
+    "cpu_and_rss": "external managed-run receipt, not inferred from wall"
+  },
+  "wall_seconds_child": 0.38486751494929194,
+  "cpu_user_seconds_child": 0.365769,
+  "cpu_system_seconds_child": 0.005996,
+  "children_peak_rss_kib": 22952,
+  "children_peak_rss_kib_before_native": 22952,
+  "stream_seen_bytes": {
+    "stdout": 0,
+    "stderr": 0
+  },
+  "stream_stored_bytes": {
+    "stdout": 0,
+    "stderr": 0
+  },
+  "source_identity_after": {
+    "source_files": 12,
+    "source_manifest_sha256": "8681bb5a464107b9f7157d24964dd8690a9cc75bab1aa8470b37213a2cd7c652",
+    "compile_result_sha256": "f67ee269398ca3303653fd4519e3457324c0989c6369825104c76506fdb4e502",
+    "runtime_pin_sha256": "09c10cfe07a577cf3618c0be2fcf91dc162c3e39d00998952371c4eacf8333ce",
+    "binary": {
+      "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/build-v3-codegen1/bp226",
+      "bytes": 4533264,
+      "sha256": "2f3624aa4845712bc73cbdd05efbcfda48c83030a7ef2cea588d766dfac81242",
+      "device": 66306,
+      "inode": 36734972
+    },
+    "native_elf_dependency_files": [
+      {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/build-v3-codegen1/bp226",
+        "bytes": 4533264,
+        "sha256": "2f3624aa4845712bc73cbdd05efbcfda48c83030a7ef2cea588d766dfac81242"
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "bytes": 254864,
+        "sha256": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df"
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "bytes": 2190608,
+        "sha256": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "bytes": 187120,
+        "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "bytes": 1198376,
+        "sha256": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+      }
+    ]
+  },
+  "output_files_before_managed_result": [
+    {
+      "path": "START.json",
+      "bytes": 2896,
+      "sha256": "935415541d107e0a503ff92735553106cbddd373e0b24491d052f58f3f468b07"
+    },
+    {
+      "path": "native.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "science/EVENTS.jsonl",
+      "bytes": 311657,
+      "sha256": "0db379c267ba196c6638a0b5cf47f7487cf2c2518e12e64dcff31396922dad99"
+    },
+    {
+      "path": "science/GRADIENT_MODE0.json",
+      "bytes": 2030,
+      "sha256": "8282e61e8a35b5e2eddb8cb588e82bec68ed8a0e0e296616107c7279582dd44c"
+    },
+    {
+      "path": "science/GRADIENT_MODE1.json",
+      "bytes": 2029,
+      "sha256": "dc7faeeda87cd446a5113feb21baf136e2d9f6422386c7949ff4cd032a24ca97"
+    },
+    {
+      "path": "science/RESULT.json",
+      "bytes": 607,
+      "sha256": "ed36f903f5cbfb815f84e812712c25e1f61e2e5b0d902766111f7acecc1179e6"
+    }
+  ],
+  "output_bytes_before_managed_result": 319219,
+  "training_calls": 0,
+  "automatic_retry": false
+}

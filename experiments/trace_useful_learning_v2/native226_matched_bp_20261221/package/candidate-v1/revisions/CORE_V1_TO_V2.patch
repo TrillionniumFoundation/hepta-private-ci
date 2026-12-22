@@ -1,0 +1,31 @@
+--- core-v1/p15_reverse.rs
++++ core-v2/p15_reverse.rs
+@@ -2,7 +2,7 @@
+ //! No supplied trace, target, or old166 gradient may construct this object.
+ #![forbid(unsafe_code)]
+ use super::{Coefficients, ControlStep, Error, Network226, Result, Work, GAIN_MIN};
+-use crate::hcsn_qvi::{State, ACTIVE, AGE, CELLS, LOW, RELAXATION, SPAN};
++use crate::hcsn_qvi::{State, ACTIVE, AGE, CELLS, MAX_SEQUENCE_STEPS, RELAXATION, SPAN};
+ use crate::network::{Forward, Network, sigmoid_slope};
+ use crate::reverse_law::{law_pullback, StateCotangent};
+ use crate::reverse_phase::phase_pullback;
+@@ -27,6 +27,9 @@
+     pub fn new(
+         network: &'a Network226, inputs: &'a [[f64; 5]], work: &mut Work,
+     ) -> Result<Self> {
++        if inputs.is_empty() || inputs.len() > MAX_SEQUENCE_STEPS {
++            return Err(Error::Invalid("invalid226 sequence before trace allocation"));
++        }
+         let mut initial = None;
+         let mut steps = Vec::with_capacity(inputs.len());
+         let primal = network.forward_observed(inputs, work, |tick, state, controlled| {
+@@ -150,7 +153,8 @@
+         Ok(result)
+     }
+ 
+-    /// For qualification only: endpoint/branch changes are visible, not tuned out.
++    /// P15 CLIP flags only; NOT a signature of all law/phase/software branches.
++    /// The qualification driver records additional actual numerical piece facts.
+     pub fn branch_signature(&self) -> Vec<i8> {
+         self.steps.iter().flat_map(|s| s.clip_flags.iter().flatten().copied()).collect()
+     }

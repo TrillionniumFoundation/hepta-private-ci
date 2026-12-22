@@ -1,0 +1,114 @@
+{
+  "schema": "hepta-online-qualification-output-shapes-v1",
+  "scope": "planned bounds; not executed",
+  "frozen_cells": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "rows_per_cell": 2560,
+  "feature_width": 23,
+  "targets_per_row": 1,
+  "hold_rows": [
+    0,
+    80,
+    160,
+    240,
+    320,
+    400,
+    480,
+    560
+  ],
+  "retained_span_witness_row": 640,
+  "full_state_fields": {
+    "data_K": [
+      23,
+      23
+    ],
+    "data_q": [
+      23
+    ],
+    "data_c": [],
+    "total_K": [
+      23,
+      23
+    ],
+    "total_q": [
+      23
+    ],
+    "total_c": [],
+    "P": [
+      21,
+      21
+    ],
+    "v": [
+      21
+    ],
+    "R": [
+      21,
+      2
+    ],
+    "S": [
+      2,
+      2
+    ],
+    "t": [
+      2
+    ],
+    "C": []
+  },
+  "scalars_per_state_comparison": 1617,
+  "state_comparisons": 31,
+  "saved_baseline_reduced_files": 4,
+  "exact_rationals_per_baseline": 511,
+  "exact_binary_encoding": "magic HEPTA-SCHUR-Q1\\0; each value sign-u8,numlen-u32LE,denlen-u32LE,numAbs-big-endian,den-big-endian",
+  "fraction_max_bits": 16384,
+  "baseline_binary_upper_bytes_each": 2097669,
+  "saved_f64_vectors": 32,
+  "bytes_each": 184,
+  "face_json_files": 8,
+  "all_32_face_records": true,
+  "stages": 171,
+  "expected_kernel_counts": {
+    "data_row_moments": 12944,
+    "scaled_observations": 12944,
+    "full_reductions": 20,
+    "ldl_factorizations": 30,
+    "linear_rhs": 624,
+    "states_from_shards": 15,
+    "shards_from_rows": 11,
+    "positive_rank_updates": 47,
+    "rank_downdates": 39,
+    "zero_weight_numeric_noops": 2,
+    "weighted_woodbury_batches": 6,
+    "positive_batch_rows": 47,
+    "append_commits": 48,
+    "remove_commits": 40,
+    "batch_commits": 6,
+    "raw_moment_merge_commits": 5,
+    "moment_coordinate_rebases": 24,
+    "state_coordinate_rebase_commits": 8,
+    "exact_faces": 32,
+    "binary64_faces": 32,
+    "four_face_selections": 8
+  },
+  "limits": {
+    "cpu_seconds": 180,
+    "wall_seconds": 240,
+    "H_timeout_seconds": 265,
+    "CPUQuota_percent": 100,
+    "AS_bytes": 536870912,
+    "H_MemoryMax_bytes": 536870912,
+    "all_output_bytes": 16777216,
+    "single_output_bytes": 4194304,
+    "control_reserve_bytes": 524288
+  },
+  "zero": {
+    "native_forwards": 0,
+    "new_targets": 0,
+    "BP": 0,
+    "legacy_solver_calls": 0,
+    "automatic_retries": 0
+  }
+}

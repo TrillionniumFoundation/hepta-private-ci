@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.online-schur.source-candidate-budget.v1",
+  "status": "source_frozen_no_numerical_execution",
+  "dimensions": {
+    "physical": 23,
+    "free": 21,
+    "gain": 2,
+    "active_faces": 4
+  },
+  "bounds": {
+    "members": 4096,
+    "batch_members": 32,
+    "initial_shards": 64,
+    "input_fraction_bits": 4096,
+    "output_fraction_bits": 16384,
+    "absolute_coordinate_exponent": 4096,
+    "binary_fraction_operations_per_ledger": 8000000
+  },
+  "arithmetic_accounting": {
+    "initialization": "1 LDL of dimension 21; 24 RHS (21 inverse columns + v + 2 R); input moments separate",
+    "positive_single": "rank-one exact update; no 21D factorization; full loss checks/face selection are separate",
+    "batch": "one b-dimensional positive weighted H LDL; 24 RHS; b <= 32; zero-weight rows excluded from H but retained",
+    "merge": "raw data moments add; no prior repeated; 1 LDL of dimension 21 + 24 RHS",
+    "coordinate_rebase": "exact diagonal transforms for moments and reduced state; no LDL",
+    "audit": "explicit full row rebuild, one prior, 21D LDL + 24 RHS",
+    "face_selection": "four small faces; full 23D gradient/loss validation and exact objective for binary64 candidates"
+  },
+  "claimed_runtime_measurements": null,
+  "models_or_new_targets": 0,
+  "numerical_calls_at_freeze": 0,
+  "caution": "A future launcher must add actual CPU/wall/AS/disk limits and pins; the source ledger is not a host resource authorization."
+}

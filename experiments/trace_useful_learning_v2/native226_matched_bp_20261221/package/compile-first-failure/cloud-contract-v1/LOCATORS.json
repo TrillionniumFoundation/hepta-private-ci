@@ -1,0 +1,16 @@
+[
+  {
+    "name": "hepta-compute",
+    "resolved": "/home/qian-qi/.local/bin/hepta-compute",
+    "bytes": 466,
+    "sha256": "8ac8d4f614f2a762a7cf750d7a8163ace46e2fb0af065c5fb3199f9dc0331cb7",
+    "launcher_source": "#!/bin/sh\ncase \"$1\" in\n diagnose-inputs) exec \"/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python\" -I -B \"/home/qian-qi/.hepta-kaggle-adoption-releases/v10-private-inputs-diagnose-46c1-20261204-v3/bootstrap_fixed.py\" compute \"$@\" ;;\nesac\nexec /home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python -I -B /home/qian-qi/.hepta-kaggle-adoption-releases/v17-private-upload-observation-v1/bootstrap_fixed.py compute \"$@\"\n"
+  },
+  {
+    "name": "hepta-colab-account",
+    "resolved": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "bytes": 1027,
+    "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+    "launcher_source": "#!/bin/sh\n# Boot the stdlib-only dispatcher with the verified system interpreter.\n# The selected account launcher uses its separately verified private SDK venv.\nset -eu\nhepta_dispatch_python='/usr/bin/python3.14'\nhepta_dispatch_entry='/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1/release_dispatcher.py'\nhepta_dispatch_digest=$(/usr/bin/sha256sum -- \"$hepta_dispatch_python\") || exit 2\nif [ \"${hepta_dispatch_digest%% *}\" != '52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41' ]; then\n  printf '%s\\n' '{\"status\":\"blocked\",\"error_code\":\"DISPATCH_BOOTSTRAP_PYTHON_HASH_MISMATCH\"}' >&2\n  exit 2\nfi\nhepta_dispatch_digest=$(/usr/bin/sha256sum -- \"$hepta_dispatch_entry\") || exit 2\nif [ \"${hepta_dispatch_digest%% *}\" != '17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264' ]; then\n  printf '%s\\n' '{\"status\":\"blocked\",\"error_code\":\"DISPATCH_ENTRY_HASH_MISMATCH\"}' >&2\n  exit 2\nfi\nexec \"$hepta_dispatch_python\" -I -S -B -X pycache_prefix=/dev/null \"$hepta_dispatch_entry\" \"$@\"\n"
+  }
+]

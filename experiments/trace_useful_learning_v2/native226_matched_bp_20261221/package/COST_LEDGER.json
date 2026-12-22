@@ -1,0 +1,74 @@
+{
+  "schema": "native226.matched-bp.known-costs.v1",
+  "bp_observed_child_stages": [
+    {
+      "stage": "compile_first_failure",
+      "status": "COMPILE_FAIL",
+      "user_seconds": 0.6248859999999999,
+      "system_seconds": 0.037052999999999996,
+      "child_cpu_seconds": 0.6619389999999999,
+      "child_wall_seconds": 0.672425938071683,
+      "children_peak_rss_kib_including_metadata": 193176
+    },
+    {
+      "stage": "compile_codegen1",
+      "status": "COMPILE_PASS",
+      "user_seconds": 1.0587550000000001,
+      "system_seconds": 0.045297000000000004,
+      "child_cpu_seconds": 1.104052,
+      "child_wall_seconds": 1.1229729319456965,
+      "children_peak_rss_kib_including_metadata": 171608
+    },
+    {
+      "stage": "qualification_Q",
+      "status": "PASS",
+      "user_seconds": 0.365769,
+      "system_seconds": 0.005996,
+      "child_cpu_seconds": 0.371765,
+      "child_wall_seconds": 0.38486751494929194,
+      "children_peak_rss_kib": 22952,
+      "children_peak_rss_kib_before_native": 22952,
+      "isolated_native_peak_rss_available": false
+    },
+    {
+      "stage": "training_T",
+      "status": "COMPLETE",
+      "user_seconds": 0.646986,
+      "system_seconds": 0.010983,
+      "child_cpu_seconds": 0.6579689999999999,
+      "child_wall_seconds": 0.7129618918988854,
+      "children_peak_rss_kib": 22836,
+      "children_peak_rss_kib_before_native": 22836,
+      "isolated_native_peak_rss_available": false
+    }
+  ],
+  "bp_known_child_cpu_sum": 2.795725,
+  "bp_known_child_wall_sum": 2.893228276865557,
+  "bp_sum_scope": "four separate actual events; not end-to-end or amortized training latency",
+  "fixed_direct_native_forward": {
+    "calls": 96,
+    "scope": "96 previous native forward/parity/edited checks, not fitting",
+    "cpu_seconds": 0.095638,
+    "child_wall_seconds": 0.6268644938245416
+  },
+  "fixed_direct_exact_sse": {
+    "scope": "one new saved-data SSE-only fitting event, not old ridge improvement or independent validation",
+    "child_cpu_seconds": 4.657355,
+    "launcher_wall_seconds_before_final_control": 4.733687406871468,
+    "all_16_faces_completed": true,
+    "new_native_calls": 0,
+    "new_target_generation_calls": 0
+  },
+  "not_counted_as_zero": [
+    "common warm-start ancestor",
+    "earlier target/feature/forced-state construction",
+    "metadata/runtime discovery and pinning",
+    "post-run analysis and archival",
+    "network transfer",
+    "human/source research"
+  ],
+  "same_precision": false,
+  "same_objective": false,
+  "speedup_claim": false,
+  "new_model_calls_in_summary": 0
+}

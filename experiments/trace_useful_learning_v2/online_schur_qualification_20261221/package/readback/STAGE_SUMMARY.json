@@ -1,0 +1,415 @@
+{
+  "all_non_ok_stages": [
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell4.reject_duplicate",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.00017700204625725746
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: remove requires the exact retained member and weight",
+      "label": "cell4.reject_wrong_weight",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 5.902000702917576e-05
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: merge requires identical problem and explicit common coordinates",
+      "label": "cell4.reject_wrong_frame",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 2.1028798073530197e-05
+    },
+    {
+      "arithmetic_attempts": 1106,
+      "counts": {
+        "add": 1106
+      },
+      "cpu_seconds": 0.0007520559999996124,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell4.reject_shard_overlap",
+      "max_denominator_bits": 1,
+      "max_numerator_bits": 160,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.000763478921726346
+    },
+    {
+      "arithmetic_attempts": 1246,
+      "counts": {
+        "add": 1129,
+        "divide": 20,
+        "ldl_dimension_sum": 21,
+        "ldl_factorizations": 1,
+        "multiply": 96,
+        "positive_pivots": 1,
+        "prior_materializations": 1,
+        "subtract": 1
+      },
+      "cpu_seconds": 0.001080360999999641,
+      "error": "RankFailure: nonpositive exact LDL pivot at 1",
+      "label": "cell4.reject_singular_shard",
+      "max_denominator_bits": 107,
+      "max_numerator_bits": 159,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0011157069820910692
+    },
+    {
+      "arithmetic_attempts": 2,
+      "counts": {
+        "multiply": 2
+      },
+      "cpu_seconds": 0.0,
+      "error": "ArithmeticLimit: arithmetic operation limit",
+      "label": "cell4.charge_guard",
+      "max_denominator_bits": 1,
+      "max_numerator_bits": 1,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 1,
+      "wall_seconds": 0.00023561087436974049
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: merge requires identical problem and explicit common coordinates",
+      "label": "cell4.reject_prior_mismatch",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 1.919618807733059e-05
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 8.891699999935554e-05,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell5.reject_duplicate",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.00019034603610634804
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: remove requires the exact retained member and weight",
+      "label": "cell5.reject_wrong_weight",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 6.976979784667492e-05
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: merge requires identical problem and explicit common coordinates",
+      "label": "cell5.reject_wrong_frame",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 2.1008774638175964e-05
+    },
+    {
+      "arithmetic_attempts": 1106,
+      "counts": {
+        "add": 1106
+      },
+      "cpu_seconds": 0.0007613750000015074,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell5.reject_shard_overlap",
+      "max_denominator_bits": 1,
+      "max_numerator_bits": 160,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0008030829485505819
+    },
+    {
+      "arithmetic_attempts": 1246,
+      "counts": {
+        "add": 1129,
+        "divide": 20,
+        "ldl_dimension_sum": 21,
+        "ldl_factorizations": 1,
+        "multiply": 96,
+        "positive_pivots": 1,
+        "prior_materializations": 1,
+        "subtract": 1
+      },
+      "cpu_seconds": 0.0010444629999994959,
+      "error": "RankFailure: nonpositive exact LDL pivot at 1",
+      "label": "cell5.reject_singular_shard",
+      "max_denominator_bits": 107,
+      "max_numerator_bits": 159,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.001049883896484971
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.00022766600000068138,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell6.reject_duplicate",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0001867390237748623
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: remove requires the exact retained member and weight",
+      "label": "cell6.reject_wrong_weight",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 5.511287599802017e-05
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: merge requires identical problem and explicit common coordinates",
+      "label": "cell6.reject_wrong_frame",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 1.6330042853951454e-05
+    },
+    {
+      "arithmetic_attempts": 1106,
+      "counts": {
+        "add": 1106
+      },
+      "cpu_seconds": 0.0001101059999975007,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell6.reject_shard_overlap",
+      "max_denominator_bits": 1,
+      "max_numerator_bits": 160,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0007757011335343122
+    },
+    {
+      "arithmetic_attempts": 1246,
+      "counts": {
+        "add": 1129,
+        "divide": 20,
+        "ldl_dimension_sum": 21,
+        "ldl_factorizations": 1,
+        "multiply": 96,
+        "positive_pivots": 1,
+        "prior_materializations": 1,
+        "subtract": 1
+      },
+      "cpu_seconds": 0.0004295939999998666,
+      "error": "RankFailure: nonpositive exact LDL pivot at 1",
+      "label": "cell6.reject_singular_shard",
+      "max_denominator_bits": 103,
+      "max_numerator_bits": 159,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0008912880439311266
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.00015297599999897216,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell7.reject_duplicate",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.00018623890355229378
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: remove requires the exact retained member and weight",
+      "label": "cell7.reject_wrong_weight",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 4.836008884012699e-05
+    },
+    {
+      "arithmetic_attempts": 0,
+      "counts": {},
+      "cpu_seconds": 0.0,
+      "error": "ContractError: merge requires identical problem and explicit common coordinates",
+      "label": "cell7.reject_wrong_frame",
+      "max_denominator_bits": 0,
+      "max_numerator_bits": 0,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 1.773284748196602e-05
+    },
+    {
+      "arithmetic_attempts": 1106,
+      "counts": {
+        "add": 1106
+      },
+      "cpu_seconds": 4.2560000000690934e-05,
+      "error": "ContractError: duplicate member key; no silent replay or overlap",
+      "label": "cell7.reject_shard_overlap",
+      "max_denominator_bits": 1,
+      "max_numerator_bits": 160,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0007700209971517324
+    },
+    {
+      "arithmetic_attempts": 1246,
+      "counts": {
+        "add": 1129,
+        "divide": 20,
+        "ldl_dimension_sum": 21,
+        "ldl_factorizations": 1,
+        "multiply": 96,
+        "positive_pivots": 1,
+        "prior_materializations": 1,
+        "subtract": 1
+      },
+      "cpu_seconds": 0.00036020399999969754,
+      "error": "RankFailure: nonpositive exact LDL pivot at 1",
+      "label": "cell7.reject_singular_shard",
+      "max_denominator_bits": 99,
+      "max_numerator_bits": 159,
+      "status": "expected_rejection",
+      "unexecuted_over_budget_attempt": 0,
+      "wall_seconds": 0.0010536420159041882
+    }
+  ],
+  "baseline_serialization": [
+    {
+      "cell": 4,
+      "max_integer_bits": 2785,
+      "rationals": 511
+    },
+    {
+      "cell": 5,
+      "max_integer_bits": 2797,
+      "rationals": 511
+    },
+    {
+      "cell": 6,
+      "max_integer_bits": 2793,
+      "rationals": 511
+    },
+    {
+      "cell": 7,
+      "max_integer_bits": 2786,
+      "rationals": 511
+    }
+  ],
+  "cost_groups_are_saved_measurements_not_speed_estimates": true,
+  "groups": {
+    "coordinate_rebase_and_reference": {
+      "arithmetic_attempts": 145040,
+      "cpu_seconds": 0.8978140790000078,
+      "stages": 20,
+      "wall_seconds": 0.9058324969373643
+    },
+    "expected_rejections": {
+      "arithmetic_attempts": 9410,
+      "cpu_seconds": 0.0050502779999970215,
+      "stages": 22,
+      "wall_seconds": 0.008526301244273782
+    },
+    "four_faces": {
+      "arithmetic_attempts": 214216,
+      "cpu_seconds": 1.175835376000001,
+      "stages": 8,
+      "wall_seconds": 1.1788906031288207
+    },
+    "initial_reductions": {
+      "arithmetic_attempts": 218380,
+      "cpu_seconds": 1.851862405000003,
+      "stages": 8,
+      "wall_seconds": 1.85681976005435
+    },
+    "initial_row_moments": {
+      "arithmetic_attempts": 12052480,
+      "cpu_seconds": 7.266138673,
+      "stages": 8,
+      "wall_seconds": 7.274198097875342
+    },
+    "prior_controls": {
+      "arithmetic_attempts": 3162359,
+      "cpu_seconds": 3.373034090000001,
+      "stages": 14,
+      "wall_seconds": 3.378799215424806
+    },
+    "rank_append": {
+      "arithmetic_attempts": 138304,
+      "cpu_seconds": 1.9944598779999967,
+      "stages": 32,
+      "wall_seconds": 2.0067798637319356
+    },
+    "rank_remove": {
+      "arithmetic_attempts": 138304,
+      "cpu_seconds": 2.002600157999992,
+      "stages": 32,
+      "wall_seconds": 2.0149269502144307
+    },
+    "raw_moment_merge": {
+      "arithmetic_attempts": 107616,
+      "cpu_seconds": 0.8685261520000003,
+      "stages": 4,
+      "wall_seconds": 0.8684580728877336
+    },
+    "weighted_controls": {
+      "arithmetic_attempts": 130670,
+      "cpu_seconds": 1.4565671249999976,
+      "stages": 19,
+      "wall_seconds": 1.4626649916172028
+    },
+    "woodbury": {
+      "arithmetic_attempts": 132656,
+      "cpu_seconds": 1.6977256259999982,
+      "stages": 4,
+      "wall_seconds": 1.6968966955319047
+    }
+  },
+  "no_model_or_solver_execution": true,
+  "output_bytes": 2896989,
+  "readback_checks": 227,
+  "readback_cpu_seconds": 0.009633201000000001,
+  "source": "original execution-v1/STAGES.json",
+  "stages_sha256": "f7c3ca2858d1fa6c0172eef8b9aaf7bf617ece2d77929310fefd7d48d65996bd",
+  "status_counts": {
+    "expected_rejection": 22,
+    "ok": 149
+  }
+}

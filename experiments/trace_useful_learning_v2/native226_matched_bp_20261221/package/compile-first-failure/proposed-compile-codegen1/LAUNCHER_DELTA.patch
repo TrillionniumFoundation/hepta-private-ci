@@ -1,0 +1,20 @@
+--- COMPILE_ONLY_V1.py
++++ COMPILE_ONLY_CODEGEN1_V1.py
+@@ -3,7 +3,7 @@
+ import os,pathlib,json,hashlib,subprocess,resource,signal,time,re,sys,selectors
+ ROOT=pathlib.Path("/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2")
+ CANDIDATE=ROOT/"candidate-v2"
+-BUILD=ROOT/"build-v2"
++BUILD=ROOT/"build-v3-codegen1"
+ MEMORY=536870912
+ MANIFEST_SHA="8681bb5a464107b9f7157d24964dd8690a9cc75bab1aa8470b37213a2cd7c652"
+ LOG_MAX=4194304
+@@ -54,7 +54,7 @@
+     if "release: 1.95.0\n" not in version or "59807616e1fa2540724bfbac14d7976d7e4a3860" not in version:
+         raise RuntimeError("compiler identity differs")
+     binary=BUILD/"bp226"
+-    argv=[str(compiler),"--edition=2021","-C","opt-level=3","bp226.rs","-o",str(binary)]
++    argv=[str(compiler),"--edition=2021","-C","opt-level=3","-C","codegen-units=1","bp226.rs","-o",str(binary)]
+     save("START.json",{"phase":"compile_only","source_manifest_sha256":MANIFEST_SHA,
+         "source_files":count,"argv":argv,"cwd":str(CANDIDATE/"source"),
+         "rustc_version":version,"rustc_sha256":digest(compiler),"cpu_affinity":[cpu],

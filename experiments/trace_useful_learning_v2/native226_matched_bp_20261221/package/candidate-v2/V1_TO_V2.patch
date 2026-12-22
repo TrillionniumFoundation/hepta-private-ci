@@ -1,0 +1,37 @@
+--- v1/source/bp226.rs
++++ v2/source/bp226.rs
+@@ -215,6 +215,11 @@
+             let old_initial=original.initial_state()?;
+             l.check("zero_extension_initial",state_bits(&old_initial)==state_bits(lin.initial()),"")?;
+             l.check("zero_extension_final",final_bits(&old)==final_bits(lin.primal()),"")?;
++            let full_trace = x.len()==80 && old.trace.len()==80 && lin.steps().len()==80
++                && old.trace.len()==lin.steps().len() && lin.steps().len()==x.len();
++            l.check("complete_80_step_parity_coverage",full_trace,
++                &format!(",\"inputs\":{},\"original_trace\":{},\"retained_steps\":{}",x.len(),old.trace.len(),lin.steps().len()))?;
++            if !full_trace {return Err("parity requires exactly80 actual steps before zip".into());}
+             for (t,(a,b)) in old.trace.iter().zip(lin.steps()).enumerate(){
+                 l.check("zero_extension_step",step_bits(a)==step_bits(&b.native),
+                     &format!(",\"tick\":{t}"))?;
+@@ -269,6 +274,10 @@
+     l.check("invalid_gradient_rejected",projected_step92(original,&net,&[[f64::NAN;23];4],RATE).is_err(),"")?;
+     let mut empty_work=Work::default();
+     l.check("empty_sequence_rejected",Linearization226::new(&net,&[],&mut empty_work).is_err(),"")?;
++    l.check("complete_Q_work_counts",l.forward_completed==763 && l.original166_forwards==1
++        && l.vjp_completed==3 && l.reverse_steps==240,
++        &format!(",\"actual_226_forwards\":{},\"actual_166_forwards\":{},\"actual_vjps\":{},\"actual_reverse_steps\":{}",
++            l.forward_completed,l.original166_forwards,l.vjp_completed,l.reverse_steps))?;
+     if l.failed_checks!=0{return Err("frozen numerical qualification failed; all completed rows retained".into());}
+     Ok(())
+ }
+@@ -306,6 +315,11 @@
+         l.event("endpoint_prediction",&format!(",\"position\":{index},\"label\":{label},\"ce\":{loss},\"predicted\":{},\"logits\":{:?}",data::argmax(&f.logits),f.logits))?;
+     }
+     save(&l.out.join("ENDPOINT.json"),&format!("{{\"updates\":24,\"rows\":32,\"mean_ce\":{},\"correct\":{correct},\"fresh_confirmation\":false,\"selected_by_ce\":false}}",ce/32.0))?;
++    l.check("complete_T_work_counts",l.forward_completed==800 && l.original166_forwards==0
++        && l.vjp_completed==768 && l.reverse_steps==61440,
++        &format!(",\"actual_226_forwards\":{},\"actual_166_forwards\":{},\"actual_vjps\":{},\"actual_reverse_steps\":{}",
++            l.forward_completed,l.original166_forwards,l.vjp_completed,l.reverse_steps))?;
++    if l.failed_checks!=0{return Err("training diagnostic completion counts failed; actual prefix retained".into());}
+     Ok(())
+ }
+ fn run(mode:&str,input:&Path,l:&mut Ledger)->Result<()>{

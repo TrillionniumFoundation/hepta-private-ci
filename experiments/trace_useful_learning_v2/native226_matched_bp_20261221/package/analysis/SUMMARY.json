@@ -1,0 +1,77 @@
+{
+  "schema": "native226.saved-training-comparison.v1",
+  "scope": "same exposed32, same226/92 support; different objectives; fixed endpoint24",
+  "baseline": {
+    "mean_ce": 0.9484320275065059,
+    "correct": 21
+  },
+  "bp24": {
+    "mean_ce": 0.9275535873021395,
+    "correct": 21
+  },
+  "fixed_direct": {
+    "mean_ce": 0.9382032984669352,
+    "correct": 21
+  },
+  "bp24_minus_baseline_ce": -0.020878440204366355,
+  "fixed_direct_minus_baseline_ce": -0.010228729039570728,
+  "bp24_minus_fixed_direct_ce": -0.010649711164795628,
+  "paired_ce_counts": {
+    "bp24_vs_baseline": {
+      "lower": 19,
+      "equal": 0,
+      "higher": 13
+    },
+    "bp24_vs_direct": {
+      "lower": 20,
+      "equal": 0,
+      "higher": 12
+    }
+  },
+  "all25_saved_mean_ce_strictly_decreasing": true,
+  "frozen134_bit_equal_all25": true,
+  "all25_gain_floors_valid": true,
+  "all24_gradient_shapes_finite": true,
+  "initial226_byte_equal_direct_embedding": true,
+  "parameter_files": 25,
+  "gradient_files": 24,
+  "native_counts": {
+    "schema": "hepta.native226.bp92.result.v1",
+    "mode": "train-exposed",
+    "status": "COMPLETE",
+    "error": null,
+    "wall_seconds_before_result_write": 0.70823695,
+    "forward_attempts": 800,
+    "forward_completed": 800,
+    "original166_forwards": 0,
+    "vjp_attempts": 768,
+    "vjp_completed": 768,
+    "reverse_steps": 61440,
+    "models_constructed": 25,
+    "initial_attempts": 800,
+    "initial_completed": 800,
+    "step_attempts": 64000,
+    "steps_completed": 64000,
+    "feature_rows": 256000,
+    "feature_products": 3840000,
+    "extension_terms": 3686400,
+    "checks": 1,
+    "failed_checks": 0,
+    "fresh_confirmation": false,
+    "new_direct_targets": 0,
+    "cpu_and_rss": "external managed-run receipt, not inferred from wall"
+  },
+  "managed_cost": {
+    "wall_seconds_child": 0.7129618918988854,
+    "cpu_user_seconds_child": 0.646986,
+    "cpu_system_seconds_child": 0.010983,
+    "children_peak_rss_kib": 22836,
+    "children_peak_rss_kib_before_native": 22836
+  },
+  "fresh_confirmation": false,
+  "same_objective_claim": false,
+  "speedup_claim": false,
+  "new_model_calls": 0,
+  "new_gradient_calls": 0,
+  "new_solvers": 0
+}

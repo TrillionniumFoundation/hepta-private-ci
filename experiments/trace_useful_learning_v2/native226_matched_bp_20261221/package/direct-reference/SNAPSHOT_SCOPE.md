@@ -1,0 +1,3 @@
+# 引用快照范围
+
+此目录是先前固定direct/SSE包的只读选取，完整原包manifest与逐份来源路径均保留。64份sample prediction、模型原字、结果和成本用于本次配对回读；没有声称复制原native226的全部524文件或原SSE完整源码。历史RESULTS文档的相对链接属于原完整包，原字不修改；本包自己的README只链接实际已纳入文件。父完整包仍位于COPIED_SOURCE_MANIFEST记录的原路径。

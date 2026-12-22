@@ -1,0 +1,172 @@
+{
+  "status": "readiness_only",
+  "resources": {
+    "platform": [
+      "Linux",
+      "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+      "7.0.0-44-generic",
+      "#44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026",
+      "x86_64"
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "memory": {
+      "MemTotal": 131738951680,
+      "MemAvailable": 51588833280,
+      "SwapTotal": 8589930496,
+      "SwapFree": 57344
+    },
+    "disk": {
+      "total": 1005867986944,
+      "used": 702412427264,
+      "free": 298318782464
+    },
+    "this_new_root": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2",
+    "new_build_target": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/build-v2",
+    "new_build_exists": false,
+    "top_processes_command_names_only": [
+      "    PID COMMAND         %CPU %MEM",
+      "3320497 python3.14      99.7  0.0",
+      "3320511 python3         50.0  0.0",
+      "3320510 python3         28.5  0.0",
+      "3667497 node            16.6  1.2",
+      "3282267 chrome          11.7  0.2",
+      " 130518 chrome          10.6  0.0",
+      "3320416 python3.14       8.6  0.0",
+      "2671587 chrome           6.1  0.2",
+      "   8215 syncthing        5.1  0.0",
+      "1826650 rsyslogd         5.0  0.0",
+      "2933049 chrome           2.4  0.1",
+      "3159355 chrome           2.4  0.1",
+      "   2845 x11vnc           2.3  0.0",
+      "   2840 Xvfb             2.1  0.0",
+      "3071120 chrome           1.8  0.1"
+    ],
+    "tool_paths": {
+      "python3": "/usr/bin/python3",
+      "rustc": "/home/qian-qi/.cargo/bin/rustc",
+      "rustup": "/home/qian-qi/.cargo/bin/rustup",
+      "cc": "/usr/bin/cc",
+      "ld": "/usr/bin/ld",
+      "hepta-compute": "/home/qian-qi/.local/bin/hepta-compute",
+      "hepta-colab-account": "/home/qian-qi/.local/bin/hepta-colab-account"
+    }
+  },
+  "commands": [
+    {
+      "args": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "evaluate",
+        "--help"
+      ],
+      "exit": 0,
+      "seconds": 0.09500312712043524,
+      "stdout": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/compute-evaluate-help.stdout.txt",
+        "bytes": 453,
+        "sha256": "bab105ccd9837a3c67f295f896f07ec236b3e283286f343b7152aac6eff5c6f0"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/compute-evaluate-help.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "args": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "readiness",
+        "--json"
+      ],
+      "exit": 2,
+      "seconds": 0.7177001240197569,
+      "stdout": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/colab-readiness.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/colab-readiness.stderr.txt",
+        "bytes": 437,
+        "sha256": "ad97b88d6b5408cecc8b069443230fce1a60c09b50f601a2799f8567d76c194a"
+      }
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "toolchain",
+        "list"
+      ],
+      "exit": 0,
+      "seconds": 0.005222289124503732,
+      "stdout": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/rustup-toolchains.stdout.txt",
+        "bytes": 179,
+        "sha256": "10c130af9c79918cde637a5984d81d6da163c95c0f376d70745fe0bf85486050"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/rustup-toolchains.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "rustc",
+        "-Vv"
+      ],
+      "exit": 0,
+      "seconds": 0.009110843995586038,
+      "stdout": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/rustc195.stdout.txt",
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/hepta-native226-matched-bp-d01ae8c518bc-v2/readiness-v1/rustc195.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "model_calls": 0,
+  "compile_calls": 0,
+  "allocated_cloud_runtime": false
+}

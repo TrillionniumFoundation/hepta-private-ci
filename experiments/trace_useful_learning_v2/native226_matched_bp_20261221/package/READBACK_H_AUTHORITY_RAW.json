@@ -1,0 +1,71 @@
+{
+  "assembly_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1797957009752,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29e96c158-d253-b89f\",\n    \"idempotency_key\": \"d01ae8c518bc-native226-bp-completed-package-assembly\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29e96c158-d253-b89f\",\n    \"request_digest\": \"bc0c70bd01695ca00637c724a76a75e8e99e228378283589c076446f4ad2759a\",\n    \"request_fingerprint\": 13550329335925791904,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e96c158-d253-b89f\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 23580,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29e96c158-d253-b89f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "assembly_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797957010146,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e96c158-d253-b89f\",\n  \"launch_nonce\": \"fb017aa1f6448bf3402e9dd238caa183\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2250,\n      \"stored\": 2250\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "assembly_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e96c158-d253-b89f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227061636b616765223a20222f707269766174652f746d702f68657074612d6e61746976653232362d6d6174636865642d62702d726573756c74732d6430316165386335313862632d76312f7061636b6167652f6e61746976653232362d6d6174636865642d62702d726573756c74732d7631222c2022616e616c797369735f65786974223a20302c20227374646f7574223a20227b5c22736368656d615c223a205c226e61746976653232362e73617665642d747261696e696e672d636f6d70617269736f6e2e76315c222c205c2273636f70655c223a205c2273616d65206578706f73656433322c2073616d653232362f393220737570706f72743b20646966666572656e74206f626a656374697665733b20666978656420656e64706f696e7432345c222c205c22626173656c696e655c223a207b5c226d65616e5f63655c223a20302e393438343332303237353036353035392c205c22636f72726563745c223a2032317d2c205c22627032345c223a207b5c226d65616e5f63655c223a20302e393237353533353837333032313339352c205c22636f72726563745c223a2032317d2c205c2266697865645f6469726563745c223a207b5c226d65616e5f63655c223a20302e393338323033323938343636393335322c205c22636f72726563745c223a2032317d2c205c22627032345f6d696e75735f626173656c696e655f63655c223a202d302e3032303837383434303230343336363335352c205c2266697865645f6469726563745f6d696e75735f626173656c696e655f63655c223a202d302e3031303232383732393033393537303732382c205c22627032345f6d696e75735f66697865645f6469726563745f63655c223a202d302e3031303634393731313136343739353632382c205c227061697265645f63655f636f756e74735c223a207b5c22627032345f76735f626173656c696e655c223a207b5c226c6f7765725c223a2031392c205c22657175616c5c223a20302c205c226869676865725c223a2031337d2c205c22627032345f76735f6469726563745c223a207b5c226c6f7765725c223a2032302c205c22657175616c5c223a20302c205c226869676865725c223a2031327d7d2c205c22616c6c32355f73617665645f6d65616e5f63655f7374726963746c795f64656372656173696e675c223a20747275652c205c2266726f7a656e3133345f6269745f657175616c5f616c6c32355c223a20747275652c205c22616c6c32355f6761696e5f666c6f6f72735f76616c69645c223a20747275652c205c22616c6c32345f6772616469656e745f7368617065735f66696e6974655c223a20747275652c205c22696e697469616c3232365f627974655f657175616c5f6469726563745f656d62656464696e675c223a20747275652c205c22706172616d657465725f66696c65735c223a2032352c205c226772616469656e745f66696c65735c223a2032342c205c226e61746976655f636f756e74735c223a207b5c22736368656d615c223a205c2268657074612e6e61746976653232362e627039322e726573756c742e76315c222c205c226d6f64655c223a205c22747261696e2d6578706f7365645c222c205c227374617475735c223a205c22434f4d504c4554455c222c205c226572726f725c223a206e756c6c2c205c2277616c6c5f7365636f6e64735f6265666f72655f726573756c745f77726974655c223a20302e37303832333639352c205c22666f72776172645f617474656d7074735c223a203830302c205c22666f72776172645f636f6d706c657465645c223a203830302c205c226f726967696e616c3136365f666f7277617264735c223a20302c205c22766a705f617474656d7074735c223a203736382c205c22766a705f636f6d706c657465645c223a203736382c205c22726576657273655f73746570735c223a2036313434302c205c226d6f64656c735f636f6e73747275637465645c223a2032352c205c22696e697469616c5f617474656d7074735c223a203830302c205c22696e697469616c5f636f6d706c657465645c223a203830302c205c22737465705f617474656d7074735c223a2036343030302c205c2273746570735f636f6d706c657465645c223a2036343030302c205c22666561747572655f726f77735c223a203235363030302c205c22666561747572655f70726f64756374735c223a20333834303030302c205c22657874656e73696f6e5f7465726d735c223a20333638363430302c205c22636865636b735c223a20312c205c226661696c65645f636865636b735c223a20302c205c2266726573685f636f6e6669726d6174696f6e5c223a2066616c73652c205c226e65775f6469726563745f746172676574735c223a20302c205c226370755f616e645f7273735c223a205c2265787465726e616c206d616e616765642d72756e20726563656970742c206e6f7420696e6665727265642066726f6d2077616c6c5c227d2c205c226d616e616765645f636f73745c223a207b5c2277616c6c5f7365636f6e64735f6368696c645c223a20302e373132393631383931383938383835342c205c226370755f757365725f7365636f6e64735f6368696c645c223a20302e3634363938362c205c226370755f73797374656d5f7365636f6e64735f6368696c645c223a20302e3031303938332c205c226368696c6472656e5f7065616b5f7273735f6b69625c223a2032323833362c205c226368696c6472656e5f7065616b5f7273735f6b69625f6265666f72655f6e61746976655c223a2032323833367d2c205c2266726573685f636f6e6669726d6174696f6e5c223a2066616c73652c205c2273616d655f6f626a6563746976655f636c61696d5c223a2066616c73652c205c22737065656475705f636c61696d5c223a2066616c73652c205c226e65775f6d6f64656c5f63616c6c735c223a20302c205c226e65775f6772616469656e745f63616c6c735c223a20302c205c226e65775f736f6c766572735c223a20307d5c6e222c2022737464657272223a2022222c20226e65775f6d6f64656c5f63616c6c73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 2250,\n    \"offset\": 0,\n    \"size\": 2250,\n    \"text\": \"{\\\"package\\\": \\\"/private/tmp/hepta-native226-matched-bp-results-d01ae8c518bc-v1/package/native226-matched-bp-results-v1\\\", \\\"analysis_exit\\\": 0, \\\"stdout\\\": \\\"{\\\\\\\"schema\\\\\\\": \\\\\\\"native226.saved-training-comparison.v1\\\\\\\", \\\\\\\"scope\\\\\\\": \\\\\\\"same exposed32, same226/92 support; different objectives; fixed endpoint24\\\\\\\", \\\\\\\"baseline\\\\\\\": {\\\\\\\"mean_ce\\\\\\\": 0.9484320275065059, \\\\\\\"correct\\\\\\\": 21}, \\\\\\\"bp24\\\\\\\": {\\\\\\\"mean_ce\\\\\\\": 0.9275535873021395, \\\\\\\"correct\\\\\\\": 21}, \\\\\\\"fixed_direct\\\\\\\": {\\\\\\\"mean_ce\\\\\\\": 0.9382032984669352, \\\\\\\"correct\\\\\\\": 21}, \\\\\\\"bp24_minus_baseline_ce\\\\\\\": -0.020878440204366355, \\\\\\\"fixed_direct_minus_baseline_ce\\\\\\\": -0.010228729039570728, \\\\\\\"bp24_minus_fixed_direct_ce\\\\\\\": -0.010649711164795628, \\\\\\\"paired_ce_counts\\\\\\\": {\\\\\\\"bp24_vs_baseline\\\\\\\": {\\\\\\\"lower\\\\\\\": 19, \\\\\\\"equal\\\\\\\": 0, \\\\\\\"higher\\\\\\\": 13}, \\\\\\\"bp24_vs_direct\\\\\\\": {\\\\\\\"lower\\\\\\\": 20, \\\\\\\"equal\\\\\\\": 0, \\\\\\\"higher\\\\\\\": 12}}, \\\\\\\"all25_saved_mean_ce_strictly_decreasing\\\\\\\": true, \\\\\\\"frozen134_bit_equal_all25\\\\\\\": true, \\\\\\\"all25_gain_floors_valid\\\\\\\": true, \\\\\\\"all24_gradient_shapes_finite\\\\\\\": true, \\\\\\\"initial226_byte_equal_direct_embedding\\\\\\\": true, \\\\\\\"parameter_files\\\\\\\": 25, \\\\\\\"gradient_files\\\\\\\": 24, \\\\\\\"native_counts\\\\\\\": {\\\\\\\"schema\\\\\\\": \\\\\\\"hepta.native226.bp92.result.v1\\\\\\\", \\\\\\\"mode\\\\\\\": \\\\\\\"train-exposed\\\\\\\", \\\\\\\"status\\\\\\\": \\\\\\\"COMPLETE\\\\\\\", \\\\\\\"error\\\\\\\": null, \\\\\\\"wall_seconds_before_result_write\\\\\\\": 0.70823695, \\\\\\\"forward_attempts\\\\\\\": 800, \\\\\\\"forward_completed\\\\\\\": 800, \\\\\\\"original166_forwards\\\\\\\": 0, \\\\\\\"vjp_attempts\\\\\\\": 768, \\\\\\\"vjp_completed\\\\\\\": 768, \\\\\\\"reverse_steps\\\\\\\": 61440, \\\\\\\"models_constructed\\\\\\\": 25, \\\\\\\"initial_attempts\\\\\\\": 800, \\\\\\\"initial_completed\\\\\\\": 800, \\\\\\\"step_attempts\\\\\\\": 64000, \\\\\\\"steps_completed\\\\\\\": 64000, \\\\\\\"feature_rows\\\\\\\": 256000, \\\\\\\"feature_products\\\\\\\": 3840000, \\\\\\\"extension_terms\\\\\\\": 3686400, \\\\\\\"checks\\\\\\\": 1, \\\\\\\"failed_checks\\\\\\\": 0, \\\\\\\"fresh_confirmation\\\\\\\": false, \\\\\\\"new_direct_targets\\\\\\\": 0, \\\\\\\"cpu_and_rss\\\\\\\": \\\\\\\"external managed-run receipt, not inferred from wall\\\\\\\"}, \\\\\\\"managed_cost\\\\\\\": {\\\\\\\"wall_seconds_child\\\\\\\": 0.7129618918988854, \\\\\\\"cpu_user_seconds_child\\\\\\\": 0.646986, \\\\\\\"cpu_system_seconds_child\\\\\\\": 0.010983, \\\\\\\"children_peak_rss_kib\\\\\\\": 22836, \\\\\\\"children_peak_rss_kib_before_native\\\\\\\": 22836}, \\\\\\\"fresh_confirmation\\\\\\\": false, \\\\\\\"same_objective_claim\\\\\\\": false, \\\\\\\"speedup_claim\\\\\\\": false, \\\\\\\"new_model_calls\\\\\\\": 0, \\\\\\\"new_gradient_calls\\\\\\\": 0, \\\\\\\"new_solvers\\\\\\\": 0}\\\\n\\\", \\\"stderr\\\": \\\"\\\", \\\"new_model_calls\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "t_raw_seal_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1797956695093,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e91f435-d253-b820\",\n    \"idempotency_key\": \"d01ae8c518bc-native226-bp-v2-t-raw-seal\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e91f435-d253-b820\",\n    \"request_digest\": \"08ee9a2a7032b55b1c0a12860d9152cee1ab491b452dd10d9d4e4d1e324ed55b\",\n    \"request_fingerprint\": 643621303822234971,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e91f435-d253-b820\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e91f435-d253-b820\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "t_raw_seal_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797956695976,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e91f435-d253-b820\",\n  \"launch_nonce\": \"d2c884f3a246e908ea7e94d4aef3dcaa\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 697,\n      \"stored\": 697\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "t_raw_main_transfer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"fa49def1073068471233036ce5fbff96e687f9ff8dddcb4858ad8099cfb1177e\",\"size\":102545,\"version\":\"16777232:833998783:102545:1797956746478733935:1797956746479308891\",\"written\":102545}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

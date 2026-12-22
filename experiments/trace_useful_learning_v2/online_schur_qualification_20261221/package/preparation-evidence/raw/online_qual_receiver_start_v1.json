@@ -1,0 +1,13 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"-c\",\n      \"import pathlib,json,os\\nr=pathlib.Path('/home/qian-qi/hepta-online-schur-qualification-d01ae8c518bc-v1')\\np=r/'input'\\np.mkdir(exist_ok=False)\\nprint(json.dumps({'input':str(p),'free':os.statvfs(r).f_bavail*os.statvfs(r).f_frsize,'execution_exists':(r/'execution-bundle-v1/execution-v1').exists()}))\"\n    ],\n    \"created_unix_ms\": 1797955666485,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e824235-d253-b6b9\",\n    \"idempotency_key\": \"online-schur-prep-receiver-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e824235-d253-b6b9\",\n    \"request_digest\": \"24d9efe677add71b8ee44f9eb0cabfbd13e8e0e72653fc35b5fb1ea3c420c6b3\",\n    \"request_fingerprint\": 2655417228441016091,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e824235-d253-b6b9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e824235-d253-b6b9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

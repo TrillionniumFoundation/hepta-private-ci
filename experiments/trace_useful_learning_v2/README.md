@@ -6,7 +6,7 @@
 
 [完整中文综合审计](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)汇总两仓架构、实际完成度、关键推导、正负实验、最新权重编辑、HIA、成本与剩余验收。本页作为当前入口；原始报告、日志、失败和数据继续保留。
 
-**新增实证见[合法编辑、共享 Schur 与在线合并进展](EXACT_EDIT_AND_ONLINE_LEARNING_UPDATE_20261221_ZH.md)：四个 Cell 的合法 P15 SSE 均突破旧设计下界；226 维实际前向平均 CE 下降，分类保持 21/32；共享 Schur 完整复现原解，并将大分解从 16 次减为 4 次。在线和跨 worker 合并推导已经独审，同维度 BP 及完整在线实现资格另计。**
+**新增实证见[合法编辑、共享 Schur 与在线合并进展](EXACT_EDIT_AND_ONLINE_LEARNING_UPDATE_20261221_ZH.md)：四个 Cell 的合法 P15 SSE 均突破旧设计下界；226 维实际前向平均 CE 下降，分类保持 21/32；共享 Schur 完整复现原解，并将大分解从 16 次减为 4 次。在线和跨 worker 合并推导已经独审。其后的[同维度 BP 与完整在线执行](MATCHED_BP_AND_ONLINE_EXECUTION_20261221_ZH.md)已完成：固定 24 步 BP 的 CE 为 0.927554，在线实现通过 31 组完整状态与 58,987 项精确标量比较；完整包保留原失败与真实成本。**
 
 ## 1. 当前状态
 
@@ -15,8 +15,8 @@
 | 真实来源与多代 readout | Memory Replay、原始 Decision、Ledger、native learner；固定 g1、实际 g2/g3、fitted g4 candidate；C7.3 单次正常门 102 PASS | 任意外部 agent 的完整轨迹接入、g4 全链发布/采用的完整新门槛 |
 | 联合恢复与 Circuit | 原恢复/路由资格及 Mac 组合 213 个不同 Rust 用例、4 个真实 population CLI 用例；当前实现见下方版本索引 | 全 workspace、完整用户入口、真实多设备长期组织 |
 | C75 与 Chain bridge 组合 | 独立源码已组装；正常 124 项门槛有 65 PASS、1 项启动后 TERM、58 未运行，原取消与部分输出保留 | 完整门槛通过；原 retired target 不复用；当前 main 另需依赖整合 |
-| 合法 P15 与 226 维模型 | 4 Cell 的 U<L；96 个完整原生前向，平均 CE 0.948432→0.938203 | 分类提升、新未曝光泛化、同一 226/92 模型的 BP 优势 |
-| 共享与在线 Schur | 16 面精确/浮点字节一致；大分解 16→4；在线与分布式合并推导独审 | 在线实现全状态资格、生产采用与稳定完整成本优势 |
+| 合法 P15 与 226 维模型 | 4 Cell 的 U<L；直接编辑 CE 0.938203；同226/92支持的固定24步BP CE 0.927554；两者21/32正确 | 分类提升、新未曝光泛化、同质量完整成本优势 |
+| 共享与在线 Schur | 共享16面有理解相等、浮点系数原字相同；大分解16→4；在线31组完整状态、58,987标量比较与12066检查通过 | 生产采用、真实多用户闭环、稳定完整成本优势；原8行Woodbury较重建更慢 |
 | HIA | Q24、Q48 有限原生互操作和研究程序；具体 ABI/验证范围有原件 | 完整浮点学习链、特定新算子的原生资格、总路径速度优势 |
 | Chain | 曝光历史 V2；新 completion admission 修复单次 69/69，已发布 961a67c | 历史无限增长、独立效用与贡献评价、完整 PoUW 奖励 |
 | 用户/Cell 增长与 foundation model | 有容量、结构、闭环模仿、权重编程和合并条件的正负证据 | 多用户规模收益、共同表示、教师关闭后迁移与长期自动组织 |
@@ -37,7 +37,7 @@
 
 ## 3. 后续必须以真实实现或新证据关闭的工作
 
-继续完成 g4 发布/采用/恢复的完整正常门槛，以及在线更新和同维度 BP 的实际资格。固定原始 anchor、继承来源闭包、祖先撤回与当前运行 parent 已有分阶段实现，最新范围按上述表格和各冻结版本判断。published、ACK、manifest、caller 声称 installed 不能互相替代；来源容量与长期历史增长也仍须显式处理。
+继续完成 g4 发布/采用/恢复的完整正常门槛，以及数值在线核的生产接线、真实多用户闭环和完整质量—成本验证。在线更新和同维度 BP 已完成的限定资格见本页新增执行记录。固定原始 anchor、继承来源闭包、祖先撤回与当前运行 parent 已有分阶段实现，最新范围按上述表格和各冻结版本判断。published、ACK、manifest、caller 声称 installed 不能互相替代；来源容量与长期历史增长也仍须显式处理。
 
 算法侧需要完整策略目标、可观察表示与新的未曝光确认；不能继续把原305世界、Pocket480或已用于调参的任务叫fresh。自动Cell组织须比较强固定调度、真实多设备通信、尾部风险与完整成本；foundation结论还需共同表示、关闭教师后的执行和未见任务迁移。
 
@@ -157,3 +157,13 @@
 ## 最新跨仓采用修复
 
 Chain 已发布 [961a67c](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/961a67c380841b82f90af3824a0f7a157fae578f)：在新 native checkpoint 获准前预存确定性的 abort→close 后缀，避免允许进入却因对象额度耗尽而无法完成该退出路径。单次正常门 69/69；不保证任意 finish、不回收历史额度，也未消除历史存储二次增长。[完整实现与原始证据](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/961a67c380841b82f90af3824a0f7a157fae578f/qualification/trajectory-useful-learning/g4_completion_20261221)。
+
+## 同维度 BP 与在线实现的完整执行包
+
+- [完整执行更新与成本解释](MATCHED_BP_AND_ONLINE_EXECUTION_20261221_ZH.md)。
+- [BP 源码、两次编译记录、484 项 Q 资格和固定 24 步 T](native226_matched_bp_20261221/package/README.md)。
+- [在线 Schur 171 个阶段、完整状态与失败前缀](online_schur_qualification_20261221/package/RESULTS_20261221_ZH.md)。
+- [原始计量上的单行、Woodbury 与重建成本分析](online_schur_algorithm_cost_20261221/package/ALGORITHM_COST_INTERPRETATION_20261221_ZH.md)。
+- [保存 CE 曲线](native226_bp_online_update_20261221/NATIVE226_FIXED_ENDPOINT.svg)、[原始作图数据](native226_bp_online_update_20261221/CURVE_SOURCE.json)、[可移植作图代码](native226_bp_online_update_20261221/plot_saved_curve.py)。
+
+

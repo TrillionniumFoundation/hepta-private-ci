@@ -1,0 +1,36 @@
+--- QUALIFY_ONCE_V1.py
++++ QUALIFY_ONCE_V2.py
+@@ -18,6 +18,7 @@
+ TOTAL_MAX=33554432
+ EXPECTED={"forward_completed":763,"original166_forwards":1,"vjp_completed":3,"reverse_steps":240}
+ ACTIVE_PROC=None
++run_created_here=False
+ def digest(path):
+     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+ def exact(path,sha,size=None):
+@@ -66,7 +67,7 @@
+ def kill_owned(proc):
+     if proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL)
+ def main():
+-    global ACTIVE_PROC
++    global ACTIVE_PROC,run_created_here
+     if RUN.exists():raise RuntimeError("create-only qualification directory already exists")
+     for base in (ROOT,BUILD):
+         if any("retir" in p.name.lower() for p in base.iterdir()):
+@@ -82,6 +83,7 @@
+     stat=os.statvfs(ROOT);free=stat.f_bavail*stat.f_frsize
+     if mem["MemAvailable"]<2*MEMORY or free<128*1024*1024:raise RuntimeError("resource readiness insufficient")
+     RUN.mkdir()
++    run_created_here=True
+     argv=[str(BINARY),"qualify",str(CANDIDATE/"source/inputs"),str(RUN/"science")]
+     save("START.json",{"schema":"native226.bp92.managed-q.v1","status":"STARTED","mode":"qualify",
+         "identity":identity,"argv":argv,"cwd":str(CANDIDATE/"source"),
+@@ -161,7 +163,7 @@
+         if ACTIVE_PROC is not None:
+             kill_owned(ACTIVE_PROC)
+             ACTIVE_PROC.wait()
+-        if RUN.is_dir() and not (RUN/"LAUNCHER_ERROR.json").exists():
++        if run_created_here and RUN.is_dir() and not (RUN/"LAUNCHER_ERROR.json").exists():
+             save("LAUNCHER_ERROR.json",{"status":"LAUNCHER_ERROR","error":str(e),
+                  "training_calls":0,"actual_native_counts":"read preserved science/RESULT.json or EVENTS prefix; not filled from plan"})
+         raise
