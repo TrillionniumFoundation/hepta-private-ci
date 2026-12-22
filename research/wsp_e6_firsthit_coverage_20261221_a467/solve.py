@@ -135,6 +135,7 @@ def run(family,expected):
         info.update(completed=True,admitted=True,incremental_l2=float(np.linalg.norm(theta[1]-theta0[1])))
         info['model']=writer.json('MODEL.json',proposed);writer.save('THETA.f64le',mc.words(theta))
     except BaseException as error:
+        info.update(completed=False,admitted=False)
         info['error']=dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc())
         info['model']=writer.json('MODEL.json',model);writer.save('THETA.f64le',mc.words(theta0))
         info['abstention_model_is_E6']=True
