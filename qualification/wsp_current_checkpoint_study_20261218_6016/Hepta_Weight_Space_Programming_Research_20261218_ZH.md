@@ -1,5 +1,34 @@
 # Hepta 权重空间编程研究：当前结果、可编辑性与六模块问题地图
 
+## V85：已完成的训练对照、原生逆事务与仍在推进的科学验收
+
+本节是当前更新；下方 V82、V80 保留为对应时点的历史快照。用户日历仍按2026-12-20（America/New_York），远端记录原始时间不改。共享执行工作区已恢复，A与C原件均已完整取回。
+
+**同预算 Adam32 已实际在 Colab T4 完成。** 同一 Qwen2.5-0.5B 原始模型、同一2,688坐标、同一train16，固定32步；所有F32参数差相对同一原父权重满足总平方范数≤4、最大坐标差≤1/4。四种格式作者规则为3→93、1→66、4→30、1→61（各114例）；候选严格首行为93、36、6、61，严格完整输出为0、2、0、0。PPL为17.34256→17.38151，增加约0.2246%。训练投影wall7.5802秒，完整worker144.8257秒。原作者评分、严格输出要求和总成本一起报告，未据此宣称直接编辑胜出。[C85]
+
+**C的保存结果已独立复核。** 完整34原件、256状态分段、32个投影点的86,016项精确平方差、F64裁剪与缩放及RN32原字、1,026个完整生成评分、372次前向成对事件均通过；恢复的114个生成与原基线逐字/token一致。训练16与评价114国家不重叠，但114早已暴露。原C81在模型加载前的输入字段拒绝保留；C82只修复八字段数据合同，未改科学方法。完整原始证据ZIP、固定源码、独审和图已并列交付。[C85]
+
+**3,072参数完整原生事务及逆事务已实际通过。** V83隔离构建16/16通过后，V84按同一V80解析候选执行1 inspect、1 patch、2 status、1 restore；完整新工件与候选SHA一致，逆工件恢复原rank4基线全部字节。新旧五个非目标tensor及header保持，owner intent/outcome与完整结果绑定通过。实际RESULT为3687 B，SHA034a02f99989afedcf26d125e7cd281f0e7edebe20844b9ccdd6cbb734cf8b79；客户端wall5.5093秒。这里是隔离工件功能闭环，quality=false、HIA/model/fit=0、生产采用=false；不存在已切换的live模型指针。[H84]
+
+**Hepta Neuron 保留F64父权重的必要性已由原字确认。** V84精确预检中，147/147个Q参数在原盒内，0/147可由F32精确表示。196个父中心平方差之和为0.01120338718523055，原总预算16的剩余约15.98879661281477。因而“保持R3/F64加八个F32槽”和“把147个Q也量化为F32”的两个族不能混用。下一步固定h=1八槽，先核旧99行dual对原始b的必要界，再一次LP和一次RN32；冻结唯一点后评价177个已暴露环境的实际R3返回字与两臂DP。Fresh6未加入本轮输入。[N84]
+
+语义tap的6,455个常值组是旧**状态成员分组**，并非动作分组。该结果支持沿用分组压缩，不推出动作差不能通过不同通道系数修复，更不单独证明扩展族全局不可行。该归因在继续推导和源码中已纠正。
+
+**新GPT编辑仍未产生候选。** A阶段两次原模型观察及全部58数组已经完整保留并独审。E2R1因工作区ENOSPC结束；E2R2的底层三次命令全部exit0、原API正文完整、receipt成功，但模型看到的展示结果中出现4601-token截断，故返回delivery_failed。累计两次proposal-agent启动、四次证据保留followup、零候选/零DAG/零B评价。当前准备分段传输的独立修订，失败原件及计数保持；不存在按质量选择的best-of。后台token/费用未暴露，保持未知。[E85]
+
+**HIA原生WSP的下一接合已经落实到源码入口。** 当前主线快照145dc5b的F32 payload bridge能返回replacement原字；现有HIA Bellman是有界状态图内核。需要把既存owner的真实终态观察、measurements返回字及完整tensor映射接入新版本cohort，而不是接受调用方自报的SHA作为认证。有效BA预算和NDU科学质量各自保留独立验证。原生Rust事务通过不会被写成整个WSP已经由HIA独立承担。[HJ84]
+
+Pocket4最近一次已核快照仍为V81资源预检暂停：114 completed、2 failed、0 running/admitted，内存低于8GiB门槛。这是最近一次观察，未将旧快照当作此刻重新检查的状态。当前仍未获得新的Pocket4生产模型收益采用结论。
+
+[C85]: ../wsp_research_continuation_20261220_v85_6016/matched_budget_adam_C82/C82_ACTUAL_REPORT_ZH.md
+[H84]: ../wsp_research_continuation_20261220_v85_6016/native_v84/analytic_lifecycle_v84/actual_execute/retained/RESULT.json
+[N84]: ../wsp_research_continuation_20261220_v84_6016/semantic_preflight_v84/RESULT_REPORT_ZH.md
+[E85]: ../wsp_research_continuation_20261220_v85_6016/editor_transport/E2R2_TRANSPORT_FAILURE.json
+[HJ84]: ../wsp_research_continuation_20261220_v85_6016/native_v84/hia_integration_gap_v84/HIA_WSP_NDU_GAP_AND_MINIMAL_JOIN_ZH.md
+
+## V82 历史续研记录
+
+
 **V82 接续记录。** 用户日历按 2026-12-20（America/New_York）；远端原始日期保留。下方 V80 内容仍是对应版本的历史结果。共享执行工作区现已离线，实际错误为 exec-server websocket HTTP 502；远端原运行身份继续保留。
 
 ## V81–V82 新增结果

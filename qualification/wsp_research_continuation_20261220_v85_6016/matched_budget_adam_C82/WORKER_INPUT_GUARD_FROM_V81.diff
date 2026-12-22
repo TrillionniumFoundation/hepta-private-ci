@@ -1,0 +1,18 @@
+--- v81/worker_common.py
++++ v82/worker_common.py
+@@ -209,8 +209,13 @@
+                            "CAPITAL_C.json", "DATASET_PUBLIC_METADATA.json", "PUBLIC_OBJECTS_C.json"}
+         require(set(self.input_raw) == expected_inputs, "C_exact_input_allowlist")
+         self.split = json.loads(self.input_raw["CAPITAL_C.json"])
+-        require(set(self.split) == {"train", "test"} and len(self.split["train"]) == 16 and
+-                len(self.split["test"]) == 114, "fixed_training_and_exposed_test_rows")
++        require(set(self.split) == {"phase", "previous_test_exposure", "schema", "seed",
++                "source_split_sha256", "task", "test", "train"} and
++                self.split["phase"] == "B" and self.split["previous_test_exposure"] is True and
++                self.split["schema"] == "wsp-v4-capital-data-v1" and self.split["seed"] == 2 and
++                self.split["source_split_sha256"] == "4c589714bd54769929d0af4f7a58fc3e22a3eaf011b1b2d55f5aeb5266896e87" and
++                self.split["task"] == "capital" and len(self.split["train"]) == 16 and
++                len(self.split["test"]) == 114, "fixed_training_and_exposed_test_rows_with_original_provenance")
+         require(self.config["public_objects"] == json.loads(self.input_raw["PUBLIC_OBJECTS_C.json"]),
+                 "exact_public_download_inputs")
+         require(len(self.config["public_objects"]) == 10 and
