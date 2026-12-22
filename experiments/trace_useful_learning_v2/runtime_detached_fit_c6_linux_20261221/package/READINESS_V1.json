@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.c6.linux-readiness.v1",
+  "unix_ns": 1797926449470136806,
+  "system": {
+    "system": "Linux",
+    "node": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "release": "7.0.0-44-generic",
+    "version": "#44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "home": "/home/qian-qi",
+  "cpu_count": 32,
+  "load": [
+    4.81689453125,
+    3.09228515625,
+    2.38427734375
+  ],
+  "disk_tmp": {
+    "total": 65869475840,
+    "used": 25154605056,
+    "free": 40714870784
+  },
+  "tools": {
+    "rustup": "/home/qian-qi/.cargo/bin/rustup",
+    "rustc": "/home/qian-qi/.cargo/bin/rustc",
+    "cargo": "/home/qian-qi/.cargo/bin/cargo",
+    "just": "/home/qian-qi/.cargo/bin/just",
+    "cargo-nextest": null,
+    "pkg-config": "/usr/bin/pkg-config",
+    "clang": "/usr/bin/clang",
+    "cmake": "/usr/bin/cmake",
+    "ninja": "/usr/bin/ninja",
+    "kaggle": null,
+    "colab": null
+  },
+  "memory": {
+    "MemTotal": "128651320 kB",
+    "MemAvailable": "47977452 kB",
+    "SwapTotal": "8388604 kB",
+    "SwapFree": "0 kB"
+  },
+  "top_process_names": {
+    "command": [
+      "ps",
+      "-eo",
+      "comm,pcpu,rss",
+      "--sort=-pcpu"
+    ],
+    "exit_code": 0,
+    "text": "COMMAND         %CPU   RSS\npython           125 30804\npython3          100 56836\nps               100  4920\nrustc           98.3 286620\nrustc           91.8 1515128\npython3         50.0 20364\npython3         50.0 18600\nnode            21.6 216280\nnode            15.6 1718976\nnode            15.1 160740\npython3         12.5 21344\nchrome          10.5 374660\nchrome          10.4 85536\npython3         10.0 21392\npython3          9.0 21220"
+  },
+  "rustup": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/rustup",
+      "toolchain",
+      "list"
+    ],
+    "exit_code": 0,
+    "text": "stable-x86_64-unknown-linux-gnu (active, default)\nnightly-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n"
+  },
+  "just": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "--version"
+    ],
+    "exit_code": 0,
+    "text": "just 1.58.0\n"
+  },
+  "rust196": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/rustup",
+      "run",
+      "1.96.0",
+      "rustc",
+      "-Vv"
+    ],
+    "exit_code": 0,
+    "text": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "cargo_home_env_set": false,
+  "registry_cache_directories": [
+    "index.crates.io-1949cf8c6b5b557f"
+  ],
+  "selected_registry_cached": [],
+  "git_cache_directory_exists": true
+}

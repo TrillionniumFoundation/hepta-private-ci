@@ -1,0 +1,24 @@
+{
+  "account_field_names": [
+    "email",
+    "chrome_profile",
+    "keyring_service",
+    "state_dir",
+    "quota_project",
+    "profile"
+  ],
+  "default_account": "qiqian",
+  "profile_and_state_paths": {
+    "state_dir": "/home/qian-qi/.local/state/hepta-colab",
+    "profile": "/home/qian-qi/.config/hepta-colab/profile.json"
+  },
+  "command": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "qiqian",
+    "manage",
+    "--help"
+  ],
+  "exit_code": 0,
+  "help": "usage: manage_colab.py [-h] --state-dir STATE_DIR\n                       [--expected-email EXPECTED_EMAIL]\n                       [--quota-project QUOTA_PROJECT]\n                       {account,inventory,readiness,select,create,stage-inspect,stage-continue-complete,stage-retire-absent,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent} ...\n\nSafe, noninteractive bootstrap for a fixed Hepta Colab runtime and kernel. The\npublic REST API is used only for account eligibility reads. Runtime allocation\nuses the pinned official SDK, once per durable request key. A dedicated\nJupyter session path gives a read-only way to reconcile an uncertain kernel\ncreation; no existing user kernel is adopted, restarted, or deleted.\n\npositional arguments:\n  {account,inventory,readiness,select,create,stage-inspect,stage-continue-complete,stage-retire-absent,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent}\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --expected-email EXPECTED_EMAIL\n  --quota-project QUOTA_PROJECT\n                        Explicit Google Cloud project for public API quota\n",
+  "action": "help only, no allocation or authorization"
+}

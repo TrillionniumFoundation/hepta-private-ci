@@ -129,3 +129,8 @@
 ## Upper32 sharper propagation and actual training comparison
 
 [完整改良误差界、47文件及图表](hcsn_upper32_improved_propagation_20261221/README.md)：6,332 个一致性检查通过；固定 gap/零质量界显著收紧，但仍 0/192 批次满足充分 CE 下降条件。三臂实际训练成本和未改善结果一并保留。
+
+
+## S49：C6 精确最终源码的原生 Linux 门槛
+
+[完整原始记录与独立核对](runtime_detached_fit_c6_linux_20261221/README.md)：单次正常 Agentd 门槛 85 PASS、0 FAIL、4 helper 默认忽略；codex `41ad1330a70f779c4076d122af4e04ab439872fb`，13,632 路径运行前后相同。完整保存准备失败、恢复、日志、原生 JUnit 和 root 检查；本次仅补充 Linux 证据。

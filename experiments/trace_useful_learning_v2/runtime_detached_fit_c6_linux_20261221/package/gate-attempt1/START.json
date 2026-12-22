@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.c6.exact-linux-gate.v1",
+  "command": [
+    "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "decision_replay_binding",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "2"
+  ],
+  "cwd": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/source/codex-rs",
+  "env": {
+    "PATH": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin:/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_HOME": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/cargo-home-c6",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/target-c6-linux-rust196",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/tmp/hc6-d01ae8c518bc-v1",
+    "GIT_NO_LAZY_FETCH": "1"
+  },
+  "tree": "978a4f1e6a9b3b2cfeb49ce4326472493fb66f04",
+  "codex_tree": "41ad1330a70f779c4076d122af4e04ab439872fb",
+  "full_source_manifest_sha256": "468e5d4c84e6046337aaa1333aae0b006b5042d2e3e9140fcf7b9259fae1d7d8",
+  "source_count": 13632,
+  "cargo_lock_sha256": "99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "just": "just 1.58.0\n",
+  "nextest": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+  "observed_memory": {
+    "MemTotal": "128651320 kB",
+    "MemAvailable": "50156696 kB",
+    "SwapTotal": "8388604 kB",
+    "SwapFree": "1672 kB"
+  },
+  "disk": {
+    "total": 1005867986944,
+    "used": 714391289856,
+    "free": 286339919872
+  },
+  "requested_runtime_limits": {
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 25769803776,
+    "nice": 15,
+    "timeout_seconds": 7200
+  },
+  "native_junit_original_path": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/source/codex-rs/target/nextest/local/junit.xml",
+  "native_junit_capture_path": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/gate-attempt1/native-junit.xml",
+  "fresh_target_not_retired_output_restore": true,
+  "start_unix_ns": 1797927995909188532
+}

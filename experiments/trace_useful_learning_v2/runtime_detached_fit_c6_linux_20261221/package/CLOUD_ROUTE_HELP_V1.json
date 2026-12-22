@@ -1,0 +1,23 @@
+{
+  "scope": "read-only account-name/schema projection and CLI help; no authorization/manage/submit action",
+  "accounts_file_exists": true,
+  "top_level_keys": [
+    "version",
+    "default_account",
+    "automatic_rotation",
+    "accounts"
+  ],
+  "account_names": [
+    "qiqian",
+    "tomas",
+    "sunfo"
+  ],
+  "help_command": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "qiqian",
+    "run",
+    "--help"
+  ],
+  "help_exit": 0,
+  "help": "usage: hepta_colab.py [-h] --profile PROFILE --state-dir STATE_DIR\n                      {bind,submit,inspect-key,run,status,cancel,read,fetch} ...\n\nFail-closed Colab script adapter for Hepta process tools. Stdlib ledger/CLI\nwith a lazy, optional official google-colab-cli SDK provider. No CLI callback,\nbrowser-cookie access, implicit OAuth, or runtime allocation.\n\npositional arguments:\n  {bind,submit,inspect-key,run,status,cancel,read,fetch}\n\noptions:\n  -h, --help            show this help message and exit\n  --profile PROFILE\n  --state-dir STATE_DIR\n"
+}

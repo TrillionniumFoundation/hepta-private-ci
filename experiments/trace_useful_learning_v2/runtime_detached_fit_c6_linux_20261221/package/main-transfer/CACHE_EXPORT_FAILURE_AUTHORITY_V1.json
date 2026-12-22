@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.cache-export-failure.raw-authority.v1",
+  "scope": "Preparation helper only; no Rust test or source/dependency change.",
+  "records": [
+    {
+      "role": "failed_job_authority",
+      "raw_tool_text": "{\n  \"at_unix_ms\": 1797927457328,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a29cd3cfbc-d253-8d85\",\n  \"launch_nonce\": \"8f31a0730e7354c60419bac279d807c6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 104,\n      \"stored\": 104\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+    },
+    {
+      "role": "original_traceback",
+      "raw_tool_text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29cd3cfbc-d253-8d85\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737464696e3e222c206c696e652032302c20696e203c6d6f64756c653e0a52756e74696d654572726f723a20756e626f756e64207061636b6167650a\",\n    \"eof\": true,\n    \"next_offset\": 104,\n    \"offset\": 0,\n    \"size\": 104,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 20, in <module>\\nRuntimeError: unbound package\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "paths": [
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home/registry/cache",
+      "exists": true,
+      "is_dir": true,
+      "direct_child_names": [
+        "index.crates.io-1949cf8c6b5b557f"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home/registry/index",
+      "exists": true,
+      "is_dir": true,
+      "direct_child_names": [
+        "index.crates.io-1949cf8c6b5b557f"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home/registry/src",
+      "exists": true,
+      "is_dir": true,
+      "direct_child_names": [
+        "index.crates.io-1949cf8c6b5b557f"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home/git/db",
+      "exists": true,
+      "is_dir": true,
+      "direct_child_names": [
+        "tungstenite-rs-006aed970da0a0a9",
+        "nucleo-425d994cd74b3654",
+        "tokio-tungstenite-ea4445d9acecae62",
+        "crossterm-ce0318b92aca4e8d",
+        "rules_rust-7226a686fb7656c8"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home/git/checkouts",
+      "exists": true,
+      "is_dir": true,
+      "direct_child_names": [
+        "tungstenite-rs-006aed970da0a0a9",
+        "nucleo-425d994cd74b3654",
+        "tokio-tungstenite-ea4445d9acecae62",
+        "crossterm-ce0318b92aca4e8d",
+        "rules_rust-7226a686fb7656c8"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/cargo-nextest",
+      "exists": true,
+      "is_dir": false,
+      "bytes": 27799800,
+      "sha256": "c30eb94a67e43308fafce4c755fe65f23798e0a4182111013dd5274ef1150b7a"
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/just",
+      "exists": true,
+      "is_dir": false,
+      "bytes": 5347728,
+      "sha256": "b73359690704c2aaa0cdfb5b262e6fbf819a8be8cdea2d87565dd441dc7b3f8d"
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/GENERATED_BUILD_RETIRED_795c.json",
+      "exists": true,
+      "is_dir": false,
+      "bytes": 667,
+      "sha256": "490e5cd01d11cb1a338e7cc9cc2f2794f7b29bfb19bc2800e6934166df16ff7f"
+    }
+  ],
+  "new_root": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1",
+  "home_disk": {
+    "total": 1005867986944,
+    "used": 745778278400,
+    "free": 254952931328
+  },
+  "old_debug_not_restored": true,
+  "old_target": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196",
+  "selected_registry_cache_count": 1305,
+  "cloud_capability_discovery": {
+    "launcher": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "resolved": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+    "help_exit": 0,
+    "help": "usage: release_dispatcher.py [-h] [--provision-key PROVISION_KEY]\n                             account {authorize,manage,run} ...\n\nRoute Colab jobs to an explicitly retained, hash-verified adapter release. The\nCLI is the account launcher's CLI; it has no configuration/path override. The\neffective user's fixed ~/.config/hepta-colab directory contains accounts.json\nand release-map.json. The latter is an operator-maintained allowlist, not a\ncache: {\"schema\": 1, \"current\": \"v5\", \"releases\": {\"v5\": { \"directory\":\n\"/absolute/retained/release\", \"python\": \"/absolute/sdk-venv/bin/python\",\n\"python_sha256\": \"<resolved interpreter SHA256>\", \"runner_sha256\":\n\"<remote_runner.py SHA256>\", \"files\": {\"account_launcher.py\": \"<SHA256>\",\n\"...\": \"<SHA256>\"} }}} Schema 2 embeds that unchanged schema-1 object as\njob_registry and adds one complete control closure used only for\naction=manage. Its base current release, interpreter, scientific runner and\ncompatibility modules are explicitly bound. authorize and every run command\n(including help) keep scientific-registry routing. Old dispatchers reject\nschema 2 rather than ignoring its control identity. Schema 3 wraps the exact\noriginal schema-1/2 map as original_routing and adds one complete observation\nclosure. Only status/read/fetch for explicitly listed existing job UUIDs with\nthe retained base runner can select it. The closure may change only the\nadapter source; every other Python module and interpreter is bound to the\noriginal release. Scientific execution and manage routing stay on the retained\nmap. Old phase observations are neither rewritten nor backfilled. Every Python\nsource in a selected release must be in files, including all six required\nadapter modules. Interpreter symlinks may resolve into the trusted SDK\ninstallation; release/config/ledger paths may not contain symlinks. The SDK\nvenv and its dependencies remain part of the operator's existing trusted\ninstallation. Retain an entry for every runner hash present in the historical\njobs ledger. Only an existing, valid ledger proves a new submit key is absent.\nMissing state, ambiguous identity, unknown runners and changed releases fail\nclosed. No ledger, payload, profile or runner is rewritten. The selected\noriginal account launcher is exec'd in a fresh isolated Python process and\nkeeps its own identity guards.\n\npositional arguments:\n  account\n  {authorize,manage,run}\n  args\n\noptions:\n  -h, --help            show this help message and exit\n  --provision-key PROVISION_KEY\n"
+  },
+  "tmp_is_not_build_target": true
+}
