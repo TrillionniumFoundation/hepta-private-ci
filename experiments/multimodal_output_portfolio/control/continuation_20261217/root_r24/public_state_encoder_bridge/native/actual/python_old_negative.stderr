@@ -1,0 +1,33 @@
+test_payload_is_retained_beyond_latent (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_payload_is_retained_beyond_latent) ... FAIL
+test_plant_context_and_budget_are_retained (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_plant_context_and_budget_are_retained) ... FAIL
+test_cached_or_disconnected_tape_is_rejected (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_cached_or_disconnected_tape_is_rejected) ... 
+  test_cached_or_disconnected_tape_is_rejected (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_cached_or_disconnected_tape_is_rejected) (reason='cache leaf') ... FAIL
+
+======================================================================
+FAIL: test_payload_is_retained_beyond_latent (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_payload_is_retained_beyond_latent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/test_public_state_encoder_bridge.py", line 40, in test_payload_is_retained_beyond_latent
+    self.assertNotEqual(left.key(), right.key())
+AssertionError: (b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',) == (b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',)
+
+======================================================================
+FAIL: test_plant_context_and_budget_are_retained (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_plant_context_and_budget_are_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/test_public_state_encoder_bridge.py", line 47, in test_plant_context_and_budget_are_retained
+    self.assertNotEqual(root.key(), child.key())
+AssertionError: (b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',) == (b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',)
+
+======================================================================
+FAIL: test_cached_or_disconnected_tape_is_rejected (test_public_state_encoder_bridge.PublicStateAndCreditTests.test_cached_or_disconnected_tape_is_rejected) (reason='cache leaf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/test_public_state_encoder_bridge.py", line 67, in test_cached_or_disconnected_tape_is_rejected
+    with self.assertRaisesRegex(ValueError, "fresh differentiable unit graph required"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.996s
+
+FAILED (failures=3)

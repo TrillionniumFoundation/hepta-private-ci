@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.finite-ndu.interval-width-first-check.v1",
+  "kind": "actual_pure_JS_rejection_no_native",
+  "original_protocol": {
+    "bytes": 4420,
+    "sha256": "728a1ee82d2977d29399921cd7fe0efefe77ddbc76e978b5d4c893e5e15d01d7",
+    "git_blob": "a6e9a6df8b5852d8197835607622aa26bcbb35bf",
+    "normal_fullfetch": true
+  },
+  "original_checker": {
+    "bytes": 14419,
+    "sha256": "4e8d36ee5255acb045929ba7f5059ea8a761d28804247df49fb847711831c9f6",
+    "git_blob": "5721060591bbac5d3224579eb9da85db57dbd112",
+    "normal_fullfetch": true
+  },
+  "failure": "Error: finite NDU: two-level certified inverse width",
+  "cause": "For an interval continuation, lower and upper inverse endpoints are rounded separately. Each is at most one grid spacing from its exact value, so width recurrence needs two spacings, not one. Single-point inverse width remains one spacing.",
+  "scope": "Finite fixture/kernel/grid unchanged; proof/numerical certificate corrected before general-theorem delivery. No model or historical result affected."
+}

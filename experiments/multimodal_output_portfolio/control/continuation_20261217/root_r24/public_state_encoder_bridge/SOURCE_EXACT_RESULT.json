@@ -1,0 +1,370 @@
+{
+  "schema": "hepta.public-state-embedding-credit.static-exact-check.v1",
+  "passed": true,
+  "checks": 3118,
+  "input_pins": {
+    "bridge": {
+      "bytes": 15706,
+      "sha256": "607a7c756e97d672f371247ef948a40761f280fa5ee40ac9f571a7fd3ce077cb",
+      "git_blob": "c19865ade11778f6abe0d8effffe8ee2c1da9923"
+    },
+    "protocol": {
+      "bytes": 7914,
+      "sha256": "a6db5492be77c0c4ee92578c6bf246f6284b42adcfd7c987537143eaa7b11682",
+      "git_blob": "49874f8c718eec4236101a87f214346ed6241997"
+    },
+    "tests": {
+      "bytes": 6156,
+      "sha256": "21eaa7f98c8dd163f4dad94d73a94ce5d780e9ab5bf86ec71ceedb543af9170b",
+      "git_blob": "02b08c04ef7274869ccc1b74b9fbf6b9bd173ff1"
+    },
+    "model": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "joint": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "interface": {
+      "bytes": 10682,
+      "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96",
+      "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c"
+    },
+    "R2": {
+      "bytes": 71983,
+      "sha256": "b20ac3ad7059118974705e0fdfe45cf441af43636ca343f0594a085afae27e16",
+      "git_blob": "abb487def11865ce85d0bab604ab6531e1163ffd"
+    },
+    "R3": {
+      "bytes": 101376,
+      "sha256": "dfd83365a736e7fb348431bce42c9acec708e45a2b09f06e1ffbc76976f683a8",
+      "git_blob": "27a83e4f1de683f6315143cc554983ebfd31b722"
+    },
+    "encoder": {
+      "bytes": 21015,
+      "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+      "git_blob": "07ba1c6ca18c173835879fe355edb44ce5f7bd21"
+    },
+    "caller": {
+      "bytes": 29784,
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4"
+    },
+    "theory": {
+      "bytes": 34133,
+      "sha256": "e7f789570995aa1f41d7ee8e09456a2bd3894325443fa5b53cb6fb7fa0cd6feb",
+      "git_blob": "ff91bf0378059ce39be377721ef6d3e8669b5903"
+    },
+    "rational": {
+      "bytes": 2880,
+      "sha256": "6d23f76fc1cf1f8b2ad8639c00a6b6bf1d3e4e72b07d55227efdbbc8f5363ef3",
+      "git_blob": "73f1a54100fbd54d31e521007cb88a7853704537"
+    }
+  },
+  "actual_source_findings": {
+    "typed_cached_embedding_shape": [
+      4,
+      768
+    ],
+    "latent_words": 16,
+    "flow_inputs": 44,
+    "foundation_encoder_cache_forward_uses_inference_mode": true,
+    "cached_downstream_tensor_has_no_upstream_graph": true,
+    "current_payload_dependency_preserved": true,
+    "frozen_R3_source_unmodified": true,
+    "R3_shadow_law_history_allocation_feedback_derivatives_frozen": true
+  },
+  "public_contract_fixtures": {
+    "same_latent_different_bytes_distinguished": true,
+    "private_sign_excluded": true,
+    "budget_retained": true,
+    "changed_context_fields": [
+      "checkpoint",
+      "runtime",
+      "closure",
+      "family",
+      "beta",
+      "price"
+    ],
+    "target_only_changes_excluded_from_cache_binding": true,
+    "public_actor_order_invariant": true,
+    "fixture_reachability_claimed": false,
+    "Python_state_class_executed": false
+  },
+  "exact_fusion_pullback": {
+    "layout": [
+      4,
+      4,
+      768
+    ],
+    "at_preactivation_zero": true,
+    "root_weight": [
+      "1",
+      "8"
+    ],
+    "nonzero_coordinates": 12,
+    "rows": [
+      {
+        "mode": 0,
+        "mask": 1,
+        "nonzero": [
+          {
+            "coordinate": 0,
+            "value": [
+              "1",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 1,
+            "value": [
+              "1",
+              "4"
+            ]
+          },
+          {
+            "coordinate": 2,
+            "value": [
+              "3",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 3,
+            "value": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 1,
+        "mask": 0,
+        "nonzero": []
+      },
+      {
+        "mode": 2,
+        "mask": 1,
+        "nonzero": [
+          {
+            "coordinate": 0,
+            "value": [
+              "9",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 1,
+            "value": [
+              "5",
+              "4"
+            ]
+          },
+          {
+            "coordinate": 2,
+            "value": [
+              "11",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 3,
+            "value": [
+              "3",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 3,
+        "mask": 1,
+        "nonzero": [
+          {
+            "coordinate": 0,
+            "value": [
+              "13",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 1,
+            "value": [
+              "7",
+              "4"
+            ]
+          },
+          {
+            "coordinate": 2,
+            "value": [
+              "15",
+              "8"
+            ]
+          },
+          {
+            "coordinate": 3,
+            "value": [
+              "2",
+              "1"
+            ]
+          }
+        ]
+      }
+    ],
+    "actual_Torch_executed": false
+  },
+  "upstream_nonidentifiability": {
+    "family": "E_a(t)=(1,a*t)/sqrt(1+a^2*t^2) at t=0",
+    "cache": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "cotangent": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "two_derivatives": [
+      {
+        "a": 1,
+        "unit": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "unit_derivative": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "parameter_credit": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "a": 2,
+        "unit": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "unit_derivative": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        "parameter_credit": [
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "real_foundation_model_counterexample_claimed": false
+  },
+  "normalization": {
+    "pooled": [
+      [
+        "3",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ]
+    ],
+    "norm": [
+      "5",
+      "1"
+    ],
+    "unit": [
+      [
+        "3",
+        "5"
+      ],
+      [
+        "4",
+        "5"
+      ]
+    ],
+    "cotangent": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "pulled": [
+      [
+        "16",
+        "125"
+      ],
+      [
+        "-12",
+        "125"
+      ]
+    ],
+    "scope": "smooth real Euclidean normalization at norm5"
+  },
+  "prepared_native_methods": [
+    "test_payload_is_retained_beyond_latent",
+    "test_plant_context_and_budget_are_retained",
+    "test_private_sign_is_not_a_state_coordinate",
+    "test_cached_or_disconnected_tape_is_rejected",
+    "test_actual_fusion_credit_composes_once"
+  ],
+  "scope": {
+    "Python_compilation": false,
+    "native_tests": false,
+    "foundation_encoder_forwards": 0,
+    "actual_R3_proxy_calls": 0,
+    "encoder_parameter_VJP_calls": 0,
+    "H_calls": 0,
+    "ref_mutations": 0,
+    "new_repository_semantic_coverage": 0,
+    "source_only_implementation_is_not_actual_training": true
+  }
+}

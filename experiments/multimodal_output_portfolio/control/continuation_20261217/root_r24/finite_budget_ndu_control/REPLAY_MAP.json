@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.finite-budget-ndu.replay-map.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "checker": {
+    "bytes": 14733,
+    "sha256": "695d0e4936d2f63234eedbe82d99074a2dd2e8c747d1c4f4f49bbac85a21dc3f",
+    "git_blob": "efc14beb8f3c0893a2639749b59d3b3fbf73375b"
+  },
+  "result": {
+    "bytes": 406867,
+    "sha256": "45dbdfd42a64d094ae747c0d398cdc9bc39a971bf0d2b056a9e584aec3a8b308",
+    "git_blob": "24e1665a10d0fa7dfcae4c89ce17eb67477df270"
+  },
+  "proof": {
+    "bytes": 34133,
+    "sha256": "e7f789570995aa1f41d7ee8e09456a2bd3894325443fa5b53cb6fb7fa0cd6feb",
+    "git_blob": "ff91bf0378059ce39be377721ef6d3e8669b5903"
+  },
+  "integrity": {
+    "bytes": 3138,
+    "sha256": "3ccaaa49e1593d93b538b6edd7e2965d815389776cc4c418fdbc17fc3e3717fd",
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "inputs": {
+    "assessment": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "core": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "registration": {
+      "bytes": 24159,
+      "sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+      "git_blob": "83e41bebd397a4d3aa1c1728eee3d87ff7e3cccd"
+    },
+    "jumpProof": {
+      "bytes": 17047,
+      "sha256": "022176574f32326b576ae982edbaafaaf5f88207f968e4afa683a85fd5c0e8ba",
+      "git_blob": "003962027b1363b8af4eeee3951b280e409f0b4f"
+    },
+    "protocol": {
+      "bytes": 4968,
+      "sha256": "a533cd407ccdaa712871df39507fa745c4a533e6223ca78c2de2baa826448f80",
+      "git_blob": "7234d313f71a7934fd355f04998c54a47ac03c4d"
+    },
+    "rational": {
+      "bytes": 2880,
+      "sha256": "6d23f76fc1cf1f8b2ad8639c00a6b6bf1d3e4e72b07d55227efdbbc8f5363ef3",
+      "git_blob": "73f1a54100fbd54d31e521007cb88a7853704537"
+    }
+  },
+  "support": {
+    "old_protocol": {
+      "bytes": 4420,
+      "sha256": "728a1ee82d2977d29399921cd7fe0efefe77ddbc76e978b5d4c893e5e15d01d7",
+      "git_blob": "a6e9a6df8b5852d8197835607622aa26bcbb35bf"
+    },
+    "old_checker": {
+      "bytes": 14419,
+      "sha256": "4e8d36ee5255acb045929ba7f5059ea8a761d28804247df49fb847711831c9f6",
+      "git_blob": "5721060591bbac5d3224579eb9da85db57dbd112"
+    },
+    "old_failure": {
+      "bytes": 1039,
+      "sha256": "7850f11bbbd92710975da34c6255e15b3a57e613319012c80800f77ee82862b8",
+      "git_blob": "1bdb0d2718c9bd892f8b221fa1dd52c3d8851d8d"
+    },
+    "shared_core": {
+      "bytes": 71983,
+      "sha256": "b20ac3ad7059118974705e0fdfe45cf441af43636ca343f0594a085afae27e16",
+      "git_blob": "abb487def11865ce85d0bab604ab6531e1163ffd"
+    },
+    "HIA_delivery": {
+      "bytes": 8333,
+      "sha256": "e6e34de8a827211c212789748811ea2184d9227334fa71df10fa5fc4c21ad2dc",
+      "git_blob": "ac458a3243f4a4c2943e977689cd979df72ced83"
+    },
+    "HIA_result": {
+      "bytes": 146109,
+      "sha256": "c13a84651b688409a4c1e9954b3e14d79748025e38c6b575989c0e19bc785c3d",
+      "git_blob": "061a4acb4f1bc46b508ff21840c506c951472837"
+    }
+  },
+  "invocation": [
+    "Fetch each pin as its complete original UTF-8 text and verify Git blob, SHA256 and byte length.",
+    "const I = new Function(integritySource)();",
+    "const makeRational = eval('(' + inputs.rational + ')');",
+    "const verify = new Function(checkerSource + ';return verifyFiniteBudgetNdu;')();",
+    "const actual = verify(makeRational, inputs, I);",
+    "const serialized = JSON.stringify(actual, null, 2) + '\\n';",
+    "Require serialized === complete expected result text, not only passed === true."
+  ],
+  "input_order": [
+    "assessment",
+    "core",
+    "registration",
+    "jumpProof",
+    "protocol",
+    "rational"
+  ],
+  "former_rejection_reproduction": [
+    "Keep the same input fields, except set inputs.protocol to original protocol a6e9a6df8b5852d8197835607622aa26bcbb35bf.",
+    "Load old checker 5721060591bbac5d3224579eb9da85db57dbd112 and call its same verifyFiniteBudgetNdu function.",
+    "Expect exact Error: finite NDU: two-level certified inverse width.",
+    "Do not replace the retained original rejection observation."
+  ],
+  "implementation_scope": "Exact rational JavaScript only. No model, Python, native, H, reference mutation or new fixed-repository semantic coverage. General hypotheses proved in companion text, not inferred from finite grid checks.",
+  "verification": {
+    "assertions": 6748,
+    "inverse_calls": 695,
+    "inverse_comparisons": 55600,
+    "local_domain_rows": 125,
+    "finite_jump_rows": 400,
+    "feedback_policies": 16,
+    "open_loop_schedules": 4
+  },
+  "HIA_scope": {
+    "fixed_head": "same 3072-dimensional image head",
+    "complete_input_cases": 4,
+    "output_words_per_case": 3072,
+    "bytes_per_response": 12292,
+    "total_response_bytes": 49168,
+    "four_modalities_qualified": false,
+    "encoder_training_qualified": false
+  }
+}

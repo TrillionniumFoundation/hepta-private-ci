@@ -1,0 +1,129 @@
+{
+  "R3_diagnostic_calls": 0,
+  "actual_limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      16777216,
+      16777216
+    ],
+    "NOFILE": [
+      256,
+      256
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "arm": "control",
+  "collected_ids": [
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_actual_fusion_credit_composes_once",
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_cached_or_disconnected_tape_is_rejected",
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_payload_is_retained_beyond_latent",
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_plant_context_and_budget_are_retained",
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_private_sign_is_not_a_state_coordinate"
+  ],
+  "cpu_seconds": 2.512045559,
+  "dependency_installations": 0,
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_private_sign_is_not_a_state_coordinate"
+    },
+    {
+      "event": "success",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_private_sign_is_not_a_state_coordinate"
+    },
+    {
+      "event": "stop",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_private_sign_is_not_a_state_coordinate"
+    },
+    {
+      "event": "start",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_actual_fusion_credit_composes_once"
+    },
+    {
+      "event": "success",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_actual_fusion_credit_composes_once"
+    },
+    {
+      "event": "stop",
+      "id": "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_actual_fusion_credit_composes_once"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 0,
+  "foundation_encoder_forward_calls": 0,
+  "foundation_encoder_parameter_vjps": 0,
+  "function_monkeypatches": 0,
+  "input_sha256": "6cdd5ee76bd65c977214b0b8a86d77fe66865c67a9cdd909558d7c178113869c",
+  "module_origins": {
+    "neural_media_codecs": {
+      "bytes": 11489,
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/source_dependencies/neural_media_codecs.py",
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    "neural_media_model": {
+      "bytes": 42699,
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/source_dependencies/neural_media_model.py",
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+    },
+    "public_state_encoder_bridge": {
+      "bytes": 15641,
+      "git_blob": "49444e16d3ffc427de77034e2fd7dacffdd98419",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/public_state_encoder_bridge.py",
+      "sha256": "6d6b0b3ebd3490db1b6d49af1fdce220f744104c9192de4d289fbd24b3fc8e9c"
+    },
+    "test_public_state_encoder_bridge": {
+      "bytes": 6156,
+      "git_blob": "02b08c04ef7274869ccc1b74b9fbf6b9bd173ff1",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-public-state-credit-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/public_state_encoder_bridge/test_public_state_encoder_bridge.py",
+      "sha256": "21eaa7f98c8dd163f4dad94d73a94ce5d780e9ab5bf86ec71ceedb543af9170b"
+    }
+  },
+  "nice": 15,
+  "optimizer_calls": 0,
+  "peak_process_rss_bytes": 303738880,
+  "phase": "old_positive",
+  "requested_ids": [
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_private_sign_is_not_a_state_coordinate",
+    "test_public_state_encoder_bridge.PublicStateAndCreditTests.test_actual_fusion_credit_composes_once"
+  ],
+  "runtime": {
+    "cpu_autocast": false,
+    "default_dtype": "torch.float32",
+    "grad_enabled": true,
+    "inference_mode": false,
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "torch_config_sha256": "cd818ce1023b8ac3851c5dfc430f9b0c42fcf72d1d3fe1caba197aae9e73e0cc",
+    "torch_git_version": "5c4886908584029761b579af026dcfb627c84070",
+    "torch_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/lib/python3.12/site-packages/torch",
+    "torch_threads": [
+      1,
+      1
+    ]
+  },
+  "schema": "hepta.public-state-credit.python-worker.v1",
+  "scope": "Five prepared methods only. Real NeuralMedia.initial is called only by the fusion method using its fixed synthetic sparse fixture. No foundation encoder, R3 producer/loss, bank, optimizer or model CLI executes. Synthetic negative controls are not historical product failures.",
+  "skips": 0,
+  "successes": 2,
+  "testsRun": 2,
+  "unexpected_successes": 0,
+  "wall_seconds": 2.768404161091894,
+  "wasSuccessful": true,
+  "worker_exit_code": 0
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.finite-budget-ndu.delivery.v1",
+  "status": "complete_exact_JS_and_proof_peer_requested",
+  "scope": "New finite-control and autonomous finite-jump theorems; no historical score, registration, native output, model result or fixed semantic-coverage count changed.",
+  "files": {
+    "proof": {
+      "bytes": 34133,
+      "sha256": "e7f789570995aa1f41d7ee8e09456a2bd3894325443fa5b53cb6fb7fa0cd6feb",
+      "git_blob": "ff91bf0378059ce39be377721ef6d3e8669b5903"
+    },
+    "protocol": {
+      "bytes": 4968,
+      "sha256": "a533cd407ccdaa712871df39507fa745c4a533e6223ca78c2de2baa826448f80",
+      "git_blob": "7234d313f71a7934fd355f04998c54a47ac03c4d"
+    },
+    "checker": {
+      "bytes": 14733,
+      "sha256": "695d0e4936d2f63234eedbe82d99074a2dd2e8c747d1c4f4f49bbac85a21dc3f",
+      "git_blob": "efc14beb8f3c0893a2639749b59d3b3fbf73375b"
+    },
+    "result": {
+      "bytes": 406867,
+      "sha256": "45dbdfd42a64d094ae747c0d398cdc9bc39a971bf0d2b056a9e584aec3a8b308",
+      "git_blob": "24e1665a10d0fa7dfcae4c89ce17eb67477df270"
+    },
+    "replay_map": {
+      "bytes": 5027,
+      "sha256": "aa798b1d532e31f96687f06287273f3d5c3ab53575576ccf74e8ea061a4562d1",
+      "git_blob": "9f9294356e57a7c094d198bd858d9097db3b4335"
+    }
+  },
+  "preserved_rejected_attempt": {
+    "protocol": {
+      "bytes": 4420,
+      "sha256": "728a1ee82d2977d29399921cd7fe0efefe77ddbc76e978b5d4c893e5e15d01d7",
+      "git_blob": "a6e9a6df8b5852d8197835607622aa26bcbb35bf"
+    },
+    "checker": {
+      "bytes": 14419,
+      "sha256": "4e8d36ee5255acb045929ba7f5059ea8a761d28804247df49fb847711831c9f6",
+      "git_blob": "5721060591bbac5d3224579eb9da85db57dbd112"
+    },
+    "observed_failure": {
+      "bytes": 1039,
+      "sha256": "7850f11bbbd92710975da34c6255e15b3a57e613319012c80800f77ee82862b8",
+      "git_blob": "1bdb0d2718c9bd892f8b221fa1dd52c3d8851d8d"
+    }
+  },
+  "exact_outcomes": {
+    "assertions": 6748,
+    "inverse_calls": 695,
+    "dyadic_inverse_comparisons": 55600,
+    "all_feedback_policies": 16,
+    "all_open_loop_schedules": 4,
+    "finite_generator_rows": 400,
+    "strict_feedback_gap_lower": [
+      "94185336515645013080865",
+      "1208925819614629174706176"
+    ],
+    "local_continuation_contraction": [
+      "8",
+      "9"
+    ],
+    "finite_budget_value_error": "9 epsilon (1-(8/9)^B), exact boundary and cube-valued approximate array",
+    "inverse_full_width": "18 tau (1-(8/9)^B), exact terminal boundary",
+    "new_clock_global_error": "D Delta^2 sum_{k<n}(1+Delta/8)^(-k) <= D n Delta^2",
+    "exact_complete_gradient": [
+      "-40",
+      "291"
+    ],
+    "shared_two_constant_policy_relaxation_gap": [
+      "1",
+      "4"
+    ],
+    "flat_terminal_time_inconsistency_gap": [
+      "2017",
+      "1048576"
+    ]
+  },
+  "source_boundaries": {
+    "actual_NDU": "h(u)=9u/8+u^3/64; kappa=1/4; actual [0,1] domain; public conditional grouping; external eight-root mean",
+    "new_clock": "h_Delta(u)=u+Delta*(u/8+u^3/64), P_Delta=I+Delta Q; fixed finite autonomous Q/action sets; Delta Lambda<=1",
+    "reset": "Gamma retains full squared reset-value differences; immediate resets need explicit boundary, not an invented Poisson intensity",
+    "actual_encoder": "Frozen J1/R1/R2 source contracts explicitly keep encoder VJP zero; this supplement derives the missing full chain rule but does not claim runtime execution",
+    "HIA": "Same fixed 3072-dimensional image head, four complete input cases; not four modality heads, tensor AD, GPU or full-model training"
+  },
+  "verification_scope": {
+    "pure_JS": true,
+    "H_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "encoder_calls": 0,
+    "ref_mutations": 0,
+    "new_fixed_repository_semantic_coverage": 0
+  },
+  "peer": {
+    "requested_from": "policy_geometry_r20",
+    "full_peer_completed_at_freeze": false,
+    "short_prior_constant_review": "M,L,C,D and CE two-sided bound independently confirmed; final full proof/replay pending"
+  },
+  "publication_paths": {
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/PROOF.md": {
+      "bytes": 34133,
+      "sha256": "e7f789570995aa1f41d7ee8e09456a2bd3894325443fa5b53cb6fb7fa0cd6feb",
+      "git_blob": "ff91bf0378059ce39be377721ef6d3e8669b5903"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/PROTOCOL.md": {
+      "bytes": 4968,
+      "sha256": "a533cd407ccdaa712871df39507fa745c4a533e6223ca78c2de2baa826448f80",
+      "git_blob": "7234d313f71a7934fd355f04998c54a47ac03c4d"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/verify_finite_budget_ndu.js": {
+      "bytes": 14733,
+      "sha256": "695d0e4936d2f63234eedbe82d99074a2dd2e8c747d1c4f4f49bbac85a21dc3f",
+      "git_blob": "efc14beb8f3c0893a2639749b59d3b3fbf73375b"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/RESULT.json": {
+      "bytes": 406867,
+      "sha256": "45dbdfd42a64d094ae747c0d398cdc9bc39a971bf0d2b056a9e584aec3a8b308",
+      "git_blob": "24e1665a10d0fa7dfcae4c89ce17eb67477df270"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/REPLAY_MAP.json": {
+      "bytes": 5027,
+      "sha256": "aa798b1d532e31f96687f06287273f3d5c3ab53575576ccf74e8ea061a4562d1",
+      "git_blob": "9f9294356e57a7c094d198bd858d9097db3b4335"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/rejected_width_v1/PROTOCOL.md": {
+      "bytes": 4420,
+      "sha256": "728a1ee82d2977d29399921cd7fe0efefe77ddbc76e978b5d4c893e5e15d01d7",
+      "git_blob": "a6e9a6df8b5852d8197835607622aa26bcbb35bf"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/rejected_width_v1/verify_finite_budget_ndu.js": {
+      "bytes": 14419,
+      "sha256": "4e8d36ee5255acb045929ba7f5059ea8a761d28804247df49fb847711831c9f6",
+      "git_blob": "5721060591bbac5d3224579eb9da85db57dbd112"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/rejected_width_v1/FAILURE.json": {
+      "bytes": 1039,
+      "sha256": "7850f11bbbd92710975da34c6255e15b3a57e613319012c80800f77ee82862b8",
+      "git_blob": "1bdb0d2718c9bd892f8b221fa1dd52c3d8851d8d"
+    }
+  },
+  "delivery_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/finite_budget_ndu_control/DELIVERY.json",
+  "retained_limits": [
+    "No encoder sufficiency or shared-theta global attainability proof",
+    "No full diffusion/impulse/infinite-activity theorem",
+    "No actual MKL uniform-error qualification",
+    "No new scientific/native experiment",
+    "No claimed closure of unreviewed repository denominator"
+  ]
+}

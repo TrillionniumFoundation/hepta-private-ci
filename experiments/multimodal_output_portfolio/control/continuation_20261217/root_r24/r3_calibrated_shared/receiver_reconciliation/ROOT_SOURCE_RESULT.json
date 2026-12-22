@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.r3.reconciliation-receiver-source-check.v1",
+  "passed": true,
+  "checks": 43,
+  "check_names": [
+    "complete pinned before",
+    "complete pinned after",
+    "complete pinned delta",
+    "complete pinned binding",
+    "complete pinned fresh_request",
+    "complete pinned fresh_launch",
+    "complete pinned fresh_status",
+    "all three actual same-key request/response pairs",
+    "whole actual request 0",
+    "whole actual reconciliation 0",
+    "whole actual request 1",
+    "whole actual reconciliation 1",
+    "whole actual request 2",
+    "whole actual reconciliation 2",
+    "only launch binding and optional provenance changes",
+    "whole forward source span",
+    "whole forward source span",
+    "whole v2 source reconstructed",
+    "whole reverse source span",
+    "whole reverse source span",
+    "whole original receiver exactly preserved",
+    "whole v2 JavaScript parses",
+    "exact isolated launch helper scope",
+    "actual reconciliation binding 0",
+    "actual reconciliation binding 1",
+    "actual reconciliation binding 2",
+    "ordinary original launch produces no new provenance field",
+    "optional ordinary expected id agrees",
+    "explicit synthetic rejection missing expected id",
+    "explicit synthetic rejection wrong expected id",
+    "explicit synthetic rejection missing prior binding",
+    "explicit synthetic rejection altered prior binding",
+    "explicit synthetic rejection wrong probe scope",
+    "explicit synthetic rejection unregistered original-loss scope",
+    "explicit synthetic rejection new or retried launch",
+    "explicit synthetic rejection forged reused=false under recovery statement",
+    "explicit synthetic rejection nonboolean reused",
+    "explicit synthetic rejection wrong immutable request key",
+    "explicit synthetic rejection nonce mismatch",
+    "explicit synthetic rejection missing nonce",
+    "explicit synthetic rejection durable log mismatch",
+    "explicit synthetic rejection nonoriginal reconciliation bytes",
+    "explicit synthetic rejection wrong ordinary expected id"
+  ],
+  "input_pins": {
+    "before": {
+      "bytes": 60538,
+      "sha256": "65aa7ec363ca732495567b7e872bf45e925fdc41326231fa6e1909892b1ec48b",
+      "git_blob": "dd253728f6e1de8d7e909f0450ba9436f08a7a4a"
+    },
+    "after": {
+      "bytes": 64030,
+      "sha256": "c1646e24e8c1c3df75854513e7ade43164067bd965160a555993330d887acaad",
+      "git_blob": "028c53615518f239acc262d6f1e32ebddbe989fd"
+    },
+    "delta": {
+      "bytes": 5349,
+      "sha256": "bf247fb50a14e5148541b7322861e572d8fb3439a19a4eed15c0d1c5d20eda6e",
+      "git_blob": "c9c54195f1ec1af10e0267badfbf45d93964e442"
+    },
+    "binding": {
+      "bytes": 2623,
+      "sha256": "2f1620be629ee485358d54a08379d4f37ff8e4766c73465dd65eb5f46378a46a",
+      "git_blob": "2b8356158a8b3c3a78cd588b312e75124ee28eea"
+    },
+    "fresh_request": {
+      "bytes": 587228,
+      "sha256": "1e2de6834fc62c8cce82f984d7bd48ea22f57955572c14b290abe5164da8324e",
+      "git_blob": "85e650348c8ccafa2f175b2831905f24f7303763"
+    },
+    "fresh_launch": {
+      "bytes": 79475,
+      "sha256": "8a7e6937a70fe4470ac889416ee4ffefa99233c95bd082b556fa4bb2c467f5b2",
+      "git_blob": "3eb64d2f70e7e56015530c77f8bd97d12160f407"
+    },
+    "fresh_status": {
+      "bytes": 730,
+      "sha256": "66353d9fc1c5f1a3864143ce4ef7959d24e43239881e8382296639daed10e06b",
+      "git_blob": "02dd4d97b0b34037cc5a4f6687d6d1be2ca8950c"
+    },
+    "requests": [
+      {
+        "bytes": 587246,
+        "sha256": "47674443a0cab6171bd5513455fbaef4892a397bbed232e1b985d9331ebd102a",
+        "git_blob": "1635f031153c2e2c56c42b60326f5f219ec2c1f6"
+      },
+      {
+        "bytes": 590405,
+        "sha256": "974876daed6e2f4de388273d19925b19dbecfa1a4e1f95c4c8ca8f2e530d2a81",
+        "git_blob": "58542f4f68421b9ed9ca3ff02718462153be6b6b"
+      },
+      {
+        "bytes": 590423,
+        "sha256": "f4ed51b25e4814c157028e78c6ea499b53592c1c854ad7e4d77025f3d48b7510",
+        "git_blob": "8edb66408b2720e3236aa73bd23d3ab86d8a1a32"
+      }
+    ],
+    "reconciliations": [
+      {
+        "bytes": 80133,
+        "sha256": "b245df10a2e86ceb14d8b087f3423b90f12f17afc496b926ca3de70c7034d906",
+        "git_blob": "6747e5e88b7c049c78325e7af9b8cf4302530033"
+      },
+      {
+        "bytes": 80133,
+        "sha256": "5f7ad6e119e3030c41c14df81928d00e7892b259eff5b79f4fd00215fe766994",
+        "git_blob": "35a83d2a825104524eb65bca84c27fc2b0339382"
+      },
+      {
+        "bytes": 80132,
+        "sha256": "7bdddc22b53cd3fbf36eed979c91ff8a70b576a1ee7d08c70d5f8c53c0bbb66b",
+        "git_blob": "01ea14055e49b2c5d50b2af17561421955e76c67"
+      }
+    ]
+  },
+  "source_operations": 2,
+  "whole_original_receiver_preserved": true,
+  "actual_reconciliation_binding_cases": 3,
+  "ordinary_launch_binding_cases": 2,
+  "synthetic_rejections": 15,
+  "reconciliation_observations": [
+    {
+      "kind": "same-key-existing-original-job-reconciliation",
+      "expected_original_job_id": "1a29edfb037-d253-beb2",
+      "response_reused": true,
+      "response_retried_launch": false,
+      "response_launch": null,
+      "reconciliation": {
+        "bytes": 80133,
+        "sha256": "b245df10a2e86ceb14d8b087f3423b90f12f17afc496b926ca3de70c7034d906",
+        "git_blob": "6747e5e88b7c049c78325e7af9b8cf4302530033"
+      },
+      "prior_observed_binding": {
+        "bytes": 2623,
+        "sha256": "2f1620be629ee485358d54a08379d4f37ff8e4766c73465dd65eb5f46378a46a",
+        "git_blob": "2b8356158a8b3c3a78cd588b312e75124ee28eea"
+      },
+      "original_raw_launch_response_retained": false,
+      "initial_nonreused_observation_is_ROOT_recovery_assertion": true,
+      "scope": "The original non-reused launch was observed in this task but its raw response was lost on runtime replacement. The whole actual same-key response reports reused=true with no retried launch; its original id, exact request, nonce and durable terminal/log facts match. This is not a fabricated original launch response or a new scientific execution."
+    },
+    {
+      "kind": "same-key-existing-original-job-reconciliation",
+      "expected_original_job_id": "1a29ee41642-d253-bf08",
+      "response_reused": true,
+      "response_retried_launch": false,
+      "response_launch": null,
+      "reconciliation": {
+        "bytes": 80133,
+        "sha256": "5f7ad6e119e3030c41c14df81928d00e7892b259eff5b79f4fd00215fe766994",
+        "git_blob": "35a83d2a825104524eb65bca84c27fc2b0339382"
+      },
+      "prior_observed_binding": {
+        "bytes": 2623,
+        "sha256": "2f1620be629ee485358d54a08379d4f37ff8e4766c73465dd65eb5f46378a46a",
+        "git_blob": "2b8356158a8b3c3a78cd588b312e75124ee28eea"
+      },
+      "original_raw_launch_response_retained": false,
+      "initial_nonreused_observation_is_ROOT_recovery_assertion": true,
+      "scope": "The original non-reused launch was observed in this task but its raw response was lost on runtime replacement. The whole actual same-key response reports reused=true with no retried launch; its original id, exact request, nonce and durable terminal/log facts match. This is not a fabricated original launch response or a new scientific execution."
+    },
+    {
+      "kind": "same-key-existing-original-job-reconciliation",
+      "expected_original_job_id": "1a29eeaa9e6-d253-bf8c",
+      "response_reused": true,
+      "response_retried_launch": false,
+      "response_launch": null,
+      "reconciliation": {
+        "bytes": 80132,
+        "sha256": "7bdddc22b53cd3fbf36eed979c91ff8a70b576a1ee7d08c70d5f8c53c0bbb66b",
+        "git_blob": "01ea14055e49b2c5d50b2af17561421955e76c67"
+      },
+      "prior_observed_binding": {
+        "bytes": 2623,
+        "sha256": "2f1620be629ee485358d54a08379d4f37ff8e4766c73465dd65eb5f46378a46a",
+        "git_blob": "2b8356158a8b3c3a78cd588b312e75124ee28eea"
+      },
+      "original_raw_launch_response_retained": false,
+      "initial_nonreused_observation_is_ROOT_recovery_assertion": true,
+      "scope": "The original non-reused launch was observed in this task but its raw response was lost on runtime replacement. The whole actual same-key response reports reused=true with no retried launch; its original id, exact request, nonce and durable terminal/log facts match. This is not a fabricated original launch response or a new scientific execution."
+    }
+  ],
+  "scope": "Source and launch-binding checks only. The three status snapshots in these component cases are from the actual reconciliation responses; full new qualifications additionally require separately read H status/output and all original science files. No initial raw launch response is fabricated.",
+  "new_actual_scientific_qualifications": false,
+  "H_calls": 0,
+  "native_calls": 0,
+  "refs_changed": 0
+}

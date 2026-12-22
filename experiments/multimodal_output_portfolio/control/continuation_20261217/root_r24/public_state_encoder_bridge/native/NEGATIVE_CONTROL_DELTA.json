@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.public-state-credit.native-negative-control-delta.v1",
+  "source": {
+    "bytes": 15706,
+    "sha256": "607a7c756e97d672f371247ef948a40761f280fa5ee40ac9f571a7fd3ce077cb",
+    "git_blob": "c19865ade11778f6abe0d8effffe8ee2c1da9923"
+  },
+  "control": {
+    "bytes": 15641,
+    "sha256": "6d6b0b3ebd3490db1b6d49af1fdce220f744104c9192de4d289fbd24b3fc8e9c",
+    "git_blob": "49444e16d3ffc427de77034e2fd7dacffdd98419"
+  },
+  "kind": "synthetic_isolated_negative_control_not_historical_product",
+  "edits": [
+    {
+      "tag": "discard_public_state",
+      "before": "        # Keep literal bytes: never replace a state by its 16-dimensional latent.\n        # No private innovation, target, packet index or scorer field enters here.\n        return (self.binding.key(), self.root, self.history, self.remaining,\n                self.latent_words, self.feedback_words, self.mask_words,\n                self.current_payloads)",
+      "after": "        # Synthetic negative control: intentionally discard public state coordinates.\n        return (self.latent_words,)"
+    },
+    {
+      "tag": "cache_cotangent_as_parameter_credit",
+      "before": "    _unit_tensor(torch, cotangent)\n    need(unit_graph.requires_grad and not unit_graph.is_leaf and",
+      "after": "    _unit_tensor(torch, cotangent)\n    # Synthetic negative control: intentionally mislabel cache credit.\n    if unit_graph.is_leaf:\n        return tuple(cotangent.detach().clone() for _ in parameters)\n    need(unit_graph.requires_grad and not unit_graph.is_leaf and"
+    }
+  ],
+  "reverse": "Apply edits in reverse order replacing each after exactly once by before.",
+  "unchanged_test_source": {
+    "bytes": 6156,
+    "sha256": "21eaa7f98c8dd163f4dad94d73a94ce5d780e9ab5bf86ec71ceedb543af9170b",
+    "git_blob": "02b08c04ef7274869ccc1b74b9fbf6b9bd173ff1"
+  },
+  "claims": {
+    "frozen_R3_defect": false,
+    "actual_historical_failure": false,
+    "positive_methods": 2,
+    "negative_methods": 3,
+    "after_methods": 5
+  }
+}
