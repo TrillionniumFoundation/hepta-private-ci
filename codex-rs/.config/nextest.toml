@@ -127,3 +127,14 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# These target-host measurements alternate complete reference and production
+# computations at the same structural ceilings. Run the measurement cases one
+# at a time so their samples do not compete for the same bounded CPU pool.
+# Keep every original test, sample pair, assertion, timeout and retry policy.
+[test-groups.hepta_retrieval_measurements]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-memory-retrieval) & test(engram::tests::target_host_hnmf_)'
+test-group = 'hepta_retrieval_measurements'

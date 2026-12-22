@@ -270,6 +270,98 @@ jobs:
           raise SystemExit(0 if all(value == "success" for value in results.values()) else 1)
           PY
 
+      - name: Collect bounded diagnostic files
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python3 - <<'PY'
+          import hashlib, itertools, json, os, stat
+          from pathlib import Path
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          mode, run, attempt = (os.environ[key] for key in
+                                ("HIA_CONSUMER_MODE", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+          suffix = "-".join((mode, run, attempt))
+          output = temporary / ("hia-native-diagnostics-" + suffix)
+          output.mkdir()
+          owners = temporary / ("hia-native-" + suffix)
+          producer = temporary / ("hia-source-producer-" + suffix)
+          file_limit, total_limit, entry_limit = 16 * 1024**2, 64 * 1024**2, 4096
+          patterns = [
+              (owners, "summary.json"), (producer, "preparation.json"),
+              (producer, "cold.json"), (producer, "cold.cold/qualification.json"),
+              (owners, "logs/*.stderr"), (owners, "logs/*.stdout"),
+              (owners, "reports/*.json"), (owners, "reports/*.jsonl"),
+              (owners, "reports/*.xml"), (owners, "native/build.json"),
+              (temporary, f"hia-native-{mode}-linux-sandbox-{run}-{attempt}.log"),
+          ]
+          rows, searches, seen, total = [], [], set(), 0
+          for root, pattern in patterns:
+              matches = list(itertools.islice(root.glob(pattern), entry_limit + 1))
+              searches.append({"root": root.name, "pattern": pattern,
+                               "matches_seen": len(matches), "enumeration_limited": len(matches) > entry_limit})
+              for path in sorted(matches[:entry_limit]):
+                  relative = path.relative_to(temporary)
+                  if str(relative) in seen:
+                      continue
+                  seen.add(str(relative))
+                  if len(rows) == entry_limit:
+                      break
+                  row = {"path": str(relative)}
+                  rows.append(row)
+                  try:
+                      if any(temporary.joinpath(*relative.parts[:n]).is_symlink()
+                             for n in range(1, len(relative.parts) + 1)):
+                          row["omitted"] = "symbolic link"
+                          continue
+                      with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+                          before = os.fstat(stream.fileno())
+                          row["bytes"] = before.st_size
+                          if not stat.S_ISREG(before.st_mode):
+                              row["omitted"] = "not a regular file"
+                              continue
+                          if before.st_size > file_limit or total + before.st_size > total_limit:
+                              row["omitted"] = "file or total byte limit"
+                              continue
+                          raw = stream.read(file_limit + 1)
+                          after = os.fstat(stream.fileno())
+                      identity = lambda value: (value.st_dev, value.st_ino, value.st_size,
+                                                value.st_mtime_ns, value.st_ctime_ns)
+                      if len(raw) != before.st_size or identity(before) != identity(after):
+                          row["omitted"] = "changed during read"
+                          continue
+                      destination = output / "files" / relative
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(raw)
+                      total += len(raw)
+                      row["sha256"] = hashlib.sha256(raw).hexdigest()
+                      row["copy"] = str(destination.relative_to(output))
+                  except OSError as error:
+                      row["omitted"] = type(error).__name__
+              if len(rows) == entry_limit:
+                  break
+          manifest = {"schema": "hia.native.diagnostics.v1", "consumer": mode,
+                      "source_revision": os.environ["GITHUB_SHA"], "complete_qualification_evidence": False,
+                      "file_byte_limit": file_limit, "total_payload_byte_limit": total_limit,
+                      "entry_limit": entry_limit, "entry_limit_reached": len(rows) == entry_limit,
+                      "copied_bytes": total, "searches": searches, "files": rows}
+          raw = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+          if len(raw) > 4 * 1024**2:
+              raise ValueError("diagnostic manifest exceeds its 4 MiB bound")
+          (output / "manifest.json").write_bytes(raw)
+          PY
+
+      - name: Retain bounded diagnostics separately
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-native-diagnostics-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ runner.temp }}/hia-native-diagnostics-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/"
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Retain compact qualification evidence
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
