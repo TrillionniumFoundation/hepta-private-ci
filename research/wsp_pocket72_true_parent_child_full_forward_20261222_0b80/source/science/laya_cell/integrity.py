@@ -79,3 +79,34 @@ def verify_snapshot(root:Path,manifest:dict)->str:
   if not stat.S_ISREG(st.st_mode) or st.st_size!=item['size']:raise ContractError('SNAPSHOT_SIZE_MISMATCH:'+name)
   if sha_file(path)!=item.get('sha256'):raise ContractError('SNAPSHOT_HASH_MISMATCH:'+name)
  cfg=read_json(root/'encoder/config.json')
+ if cfg.get('model_type')!='modernbert' or cfg.get('auto_map'):raise ContractError('UNREVIEWED_ENCODER_ARCHITECTURE')
+ if any(p.suffix in {'.bin','.pt','.pth','.pkl'} for p in root.rglob('*') if p.is_file()):raise ContractError('PICKLE_CHECKPOINT_FORBIDDEN')
+ return digest(manifest)
+def acquire_pinned_snapshot(destination:Path,cache:Path|None=None)->dict:
+ """Verify cached or downloaded bytes against pinned Hub LFS/Git identities."""
+ from huggingface_hub import HfApi,hf_hub_download
+ if destination.exists():raise ContractError('SNAPSHOT_DESTINATION_EXISTS')
+ info=HfApi(token=False).model_info(LAYA_REPO,revision=LAYA_REVISION,files_metadata=True)
+ if info.sha!=LAYA_REVISION:raise ContractError('UPSTREAM_REVISION_CHANGED')
+ selected=[s for s in info.siblings if s.rfilename in ('model.safetensors','rl_agent_config.json') or s.rfilename.startswith(('encoder/','tokenizer/')) or s.rfilename.upper().startswith(('LICENSE','NOTICE'))]
+ if not REQUIRED<={s.rfilename for s in selected} or len(selected)>MAX_FILES:raise ContractError('UPSTREAM_REQUIRED_FILES_MISSING')
+ if any(type(s.size) is not int or s.size<0 for s in selected) or sum(s.size for s in selected)>MAX_MODEL_BYTES:raise ContractError('UPSTREAM_FILE_BUDGET')
+ destination.mkdir(mode=0o700,parents=True);inventory={}
+ for sibling in selected:
+  target=safe_child(destination,sibling.rfilename);target.parent.mkdir(parents=True,mode=0o700,exist_ok=True)
+  cached=safe_child(cache,sibling.rfilename) if cache else None
+  downloaded=cached if cached and cached.is_file() else Path(hf_hub_download(LAYA_REPO,sibling.rfilename,revision=LAYA_REVISION,token=False))
+  raw=downloaded.read_bytes()
+  if len(raw)!=sibling.size:raise ContractError('UPSTREAM_SIZE_MISMATCH:'+sibling.rfilename)
+  lfs=sibling.lfs;upstream=(getattr(lfs,'sha256',None) or (lfs.get('sha256') if isinstance(lfs,dict) else None)) if lfs else None
+  if upstream:
+   if hashlib.sha256(raw).hexdigest()!=upstream:raise ContractError('UPSTREAM_LFS_HASH_MISMATCH')
+  elif git_blob(raw)!=sibling.blob_id:raise ContractError('UPSTREAM_GIT_BLOB_MISMATCH')
+  with target.open('xb') as out:out.write(raw);out.flush();os.fsync(out.fileno())
+  target.chmod(0o400)
+  inventory[sibling.rfilename]={'size':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'upstream_blob':sibling.blob_id,'upstream_lfs_sha256':upstream}
+ result={'schema':'heptatrader.laya-base.v1','repository':LAYA_REPO,'revision':LAYA_REVISION,'code_commit':LAYA_CODE_COMMIT,'files':inventory,'provenance_scope':'PINNED_UPSTREAM_HASH_CHECK_NOT_VENDOR_SIGNATURE'}
+ verify_snapshot(destination,result)
+ with (destination/'base-manifest.json').open('xb') as out:out.write(canonical(result)+b'\n');out.flush();os.fsync(out.fileno())
+ (destination/'base-manifest.json').chmod(0o400)
+ return result
