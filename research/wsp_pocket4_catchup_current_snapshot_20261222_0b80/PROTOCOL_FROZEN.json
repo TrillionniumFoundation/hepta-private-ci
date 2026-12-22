@@ -1,0 +1,41 @@
+{
+  "schema": "wsp.pocket4.current-catchup-predicates.protocol.v1",
+  "status": "FROZEN_FOR_ONE_REVIEWED_READONLY_RESOURCE_CONTINUATION",
+  "execution_authorized": true,
+  "event": "wsp0b80-pocket4-current-catchup-predicates-once-v2",
+  "host": "pocket4",
+  "source": {
+    "name": "probe_current.DRAFT.py",
+    "bytes": 32994,
+    "sha256": "eace95d6f03c46c6a0155c140fc82dbe2655758030ccf801cae65ac38e69133c"
+  },
+  "parent_authorization": "ROOT reviewed the complete v2 source, diff, and review-index identities, then authorized one current-snapshot diagnostic using the unchanged source and bounds.",
+  "installed_source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+  "purpose": "Current stable configured-source predicate projection, not reproduction of a historical invocation",
+  "historical_exit6_input_identity_proven": false,
+  "current_process_environment_reconstructed": false,
+  "configuration": {
+    "path": "/home/alex/.config/heptatrader/execution.env",
+    "cap_bytes": 8192,
+    "required_sha256": "75380e4d6fc9496b5b8300e96f7f09d50e2baebce03739ec5232151d9db88e5a",
+    "owner_uid": 1000,
+    "mode": "0600",
+    "nlink": 1,
+    "changed_source_is_UNKNOWN": true
+  },
+  "derived_inputs": [
+    {
+      "role": "baseline",
+      "path_rule": "CREDENTIALS_DIRECTORY/hepta-fx-cash-baseline",
+      "body_cap": 16384,
+      "mode": "0400",
+      "optional": false
+    },
+    {
+      "role": "checkpoint",
+      "path_rule": "STATE_DIRECTORY/ib-fx-cash-restart-attestation",
+      "body_cap": 16384,
+      "mode": "0600",
+      "optional": true
+    },
+    {
