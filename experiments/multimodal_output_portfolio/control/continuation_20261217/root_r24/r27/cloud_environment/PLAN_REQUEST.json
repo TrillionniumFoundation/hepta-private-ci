@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--request-id",
+    "ndu-encoder-colab-environment-v1",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-colab-environment-observation-v1/observe_environment.py",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-colab-environment-observation-v1/PRIVATE_INPUTS.json",
+    "--colab-private-inputs-v1",
+    "--artifact",
+    "ENCODER_ENVIRONMENT.json"
+  ],
+  "cwd": "/",
+  "env": {},
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 180,
+  "idempotency_key": "ndu-encoder-colab-env-normal-plan-v1"
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.ndu-output-portfolio.r27-actual-milestone.v1",
+  "base_commit": "f5b2393549beca47920752ed8add4d6fa7e8f5bf",
+  "branch": "research/ndu-controlled-generation-20261213",
+  "cold": {
+    "all_eight_complete": true,
+    "all_eight_independently_replayed": true,
+    "rows": [
+      {
+        "index": 0,
+        "git_blob": "4f43021813496516acfa23e0e0e83e50ba98e233",
+        "qualified": true,
+        "math": {
+          "checks": 10898,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300502,
+        "payloads": 224
+      },
+      {
+        "index": 1,
+        "git_blob": "e33104feed2e5461312cb0ac31922df88fc740c0",
+        "qualified": true,
+        "math": {
+          "checks": 10898,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300503,
+        "payloads": 224
+      },
+      {
+        "index": 2,
+        "git_blob": "e048ac50598000ebd8bbae4a42fcb033f437e552",
+        "qualified": true,
+        "math": {
+          "checks": 10922,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300445,
+        "payloads": 224
+      },
+      {
+        "index": 3,
+        "git_blob": "c7eba52ceee3d1e6ff465158e65c6a2395910c85",
+        "qualified": true,
+        "math": {
+          "checks": 10922,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300445,
+        "payloads": 224
+      },
+      {
+        "index": 4,
+        "git_blob": "10da6785040c2e9ca8385283b9840562d344af71",
+        "qualified": true,
+        "math": {
+          "checks": 10922,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300442,
+        "payloads": 224
+      },
+      {
+        "index": 5,
+        "git_blob": "eb8bb9835e24f7473e1b5e6e70d7548ed67c84f6",
+        "qualified": true,
+        "math": {
+          "checks": 10922,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300442,
+        "payloads": 224
+      },
+      {
+        "index": 6,
+        "git_blob": "b2f676ea4bf494b57be9e4eb967a6979f8298fd6",
+        "qualified": true,
+        "math": {
+          "checks": 10898,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300503,
+        "payloads": 224
+      },
+      {
+        "index": 7,
+        "git_blob": "de002651b3b9b51d59989ec7d04b802530dc3b9a",
+        "qualified": true,
+        "math": {
+          "checks": 10898,
+          "inverse_calls": 288,
+          "inverse_comparisons": 23040,
+          "local_evaluations": 504
+        },
+        "methods": 344,
+        "media_checks": 300503,
+        "payloads": 224
+      }
+    ],
+    "totals": {
+      "checks": 87280,
+      "inverses": 2304,
+      "comparisons": 184320,
+      "local": 4032,
+      "media_checks": 2403785,
+      "payloads": 1792,
+      "methods": 2752
+    },
+    "scope": "Eight actual frozen cold R3 processes; no fresh foundation encoder or weight VJP is inferred."
+  },
+  "objective_diagnostic": {
+    "root_complete_replay": true,
+    "result": {
+      "bytes": 120566,
+      "sha256": "29705b0dc44ccb87a68e12ea31465a4680e396200aa4046adbdde331daf7a426",
+      "git_blob": "bae6dd3a0299cae266a6d1d3a0454ea2021d5c89"
+    },
+    "checks": 121486,
+    "each_same_family_pair": {
+      "same_media_descriptors": 221,
+      "different_audio_descriptors": 3,
+      "total": 224
+    },
+    "registered_score_comparisons_equal": 36,
+    "unrounded_comparisons": 36,
+    "all_unrounded_ndu_arm_minus_mean_arm_negative": true,
+    "old_scientific_gates_unchanged": true
+  },
+  "cloud_environment": {
+    "schema": "hepta.r27.actual-normal-colab-environment-qualification.v1",
+    "passed": true,
+    "checks": 25,
+    "input_pins": {
+      "plan": {
+        "bytes": 3035,
+        "sha256": "248a65122d05ba94165dae4bb2da44b853d5f6d7da9c450570ba3ba363e7d4e3",
+        "git_blob": "6899a7abd67f356a37cff120b4cb9af99f6e6871"
+      },
+      "execute": {
+        "bytes": 12337,
+        "sha256": "3392992384380d28f5f5916025b10a463c9c566bbbc758f2a9831a3e42805ce7",
+        "git_blob": "410628047141e27bc9871df78be23170cb0c2061"
+      },
+      "collect": {
+        "bytes": 15254,
+        "sha256": "07a763d1609a8dd2e909b1ca9d97ba380fb58ca13db638b8cf7f64c0ad8a9b4b",
+        "git_blob": "48a5df5dcc867e60e85fc216a8278b456d7406fa"
+      },
+      "environment": {
+        "bytes": 9619,
+        "sha256": "09dd24d658f1c8d4bdeb722964e61e1e8f415ba60285ce0386907af13ee0c502",
+        "git_blob": "bc1b0612b3e42458c6e589403c050ff39dd1fd0b"
+      },
+      "attestation": {
+        "bytes": 970,
+        "sha256": "52c487173a837143113e673e94e288d63d938deea36c38af320df24860bf3df0",
+        "git_blob": "8b222386bb049c3171e573aa5bce773f392a7837"
+      },
+      "resources": {
+        "bytes": 1058,
+        "sha256": "501231b4481be37fdb4430e131e2fdd3fe657743141cab9a81b79d903ca51f4b",
+        "git_blob": "620dc8bf0a63375553eb640f0e671a72ba5bc84b"
+      }
+    },
+    "normal_state": "COLLECTED",
+    "normal_owned_runtime_released": true,
+    "python": "3.13.18",
+    "package_versions_compared": 39,
+    "package_mismatches": 26,
+    "missing_packages": [
+      "av"
+    ],
+    "source_files_compared": 10,
+    "source_file_mismatches": 9,
+    "observed_memory": {
+      "cgroup_v1_memory_limit": {
+        "unavailable": "FileNotFoundError"
+      },
+      "cgroup_v2_memory_current": "1425211392\n",
+      "cgroup_v2_memory_max": "max\n",
+      "proc_meminfo": {
+        "MemAvailable_bytes": 12577648640,
+        "MemTotal_bytes": 13605810176,
+        "SwapFree_bytes": 0,
+        "SwapTotal_bytes": 0
+      },
+      "scope": "observed values only; not an allocation or aggregate-enforcement guarantee"
+    },
+    "available_work_bytes": 115549564928,
+    "historical_environment_match": false,
+    "provider_environment_ready_for_frozen_encoder": false,
+    "model_forward_calls": 0,
+    "model_VJP_calls": 0,
+    "scope": "Actual normal plan/execute/collect and complete original environment evidence; subsequent tasks require their own owned runtime and measured preparation."
+  },
+  "private600_native": {
+    "source_delivery": "203893f3142205701a5344fd7dd79e026ec7a2f5",
+    "source_peer": "417f6c14be2ec30d3afc6bc2ba4e138c8e43b0ad",
+    "request": "8eebf5a086aa4edbc655e970f0670663c3ad1ea2",
+    "actual_job": "1a29f7ae98f-d253-cbc6",
+    "original_result": {
+      "bytes": 215682,
+      "sha256": "4767ef49ea0ff8ad824a45d1b03bb9b0c049bb7149262d01f6209b938299130f",
+      "git_blob": "44e72f0a582cf979e061c56160b3c10296f9a525"
+    },
+    "actual_passed": true,
+    "native_compiled_sources": 65,
+    "native_checks": 5349,
+    "independent_actual_checks": 11574,
+    "independent_result": "0c8bf6b5797c2bb8b6e53d9ab1c0a20c573dcdc5",
+    "cpu_seconds": 0.299705877,
+    "wall_seconds": 0.42589771281927824,
+    "normal_registration_changed": false,
+    "provider_environment_prepared": false,
+    "model_forward_or_VJP_calls": 0
+  },
+  "required_format": {
+    "original_map": {
+      "bytes": 24036,
+      "sha256": "0d3076e7f04a01f34fa76e546aeb3b4e4bd484d01cade4530c00fb1cb7dbe79e",
+      "git_blob": "4f69ddd0d6f246215512af1aaed368125321e8e7"
+    },
+    "qualification": {
+      "bytes": 2035,
+      "sha256": "32f0eb4070cf57a0ea5b1e2a8227b003bc7de261b7a7290cdc108a440ccd7607",
+      "git_blob": "d2cca63d35fc026c909b000eeb0ecfa78f3c9902"
+    },
+    "source_count": 23,
+    "source_bytes": 414397,
+    "actual_commands": 11,
+    "original_files": 79,
+    "default_selected_Rust": 0,
+    "default_excluded_Python_JS": 23,
+    "language_formatting_claimed": false,
+    "all_original_bytes_unchanged": true
+  },
+  "production_PR": {
+    "number": 8785,
+    "head": "1df111c767a2a8138b281398391feac36ae8e1c6",
+    "run": 51153793894,
+    "scope_succeeded": true,
+    "codespell_failed_on_other_existing_paths": true,
+    "blob_policy_checkout_blocked_by_Fence": true,
+    "scoped_tests_queued_at_observation": true,
+    "target_Rust_methods_observed": false,
+    "source": "50a641fc03aeda9dae0634a6b76c338f8f10c6a1"
+  },
+  "remaining": {
+    "complete_repository_source_audit": false,
+    "full_shared_encoder_training_gradient": false,
+    "source_joint_gradient_depth_fix_and_independent_replay": "Revised delivery f27d63209c5601b81c92fa93477acf9b13475961 received; final independent replay active and reserved for subsequent source milestone.",
+    "normal_owned_pinned_provider_preparation": "active",
+    "actual_foundation_forward_VJP_of_new_protocol": false,
+    "matched_budget_generalization_advantage": false,
+    "unrestricted_dynamic_global_optimality": false,
+    "full_HIA_foundation_model": false,
+    "all_blockers_closed": false,
+    "continuous_20_hour_execution_claimed": false
+  },
+  "source_references": [
+    {
+      "title": "Merton (1971), Optimum Consumption and Portfolio Rules in a Continuous-Time Model",
+      "url": "https://doi.org/10.1016/0022-0531(71)90038-X",
+      "primary_pdf": "https://www.sfu.ca/~kkasa/Merton_71.pdf"
+    },
+    {
+      "title": "Duffie and Epstein (1992), Stochastic Differential Utility",
+      "url": "https://doi.org/10.2307/2951600",
+      "primary_pdf": "https://people.bu.edu/lepstein/files-research/SDU1992.pdf"
+    }
+  ]
+}

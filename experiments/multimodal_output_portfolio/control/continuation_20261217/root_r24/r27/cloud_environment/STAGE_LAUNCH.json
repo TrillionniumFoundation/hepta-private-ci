@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,json,os,stat,sys\nfrom pathlib import Path\nos.umask(0o077)\nraw=sys.stdin.buffer.read(131073)\nassert len(sys.argv)==2 and 0<len(raw)<=131072 and hashlib.sha256(raw).hexdigest()==sys.argv[1]\np=json.loads(raw)\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-colab-environment-observation-v1\")\nassert p[\"root\"]==str(root) and p[\"task_id\"]==\"ndu-encoder-colab-environment-v1\"\nassert os.geteuid()!=0 and os.getuid()==os.geteuid()\nassert [f[\"name\"] for f in p[\"create_only_files\"]]==[\"observe_environment.py\",\"ENVIRONMENT_REQUEST.json\",\"PRIVATE_INPUTS.json\"]\nfor parent in root.parents:\n    st=parent.lstat()\n    assert stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode)\nrows=[]\nfor f in p[\"create_only_files\"]:\n    b=f[\"text\"].encode(\"utf-8\")\n    assert len(b)==f[\"bytes\"] and hashlib.sha256(b).hexdigest()==f[\"sha256\"]\n    assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==f[\"git_blob\"]\ncompile(p[\"create_only_files\"][0][\"text\"],str(root/\"observe_environment.py\"),\"exec\")\nos.mkdir(root,0o700)\nrst=root.lstat()\nassert stat.S_IMODE(rst.st_mode)==0o700 and rst.st_uid==os.geteuid()\nfor f in p[\"create_only_files\"]:\n    path=root/f[\"name\"];b=f[\"text\"].encode(\"utf-8\")\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n    with os.fdopen(fd,\"wb\") as s:s.write(b);s.flush();os.fsync(s.fileno())\n    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n    with os.fdopen(fd,\"rb\") as s:\n        before=os.fstat(s.fileno());body=s.read(len(b)+1);after=os.fstat(s.fileno())\n    last=path.lstat()\n    attrs=(\"st_dev\",\"st_ino\",\"st_size\",\"st_mode\",\"st_uid\",\"st_nlink\",\"st_mtime_ns\",\"st_ctime_ns\")\n    assert body==b and before.st_uid==os.geteuid() and stat.S_IMODE(before.st_mode)==0o600 and before.st_nlink==1\n    assert all(getattr(before,k)==getattr(after,k)==getattr(last,k) for k in attrs)\n    rows.append({\"path\":str(path),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"git_blob\":f[\"git_blob\"],\"mode\":stat.S_IMODE(before.st_mode)})\nprint(json.dumps({\"schema\":\"hepta.encoder.environment.actual-stage.v1\",\"root\":str(root),\"files\":rows,\"source_compile_only\":True,\"source_executed\":False,\"model_calls\":0,\"private600_installed\":False},sort_keys=True,separators=(\",\",\":\")),flush=True)\n",
+      "684b284fa2c7767b6e2dd88b6601eeda195116165f505ba0febbbf60f5d7eae0"
+    ],
+    "created_unix_ms": 1797971060656,
+    "cwd": "/",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29f6d27b0-d253-ca75",
+    "idempotency_key": "ndu-encoder-colab-env-stage-v1-684b284fa2c7767b",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29f6d27b0-d253-ca75",
+    "request_digest": "5c12fd7b03787ac37f915aa1ff892fb991ccb30f415c415a93b6763a5d596857",
+    "request_fingerprint": 6634643905851194000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29f6d27b0-d253-ca75"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29f6d27b0-d253-ca75"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,99 @@
+{
+  "affinity_cpus": [
+    0
+  ],
+  "before_science_cpu_seconds": 0.028972788,
+  "cgroup_scope": "Inherited stricter H limits; RLIMIT is scientific-child per-process limits.",
+  "cloud_session_claimed": false,
+  "host": "rog",
+  "identity": {
+    "code_sha256": "2c22e129ebf637a592c47d55ee7fc8a8f4d112cae29b80e34baf04345936f41a",
+    "host": "rog",
+    "manifest_sha256": "5aa489f20b3077cd5d7cf2a0b0434e593abc820e08a2bf1b3370c770e82e221f",
+    "outer_source_sha256": "c114656b57ef21beffb970d264a6c3f7322730635d94a0b490db8d5666b5dc8d",
+    "owning_task": "ndu-r3-cold-slot07-v1",
+    "provider": "local_heptaruntime",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "registration_sha256": "5c986222bf3490bf9b1a3be176820bb4b006e26798ac21a7357f25ae19ca8b78",
+    "run_nonce": "ecefd5a5bdcf58c288d67ad92edd2636"
+  },
+  "launch_contract_sha256": "00b18518eeaf0e1e3d3cede06e0390a8181aff72de8c350a07548fa3a45be0ca",
+  "limits_observed": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "nice": 15,
+  "outer_cgroup_additional": {
+    "directory": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29f6061f7-d253-c932.service",
+    "read_only": true,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_bytes": 536870912,
+    "values": {
+      "cpu.max": "100000 100000",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.swap.max": "max"
+    }
+  },
+  "pgid": 4005491,
+  "pid": 4005491,
+  "ppid": 4005487,
+  "profile_requested": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "wall_seconds": 60
+  },
+  "provider": "local_heptaruntime",
+  "python": "3.12.3",
+  "python_executable_requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+  "python_executable_resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+  "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+  "schema": "hepta-rog-private-process-resource-v1",
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_enforcement_owner": "local outer sole child group60seconds"
+}

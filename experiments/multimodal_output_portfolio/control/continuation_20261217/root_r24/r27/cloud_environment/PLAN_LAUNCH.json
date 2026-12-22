@@ -1,0 +1,49 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "60",
+      "--request-id",
+      "ndu-encoder-colab-environment-v1",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-colab-environment-observation-v1/observe_environment.py",
+      "--private-input-manifest",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-colab-environment-observation-v1/PRIVATE_INPUTS.json",
+      "--colab-private-inputs-v1",
+      "--artifact",
+      "ENCODER_ENVIRONMENT.json"
+    ],
+    "created_unix_ms": 1797971178549,
+    "cwd": "/",
+    "env_keys": [],
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29f6ef435-d253-ca99",
+    "idempotency_key": "ndu-encoder-colab-env-normal-plan-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29f6ef435-d253-ca99",
+    "request_digest": "a8663341d0f68d8d3849377649110cd7406ac5a81079fd07690ec4d8f1b79968",
+    "request_fingerprint": 12134442603768090000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29f6ef435-d253-ca99"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29f6ef435-d253-ca99"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.r3.cold-independent-peer.v1",
+  "reviewer": "native_review_r20",
+  "cold_index": 1,
+  "status": "PASS_COMPLETE_ACTUAL_COLD_QUALIFICATION",
+  "actual_map": {
+    "bytes": 7004,
+    "sha256": "b304df99ee96c1cf1c453d0532389fd12887e4c4febf7c9781e9663ecbfd3283",
+    "git_blob": "e6bcf3031a8c34315a8015b73ac0efd37151c1d2"
+  },
+  "scientific_receiver": {
+    "bytes": 31316,
+    "sha256": "f43bb8db86430b30841061e6190a8dd328c27ec528cc5bd397eedbdbfa475438",
+    "git_blob": "2209a6583300ae2db5be6add4fde96f921eacffb"
+  },
+  "independent_scientific_result": {
+    "bytes": 29207,
+    "sha256": "c8bbfac84495ba00d31e10ba203069447e3cb46b3a8843600bb70126cd69de57",
+    "git_blob": "e33104feed2e5461312cb0ac31922df88fc740c0"
+  },
+  "whole_scientific_result_byte_equal_ROOT": true,
+  "cold_qualified": true,
+  "transport_restore": {
+    "bytes": 12132,
+    "sha256": "f25561671abb141dc63b573aee073a9319732faa61557fc0d53d597792c34f47",
+    "git_blob": "e4710fccf374975d6e2e99f5d9657c1c67a69584"
+  },
+  "transport_summary": {
+    "bytes": 7849,
+    "sha256": "80dd17bf00826bbf2b8309e9eecdba466ef9c3245463abee7d1eadd1b49ca9f1",
+    "git_blob": "67dda8ba48e2c93bdaa9ae2da4ec7812b1c1669c"
+  },
+  "whole_transport_summary_byte_equal_ROOT": true,
+  "transport_checks": 128,
+  "transport_H": {
+    "schema": "hepta.r3.cold-transport-H-independent-review.v1",
+    "cold_index": 1,
+    "passed": true,
+    "checks": 19,
+    "job_id": "1a29f4afab9-d253-c70a",
+    "launch": {
+      "bytes": 9474,
+      "sha256": "6a7b72596f794488accee0288d67131bf88ee0b6814ab1591ae6c77b61a18413",
+      "git_blob": "988cf84530c0eda3a2423c6cca3d388f62af495c"
+    },
+    "status": {
+      "bytes": 730,
+      "sha256": "632c111a57d113bd65f0b379896661b56511e109cbec4f78c058b6e9ca0dd3e6",
+      "git_blob": "493175dbe426d4ffd3e7c30b118488e9197ca8c3"
+    },
+    "output": {
+      "bytes": 1724,
+      "sha256": "2eb8e1a702b515a9679ff3e337e96f8c47c1636cac106c086d2474b6e0fdbdcd",
+      "git_blob": "5b35dceb3d68dcbf1633a87927fb3097a2d87c4e"
+    },
+    "request": {
+      "bytes": 11047,
+      "sha256": "1b60baa103122b3925f9252fbfcb6512cca7effe55f70b071f26067eb1fb7eda",
+      "git_blob": "7239bf52611d2d03655f6760f088453fae97f976"
+    },
+    "restoration": {
+      "bytes": 7849,
+      "sha256": "80dd17bf00826bbf2b8309e9eecdba466ef9c3245463abee7d1eadd1b49ca9f1",
+      "git_blob": "67dda8ba48e2c93bdaa9ae2da4ec7812b1c1669c"
+    },
+    "scope": "Actual visible request binding, whole stdout/stderr and durable H terminal. Declared resource request is not a measured cgroup peak. No native rerun."
+  },
+  "all_nine_original_files_verified": true,
+  "original_bytes": 2734769,
+  "transport_chunks": 1,
+  "compressed_bytes": 18720,
+  "media_encodings": [
+    {
+      "path": "work/R3_COLD_MEDIA_0.bin",
+      "encoding": "xor-cold00-bytes-v1"
+    },
+    {
+      "path": "work/R3_COLD_MEDIA_1.bin",
+      "encoding": "xor-cold00-bytes-v1"
+    }
+  ],
+  "exact_work": {
+    "checks": 10898,
+    "inverse_calls": 288,
+    "inverse_comparisons": 23040,
+    "local_evaluations": 504
+  },
+  "media_checks": 300503,
+  "codec_internal_checks": 5336,
+  "payload_instances": 224,
+  "target_decodes": 32,
+  "all_224_descriptors_quality_and_residual_rows_match": true,
+  "all_24_public_histories_match": true,
+  "all_32_original_root_payloads_byte_match": true,
+  "three_prices": [
+    {
+      "scale": [
+        "1",
+        "1"
+      ],
+      "quality_passed": 96,
+      "domain_failure_count": 0,
+      "controls_distinct": true,
+      "eligible": true
+    },
+    {
+      "scale": [
+        "1",
+        "2"
+      ],
+      "quality_passed": 96,
+      "domain_failure_count": 0,
+      "controls_distinct": true,
+      "eligible": true
+    },
+    {
+      "scale": [
+        "1",
+        "4"
+      ],
+      "quality_passed": 96,
+      "domain_failure_count": 0,
+      "controls_distinct": true,
+      "eligible": true
+    }
+  ],
+  "completed_model_methods": 344,
+  "actual_resources": {
+    "caller_cpu_seconds": 5.463828749,
+    "caller_wall_seconds": 5.579222980886698,
+    "caller_peak_rss_bytes": 361435136,
+    "outer_wall_seconds": 6.548951572040096,
+    "outer_peak_rss_bytes": 40542208,
+    "no_sum_of_individual_RSS_peaks": true
+  },
+  "whole_checkpoint": {
+    "bytes": 3308492,
+    "sha256": "eda322025d552e9ca5f0c87d6d0ee828887a20a30e8efc0ce179ee60c425de6f",
+    "git_blob": "ef25cfea32207fc59122b9f4b21dabba4efd586d"
+  },
+  "whole_bank": {
+    "bytes": 1197506,
+    "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+    "git_blob": "a169781ac3cfdd59063f2f9428c26fea51e96c16"
+  },
+  "original_training_acceptance_transferred": true,
+  "scope": "All seven cold output contents used as canonical {base64}; exact frozen receiver and complete sources. Previously published cold00 bases, probe01 checkpoint/cohort/audit and full BANK were independently fetched and byte-verified after local cache loss. Warm generated raw byte arrays were not retained historically: cold bytes are independently decoded and matched to full historical descriptor hashes/sizes/quality/history. No new model/native/H execution or ref change by this reviewer.",
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "H_calls": 0,
+  "refs_changed": 0
+}

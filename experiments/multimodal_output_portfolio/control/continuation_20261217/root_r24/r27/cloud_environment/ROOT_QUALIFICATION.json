@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.r27.actual-normal-colab-environment-qualification.v1",
+  "passed": true,
+  "checks": 25,
+  "input_pins": {
+    "plan": {
+      "bytes": 3035,
+      "sha256": "248a65122d05ba94165dae4bb2da44b853d5f6d7da9c450570ba3ba363e7d4e3",
+      "git_blob": "6899a7abd67f356a37cff120b4cb9af99f6e6871"
+    },
+    "execute": {
+      "bytes": 12337,
+      "sha256": "3392992384380d28f5f5916025b10a463c9c566bbbc758f2a9831a3e42805ce7",
+      "git_blob": "410628047141e27bc9871df78be23170cb0c2061"
+    },
+    "collect": {
+      "bytes": 15254,
+      "sha256": "07a763d1609a8dd2e909b1ca9d97ba380fb58ca13db638b8cf7f64c0ad8a9b4b",
+      "git_blob": "48a5df5dcc867e60e85fc216a8278b456d7406fa"
+    },
+    "environment": {
+      "bytes": 9619,
+      "sha256": "09dd24d658f1c8d4bdeb722964e61e1e8f415ba60285ce0386907af13ee0c502",
+      "git_blob": "bc1b0612b3e42458c6e589403c050ff39dd1fd0b"
+    },
+    "attestation": {
+      "bytes": 970,
+      "sha256": "52c487173a837143113e673e94e288d63d938deea36c38af320df24860bf3df0",
+      "git_blob": "8b222386bb049c3171e573aa5bce773f392a7837"
+    },
+    "resources": {
+      "bytes": 1058,
+      "sha256": "501231b4481be37fdb4430e131e2fdd3fe657743141cab9a81b79d903ca51f4b",
+      "git_blob": "620dc8bf0a63375553eb640f0e671a72ba5bc84b"
+    }
+  },
+  "normal_state": "COLLECTED",
+  "normal_owned_runtime_released": true,
+  "python": "3.13.18",
+  "package_versions_compared": 39,
+  "package_mismatches": 26,
+  "missing_packages": [
+    "av"
+  ],
+  "source_files_compared": 10,
+  "source_file_mismatches": 9,
+  "observed_memory": {
+    "cgroup_v1_memory_limit": {
+      "unavailable": "FileNotFoundError"
+    },
+    "cgroup_v2_memory_current": "1425211392\n",
+    "cgroup_v2_memory_max": "max\n",
+    "proc_meminfo": {
+      "MemAvailable_bytes": 12577648640,
+      "MemTotal_bytes": 13605810176,
+      "SwapFree_bytes": 0,
+      "SwapTotal_bytes": 0
+    },
+    "scope": "observed values only; not an allocation or aggregate-enforcement guarantee"
+  },
+  "available_work_bytes": 115549564928,
+  "historical_environment_match": false,
+  "provider_environment_ready_for_frozen_encoder": false,
+  "model_forward_calls": 0,
+  "model_VJP_calls": 0,
+  "scope": "Actual normal plan/execute/collect and complete original environment evidence; subsequent tasks require their own owned runtime and measured preparation."
+}

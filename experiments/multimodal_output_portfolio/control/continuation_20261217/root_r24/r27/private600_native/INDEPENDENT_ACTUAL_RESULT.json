@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.private600.native-preflight-independent-actual.v1",
+  "passed": true,
+  "checks": 11574,
+  "originals": {
+    "source": {
+      "bytes": 48914,
+      "sha256": "e8aee81cec55876ce1c1bb44c11a7f5b0ae6a614bd0424bea6703e46cdcdfa39",
+      "git_blob": "6b0c2ad09672597c8d361ae12f7b584975eb7ce9"
+    },
+    "config": {
+      "bytes": 333842,
+      "sha256": "8151ab881ed3e933b4f648becddc7eec40d8c87e7096ff8d33ef6f95973cb7d6",
+      "git_blob": "bfd4619db3d30ad2bfa12f371aea0cfb84b3654f"
+    },
+    "request": {
+      "bytes": 409876,
+      "sha256": "666070f99940ad32aa848e26630499711fd8f776bc7efa11a112db1981f47364",
+      "git_blob": "8eebf5a086aa4edbc655e970f0670663c3ad1ea2"
+    },
+    "result": {
+      "bytes": 215682,
+      "sha256": "4767ef49ea0ff8ad824a45d1b03bb9b0c049bb7149262d01f6209b938299130f",
+      "git_blob": "44e72f0a582cf979e061c56160b3c10296f9a525"
+    },
+    "manifest": {
+      "bytes": 425,
+      "sha256": "b70be5dfac3bd4dd53f613ad65111bec967a00ced6ed25291b885879c5ac9a54",
+      "git_blob": "03dc41b739f5fbaf05c9a82b3089c50f5c029036"
+    },
+    "launch": {
+      "bytes": 52972,
+      "sha256": "6ccf04f2e2041e430a4c1b450e0fc53b9c841e52890d954a550990a0506c03b3",
+      "git_blob": "2f4d4795a2a90172ccbe31e783d062c9012757a8"
+    },
+    "status": {
+      "bytes": 559,
+      "sha256": "4543077801a2decef52d4603a67cc4a7bcab20054e38fd12e7e42e303f8713a1",
+      "git_blob": "dfd15db92da1902aafcbc3414ec8545cd3694e53"
+    },
+    "houtput": {
+      "bytes": 2319,
+      "sha256": "d4d67f563d9520d222419b1caa5709138cf5cb866183a8490311ff9d7997787f",
+      "git_blob": "125fb5a0ee584323ecdd98fa71a0e5f95e46b14a"
+    }
+  },
+  "actual_job_id": "1a29f7ae98f-d253-cbc6",
+  "definite_terminal": "succeeded",
+  "exit_code": 0,
+  "native_checks": 5349,
+  "native_unique_check_names": 115,
+  "native_compiled_sources": {
+    "job": 19,
+    "control": 24,
+    "compute": 22,
+    "total": 65
+  },
+  "generated_child_bootstraps_compiled": 2,
+  "generated_child_bootstraps_executed": 0,
+  "current_beforeimages": 6,
+  "unchanged_support_rows": 51,
+  "whole_tracked_postimages": 126,
+  "actual_semantic_rejections": [
+    "real parser forbids invented resource profile",
+    "native flags conflict",
+    "native public private inputs rejected",
+    "native private600 requires manifest",
+    "native private600 requires explicit provider",
+    "native private600 requires dedicated flag",
+    "native private600 forbids public selector",
+    "native original plan key cannot change intent",
+    "native private600 wrong timeout rejected",
+    "native private600 GPU rejected",
+    "native both private flags rejected",
+    "native unknown protocol schema rejected",
+    "actual adapter public profile cannot carry private600",
+    "actual adapter default profile cannot carry private600",
+    "actual adapter private600 cannot carry old protocol",
+    "actual adapter key payload conflict",
+    "actual unknown session blocks another submit",
+    "actual remote cannot raise FSIZE through resource payload",
+    "actual remote cannot accept public private mixing",
+    "actual remote cannot exchange private protocol source",
+    "actual bound resource digest required",
+    "actual dispatcher rejects invented observation-scope rewrite",
+    "actual dispatcher rejects duplicate or inconsistent scientific runner"
+  ],
+  "independently_reconstructed_fixture_archives": {
+    "preflight-private60": {
+      "manifest": {
+        "bytes": 378,
+        "sha256": "534d7bf20fac26726c36e6ac893d20cf31a1718b37bf27ee4d2f0a7efd081f68",
+        "git_blob": "032106598c95817b11be70b1deb42444bb33fd42"
+      },
+      "archive": {
+        "bytes": 632,
+        "sha256": "029a66d770a56b4bd3746de78ae235cc623ececc7c8675acfbc3da00973917fd"
+      }
+    },
+    "preflight-private600": {
+      "manifest": {
+        "bytes": 380,
+        "sha256": "a5c3bab51e2493a59f253596157a3dacd4c850f433cffad930073bdbc07865e9",
+        "git_blob": "77c9405c7ef23281906eae4fd34cba8e2b83ce77"
+      },
+      "archive": {
+        "bytes": 634,
+        "sha256": "307e34a4f1e02b0028655713cfb264a7c07fc58c41e0e1ead5b45445cb3ac96f"
+      }
+    }
+  },
+  "actual_limits": {
+    "AS": [
+      536870912,
+      536870912
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      40,
+      41
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "CPU_seconds": 0.299705877,
+  "wall_seconds": 0.42589771281927824,
+  "peak_RSS_bytes": 59490304,
+  "registration_installed": false,
+  "cloud_execution": false,
+  "model_environment_prepared": false,
+  "science_executed": false,
+  "scope": [
+    "Whole H and result/manifest originals independently received and hashed; no unsafe large H request fingerprint is numerically used or reserialized.",
+    "All 126 tracked native source identities and 65 compile target identities match frozen inputs. Unchanged support-file bodies and interpreter executable retain the actual native full-readback qualification; this review did not reread host files through H.",
+    "Prospective release-map/launcher/runtime JSON copies have source-verified creation readback, not an invented separate final postimage row. Formal installation remains absent.",
+    "Function and SQLite tests are explicit fixtures, not provider authentication, private600 deployment, foundation assets, physical memory allocation or encoder/VJP qualification."
+  ],
+  "no_H_or_native_rerun_or_ref_mutation": true
+}

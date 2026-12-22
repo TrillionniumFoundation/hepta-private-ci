@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.encoder.environment-observation-independent-source-receipt.v1",
+  "passed": true,
+  "scope": "Complete source, builder, packet and observational contract; unchanged old protocol and scoped CLI wiring. No Python/native/provider execution.",
+  "inputs": {
+    "source": {
+      "bytes": 14891,
+      "sha256": "bf8aef59c7bc947c11c64da75e7bb7e42a4c8156468768bcf16dcf8860d974ad",
+      "git_blob": "9b9755d1c1986bee6cb34cf66dd1982b2aa631e2"
+    },
+    "builder": {
+      "bytes": 2513,
+      "sha256": "2d923afcb21427f0f3c8ada2ea93e49a8085cf1e6898dd328b7fe05387fd5e02",
+      "git_blob": "80b3156ecdddab2a755651fb16d2ed8ae360229d"
+    },
+    "packet": {
+      "bytes": 20665,
+      "sha256": "684b284fa2c7767b6e2dd88b6601eeda195116165f505ba0febbbf60f5d7eae0",
+      "git_blob": "78c2217b6d4246cdfeb193aa5dc33e656231bcfd"
+    },
+    "router": {
+      "bytes": 125670,
+      "sha256": "357a695eec57a5b324ead1b6e69eaed1e934c0aeb0af537670e7728d16fe84d4",
+      "git_blob": "b58eca89d3f04cb4e65630952745d46cc35a6af2"
+    },
+    "protocol": {
+      "bytes": 15695,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "git_blob": "e5653e658f56e6eacdb22a832d95342df09b687a"
+    }
+  },
+  "checker": {
+    "bytes": 3913,
+    "sha256": "208c9eee22e28b66e8c419fd19a69779daeafa3d840565f82110b521927ee013",
+    "git_blob": "c3640ab3a82da3af1e4057298d0a462f031392b9"
+  },
+  "expected_result": {
+    "bytes": 1892,
+    "sha256": "a520a05cdaeda4683360fe11281b1037cfc7837d752fdc0b2e084b143032a8a2",
+    "git_blob": "78aee9978c63c1d59701ff0bf72b96a8672a5681"
+  },
+  "independent_replay_result": {
+    "bytes": 1892,
+    "sha256": "a520a05cdaeda4683360fe11281b1037cfc7837d752fdc0b2e084b143032a8a2",
+    "git_blob": "78aee9978c63c1d59701ff0bf72b96a8672a5681"
+  },
+  "whole_result_byte_equal": true,
+  "checks": 30,
+  "contract": {
+    "bytes": 2630,
+    "sha256": "6c5628233c7ab7f2aa4646cdf860fef1142dc5f42ee3eec3a99e0ad9ea09a865",
+    "git_blob": "465049191cc11570cd0e84dd5482da57bf622942"
+  },
+  "source_conclusions": {
+    "single_old_private60_task": true,
+    "private_input_bytes": 209,
+    "declared_output_bytes_max": 65536,
+    "collect_bytes_max": 1048576,
+    "only_stdlib_imports": true,
+    "no_model_assets_or_foundation_imports_in_probe": true,
+    "reads_39_distribution_metadata_versions": true,
+    "reads_10_fixed_provider_source_files": true,
+    "bounded_os_memory_and_work_disk_observations": true,
+    "streamed_executable_identity_if_available": true,
+    "request_source_and_before_child_identity_bound": true,
+    "original_attestation_and_process_receipt_readback": true,
+    "actual_limits_required_exact": true,
+    "create_only_0600_output_with_whole_readback": true,
+    "post_stdout_deadline_check": true,
+    "no_new_authority_or_retry_path": true
+  },
+  "limits": {
+    "old_private60": {
+      "CPU_soft": 45,
+      "CPU_hard": 46,
+      "wall": 60,
+      "address_space_bytes": 1073741824,
+      "file_bytes": 4194304,
+      "nofile": 64,
+      "core": 0,
+      "affinity_count": 1,
+      "nice_minimum": 15
+    },
+    "probe": {
+      "CPU": 32,
+      "wall": 42
+    }
+  },
+  "not_established": [
+    "actual Python compilation",
+    "actual normal Colab plan/execute/collect",
+    "15 model assets present or matching",
+    "current or future allocated physical RAM",
+    "private600 installed, admitted or ready",
+    "runtime persistence after collection",
+    "fresh foundation forward or VJP"
+  ],
+  "blocking_source_defects": [],
+  "no_H": true,
+  "no_ref_mutation": true
+}

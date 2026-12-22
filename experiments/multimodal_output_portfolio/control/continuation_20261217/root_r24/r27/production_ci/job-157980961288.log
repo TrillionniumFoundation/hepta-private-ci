@@ -1,0 +1,472 @@
+﻿2026-12-22T20:31:38.3229328Z Current runner version: '2.338.2'
+2026-12-22T20:31:38.3258860Z ##[group]Runner Image Provisioner
+2026-12-22T20:31:38.3259770Z Hosted Compute Agent
+2026-12-22T20:31:38.3260303Z Version: 20261207.648
+2026-12-22T20:31:38.3260934Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T20:31:38.3261611Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T20:31:38.3262254Z Worker ID: {67a4c096-0250-485c-b8d2-b96eb3454253}
+2026-12-22T20:31:38.3262942Z Region: eastus3
+2026-12-22T20:31:38.3263451Z Cloud: Azure
+2026-12-22T20:31:38.3263970Z ##[endgroup]
+2026-12-22T20:31:38.3265214Z ##[group]Operating System
+2026-12-22T20:31:38.3265763Z Ubuntu
+2026-12-22T20:31:38.3266337Z 26.04.1
+2026-12-22T20:31:38.3266813Z LTS
+2026-12-22T20:31:38.3267513Z ##[endgroup]
+2026-12-22T20:31:38.3268048Z ##[group]Runner Image
+2026-12-22T20:31:38.3268582Z Image: ubuntu-26.04
+2026-12-22T20:31:38.3269161Z Version: 20261214.36.1
+2026-12-22T20:31:38.3270322Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T20:31:38.3271776Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T20:31:38.3272636Z ##[endgroup]
+2026-12-22T20:31:38.3273782Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T20:31:38.3275856Z Contents: read
+2026-12-22T20:31:38.3276449Z Metadata: read
+2026-12-22T20:31:38.3276957Z ##[endgroup]
+2026-12-22T20:31:38.3279081Z Secret source: Actions
+2026-12-22T20:31:38.3279964Z Cache mode: write
+2026-12-22T20:31:38.3280644Z Prepare workflow directory
+2026-12-22T20:31:38.3685157Z Prepare all required actions
+2026-12-22T20:31:38.3788429Z Getting action download info
+2026-12-22T20:31:38.7153101Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-22T20:31:38.8239624Z Download action repository 'codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42' (SHA:b80729f885d32f78a716c2f107b4db1025001c42)
+2026-12-22T20:31:38.9761616Z Download action repository 'codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579' (SHA:8f01853be192eb0f849a5c7d721450e7a467c579)
+2026-12-22T20:31:39.2136974Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/codespell.yml@refs/pull/8785/merge (e480633352aeee693a1cd0ab8b0e6eb53309b195)
+2026-12-22T20:31:39.2142268Z Complete job name: Codespell / Check for spelling errors
+2026-12-22T20:31:39.2669906Z ##[group]Build container for action use: '/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579/Dockerfile'.
+2026-12-22T20:31:39.2719546Z ##[command]/usr/bin/docker build -t 12368a:75a083a6f12b4d069f2ab482c46c0795 -f "/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579/Dockerfile" "/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579"
+2026-12-22T20:31:39.7943380Z #0 building with "default" instance using docker driver
+2026-12-22T20:31:39.7944770Z 
+2026-12-22T20:31:39.7945516Z #1 [internal] load build definition from Dockerfile
+2026-12-22T20:31:39.7947058Z #1 transferring dockerfile: 325B done
+2026-12-22T20:31:39.7948569Z #1 DONE 0.0s
+2026-12-22T20:31:39.7949061Z 
+2026-12-22T20:31:39.7949849Z #2 [auth] library/python:pull token for registry-1.docker.io
+2026-12-22T20:31:39.9442636Z #2 DONE 0.0s
+2026-12-22T20:31:39.9443405Z 
+2026-12-22T20:31:40.2351148Z #3 [internal] load metadata for docker.io/library/python:3.13-alpine
+2026-12-22T20:31:40.2353351Z #3 DONE 0.6s
+2026-12-22T20:31:40.3532299Z 
+2026-12-22T20:31:40.3533695Z #4 [internal] load .dockerignore
+2026-12-22T20:31:40.3535833Z #4 transferring context: 2B done
+2026-12-22T20:31:40.3537623Z #4 DONE 0.0s
+2026-12-22T20:31:40.3538141Z 
+2026-12-22T20:31:40.3538695Z #5 [internal] load build context
+2026-12-22T20:31:40.3539912Z #5 transferring context: 7.97kB done
+2026-12-22T20:31:40.3541287Z #5 DONE 0.0s
+2026-12-22T20:31:40.3542004Z 
+2026-12-22T20:31:40.3544129Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+2026-12-22T20:31:40.4583762Z #6 resolve docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e 0.0s done
+2026-12-22T20:31:40.4588383Z #6 sha256:46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca 249B / 249B 0.0s done
+2026-12-22T20:31:40.4593075Z #6 sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba 412.02kB / 412.02kB 0.1s done
+2026-12-22T20:31:40.4597869Z #6 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 0.1s done
+2026-12-22T20:31:40.4601908Z #6 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1
+2026-12-22T20:31:40.6095033Z #6 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.2s done
+2026-12-22T20:31:40.6100065Z #6 sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6 12.69MB / 12.69MB 0.2s done
+2026-12-22T20:31:40.6103292Z #6 DONE 0.4s
+2026-12-22T20:31:40.8234500Z 
+2026-12-22T20:31:40.8238518Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+2026-12-22T20:31:40.8243681Z #6 extracting sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba 0.1s done
+2026-12-22T20:31:40.8248172Z #6 extracting sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6
+2026-12-22T20:31:40.9401273Z #6 extracting sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6 0.3s done
+2026-12-22T20:31:40.9404492Z #6 DONE 0.7s
+2026-12-22T20:31:41.0986345Z 
+2026-12-22T20:31:41.0988084Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+2026-12-22T20:31:41.0989329Z #6 extracting sha256:46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca done
+2026-12-22T20:31:41.0989891Z #6 DONE 0.7s
+2026-12-22T20:31:41.0990088Z 
+2026-12-22T20:31:41.0990625Z #7 [2/3] COPY LICENSE         README.md         entrypoint.sh         codespell-problem-matcher/codespell-matcher.json         requirements.txt         /code/
+2026-12-22T20:31:46.4712698Z #7 DONE 5.5s
+2026-12-22T20:31:46.6226502Z 
+2026-12-22T20:31:46.6227604Z #8 [3/3] RUN pip install --no-cache-dir -r /code/requirements.txt
+2026-12-22T20:31:48.4070690Z #8 1.935 Collecting codespell>=2.2.4 (from codespell[toml]>=2.2.4->-r /code/requirements.txt (line 1))
+2026-12-22T20:31:48.5528855Z #8 1.965   Downloading codespell-2.4.3-py3-none-any.whl.metadata (16 kB)
+2026-12-22T20:31:48.5529971Z #8 1.975 Downloading codespell-2.4.3-py3-none-any.whl (340 kB)
+2026-12-22T20:31:48.5531074Z #8 2.081 Installing collected packages: codespell
+2026-12-22T20:31:48.7405245Z #8 2.121 Successfully installed codespell-2.4.3
+2026-12-22T20:31:48.7408398Z #8 2.121 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-22T20:31:48.7410429Z #8 2.122 
+2026-12-22T20:31:48.7411054Z #8 2.122 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-22T20:31:48.7411584Z #8 2.122 [notice] To update, run: pip install --upgrade pip
+2026-12-22T20:31:48.7411998Z #8 DONE 2.3s
+2026-12-22T20:31:48.8939698Z 
+2026-12-22T20:31:48.8940609Z #9 exporting to image
+2026-12-22T20:31:48.8941538Z #9 exporting layers
+2026-12-22T20:31:49.2006248Z #9 exporting layers 0.5s done
+2026-12-22T20:31:49.3464208Z #9 exporting manifest sha256:9459184ec26844c3635116cf06b65a99358b24e3e4a0e97cd35e1f048f52070e done
+2026-12-22T20:31:49.3466002Z #9 exporting config sha256:ab70c08d9504d2a482ceec6c5950238b059e9dbda5dbaa1d26302b513c6ca675 done
+2026-12-22T20:31:49.3467776Z #9 exporting attestation manifest sha256:4e44df1a0d6ed5c36808906a7302cf183e9adb0bfb2024671e476580fb67e67b done
+2026-12-22T20:31:49.3470054Z #9 exporting manifest list sha256:862fbf946e30beb95532a0ec8104d93b6a1186225edf54f992600d51c5208e65 done
+2026-12-22T20:31:49.3471542Z #9 naming to docker.io/library/12368a:75a083a6f12b4d069f2ab482c46c0795 done
+2026-12-22T20:31:49.3472837Z #9 unpacking to docker.io/library/12368a:75a083a6f12b4d069f2ab482c46c0795 0.1s done
+2026-12-22T20:31:49.4086857Z #9 DONE 0.6s
+2026-12-22T20:31:49.4142462Z ##[endgroup]
+2026-12-22T20:31:49.4493709Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-22T20:31:49.4494340Z with:
+2026-12-22T20:31:49.4494755Z   persist-credentials: false
+2026-12-22T20:31:49.4495210Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-22T20:31:49.4498603Z   token: ***
+2026-12-22T20:31:49.4498947Z   ssh-strict: true
+2026-12-22T20:31:49.4499240Z   ssh-user: git
+2026-12-22T20:31:49.4499600Z   clean: true
+2026-12-22T20:31:49.4499925Z   sparse-checkout-cone-mode: true
+2026-12-22T20:31:49.4500354Z   fetch-depth: 1
+2026-12-22T20:31:49.4500684Z   fetch-tags: false
+2026-12-22T20:31:49.4500982Z   show-progress: true
+2026-12-22T20:31:49.4501320Z   lfs: false
+2026-12-22T20:31:49.4501610Z   submodules: false
+2026-12-22T20:31:49.4501929Z   set-safe-directory: true
+2026-12-22T20:31:49.4502467Z ##[endgroup]
+2026-12-22T20:31:49.5497729Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-22T20:31:49.5499415Z ##[group]Getting Git version info
+2026-12-22T20:31:49.5500270Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-22T20:31:49.5501416Z [command]/usr/bin/git version
+2026-12-22T20:31:49.5514385Z git version 2.56.1
+2026-12-22T20:31:49.5534693Z ##[endgroup]
+2026-12-22T20:31:49.5554028Z Temporarily overriding HOME='/home/runner/work/_temp/ad37c30d-5c5e-41d6-b222-5c1f059cd719' before making global git config changes
+2026-12-22T20:31:49.5555632Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T20:31:49.5559949Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-22T20:31:49.5616615Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-22T20:31:49.5621457Z ##[group]Initializing the repository
+2026-12-22T20:31:49.5626735Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-22T20:31:49.5754226Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T20:31:49.5755219Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T20:31:49.5756543Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T20:31:49.5757438Z hint: call:
+2026-12-22T20:31:49.5757878Z hint:
+2026-12-22T20:31:49.5758394Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T20:31:49.5758911Z hint:
+2026-12-22T20:31:49.5759562Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T20:31:49.5760483Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T20:31:49.5761196Z hint:
+2026-12-22T20:31:49.5761667Z hint: 	git branch -m <name>
+2026-12-22T20:31:49.5762603Z hint:
+2026-12-22T20:31:49.5763265Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T20:31:49.5776954Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-22T20:31:49.5782859Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-22T20:31:49.5849452Z ##[endgroup]
+2026-12-22T20:31:49.5850231Z ##[group]Disabling automatic garbage collection
+2026-12-22T20:31:49.5854583Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T20:31:49.5904722Z ##[endgroup]
+2026-12-22T20:31:49.5905465Z ##[group]Setting up auth
+2026-12-22T20:31:49.5906337Z Removing SSH command configuration
+2026-12-22T20:31:49.5913124Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:31:49.5948965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:31:49.6377725Z Removing HTTP extra header
+2026-12-22T20:31:49.6386066Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:31:49.6422817Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:31:49.6653636Z Removing includeIf entries pointing to credentials config files
+2026-12-22T20:31:49.6661762Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:31:49.6694127Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:31:49.6920724Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T20:31:49.6958227Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:31:49.6991297Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:31:49.7058119Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:31:49.7090183Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:31:49.7115945Z ##[endgroup]
+2026-12-22T20:31:49.7116771Z ##[group]Fetching the repository
+2026-12-22T20:31:49.7124734Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e480633352aeee693a1cd0ab8b0e6eb53309b195:refs/remotes/pull/8785/merge
+2026-12-22T20:32:00.7140011Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-22T20:32:00.7141005Z  * [new ref]           e480633352aeee693a1cd0ab8b0e6eb53309b195 -> pull/8785/merge
+2026-12-22T20:32:00.7149886Z ##[endgroup]
+2026-12-22T20:32:00.7150779Z ##[group]Determining the checkout info
+2026-12-22T20:32:00.7151376Z ##[endgroup]
+2026-12-22T20:32:00.7160400Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T20:32:00.7206153Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T20:32:00.7236399Z ##[group]Checking out the ref
+2026-12-22T20:32:00.7240413Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/8785/merge
+2026-12-22T20:32:01.7614198Z Updating files:  91% (16232/17829)
+2026-12-22T20:32:01.7736963Z Updating files:  92% (16403/17829)
+2026-12-22T20:32:01.7826833Z Updating files:  93% (16581/17829)
+2026-12-22T20:32:01.7959632Z Updating files:  94% (16760/17829)
+2026-12-22T20:32:01.8044279Z Updating files:  95% (16938/17829)
+2026-12-22T20:32:01.8211830Z Updating files:  96% (17116/17829)
+2026-12-22T20:32:01.8398508Z Updating files:  97% (17295/17829)
+2026-12-22T20:32:01.9310773Z Updating files:  98% (17473/17829)
+2026-12-22T20:32:01.9475958Z Updating files:  99% (17651/17829)
+2026-12-22T20:32:01.9476454Z Updating files: 100% (17829/17829)
+2026-12-22T20:32:01.9476821Z Updating files: 100% (17829/17829), done.
+2026-12-22T20:32:01.9646571Z Note: switching to 'refs/remotes/pull/8785/merge'.
+2026-12-22T20:32:01.9646978Z 
+2026-12-22T20:32:01.9647714Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T20:32:01.9648384Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T20:32:01.9649218Z state without impacting any branches by switching back to a branch.
+2026-12-22T20:32:01.9649538Z 
+2026-12-22T20:32:01.9649753Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T20:32:01.9650310Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T20:32:01.9650616Z 
+2026-12-22T20:32:01.9650757Z   git switch -c <new-branch-name>
+2026-12-22T20:32:01.9651128Z 
+2026-12-22T20:32:01.9651301Z Or undo this operation with:
+2026-12-22T20:32:01.9651504Z 
+2026-12-22T20:32:01.9651722Z   git switch -
+2026-12-22T20:32:01.9651873Z 
+2026-12-22T20:32:01.9652169Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T20:32:01.9652532Z 
+2026-12-22T20:32:01.9652902Z HEAD is now at e4806333 Merge 1df111c767a2a8138b281398391feac36ae8e1c6 into f3f73e2a24371ddea2d72e50733649bb4c50d298
+2026-12-22T20:32:01.9685869Z ##[endgroup]
+2026-12-22T20:32:01.9736638Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T20:32:01.9760363Z e480633352aeee693a1cd0ab8b0e6eb53309b195
+2026-12-22T20:32:01.9768630Z ##[group]Removing auth
+2026-12-22T20:32:01.9769257Z Removing SSH command configuration
+2026-12-22T20:32:01.9772549Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:32:01.9801167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:32:02.0049009Z Removing HTTP extra header
+2026-12-22T20:32:02.0055767Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:32:02.0086451Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:32:02.0327390Z Removing includeIf entries pointing to credentials config files
+2026-12-22T20:32:02.0331006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:32:02.0353625Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-22T20:32:02.0354640Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-22T20:32:02.0355221Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T20:32:02.0355685Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T20:32:02.0364977Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-22T20:32:02.0389491Z /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0398798Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0433736Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-22T20:32:02.0453216Z /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0463036Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0494347Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-22T20:32:02.0513568Z /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0521579Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0556797Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T20:32:02.0577974Z /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0584722Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config
+2026-12-22T20:32:02.0620455Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:32:02.0869629Z Removing credentials config '/home/runner/work/_temp/git-credentials-a316bef0-ba48-413a-93fc-7ef3d56a01c1.config'
+2026-12-22T20:32:02.0881265Z ##[endgroup]
+2026-12-22T20:32:02.1063345Z ##[group]Run codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42
+2026-12-22T20:32:02.1063951Z ##[endgroup]
+2026-12-22T20:32:02.1427798Z ##[group]Run codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579
+2026-12-22T20:32:02.1428444Z with:
+2026-12-22T20:32:02.1428788Z   ignore_words_file: .codespellignore
+2026-12-22T20:32:02.1430155Z   skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+2026-12-22T20:32:02.1431471Z ##[endgroup]
+2026-12-22T20:32:02.1541933Z ##[command]/usr/bin/docker run --name a75a083a6f12b4d069f2ab482c46c0795_28f207 --label 12368a --workdir /github/workspace --rm -e "INPUT_IGNORE_WORDS_FILE" -e "INPUT_SKIP" -e "INPUT_BUILTIN" -e "INPUT_CHECK_FILENAMES" -e "INPUT_CHECK_HIDDEN" -e "INPUT_CONFIG" -e "INPUT_EXCLUDE_FILE" -e "INPUT_IGNORE_WORDS_LIST" -e "INPUT_URI_IGNORE_WORDS_LIST" -e "INPUT_PATH" -e "INPUT_ONLY_WARN" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/hepta-private-ci/hepta-private-ci":"/github/workspace" 12368a:75a083a6f12b4d069f2ab482c46c0795
+2026-12-22T20:32:04.7746808Z Running codespell on '' with the following options...
+2026-12-22T20:32:04.7747621Z Builtin dictionaries ''
+2026-12-22T20:32:04.7748172Z Check filenames? ''
+2026-12-22T20:32:04.7748572Z Check hidden? ''
+2026-12-22T20:32:04.7748906Z Config ''
+2026-12-22T20:32:04.7749215Z Exclude file ''
+2026-12-22T20:32:04.7749622Z Ignore words file '.codespellignore'
+2026-12-22T20:32:04.7750077Z Ignore words list ''
+2026-12-22T20:32:04.7750437Z Ignore URI words list ''
+2026-12-22T20:32:04.7752053Z Skipping './.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704'
+2026-12-22T20:32:04.7850636Z Resulting CLI options  --ignore-words .codespellignore --skip ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+2026-12-22T20:32:09.0919965Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001
+2026-12-22T20:32:09.0927190Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:09.1561876Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003
+2026-12-22T20:32:09.1563966Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:09.1620642Z ##[error]./tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md:298: statics ==> statistics
+2026-12-22T20:32:09.1622783Z ##[error]./tools/hcsn/qvi_sensitivity_20261221/tangent.rs:262: dout ==> doubt
+2026-12-22T20:32:09.1624097Z ##[error]./tools/hcsn/qvi_sensitivity_20261221/tangent.rs:264: dout ==> doubt
+2026-12-22T20:32:09.1625756Z ##[error]./research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/PYTHON314_UNPARSE_READ_RAW.json:5: NotIn ==> noting, not in, notion
+2026-12-22T20:32:09.1627984Z ##[error]./research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/python314_ast_unparse.py.txt:890: NotIn ==> noting, not in, notion
+2026-12-22T20:32:09.1630248Z ##[error]./research/wsp_theta_primary_source_audit_20261222_0b80/evidence/theta_hf_tree.json:5: commited ==> committed
+2026-12-22T20:32:09.1632036Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:126: grat ==> great
+2026-12-22T20:32:09.1633541Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:134: meu ==> menu
+2026-12-22T20:32:09.1635188Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:136: meu ==> menu
+2026-12-22T20:32:09.1636710Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:141: meu ==> menu
+2026-12-22T20:32:09.1639495Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:158: confidencial ==> confidential
+2026-12-22T20:32:09.1641182Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:159: confidencial ==> confidential
+2026-12-22T20:32:09.1642813Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:163: erro ==> error
+2026-12-22T20:32:09.1644490Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:68: ist ==> is, it, its, it's, sit, list
+2026-12-22T20:32:09.1646409Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:69: oder ==> order, older, coder, odder, odor, over, doer
+2026-12-22T20:32:09.1648449Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:92: meu ==> menu
+2026-12-22T20:32:09.1649986Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:102: meus ==> menus
+2026-12-22T20:32:09.1651764Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:104: erro ==> error
+2026-12-22T20:32:09.1653259Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:118: alle ==> all, alley
+2026-12-22T20:32:09.1654679Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:125: vill ==> will
+2026-12-22T20:32:09.1656166Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:132: paket ==> packet
+2026-12-22T20:32:09.1657797Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:133: appen ==> append, happen, aspen
+2026-12-22T20:32:09.1659629Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:145: mane ==> main, many, maine
+2026-12-22T20:32:09.1661256Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:147: vai ==> via, vie
+2026-12-22T20:32:09.1662824Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:164: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:09.1664509Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:165: siz ==> size, six
+2026-12-22T20:32:09.1666027Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:172: paket ==> packet
+2026-12-22T20:32:09.1667856Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:172: appen ==> append, happen, aspen
+2026-12-22T20:32:09.1669540Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:502: erro ==> error
+2026-12-22T20:32:09.1671112Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py:390: unparseable ==> unparsable
+2026-12-22T20:32:09.1673114Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:31: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:09.1675181Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:68: FO ==> OF, FOR, TO, DO, GO
+2026-12-22T20:32:09.1677340Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:264: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:09.1679375Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:266: Ue ==> Use, Due
+2026-12-22T20:32:09.1681307Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:463: ue ==> use, due
+2026-12-22T20:32:09.1683314Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:556: bU ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:09.1685349Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:614: OT ==> TO, OF, OR, NOT, IT
+2026-12-22T20:32:09.1687407Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:932: Ot ==> To, Of, Or, Not, It
+2026-12-22T20:32:09.1690112Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:989: nd ==> and, 2nd
+2026-12-22T20:32:09.1692003Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1082: naM ==> name
+2026-12-22T20:32:09.1693923Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1211: uE ==> use, due
+2026-12-22T20:32:09.1695872Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1228: OT ==> TO, OF, OR, NOT, IT
+2026-12-22T20:32:09.1698058Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1315: ody ==> body
+2026-12-22T20:32:09.1700114Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1332: Ot ==> To, Of, Or, Not, It
+2026-12-22T20:32:09.1702079Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1429: fo ==> of, for, to, do, go
+2026-12-22T20:32:09.1704742Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1469: ND ==> AND, 2ND
+2026-12-22T20:32:09.1706621Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1552: Ue ==> Use, Due
+2026-12-22T20:32:09.1708937Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1764: Bu ==> By, Be, But, Bug, Bun, Bud, Buy, Bum
+2026-12-22T20:32:09.1711055Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001:1906: bU ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:09.1712991Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:60: UE ==> USE, DUE
+2026-12-22T20:32:09.1714995Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:88: Bu ==> By, Be, But, Bug, Bun, Bud, Buy, Bum
+2026-12-22T20:32:09.1716987Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:104: Nd ==> And, 2nd
+2026-12-22T20:32:10.8277057Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001
+2026-12-22T20:32:10.8280237Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:10.8660613Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:129: fO ==> of, for, to, do, go
+2026-12-22T20:32:10.8663647Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:152: nD ==> and, 2nd
+2026-12-22T20:32:10.8666071Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:180: Ond ==> One, And
+2026-12-22T20:32:10.8668652Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:243: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM
+2026-12-22T20:32:10.8671043Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:278: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM
+2026-12-22T20:32:10.8673305Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:555: THt ==> the, that
+2026-12-22T20:32:10.8675303Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:581: sEH ==> she
+2026-12-22T20:32:10.8677489Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:685: Ue ==> Use, Due
+2026-12-22T20:32:10.8679516Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:750: onL ==> only
+2026-12-22T20:32:10.8681344Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:753: iIF ==> if
+2026-12-22T20:32:10.8683314Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:938: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8685312Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:948: fO ==> of, for, to, do, go
+2026-12-22T20:32:10.8687185Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1005: nd ==> and, 2nd
+2026-12-22T20:32:10.8689190Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1103: Ue ==> Use, Due
+2026-12-22T20:32:10.8691095Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1193: Ue ==> Use, Due
+2026-12-22T20:32:10.8693037Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1208: Ist ==> Is, It, Its, It's, Sit, List
+2026-12-22T20:32:10.8694950Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1358: hDa ==> had
+2026-12-22T20:32:10.8696784Z ##[error]./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003:1430: BUI ==> BUOY, BUY
+2026-12-22T20:32:10.8698603Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:45: dout ==> doubt
+2026-12-22T20:32:10.8699787Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:46: dout ==> doubt
+2026-12-22T20:32:10.8700956Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:48: dout ==> doubt
+2026-12-22T20:32:10.8702229Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:49: dout ==> doubt
+2026-12-22T20:32:10.8703394Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:49: dout ==> doubt
+2026-12-22T20:32:10.8704486Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:50: dout ==> doubt
+2026-12-22T20:32:10.8705946Z ##[error]./research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json:1: coo ==> coup
+2026-12-22T20:32:10.8707674Z ##[error]./research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json:1: coo ==> coup
+2026-12-22T20:32:10.8709422Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3660: hel ==> help, hell, heal
+2026-12-22T20:32:10.8711039Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3665: hel ==> help, hell, heal
+2026-12-22T20:32:10.8712697Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3670: hel ==> help, hell, heal
+2026-12-22T20:32:10.8714484Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3675: hel ==> help, hell, heal
+2026-12-22T20:32:10.8715977Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3680: hel ==> help, hell, heal
+2026-12-22T20:32:10.8717683Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8719295Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8720877Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:177: wit ==> with
+2026-12-22T20:32:10.8722333Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:201: wit ==> with
+2026-12-22T20:32:10.8723743Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:201: wit ==> with
+2026-12-22T20:32:10.8725127Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:206: wit ==> with
+2026-12-22T20:32:10.8726961Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:556: nd ==> and, 2nd
+2026-12-22T20:32:10.8728452Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:561: nd ==> and, 2nd
+2026-12-22T20:32:10.8730262Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:562: nd ==> and, 2nd
+2026-12-22T20:32:10.8731579Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:562: nd ==> and, 2nd
+2026-12-22T20:32:10.8732852Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:567: nd ==> and, 2nd
+2026-12-22T20:32:10.8734123Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:569: nd ==> and, 2nd
+2026-12-22T20:32:10.8735408Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:570: nd ==> and, 2nd
+2026-12-22T20:32:10.8736700Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:576: nd ==> and, 2nd
+2026-12-22T20:32:10.8738085Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:577: nd ==> and, 2nd
+2026-12-22T20:32:10.8739377Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:577: nd ==> and, 2nd
+2026-12-22T20:32:10.8740823Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py:1002: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8742347Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py:1004: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8743999Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:178: Aer ==> Are
+2026-12-22T20:32:10.8745922Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:296: fO ==> of, for, to, do, go
+2026-12-22T20:32:10.8748069Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:413: bU ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:10.8749925Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:452: Ue ==> Use, Due
+2026-12-22T20:32:10.8751599Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:494: cAF ==> calf
+2026-12-22T20:32:10.8753404Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:573: ue ==> use, due
+2026-12-22T20:32:10.8755224Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:577: OT ==> TO, OF, OR, NOT, IT
+2026-12-22T20:32:10.8757095Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:851: fo ==> of, for, to, do, go
+2026-12-22T20:32:10.8759100Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:931: UE ==> USE, DUE
+2026-12-22T20:32:10.8760925Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:952: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:12.0991722Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_0_L1_W.f64le
+2026-12-22T20:32:12.0993428Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.0994570Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_0_L1_b.f64le
+2026-12-22T20:32:12.0995822Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.0999525Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_1_L1_b.f64le
+2026-12-22T20:32:12.1001086Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1009605Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_2_L1_W.f64le
+2026-12-22T20:32:12.1011911Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1013811Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_2_L1_b.f64le
+2026-12-22T20:32:12.1015897Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1022538Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_3_L1_W.f64le
+2026-12-22T20:32:12.1024071Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1025255Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_3_L1_b.f64le
+2026-12-22T20:32:12.1026498Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1032046Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_4_L1_W.f64le
+2026-12-22T20:32:12.1033687Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1034820Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_4_L1_b.f64le
+2026-12-22T20:32:12.1036290Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1043296Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_5_L1_W.f64le
+2026-12-22T20:32:12.1045308Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1046609Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_5_L1_b.f64le
+2026-12-22T20:32:12.1048401Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1094109Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_1_LOGITS.f64le
+2026-12-22T20:32:12.1095549Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1107003Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_2_LOGITS.f64le
+2026-12-22T20:32:12.1108539Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:12.1119025Z ##[warning]WARNING: Cannot decode file using encoding "utf-8": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_3_LOGITS.f64le
+2026-12-22T20:32:12.1120323Z WARNING: Trying next encoding "iso-8859-1"
+2026-12-22T20:32:29.6779927Z 145
+2026-12-22T20:32:29.6828454Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:996: acN ==> can, acne
+2026-12-22T20:32:29.6831735Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:1015: jus ==> just
+2026-12-22T20:32:29.6834364Z ##[error]./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001:1098: FO ==> OF, FOR, TO, DO, GO
+2026-12-22T20:32:29.6837106Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json:84: retuned ==> returned
+2026-12-22T20:32:29.6840016Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_FROZEN.json:84: retuned ==> returned
+2026-12-22T20:32:29.6842450Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:135: nd ==> and, 2nd
+2026-12-22T20:32:29.6845274Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:137: nd ==> and, 2nd
+2026-12-22T20:32:29.6848254Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:140: nd ==> and, 2nd
+2026-12-22T20:32:29.6851376Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: oNY ==> only, on, one
+2026-12-22T20:32:29.6854040Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: ODy ==> body
+2026-12-22T20:32:29.6856666Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: vAI ==> via, vie
+2026-12-22T20:32:29.6859833Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: Rin ==> Ring, Rink, Rind, Rain, Rein, Ruin, Grin
+2026-12-22T20:32:29.6862456Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: ue ==> use, due
+2026-12-22T20:32:29.6864975Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: uE ==> use, due
+2026-12-22T20:32:29.6867583Z ##[error]./research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md:9: Mannor ==> Manner
+2026-12-22T20:32:29.6870348Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:556: nd ==> and, 2nd
+2026-12-22T20:32:29.6873172Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:561: nd ==> and, 2nd
+2026-12-22T20:32:29.6875708Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:562: nd ==> and, 2nd
+2026-12-22T20:32:29.6878324Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:562: nd ==> and, 2nd
+2026-12-22T20:32:29.6880828Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:567: nd ==> and, 2nd
+2026-12-22T20:32:29.6883662Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:569: nd ==> and, 2nd
+2026-12-22T20:32:29.6887380Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:570: nd ==> and, 2nd
+2026-12-22T20:32:29.6890010Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:576: nd ==> and, 2nd
+2026-12-22T20:32:29.6892411Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:577: nd ==> and, 2nd
+2026-12-22T20:32:29.6895097Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:577: nd ==> and, 2nd
+2026-12-22T20:32:29.6897918Z ##[error]./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py:20: Ake ==> Ache
+2026-12-22T20:32:29.6900564Z ##[error]./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py:20: mke ==> make
+2026-12-22T20:32:29.6903440Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:110: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6906101Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:110: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6908831Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:111: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6911630Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:112: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6914498Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6917593Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum
+2026-12-22T20:32:29.6920467Z ##[error]./research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py:79: sensitiv ==> sensitive
+2026-12-22T20:32:29.6939719Z Codespell found one or more problems
+2026-12-22T20:32:29.8557592Z Prepare all required actions
+2026-12-22T20:32:29.8603175Z ##[group]Run ./.github/actions/check-clean-worktree
+2026-12-22T20:32:29.8603584Z ##[endgroup]
+2026-12-22T20:32:29.8660178Z ##[start-action display=Check for a clean worktree;id=__self.__run]
+2026-12-22T20:32:29.8705475Z ##[group]Run set -euo pipefail
+2026-12-22T20:32:29.8705966Z [36;1mset -euo pipefail[0m
+2026-12-22T20:32:29.8706414Z [36;1m[0m
+2026-12-22T20:32:29.8707036Z [36;1mstatus="$(git -C "${GITHUB_WORKSPACE}" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2026-12-22T20:32:29.8707939Z [36;1mif [[ -z "${status}" ]]; then[0m
+2026-12-22T20:32:29.8708334Z [36;1m  exit 0[0m
+2026-12-22T20:32:29.8708637Z [36;1mfi[0m
+2026-12-22T20:32:29.8708979Z [36;1m[0m
+2026-12-22T20:32:29.8709418Z [36;1mecho "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2026-12-22T20:32:29.8709912Z [36;1mprintf '%s\n' "${status}"[0m
+2026-12-22T20:32:29.8710627Z [36;1mexit 1[0m
+2026-12-22T20:32:29.8740779Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:32:29.8741303Z ##[endgroup]
+2026-12-22T20:32:30.5994081Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=733]
+2026-12-22T20:32:30.6102980Z Post job cleanup.
+2026-12-22T20:32:30.6950202Z [command]/usr/bin/git version
+2026-12-22T20:32:30.6988225Z git version 2.56.1
+2026-12-22T20:32:30.7024866Z Temporarily overriding HOME='/home/runner/work/_temp/8e9070da-35e0-4a7a-974e-4dea96f7f5c0' before making global git config changes
+2026-12-22T20:32:30.7026271Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T20:32:30.7030015Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-22T20:32:30.7069905Z Removing SSH command configuration
+2026-12-22T20:32:30.7070532Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:32:30.7112051Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:32:30.7389767Z Removing HTTP extra header
+2026-12-22T20:32:30.7390931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:32:30.7418051Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:32:30.7693588Z Removing includeIf entries pointing to credentials config files
+2026-12-22T20:32:30.7700691Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:32:30.7740575Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:32:30.8178767Z Cleaning up orphan processes
+2026-12-22T20:32:30.8543798Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,22 @@
+async function publishR27ColdActual(index){
+ const I=new Function(load("standard_integrity_helper"))(),B=new Function(load("binary_codec_helper"))(),u=eval("("+load("tool_unwrap_fn")+")"),put=eval("("+load("put_text_fn")+")"),add=eval("("+load("R24_ADD_ENTRY")+")");
+ const pre="R3_COLD_"+index,warm=index<4?"R3_PROBE_"+index:"R3_POOL_"+(index-4),dir="r27/cold"+String(index).padStart(2,"0")+"/";
+ const result=load(pre+"_ROOT_RESULT");if(!result?.passed)throw Error("missing actual cold receiver");
+ const req=JSON.parse(load(pre+"_XOR_REQUEST_TEXT")),launch=load(pre+"_XOR_LAUNCH"),status=load(pre+"_XOR_STATUS"),out=load(pre+"_XOR_OUTPUT");
+ if(!launch?.job?.id||status.job_id!==launch.job.id||out.job_id!==launch.job.id||launch.reused!==false||status.state!=="succeeded"||status.exit_code!==0||status.timed_out||status.cancelled||!status.output_complete||!status.output_durable||!status.terminal_publication_confirmed||!out.stdout.eof||!out.stderr.eof||out.stderr.size!==0||out.stderr.text!==""||JSON.stringify(launch.job.args)!==JSON.stringify(req.args)||launch.job.host!==req.host||launch.job.executable!==req.executable||launch.job.idempotency_key!==req.idempotency_key)throw Error("actual XOR H terminal/request gate");
+ const announce=JSON.parse(out.stdout.text),receipt=load(pre+"_XOR_RECEIPT");
+ if(announce.status!=="LOSSLESS_TRANSPORT_READY"||announce.cold_index!==index||announce.receipt.git_blob!==I.pinText(load(pre+"_XOR_RECEIPT_TEXT")).git_blob||I.utf8(out.stdout.text).length!==out.stdout.size)throw Error("actual XOR stdout identity");
+ const map={schema:"hepta.r3.cold.actual-full-original-input-map.v2",cold_index:index};
+ const fields={request:pre+"_REQUEST_TEXT",originalNativeRequest:warm+"_REQUEST_TEXT",warmReceipt:warm+"_ROOT_RESULT_TEXT",warm_original_map:warm+"_ACTUAL_INPUT_MAP_TEXT",launch:pre+"_LAUNCH_TEXT",status:pre+"_STATUS_TEXT",houtput:pre+"_OUTPUT_TEXT",outer:pre+"_OUTER_TEXT",manifest:pre+"_MANIFEST_TEXT",transport_request:pre+"_XOR_REQUEST_TEXT",transport_launch:pre+"_XOR_LAUNCH_TEXT",transport_status:pre+"_XOR_STATUS_TEXT",transport_houtput:pre+"_XOR_OUTPUT_TEXT",transport_receipt:pre+"_XOR_RECEIPT_TEXT",root_reception:pre+"_XOR_RESTORATION_TEXT",root_scientific_result:pre+"_ROOT_RESULT_TEXT"};
+ for(const [name,key]of Object.entries(fields)){const s=load(key);if(typeof s!=="string")throw Error("missing "+key);const p=await put(s);map[name]=p;add(dir+name+".json",p,"R27 actual cold original "+name);}
+ map.base_cold00_original_map=I.pinText(load("R3_COLD_0_ACTUAL_INPUT_MAP_TEXT"));map.bank_source=load("R27_BANK_SOURCE");
+ map.transport_sources={builder:I.pinText(load("R27_COLD_XOR_BUILDER")),packer:I.pinText(load("R27_COLD_XOR_PACKER")),restorer:I.pinText(load("R27_COLD_XOR_RESTORE")),decoder:I.pinText(load("R26_R3_COLD_DECODER")),scientific_receiver:I.pinText(load("R26_R3_COLD_ACTUAL_RECEIVER"))};
+ map.chunks=[];for(let j=0;j<receipt.chunks.length;j++){const c=receipt.chunks[j],s=load(pre+"_XOR_CHUNKS")[c.path],p=await put(s);if(p.git_blob!==c.git_blob||p.bytes!==c.bytes||p.sha256!==c.sha256)throw Error("whole original transport chunk");map.chunks.push(c);add(dir+"transport/chunk-"+String(j).padStart(4,"0")+".b64",p,"R27 lossless XOR actual chunk");}
+ map.restored_files=[];
+ for(const f of load(pre+"_FULL_FILES")){if(typeof f.text==="string"){const p=await put(f.text);if(p.git_blob!==f.pin.git_blob)throw Error("whole original text");}else{const p=B.pinBytes(B.b64decode(f.base64));if(p.git_blob!==f.pin.git_blob||p.bytes!==f.pin.bytes||p.sha256!==f.pin.sha256)throw Error("whole original binary");const exists=(load("R24_ENTRIES")||[]).some(e=>e.sha===p.git_blob);if(!exists){const r=u(await tools.mcp__codex_apps__github_create_blob({repository_full_name:"TrillionniumFoundation/hepta-private-ci",content:f.base64,encoding:"base64"}));if(r.sha!==p.git_blob)throw Error("binary Git publish");}store("binary_base64_"+p.sha256,f.base64);}
+  add(dir+"original/"+f.path,f.pin,"R27 complete cold original");map.restored_files.push({path:f.path,pin:f.pin});
+ }
+ map.transport_actual_H_terminal_verified=true;map.all_original_bytes_verified=true;map.all_raw_media_decoded=true;map.original_scientific_reruns=0;
+ const s=JSON.stringify(map,null,2)+"\n",p=await put(s);store(pre+"_ACTUAL_INPUT_MAP_TEXT",s);store(pre+"_ACTUAL_INPUT_MAP_PIN",p);add(dir+"ACTUAL_INPUT_MAP.json",p,"R27 complete cold actual map");
+ return{index,map:p,root:map.root_scientific_result,qualified:result.cold_qualified,files:map.restored_files.length,chunks:map.chunks.length};
+}
