@@ -15,6 +15,8 @@ const SETUP_BINARY: &str = "codex-windows-sandbox-setup";
 const PRIMARY_ENV: &str = "CARGO_BIN_EXE_codex-windows-sandbox-setup";
 const LOGICAL_PATH: &str = "_main/codex-rs/windows-sandbox-rs/codex-windows-sandbox-setup.exe";
 const MISSING_PATH: &str = "_main/codex-rs/windows-sandbox-rs/nonexistent.exe";
+const SETUP_BASENAME: &str = "codex-windows-sandbox-setup.exe";
+const NEAR_MATCH_PATH: &str = "_main/codex-rs/windows-sandbox-rs/other-setup.exe.backup";
 const FIXTURE: &[u8] = b"test fixture (never used as a production binary)";
 
 #[test]
@@ -34,6 +36,16 @@ fn manifest_only_runfiles_resolve_the_exact_helper_with_spaces_in_physical_path(
         assert!(
             runfiles
                 .rlocation_from(MISSING_PATH, /*source_repo*/ "_main")
+                .is_none()
+        );
+        assert!(
+            runfiles
+                .rlocation_from(SETUP_BASENAME, /*source_repo*/ "_main")
+                .is_none()
+        );
+        assert!(
+            runfiles
+                .rlocation_from(NEAR_MATCH_PATH, /*source_repo*/ "_main")
                 .is_none()
         );
         // Cargo supplies the declared absolute path. Bazel also exercises the
