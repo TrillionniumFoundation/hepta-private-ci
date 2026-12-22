@@ -1,0 +1,53 @@
+{
+  "schema": "head196-io-cas-fixture-qualification.v2",
+  "source": {
+    "bytes": 3446,
+    "sha256": "ddbaf6510e2ee7fd808a5160fcf020fcc05d03046c3b7cfa686a11b932e1abca"
+  },
+  "diagnosis_protocol": {
+    "bytes": 4972,
+    "sha256": "c2f5f5b1e03d6a451493ed56d2505bf09f66e036de3c93574df9d0ee1baaadbc"
+  },
+  "prior_fixture_failure": {
+    "job": "1a29b218975-d253-6aa1",
+    "source_sha256": "d16ef91aaa0066679c7ac361ba170868a3e6d345f8c52ed4a9f034518dd46e9f",
+    "reason": "Fixture ZIP used logical fixture.txt as member; actual Reader correctly expects assets/<content SHA256>. Failure retained; no actual science input was read."
+  },
+  "fixture": {
+    "literal_utf8": "own-io-qualification\n",
+    "bytes": 21,
+    "logical_key": "fixture.txt",
+    "zip_member": "assets/<SHA256 of the exact literal_utf8 bytes; computed by the frozen fixture source>"
+  },
+  "source_change_scope": "Only CAS fixture member path and new owned output root; active diagnosis v2 source unchanged.",
+  "scientific_payloads": 0,
+  "worlds": 0,
+  "Actor": 0,
+  "head": 0,
+  "fit": 0,
+  "DP": 0,
+  "PMF": 0,
+  "positive_checks": [
+    "pinned eager cp437 import",
+    "actual Reader archive and CAS member hash verification",
+    "nested write and fsync",
+    "Writer.finish exact output-root O_DIRECTORY fsync",
+    "inclusive terminal byte total",
+    "full literal readback"
+  ],
+  "negative_checks": [
+    "undeclared path remains forbidden",
+    "cp437 source read after audit remains forbidden",
+    "output root open without O_DIRECTORY remains forbidden"
+  ],
+  "resources": {
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "wall_alarm_seconds": 20,
+    "H_supervisor_seconds": 30,
+    "MemoryMax_bytes": 268435456,
+    "CPUQuota_percent": 100,
+    "nice": 15
+  },
+  "idempotency_key": "wsp0b80-head196-io-cas-fixture-qualification-v2"
+}

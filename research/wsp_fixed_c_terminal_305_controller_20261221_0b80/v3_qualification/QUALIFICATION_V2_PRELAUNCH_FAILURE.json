@@ -1,0 +1,18 @@
+{
+  "schema": "fixed-c-aggregate-qualification-v2-prelaunch-envelope-failure-v1",
+  "protocol_sha256": "c173e853f0b172ea5753acfaca14984170d4ea1e3cc460484786343a92f6c5e4",
+  "command": "python3 - <<'PY_FIXEDC_QUAL_V2_ONCE'\nfrom pathlib import Path\nimport hashlib,json,os,time\nroot=Path('/workspace/scratch/0b80cd98f64f/fixed_c_terminal_controller_v3/aggregation_qualification_v2')\nraw=(root/'PROTOCOL_FROZEN.json').read_bytes()\nassert hashlib.sha256(raw).hexdigest()=='c173e853f0b172ea5753acfaca14984170d4ea1e3cc460484786343a92f6c5e4'\np=json.loads(raw)\nchecks=[]\nfor name,pin in p['input_pins'].items():\n body=(root/name).read_bytes();assert len(body)==pin['bytes'] and hashlib.sha256(body).hexdigest()==pin['sha256'],name\n checks.append({'name':name,**pin})\nassert p['input_pins']['run_qualification.py']['sha256']=='5bf4a2c446c2b9e8d25c022bd6440cb0db7f5003b59bd2d3761b325a15554894'\nassert not (root/'actual').exists() and not (root/'execution_control').exists()\nold=root.parent/'aggregation_qualification_v1'\nassert not (old/'actual').exists() and not (old/'execution_control').exists()\nassert Path('/usr/bin/time').is_file()\nfor name in ('ORIGINAL.stdout','ORIGINAL.stderr','WHOLE_PROCESS_TIME.txt'):\n assert not (root/name).exists()\nreceipt={'protocol_sha256':hashlib.sha256(raw).hexdigest(),'verified_inputs':checks,'unique_qualification_attempt':1,'all_actual305_unstarted':True,'old_v1_unexecuted':True,'command':['/usr/bin/time','-v','-o',str(root/'WHOLE_PROCESS_TIME.txt'),'/bin/sh',str(root/'launch_qualification_once.sh')],'time_ns_before_launch':time.time_ns()}\nwith (root/'PRE_LAUNCH_VERIFICATION.json').open('xb') as f:\n f.write((json.dumps(receipt,sort_keys=True,indent=2)+'\\n').encode());f.flush();os.fsync(f.fileno())\nos.chdir(root)\nfor descriptor,name in ((1,'ORIGINAL.stdout'),(2,'ORIGINAL.stderr')):\n fd=os.open(root/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.dup2(fd,descriptor);os.close(fd)\nos.execv('/usr/bin/time',receipt['command'])\nPY_FIXEDC_QUAL_V2_ONCE",
+  "tool_result": {
+    "chunk_id": "5315da",
+    "wall_time_seconds": 0.170134165,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAssertionError\n"
+  },
+  "reason": "optional /usr/bin/time dependency assertion failed before frozen launcher or execution_control creation",
+  "frozen_launcher_attempts": 0,
+  "scientific_functions_executed": 0,
+  "actual305": 0,
+  "automatic_retry": false
+}
+
