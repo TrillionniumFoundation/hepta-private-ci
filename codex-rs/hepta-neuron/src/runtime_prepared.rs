@@ -235,6 +235,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if self.witness.current()? != expected_anchor {
             return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));
         }
+        self.witness.check_append_capacity()?;
         Ok((request, expected_anchor))
     }
 }
