@@ -21,17 +21,18 @@ jobs:
           persist-credentials: false
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
-      - name: Verify the encoded V6 numerical fixture
+      - name: Verify encoded fixture identities
         run: |
           sha256sum --check --strict <<'SHA256'
           cfcf1683ec971411a7918f85ad582ac4d8444ad05ec9b892d2989b0462c61798  codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
+          493e9d9098b207bac6eb13bb52db49d5453b7b3f44305f4814cc6ba6a5bdafa4  research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py
           SHA256
       - name: Codespell
         uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
         with:
           ignore_words_file: .codespellignore
-          # These exact V6 fixtures contain compressed or encoded, hash-bound payloads.
-          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
+          # These exact frozen fixtures contain compressed or encoded, hash-bound payloads.
+          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json,./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
