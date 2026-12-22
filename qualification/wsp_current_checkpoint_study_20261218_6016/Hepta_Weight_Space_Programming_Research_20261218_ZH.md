@@ -243,7 +243,9 @@ IPM一次数值调用 CPU3.239643067秒，精确恢复7.915385011秒，独立原
 
 ### 6.1 当前报告采用的真实来源
 
-最近已保全的 V67 只读快照记录114 completed、2 failed、无 running/admitted，处于 HOLD_NEW_TRAINING_FORWARD_WINDOW；它不是本稿写作时的原子实时监控。当前适配器为9988B、SHA 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0，包含六个F32低秩因子，共2379参数；实际 BA 的有效支持为3968元素。因子的等价缩放会改变参数范数，不能把因子距离直接当功能距离。[P4] [P4G]
+V71 新只读快照仍记录114 completed、2 failed、0 running/admitted，控制状态变为 WAITING_FOR_NEW_MATURE_LABELS，new_mature_rows与已选训练锚点均为0。此前V67的HOLD_NEW_TRAINING_FORWARD_WINDOW保留为历史状态。这些是分开读取的控制、评估与权重快照；设备时钟按原件保留，没有另作新数据源健康扫描。[P4V71] [P4]
+
+当前适配器仍为9988B/SHA 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0；候选清单219353B/SHA 4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9也与冻结输入一致。六个F32因子共2379参数，BA有效支持3968元素；因子等价缩放会改变坐标范数，不能直接当功能距离。评估累计observed=1005、censored=3431、REJECTED=71，active_prediction_workers=0；最后候选登记为NO_FORWARD_TRIAL、future_observations=0，历史REJECTED不是这一个候选的性能判决。[P4V71] [P4G]
 
 保存训练谱系区分 PRICE32与ACT40、不同优化器重置和冻结层；重复任务数不等于独立模型数。已有历史测量、归一化/校准分支及尾部失败继续留存，不能拿旧快照分数代替当前候选的新 forward。快照无 forward trial、无成熟未来观察、无自动交易/生产采用；这项实际质量缺口仍然存在。
 
@@ -278,6 +280,12 @@ F=D_cC_n+sD_pC_g+\mu R.
 
 实际做了390144词lift、53760个目标乘加、473620次分数自由更新/整除和947240次乘法；最大9810bit、全部前缀保留。child+parent CPU11.773367256秒，无候选/forward/优化。exit0在此表示未决终态与证据完整，不代表数学通过。后继固定单prime的充分秩判据目前仍属独立 SOURCE_ONLY 设计，不能沿用旧请求延长预算或写成已完成。
 
+
+### 6.4 同时保护与修复的最小参数修改
+
+新推导合并保护PRICE与恢复ACT的合同：ΔN=0、ΔG=R。令V=(I−P_N)G，若原X=[G,N]满列秩，则V满列秩，唯一最小Frobenius有效编辑为Δ_*=RV†。利用B̄=[B_c,B_p]可取F_*=[A_c;0]+[−A_cG;A_pG]V†。完整证明、固定Σ度量下的解、条件数风险及容量对照已保全。[MINEDIT]
+
+公式尚未用于构造候选。rank-4适配器增加1544参数，从2379到3923，需要显式loader/scale合同与同容量训练对照。固定素数诊断已正常提交一次，但最近同身份inspect仍为RECONCILIATION_REQUIRED、FileNotFoundError；没有可接受的科学终态，不能声称满秩已证明或实际计算调用为零。[MODSTATUS]
 
 ## 七、原生权重规划：组件实际覆盖与尚未完成的闭环
 
@@ -455,3 +463,9 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 [ICLFAIL]: ../wsp_research_continuation_20261220_v71_6016/icl_capital_replay_v1_failed/ACTUAL_FAILURE_SUMMARY.public.json
 
 [RUNTIMEFILE]: ../wsp_research_continuation_20261220_v71_6016/Hepta_Public_Colab_File_Cap_Readonly_Review_V71_ZH.md
+
+[P4V71]: ../wsp_research_continuation_20261220_v71_6016/Pocket4_Readonly_Refresh_V71_Public_Summary.json
+
+[MINEDIT]: ../wsp_research_continuation_20261220_v71_6016/Conditional_Minimum_Weight_Edit_ZH.md
+
+[MODSTATUS]: ../wsp_research_continuation_20261220_v71_6016/MODULAR_NORMAL_SUBMISSION_STATUS.public.json
