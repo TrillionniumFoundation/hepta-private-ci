@@ -20,7 +20,7 @@ pub struct OriginalCellQ24SourceFilesV1 {
     pub dataset: OriginalCellQ24SourceJournalV1,
 }
 
-type Source = OriginalCellQ24SourceReceiptOwnerV1<FileAnchorWitnessStore>;
+type FileWitnessSourceOwner = OriginalCellQ24SourceReceiptOwnerV1<FileAnchorWitnessStore>;
 
 impl OriginalCellQ24SourceFilesV1 {
     /// Both signers are validated against the original source before the first
@@ -29,7 +29,7 @@ impl OriginalCellQ24SourceFilesV1 {
         self,
         prepared: Arc<CellQ24PreparedLearningV1>,
         verifier: LearningEvidenceVerifierV1,
-    ) -> Result<(Source, Source), Error> {
+    ) -> Result<(FileWitnessSourceOwner, FileWitnessSourceOwner), Error> {
         self.open_original_source_files(prepared, verifier, Mode::Create)
     }
 
@@ -39,7 +39,7 @@ impl OriginalCellQ24SourceFilesV1 {
         self,
         prepared: Arc<CellQ24PreparedLearningV1>,
         verifier: LearningEvidenceVerifierV1,
-    ) -> Result<(Source, Source), Error> {
+    ) -> Result<(FileWitnessSourceOwner, FileWitnessSourceOwner), Error> {
         self.open_original_source_files(prepared, verifier, Mode::Recover)
     }
 
@@ -48,7 +48,7 @@ impl OriginalCellQ24SourceFilesV1 {
         prepared: Arc<CellQ24PreparedLearningV1>,
         verifier: LearningEvidenceVerifierV1,
         mode: Mode,
-    ) -> Result<(Source, Source), Error> {
+    ) -> Result<(FileWitnessSourceOwner, FileWitnessSourceOwner), Error> {
         let original = Arc::clone(&prepared);
         original.with_original_prepared_operation(|read| {
             self.open_original_source_files_in_operation(prepared, verifier, mode, read)
@@ -61,7 +61,7 @@ impl OriginalCellQ24SourceFilesV1 {
         verifier: LearningEvidenceVerifierV1,
         mode: Mode,
         read: &OriginalPreparedReadV1<'_>,
-    ) -> Result<(Source, Source), Error> {
+    ) -> Result<(FileWitnessSourceOwner, FileWitnessSourceOwner), Error> {
         let experience = self
             .experience
             .config(OriginalCellQ24SourceStageV1::Experience, verifier.clone());
@@ -101,7 +101,7 @@ impl OriginalCellQ24SourceJournalV1 {
         config: OriginalCellQ24SourceSigningConfigV1,
         mode: Mode,
         read: &OriginalPreparedReadV1<'_>,
-    ) -> Result<Source, Error> {
+    ) -> Result<FileWitnessSourceOwner, Error> {
         OriginalCellQ24SourceReceiptOwnerV1::open_original_source_in_operation(
             self.journal,
             self.witness,

@@ -78,7 +78,7 @@ pub enum OriginalCellQ24SourcePredecessorV1 {
     /// Exact Experience cut and signature retained from its actual owner.
     Experience {
         snapshot: LearningIterationSnapshotV1,
-        attestation: SignedLearningEvidenceV1,
+        attestation: Box<SignedLearningEvidenceV1>,
     },
 }
 impl OriginalCellQ24SourcePredecessorV1 {
@@ -455,7 +455,7 @@ fn require_experience<EW: AnchorWitnessStore, SW: AnchorWitnessStore>(
         experience, ledger, source, identity,
     )?;
     if snapshot.receipts.as_slice() != std::slice::from_ref(&receipt)
-        || &original_signature != attestation
+        || &original_signature != attestation.as_ref()
     {
         return Err(Error::Binding("complete original Experience predecessor"));
     }

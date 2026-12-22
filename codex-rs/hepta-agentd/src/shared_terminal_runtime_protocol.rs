@@ -150,7 +150,7 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
     LedgerCommittedUnacknowledged(AppendReceipt),
     PublicationAcknowledged(ArtifactPublicationReceiptV1),
     HistoricalAppend(HistoricalAppendReceiptV1),
-    HistoricalOutcomeCredit(OutcomeCreditHistoryReceiptV1),
+    HistoricalOutcomeCredit(Box<OutcomeCreditHistoryReceiptV1>),
 }
 
 #[derive(Debug, thiserror::Error)]

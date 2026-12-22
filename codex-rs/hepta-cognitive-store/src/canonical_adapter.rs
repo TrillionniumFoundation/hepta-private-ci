@@ -8,6 +8,7 @@
 use std::error::Error as StdError;
 use std::fmt;
 
+use codex_hepta_cognitive_types::consumer::CONSUMER_PROFILE_REVISION_V1;
 use codex_hepta_cognitive_types::consumer::CognitiveConsumerV1;
 use codex_hepta_cognitive_types::consumer::ConsumerConvergenceErrorV1;
 use codex_hepta_cognitive_types::consumer::SchemaFlowV1;
@@ -216,6 +217,8 @@ impl CanonicalMemoryWriteV1 {
         if compatibility_digest != canonical_digest
             || self.shadow_receipt.comparison_id != self.compatibility_receipt.intent_id
             || self.shadow_receipt.consumer != CognitiveConsumerV1::CognitiveStore
+            || self.shadow_receipt.profile_revision_digest
+                != Digest32::of_bytes(CONSUMER_PROFILE_REVISION_V1.as_bytes())
             || self.shadow_receipt.legacy_digest != Some(compatibility_digest)
             || self.shadow_receipt.canonical_digest != Some(canonical_digest)
         {

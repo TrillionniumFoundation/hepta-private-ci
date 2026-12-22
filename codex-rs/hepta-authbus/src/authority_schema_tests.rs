@@ -44,6 +44,14 @@ async fn missing_and_replaced_authority_triggers_fail_closed_on_reopen() {
                 .execute(&mut *mutation)
                 .await
                 .unwrap();
+            let remaining: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM sqlite_schema WHERE type = 'trigger' AND name = ?",
+            )
+            .bind(&name)
+            .fetch_one(&mut *mutation)
+            .await
+            .unwrap();
+            assert_eq!(remaining, 0, "trigger {name} remained after DROP");
             if replace {
                 sqlx::query(sqlx::AssertSqlSafe(format!(
                     "CREATE TRIGGER {quoted_name} AFTER UPDATE ON {quoted_table} BEGIN SELECT 1; END"
@@ -52,6 +60,14 @@ async fn missing_and_replaced_authority_triggers_fail_closed_on_reopen() {
                 .await
                 .unwrap();
             }
+            let remaining: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM sqlite_schema WHERE type = 'trigger' AND name = ?",
+            )
+            .bind(&name)
+            .fetch_one(&mut *mutation)
+            .await
+            .unwrap();
+            assert_eq!(remaining, i64::from(replace));
             mutation.commit().await.unwrap();
             let check: String = sqlx::query_scalar("PRAGMA quick_check")
                 .fetch_one(&store.pool)
@@ -146,5 +162,5 @@ async fn main_v4_issuer_history_and_migration_checksums_survive_upgrade() {
             .fetch_all(&checked)
             .await
             .expect("full current migration ledger");
-    assert_eq!(all_versions, vec![1, 2, 3, 4, 5, 6, 7, 8]);
+    assert_eq!(all_versions, vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 }

@@ -289,6 +289,131 @@ def inspect_cargo_delta(before, after, policy):
     return details
 
 
+def inspect_reviewed_successor_delta(before, after, policy):
+    old_doc, old = lock_package_map(before)
+    new_doc, new = lock_package_map(after)
+    rules = policy["reviewedSuccessor"]
+    assert rules["schema"] == "hepta-reviewed-lock-successor-v1"
+    assert {k: v for k, v in old_doc.items() if k != "package"} == rules[
+        "beforeDocument"
+    ]
+    assert {k: v for k, v in new_doc.items() if k != "package"} == rules[
+        "afterDocument"
+    ]
+    reviewed = {}
+    for row in rules["packages"]:
+        identity = row["identity"]
+        assert isinstance(identity, list) and len(identity) == 3
+        assert isinstance(identity[0], str) and isinstance(identity[1], str)
+        assert identity[2] is None or isinstance(identity[2], str)
+        key = tuple(identity)
+        assert key not in reviewed, ("duplicate reviewed successor", key)
+        before_package = row["beforePackage"]
+        after_package = row["afterPackage"]
+        assert before_package != after_package, ("unchanged reviewed successor", key)
+        for package in (before_package, after_package):
+            if package is not None:
+                assert isinstance(package, dict)
+                assert (
+                    package["name"],
+                    package["version"],
+                    package.get("source"),
+                ) == key
+        assert old.get(key) == before_package, ("reviewed before package", key)
+        assert new.get(key) == after_package, ("reviewed after package", key)
+        reviewed[key] = row
+    actual_changes = {
+        key for key in set(old) | set(new) if old.get(key) != new.get(key)
+    }
+    assert actual_changes == set(reviewed), (
+        "unreviewed Cargo package changes",
+        actual_changes - set(reviewed),
+        set(reviewed) - actual_changes,
+    )
+    old_graph = {
+        key: {lock_dependency(dep, old) for dep in package.get("dependencies", [])}
+        for key, package in old.items()
+    }
+    graph = {
+        key: {lock_dependency(dep, new) for dep in package.get("dependencies", [])}
+        for key, package in new.items()
+    }
+    local_map = {}
+    for row in policy["reviewedLocalPackages"]["packages"]:
+        key = tuple(row["identity"])
+        assert len(key) == 3 and key[2] is None
+        assert key not in local_map, ("duplicate reviewed local package", key)
+        assert old.get(key) == row["beforePackage"]
+        assert key in new
+        assert {k: v for k, v in new[key].items() if k != "dependencies"} == {
+            "name": key[0],
+            "version": key[1],
+        }
+        expected = {tuple(value) for value in row["afterTargets"]}
+        assert len(expected) == len(row["afterTargets"])
+        assert graph[key] == expected, ("reviewed local dependency graph", key)
+        old_names = {value[0] for value in old_graph.get(key, set())}
+        new_names = {value[0] for value in graph[key]}
+        assert len(set(row["addedNames"])) == len(row["addedNames"])
+        assert len(set(row["removedNames"])) == len(row["removedNames"])
+        assert new_names - old_names == set(row["addedNames"])
+        assert old_names - new_names == set(row["removedNames"])
+        local_map[key] = row
+    assert set(local_map) == {
+        (name, "0.0.0", None)
+        for name in (
+            "codex-cloud-tasks-client",
+            "codex-code-mode-host",
+            "codex-hepta-agent-loop",
+            "codex-hepta-agent-qualification",
+            "codex-hepta-authbus",
+            "codex-hepta-evidence",
+            "codex-hepta-contracts",
+            "codex-hepta-infer-worker-host",
+            "codex-hepta-matrix-sdk",
+            "codex-hepta-plasticity",
+            "codex-hepta-shadow-qualification",
+            "codex-hepta-supervisor",
+            "codex-test-binary-support",
+            "codex-utils-windows-private-state",
+            "core_test_support",
+        )
+    }
+    assert {key for key, row in local_map.items() if row["beforePackage"] is None} == {
+        ("codex-hepta-agent-qualification", "0.0.0", None),
+        ("codex-utils-windows-private-state", "0.0.0", None),
+    }
+    for name, version in policy["compatibleExisting"].items():
+        matches = [key for key in old if key[0] == name and key[1] == version]
+        assert matches and all(
+            key in new and old[key].get("checksum") == new[key].get("checksum")
+            for key in matches
+        ), (name, version)
+    return {
+        "beforePackages": len(old),
+        "afterPackages": len(new),
+        "added": [
+            {"identity": list(key), "package": new[key]}
+            for key in sorted(set(new) - set(old), key=str)
+        ],
+        "removed": [
+            {"identity": list(key), "package": old[key]}
+            for key in sorted(set(old) - set(new), key=str)
+        ],
+        "reviewedSuccessors": [reviewed[key] for key in sorted(reviewed, key=str)],
+        "reviewedLocalPackages": [
+            {
+                "identity": list(key),
+                "targets": [list(value) for value in sorted(graph[key], key=str)],
+            }
+            for key in sorted(local_map, key=str)
+        ],
+        "preservedUnreviewedPackagesAndEdges": True,
+        "exactReviewedNonPackageDocument": True,
+        "actualCargoGraphIsAuthority": True,
+    }
+
+
 def inspect_locked_metadata(raw, source, policy):
     data = json.loads(raw, object_pairs_hook=pairs)
     assert data["resolve"] is not None and data["resolve"]["nodes"]
@@ -422,7 +547,10 @@ def main():
         source = args.repo.resolve(strict=True)
         policy_raw = read_regular(args.policy, 1024 * 1024)
         policy = json.loads(policy_raw, object_pairs_hook=pairs)
-        assert policy["schema"] == "hepta-reviewed-lock-policy-v1"
+        assert policy["schema"] in {
+            "hepta-reviewed-lock-policy-v1",
+            "hepta-reviewed-lock-policy-v2",
+        }
         report["policy"] = pin(policy_raw)
         report["sourceManifests"] = []
         for spec in policy["reviewedLocalPackages"]["manifestPins"]:
@@ -437,7 +565,12 @@ def main():
         assert pin(before) == policy["reviewedLocalPackages"]["beforeLock"]
         report["beforeLock"] = pin(before)
         report["afterLock"] = pin(after)
-        report["cargoDelta"] = inspect_cargo_delta(before, after, policy)
+        if policy["schema"] == "hepta-reviewed-lock-policy-v1":
+            report["cargoDelta"] = inspect_cargo_delta(before, after, policy)
+        else:
+            report["cargoDelta"] = inspect_reviewed_successor_delta(
+                before, after, policy
+            )
         metadata = read_regular(args.metadata, 256 * 1024 * 1024)
         report["metadata"] = inspect_locked_metadata(metadata, source, policy)
         report["success"] = True

@@ -6,6 +6,7 @@ use sqlx::Transaction;
 
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
+use crate::ExpiredReservationSweep;
 use crate::IssuerPurpose;
 use crate::PolicyEffect;
 use crate::QuotaReservation;
@@ -25,6 +26,11 @@ use crate::quota_store::load_quota;
 use crate::quota_store::load_reservation;
 use crate::trust_store::load_issuer;
 
+enum DispatchTransition {
+    RecordOrRepeat,
+    ClaimForExecution,
+}
+
 impl AuthBusAuthorityStore {
     pub async fn mark_dispatch_attempted(
         &self,
@@ -32,6 +38,41 @@ impl AuthBusAuthorityStore {
         expected_revision: u64,
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.transition_dispatch(
+            reservation_id,
+            expected_revision,
+            dispatch_digest,
+            time,
+            DispatchTransition::RecordOrRepeat,
+        )
+        .await
+    }
+
+    pub(crate) async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.transition_dispatch(
+            reservation_id,
+            expected_revision,
+            dispatch_digest,
+            time,
+            DispatchTransition::ClaimForExecution,
+        )
+        .await
+    }
+
+    async fn transition_dispatch(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+        transition: DispatchTransition,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
         if expected_revision == 0 || dispatch_digest.is_zero() {
             return Err(AuthBusAuthorityError::InvalidInput(
@@ -47,7 +88,8 @@ impl AuthBusAuthorityStore {
         }
         let quota = load_quota(&mut tx, &reservation.quota_key).await?;
         require_current_policy(&mut tx, &reservation, &quota, &time).await?;
-        if reservation.state == ReservationState::DispatchAttempted
+        if matches!(transition, DispatchTransition::RecordOrRepeat)
+            && reservation.state == ReservationState::DispatchAttempted
             && reservation.dispatch_digest == Some(dispatch_digest)
         {
             crate::authority_store::commit_with_time(tx, &time).await?;
@@ -155,30 +197,78 @@ impl AuthBusAuthorityStore {
         if time.wall_time_ms < reservation.expires_at_ms {
             return Err(AuthBusAuthorityError::InvalidTransition);
         }
-        match reservation.state {
-            ReservationState::Held => {
-                let mut quota = load_quota(&mut tx, &reservation.quota_key).await?;
-                release_reserved(&mut quota, reservation.amount)?;
-                persist_quota(&mut tx, &quota).await?;
-                reservation.state = ReservationState::Expired;
-                reservation.revision = next_revision(reservation.revision)?;
-                reservation.updated_at_ms = time.wall_time_ms;
-                update_reservation_state(&mut tx, &reservation, "expired").await?;
-            }
-            ReservationState::DispatchAttempted => {
-                reservation.state = ReservationState::Indeterminate;
-                reservation.revision = next_revision(reservation.revision)?;
-                reservation.updated_at_ms = time.wall_time_ms;
-                update_reservation_state(&mut tx, &reservation, "indeterminate").await?;
-            }
-            ReservationState::Indeterminate
-            | ReservationState::Settled
-            | ReservationState::Released
-            | ReservationState::Expired
-            | ReservationState::Cancelled => {}
-        }
+        reconcile_one_expired(&mut tx, &mut reservation, &time).await?;
         crate::authority_store::commit_with_time(tx, &time).await?;
         Ok(reservation)
+    }
+
+    /// Process at most one bounded batch of expired active reservations.
+    /// Startup recovery is deliberately separate from periodic maintenance.
+    pub(crate) async fn sweep_expired_reservations(
+        &self,
+        time: TrustedTimeSample,
+        limit: u32,
+    ) -> Result<ExpiredReservationSweep, AuthBusAuthorityError> {
+        if limit == 0 || limit > 1024 {
+            return Err(AuthBusAuthorityError::InvalidInput(
+                "expired reservation sweep batch must be in 1..=1024",
+            ));
+        }
+        self.observe_time(time.clone()).await?;
+        let mut tx = begin(&self.pool).await?;
+        advance_time(&mut tx, &time).await?;
+        let recovery_required: i64 = sqlx::query_scalar(
+            "SELECT recovery_required FROM authbus_recovery_state WHERE singleton = 1",
+        )
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(storage)?;
+        if recovery_required != 0 {
+            return Err(AuthBusAuthorityError::RecoveryRequired);
+        }
+        let ids: Vec<String> = sqlx::query_scalar(
+            "SELECT reservation_id FROM authbus_quota_reservation
+             WHERE expires_at_ms <= ? AND state IN ('held','dispatch_attempted')
+             ORDER BY expires_at_ms, reservation_id LIMIT ?",
+        )
+        .bind(u64_bytes(time.wall_time_ms).as_slice())
+        .bind(i64::from(limit))
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(storage)?;
+        let mut expired_held = 0_u32;
+        let mut marked_indeterminate = 0_u32;
+        for raw in &ids {
+            let id = crate::authority_store::stable_id(raw.clone())?;
+            let mut reservation = load_reservation(&mut tx, &id).await?;
+            let before = reservation.state;
+            reconcile_one_expired(&mut tx, &mut reservation, &time).await?;
+            match (before, reservation.state) {
+                (ReservationState::Held, ReservationState::Expired) => {
+                    expired_held = expired_held.saturating_add(/*rhs*/ 1);
+                }
+                (ReservationState::DispatchAttempted, ReservationState::Indeterminate) => {
+                    marked_indeterminate = marked_indeterminate.saturating_add(/*rhs*/ 1);
+                }
+                _ => {}
+            }
+        }
+        let remaining: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM authbus_quota_reservation
+             WHERE expires_at_ms <= ? AND state IN ('held','dispatch_attempted'))",
+        )
+        .bind(u64_bytes(time.wall_time_ms).as_slice())
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(storage)?;
+        crate::authority_store::commit_with_time(tx, &time).await?;
+        Ok(ExpiredReservationSweep {
+            examined: u32::try_from(ids.len())
+                .map_err(|_| AuthBusAuthorityError::CapacityExceeded)?,
+            expired_held,
+            marked_indeterminate,
+            remaining,
+        })
     }
 
     pub async fn settle(
@@ -203,6 +293,22 @@ impl AuthBusAuthorityStore {
             {
                 return Err(AuthBusAuthorityError::IdempotencyConflict);
             }
+            // A stored receipt preserves accounting idempotency, but replay
+            // still requires the current issuer and unexpired evidence.
+            let issuer = load_issuer(
+                &mut tx,
+                IssuerPurpose::Settlement,
+                &evidence.claims.issuer_id,
+                evidence.claims.key_epoch,
+            )
+            .await?;
+            self.require_key(&issuer.verifying_key)?;
+            evidence.authenticate(
+                &issuer,
+                &reservation.reservation_id,
+                &reservation.operation_id,
+                time.wall_time_ms,
+            )?;
             crate::authority_store::commit_with_time(tx, &time).await?;
             return settlement_from(&reservation);
         }
@@ -356,6 +462,36 @@ async fn persist_quota(
     .execute(&mut **tx)
     .await
     .map_err(storage)?;
+    Ok(())
+}
+
+async fn reconcile_one_expired(
+    tx: &mut Transaction<'_, Sqlite>,
+    reservation: &mut QuotaReservation,
+    time: &TrustedTimeSample,
+) -> Result<(), AuthBusAuthorityError> {
+    match reservation.state {
+        ReservationState::Held => {
+            let mut quota = load_quota(tx, &reservation.quota_key).await?;
+            release_reserved(&mut quota, reservation.amount)?;
+            persist_quota(tx, &quota).await?;
+            reservation.state = ReservationState::Expired;
+            reservation.revision = next_revision(reservation.revision)?;
+            reservation.updated_at_ms = time.wall_time_ms;
+            update_reservation_state(tx, reservation, "expired").await?;
+        }
+        ReservationState::DispatchAttempted => {
+            reservation.state = ReservationState::Indeterminate;
+            reservation.revision = next_revision(reservation.revision)?;
+            reservation.updated_at_ms = time.wall_time_ms;
+            update_reservation_state(tx, reservation, "indeterminate").await?;
+        }
+        ReservationState::Indeterminate
+        | ReservationState::Settled
+        | ReservationState::Released
+        | ReservationState::Expired
+        | ReservationState::Cancelled => {}
+    }
     Ok(())
 }
 

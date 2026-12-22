@@ -442,3 +442,305 @@ async fn serialized_mutation_rechecks_lease_and_releases_slot_on_rejection() -> 
     assert!(!entered.load(Ordering::SeqCst));
     Ok(())
 }
+
+fn owner_time(
+    revision: u64,
+    wall_time_ms: u64,
+) -> Result<TrustedTimeSample, AuthBusAuthorityError> {
+    TrustedTimeSample::new(
+        wall_time_ms,
+        revision,
+        Digest32::of_bytes(format!("owner-time:{revision}:{wall_time_ms}").as_bytes()),
+    )
+}
+
+async fn owner_with_reservation() -> TestResult<(
+    TempDir,
+    TempDir,
+    PathBuf,
+    PathBuf,
+    AuthBusAuthorityOwner,
+    QuotaReservation,
+)> {
+    let (database_root, checkpoint_root, database, checkpoint, owner) = fixture().await?;
+    let scope = Digest32::of_bytes(b"owner-operation-scope");
+    let policy = owner
+        .admin()
+        .create_policy(
+            PolicySpec {
+                policy_id: StableId::new("policy:owner-operation")?,
+                principal: StableId::new("principal:owner-operation")?,
+                action: StableId::new("action:owner-operation")?,
+                scope_digest: scope,
+                effect: crate::PolicyEffect::Allow,
+                not_before_ms: 1_000,
+                expires_at_ms: 10_000,
+            },
+            owner_time(/*revision*/ 1, /*wall_time_ms*/ 1_100)?,
+        )
+        .await?;
+    let decision = owner
+        .effects()
+        .authorize(
+            &policy.principal,
+            &policy.action,
+            scope,
+            /*policy_revision*/ 1,
+            owner_time(/*revision*/ 2, /*wall_time_ms*/ 1_200)?,
+        )
+        .await?;
+    let quota = owner
+        .admin()
+        .create_quota(
+            QuotaSpec {
+                quota_key: StableId::new("quota:owner-operation")?,
+                principal: policy.principal,
+                scope_digest: scope,
+                unit: StableId::new("unit:request")?,
+                period_id: StableId::new("period:owner-operation")?,
+                limit: 10,
+            },
+            owner_time(/*revision*/ 3, /*wall_time_ms*/ 1_300)?,
+        )
+        .await?;
+    let reservation = owner
+        .effects()
+        .reserve(
+            &decision,
+            ReservationRequest {
+                quota_key: quota.quota_key,
+                operation_id: StableId::new("operation:owner")?,
+                amount: 7,
+                effect_digest: Digest32::of_bytes(b"owner-dispatch"),
+                expected_quota_revision: 1,
+                expires_at_ms: 5_000,
+            },
+            owner_time(/*revision*/ 4, /*wall_time_ms*/ 1_400)?,
+        )
+        .await?;
+    Ok((
+        database_root,
+        checkpoint_root,
+        database,
+        checkpoint,
+        owner,
+        reservation,
+    ))
+}
+
+#[tokio::test]
+async fn owner_dispatch_claim_is_exclusive_and_recording_remains_idempotent() -> TestResult {
+    let (_database_root, _checkpoint_root, database, checkpoint, owner, reservation) =
+        owner_with_reservation().await?;
+    let time = owner_time(/*revision*/ 5, /*wall_time_ms*/ 1_500)?;
+    let (first, second) = {
+        let effects = owner.effects();
+        tokio::join!(
+            effects.claim_dispatch_attempt(
+                &reservation.reservation_id,
+                reservation.revision,
+                reservation.effect_digest,
+                time.clone(),
+            ),
+            effects.claim_dispatch_attempt(
+                &reservation.reservation_id,
+                reservation.revision,
+                reservation.effect_digest,
+                time,
+            ),
+        )
+    };
+    let claimed = match (first, second) {
+        (Ok(claimed), Err(AuthBusAuthorityError::RevisionConflict))
+        | (Err(AuthBusAuthorityError::RevisionConflict), Ok(claimed)) => claimed,
+        outcomes => {
+            return Err(format!("expected exactly one dispatch claimant: {outcomes:?}").into());
+        }
+    };
+    assert_eq!(claimed.state, crate::ReservationState::DispatchAttempted);
+    let quota = owner.read().quota_snapshot(&reservation.quota_key).await?;
+    assert_eq!((quota.available, quota.reserved, quota.consumed), (3, 7, 0));
+    assert_eq!(
+        owner
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(claimed.clone())
+    );
+    assert_eq!(
+        owner
+            .effects()
+            .mark_dispatch_attempted(
+                &reservation.reservation_id,
+                reservation.revision,
+                reservation.effect_digest,
+                owner_time(/*revision*/ 6, /*wall_time_ms*/ 1_600)?,
+            )
+            .await?,
+        claimed
+    );
+    drop(owner);
+    let reopened = AuthBusAuthorityOwner::open(&database, checkpoint, "authbus-owner-test").await?;
+    let mut recovered = claimed;
+    recovered.state = crate::ReservationState::Indeterminate;
+    recovered.revision += 1;
+    assert_eq!(
+        reopened
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(recovered.clone())
+    );
+    assert!(matches!(
+        reopened
+            .effects()
+            .claim_dispatch_attempt(
+                &recovered.reservation_id,
+                recovered.revision,
+                recovered.effect_digest,
+                owner_time(/*revision*/ 7, /*wall_time_ms*/ 1_700)?,
+            )
+            .await,
+        Err(AuthBusAuthorityError::InvalidTransition)
+    ));
+    Ok(())
+}
+
+#[tokio::test]
+async fn owner_operation_lookup_preserves_live_and_archived_receipts_across_reopen() -> TestResult {
+    let (_database_root, _checkpoint_root, database, checkpoint, owner, reservation) =
+        owner_with_reservation().await?;
+    assert_eq!(
+        owner
+            .read()
+            .reservation_by_operation(&StableId::new("operation:missing")?)
+            .await?,
+        None
+    );
+    assert_eq!(
+        owner
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(reservation.clone())
+    );
+    let cancelled = owner
+        .effects()
+        .cancel_reservation(
+            &reservation.reservation_id,
+            reservation.revision,
+            owner_time(/*revision*/ 5, /*wall_time_ms*/ 1_500)?,
+        )
+        .await?;
+    assert_eq!(cancelled.state, crate::ReservationState::Cancelled);
+    let quota = owner.read().quota_snapshot(&reservation.quota_key).await?;
+    assert_eq!(
+        (quota.available, quota.reserved, quota.consumed),
+        (10, 0, 0)
+    );
+    assert_eq!(
+        owner
+            .admin()
+            .compact_terminal_reservations(/*older_than_ms*/ 2_000, /*limit*/ 16)
+            .await?,
+        1
+    );
+    assert_eq!(
+        owner
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(cancelled.clone())
+    );
+    drop(owner);
+    let reopened = AuthBusAuthorityOwner::open(&database, checkpoint, "authbus-owner-test").await?;
+    assert_eq!(
+        reopened
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(cancelled)
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn owner_operation_seal_adopts_existing_and_survives_checkpoint_reopen() -> TestResult {
+    let (_database_root, _checkpoint_root, database, checkpoint, owner, reservation) =
+        owner_with_reservation().await?;
+    let time = owner_time(/*revision*/ 5, /*wall_time_ms*/ 1_500)?;
+    assert_eq!(
+        owner
+            .effects()
+            .seal_unreserved_operation(
+                &reservation.operation_id,
+                reservation.effect_digest,
+                time.clone(),
+            )
+            .await?,
+        Some(reservation.clone())
+    );
+    let operation = StableId::new("operation:owner-sealed")?;
+    let effect = Digest32::of_bytes(b"owner-sealed-effect");
+    let quota = owner.read().quota_snapshot(&reservation.quota_key).await?;
+    assert_eq!(
+        owner
+            .effects()
+            .seal_unreserved_operation(&operation, effect, time.clone())
+            .await?,
+        None
+    );
+    drop(owner);
+    let reopened = AuthBusAuthorityOwner::open(&database, checkpoint, "authbus-owner-test").await?;
+    assert_eq!(
+        reopened
+            .effects()
+            .seal_unreserved_operation(&operation, effect, time.clone())
+            .await?,
+        None
+    );
+    let decision = reopened
+        .effects()
+        .authorize(
+            &reservation.principal,
+            &StableId::new("action:owner-operation")?,
+            Digest32::of_bytes(b"owner-operation-scope"),
+            reservation.policy_revision,
+            time.clone(),
+        )
+        .await?;
+    assert!(matches!(
+        reopened
+            .effects()
+            .reserve(
+                &decision,
+                ReservationRequest {
+                    quota_key: quota.quota_key.clone(),
+                    operation_id: operation.clone(),
+                    amount: 1,
+                    effect_digest: effect,
+                    expected_quota_revision: quota.revision,
+                    expires_at_ms: 5_000,
+                },
+                time,
+            )
+            .await,
+        Err(AuthBusAuthorityError::IdempotencyConflict)
+    ));
+    assert_eq!(
+        reopened.read().quota_snapshot(&quota.quota_key).await?,
+        quota
+    );
+    assert_eq!(
+        reopened.read().reservation_by_operation(&operation).await?,
+        None
+    );
+    assert_eq!(
+        reopened
+            .read()
+            .reservation_by_operation(&reservation.operation_id)
+            .await?,
+        Some(reservation)
+    );
+    Ok(())
+}

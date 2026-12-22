@@ -51,6 +51,9 @@ const MAX_CONTROL_FILE_BYTES: u64 = 4096;
 
 const MAX_QUEUED_MUTATIONS: usize = 64;
 
+#[path = "owner_maintenance.rs"]
+mod maintenance;
+
 type AuthorityCommand = Box<dyn FnOnce() -> Pin<Box<dyn Future<Output = ()> + Send>> + Send>;
 
 struct AuthorityState {
@@ -178,6 +181,11 @@ impl AuthBusAuthorityOwner {
         let command: AuthorityCommand = Box::new(move || {
             Box::pin(async move {
                 let result = async {
+                    state.lease.assert_current()?;
+                    // A previous command can publish the external successor
+                    // before its local checkpoint acknowledgement fails. Keep
+                    // that frontier recognizable before another SQLite write.
+                    state.host.sync_checkpoint().await?;
                     state.lease.assert_current()?;
                     let result = operation(Arc::clone(&state.host)).await;
                     state.lease.assert_current()?;
@@ -545,6 +553,52 @@ impl AuthBusEffectPort<'_> {
             .await
     }
 
+    /// Adopt an existing reservation or durably close an absent operation.
+    /// The caller must control this operation. A successful None response is
+    /// published in the owner checkpoint and forbids later reservation.
+    /// Read-only absence does not provide this guarantee.
+    pub async fn seal_unreserved_operation(
+        &self,
+        operation_id: &StableId,
+        effect_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.owner
+            .mutate(|| {
+                let operation_id = operation_id.clone();
+                move |host| async move {
+                    host.seal_unreserved_operation(&operation_id, effect_digest, time)
+                        .await
+                }
+            })
+            .await
+    }
+
+    /// Claim one reservation transition through the serialized owner.
+    /// The receipt records the claim and does not grant final-use authority.
+    pub async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.claim_dispatch_attempt(
+                        &reservation_id,
+                        expected_revision,
+                        dispatch_digest,
+                        time,
+                    )
+                    .await
+                }
+            })
+            .await
+    }
+
     pub async fn mark_indeterminate(
         &self,
         reservation_id: &StableId,
@@ -666,6 +720,19 @@ impl AuthBusReadPort<'_> {
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
         self.owner.state.lease.assert_current()?;
         self.owner.state.host.quota_snapshot(quota_key).await
+    }
+
+    /// Read the operation's live or archived reservation without renewing it.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .reservation_by_operation(operation_id)
+            .await
     }
 
     pub async fn reservation(
@@ -1088,3 +1155,19 @@ mod pq_custody_tests;
 #[cfg(all(test, windows))]
 #[path = "owner_windows_tests.rs"]
 mod windows_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_bootstrap_tests.rs"]
+mod bootstrap_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_storage_tests.rs"]
+mod storage_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_lease_identity_tests.rs"]
+mod lease_identity_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_serialization_tests.rs"]
+mod serialization_tests;

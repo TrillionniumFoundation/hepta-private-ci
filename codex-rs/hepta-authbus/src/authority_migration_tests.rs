@@ -121,7 +121,7 @@ async fn canonical_five_upgrade_preserves_data_checksums_and_issuer_tombstones()
             old_rows
         );
         let versions: Vec<_> = rows.iter().map(|row| row.0).collect();
-        assert_eq!(versions, [1, 2, 3, 4, 5, 6, 7, 8]);
+        assert_eq!(versions, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
         assert_eq!(
             versions.iter().copied().collect::<BTreeSet<_>>().len(),
             versions.len()
@@ -179,4 +179,45 @@ async fn foreign_crypto_version_five_is_rejected_without_rewriting_its_ledger() 
     let pool = crate::sqlite::open_durable_pool(&path).await.unwrap();
     assert_eq!(migration_rows(&pool).await, before);
     pool.close().await;
+}
+
+#[tokio::test]
+async fn canonical_eight_upgrade_preserves_every_original_migration_row() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("canonical-eight.sqlite");
+    let pool = crate::sqlite::open_durable_pool(&path).await.unwrap();
+    MIGRATOR.run_to(/*target*/ 8, &pool).await.unwrap();
+    let original = migration_rows(&pool).await;
+    assert_eq!(
+        original.iter().map(|row| row.0).collect::<Vec<_>>(),
+        [1, 2, 3, 4, 5, 6, 7, 8]
+    );
+    pool.close().await;
+    let mut upgraded = None;
+    for _ in 0..2 {
+        let store = AuthBusAuthorityStore::open(&path).await.unwrap();
+        let rows = migration_rows(&store.pool).await;
+        assert_eq!(
+            rows.iter()
+                .filter(|row| row.0 <= 8)
+                .cloned()
+                .collect::<Vec<_>>(),
+            original
+        );
+        assert_eq!(
+            rows.iter().map(|row| row.0).collect::<Vec<_>>(),
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        );
+        let closures: i64 = sqlx::query_scalar("SELECT count(*) FROM authbus_operation_closure")
+            .fetch_one(&store.pool)
+            .await
+            .unwrap();
+        assert_eq!(closures, 0);
+        if let Some(expected) = &upgraded {
+            assert_eq!(&rows, expected);
+        } else {
+            upgraded = Some(rows);
+        }
+        store.pool.close().await;
+    }
 }

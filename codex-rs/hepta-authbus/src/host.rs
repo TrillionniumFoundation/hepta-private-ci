@@ -11,8 +11,6 @@ use std::fs::File;
 #[cfg(unix)]
 use std::fs::OpenOptions;
 #[cfg(unix)]
-use std::io::Read;
-#[cfg(unix)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -47,6 +45,13 @@ const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 #[cfg(unix)]
 const MAX_CHECKPOINT_BYTES: u64 = 4096;
 const RECOVERY_BATCH: u32 = 256;
+
+#[cfg(unix)]
+#[path = "host_checkpoint_reader.rs"]
+mod checkpoint_reader;
+
+#[path = "host_maintenance.rs"]
+mod maintenance;
 
 pub(crate) struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
@@ -362,6 +367,33 @@ impl AuthBusAuthorityHost {
         self.finish(result).await
     }
 
+    pub async fn seal_unreserved_operation(
+        &self,
+        operation_id: &StableId,
+        effect_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        let result = self
+            .store
+            .seal_unreserved_operation(operation_id, effect_digest, time)
+            .await;
+        self.finish(result).await
+    }
+
+    pub async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        let result = self
+            .store
+            .claim_dispatch_attempt(reservation_id, expected_revision, dispatch_digest, time)
+            .await;
+        self.finish(result).await
+    }
+
     pub async fn mark_indeterminate(
         &self,
         reservation_id: &StableId,
@@ -427,6 +459,13 @@ impl AuthBusAuthorityHost {
         quota_key: &StableId,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
         self.store.quota_snapshot(quota_key).await
+    }
+
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.store.reservation_by_operation(operation_id).await
     }
 
     pub async fn reservation(
@@ -570,47 +609,7 @@ fn validate_path(_path: &Path, _database_path: &Path) -> Result<(), AuthBusAutho
 
 #[cfg(unix)]
 fn read_private_file(path: &Path) -> Result<Vec<u8>, AuthBusAuthorityError> {
-    use std::os::unix::fs::MetadataExt;
-
-    let before = std::fs::symlink_metadata(path)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let mut file =
-        File::open(path).map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let opened = file
-        .metadata()
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let identity = |m: &std::fs::Metadata| {
-        (
-            m.dev(),
-            m.ino(),
-            m.len(),
-            m.mtime(),
-            m.mtime_nsec(),
-            m.ctime(),
-            m.ctime_nsec(),
-        )
-    };
-    if identity(&opened) != identity(&before) {
-        return Err(AuthBusAuthorityError::UnsafeCheckpoint);
-    }
-    let mut bytes = Vec::new();
-    std::io::Read::by_ref(&mut file)
-        .take(MAX_CHECKPOINT_BYTES + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let after = std::fs::symlink_metadata(path)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    if bytes.len() as u64 > MAX_CHECKPOINT_BYTES
-        || identity(&after) != identity(&before)
-        || identity(
-            &file
-                .metadata()
-                .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?,
-        ) != identity(&before)
-    {
-        return Err(AuthBusAuthorityError::UnsafeCheckpoint);
-    }
-    Ok(bytes)
+    checkpoint_reader::read_private_file(path)
 }
 
 #[cfg(not(unix))]
@@ -680,3 +679,11 @@ fn write_private_atomic(
 ) -> Result<(), AuthBusAuthorityError> {
     Err(AuthBusAuthorityError::UnsafeCheckpoint)
 }
+
+#[cfg(all(test, unix))]
+#[path = "host_terminal_settlement_tests.rs"]
+mod terminal_settlement_tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_lifecycle_tests.rs"]
+mod lifecycle_tests;

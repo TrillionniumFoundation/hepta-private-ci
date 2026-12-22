@@ -213,7 +213,7 @@ fn reserved_metadata_and_maximum_terminal_can_consume_their_own_headroom() {
     assert!(final_capacity.journal_bytes > full.journal_bytes);
     assert_eq!(control.native.checkpoint_generation, 0);
 
-    let mut real_usage = settled.observation.clone().unwrap();
+    let mut real_usage = settled.observation.unwrap();
     assert_eq!(real_usage.observed_output_tokens, None);
     real_usage.observed_output_tokens = Some(7);
     let refined = control.settle_native("live", real_usage.clone()).unwrap();

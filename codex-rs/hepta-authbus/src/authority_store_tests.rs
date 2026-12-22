@@ -165,3 +165,80 @@ async fn trusted_time_floor_survives_reopen_and_failed_authorization() {
         Err(AuthBusAuthorityError::ClockRollback)
     ));
 }
+
+#[tokio::test]
+async fn canonical_sqlite_shim_preserves_authority_durability_on_every_connection() {
+    let directory = tempfile::tempdir().expect("authority fixture directory");
+    let store = super::AuthBusAuthorityStore::open(&directory.path().join("authority.sqlite"))
+        .await
+        .expect("canonical authority store");
+    let mut held = Vec::new();
+    for _ in 0..5 {
+        let mut connection = store.pool.acquire().await.expect("bounded authority pool");
+        let mode: String = sqlx::query_scalar("PRAGMA journal_mode")
+            .fetch_one(&mut *connection)
+            .await
+            .expect("journal mode");
+        let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
+            .fetch_one(&mut *connection)
+            .await
+            .expect("synchronous mode");
+        let foreign_keys: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
+            .fetch_one(&mut *connection)
+            .await
+            .expect("foreign keys");
+        let busy_timeout: i64 = sqlx::query_scalar("PRAGMA busy_timeout")
+            .fetch_one(&mut *connection)
+            .await
+            .expect("busy timeout");
+        assert_eq!(mode, "wal");
+        assert_eq!(
+            synchronous, 2,
+            "authority records require FULL, never NORMAL"
+        );
+        assert_eq!(foreign_keys, 1);
+        assert_eq!(busy_timeout, 5000);
+        held.push(connection);
+    }
+    drop(held);
+    store.pool.close().await;
+}
+
+#[tokio::test]
+async fn relative_database_path_preserves_durable_policy_on_reopen() {
+    let root = TempDir::new_in(".").expect("relative fixture root");
+    let absolute_root = std::path::absolute(root.path()).expect("absolute fixture path");
+    let cwd = std::env::current_dir().expect("current directory");
+    let path = absolute_root
+        .strip_prefix(cwd)
+        .expect("fixture lies within current directory")
+        .join("authbus.sqlite");
+    assert!(path.is_relative());
+    let store = AuthBusAuthorityStore::open(&path)
+        .await
+        .expect("relative open");
+    let created = store
+        .create_policy(
+            policy(PolicyEffect::Allow),
+            sample(/*revision*/ 1, /*wall_time_ms*/ 1_100),
+        )
+        .await
+        .expect("durable policy");
+    store.pool.close().await;
+    let reopened = AuthBusAuthorityStore::open(&path)
+        .await
+        .expect("relative reopen");
+    let result = reopened
+        .authorize(
+            &created.principal,
+            &created.action,
+            created.scope_digest,
+            created.revision,
+            sample(/*revision*/ 2, /*wall_time_ms*/ 1_200),
+        )
+        .await
+        .expect("reopened authorization");
+    assert!(result.allowed());
+    assert!(!result.authority().grants_any());
+    reopened.pool.close().await;
+}

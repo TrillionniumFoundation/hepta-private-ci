@@ -246,7 +246,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                                 })
                             }
                             SharedTerminalRuntimeReplyV1::HistoricalOutcomeCredit(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(*receipt),
+                                SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(receipt),
                             ),
                             SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)

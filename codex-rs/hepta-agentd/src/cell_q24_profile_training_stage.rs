@@ -118,7 +118,7 @@ impl<W: AnchorWitnessStore> ProfiledCellQ24TrainingSourceV1<W> {
 }
 
 enum ProfiledTrainingPreparation {
-    Completed(OriginalCellQ24TrainingCompletionV1),
+    Completed(Box<OriginalCellQ24TrainingCompletionV1>),
     Unattested {
         outcome: CellQ24TrainingOutcomeV1,
         checked_at: u64,
@@ -232,6 +232,7 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         match self.receipts.journal.read(&self.receipts.saved) {
             Ok(_) => self
                 .read_original_completion()
+                .map(Box::new)
                 .map(ProfiledTrainingPreparation::Completed),
             Err(LearningOriginalOwnerErrorV1::Store(
                 ProductEvaluationExecutionStoreErrorV1::Missing,
@@ -289,7 +290,7 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         OriginalCellQ24TrainingStageErrorV1,
     > {
         match prepared {
-            ProfiledTrainingPreparation::Completed(completed) => Ok((completed, None)),
+            ProfiledTrainingPreparation::Completed(completed) => Ok((*completed, None)),
             ProfiledTrainingPreparation::Unattested {
                 outcome,
                 checked_at,

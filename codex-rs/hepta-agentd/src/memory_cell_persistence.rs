@@ -213,7 +213,7 @@ impl AgentdMemoryCellPersistenceHostV1 {
             shadow_candidate_digest: executed
                 .tick()
                 .successor_checkpoint_digest
-                .map(|value| value.digest()),
+                .map(codex_hepta_cognitive_types::hnmf::ContractDigestV1::digest),
         };
         *self.pending.lock().await = Some(pending.clone());
         let anchor = self

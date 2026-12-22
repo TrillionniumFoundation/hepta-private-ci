@@ -123,7 +123,7 @@ fn dataset_config(initial: &Config, original: &Completion) -> anyhow::Result<Con
     let mut config = initial.clone();
     config.predecessor = Predecessor::Experience {
         snapshot: coordinator.snapshot().clone(),
-        attestation: original.1.clone(),
+        attestation: Box::new(original.1.clone()),
     };
     Ok(config)
 }
