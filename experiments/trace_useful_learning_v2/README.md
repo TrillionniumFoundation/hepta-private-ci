@@ -206,3 +206,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [多代来源与实际安装审计](multigeneration_audit_20261221/README.md) 已固定27份生产/边界源码与3份RLS参考并复核。底层learner支持g→g+1，但当前published/selected不能代替installed；完整来源、跨代行去重和真实运行owner adapter仍需落实。
 
 [跨进程恢复与真实 Circuit 代码交付](restore_circuit_evidence_20261221/README.md) 已将26个最终Rust文件装入研究分支，保留 Agentd 29 PASS（2个helper跳过）与原生路由11 PASS、完整失败历史及机械格式化来源。它实现恢复后三头的真实Decide/Exit与learned-abstain，未宣称跨多代在线训练和公开奖励已闭合。
+
+[占用与masked-gap精确分解](ownc196_occupancy_gap_20261221/PUBLISHED.md) 已发布全部31个原包文件与执行证据：2135个world-arm、6405个通道差精确闭合；同一joint196 continuation退化的占用项随锚变号，T_to_C单通道负项也不等于该类别总收益为负。保存资产诊断没有新增策略或重跑训练。

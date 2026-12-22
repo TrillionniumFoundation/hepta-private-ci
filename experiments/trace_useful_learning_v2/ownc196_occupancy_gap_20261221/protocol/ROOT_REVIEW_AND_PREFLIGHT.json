@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.ownc196-occupancy-gap-root-authorization-and-preflight.v1",
+  "event_id": "hepta.ownc196.occupancy-masked-gap.d01ae8c518bc.v1",
+  "authorizer": "/root",
+  "authorization_message": "root已逐行读完487行源码 a020619d…、完整协议0421d3d1…及input scope a9721023…。数学/语义审阅通过：mask处理跨终止/继续切换正确，两锚分解及interaction/2恒等式正确，全量3356资产和2135world-arm闭合、zero occupancy保留、最终落盘失败exit1且外部验收必须exit0+无error+manifest。授权按已冻结协议在rog执行独立事件；执行前确认超时暂存的实际字节，源码/协议/scope三hash全pin，唯一OUT不存在，原V1参考三文件和archive身份固定。无Actor/fit/DP/新策略/新world/流量/Bellman重跑；不得换预算或筛选，失败原样留证。预期1878954是每套分解的masked恒等式数量，同一函数验证两套，别把它称独立样本。完成后报告两锚下各组结果及符号差异、transition贡献、成本，打包原文件+输出+执行+本root审阅范围供发布.",
+  "resource_observations": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 35.369541,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"accel_devices\": [\n    \"/dev/accel/accel0\"\n  ],\n  \"bios\": \"GZ302EA.314\",\n  \"board\": \"GZ302EA\",\n  \"cpu_model\": \"AMD RYZEN AI MAX+ 395 w/ Radeon 8060S\",\n  \"gpus\": [\n    {\n      \"busy_percent\": 1.0,\n      \"card\": \"card1\",\n      \"device\": \"0x1586\",\n      \"gtt_total\": 107374182400.0,\n      \"gtt_used\": 335904768.0,\n      \"mclk\": \"0: 400Mhz \\n1: 800Mhz \\n2: 1000Mhz *\",\n      \"sclk\": \"0: 600Mhz \\n1: 656Mhz *\\n2: 2900Mhz\",\n      \"vendor\": \"0x1002\",\n      \"vram_total\": 536870912.0,\n      \"vram_used\": 435462144.0\n    }\n  ],\n  \"hostname\": \"qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA\",\n  \"hwmon\": [\n    {\n      \"name\": \"acpi_fan\",\n      \"path\": \"/sys/class/hwmon/hwmon1\",\n      \"values\": {\n        \"fan1_input\": \"7177\"\n      }\n    },\n    {\n      \"name\": \"mt7925_phy0\",\n      \"path\": \"/sys/class/hwmon/hwmon11\",\n      \"values\": {\n        \"temp1_input\": \"35000\"\n      }\n    },\n    {\n      \"name\": \"amdgpu\",\n      \"path\": \"/sys/class/hwmon/hwmon12\",\n      \"values\": {\n        \"freq1_input\": \"656000000\",\n        \"power1_average\": \"28591000\",\n        \"power1_input\": \"28591000\",\n        \"temp1_input\": \"43000\"\n      }\n    },\n    {\n      \"name\": \"acpitz\",\n      \"path\": \"/sys/class/hwmon/hwmon2\",\n      \"values\": {\n        \"temp1_input\": \"39000\",\n        \"temp2_input\": \"64000\",\n        \"temp3_input\": \"20000\"\n      }\n    },\n    {\n      \"name\": \"BAT0\",\n      \"path\": \"/sys/class/hwmon/hwmon3\",\n      \"values\": {\n        \"power1_input\": \"0\"\n      }\n    },\n    {\n      \"name\": \"nvme\",\n      \"path\": \"/sys/class/hwmon/hwmon5\",\n      \"values\": {\n        \"temp1_input\": \"26850\",\n        \"temp2_input\": \"26850\"\n      }\n    },\n    {\n      \"name\": \"k10temp\",\n      \"path\": \"/sys/class/hwmon/hwmon8\",\n      \"values\": {\n        \"temp1_input\": \"64875\"\n      }\n    },\n    {\n      \"name\": \"asus\",\n      \"path\": \"/sys/class/hwmon/hwmon9\",\n      \"values\": {\n        \"fan1_input\": \"7000\",\n        \"fan2_input\": \"7100\"\n      }\n    }\n  ],\n  \"kernel\": \"7.0.0-44-generic\",\n  \"machine\": \"x86_64\",\n  \"memory\": {\n    \"MemAvailable\": \"38882292 kB\",\n    \"MemTotal\": \"128651320 kB\",\n    \"SwapFree\": \"192 kB\",\n    \"SwapTotal\": \"8388604 kB\"\n  },\n  \"platform\": \"linux\",\n  \"platform_profile\": \"performance\",\n  \"power_limit_semantics\": \"Driver-reported requests/cached values; not measured sustained power.\",\n  \"power_limits\": {\n    \"legacy_ppt_apu_sppt\": \"120\",\n    \"legacy_ppt_fppt\": \"120\",\n    \"legacy_ppt_pl1_spl\": \"120\",\n    \"legacy_ppt_pl2_sppt\": \"120\",\n    \"legacy_ppt_platform_sppt\": \"5\",\n    \"ppt_pl1_spl\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"60\",\n      \"max_value\": \"120\",\n      \"min_value\": \"28\"\n    },\n    \"ppt_pl2_sppt\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"75\",\n      \"max_value\": \"120\",\n      \"min_value\": \"32\"\n    },\n    \"ppt_pl3_fppt\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"86\",\n      \"max_value\": \"120\",\n      \"min_value\": \"45\"\n    }\n  },\n  \"power_supplies\": [\n    {\n      \"path\": \"/sys/class/power_supply/AC0\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"AC0\",\n        \"POWER_SUPPLY_ONLINE\": \"1\",\n        \"POWER_SUPPLY_TYPE\": \"Mains\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/BAT0\",\n      \"values\": {\n        \"POWER_SUPPLY_CAPACITY\": \"100\",\n        \"POWER_SUPPLY_NAME\": \"BAT0\",\n        \"POWER_SUPPLY_POWER_NOW\": \"0\",\n        \"POWER_SUPPLY_STATUS\": \"Full\",\n        \"POWER_SUPPLY_TYPE\": \"Battery\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/hid-0018:04F3:43C7.0001-battery\",\n      \"values\": {\n        \"POWER_SUPPLY_CAPACITY\": \"0\",\n        \"POWER_SUPPLY_NAME\": \"hid-0018:04F3:43C7.0001-battery\",\n        \"POWER_SUPPLY_ONLINE\": \"1\",\n        \"POWER_SUPPLY_STATUS\": \"Unknown\",\n        \"POWER_SUPPLY_TYPE\": \"Battery\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/ucsi-source-psy-USBC000:001\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"ucsi-source-psy-USBC000:001\",\n        \"POWER_SUPPLY_ONLINE\": \"0\",\n        \"POWER_SUPPLY_STATUS\": \"Discharging\",\n        \"POWER_SUPPLY_TYPE\": \"USB\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/ucsi-source-psy-USBC000:002\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"ucsi-source-psy-USBC000:002\",\n        \"POWER_SUPPLY_ONLINE\": \"0\",\n        \"POWER_SUPPLY_STATUS\": \"Not charging\",\n        \"POWER_SUPPLY_TYPE\": \"USB\"\n      }\n    }\n  ],\n  \"product\": \"ROG Flow Z13 GZ302EA_GZ302EA\",\n  \"sampled_at_unix_ms\": 1797903507156,\n  \"schema\": \"hepta-hardware-v1\",\n  \"sensors\": [\n    {\n      \"available\": true,\n      \"sensor\": \"acpi_fan\",\n      \"source\": \"/sys/class/hwmon/hwmon1/fan1_input\",\n      \"unit\": \"RPM\",\n      \"value\": 7177.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"mt7925_phy0\",\n      \"source\": \"/sys/class/hwmon/hwmon11/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 35.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 43.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/power1_average\",\n      \"unit\": \"W\",\n      \"value\": 28.591\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/power1_input\",\n      \"unit\": \"W\",\n      \"value\": 28.591\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/freq1_input\",\n      \"unit\": \"Hz\",\n      \"value\": 656000000.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 39.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp2_input\",\n      \"unit\": \"C\",\n      \"value\": 64.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp3_input\",\n      \"unit\": \"C\",\n      \"value\": 20.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"BAT0\",\n      \"source\": \"/sys/class/hwmon/hwmon3/power1_input\",\n      \"unit\": \"W\",\n      \"value\": 0.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"nvme\",\n      \"source\": \"/sys/class/hwmon/hwmon5/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 26.85\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"nvme\",\n      \"source\": \"/sys/class/hwmon/hwmon5/temp2_input\",\n      \"unit\": \"C\",\n      \"value\": 26.85\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"k10temp\",\n      \"source\": \"/sys/class/hwmon/hwmon8/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 64.875\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"asus\",\n      \"source\": \"/sys/class/hwmon/hwmon9/fan1_input\",\n      \"unit\": \"RPM\",\n      \"value\": 7000.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"asus\",\n      \"source\": \"/sys/class/hwmon/hwmon9/fan2_input\",\n      \"unit\": \"RPM\",\n      \"value\": 7100.0\n    }\n  ],\n  \"thunderbolt\": [\n    {\n      \"generation\": \"4\",\n      \"name\": \"0-0\",\n      \"unique_id\": \"9b453804-f07c-64f2-ffff-ffffffffffff\"\n    },\n    {\n      \"name\": \"0-0:2.1\"\n    },\n    {\n      \"device_name\": \"Mac17,2\",\n      \"name\": \"0-2\",\n      \"rx_speed\": \"20.0 Gb/s\",\n      \"tx_speed\": \"20.0 Gb/s\",\n      \"unique_id\": \"06e7115e-0ee3-4631-91e6-c414ed21ba2b\"\n    },\n    {\n      \"name\": \"0-2.0\"\n    },\n    {\n      \"generation\": \"4\",\n      \"name\": \"1-0\",\n      \"unique_id\": \"9b453804-f17c-64f2-ffff-ffffffffffff\"\n    },\n    {\n      \"name\": \"domain0\",\n      \"security\": \"user\"\n    },\n    {\n      \"name\": \"domain1\",\n      \"security\": \"user\"\n    }\n  ]\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "fixed_input_current_observations": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/private/tmp/hepta-regret-occupancy-gap-d01ae8c518bc/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json\",\"sha256\":\"0421d3d1f3c5a521f16ea68ec128e5be9d0adb9f9bcb3e64d1b5c92f97ac1c4a\",\"size\":6827,\"text\":\"{\\n  \\\"action_channel_transition_diagnostics\\\": {\\n    \\\"classes\\\": [\\n      \\\"T_to_T\\\",\\n      \\\"T_to_C\\\",\\n      \\\"C_to_T\\\",\\n      \\\"C_to_C\\\"\\n    ],\\n    \\\"outputs\\\": \\\"exact signed terminal/continuation/total contributions and state-row counts per world/arm; group means of deltas and sums of state rows; not extra policies\\\"\\n  },\\n  \\\"archive\\\": {\\n    \\\"bytes\\\": 152472944,\\n    \\\"path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\\\",\\n    \\\"sha256\\\": \\\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\\\"\\n  },\\n  \\\"cost_reporting\\\": \\\"RESULT sampling CPU/wall/RSS and post-fsync stdout CPU/wall separately; actual full-archive hashing and selected asset I/O included in execution time. No duration target or claim of total project cost.\\\",\\n  \\\"definitions\\\": {\\n    \\\"continuation_actions\\\": [\\n      1,\\n      2,\\n      3\\n    ],\\n    \\\"d0\\\": \\\"saved E6 occupancy\\\",\\n    \\\"d1\\\": \\\"saved candidate occupancy\\\",\\n    \\\"delta\\\": \\\"d0*h0-d1*h1; positive favors candidate in original E6-regret-minus-candidate convention\\\",\\n    \\\"g0\\\": \\\"C-Q at E6 selected action\\\",\\n    \\\"g1\\\": \\\"C-Q at candidate selected action\\\",\\n    \\\"h0\\\": \\\"indicator(E6 selected action belongs to channel) * g0\\\",\\n    \\\"h1\\\": \\\"indicator(candidate selected action belongs to channel) * g1\\\",\\n    \\\"terminal_actions\\\": [\\n      0,\\n      4,\\n      5\\n    ]\\n  },\\n  \\\"event_id\\\": \\\"hepta.ownc196.occupancy-masked-gap.d01ae8c518bc.v1\\\",\\n  \\\"executor\\\": \\\"rog\\\",\\n  \\\"expected_checks\\\": {\\n    \\\"masked_state_channel_identities_per_allocation\\\": 1878954,\\n    \\\"world_arm_channel_reference_identities\\\": 6405,\\n    \\\"world_arm_rows\\\": 2135\\n  },\\n  \\\"failure_handling\\\": \\\"Any violation aborts the event; no automatic rerun, budget expansion, dropping states, arms or groups. completed stays false on exceptions; no-import guard precedes setting true; finalization failure always exits nonzero and records stderr. Success requires authoritative exit0, RESULT.completed true without error, and full manifest.\\\",\\n  \\\"group_semantics\\\": \\\"Cohort partition 177/64/64 and original split labels 1/16/16/136/136 are separate axes. All are already exposed. Equal world weighting; no independence or freshness claim.\\\",\\n  \\\"groups\\\": [\\n    {\\n      \\\"name\\\": \\\"all\\\",\\n      \\\"worlds\\\": 305\\n    },\\n    {\\n      \\\"name\\\": \\\"development177\\\",\\n      \\\"worlds\\\": 177\\n    },\\n    {\\n      \\\"name\\\": \\\"previous_validation64\\\",\\n      \\\"worlds\\\": 64\\n    },\\n    {\\n      \\\"name\\\": \\\"new_confirmation64\\\",\\n      \\\"worlds\\\": 64\\n    },\\n    {\\n      \\\"name\\\": \\\"old\\\",\\n      \\\"worlds\\\": 1\\n    },\\n    {\\n      \\\"name\\\": \\\"train\\\",\\n      \\\"worlds\\\": 16\\n    },\\n    {\\n      \\\"name\\\": \\\"validation\\\",\\n      \\\"worlds\\\": 16\\n    },\\n    {\\n      \\\"name\\\": \\\"iid\\\",\\n      \\\"worlds\\\": 136\\n    },\\n    {\\n      \\\"name\\\": \\\"ood\\\",\\n      \\\"worlds\\\": 136\\n    }\\n  ],\\n  \\\"input_scope_execution_path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json\\\",\\n  \\\"input_scope_sha256\\\": \\\"a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e\\\",\\n  \\\"interpretation\\\": \\\"Both exact allocations sum to the same signed channel delta; allocations depend on anchoring. A masked-gap term includes action-channel switches. Neither allocation is parameter-block credit, a module intervention, or a causal effect.\\\",\\n  \\\"limits\\\": {\\n    \\\"AS_bytes\\\": 536870912,\\n    \\\"CPU_hard_seconds\\\": 270,\\n    \\\"CPU_soft_seconds\\\": 240,\\n    \\\"cpu_affinity_count\\\": 1,\\n    \\\"nice_increment\\\": 15,\\n    \\\"single_file_bytes\\\": 16777216,\\n    \\\"supervisor_timeout_seconds\\\": 390,\\n    \\\"total_output_bytes\\\": 67108864,\\n    \\\"wall_seconds\\\": 360\\n  },\\n  \\\"new_Actor\\\": 0,\\n  \\\"new_DP\\\": 0,\\n  \\\"new_fit\\\": 0,\\n  \\\"new_flow_evaluation\\\": 0,\\n  \\\"new_policy_or_candidate\\\": 0,\\n  \\\"new_worlds\\\": 0,\\n  \\\"output_directory\\\": \\\"/home/qian-qi/ownc196-regret-occupancy-gap-d01ae8c518bc-v1\\\",\\n  \\\"output_semantics\\\": \\\"Exact fractions plus rounded display. All world/arm rows retained; all arms and declared subgroups reported regardless of sign. State-level inputs/identities remain reconstructible from fixed CAS; no huge repeated state-level result dump.\\\",\\n  \\\"outputs\\\": [\\n    \\\"FROZEN_INPUTS.json.gz\\\",\\n    \\\"PER_WORLD_ARM_EXACT.json.gz\\\",\\n    \\\"AGGREGATE_EXACT.json.gz\\\",\\n    \\\"INPUT_ASSETS_VERIFIED.json.gz\\\",\\n    \\\"RESULT.json\\\",\\n    \\\"OUTPUT_MANIFEST.json\\\"\\n  ],\\n  \\\"predeclared_allocations\\\": {\\n    \\\"e6_anchor\\\": {\\n      \\\"masked_gap\\\": \\\"d1*(h0-h1)\\\",\\n      \\\"occupancy\\\": \\\"(d0-d1)*h0\\\"\\n    },\\n    \\\"interaction\\\": \\\"(d0-d1)*(h0-h1)\\\",\\n    \\\"required_shift_identities\\\": [\\n      \\\"e6_anchor_occupancy-symmetric_occupancy=interaction/2\\\",\\n      \\\"symmetric_masked_gap-e6_anchor_masked_gap=interaction/2\\\"\\n    ],\\n    \\\"symmetric\\\": {\\n      \\\"masked_gap\\\": \\\"(d0+d1)*(h0-h1)/2\\\",\\n      \\\"occupancy\\\": \\\"(d0-d1)*(h0+h1)/2\\\"\\n    }\\n  },\\n  \\\"prepared_for\\\": \\\"root source/math/semantic review; no scientific execution until root confirms\\\",\\n  \\\"protocol_execution_path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json\\\",\\n  \\\"reference_pins\\\": {\\n    \\\"E6_BASELINE_CHANNELS_EXACT.json.gz\\\": {\\n      \\\"bytes\\\": 51452,\\n      \\\"sha256\\\": \\\"3a14f0b11fc64c3441d7dc522fe4c6a0a496f86e0fcd30813e1dd8ff04272aef\\\"\\n    },\\n    \\\"PER_WORLD_ARM_EXACT.json.gz\\\": {\\n      \\\"bytes\\\": 340442,\\n      \\\"sha256\\\": \\\"1d68067db24085ef37f117f6e9baac2bb7aad58d8d121a990e88f59a89aacafd\\\"\\n    },\\n    \\\"RESULT.json\\\": {\\n      \\\"bytes\\\": 2493,\\n      \\\"sha256\\\": \\\"02bf586f5be4e9d6b1181dd893675236d1fdb6758331ed9a17b564bbe3c36e86\\\"\\n    }\\n  },\\n  \\\"required_checks\\\": [\\n    \\\"source, protocol linkage, input scope, reference files, full original ZIP and CAS index identities\\\",\\n    \\\"3356 selected CAS logical paths, complete 305 worlds x seven arms, 939477 candidate state terms and 134211 E6 state terms\\\",\\n    \\\"selected legal action, stored C-Q=gap, nonnegative saved occupancies/gaps, candidate stored contribution=d1*g1\\\",\\n    \\\"both allocation sums and interaction-shift identities for every masked state channel; terminal+continuation equals unmasked state delta\\\",\\n    \\\"each world/arm/channel equals pinned v1 candidate_minus_E6_channels exactly; 6405 world-arm-channel comparisons\\\",\\n    \\\"candidate channels equal original C_REGRET summary and pinned v1 candidate channels; E6 channels equal pinned E6 reference\\\",\\n    \\\"transition-class and total-channel partitions; equal-world aggregate identities\\\",\\n    \\\"no scientific/model imports; original archive descriptor unchanged; all and only selected assets read\\\"\\n  ],\\n  \\\"schema\\\": \\\"hepta.ownc196.occupancy-masked-gap.protocol.v1\\\",\\n  \\\"scientific_question\\\": \\\"How do saved occupancy changes and selected masked C-gap changes algebraically compose the already observed continuation and terminal channel differences?\\\",\\n  \\\"source_bytes\\\": 30016,\\n  \\\"source_execution_path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py\\\",\\n  \\\"source_sha256\\\": \\\"a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe\\\",\\n  \\\"zero_occupancy\\\": \\\"Keep every legal state row including d0=d1=0; never divide by occupancy; validate selected actions and stored gaps at zero occupancy.\\\"\\n}\\n\",\"version\":\"16777232:823829626:6827:1797903342553494339:1797903342553494339\"},{\"eof\":true,\"path\":\"/private/tmp/hepta-regret-occupancy-gap-d01ae8c518bc/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json\",\"sha256\":\"a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e\",\"size\":3801,\"text\":\"{\\n  \\\"archive\\\": {\\n    \\\"bytes\\\": 152472944,\\n    \\\"path\\\": \\\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\\\",\\n    \\\"sha256\\\": \\\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\\\"\\n  },\\n  \\\"archive_index\\\": {\\n    \\\"assets\\\": 20219,\\n    \\\"bytes\\\": 15339331,\\n    \\\"logical_files\\\": 41050,\\n    \\\"path\\\": \\\"ARCHIVE_INDEX.json\\\",\\n    \\\"schema\\\": \\\"hepta.immutable-logical-file-cas-archive.v1\\\",\\n    \\\"sha256\\\": \\\"05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553\\\"\\n  },\\n  \\\"data_is_previously_exposed\\\": true,\\n  \\\"event_id\\\": \\\"hepta.ownc196.occupancy-masked-gap.d01ae8c518bc.v1\\\",\\n  \\\"excluded_reads\\\": [\\n    \\\"teacher raw graph assets\\\",\\n    \\\"new Actor/model/fit inputs\\\",\\n    \\\"candidate PMF and legacy value assets already bound in prior v1\\\",\\n    \\\"candidate separate action words already checked by prior v1\\\",\\n    \\\"E6 legacy value assets\\\",\\n    \\\"new-world assets\\\"\\n  ],\\n  \\\"inheritance_limit\\\": \\\"Candidate C_REGRET action and occupancy were bound to their separate saved action word and PMF in sealed v1. This event checks current fixed bytes and selected C-Q-gap/contribution identities but does not independently rerun that full prior pipeline or graph flow/Bellman.\\\",\\n  \\\"original_input_manifest\\\": {\\n    \\\"bytes\\\": 2220166,\\n    \\\"logical_path\\\": \\\"v3/INPUT_MANIFEST.json\\\",\\n    \\\"sha256\\\": \\\"9befdfc51df8ad9ddd74362041a842a6cb052589bd3742e742c4511d29da1368\\\"\\n  },\\n  \\\"reference_directory\\\": \\\"/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1\\\",\\n  \\\"reference_pins\\\": {\\n    \\\"E6_BASELINE_CHANNELS_EXACT.json.gz\\\": {\\n      \\\"bytes\\\": 51452,\\n      \\\"sha256\\\": \\\"3a14f0b11fc64c3441d7dc522fe4c6a0a496f86e0fcd30813e1dd8ff04272aef\\\"\\n    },\\n    \\\"PER_WORLD_ARM_EXACT.json.gz\\\": {\\n      \\\"bytes\\\": 340442,\\n      \\\"sha256\\\": \\\"1d68067db24085ef37f117f6e9baac2bb7aad58d8d121a990e88f59a89aacafd\\\"\\n    },\\n    \\\"RESULT.json\\\": {\\n      \\\"bytes\\\": 2493,\\n      \\\"sha256\\\": \\\"02bf586f5be4e9d6b1181dd893675236d1fdb6758331ed9a17b564bbe3c36e86\\\"\\n    }\\n  },\\n  \\\"row_roster\\\": {\\n    \\\"arms\\\": [\\n      \\\"direct_q147\\\",\\n      \\\"direct_belief49\\\",\\n      \\\"direct_joint196\\\",\\n      \\\"pgd20\\\",\\n      \\\"pgd100\\\",\\n      \\\"pgd500\\\",\\n      \\\"pgd2000\\\"\\n    ],\\n    \\\"candidate_state_terms\\\": 939477,\\n    \\\"states_once\\\": 134211,\\n    \\\"worlds\\\": 305\\n  },\\n  \\\"schema\\\": \\\"hepta.ownc196.occupancy-masked-gap.input-scope.v1\\\",\\n  \\\"scope\\\": \\\"fixed normalized learned/own-C legacy law; terminal decisions included; no second subtraction of fees; no causal or intervention claim\\\",\\n  \\\"selected_CAS_assets\\\": {\\n    \\\"each_asset_hash_and_size_verified\\\": true,\\n    \\\"expected_unique_logical_paths\\\": 3356,\\n    \\\"freeze_before_numerical_loop\\\": true,\\n    \\\"selection\\\": [\\n      {\\n        \\\"count\\\": 1,\\n        \\\"logical_path\\\": \\\"v3/INPUT_MANIFEST.json\\\",\\n        \\\"role\\\": \\\"original manifest\\\"\\n      },\\n      {\\n        \\\"count\\\": 305,\\n        \\\"logical_path_rule\\\": \\\"v3/ + each original case.world; bind manifest.inputs bytes/sha256\\\",\\n        \\\"role\\\": \\\"world state axes and legal-action masks\\\"\\n      },\\n      {\\n        \\\"count\\\": 305,\\n        \\\"logical_path_rule\\\": \\\"v3/ + each original case.teacher_optimal; bind manifest.inputs bytes/sha256\\\",\\n        \\\"role\\\": \\\"saved C, selected Q and gap\\\"\\n      },\\n      {\\n        \\\"count\\\": 305,\\n        \\\"logical_path_rule\\\": \\\"pinned v1 E6 baseline row.input_logical_paths.actions under evaluation_inputs/\\\",\\n        \\\"role\\\": \\\"E6 complete actions\\\"\\n      },\\n      {\\n        \\\"count\\\": 305,\\n        \\\"logical_path_rule\\\": \\\"pinned v1 E6 baseline row.input_logical_paths.pmf under evaluation_inputs/\\\",\\n        \\\"role\\\": \\\"E6 saved occupancy\\\"\\n      },\\n      {\\n        \\\"count\\\": 2135,\\n        \\\"logical_path_rule\\\": \\\"v3/evaluation/{case}/{arm}_C_REGRET.json.gz; require exact 305-by-7 Cartesian coverage and pinned v1 regret_logical_path\\\",\\n        \\\"role\\\": \\\"candidate saved action/occupancy/gap/contribution\\\"\\n      }\\n    ],\\n    \\\"single_read_per_asset\\\": true\\n  }\\n}\\n\",\"version\":\"16777232:823829625:3801:1797903342553227716:1797903342553227716\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1/RESULT.json\",\"sha256\":\"02bf586f5be4e9d6b1181dd893675236d1fdb6758331ed9a17b564bbe3c36e86\",\"size\":2493,\"version\":\"66306:30707842:2493:1797901726068996268:1797901726068996268\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1/PER_WORLD_ARM_EXACT.json.gz\",\"sha256\":\"1d68067db24085ef37f117f6e9baac2bb7aad58d8d121a990e88f59a89aacafd\",\"size\":340442,\"version\":\"66306:30707836:340442:1797901725464716619:1797901725464716619\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1/E6_BASELINE_CHANNELS_EXACT.json.gz\",\"sha256\":\"3a14f0b11fc64c3441d7dc522fe4c6a0a496f86e0fcd30813e1dd8ff04272aef\",\"size\":51452,\"version\":\"66306:30707839:51452:1797901725727440656:1797901725727440656\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip\",\"sha256\":\"0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641\",\"size\":152472944,\"version\":\"66306:34771687:152472944:1797895111121768337:1797895111121768337\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "rog_staged_files": [
+    {
+      "path": "/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py",
+      "sha": "a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe",
+      "bytes": 30016
+    },
+    {
+      "path": "/home/qian-qi/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json",
+      "sha": "0421d3d1f3c5a521f16ea68ec128e5be9d0adb9f9bcb3e64d1b5c92f97ac1c4a",
+      "bytes": 6827
+    },
+    {
+      "path": "/home/qian-qi/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json",
+      "sha": "a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e",
+      "bytes": 3801
+    }
+  ],
+  "rog_staging_receipts": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe\",\"size\":30016,\"version\":\"66306:27004756:30016:1797903562315949862:1797903562318367121\",\"written\":30016}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"0421d3d1f3c5a521f16ea68ec128e5be9d0adb9f9bcb3e64d1b5c92f97ac1c4a\",\"size\":6827,\"version\":\"66306:27004760:6827:1797903565164851796:1797903565167392758\",\"written\":6827}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e\",\"size\":3801,\"version\":\"66306:27004767:3801:1797903567382926581:1797903567404217819\",\"written\":3801}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "timeout_staging_resolution": "Earlier rog timed-out source staging was observed absent before the current create-only write. Current source/protocol/scope writes succeeded with exact approved hashes. No prior scientific launch occurred."
+}

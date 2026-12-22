@@ -1,0 +1,160 @@
+{
+  "action_channel_transition_diagnostics": {
+    "classes": [
+      "T_to_T",
+      "T_to_C",
+      "C_to_T",
+      "C_to_C"
+    ],
+    "outputs": "exact signed terminal/continuation/total contributions and state-row counts per world/arm; group means of deltas and sums of state rows; not extra policies"
+  },
+  "archive": {
+    "bytes": 152472944,
+    "path": "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+    "sha256": "0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641"
+  },
+  "cost_reporting": "RESULT sampling CPU/wall/RSS and post-fsync stdout CPU/wall separately; actual full-archive hashing and selected asset I/O included in execution time. No duration target or claim of total project cost.",
+  "definitions": {
+    "continuation_actions": [
+      1,
+      2,
+      3
+    ],
+    "d0": "saved E6 occupancy",
+    "d1": "saved candidate occupancy",
+    "delta": "d0*h0-d1*h1; positive favors candidate in original E6-regret-minus-candidate convention",
+    "g0": "C-Q at E6 selected action",
+    "g1": "C-Q at candidate selected action",
+    "h0": "indicator(E6 selected action belongs to channel) * g0",
+    "h1": "indicator(candidate selected action belongs to channel) * g1",
+    "terminal_actions": [
+      0,
+      4,
+      5
+    ]
+  },
+  "event_id": "hepta.ownc196.occupancy-masked-gap.d01ae8c518bc.v1",
+  "executor": "rog",
+  "expected_checks": {
+    "masked_state_channel_identities_per_allocation": 1878954,
+    "world_arm_channel_reference_identities": 6405,
+    "world_arm_rows": 2135
+  },
+  "failure_handling": "Any violation aborts the event; no automatic rerun, budget expansion, dropping states, arms or groups. completed stays false on exceptions; no-import guard precedes setting true; finalization failure always exits nonzero and records stderr. Success requires authoritative exit0, RESULT.completed true without error, and full manifest.",
+  "group_semantics": "Cohort partition 177/64/64 and original split labels 1/16/16/136/136 are separate axes. All are already exposed. Equal world weighting; no independence or freshness claim.",
+  "groups": [
+    {
+      "name": "all",
+      "worlds": 305
+    },
+    {
+      "name": "development177",
+      "worlds": 177
+    },
+    {
+      "name": "previous_validation64",
+      "worlds": 64
+    },
+    {
+      "name": "new_confirmation64",
+      "worlds": 64
+    },
+    {
+      "name": "old",
+      "worlds": 1
+    },
+    {
+      "name": "train",
+      "worlds": 16
+    },
+    {
+      "name": "validation",
+      "worlds": 16
+    },
+    {
+      "name": "iid",
+      "worlds": 136
+    },
+    {
+      "name": "ood",
+      "worlds": 136
+    }
+  ],
+  "input_scope_execution_path": "/home/qian-qi/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json",
+  "input_scope_sha256": "a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e",
+  "interpretation": "Both exact allocations sum to the same signed channel delta; allocations depend on anchoring. A masked-gap term includes action-channel switches. Neither allocation is parameter-block credit, a module intervention, or a causal effect.",
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_hard_seconds": 270,
+    "CPU_soft_seconds": 240,
+    "cpu_affinity_count": 1,
+    "nice_increment": 15,
+    "single_file_bytes": 16777216,
+    "supervisor_timeout_seconds": 390,
+    "total_output_bytes": 67108864,
+    "wall_seconds": 360
+  },
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_fit": 0,
+  "new_flow_evaluation": 0,
+  "new_policy_or_candidate": 0,
+  "new_worlds": 0,
+  "output_directory": "/home/qian-qi/ownc196-regret-occupancy-gap-d01ae8c518bc-v1",
+  "output_semantics": "Exact fractions plus rounded display. All world/arm rows retained; all arms and declared subgroups reported regardless of sign. State-level inputs/identities remain reconstructible from fixed CAS; no huge repeated state-level result dump.",
+  "outputs": [
+    "FROZEN_INPUTS.json.gz",
+    "PER_WORLD_ARM_EXACT.json.gz",
+    "AGGREGATE_EXACT.json.gz",
+    "INPUT_ASSETS_VERIFIED.json.gz",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "predeclared_allocations": {
+    "e6_anchor": {
+      "masked_gap": "d1*(h0-h1)",
+      "occupancy": "(d0-d1)*h0"
+    },
+    "interaction": "(d0-d1)*(h0-h1)",
+    "required_shift_identities": [
+      "e6_anchor_occupancy-symmetric_occupancy=interaction/2",
+      "symmetric_masked_gap-e6_anchor_masked_gap=interaction/2"
+    ],
+    "symmetric": {
+      "masked_gap": "(d0+d1)*(h0-h1)/2",
+      "occupancy": "(d0-d1)*(h0+h1)/2"
+    }
+  },
+  "prepared_for": "root source/math/semantic review; no scientific execution until root confirms",
+  "protocol_execution_path": "/home/qian-qi/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json",
+  "reference_pins": {
+    "E6_BASELINE_CHANNELS_EXACT.json.gz": {
+      "bytes": 51452,
+      "sha256": "3a14f0b11fc64c3441d7dc522fe4c6a0a496f86e0fcd30813e1dd8ff04272aef"
+    },
+    "PER_WORLD_ARM_EXACT.json.gz": {
+      "bytes": 340442,
+      "sha256": "1d68067db24085ef37f117f6e9baac2bb7aad58d8d121a990e88f59a89aacafd"
+    },
+    "RESULT.json": {
+      "bytes": 2493,
+      "sha256": "02bf586f5be4e9d6b1181dd893675236d1fdb6758331ed9a17b564bbe3c36e86"
+    }
+  },
+  "required_checks": [
+    "source, protocol linkage, input scope, reference files, full original ZIP and CAS index identities",
+    "3356 selected CAS logical paths, complete 305 worlds x seven arms, 939477 candidate state terms and 134211 E6 state terms",
+    "selected legal action, stored C-Q=gap, nonnegative saved occupancies/gaps, candidate stored contribution=d1*g1",
+    "both allocation sums and interaction-shift identities for every masked state channel; terminal+continuation equals unmasked state delta",
+    "each world/arm/channel equals pinned v1 candidate_minus_E6_channels exactly; 6405 world-arm-channel comparisons",
+    "candidate channels equal original C_REGRET summary and pinned v1 candidate channels; E6 channels equal pinned E6 reference",
+    "transition-class and total-channel partitions; equal-world aggregate identities",
+    "no scientific/model imports; original archive descriptor unchanged; all and only selected assets read"
+  ],
+  "schema": "hepta.ownc196.occupancy-masked-gap.protocol.v1",
+  "scientific_question": "How do saved occupancy changes and selected masked C-gap changes algebraically compose the already observed continuation and terminal channel differences?",
+  "source_bytes": 30016,
+  "source_execution_path": "/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py",
+  "source_sha256": "a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe",
+  "zero_occupancy": "Keep every legal state row including d0=d1=0; never divide by occupancy; validate selected actions and stored gaps at zero occupancy."
+}

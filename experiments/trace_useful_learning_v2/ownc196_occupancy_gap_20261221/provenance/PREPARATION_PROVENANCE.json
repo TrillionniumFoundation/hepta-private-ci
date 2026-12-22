@@ -1,0 +1,104 @@
+{
+  "host_health_main": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"main\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"macos\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 3866.849708,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "host_health_rog": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"authenticated\": false,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": false,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 10221.719041,\n  \"status\": \"timeout\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "main_file_info_timeout_1": {
+    "content": [
+      {
+        "text": "direct SSH original deadline expired; no automatic retry",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "main_file_info_timeout_2": {
+    "content": [
+      {
+        "text": "direct SSH original deadline expired; no automatic retry",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "main_identity_job_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1797903264408,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29b62a427-d253-706a\",\n  \"launch_nonce\": \"8ea23befb6ee4757ff6f9a866e0d4f97\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 223,\n      \"stored\": 223\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "main_identity_job_streams": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b62a427-d253-706a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2270617468223a20222f707269766174652f746d702f68657074612d7265677265742d6f63637570616e63792d6761702d6430316165386335313862632f6f776e633139365f7265677265745f6f63637570616e63795f6761705f6430316165386335313862635f76312e7079222c2022657869737473223a20747275652c20226279746573223a2033303031362c2022736861323536223a202261303230363139646462356363626266643065616139326435303862316361626664373430633832313537633032303066633030306230366431336362646265227d0a\",\n    \"eof\": true,\n    \"next_offset\": 223,\n    \"offset\": 0,\n    \"size\": 223,\n    \"text\": \"{\\\"path\\\": \\\"/private/tmp/hepta-regret-occupancy-gap-d01ae8c518bc/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py\\\", \\\"exists\\\": true, \\\"bytes\\\": 30016, \\\"sha256\\\": \\\"a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe\\\"}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "main_initial_write_response": {
+    "content": [
+      {
+        "text": "direct SSH original deadline expired; no automatic retry",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "rog_staging_write_response": {
+    "content": [
+      {
+        "text": "direct SSH original deadline expired; no automatic retry",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "source_bytes": 30016,
+  "source_sha256": "a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe"
+}

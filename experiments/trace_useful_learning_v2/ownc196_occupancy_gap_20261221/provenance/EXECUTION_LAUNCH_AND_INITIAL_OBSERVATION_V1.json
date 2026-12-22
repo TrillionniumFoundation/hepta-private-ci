@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ownc196-occupancy-gap-launch-observation.v1",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/python3 - <<'PY'\\nfrom pathlib import Path\\nimport hashlib,json,os,shutil,stat,time\\nstart=time.monotonic();cpu=time.process_time()\\npins=json.loads(\\\"[{\\\\\\\"path\\\\\\\":\\\\\\\"/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py\\\\\\\",\\\\\\\"sha\\\\\\\":\\\\\\\"a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe\\\\\\\",\\\\\\\"bytes\\\\\\\":30016},{\\\\\\\"path\\\\\\\":\\\\\\\"/home/qian-qi/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json\\\\\\\",\\\\\\\"sha\\\\\\\":\\\\\\\"0421d3d1f3c5a521f16ea68ec128e5be9d0adb9f9bcb3e64d1b5c92f97ac1c4a\\\\\\\",\\\\\\\"bytes\\\\\\\":6827},{\\\\\\\"path\\\\\\\":\\\\\\\"/home/qian-qi/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json\\\\\\\",\\\\\\\"sha\\\\\\\":\\\\\\\"a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e\\\\\\\",\\\\\\\"bytes\\\\\\\":3801}]\\\")\\nfor item in pins:\\n p=Path(item['path']);s=p.lstat()\\n if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1:raise ValueError('pinned ordinary source/protocol/scope')\\n b=p.read_bytes()\\n if len(b)!=item['bytes'] or hashlib.sha256(b).hexdigest()!=item['sha']:raise ValueError('approved staged byte identity')\\nout=Path('/home/qian-qi/ownc196-regret-occupancy-gap-d01ae8c518bc-v1')\\nif out.exists():raise ValueError('exclusive new output directory already exists')\\nfree=shutil.disk_usage(out.parent).free\\nif free<67108864:raise ValueError('minimum output budget not available')\\nprint(json.dumps({'phase':'approved_artifact_gate','pins':pins,'new_output_absent':True,'available_disk_bytes':free,'prelaunch_CPU_seconds':time.process_time()-cpu,'prelaunch_wall_seconds':time.monotonic()-start}),flush=True)\\nos.execv('/usr/bin/python3',['/usr/bin/python3','/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py'])\\nPY\"\n    ],\n    \"created_unix_ms\": 1797903664969,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29b68c749-d253-70ea\",\n    \"idempotency_key\": \"ownc196-occupancy-gap-exact-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29b68c749-d253-70ea\",\n    \"request_digest\": \"5c4b8ed8f48edce5889b404280598b01fcbc5c0f8acff3291db5eb161b10a948\",\n    \"request_fingerprint\": 6650566337209752805,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29b68c749-d253-70ea\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29b68c749-d253-70ea\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "initial_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a29b68c749-d253-70ea\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a29b68c749-d253-70ea f243bce6d7de69117a7c9b2e6d43bc57\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"21528\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"e2a5fab03a364da495b200e5958a2ad7\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "initial_streams": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b68c749-d253-70ea\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a2022617070726f7665645f61727469666163745f67617465222c202270696e73223a205b7b2270617468223a20222f686f6d652f7169616e2d71692f6f776e633139365f7265677265745f6f63637570616e63795f6761705f6430316165386335313862635f76312e7079222c2022736861223a202261303230363139646462356363626266643065616139326435303862316361626664373430633832313537633032303066633030306230366431336362646265222c20226279746573223a2033303031367d2c207b2270617468223a20222f686f6d652f7169616e2d71692f6f776e633139365f7265677265745f6f63637570616e63795f6761705f50524f544f434f4c5f6430316165386335313862635f76312e6a736f6e222c2022736861223a202230343231643364316633633561353231663136656136386563313238653562653964306164623966396263623365363464316235633932663937616331633461222c20226279746573223a20363832377d2c207b2270617468223a20222f686f6d652f7169616e2d71692f6f776e633139365f7265677265745f6f63637570616e63795f6761705f494e5055545f53434f50455f6430316165386335313862635f76312e6a736f6e222c2022736861223a202261393732313032333962636662303638353162373431616532353435663039326139333938356139616534633431616166653565626364653936366438623765222c20226279746573223a20333830317d5d2c20226e65775f6f75747075745f616273656e74223a20747275652c2022617661696c61626c655f6469736b5f6279746573223a203236323936303737313037322c20227072656c61756e63685f4350555f7365636f6e6473223a20302e303030313730393239393939393939393939372c20227072656c61756e63685f77616c6c5f7365636f6e6473223a20302e30303031373334343537393130303630383832367d0a7b227068617365223a20226f63637570616e63792d6d61736b65642d676170222c2022776f726c6473223a2035302c202263616e6469646174655f7465726d73223a203134363039307d0a7b227068617365223a20226f63637570616e63792d6d61736b65642d676170222c2022776f726c6473223a203130302c202263616e6469646174655f7465726d73223a203330343130387d0a\",\n    \"eof\": true,\n    \"next_offset\": 881,\n    \"offset\": 0,\n    \"size\": 881,\n    \"text\": \"{\\\"phase\\\": \\\"approved_artifact_gate\\\", \\\"pins\\\": [{\\\"path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_d01ae8c518bc_v1.py\\\", \\\"sha\\\": \\\"a020619ddb5ccbbfd0eaa92d508b1cabfd740c82157c0200fc000b06d13cbdbe\\\", \\\"bytes\\\": 30016}, {\\\"path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_PROTOCOL_d01ae8c518bc_v1.json\\\", \\\"sha\\\": \\\"0421d3d1f3c5a521f16ea68ec128e5be9d0adb9f9bcb3e64d1b5c92f97ac1c4a\\\", \\\"bytes\\\": 6827}, {\\\"path\\\": \\\"/home/qian-qi/ownc196_regret_occupancy_gap_INPUT_SCOPE_d01ae8c518bc_v1.json\\\", \\\"sha\\\": \\\"a97210239bcfb06851b741ae2545f092a93985a9ae4c41aafe5ebcde966d8b7e\\\", \\\"bytes\\\": 3801}], \\\"new_output_absent\\\": true, \\\"available_disk_bytes\\\": 262960771072, \\\"prelaunch_CPU_seconds\\\": 0.0001709299999999997, \\\"prelaunch_wall_seconds\\\": 0.00017344579100608826}\\n{\\\"phase\\\": \\\"occupancy-masked-gap\\\", \\\"worlds\\\": 50, \\\"candidate_terms\\\": 146090}\\n{\\\"phase\\\": \\\"occupancy-masked-gap\\\", \\\"worlds\\\": 100, \\\"candidate_terms\\\": 304108}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status_note": "Initial observation was running, not a completion claim. The unique frozen scientific event is not retried."
+}

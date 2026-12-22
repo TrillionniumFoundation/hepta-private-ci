@@ -1,0 +1,100 @@
+{
+  "archive": {
+    "bytes": 152472944,
+    "path": "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+    "sha256": "0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641"
+  },
+  "archive_index": {
+    "assets": 20219,
+    "bytes": 15339331,
+    "logical_files": 41050,
+    "path": "ARCHIVE_INDEX.json",
+    "schema": "hepta.immutable-logical-file-cas-archive.v1",
+    "sha256": "05eda96ab841a8122705347b10f42952ea0f4cb1562a835b0747fd1a56e1d553"
+  },
+  "data_is_previously_exposed": true,
+  "event_id": "hepta.ownc196.occupancy-masked-gap.d01ae8c518bc.v1",
+  "excluded_reads": [
+    "teacher raw graph assets",
+    "new Actor/model/fit inputs",
+    "candidate PMF and legacy value assets already bound in prior v1",
+    "candidate separate action words already checked by prior v1",
+    "E6 legacy value assets",
+    "new-world assets"
+  ],
+  "inheritance_limit": "Candidate C_REGRET action and occupancy were bound to their separate saved action word and PMF in sealed v1. This event checks current fixed bytes and selected C-Q-gap/contribution identities but does not independently rerun that full prior pipeline or graph flow/Bellman.",
+  "original_input_manifest": {
+    "bytes": 2220166,
+    "logical_path": "v3/INPUT_MANIFEST.json",
+    "sha256": "9befdfc51df8ad9ddd74362041a842a6cb052589bd3742e742c4511d29da1368"
+  },
+  "reference_directory": "/home/qian-qi/ownc196-regret-audit-d01ae8c518bc-v1",
+  "reference_pins": {
+    "E6_BASELINE_CHANNELS_EXACT.json.gz": {
+      "bytes": 51452,
+      "sha256": "3a14f0b11fc64c3441d7dc522fe4c6a0a496f86e0fcd30813e1dd8ff04272aef"
+    },
+    "PER_WORLD_ARM_EXACT.json.gz": {
+      "bytes": 340442,
+      "sha256": "1d68067db24085ef37f117f6e9baac2bb7aad58d8d121a990e88f59a89aacafd"
+    },
+    "RESULT.json": {
+      "bytes": 2493,
+      "sha256": "02bf586f5be4e9d6b1181dd893675236d1fdb6758331ed9a17b564bbe3c36e86"
+    }
+  },
+  "row_roster": {
+    "arms": [
+      "direct_q147",
+      "direct_belief49",
+      "direct_joint196",
+      "pgd20",
+      "pgd100",
+      "pgd500",
+      "pgd2000"
+    ],
+    "candidate_state_terms": 939477,
+    "states_once": 134211,
+    "worlds": 305
+  },
+  "schema": "hepta.ownc196.occupancy-masked-gap.input-scope.v1",
+  "scope": "fixed normalized learned/own-C legacy law; terminal decisions included; no second subtraction of fees; no causal or intervention claim",
+  "selected_CAS_assets": {
+    "each_asset_hash_and_size_verified": true,
+    "expected_unique_logical_paths": 3356,
+    "freeze_before_numerical_loop": true,
+    "selection": [
+      {
+        "count": 1,
+        "logical_path": "v3/INPUT_MANIFEST.json",
+        "role": "original manifest"
+      },
+      {
+        "count": 305,
+        "logical_path_rule": "v3/ + each original case.world; bind manifest.inputs bytes/sha256",
+        "role": "world state axes and legal-action masks"
+      },
+      {
+        "count": 305,
+        "logical_path_rule": "v3/ + each original case.teacher_optimal; bind manifest.inputs bytes/sha256",
+        "role": "saved C, selected Q and gap"
+      },
+      {
+        "count": 305,
+        "logical_path_rule": "pinned v1 E6 baseline row.input_logical_paths.actions under evaluation_inputs/",
+        "role": "E6 complete actions"
+      },
+      {
+        "count": 305,
+        "logical_path_rule": "pinned v1 E6 baseline row.input_logical_paths.pmf under evaluation_inputs/",
+        "role": "E6 saved occupancy"
+      },
+      {
+        "count": 2135,
+        "logical_path_rule": "v3/evaluation/{case}/{arm}_C_REGRET.json.gz; require exact 305-by-7 Cartesian coverage and pinned v1 regret_logical_path",
+        "role": "candidate saved action/occupancy/gap/contribution"
+      }
+    ],
+    "single_read_per_asset": true
+  }
+}
