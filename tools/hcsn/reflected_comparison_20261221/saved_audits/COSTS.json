@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.reflected-comparison.saved-audit-costs.v1",
+  "thread_limits": {
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "scope": "Independent saved-data audits only. All model/FD/body JVP/VJP/training calls are zero. Wall intervals may overlap and have different startup origins, so they are not a common elapsed total.",
+  "records": {
+    "checks": 21052,
+    "failures": 0,
+    "passed": true,
+    "operations": {
+      "model_forwards": 0,
+      "body_vjp": 0,
+      "body_jvp": 0,
+      "new_model_finite_differences": 0,
+      "training_updates": 0,
+      "numpy_solve_calls": 0,
+      "linear_rhs_attempted": 0,
+      "linear_rhs_completed": 0,
+      "numpy_eigvalsh_calls": 0,
+      "ce_rows": 21596,
+      "softmax_rows": 0,
+      "affine_head_rows": 21596,
+      "saved_ce_difference_arithmetic": 0
+    },
+    "timing": {
+      "wall_seconds_through_reports": 8.261148065999805,
+      "cpu_seconds_through_reports": 8.194934039,
+      "scope": "Offline audit from after imports and argument parsing through reports; excludes startup and this final receipt write; not model-training cost"
+    },
+    "supervisor": {
+      "status": "completed",
+      "thread_limits": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "audit_script_sha256": "d54089c34f4b25722a86c0cfaa2280169e6dae8e2bd0ff15ca0ebb583a2932d7",
+      "body_model_calls": 0,
+      "training_calls": 0,
+      "child_exit_code": 0,
+      "wall_seconds": 8.639652410000053,
+      "waited_child_cpu_seconds": 8.569998,
+      "STDOUT.txt": {
+        "bytes": 56,
+        "sha256": "8e1807b01e20fffff2cc84adf786bb5b5b17b7f8001abb777d6033713bc88e30"
+      },
+      "STDERR.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "supplementary_probability_aggregation": {
+      "schema": "hepta.reflected-comparison.saved-probability-observation-summary.v1",
+      "prediction_files": 466,
+      "saved_prediction_rows": 21725,
+      "maximum_saved_mass_error": 3.552713678800501e-15,
+      "minimum_saved_probability": 0.0,
+      "scope": "Aggregation of already saved per-forward diagnostics, including preflight. No population state, probability sum, model, or field evaluator was rerun. Direct forced-law steps are separate work, not task-prediction rows.",
+      "model_calls": 0,
+      "wall_seconds_before_write": 0.40057589000025473,
+      "cpu_seconds_before_write": 0.383409188
+    },
+    "supplementary_cross_arm_files": 28
+  },
+  "direct": {
+    "checks": 36864,
+    "failures": 0,
+    "passed": true,
+    "operations": {
+      "model_forwards": 0,
+      "body_vjp": 0,
+      "body_jvp": 0,
+      "new_model_finite_differences": 0,
+      "training_updates": 0,
+      "numpy_solve_calls": 408,
+      "linear_rhs_attempted": 1152,
+      "linear_rhs_completed": 1152,
+      "numpy_eigvalsh_calls": 96,
+      "ce_rows": 1665,
+      "softmax_rows": 768,
+      "affine_head_rows": 1665,
+      "saved_ce_difference_arithmetic": 64,
+      "regression_rows_reaccumulated": 245760
+    },
+    "receipt": {
+      "report_sha256": "016ea285ea7d34d1782d661d62c9f264f55ba04ae028a47671ba4b82aee5a53f",
+      "wall_seconds_through_report_write": 6.092243335999228,
+      "cpu_seconds_through_report_write": 5.967807182,
+      "passed": true,
+      "model_calls": 0
+    },
+    "timing_scope": "Begins immediately after import time; includes later imports, argument parsing, reads, algebra, outputs and REPORT write; excludes interpreter startup and receipt write."
+  },
+  "realization": {
+    "checks": 2624,
+    "failures": 0,
+    "passed": true,
+    "operations": {
+      "model_forwards": 0,
+      "body_vjp": 0,
+      "body_jvp": 0,
+      "new_model_finite_differences": 0,
+      "training_updates": 0,
+      "numpy_solve_calls": 0,
+      "linear_rhs_attempted": 0,
+      "linear_rhs_completed": 0,
+      "numpy_eigvalsh_calls": 0,
+      "ce_rows": 8448,
+      "softmax_rows": 7680,
+      "affine_head_rows": 8448,
+      "saved_ce_difference_arithmetic": 6144,
+      "fixed_head_calls": 264,
+      "ce_calls": 264,
+      "softmax_with_log_prob_calls": 240,
+      "log_probability_rows": 7680,
+      "head_pair_distance_matrix_builds": 1,
+      "coefficient_updates": 0,
+      "head_column_pairs_evaluated": 100,
+      "analytic_output_error_rows": 1536,
+      "fixed_head_feature_gradient_rows": 768,
+      "head_direction_projection_rows": 768,
+      "head_residual_product_rows": 768,
+      "error_logit_projection_rows": 6144,
+      "exact_CE_decomposition_rows": 6144,
+      "sufficient_radius_calls": 12288
+    },
+    "receipt": {
+      "report_sha256": "13a0cb8abb2d2558b4d5dd921989eb5c5a5b9cd94180a325872bdc9b4feeaad1",
+      "wall_seconds_through_report_write": 4.3854462889994466,
+      "cpu_seconds_through_report_write": 4.325084239000001,
+      "consistency_passed": true,
+      "model_calls": 0,
+      "timing_scope": "From immediately after importing time, including later imports, argument parsing, reads and output writing; excludes interpreter startup and final receipt write"
+    },
+    "timing_scope": "From immediately after importing time, including later imports, argument parsing, reads and output writing; excludes interpreter startup and final receipt write"
+  }
+}
