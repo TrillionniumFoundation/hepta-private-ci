@@ -13,6 +13,9 @@ use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
+#[path = "journal_budget.rs"]
+mod journal_budget;
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
 #[path = "native_control.rs"]
@@ -279,14 +282,17 @@ impl DurableInferenceControl {
                 return Err(Error::CapacityExceeded);
             }
         }
-        let reserved = capture
-            .pending_response_bytes()
-            .checked_add(neuron.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(journal_bytes))
-            .ok_or(Error::ArithmeticOverflow)?;
-        if reserved > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
+        journal_budget::Budget {
+            journal_bytes,
+            encoded_bytes: 0,
+            capture_reserved_bytes: capture.pending_response_bytes(),
+            neuron_reserved_bytes: neuron.pending_receipt_bytes(),
+            new_response_reserved_bytes: 0,
+            dispatch_output_headroom_bytes: 0,
+            maximum_line_bytes: u64::MAX,
+            maximum_journal_bytes: MAX_JOURNAL_BYTES,
         }
+        .validate()?;
         #[cfg(unix)]
         {
             let parent = path
@@ -529,12 +535,17 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
-            .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
+        journal_budget::Budget {
+            journal_bytes: self.journal_bytes,
+            encoded_bytes: encoded.len() as u64,
+            capture_reserved_bytes: pending_response_bytes,
+            neuron_reserved_bytes: 0,
+            new_response_reserved_bytes: 0,
+            dispatch_output_headroom_bytes: 0,
+            maximum_line_bytes: MAX_JOURNAL_LINE_BYTES as u64,
+            maximum_journal_bytes: MAX_JOURNAL_BYTES,
         }
+        .validate()?;
         let persisted = self
             .file
             .write_all(encoded.as_bytes())

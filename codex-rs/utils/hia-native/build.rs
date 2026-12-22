@@ -60,6 +60,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
         link_native("inference_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_INFERENCE_JOURNAL_BUDGET").is_some() {
+        link_native("inference_journal_budget");
+    }
     if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
         link_native("native_reserve_admission");
     }
