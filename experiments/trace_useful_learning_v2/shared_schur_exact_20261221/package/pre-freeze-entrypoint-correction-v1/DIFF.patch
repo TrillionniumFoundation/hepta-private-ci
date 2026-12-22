@@ -1,0 +1,12 @@
+--- run_once_before.py
++++ run_once_v1.py
+@@ -80,6 +80,9 @@
+ def module_pins():
+     result = {}
+     for name, module in sorted(sys.modules.items()):
++        # The two entrypoint files are verified by the exact bundle, not external module identity.
++        if name == "__main__":
++            continue
+         spec = getattr(module, "__spec__", None)
+         origin = getattr(spec, "origin", None)
+         path = getattr(module, "__file__", None)

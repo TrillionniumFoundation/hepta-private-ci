@@ -1,0 +1,578 @@
+{
+  "added_maps_after_cli": [
+    "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+    "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+    "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+    "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3"
+  ],
+  "added_modules_after_cli": [
+    "_ast",
+    "_bz2",
+    "_colorize",
+    "_lzma",
+    "_opcode",
+    "_opcode_metadata",
+    "_tokenize",
+    "_zstd",
+    "annotationlib",
+    "ast",
+    "bz2",
+    "compression",
+    "compression._common",
+    "compression._common._streams",
+    "compression.zstd",
+    "compression.zstd._zstdfile",
+    "copy",
+    "dataclasses",
+    "dis",
+    "importlib",
+    "importlib._bootstrap",
+    "importlib._bootstrap_external",
+    "importlib.machinery",
+    "inspect",
+    "linecache",
+    "lzma",
+    "opcode",
+    "shutil",
+    "token",
+    "tokenize",
+    "weakref",
+    "zlib"
+  ],
+  "execution_directory_absent": true,
+  "native_model_calls": 0,
+  "qualified": {
+    "native_loader_invoked_for_this_preflight": false,
+    "native_mapping_paths": [
+      "/usr/bin/python3.14",
+      "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+      "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+      "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+      "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+      "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+      "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+      "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+    ],
+    "python_flags": {
+      "dont_write_bytecode": 1,
+      "isolated": 1,
+      "no_site": 1,
+      "pycache_prefix": "/dev/null"
+    },
+    "unique_external_pins_checked": 79
+  },
+  "runtime_pin_bytes": 20070,
+  "runtime_pin_sha256": "ede33ff2e421edb9c79286033bcbee498d0fb3bf675b29819f276097882edb31",
+  "scope": "same parse_cli helper called with explicit frozen-shaped argv; no launcher main, native, solver or CE",
+  "shared_helper": "parse_cli",
+  "source_windows": [
+    {
+      "bytes": 107072,
+      "lines": [
+        {
+          "line": 185,
+          "text": "        color=True,"
+        },
+        {
+          "line": 186,
+          "text": "    ):"
+        },
+        {
+          "line": 187,
+          "text": "        # default setting for width"
+        },
+        {
+          "line": 188,
+          "text": "        if width is None:"
+        },
+        {
+          "line": 189,
+          "text": "            import shutil"
+        },
+        {
+          "line": 190,
+          "text": "            width = shutil.get_terminal_size().columns"
+        },
+        {
+          "line": 191,
+          "text": "            width -= 2"
+        },
+        {
+          "line": 192,
+          "text": ""
+        },
+        {
+          "line": 193,
+          "text": "        self._set_color(color)"
+        },
+        {
+          "line": 194,
+          "text": "        self._prog = prog"
+        },
+        {
+          "line": 195,
+          "text": "        self._indent_increment = indent_increment"
+        },
+        {
+          "line": 196,
+          "text": "        self._max_help_position = min(max_help_position,"
+        },
+        {
+          "line": 1210,
+          "text": "    def __call__(self, parser, namespace, values, option_string=None):"
+        },
+        {
+          "line": 1211,
+          "text": "        version = self.version"
+        },
+        {
+          "line": 1212,
+          "text": "        if version is None:"
+        },
+        {
+          "line": 1213,
+          "text": "            version = parser.version"
+        },
+        {
+          "line": 1214,
+          "text": "        formatter = parser._get_formatter()"
+        },
+        {
+          "line": 1215,
+          "text": "        formatter.add_text(version)"
+        },
+        {
+          "line": 1216,
+          "text": "        parser._print_message(formatter.format_help(), _sys.stdout)"
+        },
+        {
+          "line": 1217,
+          "text": "        parser.exit()"
+        },
+        {
+          "line": 1218,
+          "text": ""
+        },
+        {
+          "line": 1219,
+          "text": ""
+        },
+        {
+          "line": 1220,
+          "text": "class _SubParsersAction(Action):"
+        },
+        {
+          "line": 2711,
+          "text": "    # Help-formatting methods"
+        },
+        {
+          "line": 2712,
+          "text": "    # ======================="
+        },
+        {
+          "line": 2713,
+          "text": ""
+        },
+        {
+          "line": 2714,
+          "text": "    def format_usage(self):"
+        },
+        {
+          "line": 2715,
+          "text": "        formatter = self._get_formatter()"
+        },
+        {
+          "line": 2716,
+          "text": "        formatter.add_usage(self.usage, self._actions,"
+        },
+        {
+          "line": 2717,
+          "text": "                            self._mutually_exclusive_groups)"
+        },
+        {
+          "line": 2718,
+          "text": "        return formatter.format_help()"
+        },
+        {
+          "line": 2719,
+          "text": ""
+        },
+        {
+          "line": 2720,
+          "text": "    def format_help(self):"
+        },
+        {
+          "line": 2721,
+          "text": "        formatter = self._get_formatter()"
+        },
+        {
+          "line": 2722,
+          "text": ""
+        },
+        {
+          "line": 2723,
+          "text": "        # usage"
+        },
+        {
+          "line": 2724,
+          "text": "        formatter.add_usage(self.usage, self._actions,"
+        },
+        {
+          "line": 2725,
+          "text": "                            self._mutually_exclusive_groups)"
+        },
+        {
+          "line": 2726,
+          "text": ""
+        },
+        {
+          "line": 2727,
+          "text": "        # description"
+        },
+        {
+          "line": 2748,
+          "text": "    def _get_validation_formatter(self):"
+        },
+        {
+          "line": 2749,
+          "text": "        # Return cached formatter for read-only validation operations"
+        },
+        {
+          "line": 2750,
+          "text": "        # (_expand_help and _format_args). Avoids repeated slow _set_color calls."
+        },
+        {
+          "line": 2751,
+          "text": "        if self._cached_formatter is None:"
+        },
+        {
+          "line": 2752,
+          "text": "            self._cached_formatter = self._get_formatter()"
+        },
+        {
+          "line": 2753,
+          "text": "        return self._cached_formatter"
+        },
+        {
+          "line": 2754,
+          "text": ""
+        },
+        {
+          "line": 2755,
+          "text": "    # ====================="
+        },
+        {
+          "line": 2756,
+          "text": "    # Help-printing methods"
+        },
+        {
+          "line": 2757,
+          "text": "    # ====================="
+        },
+        {
+          "line": 2758,
+          "text": ""
+        }
+      ],
+      "module": "argparse",
+      "path": "/usr/lib/python3.14/argparse.py",
+      "sha256": "104e328d7e5e6c04a5cd3052d0b866c16fcd5d5bd67426b6308bcbed061c91cb"
+    },
+    {
+      "bytes": 60568,
+      "lines": [
+        {
+          "line": 18,
+          "text": "except ImportError:"
+        },
+        {
+          "line": 19,
+          "text": "    _ZLIB_SUPPORTED = False"
+        },
+        {
+          "line": 20,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": "try:"
+        },
+        {
+          "line": 22,
+          "text": "    import bz2"
+        },
+        {
+          "line": 23,
+          "text": "    del bz2"
+        },
+        {
+          "line": 24,
+          "text": "    _BZ2_SUPPORTED = True"
+        },
+        {
+          "line": 25,
+          "text": "except ImportError:"
+        },
+        {
+          "line": 26,
+          "text": "    _BZ2_SUPPORTED = False"
+        },
+        {
+          "line": 27,
+          "text": ""
+        },
+        {
+          "line": 28,
+          "text": "try:"
+        },
+        {
+          "line": 29,
+          "text": "    import lzma"
+        },
+        {
+          "line": 30,
+          "text": "    del lzma"
+        },
+        {
+          "line": 31,
+          "text": "    _LZMA_SUPPORTED = True"
+        },
+        {
+          "line": 32,
+          "text": "except ImportError:"
+        },
+        {
+          "line": 33,
+          "text": "    _LZMA_SUPPORTED = False"
+        },
+        {
+          "line": 34,
+          "text": ""
+        },
+        {
+          "line": 35,
+          "text": "try:"
+        },
+        {
+          "line": 36,
+          "text": "    from compression import zstd"
+        },
+        {
+          "line": 37,
+          "text": "    del zstd"
+        },
+        {
+          "line": 38,
+          "text": "    _ZSTD_SUPPORTED = True"
+        },
+        {
+          "line": 39,
+          "text": "except ImportError:"
+        },
+        {
+          "line": 40,
+          "text": "    _ZSTD_SUPPORTED = False"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": "_WINDOWS = os.name == 'nt'"
+        },
+        {
+          "line": 67,
+          "text": "           \"make_archive\", \"get_archive_formats\","
+        },
+        {
+          "line": 68,
+          "text": "           \"register_archive_format\", \"unregister_archive_format\","
+        },
+        {
+          "line": 69,
+          "text": "           \"get_unpack_formats\", \"register_unpack_format\","
+        },
+        {
+          "line": 70,
+          "text": "           \"unregister_unpack_format\", \"unpack_archive\","
+        },
+        {
+          "line": 71,
+          "text": "           \"ignore_patterns\", \"chown\", \"which\", \"get_terminal_size\","
+        },
+        {
+          "line": 72,
+          "text": "           \"SameFileError\"]"
+        },
+        {
+          "line": 73,
+          "text": "           # disk_usage is added later, if available on the platform"
+        },
+        {
+          "line": 74,
+          "text": ""
+        },
+        {
+          "line": 75,
+          "text": "class Error(OSError):"
+        },
+        {
+          "line": 76,
+          "text": "    pass"
+        },
+        {
+          "line": 77,
+          "text": ""
+        },
+        {
+          "line": 1507,
+          "text": ""
+        },
+        {
+          "line": 1508,
+          "text": "    os.chown(path, _user, _group, dir_fd=dir_fd,"
+        },
+        {
+          "line": 1509,
+          "text": "             follow_symlinks=follow_symlinks)"
+        },
+        {
+          "line": 1510,
+          "text": ""
+        },
+        {
+          "line": 1511,
+          "text": "def get_terminal_size(fallback=(80, 24)):"
+        },
+        {
+          "line": 1512,
+          "text": "    \"\"\"Get the size of the terminal window."
+        },
+        {
+          "line": 1513,
+          "text": ""
+        },
+        {
+          "line": 1514,
+          "text": "    For each of the two dimensions, the environment variable, COLUMNS"
+        },
+        {
+          "line": 1515,
+          "text": "    and LINES respectively, is checked. If the variable is defined and"
+        },
+        {
+          "line": 1516,
+          "text": "    the value is a positive integer, it is used."
+        },
+        {
+          "line": 1517,
+          "text": ""
+        },
+        {
+          "line": 1518,
+          "text": "    When COLUMNS or LINES is not defined, which is the common case,"
+        },
+        {
+          "line": 1519,
+          "text": "    the terminal connected to sys.__stdout__ is queried"
+        },
+        {
+          "line": 1520,
+          "text": "    by invoking os.get_terminal_size."
+        },
+        {
+          "line": 1521,
+          "text": ""
+        },
+        {
+          "line": 1522,
+          "text": "    If the terminal size cannot be successfully queried, either because"
+        },
+        {
+          "line": 1523,
+          "text": "    the system doesn't support querying, or because we are not"
+        },
+        {
+          "line": 1524,
+          "text": "    connected to a terminal, the value given in fallback parameter"
+        },
+        {
+          "line": 1525,
+          "text": "    is used. Fallback defaults to (80, 24) which is the default"
+        },
+        {
+          "line": 1526,
+          "text": "    size used by many terminal emulators."
+        },
+        {
+          "line": 1540,
+          "text": ""
+        },
+        {
+          "line": 1541,
+          "text": "    # only query if necessary"
+        },
+        {
+          "line": 1542,
+          "text": "    if columns <= 0 or lines <= 0:"
+        },
+        {
+          "line": 1543,
+          "text": "        try:"
+        },
+        {
+          "line": 1544,
+          "text": "            size = os.get_terminal_size(sys.__stdout__.fileno())"
+        },
+        {
+          "line": 1545,
+          "text": "        except (AttributeError, ValueError, OSError):"
+        },
+        {
+          "line": 1546,
+          "text": "            # stdout is None, closed, detached, or not a terminal, or"
+        },
+        {
+          "line": 1547,
+          "text": "            # os.get_terminal_size() is unsupported"
+        },
+        {
+          "line": 1548,
+          "text": "            size = os.terminal_size(fallback)"
+        },
+        {
+          "line": 1549,
+          "text": "        if columns <= 0:"
+        },
+        {
+          "line": 1550,
+          "text": "            columns = size.columns or fallback[0]"
+        },
+        {
+          "line": 1551,
+          "text": "        if lines <= 0:"
+        },
+        {
+          "line": 1552,
+          "text": "            lines = size.lines or fallback[1]"
+        },
+        {
+          "line": 1553,
+          "text": ""
+        }
+      ],
+      "module": "shutil",
+      "path": "/usr/lib/python3.14/shutil.py",
+      "sha256": "ab36f39f04e349020cdd13cf41b50905fc399150fb5e6a7cf73d69b22dd949cd"
+    }
+  ]
+}

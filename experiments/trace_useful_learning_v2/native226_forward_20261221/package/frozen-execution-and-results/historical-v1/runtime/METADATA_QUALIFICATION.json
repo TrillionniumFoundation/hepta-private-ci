@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import json,sys\nfrom pathlib import Path\nroot=Path(sys.argv[1])\nns={\"__name__\":\"metadata_only_runtime_qualification\",\"__file__\":str(root/\"run_once_v1.py\")}\nexec(compile((root/\"run_once_v1.py\").read_bytes(),str(root/\"run_once_v1.py\"),\"exec\"),ns)\nr=json.loads((root/\"runtime/RUNTIME_PINNED_V1.json\").read_bytes())\nresult=ns[\"verify_runtime\"](r,root/\"bin/native226\")\nassert not (root/\"execution-v1\").exists()\nprint(json.dumps({\"scope\":\"launcher imports/definitions and runtime checks only; main NOT called\",\"native_model_calls\":0,\"qualified\":result},sort_keys=True))\n",
+    "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1"
+  ],
+  "exit_code": 0,
+  "native_model_calls": 0,
+  "scope": "no main/model invocation",
+  "wall_seconds": 0.11217441619373858
+}

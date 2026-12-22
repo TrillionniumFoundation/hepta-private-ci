@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.p15.native226.planned-budget.v1",
+  "source_only": true,
+  "scientific_execution": {
+    "cpu_affinity_count": 1,
+    "cpu_limit_seconds": 60,
+    "wall_limit_seconds": 90,
+    "outer_wall_limit_seconds": 115,
+    "address_space_bytes": 536870912,
+    "max_output_bytes": 33554432,
+    "single_scientific_file_bytes_max": 4194304,
+    "host": "unselected_pending_official_private_resource_contract"
+  },
+  "complete_path": {
+    "original_forwards": 32,
+    "zero_extension_forwards": 32,
+    "selected_edit_forwards": 32,
+    "total_forwards": 96,
+    "network_steps": 7680,
+    "initial_state_constructions": 128,
+    "additional_original_initial_states": 32,
+    "completed_cell_law_updates": 61440,
+    "network_constructors": 3,
+    "p15_feature_products": 460800,
+    "training_updates": 0,
+    "solver_calls": 0,
+    "target_generations": 0,
+    "vjp_calls": 0,
+    "jvp_calls": 0
+  },
+  "raw_output_shapes": {
+    "state": {
+      "groups": 2,
+      "samples": 32,
+      "shape_per_sample": [
+        81,
+        8,
+        50
+      ],
+      "dtype": "<f8",
+      "bytes": 16588800
+    },
+    "controls": {
+      "groups": 2,
+      "samples": 32,
+      "shape_per_sample": [
+        80,
+        56
+      ],
+      "dtype": "<f8",
+      "bytes": 2293760
+    },
+    "upper_features": {
+      "groups": 2,
+      "samples": 32,
+      "shape_per_sample": [
+        80,
+        4,
+        23
+      ],
+      "dtype": "<f8",
+      "bytes": 3768320
+    },
+    "readout": {
+      "groups": 2,
+      "samples": 32,
+      "shape_per_sample": [
+        18
+      ],
+      "dtype": "<f8",
+      "bytes": 9216
+    },
+    "parameter_arrays": {
+      "counts": [
+        166,
+        226,
+        226,
+        92
+      ],
+      "dtype": "<f8",
+      "bytes": 5680
+    }
+  },
+  "raw_numeric_total_bytes": 22665776,
+  "scope": "Complete-path source-derived maximum counts; actual failures/prefixes and attempts must be recorded, not filled in as completed."
+}

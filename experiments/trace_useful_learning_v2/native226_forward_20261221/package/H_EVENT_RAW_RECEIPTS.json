@@ -1,0 +1,128 @@
+{
+  "p15_native226_scientific_poll1_0": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1797946426379,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a29df5416b-d253-aa5f\",\n  \"launch_nonce\": \"35730222c275224eec8bbb0c2fe15b31\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 766,\n      \"stored\": 766\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "p15_native226_scientific_poll1_1": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29df5416b-d253-aa5f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d62696e65645f6370755f7365636f6e6473223a20302e3033313137383939393939393939393939352c20226661696c757265223a202256616c75654572726f723a20756e66726f7a656e20507974686f6e206e6174697665206d617070696e673a205b272f7573722f6c69622f707974686f6e332e31342f6c69622d64796e6c6f61642f5f627a322e63707974686f6e2d3331342d7838365f36342d6c696e75782d676e752e736f272c20272f7573722f6c69622f707974686f6e332e31342f6c69622d64796e6c6f61642f5f6c7a6d612e63707974686f6e2d3331342d7838365f36342d6c696e75782d676e752e736f272c20272f7573722f6c69622f707974686f6e332e31342f6c69622d64796e6c6f61642f5f7a7374642e63707974686f6e2d3331342d7838365f36342d6c696e75782d676e752e736f272c20272f7573722f6c69622f7838365f36342d6c696e75782d676e752f6c6962627a322e736f2e312e302e34272c20272f7573722f6c69622f7838365f36342d6c696e75782d676e752f6c69626c7a6d612e736f2e352e382e33275d222c20226d616e69666573745f736861323536223a202237653439663135386332313235346230343062353462313639313532653731613163623230366138393638636231356539663638653362666631393438316130222c20226e61746976655f657869745f636f6465223a206e756c6c2c20226f7574707574223a20222f686f6d652f7169616e2d71692f68657074612d7031352d6e61746976653232362d6430316165386335313862632d76312f657865637574696f6e2d62756e646c652d76312f657865637574696f6e2d7631222c2022726573756c745f736861323536223a202239653531613962323030663566663330336665643735343231373939366233303363393230636538323639663166373564316532643933306439636136623737222c2022737461747573223a20226661696c6564222c202277616c6c5f7365636f6e6473223a20302e30333139303932353939363735303539337d0a\",\n    \"eof\": true,\n    \"next_offset\": 766,\n    \"offset\": 0,\n    \"size\": 766,\n    \"text\": \"{\\\"combined_cpu_seconds\\\": 0.031178999999999995, \\\"failure\\\": \\\"ValueError: unfrozen Python native mapping: ['/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so', '/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so', '/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so', '/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4', '/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3']\\\", \\\"manifest_sha256\\\": \\\"7e49f158c21254b040b54b169152e71a1cb206a8968cb15e9f68e3bff19481a0\\\", \\\"native_exit_code\\\": null, \\\"output\\\": \\\"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1/execution-v1\\\", \\\"result_sha256\\\": \\\"9e51a9b200f5ff303fed754217996b303c920ce8269f1f75d1e2d930d9ca6b77\\\", \\\"status\\\": \\\"failed\\\", \\\"wall_seconds\\\": 0.03190925996750593}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "p15_native226_scientific_request_v1": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1/run_once_v1.py",
+      "--execute-frozen-forward-once",
+      "--expected-freeze-sha256",
+      "e77160a41a1d01b05065f110006377e7ff9129adb4e13d786762f60ff5b1de58"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "TZ": "UTC"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "hepta-p15-native226-fixed-sse-forward-d01ae8c518bc-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 5,
+    "timeout_seconds": 115
+  },
+  "p15_native226_scientific_request_v2": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2/run_once_v2.py",
+      "--execute-frozen-forward-once",
+      "--expected-freeze-sha256",
+      "bfabbac48a09cd514f58913bbcd97c8e8fe4699749ed1b48d7d9ae166fe113d0"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "TZ": "UTC"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "hepta-p15-native226-runtime-qualified-attempt2-d01ae8c518bc-v2",
+    "memory_max_bytes": 536870912,
+    "nice": 5,
+    "timeout_seconds": 115
+  },
+  "p15_native226_scientific_start_v1": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1/run_once_v1.py\",\n      \"--execute-frozen-forward-once\",\n      \"--expected-freeze-sha256\",\n      \"e77160a41a1d01b05065f110006377e7ff9129adb4e13d786762f60ff5b1de58\"\n    ],\n    \"created_unix_ms\": 1797946425707,\n    \"cwd\": \"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v1\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"PATH\",\n      \"TZ\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29df5416b-d253-aa5f\",\n    \"idempotency_key\": \"hepta-p15-native226-fixed-sse-forward-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29df5416b-d253-aa5f\",\n    \"request_digest\": \"05b10dcf1d033c62989d717ff7fc8f83445f84836f71221d0a5254ab9caf13b6\",\n    \"request_fingerprint\": 410124224263568482,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29df5416b-d253-aa5f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29df5416b-d253-aa5f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "p15_native226_scientific_start_v2": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2/run_once_v2.py\",\n      \"--execute-frozen-forward-once\",\n      \"--expected-freeze-sha256\",\n      \"bfabbac48a09cd514f58913bbcd97c8e8fe4699749ed1b48d7d9ae166fe113d0\"\n    ],\n    \"created_unix_ms\": 1797947032225,\n    \"cwd\": \"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"PATH\",\n      \"TZ\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29dfe82a1-d253-ab57\",\n    \"idempotency_key\": \"hepta-p15-native226-runtime-qualified-attempt2-d01ae8c518bc-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29dfe82a1-d253-ab57\",\n    \"request_digest\": \"45efc54aacdf3f5cf4a42175c4bd9ed76a2a5cc74efa8fd31bde35db146adbb8\",\n    \"request_fingerprint\": 5039463432569438044,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29dfe82a1-d253-ab57\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29dfe82a1-d253-ab57\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "p15_native226_scientific_v2_poll1_0": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1797947033682,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29dfe82a1-d253-ab57\",\n  \"launch_nonce\": \"d09072bf55477a45273ec401caf9ac25\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 402,\n      \"stored\": 402\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "p15_native226_scientific_v2_poll1_1": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29dfe82a1-d253-ab57\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d62696e65645f6370755f7365636f6e6473223a20302e3239323136382c20226661696c757265223a206e756c6c2c20226d616e69666573745f736861323536223a202262353762623232306332653264616361663764383737396537303661376664353864663531623364336161383361616461623562376631656130313263353663222c20226e61746976655f657869745f636f6465223a20302c20226f7574707574223a20222f686f6d652f7169616e2d71692f68657074612d7031352d6e61746976653232362d6430316165386335313862632d76312f657865637574696f6e2d62756e646c652d76322f657865637574696f6e2d7632222c2022726573756c745f736861323536223a202263626436333739323639373533313764366134373761353834326436363964323562363337393739373335336137333035353266363061303462396236626439222c2022737461747573223a2022737563636565646564222c202277616c6c5f7365636f6e6473223a20302e383039393137313437303338353034357d0a\",\n    \"eof\": true,\n    \"next_offset\": 402,\n    \"offset\": 0,\n    \"size\": 402,\n    \"text\": \"{\\\"combined_cpu_seconds\\\": 0.292168, \\\"failure\\\": null, \\\"manifest_sha256\\\": \\\"b57bb220c2e2dacaf7d8779e706a7fd58df51b3d3aa83aadab5b7f1ea012c56c\\\", \\\"native_exit_code\\\": 0, \\\"output\\\": \\\"/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2/execution-v2\\\", \\\"result_sha256\\\": \\\"cbd637926975317d6a477a5842d669d25b6379797353a730552f60a04b9b6bd9\\\", \\\"status\\\": \\\"succeeded\\\", \\\"wall_seconds\\\": 0.8099171470385045}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  }
+}

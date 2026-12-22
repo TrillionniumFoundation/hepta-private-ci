@@ -1,0 +1,26 @@
+# Shared-Schur count-gate 元数据修复 V2
+
+原科学V1和329文件包均保持原字。本目录是独立最小源码delta与控制流回归，未执行V2完整数值求解，没有模型、目标或旧科学重跑。
+
+## 修复与实际检查
+
+V1以face_fully_completed==16推导complete_count_gate_applied。两个受控反例实际重现：选面先失败时gate检查数0但applied=true；gate第一项失败时同样true。两者总体status始终failed，不是错误科学PASS。
+
+V2 entered/completed初始false，实际进入gate置entered=true，全部41项计数检查完成才置completed=true；旧applied字段成为completed别名。选面先失败、gate内失败、正常完成、仅15面四种情况准确区分。
+
+main job1a29e3c3f90-d253-b12d exit0，Python3.9.6/Darwin arm64，6/6控制用例通过：V1重现2例、V2验证4例。CPU0.068064s、wall0.0750955s。数学callback明确替换，数值入口均为禁止调用sentinel，0尝试；实际run负责try/except和元数据。fixture计数不是数值工作。
+
+AST_STATIC_PROOF将V2仅4个布尔赋值和3个输出字段变化还原后，整个module AST与V1相同，其余函数/类逐项相同。没有数学、数据、顺序或候选转换变更；此静态证明不是V2完整Linux求解门槛。
+
+## 身份与边界
+
+- V1 core SHA205b73360e77423ed7306c15b165493eb418f1dd6367aa555624c0ef4640746f。
+- V2 after33501B SHA1e022937d70454c88d6c0441b7751326d1265901e7168f43b9d0ef8121cc3333。
+- PATCH.diff1745B SHAa6c9e1cf8b3ea73659c673d2b0b8381d1195bf21a58d3d6f63b2b1887fcb41f8。
+- FIX_FREEZE SHA6d468d3b817b4f9bf3a67dcd1afb232fead817c04692c87c1b33e3cc69459b8c。
+- CONTROL_FLOW_CHECKS SHA2409c466d79d102376fae672ef586bb2497b268b0861410d1adbad5749bc61f9。
+- AST_STATIC_PROOF SHAcae6b80381f0870dd028e0f83c7f97358227837b1afce9ff305fb8e32cb891c5。
+
+before为原字来源；after/PATCH是未来采用候选，不能贴成V1实际运行版本。原V1成功的21287检查和16面原字结果不受未触发错误路径影响。
+
+independent-v1保存另一agent对原共享Schur的完整只读静审及问题发现；它没有重算科学结果，也不冒称修订版数值执行已通过。

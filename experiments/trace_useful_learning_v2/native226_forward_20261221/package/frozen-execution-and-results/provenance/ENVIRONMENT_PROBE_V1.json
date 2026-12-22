@@ -1,0 +1,201 @@
+{
+  "allowed_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29de18386-d253-a814.service\n",
+  "cgroup_fields": {
+    "cpu.max": "max 100000",
+    "memory.current": "120668160",
+    "memory.max": "max"
+  },
+  "compiler_build_calls": 0,
+  "cpu_count": 32,
+  "disk_free_bytes": 298410442752,
+  "kind": "metadata_only",
+  "libc": [
+    "glibc",
+    "2.43"
+  ],
+  "loadavg": [
+    1.873046875,
+    1.71435546875,
+    1.56787109375
+  ],
+  "machine": "x86_64",
+  "memory": {
+    "MemAvailable_bytes": 52419870720,
+    "MemTotal_bytes": 131738951680,
+    "SwapFree_bytes": 139108352,
+    "SwapTotal_bytes": 8589930496
+  },
+  "native_model_calls": 0,
+  "pid": 2930486,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "rlimits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ],
+    "RLIMIT_NOFILE": [
+      1024,
+      524288
+    ]
+  },
+  "schema": "hepta.p15.native226.resource-compiler-probe.v1",
+  "scope": "new independent task directory only; no inspection or resurrection of retired build targets",
+  "selected_PATH_tools": {
+    "cc": {
+      "bytes": 1305304,
+      "observed_path": "/usr/bin/cc",
+      "resolved": "/usr/bin/x86_64-linux-gnu-gcc-15",
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+    },
+    "hepta-colab-account": {
+      "bytes": 1027,
+      "observed_path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "resolved": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e"
+    },
+    "hepta-kaggle-account": {
+      "bytes": 1076,
+      "observed_path": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+      "resolved": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+      "sha256": "38019d7c7fbdf23d07c22e81e40a8e5ea5a15c7cf90e919888e172ae2410d59b"
+    },
+    "ld": {
+      "bytes": 1890472,
+      "observed_path": "/usr/bin/ld",
+      "resolved": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad"
+    },
+    "ldd": {
+      "bytes": 5390,
+      "observed_path": "/usr/bin/ldd",
+      "resolved": "/usr/bin/ldd",
+      "sha256": "494c5f9f57de713d0fd0f663f51e11c2734392c9b7611fe99c798fde5383258f"
+    },
+    "python3": {
+      "bytes": 7477160,
+      "observed_path": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "readelf": {
+      "bytes": 818312,
+      "observed_path": "/usr/bin/readelf",
+      "resolved": "/usr/bin/x86_64-linux-gnu-readelf",
+      "sha256": "2150b1cd18df31fdf5a71c088d398f514ebc4b8c55867923a97e60a0a0e7d538"
+    }
+  },
+  "toolchains": [
+    {
+      "bytes": 644784,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+      "version": {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+        "wall_seconds": 0.06684456998482347
+      }
+    },
+    {
+      "bytes": 646032,
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+      "version": {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+        "wall_seconds": 0.006667644018307328
+      }
+    },
+    {
+      "bytes": 647376,
+      "path": "/home/qian-qi/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "f3834d26669b03f6855fa54bd2381443123e860167bc0c7a8dd137e5cf6e5e4f",
+      "version": {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+        "wall_seconds": 0.06490161805413663
+      }
+    },
+    {
+      "bytes": 647568,
+      "path": "/home/qian-qi/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+      "version": {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+        "wall_seconds": 0.06405156897380948
+      }
+    }
+  ],
+  "working_directory": "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1"
+}

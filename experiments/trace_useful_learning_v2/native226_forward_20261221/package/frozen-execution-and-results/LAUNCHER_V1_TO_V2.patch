@@ -1,0 +1,79 @@
+--- frozen-v1/run_once_v1.py
++++ v2/run_once_v2.py
+@@ -5,6 +5,7 @@
+ from pathlib import Path
+ 
+ ID = "p15-native226-fixed-sse-round0-d01ae8c518bc-v1"
++ATTEMPT_ID = "p15-native226-runtime-qualified-attempt2-d01ae8c518bc-v2"
+ CPU_SECONDS = 60
+ WALL_SECONDS = 90
+ ADDRESS_SPACE = 512 * 1024 * 1024
+@@ -132,18 +133,23 @@
+     except FileNotFoundError:
+         return 0.0
+ 
+-def main():
++def parse_cli(argv=None):
++    """The sole actual and metadata CLI initialization path."""
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--execute-frozen-forward-once", action="store_true", required=True)
+     parser.add_argument("--expected-freeze-sha256", required=True)
+-    args = parser.parse_args()
++    return parser.parse_args(argv)
++
++def main():
++    args = parse_cli()
+     root = Path(__file__).resolve().parent
+-    output = root / "execution-v1"
++    output = root / "execution-v2"
+     freeze_path = root / "EXECUTION_FREEZE.json"
+     if sha(freeze_path) != args.expected_freeze_sha256:
+         raise SystemExit("execution freeze hash differs; native not started")
+     freeze = json.loads(freeze_path.read_bytes())
+-    if freeze["experiment_id"] != ID or freeze["native_forward_calls_before_freeze"] != 0:
++    if (freeze["experiment_id"] != ID or freeze["attempt_id"] != ATTEMPT_ID or
++            freeze["native_forward_calls_before_freeze"] != 0):
+         raise SystemExit("wrong frozen event")
+     if output.exists():
+         raise SystemExit("create-only execution directory already exists; no retry")
+@@ -200,7 +206,7 @@
+         # Kernel per-process hard CPU limit complements the combined CPU guard.
+         resource.setrlimit(resource.RLIMIT_CPU, (CPU_SECONDS, CPU_SECONDS))
+         before = verify_bundle(root, freeze, output, guard)
+-        runtime = json.loads((root / "runtime/RUNTIME_PINNED_V1.json").read_bytes())
++        runtime = json.loads((root / "runtime/RUNTIME_PINNED_V2.json").read_bytes())
+         runtime_check = verify_runtime(runtime, root / "bin/native226")
+         guard()
+         available = {}
+@@ -237,7 +243,8 @@
+         command = [str(root / "bin/native226"), "--execute-frozen-forward-once",
+                    str(root / "source/inputs"), str(output / "native")]
+         native_env = runtime["sanitized_native_environment"]
+-        start_record = {"schema": "hepta.p15.native226.launch-start.v1", "experiment_id": ID,
++        start_record = {"schema": "hepta.p15.native226.launch-start.v2", "experiment_id": ID,
++                        "attempt_id": ATTEMPT_ID,
+                         "command": command, "cwd": str(root), "environment": native_env,
+                         "freeze_sha256": args.expected_freeze_sha256, "phase": "admitted_before_spawn",
+                         "child_cpu_hard_seconds": remaining_cpu, "combined_cpu_guard_seconds": 59.5,
+@@ -327,7 +334,11 @@
+         total_cpu = cpu_total()
+         if (elapsed > WALL_SECONDS or total_cpu > CPU_SECONDS) and failure is None:
+             failure = "measured event budget exceeded"
+-        result = {"schema": "hepta.p15.native226.launch-result.v1", "experiment_id": ID,
++        result = {"schema": "hepta.p15.native226.launch-result.v2", "experiment_id": ID,
++                  "attempt_id": ATTEMPT_ID,
++                  "prior_attempt": {"job_id": "1a29df5416b-d253-aa5f", "native_started": False,
++                                    "cpu_seconds": 0.031178999999999995,
++                                    "wall_seconds": 0.03190925996750593},
+                   "status": "succeeded" if failure is None else "failed", "phase_at_end": phase,
+                   "failure": failure, "received_signal": received_signal,
+                   "native_started": native_started, "native_exit_code": native_exit,
+@@ -349,7 +360,7 @@
+         save_new(output / "LAUNCH_RESULT.json", result)
+         inventory = output_inventory(output, True)
+         save_new(output / "OUTPUT_MANIFEST.json",
+-                 {"schema": "hepta.p15.native226.actual-output-manifest.v1",
++                 {"schema": "hepta.p15.native226.actual-output-manifest.v2",
+                   "self_excluded": True, "files": inventory["files"],
+                   "file_count": len(inventory["files"]), "bytes": inventory["bytes"]})
+         output_inventory(output)

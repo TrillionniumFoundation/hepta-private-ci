@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.p15.gain-floor-sse.fresh-admission.v1",
+  "at_unix_seconds": 1797943410.536473,
+  "checks": {
+    "no_execution_directory": true,
+    "frozen_source_files": true,
+    "available_memory_at_least_1GiB": true,
+    "free_disk_at_least_128MiB": true,
+    "load1_below_logical_cpu_count": true,
+    "no_retirement_marker_name_in_this_task_base": true
+  },
+  "all_passed": true,
+  "MemAvailable_bytes": 51789778944,
+  "free_disk_bytes": 286133764096,
+  "logical_cpus": 32,
+  "loadavg": [
+    2.8330078125,
+    2.3994140625,
+    2.294921875
+  ],
+  "own_task_base_entries": [
+    "P15_GAIN_FLOOR_SSE_SOURCE_20261221_V1.tar.gz",
+    "RUNTIME_PRECHECK_V1.json",
+    "SOURCE_RECEIVER_RECEIPT.json",
+    "source-v1"
+  ],
+  "observation_scope": "this newly created task directory only; not an assertion about unrelated retired resources",
+  "runtime_identity": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "implementation": "cpython",
+    "cache_tag": "cpython-314",
+    "machine": "x86_64",
+    "system": "Linux",
+    "byteorder": "little",
+    "float_mant_dig": 53,
+    "int_max_str_digits": 4300,
+    "module_pins": {
+      "fractions": {
+        "path": "/usr/lib/python3.14/fractions.py",
+        "bytes": 41453,
+        "sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6"
+      },
+      "zipfile": {
+        "path": "/usr/lib/python3.14/zipfile/__init__.py",
+        "bytes": 92261,
+        "sha256": "2fff1fe450613d94f2df223bcbf9757c1f7fb96245bc09071c6f51bebb963081"
+      },
+      "struct": {
+        "path": "/usr/lib/python3.14/struct.py",
+        "bytes": 285,
+        "sha256": "50c14e55f94957804c1e45e975fedbe8e86f7e1dbb745b150370ff681155370a"
+      },
+      "ast": {
+        "path": "/usr/lib/python3.14/ast.py",
+        "bytes": 25479,
+        "sha256": "5ea9a796353544bea0d706153516f04ef3d92be305d15a73238403837d77e34c"
+      },
+      "json": {
+        "path": "/usr/lib/python3.14/json/__init__.py",
+        "bytes": 14066,
+        "sha256": "95022d150a27a2bfd54ac21bfce35812c96b53c420bb7b018dcb573f13e52da0"
+      },
+      "resource": {
+        "path": "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so",
+        "bytes": 23664,
+        "sha256": "56bc220a6a1b5fdd4bf652a47f6f137e36746b6eac65233a8d8cc1bd3538b9e4"
+      },
+      "math": {
+        "origin": "built-in",
+        "built_in": true
+      },
+      "_struct": {
+        "origin": "built-in",
+        "built_in": true
+      },
+      "zlib": {
+        "origin": "built-in",
+        "built_in": true
+      }
+    }
+  },
+  "freeze_sha256": "ffbd6eb795adfd6e905405b08edb0b6033e5eea5f5aada85861a6217d99823fe",
+  "source_files_excluding_freeze": 27,
+  "matrix_or_solver_calls": 0
+}

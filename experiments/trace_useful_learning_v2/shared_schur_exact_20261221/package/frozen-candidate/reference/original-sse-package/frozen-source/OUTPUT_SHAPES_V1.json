@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.p15.gain-floor-sse.output-shapes.v1",
+  "status": "unexecuted",
+  "input": {
+    "cells": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "rows_per_cell": 2560,
+    "old_columns": 8,
+    "saved_added_columns": 15,
+    "total_columns": 23,
+    "gain_columns": [
+      6,
+      7
+    ]
+  },
+  "full_success": {
+    "faces": 16,
+    "dimensions_by_mask": [
+      23,
+      22,
+      22,
+      21
+    ],
+    "integer_gram_entries": 2116,
+    "integer_rhs_entries": 92,
+    "integer_target_squares": 4,
+    "dyadic_exponents": 96,
+    "factor_strict_lower_fraction_entries": 3700,
+    "factor_diagonal_fraction_entries": 352,
+    "reduced_rhs_fraction_entries": 352,
+    "each_full_coefficient_set": 368,
+    "rational_and_rounded_rho_fraction_entries": 736,
+    "prediction_display_shape": [
+      4,
+      4,
+      2560
+    ],
+    "residual_display_shape": [
+      4,
+      4,
+      2560
+    ],
+    "combined_display_bytes": 655360,
+    "actual_f64_coefficients_shape": [
+      4,
+      4,
+      23
+    ],
+    "actual_f64_coefficients_bytes": 2944,
+    "regular_output_files_expected": 133,
+    "per_face_files": [
+      "FACTORIZATION.json",
+      "RATIONAL_SOLUTION.json",
+      "COEFFICIENTS.f64le",
+      "PREDICTION_DISPLAY.f64le",
+      "RESIDUAL_DISPLAY.f64le",
+      "FLOAT_CANDIDATE.json",
+      "FACE.json"
+    ],
+    "per_cell_files": [
+      "INTEGER_MOMENTS.json",
+      "CELL_REPORT.json"
+    ]
+  },
+  "failure": "retain all written partial files and actual failed status; no zero-filled replacements",
+  "total_output_limit_bytes": 16777216,
+  "control_reserve_bytes": 65536,
+  "source_functions_executed": 0
+}

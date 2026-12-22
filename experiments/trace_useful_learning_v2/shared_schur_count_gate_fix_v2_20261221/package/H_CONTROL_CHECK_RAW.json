@@ -1,0 +1,60 @@
+{
+  "checks_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/private/tmp/hepta-p15-shared-schur-count-gate-fix-d01ae8c518bc-v2/control_flow_checks_v2.py\"\n    ],\n    \"created_unix_ms\": 1797951078288,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29e3c3f90-d253-b12d\",\n    \"idempotency_key\": \"p15-shared-schur-metadata-control-only-checks-v2-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29e3c3f90-d253-b12d\",\n    \"request_digest\": \"eff087cc242691effc9e02fa884970f1b9e51bf2c5c79ac81c3e6474ea5e3819\",\n    \"request_fingerprint\": 17289468280324919791,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e3c3f90-d253-b12d\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 67591,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29e3c3f90-d253-b12d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "checks_terminal": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"at_unix_ms\": 1797951078702,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e3c3f90-d253-b12d\",\n  \"launch_nonce\": \"4fd3f742134123bc6b8307bfe7f41491\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 895,\n      \"stored\": 895\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e3c3f90-d253-b12d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261667465725f736861323536223a202231653032323933376437303435346338386436633034343162373735313332366431323635393031653731363866343362396430656638313231636333333333222c20226265666f72655f736861323536223a202232303562373333363065373734323365643733303663313562313635343933656234313866316464363336376161353535363234633065663436343037343666222c20226361736573223a20362c2022636f6e74726f6c73223a207b226279746573223a20343133382c202270617468223a2022434f4e54524f4c5f464c4f575f434845434b532e6a736f6e222c2022736861323536223a202232343039633436366437396431303233373666616536373265663538366262323439376232363862303836313431306431616462616435373439626336316639227d2c20226370755f7365636f6e64735f6265666f72655f72656365697074223a20302e3036383036342c2022667265657a655f736861323536223a202236643436386433623831376234663962663361363764636431616662323332666561643831376330343639326338376331623333653363633639343539623863222c20226d616368696e65223a202261726d3634222c20226e61746976655f63616c6c73223a20302c2022706173736564223a20362c202270726f6f66223a207b226279746573223a203934312c202270617468223a20224153545f5354415449435f50524f4f462e6a736f6e222c2022736861323536223a202263616536623830333831663038373064643032386530663833633766393733353832323738333762316166636539666633303566623865333263623839316335227d2c2022707974686f6e223a2022332e392e36202864656661756c742c204e6f7620313020323032362c2032303a31353a343829205c6e5b436c616e672032312e302e302028636c616e672d323130302e352e332e33295d222c2022736369656e74696669635f76315f72656578656375746564223a2066616c73652c2022736369656e74696669635f76325f6578656375746564223a2066616c73652c2022736f6c7665725f63616c6c73223a20302c2022737461747573223a2022706173736564222c202273797374656d223a202244617277696e222c202277616c6c5f7365636f6e64735f6265666f72655f72656365697074223a20302e303735303935357d0a\",\n    \"eof\": true,\n    \"next_offset\": 895,\n    \"offset\": 0,\n    \"size\": 895,\n    \"text\": \"{\\\"after_sha256\\\": \\\"1e022937d70454c88d6c0441b7751326d1265901e7168f43b9d0ef8121cc3333\\\", \\\"before_sha256\\\": \\\"205b73360e77423ed7306c15b165493eb418f1dd6367aa555624c0ef4640746f\\\", \\\"cases\\\": 6, \\\"controls\\\": {\\\"bytes\\\": 4138, \\\"path\\\": \\\"CONTROL_FLOW_CHECKS.json\\\", \\\"sha256\\\": \\\"2409c466d79d102376fae672ef586bb2497b268b0861410d1adbad5749bc61f9\\\"}, \\\"cpu_seconds_before_receipt\\\": 0.068064, \\\"freeze_sha256\\\": \\\"6d468d3b817b4f9bf3a67dcd1afb232fead817c04692c87c1b33e3cc69459b8c\\\", \\\"machine\\\": \\\"arm64\\\", \\\"native_calls\\\": 0, \\\"passed\\\": 6, \\\"proof\\\": {\\\"bytes\\\": 941, \\\"path\\\": \\\"AST_STATIC_PROOF.json\\\", \\\"sha256\\\": \\\"cae6b80381f0870dd028e0f83c7f97358227837b1afce9ff305fb8e32cb891c5\\\"}, \\\"python\\\": \\\"3.9.6 (default, Nov 10 2026, 20:15:48) \\\\n[Clang 21.0.0 (clang-2100.5.3.3)]\\\", \\\"scientific_v1_reexecuted\\\": false, \\\"scientific_v2_executed\\\": false, \\\"solver_calls\\\": 0, \\\"status\\\": \\\"passed\\\", \\\"system\\\": \\\"Darwin\\\", \\\"wall_seconds_before_receipt\\\": 0.0750955}\\n\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "prepare_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import ast,difflib,hashlib,json,pathlib,sys\\np=json.load(sys.stdin);root=pathlib.Path(\\\"/private/tmp/hepta-p15-shared-schur-count-gate-fix-d01ae8c518bc-v2\\\");root.mkdir(exist_ok=False)\\nbefore=pathlib.Path(\\\"/private/tmp/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1/source-v1/shared_schur_v1.py\\\").read_bytes()\\nassert hashlib.sha256(before).hexdigest()==\\\"205b73360e77423ed7306c15b165493eb418f1dd6367aa555624c0ef4640746f\\\"\\nafter=p[\\\"after\\\"].encode();checks=p[\\\"checks\\\"].encode()\\nfor b in (before,after,checks):ast.parse(b)\\nfiles={\\\"before/shared_schur_v1.py\\\":before,\\\"after/shared_schur_v2.py\\\":after,\\n \\\"CONTROL_FLOW_PROTOCOL_V2.md\\\":p[\\\"protocol\\\"].encode(),\\\"control_flow_checks_v2.py\\\":checks,\\n \\\"PATCH.diff\\\":\\\"\\\".join(difflib.unified_diff(before.decode().splitlines(True),after.decode().splitlines(True),fromfile=\\\"a/source-v1/shared_schur_v1.py\\\",tofile=\\\"b/source-v1/shared_schur_v1.py\\\")).encode()}\\nrows=[]\\nfor rel,data in files.items():\\n path=root/rel;path.parent.mkdir(parents=True,exist_ok=True)\\n with path.open(\\\"xb\\\") as f:f.write(data)\\n rows.append({\\\"path\\\":rel,\\\"bytes\\\":len(data),\\\"sha256\\\":hashlib.sha256(data).hexdigest()})\\nfreeze={\\\"schema\\\":\\\"hepta.shared-schur.count-gate-metadata-fix.v2\\\",\\\"source_scientific_v1_unchanged\\\":True,\\\"scientific_v2_executed\\\":False,\\\"numerical_functions_changed\\\":False,\\\"self_excluded\\\":True,\\\"files\\\":sorted(rows,key=lambda x:x[\\\"path\\\"])}\\nraw=(json.dumps(freeze,sort_keys=True,indent=2)+\\\"\\\\n\\\").encode()\\nwith (root/\\\"FIX_FREEZE.json\\\").open(\\\"xb\\\") as f:f.write(raw)\\nprint(json.dumps({\\\"root\\\":str(root),\\\"files\\\":rows,\\\"freeze_sha256\\\":hashlib.sha256(raw).hexdigest(),\\\"control_checks_started\\\":False,\\\"solver_calls\\\":0},sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1797951046449,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29e3bc331-d253-b126\",\n    \"idempotency_key\": \"p15-shared-schur-count-gate-v2-isolated-freeze-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29e3bc331-d253-b126\",\n    \"request_digest\": \"b4d438ecde50027c3716b5abfa5e5351b9492558e9a76306e8d04c4a196ea184\",\n    \"request_fingerprint\": 13030102211882910332,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e3bc331-d253-b126\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 67038,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29e3bc331-d253-b126\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "prepare_status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1797951046767,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e3bc331-d253-b126\",\n  \"launch_nonce\": \"6f1004b6816c323bbafa7f17c62c11c6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 875,\n      \"stored\": 875\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

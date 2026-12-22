@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.p15.gain-floor-sse.plan.v1",
+  "status": "theory_and_protocol_only_no_scientific_execution",
+  "cells": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "rows_per_cell": 2560,
+  "columns": 23,
+  "free_columns": 21,
+  "gain_columns": [
+    6,
+    7
+  ],
+  "masks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "face_dimensions": [
+    23,
+    22,
+    22,
+    21
+  ],
+  "objective": "sum squared residual only; distinct from original fixed-anchor lambda=1",
+  "feature_generation_calls": 0,
+  "native_calls": 0,
+  "solver_calls_completed": 0,
+  "planned": {
+    "integer_input_products": 3072000,
+    "ldlt_factorizations": 16,
+    "ldlt_diagonal_sum_terms": 3700,
+    "ldlt_offdiagonal_triple_terms": 24724,
+    "ldlt_fraction_multiplications": 56848,
+    "ldlt_fraction_subtractions": 28424,
+    "ldlt_offdiagonal_divisions": 3700,
+    "positive_pivot_checks": 352,
+    "forward_backward_solve_products": 7400,
+    "diagonal_solve_divisions": 352,
+    "active_rhs_products": 344,
+    "full_coefficient_fraction_records": 368,
+    "f64_conversion_max": 368,
+    "rational_and_f64_moment_matvec_products": 16928,
+    "rational_and_f64_moment_dot_products": 1472,
+    "direct_f64_candidate_exact_residual_products": 942080,
+    "direct_exact_residual_squares": 40960,
+    "prediction_and_residual_display_f64": 81920,
+    "display_array_bytes": 655360
+  },
+  "limits_proposed": {
+    "cpu_seconds": 180,
+    "core_wall_seconds": 240,
+    "outer_wall_seconds": 265,
+    "address_space_bytes": 536870912,
+    "scientific_output_bytes": 16777216,
+    "free_disk_minimum_bytes": 134217728
+  },
+  "execution_source_and_runtime_frozen": false,
+  "new_results_computed": false
+}

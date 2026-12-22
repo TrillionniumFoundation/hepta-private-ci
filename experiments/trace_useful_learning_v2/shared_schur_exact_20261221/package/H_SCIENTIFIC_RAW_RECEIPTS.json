@@ -1,0 +1,154 @@
+{
+  "metadata_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1/source-v1/qualify_runtime_v1.py\",\n      \"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1\"\n    ],\n    \"created_unix_ms\": 1797949360251,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e22087b-d253-af04\",\n    \"idempotency_key\": \"p15-shared-schur-real-cli-runtime-metadata-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e22087b-d253-af04\",\n    \"request_digest\": \"4ec285402d996e53901bcdcc81b0abef9b135afa5f01470d0c86d6b48738b57c\",\n    \"request_fingerprint\": 5675244991129677395,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e22087b-d253-af04\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e22087b-d253-af04\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "metadata_terminal": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"at_unix_ms\": 1797949361093,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e22087b-d253-af04\",\n  \"launch_nonce\": \"d2866d4b03348f1b9ea649296339d853\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 377,\n      \"stored\": 377\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e22087b-d253-af04\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226469736b5f66726565223a203239363537353530383438302c20226d656d6f72795f617661696c61626c65223a2035323030313135373132302c20226e61746976655f63616c6c73223a20302c20227175616c696669636174696f6e5f736861323536223a202237653664373233613734303334666262646336643162326334353934333933376261343861636465343664383939303030363134373165353862373861373039222c202272756e74696d655f736861323536223a202237626264323561666634393730313465356335643436333834306564633239313139343534653839383465656239366562353366313831633532663464356233222c2022736369656e74696669635f657865637574696f6e5f73746172746564223a2066616c73652c2022736369656e74696669635f66756e6374696f6e5f63616c6c73223a20302c202273656c65637465645f637075223a20302c2022756e697175655f65787465726e616c5f66696c6573223a2038347d0a\",\n    \"eof\": true,\n    \"next_offset\": 377,\n    \"offset\": 0,\n    \"size\": 377,\n    \"text\": \"{\\\"disk_free\\\": 296575508480, \\\"memory_available\\\": 52001157120, \\\"native_calls\\\": 0, \\\"qualification_sha256\\\": \\\"7e6d723a74034fbbdc6d1b2c45943937ba48acde46d89900061471e58b78a709\\\", \\\"runtime_sha256\\\": \\\"7bbd25aff497014e5c5d463840edc29119454e8984eeb96eb53f181c52f4d5b3\\\", \\\"scientific_execution_started\\\": false, \\\"scientific_function_calls\\\": 0, \\\"selected_cpu\\\": 0, \\\"unique_external_files\\\": 84}\\n\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "preflight_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"-c\",\n      \"import hashlib,json,pathlib,sys\\np=json.load(sys.stdin);root=pathlib.Path(\\\"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1\\\")\\nassert not (root/\\\"execution-v1\\\").exists()\\nfor rel,text in p[\\\"files\\\"].items():\\n path=root/rel\\n with path.open(\\\"xb\\\") as f:f.write(text.encode())\\nfreeze_sha=hashlib.sha256((root/\\\"EXECUTION_FREEZE.json\\\").read_bytes()).hexdigest()\\nassert freeze_sha==\\\"07971b2f42d11441295924a54aaab42c561ac5bde13724b52091e8781d0e22c1\\\"\\nns={\\\"__name__\\\":\\\"frozen_preflight_only\\\",\\\"__file__\\\":str(root/\\\"source-v1/run_once_v1.py\\\")}\\nexec(compile((root/\\\"source-v1/run_once_v1.py\\\").read_bytes(),str(root/\\\"source-v1/run_once_v1.py\\\"),\\\"exec\\\"),ns)\\nargs=ns[\\\"parse_cli\\\"]([\\\"--execute-frozen-once\\\",\\\"--expected-freeze-sha256\\\",freeze_sha])\\nverified=ns[\\\"verify_bundle\\\"](freeze_sha,lambda:None)\\nindex=ns[\\\"original_reference_index\\\"]()\\ncore,helpers,counts=ns[\\\"load_core\\\"](lambda rel:ns[\\\"read_reference\\\"](rel,index))\\nruntime=json.loads((root/\\\"runtime/RUNTIME_PINNED_V1.json\\\").read_bytes())\\nactual=ns[\\\"verify_runtime\\\"](runtime)\\nassert not (root/\\\"execution-v1\\\").exists()\\nreceipt={\\\"freeze_sha256\\\":freeze_sha,\\\"verified\\\":verified,\\\"runtime_external_files\\\":actual[\\\"unique_external_files_checked\\\"],\\\"all191_files_present\\\":len(list(x for x in root.rglob(\\\"*\\\") if x.is_file()))==191,\\\"scientific_execution_started\\\":False,\\\"scientific_core_calls\\\":0,\\\"core_defined_not_called\\\":True,\\\"native_calls\\\":0,\\\"exact_actual_cli_helper\\\":vars(args),\\\"requires_root_review_before_execution\\\":True}\\nout=root.parent/\\\"FINAL_ROG_RECEIVER_AND_PREFLIGHT.json\\\"\\nwith out.open(\\\"x\\\") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write(\\\"\\\\n\\\")\\nprint(json.dumps({**receipt,\\\"receipt_sha256\\\":hashlib.sha256(out.read_bytes()).hexdigest()},sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1797949498680,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e242538-d253-af44\",\n    \"idempotency_key\": \"p15-shared-schur-final-freeze-rog-preflight-only-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e242538-d253-af44\",\n    \"request_digest\": \"efd81da96efc4b2a5a3f8e98d35167513ec8c2325320b748e7abef74a2dd2a4b\",\n    \"request_fingerprint\": 17282596183582985002,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e242538-d253-af44\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e242538-d253-af44\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "preflight_terminal": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"at_unix_ms\": 1797949499429,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e242538-d253-af44\",\n  \"launch_nonce\": \"b0d5723d53e8190e840f032a466e06c1\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 701,\n      \"stored\": 701\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e242538-d253-af44\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c6c3139315f66696c65735f70726573656e74223a20747275652c2022636f72655f646566696e65645f6e6f745f63616c6c6564223a20747275652c202265786163745f61637475616c5f636c695f68656c706572223a207b22657865637574655f66726f7a656e5f6f6e6365223a20747275652c202265787065637465645f667265657a655f736861323536223a202230373937316232663432643131343431323935393234613534616161623432633536316163356264653133373234623532303931653837383164306532326331227d2c2022667265657a655f736861323536223a202230373937316232663432643131343431323935393234613534616161623432633536316163356264653133373234623532303931653837383164306532326331222c20226e61746976655f63616c6c73223a20302c2022726563656970745f736861323536223a202266666532313732333530316235393336613363343230643736353138626464643361303730636462326363383939616331646133393663346666613833616535222c202272657175697265735f726f6f745f7265766965775f6265666f72655f657865637574696f6e223a20747275652c202272756e74696d655f65787465726e616c5f66696c6573223a2038342c2022736369656e74696669635f636f72655f63616c6c73223a20302c2022736369656e74696669635f657865637574696f6e5f73746172746564223a2066616c73652c20227665726966696564223a207b22616c6c5f657175616c223a20747275652c20226279746573223a2031333332373234322c202266696c6573223a203139302c2022667265657a655f736861323536223a202230373937316232663432643131343431323935393234613534616161623432633536316163356264653133373234623532303931653837383164306532326331227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 701,\n    \"offset\": 0,\n    \"size\": 701,\n    \"text\": \"{\\\"all191_files_present\\\": true, \\\"core_defined_not_called\\\": true, \\\"exact_actual_cli_helper\\\": {\\\"execute_frozen_once\\\": true, \\\"expected_freeze_sha256\\\": \\\"07971b2f42d11441295924a54aaab42c561ac5bde13724b52091e8781d0e22c1\\\"}, \\\"freeze_sha256\\\": \\\"07971b2f42d11441295924a54aaab42c561ac5bde13724b52091e8781d0e22c1\\\", \\\"native_calls\\\": 0, \\\"receipt_sha256\\\": \\\"ffe21723501b5936a3c420d76518bddd3a070cdb2cc899ac1da396c4ffa83ae5\\\", \\\"requires_root_review_before_execution\\\": true, \\\"runtime_external_files\\\": 84, \\\"scientific_core_calls\\\": 0, \\\"scientific_execution_started\\\": false, \\\"verified\\\": {\\\"all_equal\\\": true, \\\"bytes\\\": 13327242, \\\"files\\\": 190, \\\"freeze_sha256\\\": \\\"07971b2f42d11441295924a54aaab42c561ac5bde13724b52091e8781d0e22c1\\\"}}\\n\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "readback_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"-c\",\n      \"import json,pathlib,sys\\np=json.load(sys.stdin);out=pathlib.Path(\\\"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/postrun-readback-v1\\\");out.mkdir(exist_ok=False)\\nsource=p[\\\"code\\\"].encode()\\nwith (out/\\\"readback_saved_artifacts_v1.py\\\").open(\\\"xb\\\") as f:f.write(source)\\nexec(compile(source,str(out/\\\"readback_saved_artifacts_v1.py\\\"),\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\"})\\n\"\n    ],\n    \"created_unix_ms\": 1797950057377,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e2caba1-d253-b00a\",\n    \"idempotency_key\": \"p15-shared-schur-complete-artifact-readback-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e2caba1-d253-b00a\",\n    \"request_digest\": \"b0e8f4c68217c73fb2bb69c19e825e3b24a1aa123a1521a7be359966238fcfd9\",\n    \"request_fingerprint\": 12747707878695487295,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e2caba1-d253-b00a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e2caba1-d253-b00a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "readback_terminal": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"at_unix_ms\": 1797950058063,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e2caba1-d253-b00a\",\n  \"launch_nonce\": \"3a22b71fd8cb54f839b335caa034ca45\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 317,\n      \"stored\": 317\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e2caba1-d253-b00a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226370755f7365636f6e6473223a20302e30343138303437303339393939393939392c20226661696c6564223a20302c20226c6f676963616c5f636865636b73223a203432392c20226f726967696e616c5f6f75747075745f6279746573223a20363439353436332c20226f726967696e616c5f6f75747075745f66696c6573223a203132322c20226f726967696e616c5f736369656e74696669635f636865636b73223a2032313238372c2022726561646261636b5f736861323536223a202237356537353430393632326139646133313764643738623533663562396561353063633135663961303532653363653365663836333934356236373863383964222c2022737461747573223a2022706173736564222c202277616c6c5f7365636f6e6473223a20302e303837333839353637313638343239357d0a\",\n    \"eof\": true,\n    \"next_offset\": 317,\n    \"offset\": 0,\n    \"size\": 317,\n    \"text\": \"{\\\"cpu_seconds\\\": 0.04180470399999999, \\\"failed\\\": 0, \\\"logical_checks\\\": 429, \\\"original_output_bytes\\\": 6495463, \\\"original_output_files\\\": 122, \\\"original_scientific_checks\\\": 21287, \\\"readback_sha256\\\": \\\"75e75409622a9da317dd78b53f5b9ea50cc15f9a052e3ce3ef863945b678c89d\\\", \\\"status\\\": \\\"passed\\\", \\\"wall_seconds\\\": 0.0873895671684295}\\n\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "scientific_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/dev/null\",\n      \"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1/source-v1/run_once_v1.py\",\n      \"--execute-frozen-once\",\n      \"--expected-freeze-sha256\",\n      \"07971b2f42d11441295924a54aaab42c561ac5bde13724b52091e8781d0e22c1\"\n    ],\n    \"created_unix_ms\": 1797949839984,\n    \"cwd\": \"/home/qian-qi/hepta-p15-shared-schur-d01ae8c518bc-v1/candidate-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29e295a70-d253-afb9\",\n    \"idempotency_key\": \"p15-shared-schur-exact-scientific-once-v1-d01ae8c518bc\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29e295a70-d253-afb9\",\n    \"request_digest\": \"bf1a24125a684a275f368bb241f8f928028c249cef78c3b33e0adf5027af1753\",\n    \"request_fingerprint\": 13770358471883508263,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e295a70-d253-afb9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29e295a70-d253-afb9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "scientific_terminal": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"at_unix_ms\": 1797949842509,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e295a70-d253-afb9\",\n  \"launch_nonce\": \"ac3b583dcfc86efd0d0154afb8ed26ef\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 329,\n      \"stored\": 329\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29e295a70-d253-afb9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226370755f7365636f6e6473223a20312e3638343239323133322c20226661696c757265223a206e756c6c2c20226d616e69666573745f736861323536223a202264333536616362396635373631373234373762346565363734623465396463623564373038346530383937306263626136663236393437383065393233643130222c20226e61746976655f63616c6c73223a20302c2022726573756c745f736861323536223a202233376339323535363930646366353232323830383331616137636637333138396363363230366534626339653865626533343565623736346330343439656532222c2022736369656e74696669635f636f72655f73746172746564223a20747275652c2022737461747573223a2022737563636565646564222c202277616c6c5f7365636f6e6473223a20312e383235363230353634383634393438347d0a\",\n    \"eof\": true,\n    \"next_offset\": 329,\n    \"offset\": 0,\n    \"size\": 329,\n    \"text\": \"{\\\"cpu_seconds\\\": 1.684292132, \\\"failure\\\": null, \\\"manifest_sha256\\\": \\\"d356acb9f576172477b4ee674b4e9dcb5d7084e08970bcba6f2694780e923d10\\\", \\\"native_calls\\\": 0, \\\"result_sha256\\\": \\\"37c9255690dcf522280831aa7cf73189cc6206e4bc9e8ebe345eb764c0449ee2\\\", \\\"scientific_core_started\\\": true, \\\"status\\\": \\\"succeeded\\\", \\\"wall_seconds\\\": 1.8256205648649484}\\n\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ]
+}

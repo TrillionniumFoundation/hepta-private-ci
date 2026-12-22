@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 52, in <module>
+    x=json.loads(b); walk(x); jsons[f["path"]]=x
+                     ~~~~^^^
+  File "<string>", line 45, in walk
+    for z in x.values(): walk(z)
+                         ~~~~^^^
+  File "<string>", line 45, in walk
+    for z in x.values(): walk(z)
+                         ~~~~^^^
+  File "<string>", line 43, in walk
+    if b<=0 or math.gcd(a,b)!=1: raise AssertionError("noncanonical fraction")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: noncanonical fraction

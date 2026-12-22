@@ -6,23 +6,24 @@
 
 [完整中文综合审计](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)汇总两仓架构、实际完成度、关键推导、正负实验、最新权重编辑、HIA、成本与剩余验收。本页作为当前入口；原始报告、日志、失败和数据继续保留。
 
+**新增实证见[合法编辑、共享 Schur 与在线合并进展](EXACT_EDIT_AND_ONLINE_LEARNING_UPDATE_20261221_ZH.md)：四个 Cell 的合法 P15 SSE 均突破旧设计下界；226 维实际前向平均 CE 下降，分类保持 21/32；共享 Schur 完整复现原解，并将大分解从 16 次减为 4 次。在线和跨 worker 合并推导已经独审，同维度 BP 及完整在线实现资格另计。**
+
 ## 1. 当前状态
 
-| 对象 | 已有证据 | 尚未由该证据完成 |
+| 对象 | 已有证据 | 尚待完成的对应目标 |
 | --- | --- | --- |
-| 真实来源到 native readout | Memory Replay、原始认证 Decision、Ledger freeze、数值 producer、native learner、Cell/artifact owner 已接通 | 任意外部 agent 的完整轨迹表示；多代运行父模型 |
-| 联合恢复与 Circuit 代码 | Agentd **29/29**，另有2个实际由父测试调用的 ignored helper；native route **11/11，0 skip** | 全 workspace、真实资源预留、生产采用和完整用户入口 |
-| 新进程恢复 | 原 restore 5场景/10子进程；restore→Circuit 2场景/4子进程；新组合 B 只读回、验证和使用持久模型 | 跨进程恢复悬挂 Circuit private frame；B 恢复后实际启动新 run |
-| 数值与有限闭环 | 100次拟合、202次 Rust 调用；固定697任务上的学生状态纠错成功率25%→100% | 真实多用户、LLM环境、跨任务基础模型 |
-| 多代训练 | 已完成源码/来源不变量审计；区分 moving-prior 与 fixed-anchor | §9A仍是实现规格；真实 runtime current head/安装 adapter 未落地 |
-| 完整策略质量 | head196局部二次问题已有精确核验；305世界7臂质量全部拒绝 | 延长同目标优化不能当成质量修复 |
-| HIA | Q24功能互操作、Q48受界双字核、三条满容量原生流及固定研究程序 | 完整学习 owner 集成、全输入 native refinement、总路径速度优势 |
-| Chain | 曝光历史修复已发布；真实 checkpoint daemon 42/42 | 原 V1 历史迁移、无许可参与者独立性、完整 PoUW 效用与奖励 |
-| 用户/Cell增长与新foundation | 有有限容量、结构与模仿实验，以及条件化权重编程正例 | 真实规模收益、共同表示、teacher-free迁移和长期自动组织 |
+| 真实来源与多代 readout | Memory Replay、原始 Decision、Ledger、native learner；固定 g1、实际 g2/g3、fitted g4 candidate；C7.3 单次正常门 102 PASS | 任意外部 agent 的完整轨迹接入、g4 全链发布/采用的完整新门槛 |
+| 联合恢复与 Circuit | 原恢复/路由资格及 Mac 组合 213 个不同 Rust 用例、4 个真实 population CLI 用例；当前实现见下方版本索引 | 全 workspace、完整用户入口、真实多设备长期组织 |
+| C75 与 Chain bridge 组合 | 独立源码已组装；正常 124 项门槛有 65 PASS、1 项启动后 TERM、58 未运行，原取消与部分输出保留 | 完整门槛通过；原 retired target 不复用；当前 main 另需依赖整合 |
+| 合法 P15 与 226 维模型 | 4 Cell 的 U<L；96 个完整原生前向，平均 CE 0.948432→0.938203 | 分类提升、新未曝光泛化、同一 226/92 模型的 BP 优势 |
+| 共享与在线 Schur | 16 面精确/浮点字节一致；大分解 16→4；在线与分布式合并推导独审 | 在线实现全状态资格、生产采用与稳定完整成本优势 |
+| HIA | Q24、Q48 有限原生互操作和研究程序；具体 ABI/验证范围有原件 | 完整浮点学习链、特定新算子的原生资格、总路径速度优势 |
+| Chain | 曝光历史 V2；新 completion admission 修复单次 69/69，已发布 961a67c | 历史无限增长、独立效用与贡献评价、完整 PoUW 奖励 |
+| 用户/Cell 增长与 foundation model | 有容量、结构、闭环模仿、权重编程和合并条件的正负证据 | 多用户规模收益、共同表示、教师关闭后迁移与长期自动组织 |
 
 已发布代码包含真正的 learned-abstain：模型停止动作直接进入 ExitAbstain，不要求 dummy child；旧路由构造器语义保留。native首轮测试宏导入冲突已按实际原因修复，原失败日志保留。新组合恢复验证 A 持久化的原签名 bootstrap，B 不 fit/publish/re-sign；bootstrap 与 Fleet lease 是可信测试 fixture。
 
-26个Rust文件已发布到[23634f7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/23634f7208ff82998f251745453003a65c684d3d)；[最终26-path资格包](restore_circuit_evidence_20261221/README.md)与[综合报告第4节](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)给出source身份及发布状态。main/research组合已实际apply69路径、42新文件，26文件身份未变；受影响9-crate门槛正在运行，当前矩阵见该报告第2节，尚不能记为PASS或main已合并。
+26个Rust文件已发布到[23634f7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/23634f7208ff82998f251745453003a65c684d3d)；[最终26-path资格包](restore_circuit_evidence_20261221/README.md)与[综合报告第4节](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)给出source身份及发布状态。历史main/research组合已实际apply69路径、42新文件，26文件身份未变；该组合在Mac完成213个去重Rust用例及4个真实population CLI用例。后续C75+bridge的完整正常门仍为65 PASS、1 TERM和58项未执行；当前main的依赖整合另行推进，详见该报告第2节及本页后续记录。
 
 ## 2. 现在可以作出的研究结论
 
@@ -36,7 +37,7 @@
 
 ## 3. 后续必须以真实实现或新证据关闭的工作
 
-优先接真实运行parent与采用状态，再实现新唯一行、继承来源闭包、祖先撤回和g2→g3→g4。published、ACK、manifest和caller声称的installed不能互相替代；不得只放宽generation/零prior检查。当前64 sources上限也必须在长期谱系方案中显式处理。
+继续完成 g4 发布/采用/恢复的完整正常门槛，以及在线更新和同维度 BP 的实际资格。固定原始 anchor、继承来源闭包、祖先撤回与当前运行 parent 已有分阶段实现，最新范围按上述表格和各冻结版本判断。published、ACK、manifest、caller 声称 installed 不能互相替代；来源容量与长期历史增长也仍须显式处理。
 
 算法侧需要完整策略目标、可观察表示与新的未曝光确认；不能继续把原305世界、Pocket480或已用于调参的任务叫fresh。自动Cell组织须比较强固定调度、真实多设备通信、尾部风险与完整成本；foundation结论还需共同表示、关闭教师后的执行和未见任务迁移。
 
@@ -140,9 +141,9 @@
 [完整实现与证据](runtime_g4_detached_fit_c7_20261221/README.md) 安装经独立核对的 21 个源码文件。最终 codex tree 为 `586a6dcace5e36fe877adb8c8a649fb1c49b9364`。单次正常 Agentd 门槛完成 102 PASS，另有 4 个默认忽略的 helper；全部六项 C7B 和七项 C7.3 新案例在同一运行中完成。测试后的十项标准格式化变更逐文件重现，四条安装补丁均重建到同一最终源码树。235 个原始交付文件保留完整历史。该终点返回 fitted g4 candidate，实际运行模型仍为 g3；发布、采用与冷恢复分别在后续阶段验证。
 
 
-## 共享算子容量、因果信息与新增原始证据
+## 历史冻结批次：共享算子容量与因果信息
 
-这一批保存了原生群体观测、传播界、精确参数容量下界、P15表示扩充及因果信息域诊断。原八维共享设计已有精确非零拟合下界；P15无约束拟合扩大容量，但对应增益非法。合法ridge结果与全部失败面保留。当前输入显著减少保存目标的信息冲突下界，仍需真正的合法模型和自由轨迹评价，不能当作任务成功率或BP加速。
+以下保留 3735c62 批次的历史范围，后续合法 SSE 与真实前向结果见本页顶部的新增进展。这一批保存了原生群体观测、传播界、精确参数容量下界、P15表示扩充及因果信息域诊断。原八维共享设计已有精确非零拟合下界；P15无约束拟合扩大容量，但对应增益非法。合法ridge结果与全部失败面保留。当前输入显著减少保存目标的信息冲突下界，仍需真正的合法模型和自由轨迹评价，不能当作任务成功率或BP加速。
 
 - [原生群体观测](hcsn_upper32_population_observation_20261221/README.md)与[群体加权传播](hcsn_upper32_population_weighted_20261221/README.md)。
 - [sample-0精确误差关系](hcsn_upper32_exact_law_20261221/README.md)与[零质量块传播](hcsn_upper32_zero_mass_block_20261221/README.md)。
@@ -151,3 +152,8 @@
 - [06cb主线增量审读](latest_main_06cb_increment_20261221/README.md)、[完整审计与后续问题](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)及[发布映射和原核验记录](scientific_delivery_s51_s59_20261221/README.md)。
 
 本批只发布研究证据与说明，codex树保持已发布C7.3的586a6dcace5e36fe877adb8c8a649fb1c49b9364；C74/C75另在新Linux组合执行资格，结果不会追溯改写旧取消事件。
+
+
+## 最新跨仓采用修复
+
+Chain 已发布 [961a67c](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/961a67c380841b82f90af3824a0f7a157fae578f)：在新 native checkpoint 获准前预存确定性的 abort→close 后缀，避免允许进入却因对象额度耗尽而无法完成该退出路径。单次正常门 69/69；不保证任意 finish、不回收历史额度，也未消除历史存储二次增长。[完整实现与原始证据](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/961a67c380841b82f90af3824a0f7a157fae578f/qualification/trajectory-useful-learning/g4_completion_20261221)。

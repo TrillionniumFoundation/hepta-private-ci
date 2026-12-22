@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.p15.shared-schur.output-plan.v1",
+  "expected_complete_regular_files": 122,
+  "per_cell": {
+    "count": 4,
+    "files": [
+      "INTEGER_MOMENTS.json",
+      "SHARED_FACTOR.json",
+      "CELL_REPORT.json"
+    ],
+    "moments": {
+      "K": [
+        23,
+        23
+      ],
+      "q": [
+        23
+      ],
+      "c": 1,
+      "column_exponents": 23,
+      "target_exponent": 1
+    },
+    "shared": {
+      "L_strict_entries": 210,
+      "D": 21,
+      "rhs_columns": [
+        3,
+        21
+      ],
+      "v": 21,
+      "R": [
+        21,
+        2
+      ],
+      "S": [
+        2,
+        2
+      ],
+      "t": 2,
+      "scaled_floors": 2
+    }
+  },
+  "per_face": {
+    "count": 16,
+    "files": [
+      "RATIONAL_SOLUTION.json",
+      "COEFFICIENTS.f64le",
+      "FLOAT_CANDIDATE.json",
+      "DIRECT_SSE_REUSE_PROVENANCE.json",
+      "FACE.json",
+      "TIMING.json"
+    ],
+    "coefficients_bytes": 184,
+    "rational_vectors": {
+      "coefficients": 23,
+      "scaled_weights": 23,
+      "rho": 23
+    },
+    "rounded_rho": 23
+  },
+  "core_root_files": [
+    "COUNTS.json",
+    "CHECKS.json",
+    "PHASE_TIMES.json",
+    "ERRORS.json",
+    "REPORT.json",
+    "PROGRESS.jsonl"
+  ],
+  "launcher_files": [
+    "ADMISSION.json",
+    "SOURCE_BEFORE.json",
+    "RUNTIME_BEFORE.json",
+    "START.json",
+    "SOURCE_AFTER.json",
+    "RUNTIME_AFTER.json",
+    "LAUNCH_RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "failure_files": "partial originals retained; SHARED_FAILURE/FACE or LAUNCH_EXCEPTION and SOURCE_AFTER_FAILURE replace incomplete success records without invented vectors",
+  "budgets": {
+    "cpu_seconds": 180,
+    "wall_seconds": 240,
+    "outer_h_seconds": 265,
+    "address_space_bytes": 536870912,
+    "total_output_bytes": 16777216,
+    "single_file_bytes": 4194304,
+    "control_reserve_bytes": 131072,
+    "min_free_disk_bytes": 134217728,
+    "min_memory_available_bytes": 1073741824
+  },
+  "arithmetic_expected_complete": {
+    "integer_products": 3072000,
+    "large_factors": 4,
+    "large_factor_dimension": 21,
+    "long_rhs": 12,
+    "rhs_dimension": 21,
+    "coefficient_conversions": 368,
+    "coefficient_bytes_compared": 2944,
+    "rational_full_K_products": 8464,
+    "rounded_full_K_products": 8464,
+    "direct_row_residual_products": 0,
+    "native_calls": 0
+  },
+  "counts_not_performance_claim": "Fraction reductions and internal instruction counts are not inferred; actual timings split by stage, no stable speedup ratio claimed",
+  "output_estimate_scope": "Actual single-file/aggregate caps enforced, no synthetic array or solver run used to estimate size"
+}

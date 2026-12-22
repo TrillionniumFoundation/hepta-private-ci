@@ -1,0 +1,66 @@
+{
+  "admission": {
+    "available_memory_min": 1073741824,
+    "exact_complete_bundle_pins": true,
+    "exact_runtime_pins": true,
+    "free_disk_min": 268435456,
+    "output_absent": true
+  },
+  "attempt_id": "p15-native226-runtime-qualified-attempt2-d01ae8c518bc-v2",
+  "automatic_retry": false,
+  "complete_science": {
+    "additional_original_initial_states": 32,
+    "completed_cell_law_updates": 61440,
+    "initial_state_constructions": 128,
+    "jvp_calls": 0,
+    "network_constructors": 3,
+    "network_steps": 7680,
+    "original_forwards": 32,
+    "p15_feature_products": 460800,
+    "selected_edit_forwards": 32,
+    "solver_calls": 0,
+    "target_generations": 0,
+    "total_forwards": 96,
+    "training_updates": 0,
+    "vjp_calls": 0,
+    "zero_extension_forwards": 32
+  },
+  "experiment_id": "p15-native226-fixed-sse-round0-d01ae8c518bc-v1",
+  "h_request": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 5,
+    "timeout_seconds": 115
+  },
+  "input_selector": "fixed 32 samples (37*j+17)%1000; four previously selected f64 SSE masks 3/3/2/3",
+  "internal": {
+    "address_space_per_process_bytes": 536870912,
+    "combined_cpu_guard_seconds": 59.5,
+    "control_reserve_bytes": 1048576,
+    "cpu_budget_seconds": 60,
+    "selected_cpu": 0,
+    "single_file_max": 4194304,
+    "total_output_max": 33554432,
+    "wall_budget_seconds": 90
+  },
+  "no_native_model_calls_during_preparation": true,
+  "prior_attempt": {
+    "cpu_seconds": 0.031178999999999995,
+    "exit_code": 1,
+    "job_id": "1a29df5416b-d253-aa5f",
+    "native_calls": 0,
+    "native_started": false,
+    "wall_seconds": 0.03190925996750593
+  },
+  "requires_root_final_review_and_authorization": true,
+  "resource": {
+    "configured_host_used": true,
+    "host": "rog",
+    "new_cloud_provision": false,
+    "retired_target_used": false,
+    "root": "/home/qian-qi/hepta-p15-native226-d01ae8c518bc-v1/execution-bundle-v2"
+  },
+  "runtime": "Python 3.14.4 stdlib only; Rust 1.95.0 compiled ELF; frozen system math libs",
+  "runtime_qualification": "shared actual parse_cli helper, exact newly loaded module/native pins; no allowlist relaxation",
+  "schema": "hepta.p15.native226.actual-execution-contract.v2"
+}
