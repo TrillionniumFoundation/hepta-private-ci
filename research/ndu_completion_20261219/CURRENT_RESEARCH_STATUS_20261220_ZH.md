@@ -1,6 +1,6 @@
-# Encoder、联合生成过程与全局 NDU：当前研究状态 V5
+# Encoder、联合生成过程与全局 NDU：当前研究状态 V5.1
 
-本轮起始标识 2026-12-20；原件保留工具提供的 UTC 日期。总报告的第十节是最新整合，一至九节作为各阶段固定记录保留。
+本轮起始标识 2026-12-20；原件保留工具提供的 UTC 日期。总报告的第十节是最新整合，其中第十二部分新增风险增广推导与一次实际资格；一至九节保留各阶段固定记录。
 
 [完整审阅报告](OUTPUT_PORTFOLIO_AUDIT_ZH.md)；[端到端正式规格与独审](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d3faacecf321be5fefc231cae501bbb2e9c24a98/research/ndu_completion_20261219/end_to_end_portfolio_contract_20261221)。
 
@@ -49,18 +49,28 @@ OrderedF64的60保存点均严格通过margin；54点logits字不同而动作相
 
 [Hepta_NDU_Global_CVaR_Risk_Budget_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-747ae5b2db5c819196b2cf2ae6376148_8da960a3c0b48191a74898256d846263&account_id=personal)：v0、167,680 B，SHA256 8528ad334cc8417f09e7f6cc72e400fa9da18fe749b708b425af0c6eea00be7a；252成员全部回读。全部失败、五独审、learned-risk和云未知观察均保留。
 
+## 4.1 风险增广物理时钟：新推导与实际资格
+
+固定根η和有界hinge，在适用观测滤过与表示性质下，条件风险约束等价于有界鞅承诺。完整连续生成元包含费用c(V_C−V_B)、混合项(Σν)·V_xr和效用噪声ΣᵀV_x+νV_r；光滑验证与熵型A<0局部消元已完成条件推导。
+
+唯一实际ROG作业1a29b0e5002-d253-69b4退出0：22案例/152项Fraction检查、12反例或预期拒绝、51时钟网格点全部通过。遗漏混合项及效用νV_r分别损失5/4和5/9。stdout15,265 B、stderr0、双EOF和持久终态已核对；673 ms为监督器区间，不是内核性能。
+
+资格覆盖有限概率树与精确二次型；连续PDE、真实learned覆盖和四模态模型未被该脚本验证。初始条件信息、可能非零的风险下边界、rootη的混合语义、STOP完整费用及原actor类均有明确范围；ν是辅助承诺，不是硬件动作。
+
+[固定理论与独审](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b3b0e15138e566c02a9f3253c11d2f59c4ac5bb6/research/ndu_completion_20261219/risk_augmented_physical_clock_20261221)；[实际结果与原件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b9a63fb41e1bd2b2eba703615fe3bbb7f0ffd9e/research/ndu_completion_20261219/risk_augmented_physical_clock_20261221/RESULTS_ZH.md)。
+
 ## 5. 统一规格与尚待实现的接口
 
 状态必须包含公开历史、信念、encoder、联合载荷、完成同步、已付费用、剩余资源、实际时钟、固定η、继承z和整体版本。风险使用真实μp；递归敏感度λ及路径权重λ/P仅服务对应梯度，不能替换风险概率。
 
-规划先准入再花费；付费fallback、STOP与未知取消保留原责任。共享DAG须保持同一数学函数及AD边。统计同时覆盖与在线失效补偿分开，后者含终端Mδ_term。原物理Hamiltonian仅提宏动作候选，增广z生成元尚待推导。
+规划先准入再花费；付费fallback、STOP与未知取消保留原责任。共享DAG须保持同一数学函数及AD边。统计同时覆盖与在线失效补偿分开，后者含终端Mδ_term。原物理Hamiltonian仅提宏动作候选；增广风险生成元和光滑验证已条件推导，一般PDE求解及真实风险边界控制仍待实现。
 
 | 下一层实作 | 必须形成的结果 |
 | --- | --- |
 | RequestState/EventReceipt | 四模态真实生成核、同步、完成和完整事件账本 |
 | MetaContract/RiskGate | 规划事前资源准入、可执行付费备用合同、数值保守风险门 |
 | RecursiveEvaluator/GradientTrace | encoder/概率/费用/continuation全链及共享前缀采样律 |
-| PhysicalMacroAction | 实际时长与并发/串行语义，风险增广状态和曲率责任 |
+| PhysicalMacroAction | 实际时长与并发/串行语义，将已推导风险生成元接入真实可行边界与曲率计算 |
 | VersionAdmission/Commit | 七owner与整体版本、候选冻结评价、采用/回滚接线 |
 | 完整费用外部评价 | 新的未曝光任务，同合同强直接基线，质量/尾部风险/真实成本联合报告 |
 
@@ -71,3 +81,5 @@ OrderedF64的60保存点均严格通过margin；54点logits字不同而动作相
 旧固定2bc9037…门禁完成infer125通过1忽略、agentd332通过6忽略及Bazel；初始失败保留。这些不等于e487最新main/PR required checks已通过。研究源码、数学条件、实际模型结果和生产接纳分别陈述。
 
 本轮没有得到真实四自然模态训练完成、一般递归神经全局最优、全模型HIA加速或全部blocker已闭合的结论。现有证据指向先补目标/风险/费用和真实生成接线，再扩展训练规模。
+
+新增V5.1源码、实际输出和全文已在GitHub固定提交保存。主环境离线且ROG无官方Library上传桥接，无法执行技能要求的官方上传流程；Library总报告仍为已确认v4，尚未同步V5.1。既有Library证据包不包含本次22/152增量。

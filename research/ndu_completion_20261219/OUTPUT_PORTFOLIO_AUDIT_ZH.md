@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；最终整合版本：V5。** 原始文件名和记录保留工具提供的 UTC 日期。当前结论以第十节为准；第一至九节保留各阶段的固定证据与当时边界。最新已发布风险结果分别为 91/485（ea77cebc…）与 77/464（865ebb83…），端到端规格为 d3faacec…；最后一次主线审阅固定于 e4873152…。不同模型、数据、费用合同、科学运行和保存复核不合并为一个样本集合。
+**本轮审计起始标识：2026-12-20；最终整合版本：V5.1。** 原始文件名和记录保留工具提供的 UTC 日期。当前结论以第十节为准，其中第十二部分记录最新风险增广推导与实际资格；第一至九节保留各阶段的固定证据与当时边界。最新已发布风险结果分别为 91/485（ea77cebc…）、77/464（865ebb83…）及风险增广时钟22/152（9b9a63fb…），端到端规格为 d3faacec…；最后一次主线审阅固定于 e4873152…。不同模型、数据、费用合同、科学运行和保存复核不合并为一个样本集合。
 
-**当前判断：encoder → 联合生成过程 → 全局 NDU 的方向可行，已形成状态、完整梯度、物理时间配置与继承风险预算的统一实施规格；真实四自然模态联合训练和生产闭环仍未完成。** 新的有限证明及原生资格收窄了实现条件，硬预算分层、选中路径训练和独立 OOD 的负结果同时保留。第十节给出最新主线增量、全部新结果、风险归档与六项具体实施交付。
+**当前判断：encoder → 联合生成过程 → 全局 NDU 的方向可行，已形成状态、完整梯度、物理时间配置与继承风险预算的统一实施规格；真实四自然模态联合训练和生产闭环仍未完成。** 新的条件推导、有限证明及原生资格明确了实现条件，硬预算分层、选中路径训练和独立 OOD 的负结果同时保留。第十节给出最新主线增量、全部新结果、风险归档与六项具体实施交付。
 
 ## 一、主要结论与本轮实质结果
 
@@ -732,7 +732,7 @@ Git内另有1,366,136-byte紧凑包 `external_reproduction_and_results.tar.xz`�
 
 这些封存与投影只处理已保存字节，没有重新训练、抽样、测时或评分。保存原件、验证可恢复性、重跑科学实验是不同动作，所有结论保留实际执行次数和数据复用范围。
 
-## 十、V5 最终整合：全局风险、端到端规格与最新主线
+## 十、V5.1 最终整合：全局风险、端到端规格与最新主线
 
 本节整合此前 V4 之后的实际结果与静态推导。第七部分记录两次独立有限风险资格；第十部分固定最新主线 e4873152…，第十一部分给出已发布端到端规格。整合、封装及文档复核没有新增模型训练或重新运行科学资格；原始执行和失败仍各自保留。
 
@@ -828,7 +828,7 @@ dB=-\Bigl(r_0+\sum_i r_i a_i\Bigr)dt.
 
 集成附录限定了实际接线：互斥串行轮转不自动产生同时相关的交叉 quadratic variation；token/STOP 跳变不是可直接求 Hessian 的连续坐标；随机预算扩散可能新增 \(V_{BB},V_{XB}\)；零速率仍可能付固定支出，idle 不等于免费 STOP。[V5-INTEGRATION]
 
-首个可实施后端应保留有限步联合核、实际时长和资源账本，再让连续理论在条件成立时产生候选。critic/HVP、规划、未选分支、转换、验证与回退均收费。物理时钟理论和集成附录目前是已发布的 SOURCE ONLY 设计，没有对应的新模型训练、硬件速度或全局最优结果。
+首个可实施后端应保留有限步联合核、实际时长和资源账本，再让连续理论在条件成立时产生候选。critic/HVP、规划、未选分支、转换、验证与回退均收费。原物理时钟理论和集成附录是固定设计；后继第十二部分补充风险增广推导，并实际完成22例/152项精确资格。该增量仍没有新增模型训练、硬件速度或一般全局最优结果。
 
 ### 七、CVaR 后继实际结果：全局承诺需要继承条件预算
 
@@ -924,9 +924,55 @@ S=(H,\xi,h_\theta(H),Y,D,c,B,t,\eta,z,v),
 
 实际选择使用物理 \(q_{a,y}=\mu(a\mid S)p(y\mid S,a)\) 分配风险预算；递归目标的敏感度 λ 单独传播。对 \(V_n=A_n(w,h_n,q_n,\{V_j\})\)，完整梯度包含直接 live 导数、\(\partial_{q_j}A_n D_wq_j\)、子值链及叶子梯度。路径估计使用 λ/P 需要精确系数、局部固定正支持和合法 baseline；低值误差、带噪 adjoint 或简单 detach 不会自动给出无偏训练。
 
-两项接缝已在最终规格中明确：DAG 共享须在参数邻域内保持同一数学函数与 AD 边，不能只凭当前值相等；在线风险失败补偿预留 \(M(\sum_k\delta_k+\delta_{\rm term})\)，终端上界确定有效时才能令终端项为零。原 \(V(t,X,B)\) 的物理 Hamiltonian 仍仅提出候选，加入 z 后的增广生成元及边界没有冒称已解。
+两项接缝已在最终规格中明确：DAG 共享须在参数邻域内保持同一数学函数与 AD 边，不能只凭当前值相等；在线风险失败补偿预留 \(M(\sum_k\delta_k+\delta_{\rm term})\)，终端上界确定有效时才能令终端项为零。原 \(V(t,X,B)\) 的物理 Hamiltonian 仍仅提出候选。后继第十二部分已经推导增广生成元、光滑验证及必要边界关系；一般可行边值问题尚未求解。
 
 规划本身须在执行前准入，包含 encoder、critic/HVP、求解、验证和记录；正规划费用不能事后用免费 STOP 消除。接口明确为 open_contract、admit_meta、observe_plan、commit_choice、execute、reconcile_stop；unknown 取消保留未决责任。后继六个实作交付是 RequestState/EventReceipt、MetaContract/RiskGate、RecursiveEvaluator/GradientTrace、PhysicalMacroAction、VersionAdmission/Commit，以及同合同完整费用外部评价。
+
+### 十二、风险增广物理时钟已完成条件推导与一次精确资格
+
+固定源与独立审阅先发布于 b3b0e15138e566c02a9f3253c11d2f59c4ac5bb6，随后唯一实际执行，结果发布于 9b9a63fb41e1bd2b2eba703615fe3bbb7f0ffd9e。这一增量补上了此前规格中的风险状态动力学，不增加模型训练次数。[V51-CLOCK-THEORY][V51-CLOCK-RESULTS]
+
+**条件风险提升。** 固定根阈值 \(\eta\)、终端 hinge \(H=(L_\sigma-\eta)_+\in[0,M]\)，在同一合法观测滤过及适用的 Brownian 鞅表示性质下，固定物理策略的 \(\mathbb E[H\mid\mathcal F_t]\le r\le M\) 等价于存在有界真鞅
+\[
+R_s=r+\int_t^{s\wedge\sigma}\nu_u\,dW_u,\qquad R_\sigma\ge H.
+\]
+令 \(h=\mathbb E[H\mid\mathcal F_t]\)，在 \(h<M\) 时取 \(\kappa=(r-h)/(M-h)\)、\(Q=H+\kappa(M-H)\) 和 \(R_s=\mathbb E[Q\mid\mathcal F_s]\)，即可构造该承诺；饱和与零上界情形单独处理。对构造的 \(0\le R\le M\)，条件二次变差满足 \(\mathbb E[\int_\theta^\sigma|\nu_u|^2du\mid\mathcal F_\theta]=\operatorname{Var}(Q\mid\mathcal F_\theta)\le R_\theta(M-R_\theta)\le M^2/4\)。因此风险随机积分的通常 \(\mathrm{BMO}_2\) 范数平方不超过 \(M^2/4\)，范数不超过 \(M/2\)；这并不自动建立递归效用随机积分 \(Z^Y\) 所需的 BMO 与比较条件。初始信息非平凡时须逐条件分支约束；完整滤过本身不保证表示性质。若原 actor 限于较窄 Markov 类，不能未经说明扩大到全部历史反馈类。
+
+**完整生成元。** 对物理过程 \(dX=b^a dt+\Sigma^a dW\)、\(dC=c^a dt\)、\(dB=-c^a dt\)，增广值函数 \(V(t,X,C,B,R)\) 的连续部分是
+\[
+\mathcal L^{a,\nu}V
+=b^a\!\cdot V_x+c^a(V_C-V_B)
++\tfrac12\operatorname{tr}(\Sigma^a\Sigma^{a\top}V_{xx})
++(\Sigma^a\nu)\!\cdot V_{xr}
++\tfrac12|\nu|^2V_{rr},
+\qquad
+Z^Y=\Sigma^{a\top}V_x+\nu V_r.
+\]
+两处风险项都不可省略。原物理效用的 \(f/G\) 不因引入辅助过程而额外依赖 \(R/\nu\)。在光滑性、比较、可积性和真实可行达到者等条件下，已给出 HJB/STOP 验证论证；一般 DPP、PDE 存在、唯一性和全局数值求解未由该论证建立。categorical 跳跃与异步结算须另纳入实际转移算子。
+
+**熵型局部消元。** 对 \(f=g-\lambda c-\delta V-\rho|Z^Y|^2/2\)，令
+\[
+Q_x=V_{xx}-\rho V_xV_x^\top,\quad e=V_{xr}-\rho V_rV_x,\quad
+A=V_{rr}-\rho V_r^2,\quad d=\Sigma^\top e .
+\]
+只有 \(A<0\) 且无活动限制的可行内域，才有 \(\nu^*=-d/A\) 与 \(Q_{\rm eff}=Q_x-ee^\top/A\)。独立列 \(\sqrt{a_i}\sigma_i\)、仿射漂移/费用等条件进一步使局部 Hamiltonian 对 \(a\) 线性：唯一正最大分数对应角点、全负对应闲置、并列允许混合。相关噪声、切换费用、活动风险边界和非线性生成规律会改变该结论；该熵型 profile 也未自动等同原有限 NDU 聚合器。
+
+真实下边界可能是 \(r=m_\eta(t,x,C,B)>0\)。沿光滑下边界，扩散切向要求 \(\nu=\Sigma^\top(m_\eta)_x\)，相应受控漂移必须指向可行侧；恒定风险承诺不一定可用。这些是注明条件的必要边界关系，不是完整不变域或达到性定理。不同初始世界各自选 \(\eta\) 的条件 CVaR 都等于1，混合后仍可达到 \(7/5\)；根阈值必须按所声明的整体分布和信息时点选择。[V51-CLOCK-THEORY][V51-CLOCK-REVIEW]
+
+| 实际资格 | 保存结果 |
+| --- | --- |
+| 唯一原作业 | ROG 1a29b0e5002-d253-69b4；OS exit 0，succeeded，无超时/取消 |
+| 案例/检查 | 22案例、152项Fraction检查全部通过；其中12个反例或预期拒绝 |
+| 配方与时钟 | 两个精确二次配方；三组时钟各17网格点，共51点 |
+| 遗漏项反例 | 省略混合导数损失 \(5/4\)；省略效用 \(\nu V_r\) 损失 \(5/9\) |
+| 日志与身份 | stdout 15,265 B、stderr 0 B；双EOF、字节重构、完整持久终态及固定源全文一致 |
+| 时间口径 | 监督器创建至终态673 ms，包含启动与收尾，不是内核计时 |
+
+这22例实际检查有限物理概率树、终端支配、鞅条件、有理数配方和有限网格。它们没有模拟 Brownian、求解 PDE 或校准真实模型；\(7/5\) 混合反例和连续边界公式是手工推导，不计入执行计数。above_bound 只拒绝所选构造域，\(z>M\) 时原有界风险约束反而冗余；平坦消元拒绝不意味着真实控制值无穷大。付费 STOP 反例显式采用 \((cost-0)_+\) 损失。独立复核未重跑，属于手工解释审阅。[V51-CLOCK-RESULTS]
+
+**本轮关闭的是条件理论缺口及其有限代数资格。** 真实 learned 核/critic 的自适应覆盖、原 NDU 与连续效用的同目标映射、风险边界的可计算控制和四自然模态生产接线继续列为未闭合。辅助 \(\nu\) 不创造硬件资源或新信息，也不能替代风险使用的真实物理概率。
+
+新增文件已通过 GitHub 固定提交全文回读。主执行环境离线，ROG 没有可用的官方 Library 上传桥接；Library 技能要求官方上传流程，不能手工替代 prepare/finalize。因此 Library 总报告仍是已确认的 v4，本节 V5.1 全文与原件以 GitHub 固定版本为准，既有五类 Library 证据包的版本和范围保持原记录。
 
 ### 固定来源
 
@@ -1096,3 +1142,7 @@ S=(H,\xi,h_\theta(H),Y,D,c,B,t,\eta,z,v),
 [R63]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c37101407e0c298bbbba8fed5abe74510eb90489/research/ndu_completion_20261219/conditional_bridge_20261219/MERTON_RESOURCE_ALLOCATION_ZH.md
 
 [R64]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c37101407e0c298bbbba8fed5abe74510eb90489/research/ndu_completion_20261219/portfolio_risk_dae_increment_review_20261221/REVIEW_ZH.md
+
+[V51-CLOCK-THEORY]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b3b0e15138e566c02a9f3253c11d2f59c4ac5bb6/research/ndu_completion_20261219/risk_augmented_physical_clock_20261221/THEORY_ZH.md
+[V51-CLOCK-REVIEW]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b3b0e15138e566c02a9f3253c11d2f59c4ac5bb6/research/ndu_completion_20261219/risk_augmented_physical_clock_20261221/INDEPENDENT_REVIEW_ZH.md
+[V51-CLOCK-RESULTS]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b9a63fb41e1bd2b2eba703615fe3bbb7f0ffd9e/research/ndu_completion_20261219/risk_augmented_physical_clock_20261221/RESULTS_ZH.md
