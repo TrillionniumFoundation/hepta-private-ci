@@ -4,9 +4,38 @@ This source defines a fixed follow-up experiment. It uses the same reflected
 network, numeric warm start, fixed physical constants, upper32 effective
 coordinates, frozen134 parameters, and 24 batches of32 examples for three arms.
 The scientific settings are in [EXECUTION_PROTOCOL.json](EXECUTION_PROTOCOL.json).
-This directory is prepared before its first scientific execution. Earlier
+The source and protocol were frozen before the first scientific execution. Earlier
 negative editing results and a positive full166 BP pilot motivated this
 comparison; it is not an independent architecture benchmark.
+
+## Completed Colab result
+
+The original three-arm run completed once on a Colab CPU through hepta-runtime.
+The complete [raw archive](RAW_RESULTS.zip) is bound to its
+[result identity](RESULT_IDENTITY.json) and [cloud lifecycle](CLOUD_EXECUTION_RECEIPT.json).
+Source, inputs, effective-coordinate preflight and all saved updates were
+independently checked; regression and realization analyses use the original
+saved records. See [the result review](RESULTS_REVIEW_ZH.md).
+
+At the fixed endpoint, BP search and plain BP have byte-identical checkpoints
+and predictions: development CE .8825013837894863 and1133/1495 correct.
+Direct finishes at CE .8831634244285529 and1133 correct, against initial
+.8831609065662771 and1135. Training windows are respectively17.048734187,
+2.783270812 and18.219592977 seconds. Those windows include round artifacts but
+exclude final evaluation, compilation, allocation and transfer. The observed
+Direct method has no quality or timing advantage in this experiment.
+
+A shared maximum direction norm did not enforce equal actual proposal sizes.
+The separate [normalized-BP continuation](../reflected_normalized_bp_20261221/)
+addresses this methodological issue. It is a follow-up with its own source and
+execution identity, not a retrospectively added original arm.
+
+The [target realization bound](DIRECT_REALIZATION_BOUND.md) and
+[drive-residual propagation bound](DRIVE_RESIDUAL_PROPAGATION.md) explain the
+remaining mathematical link between a descending artificial target and a
+freely running candidate. Their assumptions and numerical scope are explicit.
+
+## Frozen original protocol
 
 | Arm | Direction | Selection |
 | --- | --- | --- |
