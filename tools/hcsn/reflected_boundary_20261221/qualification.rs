@@ -88,7 +88,7 @@ fn phase_fields(boundary: f64) -> Result<(), Box<dyn Error>> {
     let fields = Fields::new()?;
     let phase = fields.phase(boundary)?;
     println!(
-        "{{\"schema\":\"{SCHEMA}\",\"profile\":\"{PROFILE}\",\"boundary\":{boundary:.17e},\"call_scale\":{:.17e},\"intercept\":{:.17e},\"reset_value\":{:.17e},\"reset_cost\":{:.17e},\"amplitude\":{:.17e},\"call_active\":{:?},\"risk_active\":{:?},\"call_age\":{:?},\"risk_age\":{:?}}",
+        "{{\"schema\":\"{SCHEMA}\",\"profile\":\"{PROFILE}\",\"boundary\":{boundary:.17e},\"call_scale\":{:.17e},\"intercept\":{:.17e},\"reset_value\":{:.17e},\"reset_cost\":{:.17e},\"amplitude\":{:.17e},\"call_active\":{:?},\"risk_active\":{:?},\"call_age\":{:?},\"risk_age\":{:?}}}",
         fields.call_scale,
         phase.intercept,
         phase.reset_value,
