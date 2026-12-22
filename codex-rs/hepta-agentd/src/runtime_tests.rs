@@ -1192,3 +1192,201 @@ fn retrieval_modes_require_exact_context_composition() {
             .expect("non-compatibility modes require and accept a context");
     }
 }
+
+// Exercise the same H7 quarantine with the owner-bound qualification clock.
+#[cfg(feature = "qualification-cognitive-write")]
+#[tokio::test]
+async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evidence_with_owner_clock()
+ {
+    let fixture = runtime_fixture();
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fixture.identity.layout)
+            .await
+            .expect("fresh qualification store");
+    let store = Arc::new(store);
+    fixture
+        .state
+        .attach_cognitive_store(Arc::clone(&store))
+        .expect("owner attachment");
+    fixture
+        .state
+        .mark_runtime_prerequisites_ready()
+        .expect("owner prerequisites");
+    fixture
+        .registry
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
+        .expect("running generation");
+    fixture.state.refresh_generation().expect("refresh running");
+    fixture
+        .state
+        .mark_app_server_ready()
+        .expect("mark App Server ready");
+
+    let fleet_generation = fixture
+        .state
+        .qualification_turn_authority()
+        .expect("qualification authority");
+    let turn_id = "turn:agentd-expired-terminal";
+    let spawn_generation = fixture.identity.spawn_generation;
+    let logical = LogicalTurnRequest::new(
+        format!("qualification:logical:{turn_id}"),
+        "qualification:local",
+        Sha256Digest::for_bytes(format!("qualification:logical-binding:v1:{turn_id}").as_bytes()),
+    )
+    .expect("logical request");
+    let expires_at = clock.now_unix_seconds().expect("clock") + 10;
+    let old = LogicalTurnAttemptRequest::new(
+        "seed-terminal-attempt",
+        "seed-terminal-lease",
+        "seed-terminal-journal",
+        "seed-terminal-trajectory",
+        "seed-terminal-occurrence",
+        /*authority_epoch*/ 1,
+        fleet_generation,
+        /*generation*/ 1,
+        "seed-terminal-fence",
+        expires_at,
+    )
+    .expect("terminal attempt request");
+    let reservation = store
+        .reserve_or_replay_logical_turn(logical, old)
+        .await
+        .expect("seed registry attempt");
+    let codex_hepta_memory::LogicalTurnReservation::Acquired { attempt } = reservation else {
+        panic!("seed must acquire registry attempt")
+    };
+    let head = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect seeded head")
+        .head
+        .expect("seeded head");
+    let lease = store
+        .reopen_host_bound_lease(
+            head,
+            attempt.authority_epoch,
+            attempt.owner_epoch,
+            attempt.lease_expires_at_unix_seconds,
+        )
+        .await
+        .expect("reopen seeded lease");
+    let fence = CompactFence::new(
+        attempt.authority_epoch,
+        attempt.owner_epoch,
+        attempt.generation,
+        attempt.fencing_token.clone(),
+    )
+    .expect("compact fence");
+    let executor = store
+        .open_local_compact_executor_bound(attempt.journal_id.clone(), fence, &lease)
+        .await
+        .expect("open compact executor");
+    let binding =
+        LocalTurnLifecycleBinding::from_handles(turn_id, &lease, &executor).expect("binding");
+    let payload = r#"{"schema_version":1,"external_effect":false,"kg_write_authority":false,"production_caller":false}"#;
+    let receipt = match lease
+        .admit(
+            attempt.occurrence_key.clone(),
+            "codex.turn.qualification.start.v1",
+            payload,
+        )
+        .await
+        .expect("admit local intent")
+    {
+        LocalAdmission::Queued(receipt) | LocalAdmission::Replay(receipt) => receipt,
+    };
+    let trajectory_id = attempt.trajectory_id.clone();
+    let start = H7TrajectoryRecord::new(
+        trajectory_id.clone(),
+        /*event_seq*/ 1,
+        format!("{trajectory_id}:event:turn-start"),
+        H7TrajectoryEventKind::TurnStart,
+        turn_id,
+        attempt.occurrence_key.clone(),
+        /*causal_parent_seq*/ None,
+        /*causal_parent_sha256*/ None,
+        Sha256Digest::for_bytes(payload.as_bytes()),
+        Sha256Digest::for_bytes(b"qualification:observation-only-policy:v1"),
+        Sha256Digest::for_bytes(b"qualification:model-receipt:not-applicable:v1"),
+        h7_trajectory_local_receipt_digest(&receipt),
+        "turn_started",
+        /*reward_bps*/ 0,
+        /*safety_ok*/ true,
+        r#"{"source":"qualification_turn_writer"}"#,
+        "not_applicable",
+    )
+    .expect("start trajectory");
+    let H7TrajectoryAppend::Inserted {
+        event_sha256: parent,
+        ..
+    } = append_h7_trajectory_event_bound(&lease, &executor, &binding, &start)
+        .await
+        .expect("append H7 start")
+    else {
+        panic!("start must be inserted")
+    };
+    let terminal = H7TrajectoryRecord::terminal(
+        trajectory_id.clone(),
+        /*event_seq*/ 2,
+        format!("{trajectory_id}:event:terminal:stop"),
+        turn_id,
+        format!("{}:terminal", attempt.occurrence_key),
+        /*causal_parent_seq*/ 1,
+        parent,
+        Sha256Digest::for_bytes(b"terminal-state"),
+        Sha256Digest::for_bytes(b"qualification:observation-only-policy:v1"),
+        Sha256Digest::for_bytes(b"qualification:model-receipt:not-applicable:v1"),
+        Sha256Digest::for_bytes(b"terminal-receipt"),
+        "turn_stopped",
+        "turn_stopped",
+        r#"{"source":"qualification_turn_writer","terminal_action":"stop"}"#,
+    )
+    .expect("terminal trajectory");
+    append_h7_trajectory_event_bound(&lease, &executor, &binding, &terminal)
+        .await
+        .expect("append H7 terminal");
+    drop(binding);
+    drop(executor);
+    drop(lease);
+    // Expire this owner's lease only after all its H7 records are written.
+    clock.advance_to(expires_at).expect("expire fixture lease");
+    let expired = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect expired fixture head");
+    assert_eq!(
+        expired.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "qualification prepare must observe an already-expired active head"
+    );
+
+    let result = prepare_qualification_turn_writer_input(
+        Arc::clone(&fixture.state),
+        Arc::clone(&store),
+        fixture.identity.agent_id.clone(),
+        spawn_generation,
+        turn_id.to_string(),
+    )
+    .await;
+    assert!(
+        result.is_err(),
+        "terminal recovery returns no writable input"
+    );
+    let inspected = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect recovered head");
+    assert_eq!(
+        inspected.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "registry-backed H7 quarantine must not mutate the active registry head"
+    );
+    assert_eq!(
+        inspected, expired,
+        "quarantine must preserve the exact head"
+    );
+}

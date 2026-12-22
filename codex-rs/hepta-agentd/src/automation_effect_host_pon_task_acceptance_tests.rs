@@ -65,12 +65,13 @@ fn native_parser_preserves_exact_settlement_and_requires_independent_effect_bind
     observed.provider_effect_key = Some(expected.effect.key.as_str().to_owned());
     observed.payload_sha256 = Some(expected.effect.payload_sha256.as_str().to_owned());
     assert!(observed.matches_expected_task_acceptance(&expected));
-    let response =
-        crate::AgentdPayload::AutomationEffectReconcile(crate::AutomationEffectReconcileSnapshot {
+    let response = crate::AgentdPayload::AutomationEffectReconcile(Box::new(
+        crate::AutomationEffectReconcileSnapshot {
             state: crate::AutomationEffectReconcileState::Terminal,
             effect: None,
             chain: Some(observed.clone()),
-        });
+        },
+    ));
     let encoded = serde_json::to_vec(&response).unwrap();
     let decoded: crate::AgentdPayload = serde_json::from_slice(&encoded).unwrap();
     assert_eq!(decoded, response);

@@ -355,6 +355,7 @@ impl CognitiveStore {
                 commit_gate,
                 path: candidate.clone(),
                 _open_guard: Some(std::sync::Arc::clone(&exclusive_guard)),
+                local_lease_clock: super::lease_clock::LocalLeaseClock::default(),
             })
         }
         .await;

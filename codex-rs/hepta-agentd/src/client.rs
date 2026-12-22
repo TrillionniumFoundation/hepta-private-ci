@@ -734,7 +734,7 @@ impl AgentdClient {
             .await?
             .payload
         {
-            AgentdPayload::AutomationEffectReconcile(receipt) => Ok(receipt),
+            AgentdPayload::AutomationEffectReconcile(receipt) => Ok(*receipt),
             payload => unexpected(payload),
         }
     }

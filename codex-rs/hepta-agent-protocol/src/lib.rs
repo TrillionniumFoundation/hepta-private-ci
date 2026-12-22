@@ -906,7 +906,7 @@ pub enum AgentdPayload {
     },
     AutomationTask(AutomationTask),
     AutomationEffect(AutomationEffectSnapshot),
-    AutomationEffectReconcile(AutomationEffectReconcileSnapshot),
+    AutomationEffectReconcile(Box<AutomationEffectReconcileSnapshot>),
     AutomationTasks {
         tasks: Vec<AutomationTask>,
     },
@@ -1424,12 +1424,16 @@ mod tests {
         assert!(serde_json::from_value::<AgentdRequest>(null_grant).is_err());
 
         let response =
-            AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
+            AgentdPayload::AutomationEffectReconcile(Box::new(AutomationEffectReconcileSnapshot {
                 state: AutomationEffectReconcileState::Indeterminate,
                 effect: None,
                 chain: None,
-            });
+            }));
         let response_bytes = serde_json::to_vec(&response).expect("serialize effect response");
+        assert_eq!(
+            response_bytes.as_slice(),
+            br#"{"type":"automation_effect_reconcile","state":"indeterminate","effect":null}"#
+        );
         assert_eq!(
             serde_json::from_slice::<AgentdPayload>(&response_bytes)
                 .expect("parse effect response"),

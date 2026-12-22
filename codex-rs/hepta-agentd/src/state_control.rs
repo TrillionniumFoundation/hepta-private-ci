@@ -983,7 +983,7 @@ impl AgentdState {
                         }
                     }
                 };
-                AgentdPayload::AutomationEffectReconcile(snapshot)
+                AgentdPayload::AutomationEffectReconcile(Box::new(snapshot))
             }
             crate::AgentdMethod::AutomationList { limit } => {
                 require_automation_ready(

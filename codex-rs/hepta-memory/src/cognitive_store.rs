@@ -65,6 +65,11 @@ mod gate;
 pub(crate) use gate::CognitiveCommitGate;
 pub(crate) use gate::TransactionAttempt;
 
+#[path = "cognitive_lease_clock.rs"]
+mod lease_clock;
+#[cfg(any(test, feature = "qualification-lease-clock"))]
+pub use lease_clock::QualificationLeaseClock;
+
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
 #[cfg(test)]
@@ -308,6 +313,7 @@ pub struct CognitiveStore {
     pub(crate) commit_gate: gate::CognitiveCommitGate,
     path: PathBuf,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
+    local_lease_clock: lease_clock::LocalLeaseClock,
 }
 
 #[derive(Debug)]
@@ -402,6 +408,7 @@ impl CognitiveStore {
             commit_gate: gate::CognitiveCommitGate::for_read_only_view(),
             path,
             _open_guard: None,
+            local_lease_clock: lease_clock::LocalLeaseClock::default(),
         }
     }
 

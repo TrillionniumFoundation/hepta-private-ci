@@ -256,6 +256,7 @@ impl PreparedCognitiveSchemaUpgradeV1 {
             owner_agent_id: owner.clone(),
             path: image.path,
             _open_guard: self.open_guard.take(),
+            local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
         })
     }
 }

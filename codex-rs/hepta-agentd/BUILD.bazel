@@ -1,6 +1,7 @@
 load("@crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "LEASE_CLOCK_TEST_DEPENDENCIES", "qualification_lease_clock_library")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 _UNIT_TEST_DEPENDENCIES = {
@@ -14,6 +15,8 @@ _UNIT_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
     "//codex-rs/hepta-supervisor": "//codex-rs/hepta-supervisor:hepta-supervisor-owned-file-read-test-lib",
 }
+
+_QUALIFICATION_CLOCK_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | LEASE_CLOCK_TEST_DEPENDENCIES
 
 _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
@@ -82,7 +85,7 @@ rust_library(
     crate_root = "src/lib.rs",
     edition = "2024",
     visibility = ["//visibility:private"],
-    deps = rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
+    deps = rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
 )
 
 rust_test(
@@ -98,7 +101,7 @@ rust_test(
     tags = ["manual"],
     visibility = ["//visibility:private"],
     deps = rust_test_dependencies(
-        _UNIT_TEST_DEPENDENCIES,
+        _QUALIFICATION_CLOCK_DEPENDENCIES,
         normal_dev = True,
     ),
 )
@@ -136,7 +139,7 @@ rust_binary(
     tags = ["manual"],
     target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
     visibility = ["//visibility:private"],
-    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
 )
 
 rust_test(
@@ -155,7 +158,7 @@ rust_test(
     target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
     visibility = ["//visibility:private"],
     deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(
-        _UNIT_TEST_DEPENDENCIES,
+        _QUALIFICATION_CLOCK_DEPENDENCIES,
         normal_dev = True,
     ),
 )
@@ -337,4 +340,12 @@ workspace_root_test(
     test_bin = ":hepta-agentd-desktop-objective-test-bin",
     test_threads = 1,
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+qualification_lease_clock_library(
+    name = "hepta-agentd",
+    base_replacements = _UNIT_TEST_DEPENDENCIES,
+    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    crate_features = ["production-cognitive-write"],
+    crate_name = "codex_hepta_agentd",
 )

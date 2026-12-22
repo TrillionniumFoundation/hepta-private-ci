@@ -13,6 +13,15 @@ pub(super) async fn open(
 ) -> Result<CognitiveStore, CognitiveStoreError> {
     let root = create_private_directory(layout.cognitive_root())?;
     let open_guard = CognitiveStoreOpenGuard::acquire_shared(&root)?;
+    open_guarded(layout, root, open_guard, custody).await
+}
+
+pub(super) async fn open_guarded(
+    layout: &HeptaAgentLayout,
+    root: PathBuf,
+    open_guard: Arc<CognitiveStoreOpenGuard>,
+    custody: WriterCustody,
+) -> Result<CognitiveStore, CognitiveStoreError> {
     let path = resolve_active_database_path(&root)?;
     let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
@@ -62,6 +71,7 @@ pub(super) async fn open(
         commit_gate,
         path,
         _open_guard: Some(open_guard),
+        local_lease_clock: super::lease_clock::LocalLeaseClock::default(),
     })
 }
 

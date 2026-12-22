@@ -148,6 +148,7 @@ codex-hepta-supervisor = { workspace = true }
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
+codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
 codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read"] }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["qualification-owned-file-read", "qualification-file-observation"] }
 insta = { workspace = true }

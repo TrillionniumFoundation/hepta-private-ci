@@ -3,6 +3,7 @@ load("@crates//:defs.bzl", "RESOLVED_PLATFORMS", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
 load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "LEASE_CLOCK_TEST_DEPENDENCIES")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
@@ -338,4 +339,27 @@ exports_files(
         "tests/robrix_control_projection.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+# The reviewed build.rs only emits a link option for paired-fixture; the
+# library has no generated inputs. Keep this explicit rather than bypassing
+# the shared lease-clock helper's build-script review.
+_QUALIFICATION_CLOCK_DEPENDENCIES = _OWNED_FILE_READ_TEST_DEPENDENCIES | LEASE_CLOCK_TEST_DEPENDENCIES
+
+rust_library(
+    name = "hepta-supervisor-qualification-clock-lib",
+    testonly = True,
+    srcs = _LIB_SOURCES,
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        replacements = _QUALIFICATION_CLOCK_DEPENDENCIES,
+    ),
+    crate_features = [],
+    crate_name = "codex_hepta_supervisor",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//visibility:public"],
+    deps = rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
 )

@@ -178,6 +178,7 @@ async fn fixture(version: i64) -> Fixture {
         owner_agent_id: owner.clone(),
         path: source_path.clone(),
         _open_guard: Some(guard),
+        local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
     };
     store
         .append_source(
