@@ -220,8 +220,8 @@ enum ShutdownSignal {
 /// Embedding-owned graceful drain control.
 ///
 /// The handle closes new RPC admission, exposes the exact running assistant-turn
-/// count already maintained by App Server, and becomes drained only after the
-/// graceful shutdown state machine has observed zero running turns.
+/// count already maintained by App Server, and acknowledges drain only after
+/// the graceful shutdown has joined its runtime tasks and released its owners.
 #[derive(Clone)]
 pub struct AppServerDrainHandle {
     request: CancellationToken,
@@ -1154,6 +1154,7 @@ pub async fn run_main_with_transport_options(
         info!("outbound router task exited (channel closed)");
     });
 
+    let graceful_drain = runtime_options.graceful_drain.clone();
     let processor_handle = tokio::spawn({
         let auth_manager = Arc::clone(&auth_manager);
         let analytics_events_client =
@@ -1162,7 +1163,7 @@ pub async fn run_main_with_transport_options(
             outgoing_tx,
             analytics_events_client.clone(),
         ));
-        let graceful_drain = runtime_options.graceful_drain.clone();
+        let graceful_drain = graceful_drain.clone();
         let initialize_notification_sender = outgoing_message_sender.clone();
         let outbound_control_tx = outbound_control_tx;
         let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
@@ -1224,9 +1225,6 @@ pub async fn run_main_with_transport_options(
                     let _ = outbound_control_tx
                         .send(OutboundControlEvent::DisconnectAll)
                         .await;
-                    if let Some(handle) = graceful_drain.as_ref() {
-                        handle.mark_drained();
-                    }
                     break "shutdown_requested";
                 }
 
@@ -1474,37 +1472,55 @@ pub async fn run_main_with_transport_options(
                 }
             };
 
-            if !shutdown_state.forced() {
+            let cleanup_complete = if !shutdown_state.forced() {
+                processor.clear_runtime_references();
+                processor.cancel_active_login().await;
                 futures::future::join_all(connections.iter().map(
                     |(&connection_id, connection_state)| {
                         processor.connection_closed(connection_id, &connection_state.session)
                     },
                 ))
                 .await;
-                connection_cleanup_tasks.drain().await;
-                processor.drain_background_tasks().await;
-                processor.shutdown_threads().await;
+                let connections_drained = connection_cleanup_tasks.drain().await;
+                let background_drained = processor.drain_background_tasks().await;
+                let threads_drained = processor.shutdown_threads().await;
+                connections_drained && background_drained && threads_drained
             } else {
                 connection_cleanup_tasks.abort();
-            }
+                processor.abort_thread_listeners();
+                false
+            };
             info!(
                 exit_reason,
                 remaining_connection_count = connections.len(),
                 shutdown_forced = shutdown_state.forced(),
                 "processor task exited"
             );
+            exit_reason == "shutdown_requested" && cleanup_complete
         }
     });
 
     drop(transport_event_tx);
 
-    let _ = processor_handle.await;
-    let _ = outbound_handle.await;
+    let processor_drained = matches!(processor_handle.await, Ok(true));
+    let outbound_joined = outbound_handle.await.is_ok();
 
     transport_shutdown_token.cancel();
-    let _ = otel_reloader_handle.await;
+    let otel_joined = matches!(otel_reloader_handle.await, Ok(true));
+    let mut acceptors_joined = true;
     for handle in transport_accept_handles {
-        let _ = handle.await;
+        acceptors_joined &= handle.await.is_ok();
+    }
+
+    // Zero active turns closes admission; it is not an owner-release receipt.
+    // Keep the embedding alive until every runtime task has actually joined.
+    if processor_drained
+        && outbound_joined
+        && otel_joined
+        && acceptors_joined
+        && let Some(handle) = graceful_drain
+    {
+        handle.mark_drained();
     }
 
     Ok(())
