@@ -4,7 +4,7 @@
 
 ## 1. 当前实现到底计算什么
 
-[`recursive.rs`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d52a895bec13a449d6c7e9248b688779bf1ffdc/codex-rs/hepta-ndu/src/recursive.rs) 是有限时域、标量、零噪声递推。它要求 1–512 个事件、逐项递增 sequence、非零上下文摘要、无重复事件、上下界 `lower < upper`、终值和即时效用在界内，以及 `0 ≤ discount ≤ 1`。反向计算为
+[`recursive.rs`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d52a895bec13a449d6c7e9248b688779bf1ffdc/codex-rs/hepta-ndu/src/recursive.rs) 是有限时域、标量、零噪声递推。它要求 1–512 个事件、sequence 恰好依次为 1..n、非零上下文摘要、无重复事件、上下界 `lower < upper`、终值和即时效用在界内，以及 `0 ≤ discount ≤ 1`。反向计算为
 
 \[
 u_k=\operatorname{clip}_{[\ell,h]}
@@ -56,7 +56,7 @@ E_n=0,\qquad E_k\le\gamma_k E_{k+1}+q/2,
 
 空乘积取 1。所有 γ_k≤1 时，最坏界为 nq/2；若统一 γ_k≤β<1，则为 `q(1−β^n)/(2(1−β))`。真实裁剪可能减小误差，但不能凭经验舍入抵消来减小确定上界。
 
-对于单个实数 β-收缩 T，若机器候选 u 的实际机器残差为 `r=|u−T̂(u)|`，且 u、T(u) 都在相同闭区间内，则相对实数唯一固定点 u* 有
+令 I 为非空闭区间，T:I→I 在该完备域上以 `0≤β<1` 收缩；本节的区间裁剪算子满足自映射条件。若机器候选 u∈I 的实际机器残差为 `r=|u−T̂(u)|`，则相对实数唯一固定点 u*∈I 有
 
 \[
 |u-u^*|\le\frac{r+q/2}{1-\beta}.

@@ -1,0 +1,8 @@
+--- INITIAL_PROTOCOL_ZH.md
++++ REVISED_PROTOCOL_ZH.md
+@@ -10,4 +10,4 @@
+ 
+ 这些是保存binary64二次型的精确结论。G、h、y²本来由浮点累加产生，没有逐行原值与累加误差界时，不能把该下界升级为精确forced数据矩阵、更不能升级为全部网络或自主轨迹不可实现性。若保存二次型出现负最小值，原样报告其不一致性，不裁成0。
+ 
+-资源：16个8维系统、每个4个约束active sets，加无约束解；纯Python标准库Fraction，不导入模型、NumPy或Torch。单进程CPU上限20/22秒、wall60秒、AS256MiB、单文件4MiB；输出含完整失败前缀。任何上限导致停止，不换法重算。数值范围和有理数位宽均有上限。该代数分析不产生forward、反向传播或optimizer step。
++资源：16个8维系统、每个4个约束active sets，加无约束解；纯Python标准库Fraction，不导入模型、NumPy或Torch。单进程CPU上限20/22秒、wall60秒、AS256MiB、单文件4MiB；合作检查及SIGXCPU/SIGALRM可捕获时保存失败前缀，不能保证硬终止或环境故障后仍写完结果。任何上限导致停止，不换法重算。数值范围和有理数位宽均有上限。线性求解与LDL工作单独计数，该代数分析不产生forward、反向传播或神经optimizer step。
