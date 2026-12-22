@@ -81,6 +81,10 @@ mod lease_head_native;
 #[path = "production_queued_receipt_binding.rs"]
 mod queued_receipt_binding;
 
+#[cfg(feature = "hia-native")]
+#[path = "production_final_use_dispatch_binding.rs"]
+mod final_use_dispatch_binding;
+
 #[path = "production_writer_lock.rs"]
 mod writer_lock;
 use writer_lock::DurableWriterLock;
@@ -2453,6 +2457,18 @@ impl ProductionRecoveryReceipt {
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn verify_final_use_dispatch_binding(
+    owner: &AgentId,
+    destination_id: &str,
+    scope_sha256: &Sha256Digest,
+    request: &ProductionDispatchRequest,
+    expected: &FinalUseBinding,
+) -> Result<(), ProductionWriterError> {
+    final_use_dispatch_binding::verify(owner, destination_id, scope_sha256, request, expected)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn verify_final_use_dispatch_binding(
     owner: &AgentId,
     destination_id: &str,

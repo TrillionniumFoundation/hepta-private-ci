@@ -86,11 +86,13 @@ impl Error for NativeAbiError {}
     feature = "operations-claim-transition",
     feature = "memory-outcome-transition",
     feature = "production-queued-receipt-binding",
+    feature = "production-final-use-dispatch-binding",
     feature = "memory-compact-replay",
     feature = "production-lease-head",
     feature = "sqlite-reconcile-transaction",
     feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
+    feature = "operations-owner-handoff",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
@@ -173,6 +175,11 @@ pub use memory_claim_transition::memory_claim_transition;
 mod terminal_transition;
 #[cfg(feature = "operations-terminal-transition")]
 pub use terminal_transition::operations_terminal_transition;
+
+#[cfg(feature = "operations-owner-handoff")]
+mod operations_owner_handoff;
+#[cfg(feature = "operations-owner-handoff")]
+pub use operations_owner_handoff::operations_owner_handoff;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
@@ -503,3 +510,8 @@ pub use production_lease_head::production_lease_head;
 mod production_queued_receipt_binding;
 #[cfg(feature = "production-queued-receipt-binding")]
 pub use production_queued_receipt_binding::production_queued_receipt_binding;
+
+#[cfg(feature = "production-final-use-dispatch-binding")]
+mod production_final_use_dispatch_binding;
+#[cfg(feature = "production-final-use-dispatch-binding")]
+pub use production_final_use_dispatch_binding::production_final_use_dispatch_binding;

@@ -3344,6 +3344,61 @@
       "integration_parent": "9a0eed3d85c12db28075d0c663c50c98645f9068",
       "abi_contract": "hia/production_queued_receipt_binding.buffer_contract.json",
       "source_origin": "New source-only complete queued-receipt comparisons. Original byte-preserved Rust predicate is a test baseline, not a native failure fallback. No prior native or database qualification transfers."
+    },
+    {
+      "module": "production_final_use_dispatch_binding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_final_use_dispatch_binding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionFinalUseOutboxDispatcher::dispatch -> ProductionDurableWriter::dispatch_final_use_target -> verify_final_use_dispatch_binding. Under hia-native, compare complete subject, destination and three decoded digests in original short-circuit order before any dispatch claim. Original verifier, SQLx claims, final-use signature/nonce verification and target invocation remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        }
+      ],
+      "raw_abi_gate": "test_production_final_use_dispatch_binding_abi.py",
+      "source_git_blob": "fcb12a383732ebbc20dc6ad2182fc6246e9802f5",
+      "source_sha256": "e74735a5289b25d10b72565e39c30369670697d2c71561a838165f823e83c5b1",
+      "integration_parent": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
+      "source_comparison_tree": "f272eac85666ffc6d724d0d0f55b363c52f49e25",
+      "abi_contract": "hia/production_final_use_dispatch_binding.buffer_contract.json",
+      "source_origin": "New source-only final-use binding comparisons on actual published14a86ad. V3 corrects 128 byte-load opcode names to the fixed ef784 buffer.load contract; Rust, independent original predicate and raw oracle are unchanged. No compiler, native or consumer qualification transfers."
+    },
+    {
+      "module": "operations_owner_handoff",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_owner_handoff.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentdOperationsHost::open -> reconcile_reopened_operations -> DurableOperationStore::adopt_unsettled_generation. Two pure decisions run at the original operation and outbox reads. Original SQLx transactions, row decoders, clock calls, signed binds, digest domains, next_revision and single store writer remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via_package": "codex-hepta-operations",
+          "feature_activation_via": "codex-hepta-agentd/hia-native -> codex-hepta-memory/hia-native -> codex-hepta-operations/hia-native"
+        }
+      ],
+      "raw_abi_gate": "test_operations_owner_handoff_abi.py",
+      "source_git_blob": "a7c449a4be04b9d372b58bfd9619e8e4f0e760ee",
+      "source_sha256": "26d5b366f630abe4e89837e3fbf653935474ccf131ebbb5fdd6fa02bdc38ba59",
+      "integration_parent": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
+      "abi_contract": "hia/operations_owner_handoff.buffer_contract.json",
+      "source_origin": "New SOURCE_ONLY handoff decision route; no prior build, native ABI, SQLx or Agentd result transfers."
     }
   ],
   "platform_components": [
