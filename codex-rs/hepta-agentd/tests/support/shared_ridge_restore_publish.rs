@@ -156,10 +156,7 @@ pub(super) async fn publish_process(root: &Path, scenario: &str) {
     )
     .unwrap();
     fs::rename(staged, root.join("restore.bin")).unwrap();
-    let directory = ManuallyDrop::new(Fixture {
-        root: root.to_path_buf(),
-    })
-    .directory();
+    let directory = ManuallyDrop::new(Fixture::reopen(root.to_path_buf())).directory();
     sync_directory_handle(&directory).unwrap();
     // The sidecar is durable before child publication. A failed publication
     // leaves only untrusted claims; B still requires the owner's exact ACK.

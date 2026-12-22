@@ -22,7 +22,7 @@ impl DurableInferenceControl {
 
     /// Compact a replaceable prefix without changing any retained identity,
     /// live incarnation or current budget obligation. Once Capture, Material
-    /// or Neuron history begins, the complete remaining original event suffix
+    /// Neuron or local-candidate history begins, the complete original event suffix
     /// is retained byte for byte, including subsequent Native events.
     ///
     /// A prefix whose checkpoint would grow cannot be reclaimed in that case.
@@ -57,7 +57,10 @@ impl DurableInferenceControl {
                 .pending_response_bytes()
                 .checked_add(self.features.pending_response_bytes())
                 .ok_or(Error::ArithmeticOverflow)?,
-            self.material.pending_completion_bytes(),
+            self.material
+                .pending_completion_bytes()
+                .checked_add(self.local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             self.neuron.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
         )
@@ -184,6 +187,7 @@ impl DurableInferenceControl {
                 || !self.material.records.is_empty()
                 || !self.neuron.records.is_empty()
                 || !self.features.is_empty()
+                || !self.local_candidate.records.is_empty()
             {
                 self.poisoned = true;
                 return Err(Error::CorruptJournal(
@@ -192,7 +196,12 @@ impl DurableInferenceControl {
             }
             // Preserve the original validated current-state checkpoint behavior,
             // including bounded reconstruction of a large durable revision.
-            checkpoint_state_image(&self.records, &self.native, &self.generation)?
+            checkpoint_state_image(
+                &self.records,
+                &self.native,
+                &self.generation,
+                &self.local_candidate,
+            )?
         };
         let candidate = checkpoint_replay::read(
             std::io::Cursor::new(image.as_slice()),
@@ -226,6 +235,7 @@ impl DurableInferenceControl {
             && self.neuron.records == replayed.neuron.records
             && self.neuron.reservation_owners == replayed.neuron.reservation_owners
             && self.neuron.pending_completion_bytes() == replayed.neuron.pending_completion_bytes()
+            && self.local_candidate == replayed.local_candidate
             && self.generation.records == replayed.generation.records
             && self.generation.reserved_bytes()? == replayed.generation.reserved_bytes()?
             && self.reserved_headroom_bytes
@@ -307,6 +317,7 @@ pub(super) fn checkpoint_state_image(
     records: &BTreeMap<String, RequestRecord>,
     native: &native::NativeJournal,
     generation: &generation::GenerationJournal,
+    local_candidate: &local_candidate::LocalCandidateJournalV1,
 ) -> Result<Vec<u8>, Error> {
     let count = records
         .len()
@@ -319,6 +330,9 @@ pub(super) fn checkpoint_state_image(
     let mut image = format!("{}{count}\n", checkpoint_frame::HEADER).into_bytes();
     for record in records.values() {
         validate_legacy_checkpoint(record)?;
+        if local_candidate.append_source_checkpoint(&mut image, record)? {
+            continue;
+        }
         let json = serde_json::to_string(record)
             .map_err(|_| Error::CorruptJournal("legacy checkpoint encode"))?;
         push_image_line(&mut image, LEGACY_CHECKPOINT_PREFIX, &json)?;

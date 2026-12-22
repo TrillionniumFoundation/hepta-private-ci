@@ -172,6 +172,7 @@ impl DurableInferenceControl {
             &self.records,
             &NativeJournal::default(),
             &super::generation::GenerationJournal::default(),
+            &self.local_candidate,
         )?;
         next_active.extend_from_slice(JOURNAL_PREFIX.as_bytes());
         next_active.extend_from_slice(reference_json.as_bytes());
@@ -202,7 +203,10 @@ impl DurableInferenceControl {
             self.capacity,
             false,
         )?;
-        if replayed.records != self.records || !next.same_retained_state(&replayed.native) {
+        if replayed.records != self.records
+            || replayed.local_candidate != self.local_candidate
+            || !next.same_retained_state(&replayed.native)
+        {
             return Err(Error::CorruptJournal(
                 "native checkpoint replacement replay differs",
             ));

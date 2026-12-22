@@ -305,6 +305,7 @@ impl DurableInferenceControl {
             || !self.neuron.records.is_empty()
             || !self.features.is_empty()
             || !self.generation.records.is_empty()
+            || !self.local_candidate.records.is_empty()
         {
             return Err(Error::InvalidTransition);
         }

@@ -318,7 +318,10 @@ impl DurableInferenceControl {
         let committed_and_reserved = super::budget_io::combined_bytes(
             next_bytes,
             self.capture.pending_response_bytes(),
-            self.material.pending_completion_bytes(),
+            self.material
+                .pending_completion_bytes()
+                .checked_add(self.local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             self.neuron.pending_completion_bytes(),
             reserved,
         )?;

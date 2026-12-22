@@ -17,6 +17,7 @@ pub(super) struct ReplayState {
     pub(super) neuron: neuron::NeuronJournal,
     pub(super) features: feature::NeuronFeatureJournal,
     pub(super) generation: generation::GenerationJournal,
+    pub(super) local_candidate: local_candidate::LocalCandidateJournalV1,
     pub(super) journal_bytes: u64,
     pub(super) dependency_cut: Option<DependencyCut>,
     #[cfg(test)]
@@ -137,6 +138,7 @@ pub(super) fn read(
     let mut neuron = neuron::NeuronJournal::default();
     let mut features = feature::NeuronFeatureJournal::default();
     let mut generation = generation::GenerationJournal::default();
+    let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
     let mut reader = BufReader::new(input);
     let mut journal_bytes = 0_u64;
     let mut line = Vec::new();
@@ -192,9 +194,10 @@ pub(super) fn read(
             && dependency_cut.is_none()
             && (line.starts_with(capture::JOURNAL_PREFIX)
                 || line.starts_with(material::JOURNAL_PREFIX)
-                || line.starts_with(neuron::JOURNAL_PREFIX))
+                || line.starts_with(neuron::JOURNAL_PREFIX)
+                || line.starts_with(local_candidate::JOURNAL_PREFIX))
         {
-            let prefix = maintenance::checkpoint_state_image(&records, &native, &generation)?;
+            let prefix = maintenance::checkpoint_state_image(&records, &native, &generation, &local_candidate)?;
             dependency_cut = Some(DependencyCut {
                 suffix_offset: journal_bytes - count as u64,
                 prefix,
@@ -204,6 +207,11 @@ pub(super) fn read(
             Some((ReplayFamily::Native, native.replay_checkpoint(json)?))
         } else if let Some(json) = line.strip_prefix(native::LEGACY_CHECKPOINT_PREFIX) {
             Some((ReplayFamily::Native, native.replay_legacy_checkpoint(json)?))
+        } else if let Some(json) = line.strip_prefix(local_candidate::SOURCE_CHECKPOINT_PREFIX) {
+            Some((
+                ReplayFamily::Legacy,
+                local_candidate.replay_source_checkpoint(&mut records, json)?,
+            ))
         } else if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
             Some((
                 ReplayFamily::Legacy,
@@ -238,6 +246,7 @@ pub(super) fn read(
                             &records,
                             &native::NativeJournal::default(),
                             &generation,
+                            &local_candidate,
                         )?;
                         dependency_cut = Some(DependencyCut {
                             suffix_offset: journal_bytes - count as u64,
@@ -265,6 +274,9 @@ pub(super) fn read(
             } else {
                 Some((ReplayFamily::Neuron, neuron.replay(json)?))
             }
+        } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
+            local_candidate.replay(json, &records)?;
+            None
         } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
             Some((ReplayFamily::Generation, generation.replay(json)?))
         } else {
@@ -274,26 +286,34 @@ pub(super) fn read(
                 features.validate_settlement(&request_id, observation)?;
             }
             apply_event(&mut records, &event, /*replay*/ true)?;
+            local_candidate.observe_source(&event);
             Some((ReplayFamily::Legacy, request_id))
         };
         if records.len() + native.records.len() + neuron.records.len() + generation.records.len()
             > capacity
             || capture.records.len() > capacity
             || material.records.len() > capacity
+            || local_candidate.records.len() > capacity
         {
             return Err(Error::CapacityExceeded);
         }
         if let Some((family, request_id)) = changed {
             conflicts.check(family, &request_id, &records, &native, &neuron, &generation)?;
         }
-        if !features.is_empty() || !generation.records.is_empty() {
+        if !features.is_empty()
+            || !generation.records.is_empty()
+            || !local_candidate.records.is_empty()
+        {
             let committed_and_reserved = budget_io::combined_bytes(
                 journal_bytes,
                 capture
                     .pending_response_bytes()
                     .checked_add(features.pending_response_bytes())
                     .ok_or(Error::ArithmeticOverflow)?,
-                material.pending_completion_bytes(),
+                material
+                    .pending_completion_bytes()
+                    .checked_add(local_candidate.pending_commit_bytes())
+                    .ok_or(Error::ArithmeticOverflow)?,
                 neuron.pending_completion_bytes(),
                 generation.reserved_bytes()?,
             )?;
@@ -302,14 +322,21 @@ pub(super) fn read(
             }
         }
     }
-    if !features.is_empty() || !neuron.records.is_empty() || !generation.records.is_empty() {
+    if !features.is_empty()
+        || !neuron.records.is_empty()
+        || !generation.records.is_empty()
+        || !local_candidate.records.is_empty()
+    {
         let committed_and_reserved = budget_io::combined_bytes(
             journal_bytes,
             capture
                 .pending_response_bytes()
                 .checked_add(features.pending_response_bytes())
                 .ok_or(Error::ArithmeticOverflow)?,
-            material.pending_completion_bytes(),
+            material
+                .pending_completion_bytes()
+                .checked_add(local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             neuron.pending_completion_bytes(),
             generation.reserved_bytes()?,
         )?;
@@ -326,6 +353,7 @@ pub(super) fn read(
         neuron,
         features,
         generation,
+        local_candidate,
         journal_bytes,
         dependency_cut,
         #[cfg(test)]

@@ -17,6 +17,16 @@ codex_rust_crate(
     crate_name = "codex_hepta_infer_worker_host",
     extra_binaries = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+    integration_test_dependency_replacements = {
+        "hepta-infer-worker-host-generation_execution-test": {
+            "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+            "//codex-rs/hepta-ndu": "//codex-rs/hepta-ndu:hepta-ndu-test-lib",
+        },
+    },
+    integration_test_library_targets = {
+        "hepta-infer-worker-host-generation_execution-test": ":hepta-infer-worker-host-test-lib",
+    },
+    integration_test_use_workspace_launcher = True,
     unit_test_extra_binaries = [
         "//codex-rs/bwrap:bwrap",
         "//codex-rs/cli:codex",

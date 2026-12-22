@@ -79,6 +79,8 @@ use agent_output::AgentOutput;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_generation.rs"]
+mod generation;
 #[path = "native_control_backend.rs"]
 mod control_backend;
 #[path = "native_reconciliation_history.rs"]
@@ -95,6 +97,12 @@ use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeIntelligenceRunBinding;
+pub use generation::NativeGenerationActionV1;
+pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationProfileV1;
+pub use generation::NativeGenerationRunOutputV1;
+pub use generation::NativeGenerationStatusV1;
+pub use generation::NativeGenerationStepV1;
 pub use replay::NativeDevOwnerRecordReceiptV1;
 pub use replay::NativeDevOwnerStoredTurnV1;
 pub use replay::NativeStoredTurnV1;

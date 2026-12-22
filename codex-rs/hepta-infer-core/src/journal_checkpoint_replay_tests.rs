@@ -158,7 +158,12 @@ fn assert_rejected(text: &str, expected: Error) {
 fn checkpoint(text: &str) -> String {
     let state = replay(text);
     String::from_utf8(
-        maintenance::checkpoint_state_image(&state.records, &state.native, &state.generation)
+        maintenance::checkpoint_state_image(
+            &state.records,
+            &state.native,
+            &state.generation,
+            &state.local_candidate,
+        )
             .unwrap(),
     )
     .unwrap()

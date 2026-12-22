@@ -87,9 +87,7 @@ async fn restore_process(root: &Path, scenario: &str) {
         );
         result
     };
-    let files = ManuallyDrop::new(Fixture {
-        root: path("ledger_root"),
-    });
+    let files = ManuallyDrop::new(Fixture::reopen(path("ledger_root")));
     let witness =
         LedgerWitnessStore::recover(files.file("witness"), digest("production-ledger-binding"))
             .unwrap();

@@ -482,6 +482,49 @@ impl<D: ModelDriver> InferenceWorker<D> {
         })
     }
 
+    fn validate_run_request(
+        &self,
+        now_ms: u64,
+        model_id: &str,
+        request: &WorkerRequest,
+    ) -> Result<(), Error> {
+        self.validate_current_grant(now_ms)?;
+        validate_identity(model_id, "model")?;
+        validate_request(now_ms, request)?;
+        if self.active_requests.contains_key(&request.request_id) {
+            return Err(Error::RequestCapacity);
+        }
+        let request_limit = self.grant.maximum_active_requests.min(MAX_ACTIVE_REQUESTS);
+        if self.active_requests.len() >= request_limit {
+            return Err(Error::RequestCapacity);
+        }
+        // The grant covers every resident model, not just the selected one.
+        self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total
+                    .checked_add(model.handle.observed_memory_bytes)
+                    .ok_or(Error::ArithmeticOverflow)
+            })?;
+        let loaded = self.models.get(model_id).ok_or(Error::ModelNotLoaded)?;
+        if request.model_digest != loaded.manifest.model_digest
+            || request.reservation_model_digest != loaded.manifest.model_digest
+        {
+            return Err(Error::ModelMismatch);
+        }
+        if request.maximum_tokens > loaded.manifest.maximum_tokens
+            || request.maximum_tokens > request.reservation_maximum_tokens
+        {
+            return Err(Error::TokenLimit);
+        }
+        if request.payload_digest != request.lease_payload_digest {
+            return Err(Error::PayloadMismatch);
+        }
+        Ok(())
+    }
+
     fn validate_current_grant(&self, now_ms: u64) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::IndeterminateLifecycle);
@@ -1129,6 +1172,16 @@ pub use granite_shadow_v7::GraniteShadowSummaryV7;
 pub use granite_shadow_v7::ShadowAdmissionErrorV7;
 pub use granite_shadow_v7::ShadowCellSummaryV7;
 pub use granite_shadow_v7::read_shadow_granite_v3_v7;
+
+#[path = "model_worker_generation.rs"]
+mod generation;
+pub use generation::GenerationOutputValidatorV1;
+pub use generation::GenerationWorkerErrorV1;
+pub use generation::GenerationWorkerEvidenceV1;
+pub use generation::GenerationWorkerInterpretationV1;
+pub use generation::GenerationWorkerSessionV1;
+pub use generation::GenerationWorkerStepReceiptV1;
+pub use generation::LocalCandidateCompletionErrorV1;
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]

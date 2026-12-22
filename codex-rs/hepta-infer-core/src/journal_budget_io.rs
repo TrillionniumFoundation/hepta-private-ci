@@ -108,7 +108,9 @@ impl DurableInferenceControl {
             pending_response_bytes
                 .checked_add(self.features.pending_response_bytes())
                 .ok_or(Error::ArithmeticOverflow)?,
-            pending_material_bytes,
+            pending_material_bytes
+                .checked_add(self.local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             pending_neuron_bytes,
             pending_generation_bytes,
         )
@@ -200,7 +202,9 @@ impl DurableInferenceControl {
             pending_response_bytes
                 .checked_add(self.features.pending_response_bytes())
                 .ok_or(Error::ArithmeticOverflow)?,
-            pending_material_bytes,
+            pending_material_bytes
+                .checked_add(self.local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             pending_neuron_bytes,
             pending_generation_bytes,
         )
@@ -218,7 +222,33 @@ impl DurableInferenceControl {
                 .pending_response_bytes()
                 .checked_add(pending_feature_bytes)
                 .ok_or(Error::ArithmeticOverflow)?,
-            self.material.pending_completion_bytes(),
+            self.material
+                .pending_completion_bytes()
+                .checked_add(self.local_candidate.pending_commit_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
+            self.neuron.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+        )
+    }
+
+    pub(super) fn append_with_local_candidate_reserve(
+        &mut self,
+        encoded: &str,
+        pending_local_candidate_bytes: u64,
+    ) -> Result<(), Error> {
+        // Combine each family once; the common append still owns poison,
+        // retained terminal headroom, physical flush/sync and WAL metrics.
+        self.append_with_combined_responses(
+            encoded,
+            self.reserved_headroom_bytes,
+            self.capture
+                .pending_response_bytes()
+                .checked_add(self.features.pending_response_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
+            self.material
+                .pending_completion_bytes()
+                .checked_add(pending_local_candidate_bytes)
+                .ok_or(Error::ArithmeticOverflow)?,
             self.neuron.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
         )

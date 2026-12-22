@@ -38,6 +38,7 @@ impl CheckpointFrame {
             return Ok(true);
         }
         let checkpoint = line.starts_with(super::LEGACY_CHECKPOINT_PREFIX)
+            || line.starts_with(super::local_candidate::SOURCE_CHECKPOINT_PREFIX)
             || line.starts_with(super::native::CHECKPOINT_PREFIX)
             || line.starts_with(super::native::LEGACY_CHECKPOINT_PREFIX)
             || line.starts_with(super::generation::CHECKPOINT_PREFIX);

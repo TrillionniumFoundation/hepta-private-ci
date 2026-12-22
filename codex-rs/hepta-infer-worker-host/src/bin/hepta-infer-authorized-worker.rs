@@ -58,6 +58,15 @@ async fn main() -> Result<()> {
         ) {
             return Err("native turn capture is only supported by hepta-infer-worker".into());
         }
+        if matches!(
+            flag.as_str(),
+            "--output-generation-profile" | "--output-generation-session-id"
+        ) {
+            return Err(
+                "output generation requires per-step authority and is only supported by hepta-infer-worker"
+                    .into(),
+            );
+        }
         let value = arguments.next().ok_or("missing argument value")?;
         match flag.as_str() {
             "--execution-trust-store" => trust_path = Some(PathBuf::from(value)),
@@ -107,6 +116,7 @@ async fn main() -> Result<()> {
         remember_dev_owner: false,
         final_use_authority_config,
         intelligence,
+        output_generation: None,
         timeout_ms,
     } = options else {
         return Err("native turn capture is only supported by hepta-infer-worker".into());

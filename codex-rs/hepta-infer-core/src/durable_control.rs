@@ -52,6 +52,8 @@ pub mod capture;
 pub mod feature;
 #[path = "neuron_feature_readback.rs"]
 mod feature_readback;
+#[path = "local_candidate_completion.rs"]
+pub mod local_candidate;
 #[path = "native_turn_material.rs"]
 pub mod material;
 #[path = "native_control.rs"]
@@ -197,7 +199,7 @@ pub struct JournalCompactionReceipt {
     pub legacy_records: usize,
     pub native_records: usize,
     pub generation_records: usize,
-    /// Includes every retained family: legacy/native and Capture/Material/Neuron/Generation.
+    /// Includes every retained family, including pending local candidate completion.
     pub reserved_headroom_bytes: u64,
 }
 
@@ -262,9 +264,10 @@ pub struct DurableInferenceControl {
     neuron: neuron::NeuronJournal,
     features: feature::NeuronFeatureJournal,
     generation: generation::GenerationJournal,
+    local_candidate: local_candidate::LocalCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
-    // Legacy/native liabilities; the other four families retain their own reserves.
+    // Legacy/native liabilities; the optional families retain their own reserves.
     reserved_headroom_bytes: u64,
     poisoned: bool,
     metrics: Option<Arc<dyn PhaseMetricSinkV1>>,
@@ -488,6 +491,7 @@ impl DurableInferenceControl {
             neuron,
             features,
             generation,
+            local_candidate,
             journal_bytes,
             ..
         } = replayed;
@@ -502,6 +506,7 @@ impl DurableInferenceControl {
             neuron,
             features,
             generation,
+            local_candidate,
             capacity,
             journal_bytes,
             reserved_headroom_bytes,
@@ -753,6 +758,7 @@ impl DurableInferenceControl {
         )?;
         let encoded = format!("{}\n", encode_event(&event));
         self.append_preserving_headroom(&encoded, headroom_after)?;
+        self.local_candidate.observe_source(&event);
         self.records.insert(request_id, prepared);
         self.reserved_headroom_bytes = headroom_after;
         Ok(result)

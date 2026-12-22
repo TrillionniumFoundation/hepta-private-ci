@@ -29,10 +29,7 @@ async fn publish(root: &Path, scenario: &str) {
     drop(store);
     let automation_root = _root.keep();
     assert!(automation_root.starts_with(root));
-    let directory = ManuallyDrop::new(Fixture {
-        root: root.to_path_buf(),
-    })
-    .directory();
+    let directory = ManuallyDrop::new(Fixture::reopen(root.to_path_buf())).directory();
     let mut entries = Vec::new();
     for head in heads {
         let Head {
