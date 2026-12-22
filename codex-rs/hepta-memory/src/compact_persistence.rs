@@ -33,6 +33,15 @@ pub(crate) fn decode_compact_event(
     replay_memo::decode(text)
 }
 
+/// Decode an exact current payload with a bounded row-position lookup hint.
+/// The position selects no authority: complete JSON equality is mandatory.
+pub(crate) fn decode_compact_event_at(
+    text: &str,
+    position: usize,
+) -> Result<CompactPersistenceEvent, serde_json::Error> {
+    replay_memo::decode_at(text, position)
+}
+
 // Version 2 binds every persisted event to the complete compact fence.  The
 // previous v1 event shape only carried generation/token, which allowed a
 // journal to be reopened under a different authority or owner epoch.  v1

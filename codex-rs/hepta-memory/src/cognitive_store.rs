@@ -49,6 +49,9 @@ use crate::framing::frame_part;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+
+#[path = "cognitive_schema_memo.rs"]
+mod schema_memo;
 pub use recovery::CognitiveRecoveryAnchor;
 pub use recovery::CognitiveRecoveryError;
 pub use recovery::CognitiveRecoveryRequirement;
@@ -627,24 +630,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
         }
         schema_oracle_parts.push(((*name).to_string(), object_type, sql));
     }
-    schema_oracle_parts.sort_by(|left, right| left.0.cmp(&right.0));
-    let mut schema_hasher = Sha256::new();
-    frame_part(
-        &mut schema_hasher,
-        b"hepta:cognitive:required-schema-oracle:v1",
-    );
-    frame_part(
-        &mut schema_hasher,
-        &u64::try_from(schema_oracle_parts.len())
-            .unwrap_or(u64::MAX)
-            .to_be_bytes(),
-    );
-    for (name, object_type, sql) in &schema_oracle_parts {
-        frame_part(&mut schema_hasher, name.as_bytes());
-        frame_part(&mut schema_hasher, object_type.as_bytes());
-        frame_part(&mut schema_hasher, sql.as_bytes());
-    }
-    let schema_oracle = Sha256Digest::from_sha256_output(schema_hasher.finalize());
+    let schema_oracle = schema_memo::digest(schema_oracle_parts);
     if schema_oracle.as_str() != REQUIRED_SCHEMA_ORACLE_SHA256 {
         return Err(CognitiveStoreError::Corrupt(format!(
             "required cognitive schema definition oracle mismatch: {}",

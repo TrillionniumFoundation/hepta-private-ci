@@ -7,6 +7,7 @@
 //! database identity, transaction, lease check or successful replay is retained.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::OnceLock;
 
@@ -22,6 +23,7 @@ const MAX_RETAINED_PAYLOAD_BYTES: usize = 16 * 1024 * 1024;
 static PURE_CALCULATIONS: OnceLock<Mutex<Memo>> = OnceLock::new();
 
 struct Decoded {
+    text: Arc<str>,
     event: CompactPersistenceEvent,
 }
 
@@ -36,7 +38,8 @@ struct Calculated {
 /// These are optimization budgets, not new accepted-input or heap limits.
 #[derive(Default)]
 struct Memo {
-    decoded: BTreeMap<String, Decoded>,
+    decoded: BTreeMap<Arc<str>, Arc<Decoded>>,
+    position_hints: Vec<Option<Arc<Decoded>>>,
     calculated: BTreeMap<String, Calculated>,
     retained_bytes: usize,
 }
@@ -48,6 +51,18 @@ pub(super) fn decode(text: &str) -> Result<CompactPersistenceEvent, serde_json::
         return memo.decode(text);
     }
     // Contention, poison and oversized keys are all ordinary cache misses.
+    serde_json::from_str(text)
+}
+
+pub(super) fn decode_at(
+    text: &str,
+    position: usize,
+) -> Result<CompactPersistenceEvent, serde_json::Error> {
+    if text.len() <= MAX_INPUT_PAYLOAD_BYTES
+        && let Ok(mut memo) = PURE_CALCULATIONS.get_or_init(Mutex::default).try_lock()
+    {
+        return memo.decode_at(text, position);
+    }
     serde_json::from_str(text)
 }
 
@@ -80,13 +95,39 @@ impl Memo {
             && let Some(total) = self.retained_bytes.checked_add(retained_bytes)
             && total <= MAX_RETAINED_PAYLOAD_BYTES
         {
+            let text: Arc<str> = Arc::from(text);
             self.decoded.insert(
-                text.to_owned(),
-                Decoded {
+                Arc::clone(&text),
+                Arc::new(Decoded {
+                    text,
                     event: event.clone(),
-                },
+                }),
             );
             self.retained_bytes = total;
+        }
+        Ok(event)
+    }
+
+    fn decode_at(
+        &mut self,
+        text: &str,
+        position: usize,
+    ) -> Result<CompactPersistenceEvent, serde_json::Error> {
+        if let Some(decoded) = self.position_hints.get(position).and_then(Option::as_ref)
+            && decoded.text.as_ref() == text
+        {
+            return Ok(decoded.event.clone());
+        }
+        let event = self.decode(text)?;
+        if position < MAX_ENTRIES_PER_MAP
+            && let Some(decoded) = self.decoded.get(text)
+        {
+            if self.position_hints.len() <= position {
+                self.position_hints.resize_with(position + 1, || None);
+            }
+            // Both the map and this hint own the same complete text/event.
+            // No second payload copy or accepted journal state is retained.
+            self.position_hints[position] = Some(Arc::clone(decoded));
         }
         Ok(event)
     }
@@ -168,3 +209,7 @@ fn event_payload_bytes(event: &CompactPersistenceEvent) -> Option<usize> {
 #[cfg(test)]
 #[path = "compact_replay_memo_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "compact_decode_hint_tests.rs"]
+mod position_hint_tests;
