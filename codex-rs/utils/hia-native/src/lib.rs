@@ -61,6 +61,7 @@ impl Error for NativeAbiError {}
     feature = "tabular-statistics",
     feature = "objective-timestamp",
     feature = "intuition-request-admission",
+    feature = "intuition-routing",
     feature = "intuition-distribution",
     feature = "intuition-selection",
     feature = "intuition-assignment",
@@ -467,3 +468,8 @@ pub use artifact_lifecycle::artifact_lifecycle;
 mod ledger_validation;
 #[cfg(feature = "ledger-validation")]
 pub use ledger_validation::ledger_validation;
+
+#[cfg(feature = "intuition-routing")]
+mod intuition_routing;
+#[cfg(feature = "intuition-routing")]
+pub use intuition_routing::intuition_routing;

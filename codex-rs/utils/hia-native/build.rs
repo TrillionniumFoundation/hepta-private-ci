@@ -32,6 +32,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");
     }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_ROUTING").is_some() {
+        link_native("intuition_routing");
+    }
     if std::env::var_os("CARGO_FEATURE_INTUITION_REQUEST_ADMISSION").is_some() {
         link_native("intuition_request_admission");
     }

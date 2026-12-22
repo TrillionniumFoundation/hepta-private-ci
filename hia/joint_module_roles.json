@@ -3312,6 +3312,53 @@
       "source_revision": "91bd22c250ff257b72eb1dbd87ccac79a9233d1d",
       "source_git_blob": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350",
       "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b"
+    },
+    {
+      "module": "intuition_routing",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_routing.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original stable eligible filtering and HighRisk/ProfileSlowPath/empty-eligible precedence, after ordered request admission. Its pure route is consumed only after the original assignment validator succeeds. The existing selection/distribution kernels, canonical request encoding, authenticated outer checks, receipt binding and single writers retain their positions.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-routing"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-routing"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-routing"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_routing_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "5335ab8508929df112bc4f84ea5f5b84eb571c88",
+      "abi_contract": "hia/intuition_routing.buffer_contract.json",
+      "source_sha256": "7650a0d104d7b732e3f27fd53932bc03171fce0b93fd3ca8703d93958dfbce0e",
+      "source_git_blob": "4a8f01361ff4f9f2b53ae9ec472f9edd94b076ea"
     }
   ],
   "platform_components": [
