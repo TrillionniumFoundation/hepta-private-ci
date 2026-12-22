@@ -1,0 +1,97 @@
+{
+  "schema": "codex.hia.sqlite-owned-resource-package.v7",
+  "target": "x86_64-unknown-linux-gnu",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "hia": {
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "abi_probe": [
+      7,
+      40,
+      288,
+      40,
+      32,
+      40,
+      32,
+      8,
+      8,
+      4,
+      208,
+      152,
+      128,
+      10,
+      18446744073709551615
+    ]
+  },
+  "sqlite": {
+    "name": "libsqlite3-sys",
+    "version": "0.39.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3",
+    "runtime_version": "3.54.1",
+    "member_sha256": {
+      "sqlite3/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+      "sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+      "build.rs": "769b31370a41aa722e1d5a530012432c985bb142eab34d095481ffd1a3436e1b"
+    },
+    "retained_optional_members": [
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE"
+    ],
+    "compile_flags": [
+      "-DSQLITE_CORE",
+      "-DSQLITE_DEFAULT_FOREIGN_KEYS=1",
+      "-DSQLITE_ENABLE_API_ARMOR",
+      "-DSQLITE_ENABLE_COLUMN_METADATA",
+      "-DSQLITE_ENABLE_DBSTAT_VTAB",
+      "-DSQLITE_ENABLE_FTS3",
+      "-DSQLITE_ENABLE_FTS3_PARENTHESIS",
+      "-DSQLITE_ENABLE_FTS5",
+      "-DSQLITE_ENABLE_JSON1",
+      "-DSQLITE_ENABLE_LOAD_EXTENSION=1",
+      "-DSQLITE_ENABLE_RTREE",
+      "-DSQLITE_ENABLE_STAT4",
+      "-DSQLITE_SOUNDEX",
+      "-DSQLITE_THREADSAFE=1",
+      "-DSQLITE_USE_URI",
+      "-DHAVE_USLEEP=1",
+      "-DHAVE_ISNAN",
+      "-D_POSIX_THREAD_SAFE_FUNCTIONS",
+      "-DHAVE_LOCALTIME_R"
+    ],
+    "optional_unlock_notify": false,
+    "optional_preupdate_session_sqlcipher": false,
+    "original_cargo_profile_equivalence": false
+  },
+  "c_flags": [
+    "-std=gnu11",
+    "-O2",
+    "-g0",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wpedantic"
+  ],
+  "link_flags": [
+    "-shared",
+    "-Wl,-z,defs",
+    "-Wl,-z,relro",
+    "-Wl,-z,now",
+    "-Wl,-z,noexecstack",
+    "-Wl,--build-id=none",
+    "-Wl,-Bsymbolic-functions"
+  ],
+  "qualification_scope": {
+    "artifact_build_and_abi_only": true,
+    "transaction_behavior": false,
+    "whole_product_writer": false,
+    "old_v6_identity_supplied": false,
+    "sqlx_writer_retired": false
+  },
+  "ownership": {
+    "policy": "HIA transaction, delivery ACK and close transitions",
+    "resources": "C SQLite handles and copied rows",
+    "build": "Python orchestration and GNU compiler/linker"
+  }
+}
