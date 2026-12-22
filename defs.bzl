@@ -484,9 +484,8 @@ def codex_rust_crate(
     for binary, main in binaries.items():
         binary_library = binary_library_targets.get(binary, name)
         opt_in_features = opt_in_features_by_binary.get(binary, [])
-        binary_kwargs = {}
+        binary_kwargs = {"crate_features": crate_features + opt_in_features}
         if opt_in_features:
-            binary_kwargs["crate_features"] = crate_features + opt_in_features
             binary_kwargs["tags"] = ["manual"]
         binary_maybe_deps = [
             binary_library if dependency == name else dependency

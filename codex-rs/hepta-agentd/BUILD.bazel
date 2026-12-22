@@ -46,6 +46,8 @@ _NATIVE_MEMORY_TEST_DATA = [
 codex_rust_crate(
     name = "hepta-agentd",
     compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    # Match Cargo defaults on the ordinary library and product binaries.
+    crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
