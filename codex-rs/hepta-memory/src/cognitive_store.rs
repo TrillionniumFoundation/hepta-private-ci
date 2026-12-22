@@ -1742,3 +1742,7 @@ mod gate_tests;
 #[cfg(test)]
 #[path = "cognitive_write_task_tests.rs"]
 mod owned_task_tests;
+
+#[cfg(test)]
+#[path = "cognitive_domain_write_cancellation_tests.rs"]
+mod domain_write_cancellation_tests;
