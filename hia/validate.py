@@ -53,6 +53,8 @@ import target_provenance
 import qualification_custody as custody
 import qualification_transport as transport
 import consumer_qualification as qualification
+import sqlite_durable_session_v6_ci as sqlite_v6
+import sqlite_owned_resource_v7_ci as sqlite_v7
 
 
 def require(condition, message):
@@ -137,7 +139,9 @@ def manifest(repo):
             "domain_abi_modules": domain_abi,
             "source_hashes": sources, "module_count": len(modules),
             "platform_components": platform_names, "platform_count": len(platform_rows),
-            "roles_sha256": sha(repo / "hia/joint_module_roles.json")}
+            "roles_sha256": sha(repo / "hia/joint_module_roles.json"),
+            "sqlite_durable_session_v6": sqlite_v6.required(repo),
+            "sqlite_owned_resource_v7": sqlite_v7.required(repo)}
 
 
 def git_oracles(repo):
@@ -289,6 +293,39 @@ def junit_result(path, log, selection=None):
     else:
         result.update(admit_result(selection, cases, skipped))
     return result
+
+
+def sqlite_v6_container_controls(run, repo, environment, dependency):
+    """Execute and retain the four real lifecycle controls on this run's image."""
+    report = run.output / "reports/sqlite-v6-container-lifecycle-controls.json"
+
+    def check(_):
+        result = positive_report(report, "checks")
+        value = json.loads(report.read_text())
+        modes = ("normal", "guarded-signal", "deadline", "pending-start")
+        require(value.get("schema") == "codex.hia.sqlite-v6-container-controls.v1"
+                and result["checks"] == 4 and value.get("automatic_retries") == 0
+                and value.get("fixture_only") is True
+                and value.get("product_tests_executed") is False
+                and value.get("source_producer_executed") is False
+                and value.get("original_producer_budgets_changed") is False
+                and [case["mode"] for case in value["cases"]] == list(modes)
+                and all(case["status"] == "passed" for case in value["cases"]),
+                "V6 container lifecycle control scope or complete case set differs")
+        artifacts = report.parent / (report.stem + ".artifacts")
+        retained = sqlite_v7.seal(artifacts, run.output / "sqlite-v6-container-controls-evidence.tar.gz")
+        run.summary["sqlite_v6_container_lifecycle"] = {
+            "report": sqlite_v7.producer().regular(report), **retained,
+            "case_modes": list(modes), "product_tests_executed": False,
+        }
+        run.save()
+        return result
+
+    return run.stage(
+        "sqlite-v6-container-lifecycle-controls",
+        [sys.executable, repo / "hia/tests/test_sqlite_durable_session_v6_containers.py",
+         "--toolchain", run.output / sqlite_v6.ROOT / "toolchain/toolchain.json",
+         "--report", report], cwd=repo, env=environment, depends=(dependency,), check=check)
 
 
 class Run:
@@ -805,7 +842,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
     for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
                  "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CODEX_HIA_SIMILAR_POLICY_CONFIG",
                  "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD", "CARGO_TARGET_DIR", "RUSTC", "CARGO_BUILD_RUSTC",
-                 "HIA_ORACLE_RUSTC"):
+                 "HIA_ORACLE_RUSTC", sqlite_v6.ENVIRONMENT, "HIA_SQLITE_DURABLE_SESSION_BRIDGE_SHA256",
+                 sqlite_v7.ENVIRONMENT, sqlite_v7.FIXTURE_ENVIRONMENT):
         base.pop(name, None)
     try:
         source = run.stage("source", check=lambda _: source_state(repo))
@@ -903,6 +941,17 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             # The selected build remains unusable until its fresh source evidence is admitted.
             build = run.stage("native-source-preparation", depends=(source, compiler, build), check=prepared_source)
             preparation_dependency = (build,)
+        v6_stage, v6_environment = None, {}
+        if data.get("sqlite_durable_session_v6", False):
+            v6_stage, v6_environment = sqlite_v6.prepare(
+                run, repo, hepta, base, (source, compiler, build, rust),
+                build if build["name"] == "native-source-preparation" else None, sys.executable)
+            v6_stage = sqlite_v6_container_controls(run, repo, base, v6_stage)
+        v7_stage, v7_environment = None, {}
+        if data.get("sqlite_owned_resource_v7", False):
+            v7_stage, v7_environment = sqlite_v7.prepare(
+                run, repo, hepta, base, (source, compiler, build, rust),
+                build if build["name"] == "native-source-preparation" else None, sys.executable)
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
             ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
@@ -1024,6 +1073,13 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 command.extend(shared_ndu_arguments)
                 deps += (shared_ndu,)
             gate_environment = native_env
+            if name == "bridge-feature-routes" and v6_stage is not None:
+                deps += (v6_stage,)
+                gate_environment = {**gate_environment, **v6_environment}
+            if name == "bridge-feature-routes" and v7_stage is not None:
+                deps += (v7_stage,)
+                gate_environment = {**gate_environment, **{
+                    key: value for key, value in v7_environment.items() if key == sqlite_v7.ENVIRONMENT}}
             if script in ("test_tabular_statistics_abi.py",
                           "test_tabular_cell_bounds_abi.py",
                           "test_cognitive_learned_order_abi.py",
@@ -1142,6 +1198,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
                                  "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
                                  cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
+            if v7_stage is not None:
+                sqlite_v7.owner_tests(
+                    run, repo, config, {**native_env, **v7_environment},
+                    (source, source_retained, obligations, rust, build, configured, claims["native"], v7_stage),
+                    owner_command, junit_result)
             # Owners are separate invocations so a broken crate cannot hide the other
             # results or turn a zero-test crate into a successful aggregate count.
             for owner in owners:
@@ -1167,6 +1228,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 require(sha(Path(path)) == expected, "external nextest configuration changed: " + path)
             for path, expected in run.summary["external_artifact_hashes"].items():
                 require(sha(Path(path)) == expected, "external runtime fixture changed: " + path)
+            if v6_stage is not None and v6_stage["status"] == "passed":
+                sqlite_v6.recheck(output, run.summary)
+            if v7_stage is not None and v7_stage["status"] == "passed":
+                sqlite_v7.recheck(output, run.summary)
             return {"unchanged": True}
         postcheck = run.stage("inputs-unchanged", check=unchanged)
         if complete_consumers:

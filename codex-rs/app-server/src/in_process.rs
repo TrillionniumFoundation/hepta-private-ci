@@ -333,26 +333,61 @@ impl InProcessClientHandle {
     /// Requests runtime shutdown and waits for worker termination.
     ///
     /// Shutdown is bounded by internal timeouts and may abort background tasks
-    /// if graceful drain does not complete in time.
+    /// if graceful drain does not complete in time. Missing acknowledgement,
+    /// failed runtime joins, and forced termination return an error after cleanup.
     pub async fn shutdown(self) -> IoResult<()> {
         let mut runtime_handle = self.runtime_handle;
         let (done_tx, done_rx) = oneshot::channel();
 
-        if self
+        let acknowledged = if self
             .client
             .client_tx
             .send(InProcessClientMessage::Shutdown { done_tx })
             .await
             .is_ok()
         {
-            let _ = timeout(SHUTDOWN_ACK_TIMEOUT, done_rx).await;
-        }
+            match timeout(SHUTDOWN_ACK_TIMEOUT, done_rx).await {
+                Ok(Ok(())) => Ok(()),
+                Ok(Err(_)) => Err(IoError::new(
+                    ErrorKind::BrokenPipe,
+                    "in-process runtime stopped without acknowledging shutdown",
+                )),
+                Err(_) => Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process shutdown acknowledgement timed out",
+                )),
+            }
+        } else {
+            Err(IoError::new(
+                ErrorKind::BrokenPipe,
+                "in-process runtime stopped before accepting shutdown",
+            ))
+        };
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
-            runtime_handle.abort();
-            let _ = runtime_handle.await;
+        // An acknowledgement failure must not skip joining or disposing the
+        // runtime. Both waits retain their original budgets.
+        let joined = match timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
+            Ok(Ok(())) => Ok(()),
+            Ok(Err(error)) => Err(IoError::other(format!(
+                "in-process runtime shutdown task failed: {error}"
+            ))),
+            Err(_) => {
+                runtime_handle.abort();
+                let _ = runtime_handle.await;
+                Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process runtime required forced termination",
+                ))
+            }
+        };
+        match (acknowledged, joined) {
+            (Ok(()), Ok(())) => Ok(()),
+            (Err(error), Ok(())) | (Ok(()), Err(error)) => Err(error),
+            (Err(acknowledgement), Err(join)) => Err(IoError::new(
+                acknowledgement.kind(),
+                format!("{acknowledgement}; {join}"),
+            )),
         }
-        Ok(())
     }
 
     pub fn sender(&self) -> InProcessClientSender {
@@ -568,9 +603,10 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
             processor
                 .connection_closed(IN_PROCESS_CONNECTION_ID, &session)
                 .await;
-            processor.clear_all_thread_listeners().await;
-            processor.drain_background_tasks().await;
-            processor.shutdown_threads().await;
+            let listeners_cleared = processor.clear_all_thread_listeners().await;
+            let background_drained = processor.drain_background_tasks().await;
+            let threads_drained = processor.shutdown_threads().await;
+            listeners_cleared && background_drained && threads_drained
         });
         let mut pending_request_responses =
             HashMap::<RequestId, oneshot::Sender<PendingClientRequestResponse>>::new();
@@ -764,19 +800,37 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
             )));
         }
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
-            processor_handle.abort();
-            let _ = processor_handle.await;
-        }
+        let processor_drained = match timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
+            Ok(Ok(drained)) => drained,
+            Ok(Err(error)) => {
+                warn!("in-process processor shutdown task failed: {error}");
+                false
+            }
+            Err(_) => {
+                processor_handle.abort();
+                let _ = processor_handle.await;
+                warn!("in-process processor shutdown timed out");
+                false
+            }
+        };
         let _ = outbound_shutdown_tx.send(());
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut outbound_handle).await {
-            outbound_handle.abort();
-            let _ = outbound_handle.await;
-        }
+        let outbound_drained = match timeout(SHUTDOWN_TIMEOUT, &mut outbound_handle).await {
+            Ok(Ok(())) => true,
+            Ok(Err(error)) => {
+                warn!("in-process outbound shutdown task failed: {error}");
+                false
+            }
+            Err(_) => {
+                outbound_handle.abort();
+                let _ = outbound_handle.await;
+                warn!("in-process outbound shutdown timed out");
+                false
+            }
+        };
 
         analytics_events_flush_client.flush().await;
 
-        if let Some(done_tx) = shutdown_ack {
+        if let Some(done_tx) = shutdown_ack.filter(|_| processor_drained && outbound_drained) {
             let _ = done_tx.send(());
         }
     });
@@ -1093,5 +1147,101 @@ mod tests {
                 completed_at_ms: 0,
             })
         ));
+    }
+
+    #[tokio::test]
+    async fn in_process_shutdown_rejects_missing_ack_after_releasing_runtime_owner() {
+        let (client_tx, mut client_rx) = mpsc::channel(1);
+        let (_event_tx, event_rx) = mpsc::channel(1);
+        let owner = Arc::new(());
+        let owner_after_drop = Arc::downgrade(&owner);
+        let runtime_handle = tokio::spawn(async move {
+            let _owner = owner;
+            match client_rx.recv().await {
+                Some(InProcessClientMessage::Shutdown { done_tx }) => drop(done_tx),
+                _ => panic!("expected shutdown request"),
+            }
+        });
+        let client = InProcessClientHandle {
+            client: InProcessClientSender { client_tx },
+            event_rx,
+            runtime_handle,
+            _test_codex_home: None,
+        };
+        let error = client
+            .shutdown()
+            .await
+            .expect_err("missing ACK is a failure");
+        assert_eq!(error.kind(), ErrorKind::BrokenPipe);
+        assert!(error.to_string().contains("without acknowledging shutdown"));
+        assert!(owner_after_drop.upgrade().is_none());
+    }
+
+    #[tokio::test]
+    async fn in_process_shutdown_rejects_runtime_panic_after_ack() {
+        let (client_tx, mut client_rx) = mpsc::channel(1);
+        let (_event_tx, event_rx) = mpsc::channel(1);
+        let owner = Arc::new(());
+        let owner_after_drop = Arc::downgrade(&owner);
+        let runtime_handle: tokio::task::JoinHandle<()> = tokio::spawn(async move {
+            let _owner = owner;
+            match client_rx.recv().await {
+                Some(InProcessClientMessage::Shutdown { done_tx }) => {
+                    let _ = done_tx.send(());
+                }
+                _ => panic!("expected shutdown request"),
+            }
+            panic!("runtime failed after acknowledgement");
+        });
+        let client = InProcessClientHandle {
+            client: InProcessClientSender { client_tx },
+            event_rx,
+            runtime_handle,
+            _test_codex_home: None,
+        };
+        let error = client
+            .shutdown()
+            .await
+            .expect_err("ACK does not replace a successful join");
+        assert_eq!(error.kind(), ErrorKind::Other);
+        assert!(error.to_string().contains("shutdown task failed"));
+        assert!(
+            error
+                .to_string()
+                .contains("runtime failed after acknowledgement")
+        );
+        assert!(owner_after_drop.upgrade().is_none());
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn in_process_shutdown_timeout_still_disposes_runtime_owner() {
+        let (client_tx, mut client_rx) = mpsc::channel(1);
+        let (_event_tx, event_rx) = mpsc::channel(1);
+        let owner = Arc::new(());
+        let owner_after_drop = Arc::downgrade(&owner);
+        let runtime_handle = tokio::spawn(async move {
+            let _owner = owner;
+            let _done_tx = match client_rx.recv().await {
+                Some(InProcessClientMessage::Shutdown { done_tx }) => done_tx,
+                _ => panic!("expected shutdown request"),
+            };
+            std::future::pending::<()>().await;
+        });
+        let client = InProcessClientHandle {
+            client: InProcessClientSender { client_tx },
+            event_rx,
+            runtime_handle,
+            _test_codex_home: None,
+        };
+        let started = tokio::time::Instant::now();
+        let error = client
+            .shutdown()
+            .await
+            .expect_err("forced termination is not success");
+        assert_eq!(error.kind(), ErrorKind::TimedOut);
+        assert!(error.to_string().contains("acknowledgement timed out"));
+        assert!(error.to_string().contains("forced termination"));
+        assert!(started.elapsed() >= SHUTDOWN_ACK_TIMEOUT + SHUTDOWN_TIMEOUT);
+        assert!(owner_after_drop.upgrade().is_none());
     }
 }

@@ -1526,8 +1526,8 @@ impl ThreadRequestProcessor {
         }
     }
 
-    pub(crate) async fn clear_all_thread_listeners(&self) {
-        self.thread_state_manager.clear_all_listeners().await;
+    pub(crate) async fn clear_all_thread_listeners(&self) -> bool {
+        self.thread_state_manager.clear_all_listeners().await
     }
 
     pub(crate) async fn shutdown_threads(&self) -> bool {
@@ -1547,8 +1547,9 @@ impl ThreadRequestProcessor {
         // Settle it inside the original thread-shutdown budget, not by waiting
         // for the unrelated idle-unload timer or detaching its JoinHandle.
         let listeners_drained = tokio::time::timeout_at(deadline, async {
-            self.clear_all_thread_listeners().await;
-            self.thread_state_manager.drain_listener_tasks().await
+            let notified = self.clear_all_thread_listeners().await;
+            let joined = self.thread_state_manager.drain_listener_tasks().await;
+            notified && joined
         })
         .await
         .unwrap_or(false);

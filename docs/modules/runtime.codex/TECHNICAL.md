@@ -42,6 +42,32 @@ Declared exclusive target roots:
 - `codex-rs/history`
 - `codex-rs/rollout`
 - `codex-rs/thread-store`
+- `codex-rs/app-server-protocol-noop-macros`
+- `codex-rs/app-server/tests/common`
+- `codex-rs/async-utils`
+- `codex-rs/codex-backend-openapi-models`
+- `codex-rs/collaboration-mode-templates`
+- `codex-rs/core/tests/common`
+- `codex-rs/diagnostics`
+- `codex-rs/exec-server/tests/support`
+- `codex-rs/file-watcher`
+- `codex-rs/http-client`
+- `codex-rs/install-context`
+- `codex-rs/mcp-server/tests/common`
+- `codex-rs/otel`
+- `codex-rs/process-hardening`
+- `codex-rs/terminal-detection`
+- `codex-rs/uds`
+- `codex-rs/utils/cache`
+- `codex-rs/utils/path-uri`
+- `codex-rs/utils/pty`
+- `codex-rs/utils/redacted-string`
+- `codex-rs/utils/rustls-provider`
+- `codex-rs/utils/sandbox-summary`
+- `codex-rs/utils/string`
+- `codex-rs/utils/template`
+- `codex-rs/utils/yaml`
+- `codex-rs/websocket-client`
 
 Existing declared roots at this exact source snapshot:
 
@@ -59,6 +85,32 @@ Existing declared roots at this exact source snapshot:
 - `codex-rs/history`
 - `codex-rs/rollout`
 - `codex-rs/thread-store`
+- `codex-rs/app-server-protocol-noop-macros`
+- `codex-rs/app-server/tests/common`
+- `codex-rs/async-utils`
+- `codex-rs/codex-backend-openapi-models`
+- `codex-rs/collaboration-mode-templates`
+- `codex-rs/core/tests/common`
+- `codex-rs/diagnostics`
+- `codex-rs/exec-server/tests/support`
+- `codex-rs/file-watcher`
+- `codex-rs/http-client`
+- `codex-rs/install-context`
+- `codex-rs/mcp-server/tests/common`
+- `codex-rs/otel`
+- `codex-rs/process-hardening`
+- `codex-rs/terminal-detection`
+- `codex-rs/uds`
+- `codex-rs/utils/cache`
+- `codex-rs/utils/path-uri`
+- `codex-rs/utils/pty`
+- `codex-rs/utils/redacted-string`
+- `codex-rs/utils/rustls-provider`
+- `codex-rs/utils/sandbox-summary`
+- `codex-rs/utils/string`
+- `codex-rs/utils/template`
+- `codex-rs/utils/yaml`
+- `codex-rs/websocket-client`
 
 Non-authoritative implementation evidence roots:
 
@@ -177,6 +229,41 @@ maintenance namespaces.
 ### Native source and scope
 
 The registered primary source is [codex-rs/hepta-codex-adapter/src/lib.rs](../../../codex-rs/hepta-codex-adapter/src/lib.rs); the current boundary includes `CodexOperationIntent`, `AppServerRequestBinding`, `TerminalOutcome`, `CodexAdapterReceipt`, typed terminal/rejection adapters, and durable thread-read reconciliation. The named product caller is [codex-rs/hepta-infer-worker-host/src/native_app_server.rs](../../../codex-rs/hepta-infer-worker-host/src/native_app_server.rs); final-use authority is obtained through [codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs](../../../codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs); the production CLI composition root is [codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs](../../../codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs); and durable request/reconciliation ownership is in [codex-rs/hepta-infer-core/src/native_control.rs](../../../codex-rs/hepta-infer-core/src/native_control.rs). This is repository-controlled source composition, not proof of target-host provider execution, independent acceptance, activation, promotion, or release. Read the [fault matrix](FAULT_MATRIX.md) and [current native implementation](../../../qualification/module-execution-dossiers/detail/runtime.codex.md#8-current-native-implementation) together.
+
+### Shared library source maintenance and migration scope
+
+These exact roots are maintenance assignments in the existing registry. They do not change durable write domains, effect owners, production composition, default policy or historical qualification. The separate `HIA-DELIVERY-*` work packages remain planned, with `sourceMutationAllowed=false` and no allowed source-write paths. Co-owners coordinate compatibility and eventual qualification; registration does not authorize an implementation change or certify a HIA replacement.
+
+| Exact package root | Existing responsibility | Preserved boundary and remaining work |
+|---|---|---|
+| `codex-rs/app-server-protocol-noop-macros` | Compile-time empty JsonSchema/TS derives for normal AppServer protocol builds. | Retain separation from actual export-generation features; do not confuse empty derives with runtime experimental API gating. |
+| `codex-rs/app-server/tests/common` | Independent AppServer process, model/analytics services, auth and rollout test support. | Retain original mocks, process shutdown, caller identity, independent oracle and test configuration; no production runtime or evidence authority. |
+| `codex-rs/async-utils` | Core/session/MCP asynchronous operation and cancellation combinator. | Retain tokio::select simultaneous-ready arbitration and cancellation/output semantics; not a stateless wire type or authority token. |
+| `codex-rs/codex-backend-openapi-models` | Existing generated backend request/response DTOs used by the real backend client. | No endpoint writer or generic platform.wire authority is assigned. Original input specification, generator version and reproducible regeneration recipe remain open. |
+| `codex-rs/collaboration-mode-templates` | Plan/default Markdown assets injected into real developer instructions. | These are behavior-bearing prompt assets, not disposable UI resources; preserve original instruction priority, content and model consumer semantics. |
+| `codex-rs/core/tests/common` | Core integration harness, model responses, subprocesses and temporary test environments. | Keep host-resource isolation and test lifecycle separate from production config or state owners; original assertions, inventory and budgets stay required. |
+| `codex-rs/diagnostics` | AppServer/Core process-local gauge registry, lifetime guards and OS process observations. | Mutable gauges and best-effort metrics are not immutable kernel.evidence facts; retain each supported OS observation behavior. |
+| `codex-rs/exec-server/tests/support` | Qualification-only construction of an empty EnvironmentManager with the original outbound policy. | This fixture cannot supply production environment authority or certify a real remote endpoint; keep its original explicit factory configuration. |
+| `codex-rs/file-watcher` | AppServer filesystem/skill watch subscriptions, identities, coalescing and registration lifetime. | Preserve actual OS notifications, delete/recreate behavior and caller-owned root authorization; notification is not a durable write acknowledgement. |
+| `codex-rs/http-client` | Shared Codex HTTP transport, application-selected proxy routes, redirect handling, connection pools and optional cookie state. | Preserve caller credentials/configuration, no-logging request paths, CA policy and established TLS libraries. Higher-level retries remain in codex-client; no new AuthBus or wire authority. |
+| `codex-rs/install-context` | Runtime executable/package layout, bundled resources and installation method discovery. | Preserve host paths, OnceLock, environment overrides, optional failures and supported package/update compatibility; engineering and UI review do not transfer runtime authority. |
+| `codex-rs/mcp-server/tests/common` | MCP subprocess, model and response integration fixtures. | Preserve actual MCP compatibility controls and isolated process ownership; no production endpoint or authority is created by test support. |
+| `codex-rs/otel` | Session telemetry, process metrics, trace context, provider/exporter construction, reload and shutdown. | Retain exporter network effects, configured content/trust boundaries and current provider cleanup. Telemetry does not acquire Evidence or AuthBus durable authority. |
+| `codex-rs/process-hardening` | Existing proxy/sandbox startup hardening through OS APIs and environment filtering. | Preserve startup ordering, exit/error behavior and Linux/macOS/BSD effects. The Windows setup is currently an empty TODO; ownership does not certify equivalent Windows protection. |
+| `codex-rs/terminal-detection` | Core/login/memories and TUI terminal detection, including tmux/zellij subprocess queries. | UI co-review is required for presentation compatibility; retain environment/process effects and distinguish this from a stateless value library. |
+| `codex-rs/uds` | Shared AppServer, Agentd and client local socket creation, connect/accept and peer checks. | Preserve private rendezvous directories, same-user checks and Windows/Unix differences. Agentd co-review does not transfer protocol or persistent facts. |
+| `codex-rs/utils/cache` | Core history and media process-local LRU cache with Tokio-aware locking. | Preserve behavior outside an async runtime, cache key and resource lifecycle; cached content is not durable domain authority. |
+| `codex-rs/utils/path-uri` | Typed file-URI values, AppServer LegacyAppPathString compatibility and native-path conversions. | Keep lexical operations separate from filesystem resolution; retain non-UTF8/Windows round trips, equality, hash and serde. Platform type review does not redefine canonical Hepta types/wire or grant path access. |
+| `codex-rs/utils/pty` | Actual AppServer/Core process spawn, pipe/PTY, signals, output, exit and external driver adapters. | Retain process groups, owner handles, resource release, bounded output and Windows ConPTY behavior. Registration does not broaden command execution authority. |
+| `codex-rs/utils/redacted-string` | String wrapper with redacted Debug display and ordinary serde/inner-string access. | Serialization and into_inner still expose the string; this is not a secret store, encryption, zeroization guarantee or Heptabao authority. |
+| `codex-rs/utils/rustls-provider` | One-time established rustls provider integration for AppServer, HTTP, API and Exec clients. | Keep an embedding host-selected provider intact and retain the established external cryptographic library; source registration grants no secret or protocol authority. |
+| `codex-rs/utils/sandbox-summary` | Human-readable sandbox/permission summaries used by product display and permission instructions. | Keep original policy-to-text conversion and caller-owned permission decisions; a summary never enforces or grants sandbox authority. |
+| `codex-rs/utils/string` | Shared Unicode/byte-safe truncation, JSON, UUID, metric-tag and text helpers. | Preserve original error/ordering/truncation and consumer semantics; optional HIA implementations do not establish whole-crate migration or canonical wire authority. |
+| `codex-rs/utils/template` | Strict template parsing/interpolation used by prompt assets and login HTML. | Preserve exact parse/render errors and original HIA/native selection. Rendering does not escape content; HTML/prompt trust remains with each caller. |
+| `codex-rs/utils/yaml` | Shared YAML 1.2 compatibility parsing and scalar frontmatter extraction for plugin/skill inputs. | Preserve duplicate-key, tag, merge and scalar behavior. Parsed values do not grant plugin trust, canonical wire or secret authority. |
+| `codex-rs/websocket-client` | Actual API, remote code-mode and Exec WebSocket connection, stream and sink lifecycle. | Keep the supplied HttpClientFactory and explicit target/proxy TLS mode; network and provider effects remain with their callers. |
+
+These helpers can be consumed by other products. The supplied caller still owns configuration, credentials, content trust, external effects and resource policy. Process-local mutable state and serialized representations do not become new `thread_session`, AuthBus, Evidence, Prompt or Secrets facts through registration. Backend OpenAPI model regeneration remains open until its exact input specification, generator version and reproducible command are established; existing DTO maintenance does not close that gap.
 
 ## 3. Boundary, responsibilities and non-goals
 

@@ -1,0 +1,145 @@
+{
+  "event": "wsp0b80-fixedc305-pooled-directed-risk-once-v1",
+  "status": "FROZEN_AFTER_FULL_SOURCE_AND_MINIMAL_SPLIT_FIX_REVIEW",
+  "sources": {
+    "directed_mixture.py": {
+      "bytes": 7467,
+      "sha256": "a5244e46060a2ea02b8c82493928461a890e805bf268b12415ce6032ade38f3c"
+    },
+    "saved_inputs.py": {
+      "bytes": 6528,
+      "sha256": "2a80f58c8c7b7e56375e9213fbaf90b146dd8921f7ec7abcfef8bec65285ba8a"
+    },
+    "qualify_mixture.py": {
+      "bytes": 4102,
+      "sha256": "8d43e7ec784d52de26a78a450091d4c6526df9f70b7df3ef4943ed7118c5f205"
+    },
+    "run_once.py": {
+      "bytes": 8962,
+      "sha256": "1ee4bb1fc9ab1ac39c50b5f5d7d7ebeb2e8ac7c962ec81fe0846c0b2311cfcb4"
+    },
+    "MATHEMATICS_ZH.md": {
+      "bytes": 4203,
+      "sha256": "47ba2dd5e3e3e2b821e4f3fe97fd43d1c9b175ab0b147d0c8a7fb08011757c6e"
+    }
+  },
+  "input_index": {
+    "path": "/home/qian-qi/wsp0b80-fixedc305-rog-audit-migration-v6-20261221/delivery_completed_snapshot_v1/POOLED_READ_ONLY_INPUT_INDEX.json",
+    "bytes": 28178,
+    "sha256": "2926ce2ae2d902bb5f14633cc439db50ef3e8d75f4ae79d57cb172c28c02548c"
+  },
+  "original_aggregate_status": {
+    "path": "/home/qian-qi/wsp0b80-fixedc-q64-saved-output-review-v1-20261221/admission/H_AGGREGATE_OBSERVATION_000_STATUS_RAW.json",
+    "bytes": 941,
+    "sha256": "e98379018d266e392b0ffc2546e99411ead09d69439555bdb36510a753598b38",
+    "job_id": "1a29c30470e-d253-7f14"
+  },
+  "host": "rog",
+  "remote_root": "/home/qian-qi/wsp0b80-global-mixture-risk-v1-20261221",
+  "h_idempotency_key": "wsp0b80-fixedc305-pooled-directed-risk-reviewed-once-v1",
+  "resources": {
+    "CPU_soft_hard_seconds": [
+      90,
+      91
+    ],
+    "AS_bytes": 536870912,
+    "inner_wall_alarm_seconds": 120,
+    "outer_GNU_timeout_KILL_seconds": 150,
+    "H_timeout_seconds": 180,
+    "nice_min": 15,
+    "single_CPU": true,
+    "NOFILE": 64,
+    "NPROC": 1,
+    "CORE": 0,
+    "whole_output_bytes": 4194304,
+    "terminal_reserve_bytes": 131072,
+    "file_read_bytes_max": 4194304,
+    "expanded_JSON_bytes_max": 8388608,
+    "ZIP_members_max": 1024,
+    "rational_bits": 16384,
+    "preoperation_bits": 32770,
+    "support_loss_absolute_max": 4294967296,
+    "PMF_atoms_max": 81
+  },
+  "scale": "2^128",
+  "tail_mass": "1/20",
+  "worlds": 305,
+  "selections": [
+    "all",
+    "iid",
+    "ood"
+  ],
+  "laws": [
+    "learned",
+    "independent"
+  ],
+  "models": [
+    "candidate",
+    "e6",
+    "r3",
+    "C"
+  ],
+  "kappa_grid": [
+    "0",
+    "1/4",
+    "1",
+    "4"
+  ],
+  "exact_ordered_world_axis_required": true,
+  "synthetic": {
+    "distributions": 16,
+    "scales": [
+      "2",
+      "8",
+      "128",
+      "2^128"
+    ],
+    "checks": 64,
+    "negative_cases": 6,
+    "reference": "independent min exact hinge over support eta"
+  },
+  "new_model_forwards": 0,
+  "neural_gradient_steps": 0,
+  "DP": 0,
+  "LP": 0,
+  "RNG": 0,
+  "actual_checkpoint_reads": 0,
+  "production_changes": 0,
+  "candidate_selection_from_results": false,
+  "all_worlds_previously_exposed": true,
+  "original_unknown_jobs_replayed": false,
+  "no_automatic_retry": true,
+  "original_H_durable_exit_zero_required": true,
+  "uniform_world_mixture_not_production_arrival_distribution": true,
+  "extra_edit_and_controller_prices_unregistered": true,
+  "original_split_counts": {
+    "old": 1,
+    "train": 16,
+    "validation": 16,
+    "iid": 136,
+    "ood": 136
+  },
+  "original_group_counts": {
+    "development177": 177,
+    "previous_validation64": 64,
+    "new_confirmation64": 64
+  },
+  "static_reviews": {
+    "POOLED_MATHEMATICS_AND_CORE_STATIC_REVIEW_ZH.md": {
+      "bytes": 4777,
+      "sha256": "a613450c0d082a0e47a3c038b3f10ea2ef700cc599575c052b6e38b886609636"
+    },
+    "POOLED_READER_RUNNER_STATIC_REVIEW_ZH.md": {
+      "bytes": 4627,
+      "sha256": "c8d2055993c753516c4647a0e4a38ba453ef5e7fd6379b9f1adb4fd2f197f80c"
+    },
+    "POOLED_SPLIT_FIX_STATIC_REVIEW_ZH.md": {
+      "bytes": 1607,
+      "sha256": "42d1411dfd9f1b7c30ce4676f93de111760f2186b8d70a9956f5a32e59280127"
+    },
+    "PEER_SPLIT_FIX.diff": {
+      "bytes": 2045,
+      "sha256": "c37388ed474532930cb6586c2d6b09b23a6bdecc1371d46563c5c88976428fab"
+    }
+  }
+}

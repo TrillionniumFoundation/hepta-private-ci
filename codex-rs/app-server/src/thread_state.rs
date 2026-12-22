@@ -598,10 +598,12 @@ impl ThreadStateManager {
         }
     }
 
-    pub(crate) async fn clear_all_listeners(&self) {
+    /// Wait for the independent cleanup notification; its owned JoinHandle
+    /// must still be drained before acknowledging successful shutdown.
+    pub(crate) async fn clear_all_listeners(&self) -> bool {
         let Some(tasks) = self.listener_tasks.upgrade() else {
             self.clear_listener_states().await;
-            return;
+            return false;
         };
         let mut shutdown_complete = {
             let mut listeners = tasks
@@ -653,11 +655,12 @@ impl ThreadStateManager {
         };
         drop(tasks);
         while !*shutdown_complete.borrow_and_update() {
-            shutdown_complete
-                .changed()
-                .await
-                .expect("listener shutdown drain stopped before joining its tasks");
+            if shutdown_complete.changed().await.is_err() {
+                tracing::warn!("listener shutdown drain stopped before joining its tasks");
+                return false;
+            }
         }
+        true
     }
 
     async fn clear_listener_states(&self) {

@@ -1,7 +1,18 @@
 include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
+include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
+include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_SQLITE_ERROR_CAPTURE").is_some() {
+        admit_sqlite_durable_session_v6();
+    }
+    if std::env::var_os("CARGO_FEATURE_SQLITE_OWNED_RESOURCE_V7").is_some() {
+        link_sqlite_owned_resource_v7();
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_COMPACT_REPLAY").is_some() {
+        link_native("memory_compact_replay");
+    }
     if std::env::var_os("CARGO_FEATURE_SQLITE_RECONCILE_TRANSACTION").is_some() {
         link_native("sqlite_reconcile_transaction");
     }

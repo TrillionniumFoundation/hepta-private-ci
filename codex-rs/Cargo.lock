@@ -3990,6 +3990,7 @@ dependencies = [
  "codex-state",
  "codex-utils-absolute-path",
  "codex-utils-hia-native",
+ "codex-utils-path",
  "ed25519-dalek",
  "futures",
  "libc",
@@ -5247,6 +5248,7 @@ dependencies = [
  "codex-history",
  "codex-protocol",
  "codex-utils-absolute-path",
+ "codex-utils-path",
  "codex-utils-time",
  "libc",
  "libsqlite3-sys",
@@ -5263,6 +5265,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
+ "winapi-util",
 ]
 
 [[package]]
@@ -5568,6 +5571,10 @@ version = "0.0.0"
 [[package]]
 name = "codex-utils-hia-native"
 version = "0.0.0"
+dependencies = [
+ "libc",
+ "sha2 0.10.9",
+]
 
 [[package]]
 name = "codex-utils-home-dir"
@@ -5676,16 +5683,6 @@ dependencies = [
  "shared_library",
  "tokio",
  "winapi",
-]
-
-[[package]]
-name = "codex-utils-readiness"
-version = "0.0.0"
-dependencies = [
- "assert_matches",
- "thiserror 2.0.21",
- "time",
- "tokio",
 ]
 
 [[package]]

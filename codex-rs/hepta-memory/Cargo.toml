@@ -10,6 +10,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture"]
 hia-native = [
     "codex-utils-hia-native/memory-recall-decision",
     "codex-utils-hia-native/cognitive-revalidation",
@@ -17,6 +18,7 @@ hia-native = [
     "codex-utils-hia-native/cognitive-revision",
     "codex-utils-hia-native/cognitive-retrieval-rank",
     "codex-utils-hia-native/memory-outcome-transition",
+    "codex-utils-hia-native/memory-compact-replay",
     "codex-utils-hia-native/sqlite-reconcile-transaction",
     "codex-utils-hia-native/memory-claim-transition",
     "codex-hepta-kg/hia-native",
@@ -52,6 +54,9 @@ sqlx = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 unicode-segmentation = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

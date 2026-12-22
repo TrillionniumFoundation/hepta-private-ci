@@ -65,8 +65,9 @@ def _saved_metrics(blob, labels, parameters, reported, validation):
     losses = []
     for row, label in zip(logits, labels[panel], strict=True):
         maximum = float(max(row))
-        losses.append(maximum + math.log(math.fsum(math.exp(float(x) - maximum) for x in row))
-                      - float(row[int(label)]))
+        # Cancel the common logit offset before adding the small log-sum term.
+        losses.append(math.log(math.fsum(math.exp(float(x) - maximum) for x in row))
+                      - (float(row[int(label)]) - maximum))
     mean_ce = math.fsum(losses) / len(losses)
     correct = int(np.count_nonzero(np.argmax(logits, axis=1) == labels[panel]))
     _require(reported["operation"] == "features" and reported["dataset"] == "fit_panel"

@@ -70,7 +70,7 @@ def loss(logits, label):
     high = max(logits)
     weights = [math.exp(x-high) for x in logits]
     total = sum(weights)
-    return high + math.log(total) - logits[label], [x/total-(i == label) for i, x in enumerate(weights)]
+    return math.log(total) - (logits[label] - high), [x/total-(i == label) for i, x in enumerate(weights)]
 
 
 class Audit:
@@ -302,10 +302,16 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--repo-root", type=Path)
     args = parser.parse_args()
-    report = audit(args.bundle.resolve(), args.repo_root.resolve() if args.repo_root else None)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    target = args.output_dir / "SAVED_RESULTS_AUDIT.json"
-    target.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
+    bundle, output = args.bundle.resolve(), args.output_dir.resolve()
+    if output == bundle or bundle in output.parents:
+        raise ValueError("audit output must be outside immutable bundle")
+    target = output / "SAVED_RESULTS_AUDIT.json"
+    if target.exists() or target.is_symlink():
+        raise FileExistsError("audit report already exists")
+    report = audit(bundle, args.repo_root.resolve() if args.repo_root else None)
+    output.mkdir(parents=True, exist_ok=True)
+    with target.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
     print(json.dumps({"checks": report["checks"], "check_groups": report["check_groups"], "inconsistencies": report["unexpected_inconsistencies"], "evaluations": report["evaluations"], "sha256": sha(target)}, indent=2))
     return 0 if report["consistency_passed"] else 1
 

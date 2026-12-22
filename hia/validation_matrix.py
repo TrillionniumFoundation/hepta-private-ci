@@ -8,6 +8,8 @@ import re
 import target_provenance
 import consumer_qualification as qualification
 import qualification_transport as transport
+import sqlite_durable_session_v6_ci as sqlite_v6
+import sqlite_owned_resource_v7_ci as sqlite_v7
 
 import app_server_test_support as app_support
 import agentd_fixture_policy as agentd
@@ -56,6 +58,10 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
     require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
     modes = consumer_modes(mode)
     require(type(complete_consumers) is bool, "complete consumer selection must be explicit")
+    v6 = data.get("sqlite_durable_session_v6", False)
+    require(type(v6) is bool, "V6 source-provider selection must be explicit")
+    v7 = data.get("sqlite_owned_resource_v7", False)
+    require(type(v7) is bool, "V7 source-provider selection must be explicit")
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
              "hepta-source", "rustc", "native-build", "nextest-configuration",
              "inputs-unchanged", "plan-coverage"]
@@ -67,6 +73,11 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
     if native_source_preparation:
         reports["native-source-preparation"] = "checks"
+    if v6:
+        reports.update({name: "checks" for name in sqlite_v6.STAGES})
+        reports["sqlite-v6-container-lifecycle-controls"] = "checks"
+    if v7:
+        reports.update({name: "checks" for name in sqlite_v7.STAGES})
     if native_archive:
         reports["native-archive-budget"] = "checks"
     if native_elf_naming:
@@ -96,6 +107,10 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         names += ["exec-release-" + role + suffix for role in ("minimum", "latest")
                   for suffix in ("-download", "-version")]
     cases = {}
+    if v7 and "native" in modes:
+        names += [sqlite_v7.RUNTIME + suffix for suffix in ("-fixture-environment", "-compiled-custody", "-pretest", "-posthash")]
+        cases[sqlite_v7.RUNTIME] = {"package": sqlite_v7.PACKAGE, "mode": "native",
+                                  "features": [sqlite_v7.FEATURE], "v7_resource": True}
     for selected in modes:
         names += [selected + "-target-origin", selected + "-target-provenance"]
         for package in packages:
@@ -146,6 +161,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         names += ["current-source-retention", "original-full-crate-obligations",
                   "native-artifacts-before-consumers",
                   "current-source-native-and-retained-ELFs-final", transport.STAGE]
+        if "default" in modes and exec_support.PACKAGE in packages:
+            names.append(exec_support.resume_guard.STAGE)
         if "objective_timestamp" in data["lock"].get("modules", []):
             reports["objective-timestamp-receipt"] = "checks"
         if "default" in modes:
@@ -185,6 +202,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "native_source_preparation": native_source_preparation,
             "native_elf_shared": native_elf_shared, "owner_packages": packages,
             "complete_consumer_gate_enabled": complete_consumers,
+            "sqlite_durable_session_v6": v6,
+            "sqlite_owned_resource_v7": v7,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
 
@@ -357,6 +376,9 @@ def check_evidence(repo, root, summary):
     if complete and "codex-cli" in expected["owner_packages"]:
         for mode in expected["consumer_modes"]:
             hepta_cli_support.replay(repo, root, summary, transported, mode == "native")
+    if complete and "default" in expected["consumer_modes"] and exec_support.PACKAGE in expected["owner_packages"]:
+        exec_support.resume_guard.replay(repo, root, summary, transported,
+                                        stages[exec_support.resume_guard.STAGE])
     for name, key in expected["reports"].items():
         recorded = stages[name]["result"]
         report = (root / "runtime-fsync/probe.json" if name == "runtime-fsync-probe"
@@ -368,6 +390,12 @@ def check_evidence(repo, root, summary):
         require(digest(report) == recorded["sha256"], "ABI report bytes changed: " + name)
         result = validate.positive_report(report, key)
         require(result[key] == recorded[key], "ABI report count differs: " + name)
+    if expected.get("sqlite_durable_session_v6", False):
+        sqlite_v6.replay(repo, root, summary)
+    if expected.get("sqlite_owned_resource_v7", False):
+        sqlite_v7.replay(repo, root, summary)
+        if sqlite_v7.RUNTIME in expected["junit"]:
+            sqlite_v7.replay_runtime(repo, root, summary, validate.owner_command)
 
 
 def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,

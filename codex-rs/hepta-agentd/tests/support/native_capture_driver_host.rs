@@ -696,7 +696,7 @@ impl DriverHost {
             .map_err(|_| "retired runtime still retains the replay source owner")?;
         replay_source.close().await;
         require_runtime_owner_locks_released(&self.identity)?;
-        Ok(self.root.keep())
+        Ok(self.root.keep().canonicalize()?)
     }
 
     pub async fn shutdown(self) {

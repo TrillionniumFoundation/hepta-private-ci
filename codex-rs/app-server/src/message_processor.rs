@@ -854,8 +854,8 @@ impl MessageProcessor {
         self.account_processor.cancel_active_login().await;
     }
 
-    pub(crate) async fn clear_all_thread_listeners(&self) {
-        self.thread_processor.clear_all_thread_listeners().await;
+    pub(crate) async fn clear_all_thread_listeners(&self) -> bool {
+        self.thread_processor.clear_all_thread_listeners().await
     }
 
     pub(crate) async fn shutdown_threads(&self) -> bool {

@@ -1,6 +1,11 @@
 //! Shared original-fixture loading, CE and evaluation for the fixed pilot.
-use crate::hcsn_qvi::{Model, TraceMode};
-use crate::{BODY, Basis, EXAMPLES, K, Result};
+use crate::hcsn_qvi::Model;
+use crate::hcsn_qvi::TraceMode;
+use crate::Basis;
+use crate::Result;
+use crate::BODY;
+use crate::EXAMPLES;
+use crate::K;
 use std::path::Path;
 
 #[derive(Default)]
@@ -95,7 +100,7 @@ pub(super) fn cross_entropy(logits: &[f64; 10], label: usize) -> (f64, [f64; 10]
         *value /= total;
     }
     probabilities[label] -= 1.0;
-    (maximum + total.ln() - logits[label], probabilities)
+    (total.ln() - (logits[label] - maximum), probabilities)
 }
 pub(super) fn scaled_error(a: f64, b: f64) -> f64 {
     (a - b).abs() / (1.0 + a.abs() + b.abs())

@@ -27,6 +27,8 @@ class QualifiedHiaPackageTest(unittest.TestCase):
         self.root = Path(temporary.name)
         self.repo = self.root / "source"
         (self.repo / "hia").mkdir(parents=True)
+        # Match the production checkout while retaining real untracked-source checks.
+        (self.repo / ".gitignore").write_text("__pycache__/\n")
         for name in (
             "runtime_test_support.py",
             "hepta_cli_support.py",
@@ -212,6 +214,18 @@ class QualifiedHiaPackageTest(unittest.TestCase):
         self.summary["stages"][2]["result"].pop("native_policy")
         self.save(self.summary)
         with self.assertRaisesRegex(RuntimeError, "compiler policy"):
+            self.select()
+
+    def test_runtime_import_keeps_only_bytecode_out_of_source_status(self) -> None:
+        selected = self.select()
+        self.assertEqual(hia.source_state(), self.source)
+        hia.admit_qualified_cli(selected)
+        (self.repo / "hia/untracked.py").write_text(
+            "# new source after qualification\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, "changed while packaging"):
+            hia.admit_qualified_cli(selected)
+        with self.assertRaisesRegex(RuntimeError, "current clean source"):
             self.select()
 
     def test_stale_source_or_dirty_checkout_cannot_package(self) -> None:

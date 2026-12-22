@@ -246,6 +246,12 @@ jobs:
           python3 hia/tests/test_qualification_transport.py
           python3 hia/tests/test_target_provenance.py
           python3 hia/tests/test_native_source_preparation.py
+          python3 hia/tests/test_sqlite_owned_resource_v7_producer.py
+          python3 hia/tests/test_sqlite_owned_resource_v7_package.py
+          python3 hia/tests/test_sqlite_owned_resource_v7_fixtures.py
+          python3 hia/tests/test_sqlite_owned_resource_v7_ci.py
+          python3 hia/tests/test_sqlite_durable_session_v6_producer.py
+          python3 hia/tests/test_sqlite_durable_session_v6_ci.py
           python3 hia/tests/test_consumer_runtime.py
           python3 hia/tests/test_linux_runtime_apparmor.py
           python3 hia/tests/test_exec_server_version_support.py
@@ -379,6 +385,9 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-pretest.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-files.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/qualification-evidence.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
@@ -408,6 +417,9 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-pretest.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-files.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports
@@ -422,7 +434,7 @@ jobs:
 
   native:
     name: native
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: consumers
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -53,7 +53,7 @@ class AppFixturePolicy(unittest.TestCase):
 
     def test_both_modes_keep_every_old_identity_and_only_the_reviewed_additions(self):
         old = json.loads(FIXTURE.read_text())
-        for native, new_count in ((False, 26), (True, 29)):
+        for native, new_count in ((False, 31), (True, 34)):
             with self.subTest(native=native):
                 result = self.admit(inventory(native), native)
                 self.assertEqual(result["compiled_test_count"], 1348 + new_count)
@@ -125,7 +125,7 @@ class AppFixturePolicy(unittest.TestCase):
                  for binary, name in selection["selected_test_ids"]]
         log = ("using zsh path for zsh-fork test: /qualified/zsh\n" * 4)
         result = policy.admit_result(selection, cases, ["3"], log)
-        self.assertEqual(result["executed_test_count"], 1371)
+        self.assertEqual(result["executed_test_count"], 1376)
         for bad_cases in (cases[:-1], cases + [cases[0]]):
             with self.assertRaisesRegex(ValueError, "JUnit differs"):
                 policy.admit_result(selection, bad_cases, ["3"], log)
@@ -202,6 +202,11 @@ class AppFixturePolicy(unittest.TestCase):
             "thread_state::listener_shutdown_tests::clearing_live_listeners_acknowledges_joined_owner_requested_cancellation",
             "thread_state::listener_shutdown_tests::clearing_listeners_preserves_an_earlier_forced_abort_failure",
             "otel_reloader::tests::failed_retired_provider_is_not_a_successful_shutdown",
+            "thread_state::listener_shutdown_tests::clearing_listeners_reports_closed_drain_to_all_waiters",
+            "thread_state::listener_shutdown_tests::clearing_listeners_reports_notification_before_successful_join",
+            "in_process::tests::in_process_shutdown_rejects_missing_ack_after_releasing_runtime_owner",
+            "in_process::tests::in_process_shutdown_rejects_runtime_panic_after_ack",
+            "in_process::tests::in_process_shutdown_timeout_still_disposes_runtime_owner",
         }
         self.assertEqual(set(policy.REVIEWED_SHUTDOWN_TESTS), expected)
         self.assertEqual(len(policy.REVIEWED_SHUTDOWN_TESTS), len(expected))

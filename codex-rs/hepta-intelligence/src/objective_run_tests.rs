@@ -3,6 +3,9 @@ use super::*;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -610,12 +613,25 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
 fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
     let fixture = Fixture::new();
     let domain = digest("principal-run-start-scope");
+    let file = fixture.file();
+    // A second open cannot read a Windows exclusive byte-range lock. Retain a
+    // duplicate of this same open file and restore its shared cursor after reads.
+    let mut observer = file.try_clone().expect("clone journal handle");
     let mut journal =
-        DurableRunStartJournal::create(fixture.file(), domain, /*max_records*/ 16)
-            .expect("journal");
+        DurableRunStartJournal::create(file, domain, /*max_records*/ 16).expect("journal");
+    let mut journal_bytes = || {
+        let position = observer.stream_position().expect("journal position");
+        observer.seek(SeekFrom::Start(0)).expect("rewind journal");
+        let mut bytes = Vec::new();
+        observer.read_to_end(&mut bytes).expect("journal bytes");
+        observer
+            .seek(SeekFrom::Start(position))
+            .expect("restore journal position");
+        bytes
+    };
     let profile = profile();
     let original = envelope();
-    let before = fs::read(fixture.root.join("run-start")).expect("empty journal bytes");
+    let before = journal_bytes();
     for (index, (observed, deadline, expected_field)) in [
         ("2100-02-29T10:00:00Z", "2026-09-08T10:05:00Z", "observedAt"),
         ("2026-09-08T10:00:60Z", "2026-09-08T10:05:00Z", "observedAt"),
@@ -656,10 +672,7 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
                 .expect("conflict query")
                 .is_none()
         );
-        pretty_assertions::assert_eq!(
-            fs::read(fixture.root.join("run-start")).expect("rejected journal bytes"),
-            before
-        );
+        pretty_assertions::assert_eq!(journal_bytes(), before);
     }
 
     // The same real owner can still append and recover a valid request.
@@ -677,6 +690,7 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
         sequence: published.publication.sequence,
         chain_digest: published.publication.chain_digest,
     };
+    drop(observer);
     drop(journal);
     let reopened = DurableRunStartJournal::recover(
         fixture.file(),

@@ -33,6 +33,8 @@ mod fact_digest_batch;
 #[path = "cognitive_canonical_identity_memo.rs"]
 mod canonical_identity_memo;
 
+pub(crate) use canonical_identity_memo::ExpectedIdentities;
+
 #[path = "cognitive_fact_set_digest.rs"]
 mod fact_set_digest;
 
