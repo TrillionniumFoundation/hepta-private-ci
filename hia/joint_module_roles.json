@@ -3232,6 +3232,40 @@
       "authored_from_revision": "9139986e187d767b541c1bd58835a32dd6950afe",
       "integration_parent": "2d228e56bb01826fd9c22e7f02b011319649640b",
       "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
+    },
+    {
+      "module": "sqlite_reconcile_transaction",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/sqlite_reconcile_transaction.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionDurableWriter::reconcile_terminal_observation reaches the same LocalLeaseOutbox::reconcile_with_payload. Under explicit hia-native, one HIA continuation chooses the next original SQLx service/commit/receipt branch; original pool, transaction, row validators, hashes, clock, complete strings, errors and cancellation ownership remain transition services. No second writer or C backend substitution.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_sqlite_reconcile_transaction_abi.py",
+      "source_git_blob": "fc103b444cd6ad5a5bdafb3b9d953361158be862",
+      "source_sha256": "0239b322799e83dcc543e6942ad438602dc6c7e1cbc5a9b80ddbbc621bac92bf",
+      "integration_parent": "fc7cfeaac4ad139e6c643157376d9a02ae2e17bd",
+      "abi_contract": "hia/sqlite_reconcile_transaction.buffer_contract.json",
+      "source_origin": "New source candidate; source identities are current bytes. No earlier runtime qualification transfers."
     }
   ],
   "platform_components": [

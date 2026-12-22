@@ -85,6 +85,7 @@ impl Error for NativeAbiError {}
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
     feature = "memory-outcome-transition",
+    feature = "sqlite-reconcile-transaction",
     feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
     feature = "objective-feasibility",
@@ -456,3 +457,8 @@ pub use ndu_preference::ndu_preference;
 mod ndu_aggregation;
 #[cfg(feature = "ndu-aggregation")]
 pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "sqlite-reconcile-transaction")]
+mod sqlite_reconcile_transaction;
+#[cfg(feature = "sqlite-reconcile-transaction")]
+pub use sqlite_reconcile_transaction::sqlite_reconcile_transaction;

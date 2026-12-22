@@ -40,6 +40,19 @@ mod readback;
 #[path = "local_outcome_transition_native.rs"]
 mod outcome_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "local_reconcile_continuation.rs"]
+mod reconcile_continuation;
+#[cfg(all(feature = "hia-native", test))]
+#[path = "local_reconcile_reference.rs"]
+mod reconcile_reference;
+#[cfg(feature = "hia-native")]
+#[path = "local_reconcile_transaction.rs"]
+mod reconcile_transaction;
+#[cfg(all(feature = "hia-native", test))]
+#[path = "local_reconcile_transaction_tests.rs"]
+mod reconcile_transaction_tests;
+
 #[cfg(test)]
 #[path = "local_outcome_transition_tests.rs"]
 mod outcome_tests;
@@ -2367,6 +2380,30 @@ impl LocalLeaseOutbox {
 
     /// Retain an owner-validated observation in the same event and transaction
     /// as its outcome. The ordinary reconciliation API keeps its legacy payload.
+    #[cfg(feature = "hia-native")]
+    pub(crate) async fn reconcile_with_payload(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        payload: String,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        // A synchronous reply correlation to this borrowed writer instance.
+        // This is not a business ID or resource-state authorization ticket.
+        let instance = std::ptr::from_ref(self).addr() as u64;
+        let owner_scope = std::num::NonZeroU64::new(instance)
+            .ok_or_else(|| reconcile_continuation::protocol("null borrowed writer instance"))?;
+        let mut policy = reconcile_transaction::NativeContinuationPolicy;
+        self.reconcile_with_payload_hia_continuation(
+            occurrence_key,
+            outcome,
+            payload,
+            owner_scope,
+            &mut policy,
+        )
+        .await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub(crate) async fn reconcile_with_payload(
         &self,
         occurrence_key: String,
