@@ -191,3 +191,102 @@ async fn original_v22_open_writer_cannot_bypass_the_new_writer_profile() {
         before
     );
 }
+
+#[tokio::test]
+async fn original_wire_payload_survives_provider_catalog_convergence_without_promotion() {
+    let mut original = legacy_effect(LegacyReceipt::CurrentUnobservedV25).await;
+    migration_profiles::original_wire_migrator()
+        .expect("published original wire catalog")
+        .run_to(27, &original.store.pool)
+        .await
+        .expect("execute only the two original wire migrations");
+    let wire = b"legacy-wire";
+    sqlx::query(
+        "INSERT INTO taskflow_effect_dispatch_payloads
+         (owner_agent_id, run_id, step_id, attempt, payload_digest, wire_payload)
+         SELECT owner_agent_id, run_id, step_id, attempt, payload_digest, ?
+         FROM taskflow_effect_dispatch_attempts
+         WHERE run_id='legacy-run' AND step_id='work' AND attempt=1",
+    )
+    .bind(wire.as_slice())
+    .execute(&original.store.pool)
+    .await
+    .expect("actual retained original wire row");
+    let history: Vec<(i64, String, String, bool, Vec<u8>, i64)> = sqlx::query_as(
+        "SELECT version, description, CAST(installed_on AS TEXT), success, checksum, execution_time
+         FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(&original.store.pool)
+    .await
+    .expect("all original journal fields");
+    assert_eq!(history.len(), 27);
+    let payload: Vec<(String, String, String, i64, String, Vec<u8>)> = sqlx::query_as(
+        "SELECT owner_agent_id, run_id, step_id, attempt, payload_digest, wire_payload
+         FROM taskflow_effect_dispatch_payloads",
+    )
+    .fetch_all(&original.store.pool)
+    .await
+    .expect("complete nonempty original payload");
+    assert_eq!(payload.len(), 1);
+    let mut first_pending = None;
+    for _ in 0..2 {
+        original.reopen().await;
+        let retained: Vec<(i64, String, String, bool, Vec<u8>, i64)> = sqlx::query_as(
+            "SELECT version, description, CAST(installed_on AS TEXT), success, checksum, execution_time
+             FROM _sqlx_migrations WHERE version<=27 ORDER BY version",
+        )
+        .fetch_all(&original.store.pool)
+        .await
+        .expect("exact applied wire journal");
+        assert_eq!(retained, history);
+        let retained_payload: Vec<(String, String, String, i64, String, Vec<u8>)> = sqlx::query_as(
+            "SELECT owner_agent_id, run_id, step_id, attempt, payload_digest, wire_payload
+             FROM taskflow_effect_dispatch_payloads",
+        )
+        .fetch_all(&original.store.pool)
+        .await
+        .expect("unchanged retained original packet");
+        assert_eq!(retained_payload, payload);
+        let pending = original
+            .store
+            .pending_authorized_taskflow_effects(8)
+            .await
+            .expect("original pending");
+        assert_eq!(pending.len(), 1);
+        assert!(!pending[0].exact_recovery);
+        assert_eq!(pending[0].wire_payload, None);
+        assert_eq!(pending[0].provider_ack, None);
+        assert_eq!(
+            original
+                .store
+                .authorized_taskflow_effect_wire_payload(&pending[0])
+                .await
+                .expect("read original packet without dispatch"),
+            Some(wire.to_vec()),
+        );
+        if let Some(first) = &first_pending {
+            assert_eq!(&pending, first);
+        } else {
+            first_pending = Some(pending);
+        }
+        assert!(
+            original
+                .recover(AuthorizedEffectRecovery::Observed(
+                    AuthorizedEffectProviderReceipt::from_provider_ack(
+                        original.ack.clone(),
+                        ProviderEffectAckSource::StatusLookup,
+                    ),
+                ))
+                .await
+                .is_err(),
+            "the separate original packet does not fabricate a typed provider binding",
+        );
+        let bindings: i64 =
+            sqlx::query_scalar("SELECT count(*) FROM taskflow_effect_provider_bindings")
+                .fetch_one(&original.store.pool)
+                .await
+                .expect("no fabricated typed provider history");
+        assert_eq!(bindings, 0);
+    }
+    original.store.close().await;
+}

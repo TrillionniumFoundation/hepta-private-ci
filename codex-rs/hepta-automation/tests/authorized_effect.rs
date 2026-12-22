@@ -19,6 +19,7 @@ use std::time::UNIX_EPOCH;
 use codex_hepta_automation::AuthorizedEffectDriver;
 use codex_hepta_automation::AuthorizedEffectDriverError;
 use codex_hepta_automation::AuthorizedEffectError;
+use codex_hepta_automation::AuthorizedEffectExecutionRequest;
 use codex_hepta_automation::AuthorizedEffectIntent;
 use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectProviderReceipt;
@@ -1509,3 +1510,6 @@ async fn indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_o
     assert_eq!(driver.calls, 1);
     cold.close().await;
 }
+
+#[path = "authorized_effect/retained_wire.rs"]
+mod retained_wire;

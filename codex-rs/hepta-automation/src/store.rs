@@ -1532,6 +1532,9 @@ async fn reconcile_legacy_migration_ids_catalog(
                 24
             }
             20 => 21,
+            // The independent exact-wire branch originally used version 23.
+            // Its original SQL and all other journal fields remain unchanged.
+            23 => 26,
             _ => return Err(AutomationError::Corrupt),
         };
         if !migrator.iter().any(|migration| {
@@ -1588,3 +1591,7 @@ mod canonical_windows_tests {
 #[cfg(test)]
 #[path = "provider_append_migration_tests.rs"]
 mod provider_append_migration_tests;
+
+#[cfg(test)]
+#[path = "migration_wire_lineage_tests.rs"]
+mod migration_wire_lineage_tests;

@@ -1,9 +1,9 @@
-//! Preserve the original PQ v20-v22 catalog without relabelling its history.
+//! Preserve the published current, original PQ and exact-wire catalogs.
 //!
-//! The current digest-only v20 and the original exact-material v20 are
-//! distinguished by their actual published SQL checksum. Missing current
-//! Circuit/listing migrations run normally in the original PQ catalog; their
-//! SQL bytes are unchanged. No migration is marked applied without execution.
+//! Each owner keeps its existing SQL checksums and journal fields. Missing
+//! migrations execute under its selected catalog at unused versions before
+//! the common convergence migration. Packet retention never promotes an old
+//! digest-only attempt into a typed provider recovery operation.
 
 use std::sync::LazyLock;
 
@@ -16,6 +16,7 @@ use super::MIGRATOR;
 use super::unavailable;
 
 static ORIGINAL_PQ: Migrator = sqlx::migrate!("./migrations/pq_original");
+static ORIGINAL_WIRE: Migrator = sqlx::migrate!("./migrations/wire_original");
 
 static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
     LazyLock::new(|| {
@@ -39,9 +40,41 @@ static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
         migrations.extend(
             MIGRATOR
                 .iter()
-                .filter(|migration| matches!(migration.version, 29 | 30))
+                .filter(|migration| matches!(migration.version, 29..=33))
                 .cloned(),
         );
+        migrations.sort_by_key(|migration| migration.version);
+        Ok(Migrator::with_migrations(migrations))
+    });
+
+static ORIGINAL_WIRE_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
+    LazyLock::new(|| {
+        let mut migrations = MIGRATOR
+            .iter()
+            .filter(|migration| migration.version <= 25)
+            .cloned()
+            .collect::<Vec<_>>();
+        migrations.extend(ORIGINAL_WIRE.iter().cloned());
+        // Original wire owners already published versions 26 and 27. Their
+        // missing current provider migrations execute at unused versions 28..32.
+        // No SQL bytes or checksum of either published history is changed.
+        for current in 26..=30 {
+            let mut migration = MIGRATOR
+                .iter()
+                .find(|migration| migration.version == current)
+                .ok_or(AutomationError::Corrupt)?
+                .clone();
+            migration.version = current + 2;
+            migrations.push(migration);
+        }
+        migrations.push(
+            MIGRATOR
+                .iter()
+                .find(|migration| migration.version == 33)
+                .ok_or(AutomationError::Corrupt)?
+                .clone(),
+        );
+        migrations.sort_by_key(|migration| migration.version);
         Ok(Migrator::with_migrations(migrations))
     });
 
@@ -49,6 +82,7 @@ static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
 pub(super) enum Catalog {
     Current,
     OriginalPq,
+    OriginalWire,
 }
 
 impl Catalog {
@@ -56,13 +90,15 @@ impl Catalog {
         match self {
             Self::Current => Ok(&MIGRATOR),
             Self::OriginalPq => ORIGINAL_PQ_WITH_CURRENT.as_ref().map_err(Clone::clone),
+            Self::OriginalWire => ORIGINAL_WIRE_WITH_CURRENT.as_ref().map_err(Clone::clone),
         }
     }
 
     pub(super) fn supports_schema(self, schema: i64) -> bool {
         match self {
-            Self::Current => matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 30),
-            Self::OriginalPq => matches!(schema, 1..=16 | 19 | 20 | 21 | 22 | 30),
+            Self::Current => matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 30 | 33),
+            Self::OriginalPq => matches!(schema, 1..=16 | 19 | 20 | 21 | 22 | 30 | 33),
+            Self::OriginalWire => matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 27 | 33),
         }
     }
 }
@@ -83,28 +119,52 @@ pub(super) async fn catalog(
         .fetch_optional(&mut *connection)
         .await
         .map_err(unavailable)?;
-    let Some(row) = row else {
-        return Ok(Catalog::Current);
-    };
-    let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
-    let success: bool = row.try_get("success").map_err(unavailable)?;
-    if !success {
-        return Err(AutomationError::Corrupt);
+    if let Some(row) = row {
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
+        let success: bool = row.try_get("success").map_err(unavailable)?;
+        if !success {
+            return Err(AutomationError::Corrupt);
+        }
+        let original = ORIGINAL_PQ
+            .iter()
+            .find(|migration| migration.version == 20)
+            .ok_or(AutomationError::Corrupt)?;
+        if checksum.as_slice() == original.checksum.as_ref() {
+            return Ok(Catalog::OriginalPq);
+        }
     }
-    let original = ORIGINAL_PQ
-        .iter()
-        .find(|migration| migration.version == 20)
-        .ok_or(AutomationError::Corrupt)?;
-    Ok(if checksum.as_slice() == original.checksum.as_ref() {
-        Catalog::OriginalPq
-    } else {
-        // The existing canonical validator checks every other version and
-        // checksum, including the earlier explicit v4/v5 and v20 relocations.
-        Catalog::Current
-    })
+    let wire_rows = sqlx::query(
+        "SELECT version, checksum, success FROM _sqlx_migrations WHERE version IN (23,26,27)",
+    )
+    .fetch_all(&mut *connection)
+    .await
+    .map_err(unavailable)?;
+    for row in wire_rows {
+        let version: i64 = row.try_get("version").map_err(unavailable)?;
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
+        let success: bool = row.try_get("success").map_err(unavailable)?;
+        if !success {
+            return Err(AutomationError::Corrupt);
+        }
+        let original_version = if version == 23 { 26 } else { version };
+        if ORIGINAL_WIRE.iter().any(|migration| {
+            migration.version == original_version
+                && migration.checksum.as_ref() == checksum.as_slice()
+        }) {
+            return Ok(Catalog::OriginalWire);
+        }
+    }
+    // Validate every version, checksum, dirty entry and occupied relocation
+    // target against the selected catalog before any pending SQL is executed.
+    Ok(Catalog::Current)
 }
 
 #[cfg(test)]
 pub(super) fn original_pq_migrator() -> Result<&'static Migrator, AutomationError> {
     Catalog::OriginalPq.migrator()
+}
+
+#[cfg(test)]
+pub(super) fn original_wire_migrator() -> Result<&'static Migrator, AutomationError> {
+    Catalog::OriginalWire.migrator()
 }
