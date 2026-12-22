@@ -416,6 +416,162 @@ mod thread_processor_behavior_tests {
     }
 
     #[test]
+    fn paginated_turns_missing_state_requires_unmaterialized_live_context() {
+        let thread_id = ThreadId::default();
+
+        assert_eq!(
+            paginated_thread_turns_list_error(
+                thread_id,
+                ThreadStoreError::Unsupported {
+                    operation: "list_turns",
+                },
+                ThreadTurnsListErrorContext::UnmaterializedLive,
+            ),
+            invalid_request(format!(
+                "thread {thread_id} is not materialized yet; thread/turns/list is unavailable before first user message"
+            ))
+        );
+        assert_eq!(
+            paginated_thread_turns_list_error(
+                thread_id,
+                ThreadStoreError::ThreadNotFound { thread_id },
+                ThreadTurnsListErrorContext::UnmaterializedLive,
+            ),
+            invalid_request(format!(
+                "thread {thread_id} is not materialized yet; thread/turns/list is unavailable before first user message"
+            ))
+        );
+        assert_eq!(
+            paginated_thread_turns_list_error(
+                thread_id,
+                ThreadStoreError::Unsupported {
+                    operation: "list_turns",
+                },
+                ThreadTurnsListErrorContext::General,
+            ),
+            unsupported_thread_store_operation("list_turns")
+        );
+        assert_eq!(
+            paginated_thread_turns_list_error(
+                thread_id,
+                ThreadStoreError::ThreadNotFound { thread_id },
+                ThreadTurnsListErrorContext::General,
+            ),
+            invalid_request(format!("no rollout found for thread id {thread_id}"))
+        );
+    }
+
+    #[test]
+    fn paginated_turns_unmaterialized_context_preserves_other_errors() {
+        let thread_id =
+            ThreadId::from_string("d7b84688-b616-4dfd-ae40-907f4694b508").expect("thread id");
+        let other_thread_id =
+            ThreadId::from_string("70f0e730-e860-426a-9802-dd7f5ab075d1").expect("other thread id");
+
+        for (error, expected) in [
+            (
+                ThreadStoreError::ThreadNotFound {
+                    thread_id: other_thread_id,
+                },
+                invalid_request(format!("no rollout found for thread id {other_thread_id}")),
+            ),
+            (
+                ThreadStoreError::Unsupported {
+                    operation: "list_items",
+                },
+                unsupported_thread_store_operation("list_items"),
+            ),
+            (
+                ThreadStoreError::Unsupported {
+                    operation: "paginated_threads",
+                },
+                unsupported_thread_store_operation("paginated_threads"),
+            ),
+            (
+                ThreadStoreError::InvalidRequest {
+                    message: "invalid pagination cursor".to_string(),
+                },
+                invalid_request("invalid pagination cursor"),
+            ),
+            (
+                ThreadStoreError::Conflict {
+                    message: "history generation changed".to_string(),
+                },
+                internal_error(
+                    "failed to list thread history: thread-store conflict: history generation changed",
+                ),
+            ),
+            (
+                ThreadStoreError::Internal {
+                    message: "history index unavailable".to_string(),
+                },
+                internal_error(
+                    "failed to list thread history: thread-store internal error: history index unavailable",
+                ),
+            ),
+        ] {
+            assert_eq!(
+                paginated_thread_turns_list_error(
+                    thread_id,
+                    error,
+                    ThreadTurnsListErrorContext::UnmaterializedLive,
+                ),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn turns_live_history_preserves_existing_error_classification() {
+        let thread_id =
+            ThreadId::from_string("52c5284a-0688-47a3-99f3-56cc899d3c16").expect("thread id");
+        let other_thread_id =
+            ThreadId::from_string("f8b70129-43cf-433f-b99e-4780de748c53").expect("other thread id");
+
+        assert_eq!(
+            thread_read_view_error(thread_turns_list_history_load_error(
+                thread_id,
+                ThreadStoreError::ThreadNotFound { thread_id },
+            )),
+            internal_error(format!(
+                "failed to load thread history for thread {thread_id}: thread {thread_id} not found"
+            ))
+        );
+        assert_eq!(
+            thread_read_view_error(thread_turns_list_history_load_error(
+                thread_id,
+                ThreadStoreError::ThreadNotFound {
+                    thread_id: other_thread_id,
+                },
+            )),
+            internal_error(format!(
+                "failed to load thread history for thread {thread_id}: thread {other_thread_id} not found"
+            ))
+        );
+        assert_eq!(
+            thread_read_view_error(thread_turns_list_history_load_error(
+                thread_id,
+                ThreadStoreError::Unsupported {
+                    operation: "paginated_threads",
+                },
+            )),
+            unsupported_thread_store_operation("paginated_threads")
+        );
+        assert_eq!(
+            thread_read_view_error(thread_turns_list_history_load_error(
+                thread_id,
+                ThreadStoreError::InvalidRequest {
+                    message: "failed to resolve rollout path `fixture`: file does not exist"
+                        .to_string(),
+                },
+            )),
+            invalid_request(format!(
+                "thread {thread_id} is not materialized yet; thread/turns/list is unavailable before first user message"
+            ))
+        );
+    }
+
+    #[test]
     fn thread_turns_list_merges_in_progress_active_turn_before_agent_status_running() {
         let persisted_items = vec![RolloutItem::EventMsg(EventMsg::UserMessage(
             codex_protocol::protocol::UserMessageEvent {

@@ -45,6 +45,7 @@ fn main() -> anyhow::Result<()> {
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut objective_profile = None;
+            let mut app_server_profile = None;
             let mut authbus_checkpoint = None;
             let mut evidence_trust = None;
             let mut automation_effect_host = None;
@@ -54,7 +55,17 @@ fn main() -> anyhow::Result<()> {
                 let path = args
                     .next()
                     .ok_or_else(|| anyhow::anyhow!("{flag:?} requires a path"))?;
-                if flag == "--authbus-trust-file" {
+                if flag == "--app-server-profile" {
+                    anyhow::ensure!(
+                        app_server_profile.is_none(),
+                        "duplicate --app-server-profile"
+                    );
+                    anyhow::ensure!(
+                        path == "original-notes-seed",
+                        "unsupported App Server profile {path:?}"
+                    );
+                    app_server_profile = Some(path);
+                } else if flag == "--authbus-trust-file" {
                     anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                     authbus_trust = Some(path);
                 } else if flag == "--cognitive-bootstrap-descriptor" {
@@ -186,6 +197,11 @@ fn main() -> anyhow::Result<()> {
                     anyhow::bail!("unknown Agentd argument {flag:?}");
                 }
             }
+            #[cfg(not(target_os = "linux"))]
+            anyhow::ensure!(
+                app_server_profile.is_none(),
+                "original Notes seed App Server profile requires Linux"
+            );
             anyhow::ensure!(
                 authbus_trust.is_some() == authbus_checkpoint.is_some(),
                 "--authbus-trust-file and --authbus-checkpoint-file must be configured together"
@@ -216,6 +232,11 @@ fn main() -> anyhow::Result<()> {
             }
 
             codex_hepta_agentd::preflight_evidence_recovery(&config).await?;
+
+            #[cfg(target_os = "linux")]
+            if app_server_profile.is_some() {
+                config = config.with_original_notes_seed_only()?;
+            }
 
             match (
                 intelligence_authority_file,

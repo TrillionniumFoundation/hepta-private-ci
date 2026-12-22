@@ -15,6 +15,9 @@ use codex_protocol::config_types::ModeKind;
 use codex_protocol::config_types::Settings;
 use codex_protocol::config_types::ShellEnvironmentPolicy;
 use codex_protocol::config_types::ShellEnvironmentPolicyInherit;
+use codex_protocol::items::CommandExecutionItem;
+use codex_protocol::items::CommandExecutionStatus;
+use codex_protocol::items::TurnItem;
 use codex_protocol::models::PermissionProfile;
 use codex_protocol::models::PermissionProfileSnapshot;
 use codex_protocol::models::ResponseItem;
@@ -1142,11 +1145,13 @@ async fn unified_exec_network_denial_emits_failed_background_end_event() -> Resu
 
     submit_unified_exec_turn(&test, "exercise network denial", sandbox_policy).await?;
 
-    let (end_event, turn_completed) =
+    let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
     assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(end_event.exit_code, -1);
+    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
+    assert_eq!(completed_item.process_id, end_event.process_id);
     assert!(
         end_event.aggregated_output.contains("Network access"),
         "expected network denial message in aggregated output: {:?}",
@@ -1186,11 +1191,13 @@ async fn unified_exec_short_lived_network_denial_emits_failed_end_event() -> Res
 
     submit_unified_exec_turn(&test, "exercise short network denial", sandbox_policy).await?;
 
-    let (end_event, turn_completed) =
+    let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
     assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(end_event.exit_code, -1);
+    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
+    assert_eq!(completed_item.process_id, end_event.process_id);
     assert!(
         end_event.aggregated_output.contains("Network access"),
         "expected network denial message in aggregated output: {:?}",
@@ -1356,11 +1363,17 @@ async fn wait_for_unified_exec_end(
     test: &TestCodex,
     call_id: &str,
     response_mock: &core_test_support::responses::ResponseMock,
-) -> (codex_protocol::protocol::ExecCommandEndEvent, bool) {
+) -> (
+    codex_protocol::protocol::ExecCommandEndEvent,
+    CommandExecutionItem,
+    bool,
+) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(15);
     let mut observed_events = Vec::new();
     let mut turn_completed = false;
-    let end_event = loop {
+    let mut end_event = None;
+    let mut completed_item = None;
+    let (end_event, completed_item) = loop {
         let remaining = deadline
             .checked_duration_since(std::time::Instant::now())
             .unwrap_or_default();
@@ -1381,13 +1394,32 @@ async fn wait_for_unified_exec_end(
             .msg;
         turn_completed |= matches!(event, EventMsg::TurnComplete(_));
         observed_events.push(format!("{event:?}"));
-        if let EventMsg::ExecCommandEnd(ev) = event
-            && ev.call_id == call_id
-        {
-            break ev;
+        match event {
+            EventMsg::ExecCommandEnd(event) if event.call_id == call_id => {
+                assert!(end_event.replace(event).is_none(), "duplicate command end");
+            }
+            EventMsg::ItemCompleted(completed) => {
+                if let TurnItem::CommandExecution(item) = completed.item
+                    && item.id == call_id
+                {
+                    assert!(
+                        completed_item.replace(item).is_none(),
+                        "duplicate command completion"
+                    );
+                }
+            }
+            _ => {}
+        }
+        // Either event may be observed first. A legacy end requires an observed
+        // native exit; the canonical item's Option keeps that distinction.
+        if let Some(item) = completed_item.take() {
+            if let Some(end) = end_event.take() {
+                break (end, item);
+            }
+            completed_item = Some(item);
         }
     };
-    (end_event, turn_completed)
+    (end_event, completed_item, turn_completed)
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

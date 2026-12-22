@@ -22,6 +22,7 @@ use codex_app_server_protocol::ThreadForkParams;
 use codex_app_server_protocol::ThreadForkResponse;
 use codex_app_server_protocol::ThreadHistoryMode;
 use codex_app_server_protocol::ThreadItem;
+use codex_app_server_protocol::ThreadItemEntry;
 use codex_app_server_protocol::ThreadItemsListParams;
 use codex_app_server_protocol::ThreadItemsListResponse;
 use codex_app_server_protocol::ThreadListParams;
@@ -1939,6 +1940,258 @@ async fn paginated_history_lists_and_legacy_reads_use_projected_turns_and_items(
         vec!["continue after legacy resume"]
     );
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn legacy_thread_items_page_matches_thread_read_and_preserves_client_ids() -> Result<()> {
+    let server = create_mock_responses_server_repeating_assistant("Done").await;
+    let codex_home = TempDir::new()?;
+    MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
+    let thread_id = codex_protocol::ThreadId::default();
+    let sqlite = codex_state::SqliteConfig::new_for_testing(codex_home.path().abs());
+    let state_db =
+        codex_state::StateRuntime::init(sqlite.clone(), "mock_provider".to_string()).await?;
+    let store = LocalThreadStore::new(
+        LocalThreadStoreConfig {
+            codex_home: codex_home.path().to_path_buf(),
+            sqlite,
+            default_model_provider_id: "mock_provider".to_string(),
+        },
+        Some(state_db),
+    );
+    store
+        .create_thread(CreateThreadParams {
+            session_id: thread_id.into(),
+            thread_id,
+            extra_config: None,
+            forked_from_id: None,
+            parent_thread_id: None,
+            source: ProtocolSessionSource::Cli,
+            thread_source: None,
+            originator: "test_originator".to_string(),
+            base_instructions: BaseInstructions::default(),
+            dynamic_tools: Vec::new(),
+            selected_capability_roots: Vec::new(),
+            multi_agent_version: None,
+            history_mode: codex_protocol::protocol::ThreadHistoryMode::Legacy,
+            history_base: None,
+            subagent_history_start_ordinal: None,
+            initial_window_id: Uuid::now_v7().to_string(),
+            metadata: ThreadPersistenceMetadata {
+                cwd: Some(codex_home.path().to_path_buf()),
+                model_provider: "mock_provider".to_string(),
+                memory_mode: ThreadMemoryMode::Enabled,
+            },
+        })
+        .await?;
+    store
+        .persist_thread(thread_id, PersistContext::Standard)
+        .await?;
+    store
+        .append_items(AppendThreadItemsParams {
+            thread_id,
+            items: vec![
+                paginated_turn_started("turn-1"),
+                RolloutItem::EventMsg(EventMsg::UserMessage(UserMessageEvent {
+                    client_id: Some("client-original".to_string()),
+                    message: "original input".to_string(),
+                    ..Default::default()
+                })),
+                RolloutItem::EventMsg(EventMsg::AgentMessage(AgentMessageEvent {
+                    message: "answer".to_string(),
+                    phase: None,
+                    memory_citation: None,
+                    delivery: None,
+                })),
+                paginated_turn_completed("turn-1"),
+                paginated_turn_started("turn-2"),
+                RolloutItem::EventMsg(EventMsg::UserMessage(UserMessageEvent {
+                    client_id: Some("client-second".to_string()),
+                    message: "second input".to_string(),
+                    ..Default::default()
+                })),
+                paginated_turn_completed("turn-2"),
+            ],
+        })
+        .await?;
+    store.shutdown_thread(thread_id).await?;
+
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .without_auto_env()
+        .build_initialized()
+        .await?;
+    let read_id = mcp
+        .send_thread_read_request(ThreadReadParams {
+            thread_id: thread_id.to_string(),
+            include_turns: true,
+        })
+        .await?;
+    let ThreadReadResponse { thread, .. } =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+    assert_eq!(thread.history_mode, ThreadHistoryMode::Legacy);
+    assert!(!thread.ephemeral);
+    assert_eq!(thread.turns.len(), 2);
+    let expected: Vec<_> = thread
+        .turns
+        .iter()
+        .flat_map(|turn| {
+            turn.items.iter().cloned().map(|item| ThreadItemEntry {
+                turn_id: turn.id.clone(),
+                item,
+            })
+        })
+        .collect();
+    assert_eq!(expected.len(), 3);
+    assert_eq!(
+        expected[0].item,
+        ThreadItem::UserMessage {
+            id: expected[0].item.id().to_string(),
+            client_id: Some("client-original".to_string()),
+            content: vec![UserInput::Text {
+                text: "original input".to_string(),
+                text_elements: Vec::new(),
+            }],
+        }
+    );
+    assert_eq!(
+        expected[2].item,
+        ThreadItem::UserMessage {
+            id: expected[2].item.id().to_string(),
+            client_id: Some("client-second".to_string()),
+            content: vec![UserInput::Text {
+                text: "second input".to_string(),
+                text_elements: Vec::new(),
+            }],
+        }
+    );
+
+    let mut cursor = None;
+    let mut received = Vec::new();
+    let mut seen_cursors = std::collections::HashSet::new();
+    for _ in 0..4 {
+        let read_id = mcp
+            .send_thread_items_list_request(ThreadItemsListParams {
+                thread_id: thread_id.to_string(),
+                turn_id: None,
+                cursor,
+                limit: Some(1),
+                sort_direction: None,
+            })
+            .await?;
+        let page: ThreadItemsListResponse =
+            timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+        assert!(page.data.len() <= 1);
+        received.extend(page.data);
+        cursor = page.next_cursor;
+        match cursor.as_ref() {
+            Some(next) => {
+                assert!(next.len() <= 2048);
+                assert!(seen_cursors.insert(next.clone()));
+            }
+            None => break,
+        }
+    }
+    assert!(cursor.is_none(), "legacy pagination must terminate");
+    assert_eq!(received, expected);
+
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: Some("turn-1".to_string()),
+            cursor: None,
+            limit: Some(1),
+            sort_direction: Some(SortDirection::Asc),
+        })
+        .await?;
+    let first: ThreadItemsListResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+    assert_eq!(first.data, expected[..1]);
+    let filter_cursor = first.next_cursor.expect("second item in turn");
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: Some("turn-1".to_string()),
+            cursor: Some(filter_cursor.clone()),
+            limit: Some(1),
+            sort_direction: Some(SortDirection::Asc),
+        })
+        .await?;
+    let second: ThreadItemsListResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+    assert_eq!(second.data, expected[1..2]);
+    assert!(second.next_cursor.is_none());
+
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: Some("turn-2".to_string()),
+            cursor: Some(filter_cursor),
+            limit: Some(1),
+            sort_direction: Some(SortDirection::Asc),
+        })
+        .await?;
+    let invalid_scope: JSONRPCError = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.read_stream_until_error_message(RequestId::Integer(read_id)),
+    )
+    .await??;
+    assert_eq!(
+        invalid_scope.error.message,
+        "invalid cursor: legacy items cursor scope does not match"
+    );
+
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: None,
+            cursor: None,
+            limit: Some(2),
+            sort_direction: Some(SortDirection::Desc),
+        })
+        .await?;
+    let newest: ThreadItemsListResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+    assert_eq!(newest.data, vec![expected[2].clone(), expected[1].clone()]);
+    let backwards_cursor = newest.backwards_cursor.expect("newest item cursor");
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: None,
+            cursor: Some(backwards_cursor.clone()),
+            limit: Some(2),
+            sort_direction: Some(SortDirection::Asc),
+        })
+        .await?;
+    let reversed: ThreadItemsListResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(read_id)).await??;
+    assert_eq!(reversed.data, expected[2..]);
+    assert!(reversed.next_cursor.is_none());
+
+    append_thread_rollback(
+        thread.path.as_ref().expect("stored legacy rollout"),
+        "2025-01-05T12:03:00Z",
+        /*num_turns*/ 1,
+    )?;
+    let read_id = mcp
+        .send_thread_items_list_request(ThreadItemsListParams {
+            thread_id: thread_id.to_string(),
+            turn_id: None,
+            cursor: Some(backwards_cursor),
+            limit: Some(1),
+            sort_direction: Some(SortDirection::Asc),
+        })
+        .await?;
+    let removed_anchor: JSONRPCError = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.read_stream_until_error_message(RequestId::Integer(read_id)),
+    )
+    .await??;
+    assert_eq!(
+        removed_anchor.error.message,
+        "invalid cursor: anchor item is no longer present"
+    );
     Ok(())
 }
 

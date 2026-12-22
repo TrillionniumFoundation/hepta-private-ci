@@ -1,3 +1,4 @@
+use super::legacy_thread_items::paginate_legacy_thread_items;
 use super::persisted_resume_settings::PersistedResumeSettings;
 use super::persisted_resume_settings::latest_persisted_resume_settings;
 use super::thread_enrichment::enrich_loaded_threads;
@@ -3292,6 +3293,22 @@ impl ThreadRequestProcessor {
             .await
         {
             Ok(thread) if thread.history_mode == ThreadHistoryMode::Paginated => {
+                let error_context = if self.thread_store.supports_paginated_history_lists()
+                    && thread.thread_id == thread_uuid
+                    && thread.first_user_message.is_none()
+                    && let Ok(loaded_thread) = self.thread_manager.get_thread(thread_uuid).await
+                {
+                    let config_snapshot = loaded_thread.config_snapshot().await;
+                    if !config_snapshot.ephemeral
+                        && matches!(config_snapshot.history_mode, ThreadHistoryMode::Paginated)
+                    {
+                        ThreadTurnsListErrorContext::UnmaterializedLive
+                    } else {
+                        ThreadTurnsListErrorContext::General
+                    }
+                } else {
+                    ThreadTurnsListErrorContext::General
+                };
                 return self
                     .paginated_thread_turns_list_response(
                         thread_uuid,
@@ -3299,6 +3316,7 @@ impl ThreadRequestProcessor {
                         limit,
                         sort_direction,
                         items_view,
+                        error_context,
                     )
                     .await;
             }
@@ -3421,6 +3439,7 @@ impl ThreadRequestProcessor {
         limit: Option<u32>,
         sort_direction: Option<SortDirection>,
         items_view: Option<TurnItemsView>,
+        error_context: ThreadTurnsListErrorContext,
     ) -> Result<ThreadTurnsListResponse, JSONRPCErrorError> {
         let items_view = items_view.unwrap_or(TurnItemsView::Summary);
         let page_size = thread_turns_page_size(limit);
@@ -3446,16 +3465,7 @@ impl ThreadRequestProcessor {
                 items_view: stored_items_view,
             })
             .await
-            .map_err(|err| match err {
-                ThreadStoreError::InvalidRequest { message } => invalid_request(message),
-                ThreadStoreError::Unsupported { operation } => {
-                    unsupported_thread_store_operation(operation)
-                }
-                ThreadStoreError::ThreadNotFound { thread_id } => {
-                    invalid_request(format!("no rollout found for thread id {thread_id}"))
-                }
-                err => internal_error(format!("failed to list thread history: {err}")),
-            })?;
+            .map_err(|err| paginated_thread_turns_list_error(thread_id, err, error_context))?;
         let mut turns = Vec::with_capacity(page.turns.len());
         for turn in page.turns {
             let mut turn = stored_turn_to_api_turn(turn, items_view)?;
@@ -3540,6 +3550,7 @@ impl ThreadRequestProcessor {
                     Some(THREAD_TURNS_MAX_LIMIT as u32),
                     Some(SortDirection::Asc),
                     Some(TurnItemsView::Full),
+                    ThreadTurnsListErrorContext::General,
                 )
                 .await?;
             turns.extend(page.data);
@@ -3566,6 +3577,7 @@ impl ThreadRequestProcessor {
             params.limit,
             params.sort_direction,
             params.items_view,
+            ThreadTurnsListErrorContext::General,
         )
         .await
         .map(Into::into)
@@ -3645,32 +3657,108 @@ impl ThreadRequestProcessor {
             .map(|value| value as usize)
             .unwrap_or(THREAD_ITEMS_DEFAULT_LIMIT)
             .clamp(1, THREAD_ITEMS_MAX_LIMIT);
+        let sort_direction = sort_direction.unwrap_or(SortDirection::Asc);
         let page = self
             .thread_store
             .list_items(StoreListItemsParams {
                 thread_id,
-                turn_id,
+                turn_id: turn_id.clone(),
                 include_archived: true,
-                cursor,
+                cursor: cursor.clone(),
                 page_size,
-                sort_direction: match sort_direction.unwrap_or(SortDirection::Asc) {
+                sort_direction: match sort_direction {
                     SortDirection::Asc => StoreSortDirection::Asc,
                     SortDirection::Desc => StoreSortDirection::Desc,
                 },
                 sort_key: StoreItemSortKey::CreatedAtOrdinal,
                 after_updated_at_ordinal: None,
             })
-            .await
-            .map_err(|err| match err {
-                ThreadStoreError::InvalidRequest { message } => invalid_request(message),
-                ThreadStoreError::Unsupported { .. } => {
-                    method_not_found("thread/items/list is not supported yet")
+            .await;
+        let page = match page {
+            Err(ThreadStoreError::Unsupported {
+                operation: "list_items",
+            }) => {
+                let stored_thread = match self
+                    .thread_store
+                    .read_thread(StoreReadThreadParams {
+                        thread_id,
+                        include_archived: true,
+                        include_history: true,
+                    })
+                    .await
+                {
+                    Ok(thread) if thread.history_mode == ThreadHistoryMode::Legacy => thread,
+                    Ok(_) | Err(ThreadStoreError::Unsupported { .. }) => {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::ThreadNotFound {
+                        thread_id: missing_id,
+                    }) if missing_id == thread_id => {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::InvalidRequest { message })
+                        if message == format!("no rollout found for thread id {thread_id}") =>
+                    {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::InvalidRequest { message }) => {
+                        return Err(invalid_request(message));
+                    }
+                    Err(err) => {
+                        return Err(internal_error(format!(
+                            "failed to read thread items: {err}"
+                        )));
+                    }
+                };
+                if stored_thread.thread_id != thread_id {
+                    return Err(internal_error("thread store returned a different thread"));
                 }
-                ThreadStoreError::ThreadNotFound { thread_id } => {
-                    invalid_request(format!("no rollout found for thread id {thread_id}"))
-                }
-                err => internal_error(format!("failed to list thread items: {err}")),
-            })?;
+                let history = stored_thread.history.ok_or_else(|| {
+                    internal_error(format!(
+                        "thread store did not return history for thread {thread_id}"
+                    ))
+                })?;
+                let loaded_thread = self.thread_manager.get_thread(thread_id).await.ok();
+                let has_live_running_thread = match loaded_thread.as_ref() {
+                    Some(thread) => matches!(thread.agent_status().await, AgentStatus::Running),
+                    None => false,
+                };
+                let active_turn = if loaded_thread.is_some() {
+                    let thread_state = self.thread_state_manager.thread_state(thread_id).await;
+                    let state = thread_state.lock().await;
+                    state.active_turn_snapshot()
+                } else {
+                    None
+                };
+                let turns = reconstruct_thread_turns_for_turns_list(
+                    &history.items,
+                    self.thread_watch_manager
+                        .loaded_status_for_thread(&thread_id.to_string())
+                        .await,
+                    has_live_running_thread,
+                    active_turn,
+                );
+                return paginate_legacy_thread_items(
+                    &thread_id.to_string(),
+                    turns,
+                    turn_id.as_deref(),
+                    cursor.as_deref(),
+                    page_size,
+                    sort_direction,
+                );
+            }
+            page => page,
+        }
+        .map_err(|err| match err {
+            ThreadStoreError::InvalidRequest { message } => invalid_request(message),
+            ThreadStoreError::Unsupported { .. } => {
+                method_not_found("thread/items/list is not supported yet")
+            }
+            ThreadStoreError::ThreadNotFound { thread_id } => {
+                invalid_request(format!("no rollout found for thread id {thread_id}"))
+            }
+            err => internal_error(format!("failed to list thread items: {err}")),
+        })?;
         let data = page
             .items
             .into_iter()
@@ -6058,6 +6146,39 @@ fn thread_read_view_error(err: ThreadReadViewError) -> JSONRPCErrorError {
         ThreadReadViewError::Internal(message) => internal_error(message),
         ThreadReadViewError::JsonRpc(error) => error,
     }
+}
+
+#[derive(Clone, Copy)]
+enum ThreadTurnsListErrorContext {
+    General,
+    UnmaterializedLive,
+}
+
+fn paginated_thread_turns_list_error(
+    thread_id: ThreadId,
+    err: ThreadStoreError,
+    error_context: ThreadTurnsListErrorContext,
+) -> JSONRPCErrorError {
+    let missing_turns = matches!(
+        &err,
+        ThreadStoreError::Unsupported {
+            operation: "list_turns"
+        }
+    ) || matches!(
+        &err,
+        ThreadStoreError::ThreadNotFound { thread_id: missing_thread_id }
+            if *missing_thread_id == thread_id
+    );
+    if matches!(
+        error_context,
+        ThreadTurnsListErrorContext::UnmaterializedLive
+    ) && missing_turns
+    {
+        return invalid_request(format!(
+            "thread {thread_id} is not materialized yet; thread/turns/list is unavailable before first user message"
+        ));
+    }
+    paginated_history_list_error(err)
 }
 
 fn paginated_history_list_error(err: ThreadStoreError) -> JSONRPCErrorError {

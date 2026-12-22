@@ -48,13 +48,9 @@ stream_max_retries = 0
         agent.layout.home_root().join("environments.toml"),
         ORIGINAL_NOTES_THREAD_ENVIRONMENTS_CONFIG,
     )?;
-    fleet.start_command(
-        &agent,
-        AgentCommand::new(
-            agentd_binary()?,
-            vec!["--app-server-profile".into(), "original-notes-seed".into()],
-        )?,
-    )?;
+    let mut arguments = agent.recovery_args();
+    arguments.extend(["--app-server-profile", "original-notes-seed"].map(std::ffi::OsString::from));
+    fleet.start_command(&agent, AgentCommand::new(agentd_binary()?, arguments)?)?;
     let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let output = Command::new(codex_utils_cargo_bin::cargo_bin("hepta-notes-thread-seed")?)
         .arg("--control-socket")
@@ -131,5 +127,43 @@ stream_max_retries = 0
             .is_empty(),
         "seeding an unused original thread contacted the model provider"
     );
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn unsupported_and_duplicate_app_server_profiles_fail_before_readiness() -> Result<()> {
+    for (profile_arguments, expected_error) in [
+        (
+            vec!["--app-server-profile", "standard"],
+            "Error: unsupported App Server profile \"standard\"",
+        ),
+        (
+            vec![
+                "--app-server-profile",
+                "original-notes-seed",
+                "--app-server-profile",
+                "original-notes-seed",
+            ],
+            "Error: duplicate --app-server-profile",
+        ),
+    ] {
+        let mut fleet = FleetHarness::new()?;
+        let agent = fleet.register(
+            AGENT_ID,
+            /*workspace_name*/ "notes-seed-invalid-profile",
+        )?;
+        let mut arguments = agent.recovery_args();
+        arguments.extend(profile_arguments.into_iter().map(std::ffi::OsString::from));
+        fleet.start_command(&agent, AgentCommand::new(agentd_binary()?, arguments)?)?;
+        let error = match fleet.wait_ready(&agent, /*generation*/ 1).await {
+            Ok(_) => anyhow::bail!("invalid App Server profile became ready"),
+            Err(error) => error,
+        };
+        let diagnostics = format!("{error:#}");
+        ensure!(
+            diagnostics.lines().any(|line| line == expected_error),
+            "invalid App Server profile failed at the wrong boundary: {diagnostics}"
+        );
+    }
     Ok(())
 }
