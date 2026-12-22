@@ -11800,7 +11800,7 @@
             "codex-rs/async-utils: maintenance registered to runtime.codex; Retain tokio::select simultaneous-ready arbitration and cancellation/output semantics; not a stateless wire type or authority token.",
             "codex-rs/file-watcher: maintenance registered to runtime.codex; Preserve actual OS notifications, delete/recreate behavior and caller-owned root authorization; notification is not a durable write acknowledgement.",
             "codex-rs/utils/cache: maintenance registered to runtime.codex; Preserve behavior outside an async runtime, cache key and resource lifecycle; cached content is not durable domain authority.",
-            "codex-rs/utils/readiness: ownership partition remains open; No external Rust import was found in this fixed source. Identify an actual consumer or explicit shared synchronization steward before whole-crate ownership; preserve subscription, timeout and no-subscriber behavior, and do not delete it on this observation."
+            "codex-rs/utils/readiness is retired from the current workspace and build after ancestor 862b2122ee970fd3e124f0957f16fe9fd275fedc removed its last Core tool-call gate and dependency. Source and all nine behavioral tests remain recoverable at ef048f5b995fbc68d5bae2fe737b559828be0378; all frozen original dependency capsules remain unchanged. This unused-member retirement is not HIA migration or runtime qualification and does not change surviving tool concurrency or persistent writer authority. Reintroduction requires an explicit consumer and maintenance assignment."
           ],
           "existingPackageStateDoesNotCertifyExtension": true,
           "authorityDelta": "none"
