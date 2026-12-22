@@ -1,12 +1,26 @@
 # Hepta 权重空间编程研究：当前结果、可编辑性与六模块问题地图
 
-**V76 研究报告。** 用户日历基准为 2026-12-20，America/New_York；远端设备时间按原件保留。本版新增 Pocket4 联合激活精确满秩、唯一 rank4 候选及实际父权重预算不可行性；公开 ICL 三切片全部八种组合与同支持 Adam32 的真实 Colab 比较；连续状态可达净收益推导；固定 main5608567 的第二批前瞻比较和最新 HCSN/费用通道诊断。12月18日 ASPIRE 与12月16日 WSP–GRPO 的原文及公开源码范围也已核验。本版补充全部5,130条生成的独立复核、两种严格评分、实际父范数的独立精确核对及原生1024项完整回滚原件。此前原生组件资格、失败和成本继续保留；报告尚未获得 Pocket4 新模型的生产采用结论。[BASE68] [NORM75] [ICLV3]
+**V80 研究报告。** 用户日历基准为 2026-12-20，America/New_York；仓库和远端设备原日期保留。本版新增真实 Pocket4 激活上的四臂同预算实验、Q147 可观察特征与必要系数分析、固定风险阈值的 NDU 改善证明、GPT 有界参数程序的25项实际资格，以及主线2ab6b604的63个新增提交审查。此前精确插值预算障碍、公开 ICL 八组合与Adam32比较、原生1024项回滚和失败原件继续保留。本报告仍未获得 Pocket4 新模型的生产采用结论。[V80RESULT] [V78TAPS] [V79THRESH] [NDUPROOF80] [DAGV4] [MAIN80]
+
+## V80 新增结果与当前状态
+
+**解析编辑和2000步投影梯度生成了完全相同的16364字节F32候选。** 固定ACT280保护列、PRICE224校准列、相同四行支持和真实父中心预算；解析法与PGD的响应代理损失均为0.01836493538504307，优于径向缩放的0.018605533548065094。完整候选SHA为d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae；ideal与CPU实际存储的层/全局预算均通过，独立后验107项通过。ACT仍有约3.80e−7的CPU响应L2残差，质量标志为false；这是约束局部求解对照，不是全网BP或准确率/NDU胜出。[V80RESULT]
+
+共享预处理wall约232.99ms，解析乘子求解1.71ms，PGD2000为58.16ms；完整worker418.41ms，含输入与运行库绑定的wrapper2445.88ms。不能用末段计时代替全部成本。已执行2次SVD、1次solve和明确记录的矩阵/整数运算，未新增设备或完整模型前向。[V80RESULT]
+
+**Q147 表示缺口进一步收窄。** V78在原99组支持上绑定129个状态、61个世界和十个可观察tap；八个响应非零，两项因READ合法性结构为零。新列在旧组内部仍常值，因此扩展的是线性读出空间，不是拆开信息别名。V79给出固定坐标下的严格必要系数门；它未求完整可部署新head，不能把必要门当成功修复。[V78TAPS] [V79THRESH]
+
+**NDU 的下一验收目标已有明确充分条件。** 固定共同旧风险阈值时，候选固定阈值效用差下界控制原NDU改善；性能差按候选实际占用累积旧策略继续优势。推导已补全可观察历史、旧零概率但候选可达状态、终端损失可测性，以及critic和阈值的误差扣除。它没有将全局目标改为每个世界都不得下降，也尚未产生新策略质量结果。[NDUPROOF80]
+
+**主线最新端到端结果仍要求谨慎选择编辑目标。** HCSN匹配三臂真实Colab试验中，Direct局部门全部接受，但开发CE略恶化；Direct训练18.2196s，匹配搜索BP17.0487s，plain BP2.78327s，未建立免梯度速度优势。ALTER完成官方算子和15000条发布记录复算；Twig完成原程序真实参数重建，二者均需与重新执行原模型行为区分。最新主线63提交/347唯一变更路径及九份关键报告已核对；此前69提交也已完整分段覆盖595路径。[MAIN80] [MAIN77]
+
+**自主编辑子系统已有可执行基础，仍有明确集成缺口。** 有界DAG实现25/25资格通过，包括2688字预算、父身份和正常恢复；该试验使用合成模型字节夹具，未调用新GPT或目标模型。3072参数原生构建此前因两个compile-time include缺失失败，新隔离版本已补齐84项编译输入并开始唯一重建，尚不据构建进程在跑宣称事务已通过。已保存证据将分版本持续提交，不以小时续研任务替代实际推进。[DAGV4]
 
 ## 一、目前可以下的结论
 
 研究已经从“能否直接改权重”推进到更明确的问题：**给定表示与机器语义，哪些行为要求能够由同一组权重实现；即便局部目标可精确求解，是否真能提高带风险和费用的任务质量。**
 
-当前最有解释力的结果有八项。
+以下八项已有结果构成V80接续研究的起点，原实验范围和负结果继续保留。
 
 1. **共同 Q147 的一个原线性合同确实不相容。** 新 IPM 返回的 99 行支持经一次精确恢复及独立原字后验，已在原始 O 层得到正 gap，且不使用盒约束。这里不再是“求解器未找到点”或“新增舍入裕量可能过严”。但它仍限定于固定特征、B49、动作比较和旧 margin，不能推广成全部实际浮点 Actor 或全局价值不可改善。[IPM]
 2. **Ridge 的代理目标已解得极准，开发质量仍下降。** 同一 A、同一八维支持、同一 λ=1/1024 目标下，直接解的实际存储 gap 约为 3.60928×10^-16，开发正确数却从 1685/2172 降为 1670；Adam200 的目标残差较大，正确数为 1689。优化误差、存储变化、分类质量已分别保留。[RIDGE]
@@ -17,7 +31,7 @@
 7. **新主线的第二批64没有复现首批训练均值改善。** 两个 READ49 臂仍为根指标零变化；四个 BP 与八个闭式传输候选相对 E6 的两 law 平均效用均下降。首批 A2 independent 的+0.0330085在第二批变为−0.0213395。传输减少调用往往伴随更早提交；逐世界 CVaR 改善也可能伴随混合尾部恶化。[MAIN73] [TRANSPORT75]
 8. **HCSN 已有真实内部编辑与完整166参数更新，但优势尚未确定。** v4前向反馈使固定 fit CE下降，development正确数1135降至1133；新反射profile的166参数SGD使development从1135升至1138，fit却从195降至194。两者模型profile、参数维度与样本调度不同，不能据此给同质量速度胜负。[HCSNV3] [HCSN75]
 
-最新 Pocket4 只读快照已回到 WAITING_FOR_NEW_MATURE_LABELS：114 completed、2 failed、0 running/admitted，成熟与新增成熟行均为0。资源拒绝理由已清空；行情源仍为0 usable/24 unusable、报价过旧及历史/路径覆盖不足。当前9,988 B adapter的完整原生SHA核验与本轮冻结输入一致。早前内存压力和零QUOTE分段继续作为历史证据，不再冒称当前资源阻塞。[P4V75] [P4SOURCE72]
+本线程V75 Pocket4只读快照为 WAITING_FOR_NEW_MATURE_LABELS：114 completed、2 failed、0 running/admitted，成熟与新增成熟行均为0。资源拒绝理由已清空；行情源为0 usable/24 unusable、报价过旧及历史/路径覆盖不足。9,988 B adapter的完整原生SHA核验与冻结输入一致。主线后续只读报告把新采集不可用追到execution启动恢复拒绝、gateway超时和tools.sock不存在，尚未定位具体事件；详见V80主线审查。不能把旧资源压力当成现时阻塞，也不能把行情缺失归因为权重。[P4V75] [P4SOURCE72] [MAIN80]
 
 这些结果包含局部成功、负结果及未决项。没有证据支持“所有模块已经闭合”“20 小时已完成”或“无需传统训练”。
 
@@ -86,7 +100,7 @@ X85原审计额外核了395534个合法Q和114134条continuation项，新增DP�
 
 ### 固定 main5608567：最新结果改变了下一步优先级
 
-本轮固定主线为5608567cfa5573dd4b2efc1a6eab602385aace55，较6134新增69个提交。根代理已全文读取 HCSN 总报告、第二批64传输比较、费用零通道诊断和 REA/Exploring 合同入口；单次compare的300文件响应存在截断，不能当作69提交全部源码已经审阅。以下属于所列原研究的独立来源核对，不是本线程重跑。[HCSN75] [TRANSPORT75] [ALIASES75] [REA75]
+本历史段固定主线为5608567cfa5573dd4b2efc1a6eab602385aace55，较6134新增69个提交。首次单次compare的300文件响应存在截断；V77已完成七段比对，覆盖595条唯一变更路径，八份关键报告逐字核对。完整路径清单不等于全部源码已读；以下属于所列原研究的来源核对，不是本线程重跑。后继2ab6b604另见本版开头。[HCSN75] [TRANSPORT75] [ALIASES75] [REA75] [MAIN77]
 
 六组13成员的H48冲突均被定位到累计charges：X85只在第3维不同，48个W1[:,3]权重全零，384个精确差分线性形式均为0。但共享合法动作的最小最坏局部regret仅2^-56到2^-54，不能作为主要收益瓶颈的证据。它们也不包含此前最严重的development_174/state18。对剩余期望收益，已付费用可能仅加共同常数；对固定全局阈值的尾部hinge效用，费用会改变行动价值，须由新风险表示或解析控制器显式读取。[ALIASES75]
 
@@ -714,3 +728,11 @@ HeptaRuntime V75的首个PUT失败观测修订已正式部署并推送98827dbc5b
 [ICLV3RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-45a78c8e1b888191a65ad62d547b165b_8da960a3c0b48191a74898256d846263&account_id=personal
 [NATIVE75RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-54a949e72f648191a44ed6040ddf3d45_8da960a3c0b48191a74898256d846263&account_id=personal
 [Q147V76RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-455fb0b2179c8191af6318810694939f_8da960a3c0b48191a74898256d846263&account_id=personal
+
+[V80RESULT]: ../wsp_research_continuation_20261220_v80_6016/protected_trust_region_v80/RESULT_REPORT_ZH.md
+[V78TAPS]: ../wsp_research_continuation_20261220_v80_6016/q147_workspace_v78/post_collection/RESULT_REPORT_ZH.md
+[V79THRESH]: ../wsp_research_continuation_20261220_v80_6016/q147_threshold_v79/RESULT_REPORT_ZH.md
+[NDUPROOF80]: ../wsp_research_continuation_20261220_v80_6016/NDU_Fixed_Threshold_Policy_Improvement_Edit_ZH.md
+[DAGV4]: ../wsp_research_continuation_20261220_v80_6016/gpt_discovery_v4/ACTUAL_LOCAL_QUALIFICATION_ZH.md
+[MAIN80]: ../wsp_research_continuation_20261220_v80_6016/main2ab6_delta_v80/MAIN_DELTA_AUDIT_ZH.md
+[MAIN77]: ../wsp_research_continuation_20261220_v80_6016/main5608_complete_audit_v77/MAIN_DELTA_AUDIT_ZH.md
