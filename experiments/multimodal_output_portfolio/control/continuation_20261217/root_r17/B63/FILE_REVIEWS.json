@@ -1,0 +1,1242 @@
+{
+  "schema": "hepta-b63-file-semantic-reviews-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "file_count": 50,
+  "review_kind": "full-static-semantic-reading",
+  "native_execution": false,
+  "tests_executed": false,
+  "formal_coverage_admission": "pending-root",
+  "files": [
+    {
+      "index": 0,
+      "path": "codex-rs/utils/pty/src/lib.rs",
+      "git_blob": "1200c1143803145682180c4b351d9e8f96b74c3e",
+      "bytes": 1882,
+      "sha256": "92475acd26e972bad0f9e0010fe970f19529ed968e12f305393d39082cfe8310",
+      "lines": 49,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R001"
+      ],
+      "component": "Public process/PTY API",
+      "review_zh": "导出 SpawnedProcess、ProcessHandle、driver 事件与终端大小；默认输出缓冲上限为 1 MiB。接口定义不能证明调用方完成退出、排空或冷读。",
+      "finding_ids": [],
+      "review_axes": [
+        "API consistency",
+        "bounded output default"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 1,
+      "path": "codex-rs/utils/pty/src/pipe.rs",
+      "git_blob": "3715ba72a404c94f8d20a0ae34978baa5694c6b4",
+      "bytes": 10629,
+      "sha256": "ce78d972bb162d5a54c47214aa4c83777f895dd316f6b32b75493c608e0654ab",
+      "lines": 373,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R002"
+      ],
+      "component": "Pipe backend",
+      "review_zh": "spawn 前处理环境、cwd、进程组和父进程死亡策略；spawn 后同步建立拥有 child 的 ProcessHandle。stdin/stdout/stderr 使用容量 128 的通道；可阻塞 writer 使上层 await 的取消设计重要。Windows job 分配包含明确的兼容性回退。",
+      "finding_ids": [
+        "B63-03"
+      ],
+      "review_axes": [
+        "spawn ownership",
+        "write backpressure",
+        "cross-platform cleanup"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 2,
+      "path": "codex-rs/utils/pty/src/pipe_tests.rs",
+      "git_blob": "afed3e933c4a65d222e138335ba58d5527858366",
+      "bytes": 526,
+      "sha256": "f9a8fc8902a869b49687d3b295abf956d7f326569b1058e3fca4d6d125cc47d4",
+      "lines": 19,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R003"
+      ],
+      "component": "Pipe tests",
+      "review_zh": "本文件只覆盖 Windows fallback input 行为；不能替代 Unix 进程组、stdio 尾部排空或 writer 取消测试。",
+      "finding_ids": [],
+      "review_axes": [
+        "test scope"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 3,
+      "path": "codex-rs/utils/pty/src/process.rs",
+      "git_blob": "5593450b89d0578d59f3ab74cb5cfcf625c908f6",
+      "bytes": 15105,
+      "sha256": "f6dca08eec90266e43c7bebe9d1e651611d8d074614bae9df707c11c1c64d71c",
+      "lines": 481,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R006"
+      ],
+      "component": "Process handle and driver",
+      "review_zh": "Drop 请求终止并中止 reader/writer；等待 child 的任务不被 abort，从而可继续回收。driver 区分退出和输出结束，并有 bounded broadcast；lag 和最终退出身份应由消费者显式处理。未发现 Unix pipe/PTY spawn 后 await 到所有权转移之间的悬空窗口。",
+      "finding_ids": [],
+      "review_axes": [
+        "Drop ownership",
+        "reaping",
+        "tail drain"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 4,
+      "path": "codex-rs/utils/pty/src/process_group.rs",
+      "git_blob": "3d2e3ca4524cb094e926a90abed16d939e86d2e1",
+      "bytes": 9395,
+      "sha256": "4c9c062f990c9bfef8c61641956765379586c4f4bb8fc61db67cf1a515d084d3",
+      "lines": 305,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R004"
+      ],
+      "component": "Process-group helpers",
+      "review_zh": "校验 pid/pgid，区分 TERM/KILL，支持 Linux 父进程死亡处理及 macOS 组权限回退。成员枚举回退存在并不表示所有调用方已经使用。",
+      "finding_ids": [
+        "B63-04"
+      ],
+      "review_axes": [
+        "group membership",
+        "platform fallback"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 5,
+      "path": "codex-rs/utils/pty/src/process_group_tests.rs",
+      "git_blob": "4b580ccb958b611f1793beecb5489b37f11b46b6",
+      "bytes": 3355,
+      "sha256": "f28f56e7923869e73adbe30728362b14fcc7cbd5088a52e0a7cf63629879b000",
+      "lines": 94,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R005"
+      ],
+      "component": "Process-group tests",
+      "review_zh": "macOS 专有测试覆盖组操作失败时成员回退、leader 退出和非法 ID；审计读取测试源码，没有运行原生 macOS 测试。",
+      "finding_ids": [],
+      "review_axes": [
+        "platform-gated tests"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 6,
+      "path": "codex-rs/utils/pty/src/pty.rs",
+      "git_blob": "1b848b33b716e952d4c96202e763faabd1692cb3",
+      "bytes": 17672,
+      "sha256": "25d04fce155c670bef1098d26d2940883ad784528dd0c796ef468d3a9a38a5f2",
+      "lines": 563,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R007"
+      ],
+      "component": "PTY spawn and FD setup",
+      "review_zh": "Unix preserving-fd 路径使用 StdCommand 正确设置 argv0；portable 路径把 arg0 用作 executable。openpty 后两次 fallible fcntl 在 RAII 获取之前；macOS fallback 把描述符条目数误作 fd 上界。",
+      "finding_ids": [
+        "B63-01",
+        "B63-02",
+        "B63-08"
+      ],
+      "review_axes": [
+        "raw FD ownership",
+        "inherited FD cleanup",
+        "argv0"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 7,
+      "path": "codex-rs/utils/pty/src/tests.rs",
+      "git_blob": "489bac09bb448622cdcb64cf6bad4b551395e080",
+      "bytes": 54463,
+      "sha256": "1f37923c74f894199788147785346313344ef21642ad5ce067e2878f424b535b",
+      "lines": 1585,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R020",
+        "B63-R021"
+      ],
+      "component": "PTY integration/unit tests",
+      "review_zh": "完整阅读 stdout/stderr、驱动尾部、Drop、detach descendants、队列 waiter、backpressure、fd preservation 等测试。已有覆盖减少通用 spawn-orphan 推测，但未覆盖本批发现的 fcntl 注入失败、稀疏高 fd fallback 或 portable argv0 语义。",
+      "finding_ids": [
+        "B63-01",
+        "B63-02",
+        "B63-08"
+      ],
+      "review_axes": [
+        "existing lifecycle regressions",
+        "remaining fault injection"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 8,
+      "path": "codex-rs/utils/pty/src/unix_io.rs",
+      "git_blob": "7ed6db30ee12b8d580b378c7e9bc3f4c83f8119f",
+      "bytes": 4679,
+      "sha256": "38b308115bd016edbf2bfa84826cee66db922408cc546ed977c25018a1ed622e",
+      "lines": 123,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R008"
+      ],
+      "component": "Unix async I/O",
+      "review_zh": "AsyncFd 的非阻塞读写处理 Interrupted/WouldBlock；关闭 stdin 对 PTY 发送 EOF，进程终止与 channel drop 由外层所有者控制。I/O runtime 不可用的创建错误有显式处理。",
+      "finding_ids": [],
+      "review_axes": [
+        "cancellation boundaries",
+        "nonblocking I/O"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 9,
+      "path": "codex-rs/utils/pty/src/unix_io_tests.rs",
+      "git_blob": "6607d41a1c728817ad789fc3192f2ef3356155c4",
+      "bytes": 1839,
+      "sha256": "6ebfe6774c751fc2ee450b4af0e7004bc0f5702c186a63edfc19c1257c75693d",
+      "lines": 51,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R009"
+      ],
+      "component": "Unix I/O tests",
+      "review_zh": "Linux 挂断 PTY 写入的测试有 watchdog；只可据源码确认测试意图，不能登记本次 native pass。",
+      "finding_ids": [],
+      "review_axes": [
+        "hangup regression source"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 10,
+      "path": "codex-rs/utils/pty/src/win/conpty.rs",
+      "git_blob": "122daf1bbf19b9c2a115bcda5842cf68a8ad7231",
+      "bytes": 6112,
+      "sha256": "66842e4f146a085d90e562573d6b69ee703c9ee6f8138df72c3b1a13d108eca4",
+      "lines": 208,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R010"
+      ],
+      "component": "Windows ConPTY adapter",
+      "review_zh": "ConPTY handle 与底层 child 使用既有 Windows API/RAII 封装，process handle 的整数表示转换局限在相应适配层。平台行为需 Windows runner 验证。",
+      "finding_ids": [],
+      "review_axes": [
+        "platform handles"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 11,
+      "path": "codex-rs/utils/pty/src/win/job.rs",
+      "git_blob": "b06035f72d227b4069da677e8104617ae5616283",
+      "bytes": 8506,
+      "sha256": "3c904bcd4ac33719bb843639c30be39ca6e9ceda350be311f970aaf3d748a476",
+      "lines": 232,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R011"
+      ],
+      "component": "Windows job management",
+      "review_zh": "Job object 约束、suspended spawn 及分配失败 fallback 的生命周期明确；正常退出时保留 descendants 与主动 terminate 的行为不同，不能混同。",
+      "finding_ids": [],
+      "review_axes": [
+        "job ownership",
+        "fallback contract"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 12,
+      "path": "codex-rs/utils/pty/src/win/mod.rs",
+      "git_blob": "05063cf66a69f9b0855e54a537ce7d53947e5424",
+      "bytes": 5869,
+      "sha256": "4f355ebc286683984158ff5b3cc3994c55e8b4eaea39775da905d91fd1fbbb14",
+      "lines": 181,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R012"
+      ],
+      "component": "Windows child implementation",
+      "review_zh": "提供 wait、kill 和正常退出 preserve 策略；异步等待交给线程执行。反复 poll 的线程资源性质可做后续专项，现有阅读未将其提升为已复现缺陷。",
+      "finding_ids": [],
+      "review_axes": [
+        "wait implementation",
+        "native boundary"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 13,
+      "path": "codex-rs/utils/pty/src/win/procthreadattr.rs",
+      "git_blob": "602c417a5d95d6751dbef9314eacb226c702ceaa",
+      "bytes": 5070,
+      "sha256": "2b6ebe74b9ab378e6eeba778b6a8d298d15b64024eb6dc31dab05e573464a103",
+      "lines": 145,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R013"
+      ],
+      "component": "Windows process attribute list",
+      "review_zh": "对 ProcThreadAttributeList 和 job 参数进行初始化、更新和释放；关注属性列表内存/handle 生命周期。没有开展加密分析。",
+      "finding_ids": [],
+      "review_axes": [
+        "unsafe FFI ownership"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 14,
+      "path": "codex-rs/utils/pty/src/win/psuedocon.rs",
+      "git_blob": "d4c3a41c68714259eb7b7318c0f0ed5aa07fb713",
+      "bytes": 11902,
+      "sha256": "919099dfdc4962c5bd47c58393d9441f034f2a080907d960be6f6a96ed51e60c",
+      "lines": 368,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R014"
+      ],
+      "component": "Windows pseudo-console",
+      "review_zh": "从系统路径载入 ConPTY 能力，构建命令行、环境和 cwd，处理 pipe/console handles。需要平台测试确认 quoting 和进程树语义。",
+      "finding_ids": [],
+      "review_axes": [
+        "DLL path",
+        "command construction"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 15,
+      "path": "codex-rs/utils/pty/src/windows_input.rs",
+      "git_blob": "ea38e19e6b465b0fefec44828fb7a84947e81752",
+      "bytes": 1236,
+      "sha256": "bac4b55825fe7becafb532c00d98188cd253a0ce07525f6474f8c76ad3681bad",
+      "lines": 35,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R015"
+      ],
+      "component": "Windows input normalization",
+      "review_zh": "有状态处理 CRLF 与删除输入的转换，普通 Unicode 保持字节内容；该逻辑不保证进程终止。",
+      "finding_ids": [],
+      "review_axes": [
+        "input-state machine"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 16,
+      "path": "codex-rs/utils/pty/src/windows_input_tests.rs",
+      "git_blob": "5f0bbc4b4741b5094b4a4779949dd4f0c2e8d04d",
+      "bytes": 706,
+      "sha256": "dca6cc92c081ca7a3bfdaaec13cc7bbf32185e3c0b343e6def76d2039a2a6921",
+      "lines": 16,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R016"
+      ],
+      "component": "Windows input tests",
+      "review_zh": "覆盖 Unicode、控制字符和输入标准化；均为源码已读，非本次测试执行证据。",
+      "finding_ids": [],
+      "review_axes": [
+        "normalization tests"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 17,
+      "path": "codex-rs/utils/pty/src/windows_tests.rs",
+      "git_blob": "733635b7f3f8ff5f312d96b340764e8a9cd4c1f6",
+      "bytes": 15893,
+      "sha256": "0a5bd604c03f3ef7149937a61609a7d9e1ffad0aa253549c0a276cdd706be6c0",
+      "lines": 420,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R017"
+      ],
+      "component": "Windows lifecycle tests",
+      "review_zh": "涵盖输入、terminate 和正常退出保留 descendants；多项依赖 Windows/环境 gate，不能把跳过视为功能通过。",
+      "finding_ids": [],
+      "review_axes": [
+        "native test conditions"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 18,
+      "path": "codex-rs/utils/pty/tests/conpty_search_path.rs",
+      "git_blob": "1bb5caed35be0bdcd8a18c1cbc611e0916e08442",
+      "bytes": 1982,
+      "sha256": "d2313cad3570a982a3aab1bba040b2528cda8b93cf228921b74b88e374a437e7",
+      "lines": 70,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R018"
+      ],
+      "component": "ConPTY search-path regression",
+      "review_zh": "检查当前目录同名 DLL 对 ConPTY 的加载影响；属于既有实现功能/安全性回归，本次未执行。",
+      "finding_ids": [],
+      "review_axes": [
+        "system library loading"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 19,
+      "path": "codex-rs/core/src/spawn.rs",
+      "git_blob": "bbae9308d7e8483476887cb1a1e82555001be06c",
+      "bytes": 5068,
+      "sha256": "960e85b5f6ba7f6b9d55e6800cb4cae3454f38d19051a3e966dc33c146d87db0",
+      "lines": 137,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R019"
+      ],
+      "component": "Core command spawn",
+      "review_zh": "使用 kill_on_drop、环境过滤与 detached/process-group 策略；macOS pre_exec 调用本批审计的 FD cleanup，因此 B63-01 不只影响单一 PTY 调用点。",
+      "finding_ids": [
+        "B63-01"
+      ],
+      "review_axes": [
+        "call-site reachability",
+        "Drop kill"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 20,
+      "path": "codex-rs/app-server/src/command_exec.rs",
+      "git_blob": "7f18d49a51aac80bd7125702c9ad695eb804dd4e",
+      "bytes": 39171,
+      "sha256": "b3712742ec4c3bd05aa80801c788fe32a0a026f452bf391923ae71e0a64cc131",
+      "lines": 1105,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R022"
+      ],
+      "component": "App command/exec orchestration",
+      "review_zh": "最终回包等待真实 exit，并排空/截断 stdout、stderr；lost-exit 不是成功。控制循环在 Write 分支内部 await bounded stdin send，饱和时超时/退出/Terminate 分支停止被 poll。",
+      "finding_ids": [
+        "B63-03",
+        "B63-05"
+      ],
+      "review_axes": [
+        "control liveness",
+        "terminal evidence"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 21,
+      "path": "codex-rs/app-server/src/command_exec_drain_tests.rs",
+      "git_blob": "7d34ed23caa7e46f17ab06607fac9317f8780ef5",
+      "bytes": 3871,
+      "sha256": "abd4ed9deef174c3fe1537a3a52b35fa0ab584306b90f7eb23bae4730f662927",
+      "lines": 77,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R023"
+      ],
+      "component": "Command output drain tests",
+      "review_zh": "覆盖发送端容量/ack 及排空失败后的回退错误；只是本次源代码覆盖，未执行测试。",
+      "finding_ids": [],
+      "review_axes": [
+        "backpressure drain regression"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 22,
+      "path": "codex-rs/app-server/src/command_exec_terminal_tests.rs",
+      "git_blob": "6dd446f6a81a971737e16a3087d63b7ffdcdb931",
+      "bytes": 3235,
+      "sha256": "bbfffe657b1a9382f648e04a3c161ab93b263a9848c8df9bc984c323bcc06505",
+      "lines": 90,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R024"
+      ],
+      "component": "Command terminal tests",
+      "review_zh": "lost-exit 与 timeout 组合应产生内部错误的回归已存在，可用作 local_process sentinel -1 差异的契约参照。",
+      "finding_ids": [
+        "B63-05"
+      ],
+      "review_axes": [
+        "lost exit error semantics"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 23,
+      "path": "codex-rs/app-server/src/fuzzy_file_search.rs",
+      "git_blob": "f8cd61e3ad079d51616c7901b66dba0ae3ee002d",
+      "bytes": 8043,
+      "sha256": "542eb1e54f23b86c89d86c7a2435c5c426aa236c1274e5f41b50f37737a07282",
+      "lines": 256,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R025"
+      ],
+      "component": "Fuzzy-file search",
+      "review_zh": "限制线程数/结果数，最新 query 与取消标志协调后台搜索；搜索失败转为空结果并 warning，是 API 语义选择，调用方不可把空结果当文件不存在证明。",
+      "finding_ids": [],
+      "review_axes": [
+        "cancellation",
+        "error interpretation"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 24,
+      "path": "codex-rs/app-server/src/transport.rs",
+      "git_blob": "62b3da44cd80f6efcdb9f6a674b8b0a648cc8d0d",
+      "bytes": 8721,
+      "sha256": "0245a0e377833def981d77767b5f269eb43c96ff47400f15d964a982d7b56019",
+      "lines": 243,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R026"
+      ],
+      "component": "App server outbound transport",
+      "review_zh": "实验性方法与 opt-out 过滤，慢 websocket 客户端主动断开，stdio 使用 await 背压；这不是全进程内存/队列字节的完整预算证明。",
+      "finding_ids": [
+        "B63-06"
+      ],
+      "review_axes": [
+        "transport filters",
+        "backpressure policy"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 25,
+      "path": "codex-rs/app-server/src/transport_tests.rs",
+      "git_blob": "968b5a0181169ba90f756b28af40f7571db8ccdb",
+      "bytes": 18696,
+      "sha256": "b047f9221187a461f20358a9ce9832d3089daffd85e39e431fd233d3383897d0",
+      "lines": 540,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R027"
+      ],
+      "component": "App transport tests",
+      "review_zh": "过滤和队列压力场景完整阅读，验证目标限于消息路径及关闭策略；未测试本批新增 stdin 控制阻塞问题。",
+      "finding_ids": [],
+      "review_axes": [
+        "test coverage boundary"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 26,
+      "path": "codex-rs/app-server/src/message_processor_tracing_tests.rs",
+      "git_blob": "059786d4afe44e0b0ea3773e7d8859d31ec22721",
+      "bytes": 26339,
+      "sha256": "70e10209d59fee00d1c3c37d7b4bcc7a778ab3799f33cd1e2b26bb44a1866cd6",
+      "lines": 752,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R030"
+      ],
+      "component": "Message tracing tests",
+      "review_zh": "完整重读被截断的文件；覆盖 tracing carrier 和 request 生命周期记录。观测 span 不是真实训练、NDU 最优性或资源终止的独立证据。",
+      "finding_ids": [],
+      "review_axes": [
+        "tracing contract",
+        "no science overclaim"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 27,
+      "path": "codex-rs/exec-server/src/process.rs",
+      "git_blob": "bf3cc752f07a5d41097c5bf9ce727da5310746b1",
+      "bytes": 10066,
+      "sha256": "2f1f47773dc8eb3bf8472a2212183b2ee70ed88d22a0f991d1029e851d21dae0",
+      "lines": 305,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R028"
+      ],
+      "component": "Exec process public types",
+      "review_zh": "事件序列/保留窗口与 read/recovery 语义明确；Exited 和 Closed 不等价，Lagged 后需 read/replay 补齐。max_bytes 可为推进而返回首个较大 chunk，不能当严格 RSS 或帧上限。",
+      "finding_ids": [],
+      "review_axes": [
+        "event semantics",
+        "read byte contract"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 28,
+      "path": "codex-rs/exec-server/src/local_process.rs",
+      "git_blob": "927276f36e75669c7b44384075d8c0d1e98a634e",
+      "bytes": 72783,
+      "sha256": "b31c2b41edcf71a8f6abebfb078d5a036b01ee24efc0fcd266da5709958bc96b",
+      "lines": 1991,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R031",
+        "B63-R032",
+        "B63-R033"
+      ],
+      "component": "Local process backend",
+      "review_zh": "运行进程由 backend map 持有，stdin write-id 缓存仅保证有界窗口幂等，输出 replay 有限。watch_exit 在丢失 exit sender 时发布 -1 并不设置 failure，与 command_exec 的错误语义不一致。",
+      "finding_ids": [
+        "B63-05"
+      ],
+      "review_axes": [
+        "ownership map",
+        "bounded idempotency",
+        "exit uncertainty"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 29,
+      "path": "codex-rs/exec-server/src/remote_process.rs",
+      "git_blob": "4c2d4c8e63514a3f8157f1b0275662f5407fcd68",
+      "bytes": 3909,
+      "sha256": "ca7b00a2faec610fed0e44f96fd826eeb77c1e232a166c62e680ccdc3c8ea822",
+      "lines": 137,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R029"
+      ],
+      "component": "Remote process wrapper",
+      "review_zh": "Drop 取消 network-policy 并异步 unregister；卸载注册不是 native process tree 已消失或冷读完成的证据。",
+      "finding_ids": [],
+      "review_axes": [
+        "remote ownership",
+        "asynchronous cleanup"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 30,
+      "path": "codex-rs/exec-server/src/environment.rs",
+      "git_blob": "251de95d7d9b3abd7795f85e5cb1e4b2a530bbda",
+      "bytes": 72313,
+      "sha256": "c803666498de5bfe8534fe4af0beb0b19fd356f589d445bc047197450318b18a",
+      "lines": 1857,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R034",
+        "B63-R035",
+        "B63-R036"
+      ],
+      "component": "Environment selection/launch",
+      "review_zh": "普通与 deferred/selected 进程路径、ready 信息和状态接口完整阅读；状态查询本身不强行连接，ready roots 有数量/owner/唯一性校验。必须保留 selection identity 与实际资源 identity。",
+      "finding_ids": [],
+      "review_axes": [
+        "environment state",
+        "ready identity"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 31,
+      "path": "codex-rs/exec-server/src/environment/accepted.rs",
+      "git_blob": "600512b0803d060e4bca4cc636841541407f0fa6",
+      "bytes": 2518,
+      "sha256": "d6bcad984cb766cfc4e1693b9528912231fe234798e7b57f9647b0d08690e570",
+      "lines": 64,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R037"
+      ],
+      "component": "Accepted environment entry",
+      "review_zh": "delegation 及已认证 host 配置转交 receiver；handoff 返回只是移交成功，不表示 session recovery 和真实进程全部完成。",
+      "finding_ids": [],
+      "review_axes": [
+        "handoff semantics"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 32,
+      "path": "codex-rs/exec-server/src/environment_registry.rs",
+      "git_blob": "bc0755fd68b4d5634d3728fff7d5201150b29a9e",
+      "bytes": 2536,
+      "sha256": "df7ec232d4504d638e28cf850a6c103fbde7fcdcda62aa03759f2f7e4cf46374",
+      "lines": 68,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R038"
+      ],
+      "component": "Environment registry DTO",
+      "review_zh": "配置与 Debug 的敏感字段处理、root/state DTO 边界完整阅读；无实际资源启动证据。",
+      "finding_ids": [],
+      "review_axes": [
+        "data boundary"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 33,
+      "path": "codex-rs/exec-server/src/environment_registry_tests.rs",
+      "git_blob": "8c32e0fb45af19d862509bb8625001f1ee9840aa",
+      "bytes": 869,
+      "sha256": "3dbb5aebd1473cd053dab3135820f729d909baa558728bd3d8399fc954f6d5d1",
+      "lines": 22,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R039"
+      ],
+      "component": "Environment registry tests",
+      "review_zh": "测试 Debug redaction，不构成资源连通性或 workload 成功证明。",
+      "finding_ids": [],
+      "review_axes": [
+        "redaction test source"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 34,
+      "path": "codex-rs/exec-server/src/client_recovery.rs",
+      "git_blob": "0c0999cb18349afed7a86fab689404030f4118ae",
+      "bytes": 37251,
+      "sha256": "0cfe4b31429c2a536798de48c15a0ee05436cf9588bf8b6b420769c520d30b73",
+      "lines": 874,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R046",
+        "B63-R047"
+      ],
+      "component": "Client recovery",
+      "review_zh": "25 秒恢复预算、重试/计数和 process-start 调整、事件 gap 检查、callback 恢复顺序明确。gap 不伪造连续事件；恢复中的 policy/controller 拒绝要传播至最终结果。",
+      "finding_ids": [],
+      "review_axes": [
+        "recovery deadline",
+        "gap failure",
+        "policy error"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 35,
+      "path": "codex-rs/exec-server/src/client_recovery_tests.rs",
+      "git_blob": "4abc939d323955ae708971fb9bb21bc8a2248c05",
+      "bytes": 7925,
+      "sha256": "0376f014baf4bccb52dbadf5f7dfc421e67e089164e5ed172a8205c2496cd40f",
+      "lines": 262,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R048"
+      ],
+      "component": "Client recovery tests",
+      "review_zh": "覆盖 dense/gap、sandbox denial 和 retry 的源码回归；实际 session restart、disconnect 需要 native fixture 执行。",
+      "finding_ids": [],
+      "review_axes": [
+        "recovery regressions"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 36,
+      "path": "codex-rs/exec-server/src/client_transport.rs",
+      "git_blob": "add01f69d4179234a39d72662f4ebe68d6bdad87",
+      "bytes": 21508,
+      "sha256": "d074dc9342abe71450059adb02379fb9d33d133d72ea56a3f63cd9ca42d19b05",
+      "lines": 557,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R049"
+      ],
+      "component": "Client transport launch",
+      "review_zh": "provider bundle、有限初始重试和 stdio supervisor 连接可复核；stderr 使用 BufReader.lines 没有行长限制，stdout 的 64 MiB JSONRPC frame 上限不能限制 stderr。",
+      "finding_ids": [
+        "B63-07"
+      ],
+      "review_axes": [
+        "stderr memory",
+        "transport selection"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 37,
+      "path": "codex-rs/exec-server/src/client_transport_tests.rs",
+      "git_blob": "411dfc0e8db9193f2d2e7cf5402bdf247b24e0ab",
+      "bytes": 15242,
+      "sha256": "a5e7d4e92435ee067ac8233f082fa31faccbe740b12cbf9da44cb362baeae8c3",
+      "lines": 431,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R050"
+      ],
+      "component": "Client transport tests",
+      "review_zh": "initial retry 和 transport fixture 测试已读；与现有加密 transport 的交互仅审计接入契约，没有分析密码学弱点。",
+      "finding_ids": [],
+      "review_axes": [
+        "retry test scope"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 38,
+      "path": "codex-rs/exec-server/src/client_api.rs",
+      "git_blob": "d07364c9ad06010bef00666ea4efdf12962ccd0b",
+      "bytes": 6475,
+      "sha256": "51222331dc7b94f7bde4c658a5ee6b708d24046d393ccddf8062714148461b39",
+      "lines": 182,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R040"
+      ],
+      "component": "Client API wrappers",
+      "review_zh": "参数、错误和 transport 请求路由完整阅读；API 返回值需结合 final exit 和 artifact receipt，不能当 Colab/Kaggle 资源使用证明。",
+      "finding_ids": [],
+      "review_axes": [
+        "API semantics"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 39,
+      "path": "codex-rs/exec-server/src/client/accepted.rs",
+      "git_blob": "535eecb694ad4fa2977edd672923445e2eb769d6",
+      "bytes": 9610,
+      "sha256": "04338a3ad702f4ccda92521e57eb69de0bb2660832a05e6069d73f1e97e90864",
+      "lines": 262,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R041"
+      ],
+      "component": "Accepted client state",
+      "review_zh": "单 permit 限制替换 handoff，terminal 状态在发送前加锁检查；claimed slot 释放路径明确。成功 handoff 与 receiver 完成仍是不同阶段。",
+      "finding_ids": [],
+      "review_axes": [
+        "replacement ownership"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 40,
+      "path": "codex-rs/exec-server/src/client/accepted_tests.rs",
+      "git_blob": "f284f1cf39a7ea8d14f10fd59c3e40cc27daed4e",
+      "bytes": 1090,
+      "sha256": "fcaec281c2b88eed55fb289fd7612b73491c5c179e3102a2292ca06198a6c911",
+      "lines": 34,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R042"
+      ],
+      "component": "Accepted client tests",
+      "review_zh": "取消后的 slot release 测试已读，不覆盖全链 network recovery/运行进程清理。",
+      "finding_ids": [],
+      "review_axes": [
+        "cancellation regression"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 41,
+      "path": "codex-rs/exec-server/src/connection.rs",
+      "git_blob": "249b63330e59cd8bb553892976809d48866936c6",
+      "bytes": 36862,
+      "sha256": "9a8685cd16a3c6bf6a7f7a8a47062cbd69d0af7a277013d6d0b1ccd0f182bab5",
+      "lines": 1042,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R051",
+        "B63-R052"
+      ],
+      "component": "Connection supervision and framing",
+      "review_zh": "stdio JSONRPC 帧上限 64 MiB、channel capacity 128，supervisor 正常 root 退出后 group hard-kill。主动 TERM 路径只等 root；root 在 grace 内退出时跳过 group KILL，可能保留同组忽略 TERM 的 descendant。",
+      "finding_ids": [
+        "B63-04"
+      ],
+      "review_axes": [
+        "root versus group completion",
+        "framing bounds"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 42,
+      "path": "codex-rs/exec-server/src/file_read.rs",
+      "git_blob": "8cc84b67300df2913d25af4458c4ac39c0231bfd",
+      "bytes": 3894,
+      "sha256": "99e2e06d68f2aea044648681400eea99eb3a66fa01c7cf317e2e0e2ab6dc2bbd",
+      "lines": 128,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R043"
+      ],
+      "component": "File-read handles",
+      "review_zh": "最多 128 handles，块长/offset 有检查。read 先克隆旧 Arc 后异步执行，错误 cleanup 只按 handle_id 删除；若 ID 在间隙关闭重用，可误删新对象。现有 remote UUID 降低一般调用概率但不改变边界契约。",
+      "finding_ids": [
+        "B63-09"
+      ],
+      "review_axes": [
+        "stale cleanup race",
+        "bounded read blocks"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 43,
+      "path": "codex-rs/exec-server/src/remote_file_stream.rs",
+      "git_blob": "107dea51d7d551c67ccfaa680426b3ee805725b2",
+      "bytes": 3928,
+      "sha256": "e833f18c6432fc0152ccbcfbc4b7eaf7b7b5670b14177d4929661dca74e6f902",
+      "lines": 121,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R044"
+      ],
+      "component": "Remote file streaming",
+      "review_zh": "每次 open 生成 UUID，读取检查空块/过大块与 offset；Drop 异步关闭是 best effort。完整 artifact 验证仍需 EOF 和对象身份，不可只用首块或连接关闭。",
+      "finding_ids": [],
+      "review_axes": [
+        "stream identity",
+        "cold read completeness"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 44,
+      "path": "codex-rs/exec-server/src/server/process_handler.rs",
+      "git_blob": "4d933afbe119912bd0747be8cbc3bad4e1434677",
+      "bytes": 2109,
+      "sha256": "3bc66b3436927fa73d05f2df2eb8139ef69cd09868afc03c63a384712cc8913e",
+      "lines": 73,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R045"
+      ],
+      "component": "Server process handler",
+      "review_zh": "薄封装代理 LocalProcessBackend；取消、exit uncertainty 和 ownership 保证沿用后端，不能在这一层额外授予保证。",
+      "finding_ids": [
+        "B63-05"
+      ],
+      "review_axes": [
+        "delegated semantics"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 45,
+      "path": "codex-rs/exec-server/src/server/processor.rs",
+      "git_blob": "edc8d41c4645f5c57a89aba8adb17b07b8a5a5af",
+      "bytes": 21571,
+      "sha256": "1589d3b3012223f8eb7b5a7e1fff1b95f38412bfb9cdc47476eb761759f73e48",
+      "lines": 606,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R053"
+      ],
+      "component": "Server processor",
+      "review_zh": "request/callback/response 路由，断开时 shutdown、callback errors 和 session detach 次序完整阅读；dispatch admission 限制实际由 request_dispatcher 执行。",
+      "finding_ids": [
+        "B63-06"
+      ],
+      "review_axes": [
+        "disconnect propagation"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 46,
+      "path": "codex-rs/exec-server/src/server/session_registry.rs",
+      "git_blob": "89a861ab7be7a7f19708cb9ab376bcfdd18960fc",
+      "bytes": 8678,
+      "sha256": "2e3ccffc3b559e606fcfe9cc2a7c249f705c0e1e5ef73691b362fd845bf30e78",
+      "lines": 270,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R054"
+      ],
+      "component": "Session registry",
+      "review_zh": "30 秒 detach TTL、connection id 旧连接保护和 reconnect 所有权明确；TTL 与 client 的 25 秒恢复预算匹配不等于长期任务的持久化保证。",
+      "finding_ids": [],
+      "review_axes": [
+        "TTL",
+        "connection generation"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 47,
+      "path": "codex-rs/exec-server/src/server/request_dispatcher.rs",
+      "git_blob": "5460921e685e7f3225907da0759f12aa635a03b7",
+      "bytes": 12217,
+      "sha256": "cf33b879051a6bd55c22133ea860431d631ed6bf278483a0de74d881e0b2ff73",
+      "lines": 356,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R055"
+      ],
+      "component": "Request dispatcher",
+      "review_zh": "不同工作 lane 的活动数 semaphore 和 control reserve 有效，但 decode/route 后仍为每个请求 spawn 等待任务；排队 task/载荷字节不受 active semaphore 限制，源注释也承认 pending bytes TODO。",
+      "finding_ids": [
+        "B63-06"
+      ],
+      "review_axes": [
+        "admission accounting",
+        "control lane"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 48,
+      "path": "codex-rs/exec-server/src/server/request_dispatcher_tests.rs",
+      "git_blob": "f8780ff1579d309eace2b521b62c411e8ecfb585",
+      "bytes": 13628,
+      "sha256": "848c41318225c5c760026a2df3ae12a1624421a03701fd292ee7ae57bc1f7070",
+      "lines": 360,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R056"
+      ],
+      "component": "Request dispatcher tests",
+      "review_zh": "覆盖活动并发、parse error、tracing queue；没有完整 pending bytes/resource admission 回归，不应从 concurrency pass 推导 memory pass。",
+      "finding_ids": [
+        "B63-06"
+      ],
+      "review_axes": [
+        "test gap"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    },
+    {
+      "index": 49,
+      "path": "codex-rs/exec-server/tests/exec_process.rs",
+      "git_blob": "2a6f4ae324fbf5adf53c3fb5c711cb6b54420bb3",
+      "bytes": 63302,
+      "sha256": "37ac4a373a0073f4c3efc6bf0d8a66f1fdc36efacfe9d5bd27bdc7b1ea57230b",
+      "lines": 1700,
+      "normal_full_blob_fetch": true,
+      "fixed_tree_path_verified": true,
+      "full_semantic_read": true,
+      "read_range_ids": [
+        "B63-R057",
+        "B63-R058",
+        "B63-R059"
+      ],
+      "component": "Exec process integration tests",
+      "review_zh": "完整阅读本地/remote、snapshot、arg0 非 TTY、late output、event/recovery 测试。Python/平台/sandbox gate 可能 skip；source coverage 与 native run 分开，非 TTY arg0 用例未覆盖 portable PTY 选择 executable。",
+      "finding_ids": [
+        "B63-08"
+      ],
+      "review_axes": [
+        "integration source",
+        "platform gates"
+      ],
+      "runtime_confirmed": false,
+      "static_review_status": "completed",
+      "coverage_scope": "this fixed source blob only"
+    }
+  ]
+}

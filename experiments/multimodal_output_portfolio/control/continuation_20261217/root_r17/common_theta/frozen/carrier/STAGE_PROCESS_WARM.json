@@ -1,0 +1,53 @@
+{
+  "schema": "terminal-common-theta-metadata-process-contract.v1",
+  "phase": "warm",
+  "ROOT_unique_launcher": true,
+  "author_native_calls": 0,
+  "stage_source": {
+    "bytes": 5009,
+    "sha256": "645881e8027a5d505e1f07342d0d6c55f02abe66a04e6f00ff0c51d0321328bd",
+    "git_blob": "c6a16ac78c308d34e8b0d3c00667b9302bbb9577"
+  },
+  "bundle": {
+    "name": "STAGE_BUNDLE_WARM.json",
+    "bytes": 535567,
+    "sha256": "7e460ce252bfdb16a890029524a7cddba59a9f1b4811faa7b2aaab06e39dc779",
+    "git_blob": "b75c5037feb5f980bdbcfd24ba83fbde72ffe396"
+  },
+  "request_template": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"ROOT-only bounded source/JSON materializer; no model or science execution.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport stat\nimport sys\nos.umask(0o077)\nROOTS = {\n    \"warm\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1\",\n    \"cold\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1\"}\ndef need(value, reason):\n    if not value:\n        raise ValueError(reason)\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\ndef unique(pairs):\n    result = {}\n    for key, value in pairs:\n        need(key not in result, \"duplicate metadata key\")\n        result[key] = value\n    return result\nneed(len(sys.argv) == 3 and sys.argv[1].isdecimal()\n     and re.fullmatch(\"[0-9a-f]{64}\", sys.argv[2]), \"bound bundle size and digest\")\nraw = sys.stdin.buffer.read((1 << 20)+1)\nneed(len(raw) == int(sys.argv[1]) <= 1 << 20 and sha(raw) == sys.argv[2],\n     \"complete original metadata bundle\")\ndata = json.loads(raw, object_pairs_hook=unique)\nneed(data[\"schema\"] == \"terminal-common-theta-metadata-stage-bundle.v1\"\n     and data[\"phase\"] in ROOTS and data[\"root\"] == ROOTS[data[\"phase\"]]\n     and data[\"scientific_dispatches\"] == data[\"source_imports\"] == 0\n     and data[\"syntax_compile_only\"] is True, \"no scientific execution in materializer\")\nroot = Path(data[\"root\"])\nneed(root.is_absolute() and root.parent.resolve() == root.parent and not root.exists(),\n     \"new canonical task root\")\nfiles = data[\"files\"]\nneed(type(files) is list and len(files) == 25, \"fixed complete source/input family\")\nnames, total, bodies = set(), 0, {}\nfor row in files:\n    name = row[\"name\"]\n    need(type(name) is str and name not in names and not name.startswith(\"/\")\n         and all(part not in (\"\", \".\", \"..\") for part in name.split(\"/\")), \"unique safe artifact name\")\n    need(type(row[\"content\"]) is str, \"complete source text\")\n    body = row[\"content\"].encode(\"utf-8\")\n    need(len(body) == row[\"bytes\"] <= 2 << 20 and sha(body) == row[\"sha256\"],\n         \"whole unchanged payload\")\n    need(hashlib.sha1(b\"blob \"+str(len(body)).encode(\"ascii\")+b\"\\0\"+body).hexdigest()\n         == row[\"git_blob\"], \"normal Git blob identity\")\n    names.add(name)\n    total += len(body)\n    bodies[name] = body\nneed(total <= 768 << 10 and len([name for name in names if name.startswith(\"source/\")]) == 21,\n     \"finite full metadata volume\")\ninput_name = \"INPUT.json\" if data[\"phase\"] == \"warm\" else \"INPUT.template.json\"\nneed(input_name in names and (\"INPUT.template.json\" if data[\"phase\"] == \"warm\" else \"INPUT.json\") not in names,\n     \"cold INPUT is not dispatchable before warm completion\")\ncfg = json.loads(bodies[input_name], object_pairs_hook=unique)\nneed(cfg[\"task_root\"] == str(root) and cfg[\"phase\"] == data[\"phase\"]\n     and set(cfg[\"sources\"]) == {name[7:] for name in names if name.startswith(\"source/\")},\n     \"exact closed staged source set\")\nfor name, pin in cfg[\"sources\"].items():\n    body = bodies[\"source/\"+name]\n    need(pin[\"path\"] == str(root/\"source\"/name)\n         and len(body) == pin[\"bytes\"] and sha(body) == pin[\"sha256\"], \"INPUT source identity\")\ncompiled = []\nfor name, body in sorted(bodies.items()):\n    if name.endswith(\".py\"):\n        compile(body, str(root/name), \"exec\")\n        compiled.append(name)\nneed(len(compiled) == 22, \"all21source files and bootstrap syntax compiled\")\nroot.mkdir(mode=0o700, exist_ok=False)\ncompleted = []\ntry:\n    for row in files:\n        name, body = row[\"name\"], bodies[row[\"name\"]]\n        path = root/name\n        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)\n        need(path.parent.resolve() == path.parent, \"canonical created parent\")\n        with path.open(\"xb\") as stream:\n            stream.write(body)\n            stream.flush()\n            os.fsync(stream.fileno())\n        status = path.lstat()\n        need(stat.S_ISREG(status.st_mode) and status.st_nlink == 1 and path.read_bytes() == body,\n             \"whole staged readback\")\n        completed.append({key: row[key] for key in (\"name\", \"bytes\", \"sha256\", \"git_blob\")})\n    receipt = dict(schema=\"terminal-common-theta-metadata-stage-receipt.v1\", status=\"complete\",\n                   root=str(root), phase=data[\"phase\"], bundle_bytes=len(raw), bundle_sha256=sha(raw),\n                   files=completed, materialized_bytes=total, syntax_compiled=compiled,\n                   source_imports=0, scientific_dispatches=0, model_calls=0, codec_calls=0,\n                   source_text_written_unchanged=True, no_old_files_modified=True)\n    with (root/\"STAGE_RECEIPT.json\").open(\"x\") as stream:\n        json.dump(receipt, stream, sort_keys=True)\n        stream.write(\"\\n\")\n        stream.flush()\n        os.fsync(stream.fileno())\n    print(json.dumps(receipt, sort_keys=True), flush=True)\nexcept BaseException as error:\n    print(json.dumps(dict(status=\"partial_metadata_stage_retained\", error=str(error),\n                          root=str(root), completed=completed, scientific_dispatches=0)), flush=True)\n    raise\n",
+      "535567",
+      "7e460ce252bfdb16a890029524a7cddba59a9f1b4811faa7b2aaab06e39dc779"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 60,
+    "idempotency_key": "ndu-terminal-common-theta-stage-warm-v1",
+    "stdin": "__EXACT_COMPLETE_STAGE_BUNDLE_UTF8__"
+  },
+  "fill_rule": "Replace only request_template.stdin with the exact full pinned bundle content; all args/env/resources/key remain unchanged.",
+  "serialized_request_with_exact_stdin_bytes": 577635,
+  "stdin_bytes": 535567,
+  "stdin_cap_bytes": 1048576,
+  "expected_members": 25,
+  "expected_source_files": 21,
+  "expected_syntax_compile_only": 22,
+  "imports": 0,
+  "model_calls": 0,
+  "solver_calls": 0,
+  "no_old_root_writes": true,
+  "cold_input_dispatchable": false,
+  "readiness": "Only the complete returned stage receipt admits native bootstrap; prefix, unknown or partial stages do not."
+}

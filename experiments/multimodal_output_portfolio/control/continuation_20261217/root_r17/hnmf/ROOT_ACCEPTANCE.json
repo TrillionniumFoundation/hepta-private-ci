@@ -1,0 +1,112 @@
+{
+  "schema": "ROOT-hnmf-reference-support-acceptance.v1",
+  "status": "ACCEPTED_FOR_THIS_SIX_FILE_PATCH",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_commit": "b7a3c3e6d8996bcf4167b3f952d6679a4c9015c1",
+  "original_native_result": "58bac6cb08fcc545556fd145d523c4c652b06e21",
+  "original_native_closed_field_preserved": false,
+  "root_original_result_not_rewritten": true,
+  "actual_native_job": {
+    "host": "rog",
+    "job_id": "1a29af665b1-d253-6870",
+    "exit_code": 0,
+    "stdout_bytes": 190,
+    "stderr_bytes": 0,
+    "complete": true
+  },
+  "validation": {
+    "final_tests": 14,
+    "passed": 14,
+    "skipped": 0,
+    "ignored": 0,
+    "control_tests": 1,
+    "control_expected_failures": 1,
+    "control_was_successfully_compiled": true,
+    "format_exit": 0,
+    "protected_files": 1663,
+    "protected_bytes": 24401752
+  },
+  "product_preimages_rechecked_at_exact_parent": true,
+  "products": [
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+      "old_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731",
+      "new_blob": "be103f31bb3c17bb0639da4824fa421c6af376b9",
+      "bytes": 10167,
+      "sha256": "0a4eb2cac008faf08d60d1de5ad5dd4b075e2358cf06bf3d06113539d20ce403",
+      "git_blob": "be103f31bb3c17bb0639da4824fa421c6af376b9"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+      "old_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+      "new_blob": "c4f7df86e1e06054f4ace18ffb14b131372e8cb1",
+      "bytes": 10962,
+      "sha256": "eb09a937c2104cf66171ad12a6071a36a92eb3814553641a84065586695682a7",
+      "git_blob": "c4f7df86e1e06054f4ace18ffb14b131372e8cb1"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "old_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+      "new_blob": "9b06b158b718d491fa2e3131c84f36c14b56b68c",
+      "bytes": 18305,
+      "sha256": "3c0fd9c935230312aa154c2aff9d731eed5c92f35ae8a7e5a88db492b6622c1f",
+      "git_blob": "9b06b158b718d491fa2e3131c84f36c14b56b68c"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/recall_support_tests.rs",
+      "old_blob": null,
+      "new_blob": "d746ed943fdedbf5489fb86b6f996a5cd0846ee4",
+      "bytes": 4069,
+      "sha256": "a049297ce4d8d49f797c1776dfa95bd8e4013835c0e4de235424315cc44d4d54",
+      "git_blob": "d746ed943fdedbf5489fb86b6f996a5cd0846ee4"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+      "old_blob": "7cfb55874a31411a93f4650a49425045e797836d",
+      "new_blob": "11023e077ca11dac3f585ad0cf13d698d1b0351c",
+      "bytes": 11023,
+      "sha256": "803431ed406eaa53536f1c33fb95492954610c8b2e5fa1b892272e4e455ed942",
+      "git_blob": "11023e077ca11dac3f585ad0cf13d698d1b0351c"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/Cargo.lock",
+      "old_blob": "910b568e2eb1c903dccf2e03e3f4ecb3ba75847a",
+      "new_blob": "998bc9f1fb57c84e12b925e77597970dbee87a95",
+      "bytes": 10172,
+      "sha256": "30933339f4a84c214081d76867d6a806022de3a3f9a7dbef5fdc7e650bf598ff",
+      "git_blob": "998bc9f1fb57c84e12b925e77597970dbee87a95"
+    }
+  ],
+  "independent_review": {
+    "bytes": 7000,
+    "sha256": "efb227f04e5e8a6d2989e6782b6988a10c7cafc5b00a84c755b31cdb381bed8c",
+    "git_blob": "84f9312e0a4c75c4fb1a713de5ea451f27d6366b"
+  },
+  "standalone_lock": {
+    "bytes": 10172,
+    "sha256": "30933339f4a84c214081d76867d6a806022de3a3f9a7dbef5fdc7e650bf598ff",
+    "git_blob": "998bc9f1fb57c84e12b925e77597970dbee87a95",
+    "accepted_package_count": 46,
+    "registry": 42,
+    "local": 4
+  },
+  "bazel_scope": {
+    "MODULE_bazel": {
+      "bytes": 25355,
+      "sha256": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421",
+      "git_blob": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617"
+    },
+    "crate_from_cargo_inputs": [
+      "codex-rs/Cargo.toml",
+      "codex-rs/Cargo.lock",
+      "tools/argument-comment-lint/Cargo.toml",
+      "tools/argument-comment-lint/Cargo.lock"
+    ],
+    "this_lock_is_not_an_input": true,
+    "bazel_refresh_invoked": false
+  },
+  "scope": "Standalone HNMF reference type adaptation and current readable support checks for expansion, settling and contradictions.",
+  "full_repository_gate_claimed": false,
+  "global_NDU_training_claimed": false,
+  "crypto_algorithm_analysis": false
+}

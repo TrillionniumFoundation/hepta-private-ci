@@ -1,0 +1,1550 @@
+diff --git a/source/anchored_norm_matrix.py b/source/anchored_norm_matrix.py
+index 8f28ac6145b5df6af77723f7fdb3185ddf590678..bd96fecf9b6c8477bbf005d935eb24a24bdcdf01 100644
+--- a/source/anchored_norm_matrix.py
++++ b/source/anchored_norm_matrix.py
+@@ -1,4 +1,4 @@
+-"""F64-native masked bases under the received original-theta0 radius.
++"""Fresh terminal-gradient bases with policy fixed at the common thetaF seed.
+ 
+ Normalize with an integer power of two, then norm the actual represented v.
+ Tiny-component underflow is reported. Q is the norm of v, not of the rounded
+@@ -20,6 +20,11 @@
+ PROTECTED_RANGES = ((0, 12288, "adapter_w"), (12288, 12304, "adapter_b"),
+                     (14387, 277555, "head0_w"), (277555, 294003, "head0_b"))
+ PROTECTED_WORDS, FREE_WORDS = 291920, 535203
++POLICY_NAMES = ("policy_w", "policy_b")
++POLICY_RANGES = ((14272, 14382, "policy_w"), (14382, 14387, "policy_b"))
++FROZEN_NAMES = PROTECTED_NAMES + POLICY_NAMES
++FROZEN_RANGES = PROTECTED_RANGES + POLICY_RANGES
++FROZEN_WORDS, UPDATE_FREE_WORDS = 292035, 535088
+ LAW_ORDER = ("continuous_q", "fine64_q", "legacy_hamilton16")
+ 
+ 
+@@ -74,23 +79,29 @@
+     need(type(layout) is dict and layout.get("parameters") == P, "complete original layout")
+     rows = {row["name"]: row for row in layout["layout"]}
+     need(len(rows) == 16 and len(layout["layout"]) == 16, "all original parameter blocks")
+-    for left, right, name in PROTECTED_RANGES:
++    for left, right, name in FROZEN_RANGES:
+         row = rows[name]
+         need(row["offset"] == 4 * left and row["bytes"] == 4 * (right - left),
+              "text-safe projection matches exact original block offsets")
+     need(sum(right - left for left, right, _ in PROTECTED_RANGES) == PROTECTED_WORDS
+-         and P - PROTECTED_WORDS == FREE_WORDS, "complete protected/free word partition")
++         and P - PROTECTED_WORDS == FREE_WORDS, "complete original protected/free word partition")
++    need(sum(right-left for left,right,_ in FROZEN_RANGES) == FROZEN_WORDS
++         and P-FROZEN_WORDS == UPDATE_FREE_WORDS, "original protection plus seed-policy freeze")
+     return {"protected_names": list(PROTECTED_NAMES),
+             "protected_ranges_words": [[a, b, n] for a, b, n in PROTECTED_RANGES],
+             "protected_words": PROTECTED_WORDS, "free_words": FREE_WORDS,
+             "projection_before_column_scaling": True,
+-            "actual_checkpoint_protected_bytes_must_be_copied": True}
++            "actual_checkpoint_protected_bytes_must_be_copied": True,
++            "frozen_names": list(FROZEN_NAMES),
++            "frozen_ranges_words": [[a,b,n] for a,b,n in FROZEN_RANGES],
++            "frozen_words": FROZEN_WORDS, "update_free_words": UPDATE_FREE_WORDS,
++            "policy_frozen_to_thetaF_not_theta0": True}
+ 
+ 
+ def mask_full_vector(value):
+     need(value.dtype == torch.float64 and value.device.type == "cpu"
+          and tuple(value.shape) == (P,) and not value.requires_grad, "full detached F64 mask input")
+-    for left, right, _ in PROTECTED_RANGES:
++    for left, right, _ in FROZEN_RANGES:
+         value[left:right].zero_()
+     return value
+ 
+@@ -101,7 +112,7 @@
+          and 1 <= value.shape[1] <= CHUNK and start + value.shape[1] <= P,
+          "complete coefficient block mask input")
+     end = start + value.shape[1]
+-    for left, right, _ in PROTECTED_RANGES:
++    for left, right, _ in FROZEN_RANGES:
+         first, last = max(left, start), min(right, end)
+         if first < last:
+             value[:, first - start:last - start].zero_()
+@@ -290,6 +301,31 @@
+                 integer_bins_per_case=5115, shift_comparisons_per_case=21, records=records)
+ 
+ 
++def fixed_projection_contract(layout, check):
++    """One full mask and four fixed boundary blocks; no model or derivative call."""
++    admission = validate_protected_layout(layout)
++    reference = torch.ones(P, dtype=torch.float64, device="cpu")
++    # Independent contiguous union: adapter blocks, then policy plus text-head blocks.
++    reference[0:12304].zero_()
++    reference[14272:294003].zero_()
++    actual = mask_full_vector(torch.ones(P, dtype=torch.float64, device="cpu"))
++    need(torch.equal(actual, reference) and int((actual != 0).sum()) == 535088,
++         "full six-block projection agrees with independent two-interval union")
++    records = []
++    for start in (0, 12288, 290816, 823296):
++        check()
++        width = min(CHUNK, P-start)
++        block = mask_basis_block(torch.ones((ROWS,width),dtype=torch.float64),start)
++        expected = reference[start:start+width].unsqueeze(0).expand(ROWS,-1)
++        need(torch.equal(block,expected), "fixed protected/policy boundary projection")
++        records.append(dict(start=start,width=width,rows=ROWS,passed=True))
++    del actual, reference, block, expected
++    return dict(schema="terminal-six-block-projection-contract.v1",full_vector_words=P,
++                frozen_words=292035,free_words=535088,boundary_blocks=records,
++                fixed_full_masks=1,fixed_block_masks=4,model_or_codec_or_VJP_calls=0,
++                original_layout=admission)
++
++
+ def build_coefficients(theta_raw, gradient_records, read_gradient, root, check, progress, observe, rho_numerator):
+     need(type(rho_numerator) is int and 1 <= rho_numerator <= 127, "received remaining radius")
+     need(len(gradient_records) == ROWS, "all 48 fresh complete F64 rows")
+@@ -301,7 +337,7 @@
+             check()
+             need(record["ordinal"] == ordinal and record["context"] == ordinal//6
+                  and record["modality"] == 1+(ordinal%6)//2
+-                 and record["family"] == ("continuous_q" if ordinal%2 == 0 else "legacy_proxy")
++                 and record["family"] == ("continuous_q" if ordinal%2 == 0 else "legacy_fixed_mass_terminal")
+                  and record["dtype"] == "f64le" and record["file"]["bytes"] == 8*P,
+                  "complete fresh context/modality/family native order")
+             progress.update(stage="F64_l2_basis", row=ordinal)
+@@ -326,6 +362,8 @@
+                 max_basis_f64_hex=hexes([float(basis.abs().max())]), underflow=diagnostic,
+                 exact_norm=norm_record, scale_witness=witness,
+                 text_projection_before_exact_norm_and_scale=True,
++                policy_projection_before_exact_norm_and_scale=True,
++                policy_frozen_to_seed_bytes=True,
+                 nominal_L2_radius=[str(rho_numerator),"1024"],
+                 norm_certifies_v_before_final_ldexp_rounding=True,
+                 F32_word_image_inclusion_claimed=False))
+@@ -352,6 +390,7 @@
+                 parts = []
+                 for handle, digest in zip(handles,stream_hashes):
+                     raw = handle.read(8*width)
++                    observe.charge_stream_bytes(len(raw))
+                     need(len(raw) == 8*width, "full F64 block, no padding")
+                     digest.update(raw)
+                     parts.append(torch.frombuffer(bytearray(raw),dtype=torch.float64))
+@@ -366,7 +405,7 @@
+                 need(bool((b.abs() <= h[start:start+width][None,:]).all()),
+                      "streamed basis respects exact headroom")
+                 block_product = g @ b.T
+-                finite(block_product,"F64 proxy coefficient block")
++                finite(block_product,"F64 terminal-quality coefficient block")
+                 matrix.add_(block_product)
+                 finite(matrix,"ordered 202-block matrix accumulation")
+                 blocks += 1
+@@ -389,8 +428,11 @@
+         nominal_basis_proof="exact represented-v integer norm; scaled-word errors explicitly allowed",
+         stream_sha256_verified_files=48,new_VJP_calls_in_this_module=0,
+         consumed_fresh_anchored_VJP_rows=48,reused_old_gradient_rows=0,
+-        new_anchor_new_proxy_new_headroom_and_radius=True,
++        new_terminal_gradient_new_headroom_and_radius=True,
+         text_mask_applied_before_new_scale_and_all_contractions=True,
++        policy_mask_applied_before_new_scale_and_all_contractions=True,
++        frozen_parameter_words=FROZEN_WORDS, update_free_parameter_words=UPDATE_FREE_WORDS,
++        gradient_family="legacy_fixed_mass_terminal",
+         F32_word_image_inclusion_claimed=False)
+ 
+ 
+@@ -484,10 +526,11 @@
+         del g,v,basis,product
+     bound = rho_numerator/1024+2**-40
+     need(float(direction.abs().max()) <= bound,"conservative direction component check")
+-    need(all(bool((direction[a:b] == 0).all()) for a,b,_ in PROTECTED_RANGES),
+-         "protected directions are zero; endpoints still copy original bytes")
++    need(all(bool((direction[a:b] == 0).all()) for a,b,_ in FROZEN_RANGES),
++         "all frozen directions zero; policy copies thetaF and protected blocks copy theta0")
+     return direction,dict(order=list(range(48)),trace=trace,
+-        protected_direction_coordinates_zero=True,
++        protected_direction_coordinates_zero=True, policy_direction_coordinates_zero=True,
++        frozen_words=FROZEN_WORDS, update_free_words=UPDATE_FREE_WORDS,
+         actual_max_abs_f64_hex=hexes([float(direction.abs().max())]),
+         component_guard_f64_hex=hexes([bound]),
+         actual_F32_edit_norm_must_be_checked_separately=True,
+
+diff --git a/source/contract_common_objectives.py b/source/contract_common_objectives.py
+index c183107e4330ce855214e621d86c8dd0c261bb2a..28961855be5584b30185bdefc660e6d2c41166e5 100644
+--- a/source/contract_common_objectives.py
++++ b/source/contract_common_objectives.py
+@@ -14,7 +14,7 @@
+ 
+ ARMS = ("mean", "ndu", "resource")
+ P, CHUNK = 827123, 4096
+-NORM_SHA256 = "cb059fb76c5f5b0446c4b1187090d02d1a67a16a3c0de5b62360f4171da7de57"
++NORM_SHA256 = "9a079b3be4c80c99655bca356da20cada0a40aaa2b114a3719aba496d6355cc0"
+ 
+ 
+ def need(condition, explanation):
+@@ -28,7 +28,7 @@
+ 
+ 
+ def contract_objectives(theta_raw, collection, basis_report, scales,
+-                        root, check, norm_source_raw):
++                        root, check, norm_source_raw, charge_stream):
+     """Exactly 202 blocks, 51 complete streams and 144 objective entries.
+ 
+     The caller must have already received the 2304 quality matrix and common
+@@ -37,7 +37,15 @@
+     certify that a saved vector is a mathematical network derivative.
+     """
+     need(hashlib.sha256(norm_source_raw).hexdigest() == NORM_SHA256,
+-         "fixed basis reconstruction source")
++         "fixed terminal basis reconstruction source")
++    need(collection["schema"] == "common-theta-terminal-objective-collection.v1"
++         and collection["objective_channel"] == "terminal"
++         and collection["legacy_quality_channel"] == "fixed_actual_leaf_mass"
++         and collection["old_legacy_proxy_LP_schema_compatible"] is False
++         and basis_report["policy_mask_applied_before_new_scale_and_all_contractions"] is True
++         and basis_report["frozen_parameter_words"] == 292035
++         and basis_report["update_free_parameter_words"] == 535088,
++         "new terminal collection and six-block projection only")
+     need(type(theta_raw) is bytes and len(theta_raw) == 3308492
+          and hashlib.sha256(theta_raw).hexdigest() == collection["seed_sha256"],
+          "same common thetaF coordinate origin")
+@@ -53,7 +61,7 @@
+     for ordinal, (record, basis, scale) in enumerate(zip(native, basis_report["basis"], scales)):
+         need(record["ordinal"] == ordinal and record["context"] == ordinal//6
+              and record["modality"] == 1+(ordinal%6)//2
+-             and record["family"] == ("continuous_q" if ordinal%2 == 0 else "legacy_proxy")
++             and record["family"] == ("continuous_q" if ordinal%2 == 0 else "legacy_fixed_mass_terminal")
+              and record["dtype"] == "f64le", "original complete quality-vector ordering")
+         need(basis["row"] == ordinal
+              and basis["source_gradient_sha256"] == record["file"]["sha256"]
+@@ -94,6 +102,7 @@
+             parts = []
+             for handle, hasher in zip(handles, hashes):
+                 raw = handle.read(8*width)
++                charge_stream(len(raw))
+                 need(len(raw) == 8*width, "full stream block, no parameter padding")
+                 consumed += len(raw)
+                 hasher.update(raw)
+@@ -124,8 +133,9 @@
+         for handle in handles:
+             handle.close()
+     check()
++    need(bool((matrix[2] == 0).all()), "structural resource objective remains numerically zero")
+     return matrix, dict(
+-        schema="common-theta-objective-contractions.v1",
++        schema="terminal-common-theta-objective-contractions.v1",
+         seed_checkpoint_sha256=collection["seed_sha256"], arms=list(ARMS),
+         shape=[3, 48], f64le_hex=norm.hexes(matrix.reshape(-1).tolist()),
+         objective_f64=[[float(value).hex() for value in row] for row in matrix.tolist()],
+@@ -133,6 +143,7 @@
+         blocks=blocks, final_block_words=width, contractions=144,
+         additional_averaging_applied=False, source_quality_contractions=2304,
+         objective_and_quality_basis_identical=True,
+-        protected_projection_before_scaling=True,
++        protected_projection_before_scaling=True, policy_projection_before_scaling=True,
++        update_free_words=535088, resource_objective_structurally_zero=True,
+         exact_neural_derivative_or_exact_dot_product_claimed=False,
+         new_model_VJP_codec_solver_calls=0)
+
+diff --git a/source/certify_target_objectives.py b/source/certify_target_objectives.py
+index 6cafc941a604090c9d45f2f365a381a0d461e135..7a0492e62144d2ff9f530edfbb57427e2daf2862 100644
+--- a/source/certify_target_objectives.py
++++ b/source/certify_target_objectives.py
+@@ -1,4 +1,4 @@
+-"""Exact certificates for three bounded target LPs, not a solver.
++"""Exact certificates for two terminal target LPs and one analytic zero control.
+ 
+ P_arm = max v_arm dot c, A c >= d, ||c||_1 <= 1.
+ Every d is the original signed kappa-Q(thetaF), not max(0,kappa-Q).
+@@ -85,8 +85,16 @@
+     The L1 marginal and other marginals are not needed for this weak bound.
+     """
+     check()
+-    need(data["schema"] == "common-theta-target-linear-system.v1",
+-         "explicit target LP schema, not restoration")
++    need(data["schema"] == "terminal-common-theta-target-linear-system.v1",
++         "explicit terminal target schema; old proxy systems are rejected")
++    need(data["terminal_collection_sha256"] ==
++         "94ee7c47cd9367c0dcbc4841b3691aa79b00dfadd9bcf7c15a49b463d67dd515"
++         and data["policy_frozen_to_thetaF"] is True
++         and data["update_free_words"] == 535088
++         and data["legacy_quality_family"] == "legacy_fixed_mass_terminal"
++         and data["fine64_rows_are_continuous_proposals_only"] is True
++         and data["actual_96_counts_membership_gates_required"] is True,
++         "fixed new gradient provenance and unchanged actual gates")
+     need(data["elastic_variable_present"] is False
+          and data["global_objective_average_divisor"] == 8
+          and data["quality_rows_averaged"] is False, "target and averaging semantics")
+@@ -113,7 +121,7 @@
+         d.append(exact)
+         dbar.append(upper)
+     need(all(A[i] == A[32+i] for i in range(32)),
+-         "fine64 declared continuous derivative, distinct exact value anchors")
++         "fine64 uses a continuous proposal only; distinct exact anchors and actual gate required")
+     row_exponents = data["row_divisor_exponents"]
+     need(len(row_exponents) == 96
+          and all(type(x) is int and -1074 <= x <= 1023 for x in row_exponents),
+@@ -142,7 +150,15 @@
+         else:
+             need(case["coefficient_f64le_hex"] is None, "no fabricated candidate words")
+             coefficients = (Fraction(0),)*48
+-            coefficient_origin = "explicit_zero_reference_no_solver_candidate"
++            coefficient_origin = ("analytic_zero_resource_control" if case["arm"] == "resource"
++                                  else "explicit_zero_reference_no_solver_candidate")
++        if case["arm"] == "resource":
++            need(case["analytic_zero_reference"] is True and not available
++                 and all(x == 0 for x in objective) and all(x == 0 for x in coefficients)
++                 and case["quality_marginal_f64"] is None,
++                 "structural zero resource objective; canonical zero reference, no LP")
++        else:
++            need(case["analytic_zero_reference"] is False, "mean and NDU retain actual solver outcomes")
+         l1 = sum((abs(v) for v in coefficients), Fraction(0))
+         need(l1 <= 1, "exact represented coefficient L1 without tolerance")
+         raw_marginals = case["quality_marginal_f64"]
+@@ -165,6 +181,9 @@
+         bound = work.bounded(max(abs(x) for x in shifted)-work.dot(z, tuple(d)))
+         lower = max(Fraction(0), gain) if original_feasible else Fraction(0)
+         need(bound >= lower >= 0, "exact weak bound contains certified zero/candidate reference")
++        if case["arm"] == "resource":
++            need(gain == bound == lower == 0 and original_feasible,
++                 "analytic resource optimum is exactly zero in represented model")
+         results.append(dict(
+             arm=case["arm"], candidate_available=available, coefficient_origin=coefficient_origin,
+             coefficient_l1=pair(l1), candidate_gain=pair(gain),
+@@ -179,8 +198,9 @@
+             actual_candidate_feasibility_or_objective_gain_proved=False))
+     need(work.products == MAX_PRODUCTS, "complete fixed three-arm rational menu")
+     check()
+-    return dict(schema="common-theta-target-linear-certificate.v1",
++    return dict(schema="terminal-common-theta-target-linear-certificate.v1",
+                 seed_checkpoint_sha256=data["seed_checkpoint_sha256"],
+                 rational_products=work.products, arms=results,
+-                proof_scope="represented common 48-column target LP only",
++                proof_scope="represented common 48-column terminal target model only",
++                actual_LP_calls_required=2, analytic_resource_zero_controls=1,
+                 scientific_solver_model_or_codec_calls=0)
+
+diff --git a/source/solve_common_targets.py b/source/solve_common_targets.py
+index 17409c0c45fb031ca1f9885d494357127aed5c4a..0fb5c1ad340ae1ce09890720061d7477916e2264 100644
+--- a/source/solve_common_targets.py
++++ b/source/solve_common_targets.py
+@@ -1,4 +1,4 @@
+-"""Three fixed target LP calls, isolated from neural imports and hard codecs."""
++"""Two fixed terminal target LP calls and one analytic zero-resource control."""
+ import argparse
+ from fractions import Fraction as F
+ import hashlib
+@@ -24,7 +24,7 @@
+ WRAPPERS = {
+     "optimize/_linprog_highs.py": (17142,"e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"),
+     "optimize/_highspy/_highs_wrapper.py": (11294,"c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303")}
+-CERT_PIN = (8817,"1bfec7c02363cf82c37cd029e547bc8280686b73f09570a60c6ba6e69aa09a26")
++CERT_PIN = (10256,"784d85692e49db519363d81b83dbb98b76ae6940951f1562e3981ed664b5fda6")
+ START = time.monotonic()
+ FILES, READS, PROGRESS = [], {}, {"solver_calls":0}
+ OUTPUT = None
+@@ -150,9 +150,15 @@
+         path = Path(scipy.__file__).resolve().parent/relative
+         raw = read(path,size,digest)
+         wrappers.append(dict(path=str(path),bytes=len(raw),sha256=sha(raw)))
+-    need(data["schema"]=="common-theta-target-linear-system.v1"
++    need(data["schema"]=="terminal-common-theta-target-linear-system.v1"
+          and data["elastic_variable_present"] is False
+-         and len(data["matrix_f64"])==96 and len(data["quality_rows"])==96,
++         and len(data["matrix_f64"])==96 and len(data["quality_rows"])==96
++         and data["terminal_collection_sha256"]==
++         "94ee7c47cd9367c0dcbc4841b3691aa79b00dfadd9bcf7c15a49b463d67dd515"
++         and data["policy_frozen_to_thetaF"] is True and data["update_free_words"]==535088
++         and data["legacy_quality_family"]=="legacy_fixed_mass_terminal"
++         and data["fine64_rows_are_continuous_proposals_only"] is True
++         and data["actual_96_counts_membership_gates_required"] is True,
+          "fixed signed no-elastic common model")
+     A = [[float.fromhex(x) for x in row] for row in data["matrix_f64"]]
+     need(all(len(row)==48 and all(math.isfinite(x) for x in row) for row in A),
+@@ -177,6 +183,21 @@
+         check()
+         vector = [float.fromhex(x) for x in case["objective_f64"]]
+         need(len(vector)==48 and all(math.isfinite(x) for x in vector), "whole arm objective")
++        if case["arm"]=="resource":
++            need(all(x==0 for x in vector), "actual fixed-law resource contractions are all zero")
++            analytic_pin=write("ANALYTIC_resource.json",dict(
++                schema="terminal-resource-analytic-zero.v1",arm="resource",
++                objective_f64=case["objective_f64"],represented_optimum_interval=[["0","1"],["0","1"]],
++                fixed_zero_coefficient_words=48,actual_LP_calls=0,
++                zero_is_structural_not_solver_failure=True,hard_candidate_gates_still_required=True))
++            cases.append(dict(arm="resource",objective_f64=case["objective_f64"],
++                              objective_divisor_exponent=0,candidate_available=False,
++                              coefficient_f64le_hex=None,quality_marginal_f64=None,
++                              explicit_zero_reference=True,analytic_zero_reference=True,
++                              numerical_original=None,analytic_original=analytic_pin))
++            originals.append(analytic_pin)
++            PROGRESS["completed_arm_records"]=len(cases)
++            continue
+         power = exponent(vector)
+         scaled = [math.ldexp(x,-power) for x in vector]
+         objective = np.array([-x for x in scaled]+scaled,dtype=np.float64)
+@@ -211,15 +232,19 @@
+                           objective_divisor_exponent=power,candidate_available=bool(candidate),
+                           coefficient_f64le_hex=struct.pack("<48d",*coefficients).hex() if candidate else None,
+                           quality_marginal_f64=hexes(marginals[:96]) if marginals is not None else None,
+-                          explicit_zero_reference=not candidate,numerical_original=numerical_pin))
++                          explicit_zero_reference=not candidate,analytic_zero_reference=False,
++                          numerical_original=numerical_pin,analytic_original=None))
+         originals.append(numerical_pin)
++        PROGRESS["completed_arm_records"]=len(cases)
+         check()
+-    need(PROGRESS["solver_calls"]==3,"one fixed call per arm; no retry")
++    need(PROGRESS["solver_calls"]==2 and PROGRESS["completed_arm_records"]==3,
++         "two fixed actual LPs and one analytic zero control; no retry")
+     data["arms"] = cases
+     data["solver_options"] = dict(OPTIONS)
+-    return data,dict(calls=3,shape=[97,96],split_variables_nonnegative=True,
++    return data,dict(calls=2,analytic_resource_zero_controls=1,shape=[97,96],
++                      split_variables_nonnegative=True,
+                      quality_zero_rows_retained=True,small_scaled_entries=small,
+-                     official_wrapper_pins=wrappers,numerical_originals=originals)
++                     official_wrapper_pins=wrappers,arm_originals=originals)
+ 
+ def main():
+     global OUTPUT,PUBLISHING
+@@ -243,6 +268,17 @@
+         need(root.is_absolute() and root.resolve()==root
+              and input_path==root/"actual_one"/"target_lp_request"/"INPUT.json",
+              "exclusive current task child request")
++        need(cfg["schema"]=="terminal-common-theta-target-child-input.v1"
++             and cfg["private_tmp"]==str(root/"tmp")
++             and os.environ.get("TMPDIR")==cfg["private_tmp"], "inherited private solver TMPDIR")
++        temporary=Path(cfg["private_tmp"])
++        info=temporary.lstat()
++        need(temporary.resolve()==temporary and stat.S_ISDIR(info.st_mode)
++             and info.st_uid==os.geteuid() and stat.S_IMODE(info.st_mode)==0o700,
++             "owned solver temporary directory before SciPy import")
++        import tempfile
++        tempfile.tempdir=None
++        need(Path(tempfile.gettempdir())==temporary, "solver temporary library uses private directory")
+         OUTPUT = root/"actual_one"/"target_lp_child"
+         OUTPUT.mkdir(exist_ok=False)
+         source = cfg["source"]
+@@ -274,14 +310,14 @@
+         proof_pin = write("PRIMAL_DUAL.json",certified)
+         for item in tuple(READS.values()):
+             read(item["path"],item["bytes"],item["sha256"])
+-        outcome = dict(schema="common-theta-target-child-result.v1",status="complete",
++        outcome = dict(schema="terminal-common-theta-target-child-result.v1",status="complete",
+                        model=cfg["model"],final_system=final_pin,primal_dual=proof_pin,
+                        report=report,seed_checkpoint_sha256=data["seed_checkpoint_sha256"],
+                        no_model_codec_or_VJP_imports=True,
+                        numerical_success_not_hard_quality_or_objective_success=True)
+         code = 0
+     except Exception as error:
+-        outcome = dict(schema="common-theta-target-child-result.v1",status="failed",
++        outcome = dict(schema="terminal-common-theta-target-child-result.v1",status="failed",
+                        error=str(error),traceback=traceback.format_exc()[-12000:],progress=PROGRESS,
+                        scientific_completion=False)
+     finally:
+
+diff --git a/source/common_actual_family.py b/source/common_actual_family.py
+index 5d67f4c9088439d4eae2722af0c396096473b861..35384a095f39808457a898214500b093fe51d431 100644
+--- a/source/common_actual_family.py
++++ b/source/common_actual_family.py
+@@ -1,4 +1,4 @@
+-"""Complete actual nine-candidate codec families; same code in warm and cold processes."""
++"""Nine fixed terminal-gradient roles, with exact policy/count/membership gates."""
+ import gc
+ import hashlib
+ import io
+@@ -164,8 +164,10 @@
+         direction = directions[arm]
+         need(direction.dtype == torch.float64 and tuple(direction.shape) == (827123,)
+              and bool(torch.isfinite(direction).all()), "full finite F64 direction")
+-        need(all(bool((direction[a:b] == 0).all()) for a,b,_ in norm.PROTECTED_RANGES),
+-             "protected direction words are exactly zero")
++        need(all(bool((direction[a:b] == 0).all()) for a,b,_ in norm.FROZEN_RANGES),
++             "original protected and thetaF-policy direction words are exactly zero")
++        if arm == "resource":
++            need(bool((direction == 0).all()), "canonical structural-zero resource direction")
+         for label, scale in STEPS:
+             check()
+             name = arm+"_"+label
+@@ -182,7 +184,7 @@
+                     need(media.tensor_words(parameter) == before, "original common seed block words")
+                     projected = 0
+                     if index.numel():
+-                        need(block not in norm.PROTECTED_NAMES, "no protected parameter update")
++                        need(block not in norm.FROZEN_NAMES, "no original-protected or seed-policy parameter update")
+                         product = current[index]*scale
+                         proposal = parameter.detach().reshape(-1)[index].double()+product
+                         need(bool(torch.isfinite(product).all()) and bool(torch.isfinite(proposal).all()),
+@@ -202,6 +204,11 @@
+             for a,b,block in norm.PROTECTED_RANGES:
+                 need(raw[4*a:4*b] == seed["seed_raw"][4*a:4*b]
+                      == seed["origin_raw"][4*a:4*b], "all original protected block bytes")
++            for a,b,block in norm.POLICY_RANGES:
++                need(raw[4*a:4*b] == seed["seed_raw"][4*a:4*b],
++                     "all 115 policy words remain thetaF bytes, including signed zeros")
++            if arm == "resource":
++                need(raw == seed["seed_raw"], "all three resource zero roles reproduce thetaF checkpoint bytes")
+             # Each zero-direction word is copied. In particular, -0 is not add-zero rewritten.
+             before_words = torch.frombuffer(bytearray(seed["seed_raw"]), dtype=torch.int32)
+             after_words = torch.frombuffer(bytearray(raw), dtype=torch.int32)
+@@ -211,7 +218,8 @@
+             squared = F(int(edit["squared_edit_units_2pow_minus298"]), 1 << 298)
+             edit.update(actual_original_L2_squared=pair(squared),
+                         original_radius_pass=squared <= F(1,64),
+-                        protected_original_bytes=True, box4=True,
++                        protected_original_bytes=True, policy_frozen_to_common_seed=True,
++                         frozen_parameter_words=292035, update_free_parameter_words=535088, box4=True,
+                         original_theta0_sha256=ORIGIN, common_seed_sha256=SEED,
+                         separate_F64_multiply_add_box_then_F32=True)
+             checkpoint = RUNTIME.write("checkpoints/"+name+".f32le", raw)
+@@ -237,9 +245,12 @@
+         for branch in tree["branches"]:
+             children.setdefault(branch["key"], []).extend([[context,i] for i in branch["leaves"]])
+         nodes = [tree["root_node"]]+[branch["node"] for branch in tree["branches"]]
++        need(len(anchor["nodes"]) == len(nodes) == 9, "all original and actual count nodes")
+         changed = [i for i,(old,new) in enumerate(zip(anchor["nodes"],nodes))
+                    if old["integer_counts"] != new["integer_counts"]]
+         contexts.append(dict(context=context, legacy_changed_nodes=changed,
++                              original_legacy_integer_counts=[n["integer_counts"] for n in anchor["nodes"]],
++                              actual_legacy_integer_counts=[n["integer_counts"] for n in nodes],
+                              all_five_actions=all(n["legal_actions"] == list(range(5)) for n in nodes),
+                              actual_text_checks=tree["text_payload_checks"],
+                              all_text_bytes_equal=all(t["exact_target_bytes_equal"]
+@@ -255,7 +266,9 @@
+                                       else "UNCHANGED",
+                 algorithm_partition_status="UNCHANGED" if (old_r,old_c)==(new_r,new_c)
+                                            else "PARTITION_CHANGED",
+-                topology_changes_are_diagnostic_not_scientific_rejection=True)
++                legacy_counts_and_membership_are_eligibility_requirements=True,
++                 count_law="legacy_hamilton16", actual_actor_nodes_checked=72,
++                 fine64_actual_quality_gate_still_required=True)
+ 
+ def fresh_scope():
+     return dict(snapshot_count=0, reconstructed_node_laws=0, cohort_assessments=0,
+@@ -349,13 +362,18 @@
+     primary = result["laws"]["legacy_hamilton16"]
+     objectives = {name: primary["profiles"][name].get("interval")
+                   for name in ("mean","implicit_cubic_q8over9")}
+-    eligible = bool(all_quality and complete and all_profiles and text
+-                    and candidate["edit"]["original_radius_pass"])
+-    summary = dict(schema="common-theta-actual-candidate.v1", label=label, arm=candidate["arm"],
++    counts_membership = (structure_report["algorithm_cell_status"] == "UNCHANGED"
++                         and structure_report["algorithm_partition_status"] == "UNCHANGED")
++    eligible = bool(all_quality and complete and all_profiles and text and counts_membership
++                    and candidate["edit"]["original_radius_pass"]
++                    and candidate["edit"]["policy_frozen_to_common_seed"])
++    summary = dict(schema="terminal-common-theta-actual-candidate.v1", label=label, arm=candidate["arm"],
+                    step=candidate["step"], common_seed_sha256=SEED, candidate=candidate,
+                    actual_original_quality_rows=quality, all_original_96_pass=all_quality,
+                    domain_and_complete=complete, all_laws_profiles_available=all_profiles,
+                    exact_text_and_actions=text, scientific_eligible=eligible, archives=archives,
++                    counts_membership_eligible=counts_membership,
++                    policy_frozen_to_thetaF=True, fine64_actual_gate_required=True,
+                    assessment=assessment_pin, structure=structure_pin,
+                    expected_fees=expected_fees, objectives=objectives, assessment_counters=dict(scope),
+                    cell_status=structure_report["algorithm_cell_status"],
+
+diff --git a/source/common_seed_admission.py b/source/common_seed_admission.py
+index 4c4f513fba95ca33e98c30bb37002fe41dbee22e..9ceb8b179ecad17e381749344f3f3d5d76789538 100644
+--- a/source/common_seed_admission.py
++++ b/source/common_seed_admission.py
+@@ -215,7 +215,8 @@
+         original_theta0_sha256=ORIGIN, original_quality_rows=96,
+         actual_norm_squared=pair(squared), rho_numerator=127-ceiling,
+         complete_original_parameter_edit=exact_edit, archive_count=8,
+-        new_seed_model_codec_calls=0, fresh_parameter_words_checked=827123,
++        new_seed_model_calls=0, bank_decodes_counted_by_outer_wrapper=True,
++        new_archive_admission_codec_calls=0, fresh_parameter_words_checked=827123,
+         joint_archive_admission_complete=True, qualified_seed=spec["qualified_seed"],
+         independent_algorithm_reproof=False))
+     return dict(seed_raw=seed_raw, origin_raw=origin_raw, layout=layout, floors=floors,
+
+diff --git a/source/common_selection.py b/source/common_selection.py
+index 9680b10d0ac4faacf44b2d01a9e0c5ef6e69e780..29af077f0b43831ec12e1fdd47f5a426bf48393a 100644
+--- a/source/common_selection.py
++++ b/source/common_selection.py
+@@ -1,4 +1,4 @@
+-"""Selection only after a complete pinned cold family; no training or model call."""
++"""Finite terminal-family selection after complete cold and current zero-reference gates."""
+ from fractions import Fraction as F
+ from common_seed_admission import need, fraction, pair, SEED
+ from common_actual_family import ARMS, LABELS
+@@ -25,7 +25,7 @@
+                 expected_fee=pair(fee),rank=0)
+ 
+ def select(seed, candidates, cold_receipt):
+-    need(cold_receipt["schema"]=="common-theta-complete-cold-family.v1"
++    need(cold_receipt["schema"]=="terminal-common-theta-complete-cold-family.v1"
+          and cold_receipt["status"]=="complete" and cold_receipt["all_nine_byte_equal"] is True
+          and tuple(row["label"] for row in cold_receipt["comparisons"])==LABELS
+          and len(candidates)==9 and tuple(row["summary"]["label"] for row in candidates)==LABELS,
+@@ -36,7 +36,41 @@
+              and len(row["archives"])==8 and all(a["whole_bytes_equal"] for a in row["archives"])
+              for row in cold_receipt["comparisons"]),
+          "no warm Boolean or partial cold menu can enter selection")
+-    initial = seed_member(seed)
++    references = [row["summary"] for row in candidates if row["summary"]["arm"] == "resource"]
++    need(len(references) == 3 and all(
++         row["candidate"]["checkpoint"]["sha256"] == SEED
++         and row["policy_frozen_to_thetaF"] is True for row in references),
++         "three actual zero roles with identical thetaF checkpoint bytes")
++    reference_rows = [dict(label=row["label"],scientific_eligible=row["scientific_eligible"],
++                           all96=row["all_original_96_pass"],
++                           counts_membership=row["counts_membership_eligible"],
++                           checkpoint=row["candidate"]["checkpoint"],
++                           assessment=row["assessment"]) for row in references]
++    reference_values_equal = all(
++        row["objectives"] == references[0]["objectives"]
++        and row["expected_fees"] == references[0]["expected_fees"] for row in references)
++    if not all(row["scientific_eligible"] for row in references) or not reference_values_equal:
++        return dict(schema="terminal-common-theta-training-selection.v1",
++                    status="reference_not_reproduced",selection=None,selected=None,
++                    common_seed_sha256=SEED,zero_reference_roles=reference_rows,
++                    three_zero_reference_values_equal=reference_values_equal,
++                    strict_ndu_advantage_over_entire_mean_family=False,
++                    complete_cold_receipt_required=True,
++                    original_nine_endpoints=[row["endpoint"] for row in candidates],
++                    automatic_adoption=False,heldout_used=False,
++                    global_neural_optimality_proved=False)
++    for item in candidates:
++        row = item["summary"]
++        need(not row["scientific_eligible"] or (
++             row["all_original_96_pass"] and row["counts_membership_eligible"]
++             and row["policy_frozen_to_thetaF"] and row["fine64_actual_gate_required"]),
++             "eligible rows retain all actual gates; no historical proxy admission")
++    historical = seed_member(seed)
++    initial = dict(historical)
++    initial.update(mean=references[0]["objectives"]["mean"],
++                   ndu=references[0]["objectives"]["implicit_cubic_q8over9"],
++                   expected_fee=references[0]["expected_fees"]["legacy_hamilton16"],
++                   actual_current_zero_reference=True)
+     families,selected,status = {},{},{}
+     for arm in ARMS:
+         family = [dict(initial)]
+@@ -78,7 +112,10 @@
+     upper = max(bounds(r["ndu"])[1] for r in competitors)
+     lower = bounds(selected["ndu"]["ndu"])[0]
+     margin = lower-upper
+-    return dict(schema="common-theta-training-selection.v1",common_seed_sha256=SEED,
++    return dict(schema="terminal-common-theta-training-selection.v1",status="complete",
++                common_seed_sha256=SEED,zero_reference_roles=reference_rows,
++                three_zero_reference_values_equal=True,historical_seed_values=historical,
++                actual_current_seed_reference=initial,
+                 primary_law="legacy_hamilton16",primary_profile="implicit_cubic_q8over9",
+                 complete_cold_receipt_required=True,families=families,selected=selected,
+                 decision_status=status,strong_mean_competitors=competitors,
+
+diff --git a/source/terminal_gradient_admission.py b/source/terminal_gradient_admission.py
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..af2391cdff387f4de074ee5a2822e47b749b5ead 100644
+--- /dev/null
++++ b/source/terminal_gradient_admission.py
+@@ -0,0 +1,183 @@
++"""Admit only the complete accepted terminal-v2 gradients; no neural execution."""
++import math
++from pathlib import Path
++
++SEED = "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1"
++COLLECTION_SHA256 = "94ee7c47cd9367c0dcbc4841b3691aa79b00dfadd9bcf7c15a49b463d67dd515"
++SOURCE_JOB = "1a29abc53ea-d253-64b0"
++PINS = {
++    "manifest": (511760,"71e431234e1cc428534345faa47db146b3aa0452d7253c46a6b9b5069f965d25"),
++    "collection": (1879442,COLLECTION_SHA256),
++    "result": (2064,"b4ef1de60eb52ed4ac6fe24a1902b3943c672224b0a53b5fbd1b5dd90c9c3192"),
++    "runtime": (7185,"2edb6eb4405f1cde0dbe8134a152da9253cce405f487dece19a13dbaeb0ab314"),
++    "bank_ledger": (5491,"0139d350d63a3c780e6f191281a7cce173975b17d4d82d99eb114e07e9864fd6"),
++    "gradient_audit": (642624,"140e7cbc6b36b68837687b16c1548fe4607b66c33dcb5a0d24dbc46deac3cc49"),
++    "independent_review": (2575,"ac2c0c0605c30a62542868d6cb7deb1eba62e8569f69f759a2ce573b1f777995"),
++}
++ARMS = ("mean","ndu","resource")
++
++def need(ok, reason):
++    if not ok:
++        raise ValueError(reason)
++
++def compare(record, absolute, relative):
++    a,b = float.fromhex(record["native_or_secant_hex"]),float.fromhex(record["independent_jvp_hex"])
++    need(math.isfinite(a) and math.isfinite(b), "finite original comparison")
++    error = abs(a-b)
++    tolerance = absolute+relative*max(abs(a),abs(b))
++    need(float.fromhex(record["absolute_tolerance_hex"]) == absolute
++         and float.fromhex(record["relative_tolerance_hex"]) == relative
++         and float.fromhex(record["absolute_error_hex"]) == error
++         and float.fromhex(record["tolerance_hex"]) == tolerance
++         and record["passed"] is True and error <= tolerance, "unchanged original finite gate")
++
++def admit(spec, runtime, seed):
++    declared = spec["terminal_evidence"]
++    need(set(declared["files"]) == set(PINS), "closed exact terminal evidence roles")
++    root = Path(declared["source_root"])
++    need(root.is_absolute() and root.resolve() == root and root != runtime.output
++         and declared["source_job"] == SOURCE_JOB, "read-only original terminal root")
++    loaded = {}
++    for role,expected in PINS.items():
++        pin = declared["files"][role]
++        need((pin["bytes"],pin["sha256"]) == expected, "exact current terminal pin: "+role)
++        loaded[role] = runtime.parse(runtime.read_pin(pin))
++    manifest,collection,result,audit,peer = (
++        loaded[k] for k in ("manifest","collection","result","gradient_audit","independent_review"))
++    need(manifest["schema"] == "terminal-common-theta-gradient-probe.v2.manifest"
++         and manifest["functional_complete"] is True and manifest["original_exit_code"] == 0
++         and manifest["scientific_training_completed"] is False,
++         "complete original finite diagnostic, not training")
++    indexed = {r["name"]:r for r in manifest["files"]}
++    need(len(indexed) == len(manifest["files"]) == 3554
++         and sum(r["bytes"] for r in indexed.values()) == 556825937,
++         "whole original manifest index")
++    need(result["schema"] == "terminal-common-theta-gradient-probe.v2.result"
++         and result["status"] == "complete" and result["exit_code"] == 0
++         and result["input_sha256"] == "5b538668209347a7665450856844a4d1dcbea92200da0a2f047d67a5487b3eb3",
++         "original input and result identities")
++    need(collection["schema"] == "common-theta-terminal-objective-collection.v1"
++         and collection["seed_sha256"] == SEED and seed["layout"]["sha256"] == SEED
++         and collection["objective_channel"] == "terminal"
++         and collection["legacy_quality_channel"] == "fixed_actual_leaf_mass"
++         and collection["legacy_proxy_gradients_or_basis_reused"] is False
++         and collection["old_legacy_proxy_LP_schema_compatible"] is False
++         and collection["quality_constraints_averaged"] is False
++         and collection["solver_calls"] == collection["candidate_checkpoints"] == 0,
++         "new terminal family only, no old proxy or candidate evidence")
++    need(peer["status"] == "FINITE_NATIVE_TERMINAL_SEMANTICS_ACCEPTED_WITH_EXPLICIT_SCOPE"
++         and peer["native_confirmed_for_original_frozen_functional_menu"] is True
++         and peer["actual_source_job"] == SOURCE_JOB
++         and peer["additional_native_directions_required"] == 0,
++         "exact completed independent finite review")
++    need(loaded["bank_ledger"]["counts"]["entered"] == loaded["bank_ledger"]["counts"]["returned"] == 64
++         and loaded["bank_ledger"]["original_decode_function_restored"] is True
++         and result["result"]["actual_codec_calls"] == 64
++         and result["result"]["gradient_probe_codec_calls"] == 0,
++         "historical whole-task64 and gradient0 scopes preserved")
++    need(audit["schema"] == "hepta.terminal-native-gradient-readonly-audit.v1"
++         and audit["source_job"] == SOURCE_JOB and audit["source_root"] == str(root)
++         and audit["full_sha256_pinned_vectors"] == 75 and audit["native_bytes_read"] == 496273800
++         and audit["native_block_hashes_verified"] == 1152
++         and audit["all_original_files_unchanged_by_stat"] is True
++         and all(audit[k] == 0 for k in ("actual_model_forwards","autograd_calls","solver_calls","parameter_updates")),
++         "complete pinned ROOT vector audit")
++
++    def take(record):
++        need(record == indexed.get(record["name"])
++             and not Path(record["name"]).is_absolute()
++             and all(x not in ("",".","..") for x in record["name"].split("/")),
++             "original manifest member")
++        return runtime.read_pin(dict(record,path=str(root/record["name"])))
++
++    independent = []
++    for context,record in enumerate(collection["independent_diagnostics"]):
++        values = runtime.parse(take(record))
++        need(len(values) == 2 and [v["direction"]["name"] for v in values] == ["all16_sparse","policy_only"],
++             "two original directions")
++        for value in values:
++            need(value["context"] == context and value["seed_sha256"] == SEED
++                 and value["references_sha256"] == collection["contexts"][context]["references_sha256"],
++                 "same fixed context and saved primal references")
++            for rows in value["primitive_terminal_secants"].values():
++                need(len(rows) == 3, "three original terminal epsilons")
++                for row in rows:
++                    compare(row,2**-38,2**-24)
++        need(values[0]["informative_terminal_direction"] is True
++             and all(float.fromhex(x) != 0 for x in values[0]["terminal_jvp_hex"]),
++             "nonvacuous original all16 terminal direction")
++        independent.append(values)
++    need(len(independent) == 8, "whole original context menu")
++    comparisons = roots = 0
++    for pin in collection["native_diagnostics"]:
++        record = runtime.parse(take(pin))
++        need(record["passed"] is True and record["tolerance_relaxed_after_observation"] is False
++             and len(record["checks"]) == 2, "original native gate")
++        for ordinal,one in enumerate(record["checks"]):
++            value = independent[record["context"]][ordinal]
++            expected = (value["quality_jvp_hex"][record["identity"]] if record["kind"] == "quality"
++                        else value["objective_jvp_hex"][record["identity"]])
++            need(one["independent_jvp_hex"] == expected
++                 and one["probe"] == value["direction"]["name"], "native-independent binding")
++            compare(one,2**-42,2**-30)
++            comparisons += 1
++            if record["kind"] == "objective":
++                compare(one["root_value_check"],2**-44,2**-42)
++                roots += 1
++    need(comparisons == 144 and roots == 48, "complete original native finite menu")
++
++    quality,objective,averages = (collection[k] for k in ("native_quality","native_objective","objective_averages"))
++    need((len(quality),len(objective),len(averages)) == (48,24,3)
++         and [x["arm"] for x in averages] == list(ARMS), "48/24/3 original vector order")
++    original_records = quality+objective+averages
++    need(len(audit["vectors"]) == 75, "all original full vectors audited")
++    policy_names = ("policy_w","policy_b")
++    for ordinal,(record,proof) in enumerate(zip(original_records,audit["vectors"])):
++        runtime.check()
++        need(record["file"] == proof["file"] == indexed.get(record["file"]["name"])
++             and record["file"]["bytes"] == 6616984
++             and proof["statistics"]["words"] == 827123
++             and proof["statistics"]["nonfinite_words"] == 0
++             and len(proof["blocks"]) == 16, "whole finite vector identity")
++        policy = [b for b in proof["blocks"] if b["name"] in policy_names]
++        need(len(policy) == 2 and sum(b["words"] for b in policy) == 115, "complete policy blocks")
++        expected_policy_nonzero = 115 if ordinal < 48 and ordinal%2 == 0 else 0
++        need(sum(b["nonzero_words"] for b in policy) == expected_policy_nonzero,
++             "actual continuous-law or fixed-law policy semantics")
++        if ordinal < 48:
++            need(record["ordinal"] == ordinal and record["context"] == ordinal//6
++                 and record["local_quality"] == ordinal%6
++                 and record["family"] == ("continuous_q" if ordinal%2 == 0 else "legacy_fixed_mass_terminal"),
++                 "fresh complete unaveraged quality ordering")
++        elif ordinal < 72:
++            need(record["context"] == (ordinal-48)//3 and record["arm"] == ARMS[(ordinal-48)%3]
++                 and record["applied_channel"] == "terminal"
++                 and record["effective_raw_edge_cotangent"] == "all_zero",
++                 "fixed terminal objective ordering")
++        else:
++            rec = proof["independent_average_recompute"]
++            need(record["divisor"] == 8 and record["averaging_passes"] == 1
++                 and record["summed_contexts"] == list(range(8))
++                 and rec["different_bytes"] == rec["different_numeric_words"] == 0
++                 and rec["recomputed_sha256"] == record["file"]["sha256"],
++                 "independently verified exact saved F64 average bytes")
++        if proof["arm"] == "resource":
++            need(proof["statistics"]["nonzero_words"] == 0, "full original resource vector zero")
++
++    consumed = {r["file"]["name"]:r["file"] for r in quality+averages}
++    need(len(consumed) == 51, "closed51 vector inputs for new basis and objectives")
++    def read_gradient(record):
++        need(record == consumed.get(record["name"]), "only fixed current51 gradients may enter new solver")
++        return take(record)
++    for record in consumed.values():
++        read_gradient(record)
++    receipt = runtime.json("TERMINAL_GRADIENT_ADMISSION.json",dict(
++        schema="terminal-common-theta-gradient-admission.v1",source_job=SOURCE_JOB,
++        source_root=str(root),source_collection_sha256=COLLECTION_SHA256,
++        evidence=declared["files"],new_native_VJP=0,new_gradient_forward_graphs=0,
++        inherited_native_VJP=72,inherited_objective_averages=3,consumed_full_vectors=51,
++        native_directional_comparisons=144,root_value_comparisons=48,
++        original_quality_rows_unaveraged=True,policy_freeze_at_thetaF_words=115,
++        original_theta0_protected_words=291920,update_free_words=535088,
++        old_proxy_basis_or_LP_reused=False,gradient_files_written=False))
++    return collection,read_gradient,root,receipt
+
+diff --git a/source/run_common_theta.py b/source/run_common_theta.py
+index e7e6a37a1945c3957537b38310e93201f03abb5d..9f8b919a392d5c6988f5ba4410a07c72064e3b77 100644
+--- a/source/run_common_theta.py
++++ b/source/run_common_theta.py
+@@ -1,4 +1,4 @@
+-"""ROOT-owned common-theta three-arm producer and separate cold verifier."""
++"""ROOT-owned finite terminal-gradient common-theta family and cold verifier."""
+ import argparse
+ from contextlib import contextmanager
+ from fractions import Fraction as F
+@@ -17,7 +17,7 @@
+ import traceback
+ import types
+ START = time.monotonic()
+-SCHEMA = "common-theta-three-arm-execution.v1"
++SCHEMA = "terminal-common-theta-three-arm-execution.v1"
+ ARMS = ("mean","ndu","resource")
+ SEED = "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1"
+ ORIGIN = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+@@ -30,13 +30,29 @@
+                  memory_bytes=2147483648,swap_bytes=0,cpu_quota_percent=100,
+                  total_output_bytes=268435456,single_file_bytes=8388608,
+                  total_input_bytes=2147483648,service_seconds=470)}
++MENU = {
++    "warm": dict(train_contexts=8,heldout_contexts=0,new_native_VJP=0,new_gradient_forward_graphs=0,
++                 inherited_terminal_VJP=72,consumed_terminal_vectors=51,new_quality_contractions=2304,
++                 new_objective_contractions=144,LP_calls=2,analytic_resource_zero_controls=1,
++                 fixed_endpoint_roles=9,actual_trees=72,actual_heads=5472,actual_quality_positions=864,
++                 original_protected_words=291920,policy_frozen_words=115,update_free_words=535088,
++                 bank_decode_calls=64,total_codec_decode_calls=5536,
++                 original_theta0_radius=["1","8"],heldout_or_adoption=False),
++    "cold": dict(train_contexts=8,heldout_contexts=0,new_native_VJP=0,new_gradient_forward_graphs=0,
++                 inherited_terminal_VJP=72,consumed_terminal_vectors=0,new_quality_contractions=0,
++                 new_objective_contractions=0,LP_calls=0,analytic_resource_zero_controls=1,
++                 fixed_endpoint_roles=9,actual_trees=72,actual_heads=5472,actual_quality_positions=864,
++                 original_protected_words=291920,policy_frozen_words=115,update_free_words=535088,
++                 bank_decode_calls=64,total_codec_decode_calls=5536,
++                 original_theta0_radius=["1","8"],heldout_or_adoption=False),
++}
+ LOAD_ORDER = (
+     "neural_media_codecs","neural_media_model","neural_media_tree",
+     "recursive_ndu_adjoint","neural_ndu_bridge","shared_ndu_step","worker_helpers",
+     "actual_ndu_assessment","empirical_entropic_interval","primal32_adjoint64",
+     "joint_ndu_bundle","anchored_norm_matrix","collect_common_objectives",
+     "contract_common_objectives","certify_target_objectives","common_seed_admission",
+-    "common_actual_family","common_selection")
++    "terminal_gradient_admission","common_actual_family","common_selection")
+ 
+ def need(ok,reason):
+     if not ok:
+@@ -122,6 +138,13 @@
+         self.read_calls+=1
+         need(self.input_bytes<=self.budget["total_input_bytes"],"finite complete-read work cap")
+ 
++    def charge_stream_bytes(self,amount):
++        need(type(amount) is int and 0<=amount<=32768,"bounded actual stream chunk")
++        self.input_bytes+=amount
++        self.progress["stream_bytes_read"]=self.progress.get("stream_bytes_read",0)+amount
++        self.progress["stream_read_calls"]=self.progress.get("stream_read_calls",0)+1
++        need(self.input_bytes<=self.budget["total_input_bytes"],"all streamed input bytes charged")
++
+     def read_pin(self,record):
+         self.check()
+         need(type(record["bytes"]) is int and 0<=record["bytes"]<=self.budget["single_file_bytes"],
+@@ -177,6 +200,61 @@
+             after=dict(cpu=self.cpu(),wall=time.monotonic()-START,process_cpu=time.process_time())
+             self.phases.append(dict(phase=name,label=label,before=before,after=after,status=status))
+ 
++def admit_private_tmp(runtime):
++    """Verify bootstrap-created private scratch before Torch or SciPy import."""
++    path=runtime.root/"tmp"
++    need(os.environ.get("TMPDIR")==str(path), "bootstrap selected current task TMPDIR")
++    info=path.lstat()
++    need(stat.S_ISDIR(info.st_mode) and stat.S_IMODE(info.st_mode)==0o700
++         and info.st_uid==os.geteuid() and path.resolve()==path,
++         "private current-task TMPDIR owner and mode")
++    os.environ["TMPDIR"]=str(path)
++    import tempfile
++    tempfile.tempdir=None
++    need(Path(tempfile.gettempdir())==path, "temporary library resolves to task-private directory")
++    runtime.progress["private_tmp"]=dict(path=str(path),uid=info.st_uid,
++        mode="0700",created_by_bootstrap=True,verified_before_torch_import=True,
++        inherited_by_solver_child=True,global_tmp_modified=False)
++
++
++def admit_with_decode_cost(spec,runtime,modules):
++    """Count actual bank decodes once; preserve the original function and values."""
++    codec=modules["neural_media_codecs"]
++    original=codec.decode
++    counts=dict(entered=0,returned=0,by_modality_entered=[0]*4,
++                by_modality_returned=[0]*4,raw_bytes_forwarded=0,calls=[])
++    def counted_decode(mode,raw):
++        index=counts["entered"]
++        need(type(mode) is int and 0<=mode<4 and mode==index%4 and index<64
++             and type(raw) is bytes,"original8context target4/input4 decode schedule")
++        counts["entered"]+=1
++        counts["by_modality_entered"][mode]+=1
++        counts["raw_bytes_forwarded"]+=len(raw)
++        row=dict(ordinal=index,context=index//8,role="target" if index%8<4 else "input",
++                 mode=mode,bytes=len(raw),returned=False)
++        counts["calls"].append(row)
++        result=original(mode,raw)
++        counts["returned"]+=1
++        counts["by_modality_returned"][mode]+=1
++        row["returned"]=True
++        return result
++    codec.decode=counted_decode
++    try:
++        with runtime.phase("seed_admission","complete_originals_thetaF_and64_bank_decodes"):
++            seed=modules["common_seed_admission"].admit(spec,runtime,modules)
++    finally:
++        codec.decode=original
++        runtime.progress["bank_admission_decode_counts"]=counts
++        runtime.progress["original_decode_function_restored"]=True
++    need(counts["entered"]==counts["returned"]==64
++         and counts["by_modality_entered"]==counts["by_modality_returned"]==[16]*4
++         and codec.decode is original,"all64real bank decodes and exact function restoration")
++    pin=runtime.json("BANK_ADMISSION_CODEC_COUNTS.json",dict(
++        schema="terminal-bank-admission-codec-counts.v1",counts=counts,
++        original_decode_function_restored=True,raw_encoder_forwards=0,
++        additional_decode_replays=0,original_decode_inputs_and_results_unchanged=True))
++    return seed,pin
++
+ def load_modules(spec,runtime):
+     need(sys.version_info[:3]==(3,12,3) and sys.byteorder=="little"
+          and sys.implementation.name=="cpython","fixed CPU Python")
+@@ -224,7 +302,12 @@
+                                  signed_deficit=[str(deficit.numerator),str(deficit.denominator)],
+                                  upper_deficit_f64=norm.upper_float(deficit).hex()))
+     need(len(rows)==96 and tuple(objectives.shape)==(3,48),"whole common target model")
+-    return dict(schema="common-theta-target-linear-system.v1",seed_checkpoint_sha256=SEED,
++    return dict(schema="terminal-common-theta-target-linear-system.v1",seed_checkpoint_sha256=SEED,
++                terminal_collection_sha256=modules["terminal_gradient_admission"].COLLECTION_SHA256,
++                policy_frozen_to_thetaF=True,update_free_words=535088,
++                legacy_quality_family="legacy_fixed_mass_terminal",
++                fine64_rows_are_continuous_proposals_only=True,
++                actual_96_counts_membership_gates_required=True,
+                 original_theta0_sha256=ORIGIN,elastic_variable_present=False,
+                 global_objective_average_divisor=8,quality_rows_averaged=False,
+                 quality_rows=rows,matrix_f64=matrix,provenance=provenance,
+@@ -232,7 +315,8 @@
+                       for i,arm in enumerate(ARMS)])
+ 
+ def isolated_targets(spec,model_pin,runtime,modules):
+-    request=dict(schema="common-theta-target-child-input.v1",task_root=str(runtime.root),
++    request=dict(schema="terminal-common-theta-target-child-input.v1",task_root=str(runtime.root),
++                 private_tmp=str(runtime.root/"tmp"),
+                  source=spec["sources"]["solve_common_targets.py"],
+                  model=dict(model_pin,path=str(runtime.output/model_pin["name"])),
+                  parent_cgroup_directory=str(runtime.cgroup),cpu_affinity=spec["cpu_affinity"])
+@@ -271,8 +355,9 @@
+     root=runtime.output/"target_lp_child"
+     manifest_raw=regular(root/"MANIFEST.json",2 << 20)
+     manifest=parse(manifest_raw)
+-    need(manifest["exit_code"]==0 and manifest["progress"]["solver_calls"]==3,
+-         "all three original child calls complete")
++    need(manifest["exit_code"]==0 and manifest["progress"]["solver_calls"]==2
++         and manifest["progress"]["completed_arm_records"]==3,
++         "two original LP calls and analytic resource record complete")
+     child_files={}
+     for item in manifest["files"]:
+         need("/" not in item["name"] and item["bytes"]<=2 << 20,"closed child filename")
+@@ -293,7 +378,10 @@
+          "complete current child result")
+     original=parse(runtime.read_created(model_pin))
+     for key in ("schema","seed_checkpoint_sha256","original_theta0_sha256","elastic_variable_present",
+-                "global_objective_average_divisor","quality_rows_averaged","quality_rows","matrix_f64","provenance"):
++                "global_objective_average_divisor","quality_rows_averaged","quality_rows","matrix_f64","provenance",
++                "terminal_collection_sha256","policy_frozen_to_thetaF","update_free_words",
++                "legacy_quality_family","fine64_rows_are_continuous_proposals_only",
++                "actual_96_counts_membership_gates_required"):
+         need(final[key]==original[key],"same original model field returned from child: "+key)
+     need([c["objective_f64"] for c in final["arms"]]==[c["objective_f64"] for c in original["arms"]],
+          "all three same original objective contractions")
+@@ -302,57 +390,63 @@
+     runtime.json("PARENT_TARGET_EXACT_CHECK.json",independent)
+     return final,dict(result=result,manifest=manifest_pin,native_process_exit=exit_pin)
+ 
+-def warm(spec,runtime,modules,bodies,seed):
++def warm(spec,runtime,modules,bodies,seed,bank_codec_pin):
+     family=modules["common_actual_family"]
+     family.configure(runtime)
+-    model=modules["joint_ndu_bundle"].trainable_model(
+-        seed["seed_raw"],seed["layout"],seed["origin_raw"],SEED)
+-    with runtime.phase("shared_collection","72_VJP_16_forward_graphs"):
+-        collection=modules["collect_common_objectives"].collect_common_objectives(
+-            seed["qualified_raw"],spec["qualified_seed"],
+-            [p for row in seed["floors"] for p in row],
+-            model,seed["origin_raw"],seed["packets"],seed["anchors"],runtime.check,
+-            runtime.write,bodies["joint_ndu_bundle.py"])
+-        collection_pin=runtime.json("COMMON_COLLECTION.json",collection)
+-    del model
++    with runtime.phase("terminal_gradient_admission","complete_original51_vectors_no_new_VJP"):
++        collection,read_gradient,gradient_root,admission_pin=modules["terminal_gradient_admission"].admit(
++            spec,runtime,seed)
++        collection_pin=spec["terminal_evidence"]["files"]["collection"]
+     norm=modules["anchored_norm_matrix"]
+     with runtime.phase("shared_norm_fixtures","8_fixed_cases"):
+         fixtures=norm.fixed_norm_functional_contract(runtime.check,runtime)
+         runtime.json("NORM_FUNCTIONAL_CASES.json",fixtures)
++        projection=norm.fixed_projection_contract(seed["layout"],runtime.check)
++        runtime.json("PROJECTION_FUNCTIONAL_CASES.json",projection)
+     unique,scales,basis=norm.build_coefficients(
+-        seed["seed_raw"],collection["native_quality"],runtime.read_created,str(runtime.output),
++        seed["seed_raw"],collection["native_quality"],read_gradient,str(gradient_root),
+         runtime.check,runtime.progress,runtime,seed["rho_numerator"])
+     basis_pin=runtime.json("COMMON_BASIS_AND_MATRIX.json",dict(report=basis,scales=scales))
+     with runtime.phase("shared_objective_contraction","144_fresh_entries"):
+         objectives,contraction=modules["contract_common_objectives"].contract_objectives(
+-            seed["seed_raw"],collection,basis,scales,str(runtime.output),runtime.check,
+-            bodies["anchored_norm_matrix.py"])
++            seed["seed_raw"],collection,basis,scales,str(gradient_root),runtime.check,
++            bodies["anchored_norm_matrix.py"],runtime.charge_stream_bytes)
+         objective_pin=runtime.json("COMMON_OBJECTIVE_CONTRACTIONS.json",contraction)
+     provenance=dict(qualified_seed=spec["qualified_seed"],collection=collection_pin,
++                    terminal_gradient_admission=admission_pin,
+                     basis=basis_pin,objectives=objective_pin,original_theta0=spec["original_theta0"],
+                     common_original_radius_squared=["1","64"],nominal_rho=[str(seed["rho_numerator"]),"1024"])
+     target=build_target_model(seed,unique,objectives,provenance,modules)
+     target_pin=runtime.json("TARGET_LINEAR_SYSTEM.json",target)
+-    with runtime.phase("three_target_LPs","one_isolated_child_three_calls"):
++    with runtime.phase("two_target_LPs","one_child_two_calls_and_analytic_resource_zero"):
+         final,child=isolated_targets(spec,target_pin,runtime,modules)
+     directions,direction_records={},[]
+     for case in final["arms"]:
+         arm=case["arm"]
+         with runtime.phase("direction_composition",arm):
+-            coefficients=(list(struct.unpack("<48d",bytes.fromhex(case["coefficient_f64le_hex"])))
+-                          if case["candidate_available"] else [0.0]*48)
+-            direction,receipt=norm.compose_direction(
+-                seed["seed_raw"],collection["native_quality"],scales,coefficients,
+-                runtime.read_created,runtime.check,runtime.progress,seed["rho_numerator"])
++            if case["analytic_zero_reference"]:
++                need(arm=="resource" and not case["candidate_available"], "only resource is analytic zero")
++                direction=modules["torch"].zeros(827123,dtype=modules["torch"].float64)
++                receipt=dict(schema="terminal-analytic-resource-direction.v1",arm=arm,
++                             parameter_words=827123,numerical_nonzero_words=0,
++                             gradient_composition_calls=0,actual_LP_calls=0,
++                             fixed_at_thetaF=True,structural_zero_not_solver_fallback=True)
++            else:
++                coefficients=(list(struct.unpack("<48d",bytes.fromhex(case["coefficient_f64le_hex"])))
++                              if case["candidate_available"] else [0.0]*48)
++                direction,receipt=norm.compose_direction(
++                    seed["seed_raw"],collection["native_quality"],scales,coefficients,
++                    read_gradient,runtime.check,runtime.progress,seed["rho_numerator"])
+             pin=runtime.write("directions/"+arm+".f64le",direction.numpy().tobytes())
+             proof=runtime.json("directions/"+arm+".json",receipt)
+             directions[arm]=direction
+             direction_records.append(dict(arm=arm,vector=pin,composition=proof,
+-                                          zero_reference=not case["candidate_available"]))
++                                          zero_reference=not case["candidate_available"],
++                                           analytic_zero_reference=case["analytic_zero_reference"]))
+     with runtime.phase("nine_endpoint_freeze","same_seed_all_arms"):
+         frozen=family.freeze(seed,directions,modules)
+     freeze_pin=runtime.json("FROZEN_CANDIDATES.json",dict(
+-        schema="common-theta-nine-frozen-candidates.v1",seed_sha256=SEED,
++        schema="terminal-common-theta-nine-frozen-candidates.v1",seed_sha256=SEED,
+         directions=direction_records,candidates=frozen,child=child,
+         same_source_collection=collection_pin,all_candidates_frozen_before_hard_scores=True))
+     results=[]
+@@ -360,16 +454,20 @@
+         with runtime.phase("actual_candidate",row["label"]):
+             results.append(family.evaluate_candidate(row,seed,modules))
+     count=family.complete_family()
+-    return dict(schema="common-theta-warm-result.v1",status="complete",
++    return dict(schema="terminal-common-theta-warm-result.v1",status="complete",
+                 seed_sha256=SEED,frozen=freeze_pin,directions=direction_records,candidates=results,
+-                exact_work=dict(native_VJP=72,native_F64_bytes=476422848,forward_graphs=16,
++                terminal_gradient_admission=admission_pin,bank_admission_codec_receipt=bank_codec_pin,
++                 exact_work=dict(native_VJP=0,native_F64_bytes=0,forward_graphs=0,
++                                 inherited_terminal_VJP=72,consumed_terminal_vectors=51,
+                                 quality_contractions=2304,objective_contractions=144,
+-                                LP_calls=3,checkpoints=9,warm_trees=72),
++                                LP_calls=2,analytic_resource_zero_controls=1,checkpoints=9,warm_trees=72,
++                                 bank_admission_decode_calls=64,generated_codec_decode_calls=5472,
++                                 total_codec_decode_calls=5536,total_codec_routine_calls=21952),
+                 actual_family=count,selection=None,complete_cold_required_before_selection=True,
+                 shared_common_cost_accounted_once=True,heldout_contexts=0,
+                 foundation_encoder_forwards=0,automatic_adoption=False)
+ 
+-def cold(spec,runtime,modules,seed):
++def cold(spec,runtime,modules,seed,bank_codec_pin):
+     external=spec["warm_run"]
+     terminal=parse(runtime.read_pin(external["native_terminal"]))
+     need(terminal["job_id"]==external["native_job_id"]
+@@ -382,7 +480,7 @@
+     warm_input_raw=runtime.read_pin(external["input"])
+     warm_input=parse(warm_input_raw)
+     need(outcome["status"]=="complete" and outcome["input_sha256"]==sha(warm_input_raw)
+-         and warm_input["phase"]=="warm" and manifest["scientific_complete"] is True,
++         and warm_input["phase"]=="warm" and manifest["functional_complete"] is True,
+          "same complete originally dispatched warm task")
+     need(set(warm_input["sources"])==set(spec["sources"])
+          and all((pin["bytes"],pin["sha256"])==
+@@ -401,7 +499,9 @@
+         return runtime.read_pin(dict(record,path=str(root/record["name"])))
+     warm=outcome["result"]
+     need(warm["status"]=="complete" and warm["seed_sha256"]==SEED
+-         and warm["exact_work"]["LP_calls"]==3 and len(warm["candidates"])==9,
++         and warm["exact_work"]["LP_calls"]==2
++         and warm["exact_work"]["native_VJP"]==0
++         and warm["exact_work"]["analytic_resource_zero_controls"]==1 and len(warm["candidates"])==9,
+          "whole fixed warm family")
+     frozen=parse(take(warm["frozen"]))
+     need(frozen["seed_sha256"]==SEED and len(frozen["directions"])==3
+@@ -439,7 +539,7 @@
+         results.append(current)
+         comparisons.append(comparison)
+     counts=family.complete_family()
+-    receipt=dict(schema="common-theta-complete-cold-family.v1",status="complete",
++    receipt=dict(schema="terminal-common-theta-complete-cold-family.v1",status="complete",
+                  seed_sha256=SEED,all_nine_byte_equal=True,comparisons=comparisons,
+                  whole_warm_native_terminal=external["native_terminal"],warm_result=external["result"],
+                  physical_counts=counts,new_native_VJP=0,new_LP_calls=0,
+@@ -448,8 +548,11 @@
+     cold_pin=runtime.json("COMPLETE_COLD_RECEIPT.json",receipt)
+     selected=modules["common_selection"].select(seed,results,receipt)
+     selection_pin=runtime.json("TRAIN_SELECTION_FROZEN.json",selected)
+-    return dict(schema="common-theta-cold-result.v1",status="complete",seed_sha256=SEED,
+-                cold_receipt=cold_pin,selection=selection_pin,selected=selected["selected"],
++    return dict(schema="terminal-common-theta-cold-result.v1",status="complete",seed_sha256=SEED,
++                cold_receipt=cold_pin,selection=selection_pin if selected["status"]=="complete" else None,
++                 selection_diagnostic=selection_pin,selection_status=selected["status"],
++                 selected=selected["selected"],bank_admission_codec_receipt=bank_codec_pin,
++                 total_codec_decode_calls=5536,total_codec_routine_calls=21952,
+                 strict_ndu_advantage_over_entire_mean_family=
+                     selected["strict_ndu_advantage_over_entire_mean_family"],
+                 actual_family=counts,all_nine_complete_candidates_replayed=True,
+@@ -459,7 +562,7 @@
+ def publish(runtime,result,status,error,input_sha,code):
+     runtime.publishing=True
+     signal.setitimer(signal.ITIMER_REAL,max(0.01,runtime.budget["publish_wall"]-(time.monotonic()-START)))
+-    observations=dict(schema="common-theta-runtime.v1",phase=runtime.spec["phase"],
++    observations=dict(schema="terminal-common-theta-runtime.v1",phase=runtime.spec["phase"],
+                       whole_cgroup_CPU_seconds=runtime.cpu(),
+                       wall_seconds_since_entry=time.monotonic()-START,
+                       process_CPU_seconds=time.process_time(),
+@@ -474,7 +577,8 @@
+     result_pin=runtime.json("RESULT.json",dict(schema=SCHEMA+".result",status=status,
+                       input_sha256=input_sha,exit_code=code,error=error,result=result,runtime=runtime_pin))
+     manifest=runtime.json("MANIFEST.json",dict(schema=SCHEMA+".manifest",
+-                      scientific_complete=status=="complete",original_exit_code=code,
++                      functional_complete=status=="complete",original_exit_code=code,
++                       all_candidates_passed_claimed=False,global_optimum_claimed=False,
+                       files=list(runtime.files),payload_bytes=runtime.output_bytes,
+                       result=result_pin,all_actual_prefixes_retained=True,
+                       complete_fixed_experiment_is_separate_from_publication=True))
+@@ -496,19 +600,20 @@
+         need(sha(raw)==args.input_sha256,"whole frozen INPUT identity")
+         spec=parse(raw)
+         need(spec["schema"]==SCHEMA and spec["phase"] in BUDGETS
+-             and path==Path(spec["task_root"])/"INPUT.json","current versioned execution request")
++             and path==Path(spec["task_root"])/"INPUT.json"
++             and spec["menu"]==MENU[spec["phase"]],"current versioned execution and fixed menu")
+         budget=BUDGETS[spec["phase"]]
+         signal.setitimer(signal.ITIMER_REAL,budget["work_wall"])
+         resource.setrlimit(resource.RLIMIT_CPU,(budget["publish_cpu"],budget["publish_cpu"]+1))
+         resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+         runtime=Runtime(spec,raw)
++        admit_private_tmp(runtime)
+         modules,bodies=load_modules(spec,runtime)
+-        with runtime.phase("seed_admission","complete_originals_and_current_thetaF"):
+-            seed=modules["common_seed_admission"].admit(spec,runtime,modules)
++        seed,bank_codec_pin=admit_with_decode_cost(spec,runtime,modules)
+         if spec["phase"]=="warm":
+-            result=warm(spec,runtime,modules,bodies,seed)
++            result=warm(spec,runtime,modules,bodies,seed,bank_codec_pin)
+         else:
+-            result=cold(spec,runtime,modules,seed)
++            result=cold(spec,runtime,modules,seed,bank_codec_pin)
+         with runtime.phase("postimages","all_complete_source_input_and_consumed_created_files"):
+             runtime.postimages()
+         status,code="complete",0
+
+diff --git a/carrier/BOOTSTRAP.py b/carrier/BOOTSTRAP.py
+index 8c6876a8b5450f7d8aeba4fbdf79fa22d3a6492b..ee29a957b08e118a669ebbc72397d3c87a4e3118 100644
+--- a/carrier/BOOTSTRAP.py
++++ b/carrier/BOOTSTRAP.py
+@@ -9,9 +9,9 @@
+ import sys
+ os.umask(0o077)
+ ROOTS = {
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1": ("warm", 1270),
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-cold-v1": ("cold", 470)}
+-SOURCE = (29908, "03f779299d77e417278b801833014381c312cee9ea0656662b96ff8ae21b26fb")
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1": ("warm", 1270),
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1": ("cold", 470)}
++SOURCE = (36914, "1ba7eb6d194f7dda8b81bb7234ab5c4f4e6d960c3e68cd89ee0f4dc5836b0a22")
+ EXE = "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python"
+ def need(value, reason):
+     if not value:
+@@ -41,7 +41,7 @@
+ source, inputs = root/"source"/"run_common_theta.py", root/"INPUT.json"
+ read(source, *SOURCE)
+ cfg = json.loads(read(inputs, int(input_size), input_sha))
+-need(cfg["schema"] == "common-theta-three-arm-execution.v1" and cfg["phase"] == phase
++need(cfg["schema"] == "terminal-common-theta-three-arm-execution.v1" and cfg["phase"] == phase
+      and cfg["task_root"] == root_name and cfg["output_root"] == str(root/"actual_one")
+      and cfg["cpu_affinity"] == [5] and cfg["budget"]["service_seconds"] == service
+      and cfg["budget"]["memory_bytes"] == 2147483648
+@@ -52,6 +52,16 @@
+     need(Path(pin["path"]) == root/"source"/name, "closed current source path")
+     read(pin["path"], pin["bytes"], pin["sha256"])
+ read(Path(EXE).resolve(strict=True), cfg["python"]["bytes"], cfg["python"]["sha256"])
++private_tmp=root/"tmp"
++private_tmp.mkdir(mode=0o700,exist_ok=False)
++tmp_stat=private_tmp.lstat()
++need(stat.S_ISDIR(tmp_stat.st_mode) and stat.S_IMODE(tmp_stat.st_mode)==0o700
++     and tmp_stat.st_uid==os.geteuid() and private_tmp.resolve()==private_tmp,
++     "fresh owner-controlled task TMPDIR")
++os.environ["TMPDIR"]=str(private_tmp)
++import tempfile
++tempfile.tempdir=None
++need(Path(tempfile.gettempdir())==private_tmp, "private TMPDIR before any subprocess or science import")
+ entries = [line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines()
+            if line.startswith("0::")]
+ need(len(entries) == 1, "one original H cgroup")
+@@ -76,7 +86,6 @@
+ need(limits == {"memory.max": "2147483648", "memory.swap.max": "0", "cpu.max": "100000 100000"}
+      and os.sched_getaffinity(0) == {5} and os.getpriority(os.PRIO_PROCESS, 0) == 15,
+      "actual whole-unit admission")
+-(root/"tmp").mkdir(exist_ok=False)
+ for key in ("ATEN_CPU_CAPABILITY", "DNNL_DEFAULT_FPMATH_MODE", "MKL_CBWR",
+             "MKL_DEBUG_CPU_TYPE", "ONEDNN_DEFAULT_FPMATH_MODE", "LD_LIBRARY_PATH",
+             "LD_PRELOAD", "PYTHONPATH", "PYTHONHOME"):
+@@ -85,14 +94,16 @@
+                   PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
+                   MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1",
+                   VECLIB_MAXIMUM_THREADS="1")
+-record = dict(schema="root-common-theta-bootstrap.v1", phase=phase,
++record = dict(schema="root-terminal-common-theta-bootstrap.v1", phase=phase,
+               input_sha256=input_sha, source_sha256=SOURCE[1], own_unit=unit, limits=limits,
+               affinity=[5], nice=15, bootstrap_systemctl_calls=1,
+               changes_only_own_new_H_unit=True, H_supervisor_timeout_seconds=service,
+               systemd_RuntimeMaxSec_set=False, new_contract_nonce=nonce,
+               prior_jobs_replayed=False, scientific_child_processes_maximum=int(phase=="warm"),
+               scientific_parent_child_same_H_cgroup=True, whole_unit_CPU_charged_by_science=True,
+-              old_units_modified=False)
++              old_units_modified=False,private_tmp=str(private_tmp),private_tmp_owner=tmp_stat.st_uid,
++              private_tmp_mode="0700",private_tmp_verified_before_subprocess=True,
++              global_tmp_modified=False)
+ with (root/"ROOT_BOOTSTRAP.json").open("x") as stream:
+     json.dump(record, stream, sort_keys=True)
+     stream.flush()
+
+diff --git a/carrier/STAGE_SOURCE.py b/carrier/STAGE_SOURCE.py
+index 2b066ae09305c48d7ddc8e19a699b1f38416535f..c6a16ac78c308d34e8b0d3c00667b9302bbb9577 100644
+--- a/carrier/STAGE_SOURCE.py
++++ b/carrier/STAGE_SOURCE.py
+@@ -8,8 +8,8 @@
+ import sys
+ os.umask(0o077)
+ ROOTS = {
+-    "warm": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1",
+-    "cold": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-cold-v1"}
++    "warm": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1",
++    "cold": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1"}
+ def need(value, reason):
+     if not value:
+         raise ValueError(reason)
+@@ -23,11 +23,11 @@
+     return result
+ need(len(sys.argv) == 3 and sys.argv[1].isdecimal()
+      and re.fullmatch("[0-9a-f]{64}", sys.argv[2]), "bound bundle size and digest")
+-raw = sys.stdin.buffer.read((4 << 20)+1)
+-need(len(raw) == int(sys.argv[1]) <= 4 << 20 and sha(raw) == sys.argv[2],
++raw = sys.stdin.buffer.read((1 << 20)+1)
++need(len(raw) == int(sys.argv[1]) <= 1 << 20 and sha(raw) == sys.argv[2],
+      "complete original metadata bundle")
+ data = json.loads(raw, object_pairs_hook=unique)
+-need(data["schema"] == "common-theta-metadata-stage-bundle.v1"
++need(data["schema"] == "terminal-common-theta-metadata-stage-bundle.v1"
+      and data["phase"] in ROOTS and data["root"] == ROOTS[data["phase"]]
+      and data["scientific_dispatches"] == data["source_imports"] == 0
+      and data["syntax_compile_only"] is True, "no scientific execution in materializer")
+@@ -35,7 +35,7 @@
+ need(root.is_absolute() and root.parent.resolve() == root.parent and not root.exists(),
+      "new canonical task root")
+ files = data["files"]
+-need(type(files) is list and len(files) == 32, "fixed complete source/input family")
++need(type(files) is list and len(files) == 25, "fixed complete source/input family")
+ names, total, bodies = set(), 0, {}
+ for row in files:
+     name = row["name"]
+@@ -50,7 +50,7 @@
+     names.add(name)
+     total += len(body)
+     bodies[name] = body
+-need(total <= 3 << 20 and len([name for name in names if name.startswith("source/")]) == 20,
++need(total <= 768 << 10 and len([name for name in names if name.startswith("source/")]) == 21,
+      "finite full metadata volume")
+ input_name = "INPUT.json" if data["phase"] == "warm" else "INPUT.template.json"
+ need(input_name in names and ("INPUT.template.json" if data["phase"] == "warm" else "INPUT.json") not in names,
+@@ -68,7 +68,7 @@
+     if name.endswith(".py"):
+         compile(body, str(root/name), "exec")
+         compiled.append(name)
+-need(len(compiled) == 21, "all twenty source files and bootstrap syntax compiled")
++need(len(compiled) == 22, "all21source files and bootstrap syntax compiled")
+ root.mkdir(mode=0o700, exist_ok=False)
+ completed = []
+ try:
+@@ -85,7 +85,7 @@
+         need(stat.S_ISREG(status.st_mode) and status.st_nlink == 1 and path.read_bytes() == body,
+              "whole staged readback")
+         completed.append({key: row[key] for key in ("name", "bytes", "sha256", "git_blob")})
+-    receipt = dict(schema="common-theta-metadata-stage-receipt.v1", status="complete",
++    receipt = dict(schema="terminal-common-theta-metadata-stage-receipt.v1", status="complete",
+                    root=str(root), phase=data["phase"], bundle_bytes=len(raw), bundle_sha256=sha(raw),
+                    files=completed, materialized_bytes=total, syntax_compiled=compiled,
+                    source_imports=0, scientific_dispatches=0, model_calls=0, codec_calls=0,
+
+diff --git a/carrier/bind_cold_contract.js b/carrier/bind_cold_contract.js
+index 7c789f5a2c20f1a7a532fb98566946a382bf06a7..6b819eac06ceb5419883b786ce74f3280260362e 100644
+--- a/carrier/bind_cold_contract.js
++++ b/carrier/bind_cold_contract.js
+@@ -33,7 +33,7 @@
+ 
+ // ROOT metadata only; original full native evidence is mandatory.
+ // No file I/O, model import, solver call, process launch, or Git-ref operation.
+-const BIND_PINS = {"cold_template":"bc2ee1c0371bada0ceea1e5d699c644525f7dc9be95b144d15e33ccd59f6f628","warm_input":"097c95de75c549651b693eb48d1a30c47a18549112b102505170a95e99bb6cd9","cold_process":"62c4d712f89f9367602bb9e82b8642851b0f8968544958b964f98cda760ece33","bootstrap":"c2dc7380c72f5b3234c96726dc866d6d5cfbc1a80a77faccaf61c535f9516ae8"};
++const BIND_PINS = {"cold_template":"ac36c997705b12c21a40653b0730175c937681811dc15164c1ab2ed886c567a3","warm_input":"31ab4cb2aff3930330a7e06c01a6463b7594d0d0560631782f1444e6ee1115e7","cold_process":"6e467cc540b1bc069d63312eecdc70fc743ca02de31f074eb8ae89fb40c08f40","bootstrap":"739647e141474e3f0a2893d30f65c8c3f523f92213ef1614107a757a1fdc9322"};
+ function bindColdContract(templateText, processTemplateText, warmRun, originals, freshNonce) {
+   function need(ok, why) { if (!ok) throw new Error(why); }
+   function exact(text, record, label) {
+@@ -60,12 +60,14 @@
+   need(pinText(originals.input).sha256===BIND_PINS.warm_input &&
+        input.phase==="warm" && input.output_root===warmRun.output_root, "original frozen warm task");
+   need(result.status==="complete" && result.exit_code===0 &&
+-       result.input_sha256===BIND_PINS.warm_input && manifest.scientific_complete===true &&
++       result.input_sha256===BIND_PINS.warm_input && manifest.functional_complete===true &&
+        manifest.original_exit_code===0, "complete original warm scientific result");
+   const r=result.result;
+   need(r.status==="complete" && r.seed_sha256===spec.seed_checkpoint.sha256 &&
+-       r.exact_work.native_VJP===72 && r.exact_work.forward_graphs===16 &&
+-       r.exact_work.LP_calls===3 && r.exact_work.warm_trees===72 &&
++       r.exact_work.native_VJP===0 && r.exact_work.forward_graphs===0 &&
++       r.exact_work.inherited_terminal_VJP===72 && r.exact_work.consumed_terminal_vectors===51 &&
++       r.exact_work.LP_calls===2 && r.exact_work.analytic_resource_zero_controls===1 &&
++       r.exact_work.warm_trees===72 &&
+        r.candidates.length===9 && r.selection===null, "entire fixed warm menu before cold");
+   need(typeof warmRun.native_job_id==="string" && warmRun.native_job_id.length>0 &&
+        typeof warmRun.native_launch_nonce==="string" && warmRun.native_launch_nonce.length>0 &&
+@@ -77,12 +79,26 @@
+     need(terminal.log_synced[name]===true && terminal.log_truncated[name]===false &&
+          terminal.log_errors[name]===null, "whole original "+name+" log");
+   need(Object.keys(input.sources).sort().join("|")===Object.keys(spec.sources).sort().join("|") &&
+-       Object.keys(spec.sources).length===20, "same complete source closure");
++       Object.keys(spec.sources).length===21, "same complete source closure");
+   for(const [name,pin] of Object.entries(spec.sources))
+     need(input.sources[name].bytes===pin.bytes && input.sources[name].sha256===pin.sha256,
+          "same source "+name);
+   need(manifest.result.bytes===warmRun.result.bytes && manifest.result.sha256===warmRun.result.sha256,
+        "result is the original manifest member");
++  need(input.schema==="terminal-common-theta-three-arm-execution.v1" &&
++       spec.schema===input.schema && result.schema===input.schema+".result" &&
++       manifest.schema===input.schema+".manifest", "current terminal-family schemas only");
++  need(new Set(manifest.files.map(x=>x.name)).size===manifest.files.length,
++       "unique original warm manifest entries");
++  for(const role of Object.keys(spec.terminal_evidence.files)){
++    const a=input.terminal_evidence.files[role], b=spec.terminal_evidence.files[role];
++    need(a && a.bytes===b.bytes && a.sha256===b.sha256, "same terminal evidence "+role);
++  }
++  need(warmRun.input.path===input.task_root+"/INPUT.json" &&
++       warmRun.result.path===warmRun.output_root+"/RESULT.json" &&
++       warmRun.manifest.path===warmRun.output_root+"/MANIFEST.json" &&
++       warmRun.native_terminal.path===spec.task_root+"/inputs/WARM_NATIVE_TERMINAL.json",
++       "closed existing warm originals and new private terminal receipt");
+   spec.warm_run=JSON.parse(JSON.stringify(warmRun));
+   const inputText=JSON.stringify(spec,null,2)+"\n", inputPin=pinText(inputText);
+   const request=JSON.parse(JSON.stringify(contract.request_template));
+@@ -103,6 +119,19 @@
+   contract.original_warm_evidence=warmRun;
+   contract.native_stage_still_required=true;
+   const processText=JSON.stringify(contract,null,2)+"\n";
++  const binding={
++    schema:"terminal-common-theta-cold-input-binding.v1",root:spec.task_root,
++    template_pin:pinText(templateText),warm_input_sha256:BIND_PINS.warm_input,
++    scientific_dispatches:0,source_mutations:0,
++    files:[
++      {name:"INPUT.json",content:inputText,...inputPin},
++      {name:"inputs/WARM_NATIVE_TERMINAL.json",content:originals.native_terminal,
++       ...pinText(originals.native_terminal)}
++    ]
++  };
++  const bindingText=JSON.stringify(binding)+"\n";
++  need(pinText(bindingText).bytes<=262144,"bounded two-file cold metadata binding");
+   return {input_text:inputText,input_pin:inputPin,process_text:processText,
+-          process_pin:pinText(processText),scientific_dispatches:0,source_mutations:0};
++          process_pin:pinText(processText),binding_bundle_text:bindingText,
++          binding_bundle_pin:pinText(bindingText),scientific_dispatches:0,source_mutations:0};
+ }
+
+diff --git a/carrier/BIND_COLD_INPUT.py b/carrier/BIND_COLD_INPUT.py
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..7c5bc350199bdab8f997ff210983b11dbe8cfc8b 100644
+--- /dev/null
++++ b/carrier/BIND_COLD_INPUT.py
+@@ -0,0 +1,135 @@
++"""ROOT-only final cold metadata binding; no numerical source import or scientific job."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import stat
++import sys
++os.umask(0o077)
++ROOT = "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1"
++WARM = "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1"
++TEMPLATE = (20093,"ac36c997705b12c21a40653b0730175c937681811dc15164c1ab2ed886c567a3")
++WARM_INPUT = (19964,"31ab4cb2aff3930330a7e06c01a6463b7594d0d0560631782f1444e6ee1115e7")
++def need(ok,reason):
++    if not ok: raise ValueError(reason)
++def sha(raw): return hashlib.sha256(raw).hexdigest()
++def unique(pairs):
++    result={}
++    for key,value in pairs:
++        need(key not in result,"duplicate JSON key")
++        result[key]=value
++    return result
++def parse(raw):
++    return json.loads(raw,object_pairs_hook=unique,
++        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
++def read(path,size,digest):
++    path=Path(path)
++    need(path.is_absolute() and path.resolve()==path and 0<=size<=8<<20,"canonical bounded input")
++    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
++    with os.fdopen(fd,"rb") as stream:
++        before=os.fstat(stream.fileno())
++        need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==size,
++             "whole regular single-link input")
++        raw=stream.read(size+1)
++        after=os.fstat(stream.fileno())
++    stamp=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
++    need(stamp(before)==stamp(after) and len(raw)==size and sha(raw)==digest,"complete stable input")
++    return raw
++need(len(sys.argv)==3 and sys.argv[1].isdecimal() and len(sys.argv[2])==64,"bound bundle identity")
++raw=sys.stdin.buffer.read(262145)
++need(len(raw)==int(sys.argv[1])<=262144 and sha(raw)==sys.argv[2],"whole original two-file bundle")
++data=parse(raw)
++need(data["schema"]=="terminal-common-theta-cold-input-binding.v1" and data["root"]==ROOT
++     and data["scientific_dispatches"]==data["source_mutations"]==0,"metadata-only cold bind")
++root=Path(ROOT)
++need(root.is_dir() and root.resolve()==root and stat.S_IMODE(root.stat().st_mode)==0o700
++     and root.stat().st_uid==os.geteuid(),"existing private cold metadata root")
++need(all(not (root/n).exists() for n in ("actual_one","ROOT_BOOTSTRAP.json","tmp",
++     "INPUT.json","inputs/WARM_NATIVE_TERMINAL.json","COLD_BINDING_RECEIPT.json")),
++     "unstarted and never-bound cold task")
++template_raw=read(root/"INPUT.template.json",*TEMPLATE)
++template=parse(template_raw)
++need((data["template_pin"]["bytes"],data["template_pin"]["sha256"])==TEMPLATE
++     and data["warm_input_sha256"]==WARM_INPUT[1],"exact template and original warm input")
++need(type(data["files"]) is list and [r["name"] for r in data["files"]]==
++     ["INPUT.json","inputs/WARM_NATIVE_TERMINAL.json"],"closed two-file append-only set")
++bodies={}
++for row in data["files"]:
++    body=row["content"].encode("utf-8")
++    need(len(body)==row["bytes"] and sha(body)==row["sha256"] and len(body)<=131072,"whole bound payload")
++    need(hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()==row["git_blob"],
++         "normal Git payload identity")
++    bodies[row["name"]]=body
++cfg=parse(bodies["INPUT.json"])
++unbound=dict(cfg);unbound["warm_run"]=None
++need(unbound==template and cfg["warm_run"] is not None,"only warm_run may change from original template")
++run=cfg["warm_run"]
++need(set(run)=={"output_root","input","result","manifest","native_terminal","native_job_id","native_launch_nonce"}
++     and run["output_root"]==WARM+"/actual_one","closed original warm identity")
++terminal=parse(bodies["inputs/WARM_NATIVE_TERMINAL.json"])
++need(run["native_terminal"]["path"]==ROOT+"/inputs/WARM_NATIVE_TERMINAL.json"
++     and run["native_terminal"]["bytes"]==len(bodies["inputs/WARM_NATIVE_TERMINAL.json"])
++     and run["native_terminal"]["sha256"]==sha(bodies["inputs/WARM_NATIVE_TERMINAL.json"]),
++     "entire original native terminal payload")
++need(terminal["job_id"]==run["native_job_id"] and terminal["launch_nonce"]==run["native_launch_nonce"]
++     and terminal["exit_code"]==0 and terminal["timed_out"] is False and terminal["cancelled"] is False
++     and terminal["output_complete"] is True and terminal["output_durable"] is True
++     and terminal["terminal_publication_protocol"]==1,"original warm native completion")
++need(all(terminal["log_synced"][n] is True and terminal["log_truncated"][n] is False
++         and terminal["log_errors"][n] is None for n in ("stdout","stderr")),
++     "complete durable original raw logs")
++originals={}
++for role,expected_path in (("input",WARM+"/INPUT.json"),
++                          ("result",WARM+"/actual_one/RESULT.json"),
++                          ("manifest",WARM+"/actual_one/MANIFEST.json")):
++    pin=run[role];need(pin["path"]==expected_path,"exact original warm path")
++    body=read(pin["path"],pin["bytes"],pin["sha256"])
++    originals[role]=parse(body)
++    if role=="input":
++        need((len(body),sha(body))==WARM_INPUT,"fixed original warm INPUT")
++result,manifest=originals["result"],originals["manifest"]
++need(result["status"]=="complete" and result["exit_code"]==0 and result["input_sha256"]==WARM_INPUT[1]
++     and manifest["functional_complete"] is True and manifest["original_exit_code"]==0,
++     "whole completed warm family")
++family=result["result"]
++need(family["status"]=="complete" and family["seed_sha256"]==cfg["seed_checkpoint"]["sha256"]
++     and family["exact_work"]["LP_calls"]==2 and family["exact_work"]["native_VJP"]==0
++     and family["exact_work"]["forward_graphs"]==0
++     and family["exact_work"]["inherited_terminal_VJP"]==72
++     and family["exact_work"]["consumed_terminal_vectors"]==51
++     and family["exact_work"]["analytic_resource_zero_controls"]==1
++     and family["exact_work"]["warm_trees"]==72
++     and len(family["candidates"])==9 and family["selection"] is None,"complete2LP9role menu")
++need(result["schema"]==cfg["schema"]+".result" and manifest["schema"]==cfg["schema"]+".manifest"
++     and manifest["result"]["bytes"]==run["result"]["bytes"]
++     and manifest["result"]["sha256"]==run["result"]["sha256"]
++     and len({r["name"] for r in manifest["files"]})==len(manifest["files"]),
++     "closed current manifest and original complete result")
++for role,pin in cfg["terminal_evidence"]["files"].items():
++    original=originals["input"]["terminal_evidence"]["files"][role]
++    need((pin["bytes"],pin["sha256"])==(original["bytes"],original["sha256"]),
++         "unchanged original terminal evidence")
++need(len(cfg["sources"])==21 and set(cfg["sources"])==set(originals["input"]["sources"]),
++     "same complete source closure")
++for name,pin in cfg["sources"].items():
++    need(pin["path"]==ROOT+"/source/"+name
++         and (pin["bytes"],pin["sha256"])==
++         (originals["input"]["sources"][name]["bytes"],originals["input"]["sources"][name]["sha256"]),
++         "unchanged cold numerical source")
++    read(pin["path"],pin["bytes"],pin["sha256"])
++completed=[]
++for row in data["files"]:
++    path=root/row["name"];need(path.parent.resolve()==path.parent,"private existing parent")
++    with path.open("xb") as stream:
++        stream.write(bodies[row["name"]]);stream.flush();os.fsync(stream.fileno())
++    need(path.read_bytes()==bodies[row["name"]],"whole binding readback")
++    completed.append({k:row[k] for k in ("name","bytes","sha256","git_blob")})
++receipt=dict(schema="terminal-common-theta-cold-input-binding-receipt.v1",status="complete",
++             root=ROOT,files=completed,original_warm_job=run["native_job_id"],
++             original_warm_launch_nonce=run["native_launch_nonce"],source_mutations=0,
++             scientific_dispatches=0,model_calls=0,solver_calls=0,private_tmp_created=False)
++out=(json.dumps(receipt,sort_keys=True)+"\n").encode()
++with (root/"COLD_BINDING_RECEIPT.json").open("xb") as stream:
++    stream.write(out);stream.flush();os.fsync(stream.fileno())
++need((root/"COLD_BINDING_RECEIPT.json").read_bytes()==out,"complete binding receipt")
++print(out.decode(),end="",flush=True)

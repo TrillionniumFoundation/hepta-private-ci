@@ -1,0 +1,63 @@
+{
+  "schema": "terminal-common-theta-cold-metadata-bind-process-template.v1",
+  "prepared_only": true,
+  "dispatchable": false,
+  "ROOT_unique_launcher": true,
+  "author_H_calls": 0,
+  "author_native_calls": 0,
+  "source": {
+    "name": "BIND_COLD_INPUT.py",
+    "bytes": 8069,
+    "sha256": "529cc591667dca87988ca8e3ecb79d99ce88c25a96eba198824037e6f04fbf18",
+    "git_blob": "7c5bc350199bdab8f997ff210983b11dbe8cfc8b"
+  },
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1",
+  "requires": "Successful complete cold source stage and original warm native terminal plus complete original INPUT/RESULT/MANIFEST; run bind_cold_contract.js first.",
+  "accepts_only": "The exact bounded two-file bundle returned by bindColdContract; no additional members or edits.",
+  "creates": [
+    "INPUT.json",
+    "inputs/WARM_NATIVE_TERMINAL.json",
+    "COLD_BINDING_RECEIPT.json"
+  ],
+  "reads_only": [
+    "INPUT.template.json",
+    "source/<the frozen21 source names>",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/INPUT.json",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/actual_one/RESULT.json",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/actual_one/MANIFEST.json"
+  ],
+  "scientific_dispatches": 0,
+  "source_mutations": 0,
+  "old_output_mutations": 0,
+  "imports_numerical_sources": false,
+  "request_template": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"ROOT-only final cold metadata binding; no numerical source import or scientific job.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport stat\nimport sys\nos.umask(0o077)\nROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1\"\nWARM = \"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1\"\nTEMPLATE = (20093,\"ac36c997705b12c21a40653b0730175c937681811dc15164c1ab2ed886c567a3\")\nWARM_INPUT = (19964,\"31ab4cb2aff3930330a7e06c01a6463b7594d0d0560631782f1444e6ee1115e7\")\ndef need(ok,reason):\n    if not ok: raise ValueError(reason)\ndef sha(raw): return hashlib.sha256(raw).hexdigest()\ndef unique(pairs):\n    result={}\n    for key,value in pairs:\n        need(key not in result,\"duplicate JSON key\")\n        result[key]=value\n    return result\ndef parse(raw):\n    return json.loads(raw,object_pairs_hook=unique,\n        parse_constant=lambda _: (_ for _ in ()).throw(ValueError(\"nonfinite JSON\")))\ndef read(path,size,digest):\n    path=Path(path)\n    need(path.is_absolute() and path.resolve()==path and 0<=size<=8<<20,\"canonical bounded input\")\n    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n    with os.fdopen(fd,\"rb\") as stream:\n        before=os.fstat(stream.fileno())\n        need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==size,\n             \"whole regular single-link input\")\n        raw=stream.read(size+1)\n        after=os.fstat(stream.fileno())\n    stamp=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\n    need(stamp(before)==stamp(after) and len(raw)==size and sha(raw)==digest,\"complete stable input\")\n    return raw\nneed(len(sys.argv)==3 and sys.argv[1].isdecimal() and len(sys.argv[2])==64,\"bound bundle identity\")\nraw=sys.stdin.buffer.read(262145)\nneed(len(raw)==int(sys.argv[1])<=262144 and sha(raw)==sys.argv[2],\"whole original two-file bundle\")\ndata=parse(raw)\nneed(data[\"schema\"]==\"terminal-common-theta-cold-input-binding.v1\" and data[\"root\"]==ROOT\n     and data[\"scientific_dispatches\"]==data[\"source_mutations\"]==0,\"metadata-only cold bind\")\nroot=Path(ROOT)\nneed(root.is_dir() and root.resolve()==root and stat.S_IMODE(root.stat().st_mode)==0o700\n     and root.stat().st_uid==os.geteuid(),\"existing private cold metadata root\")\nneed(all(not (root/n).exists() for n in (\"actual_one\",\"ROOT_BOOTSTRAP.json\",\"tmp\",\n     \"INPUT.json\",\"inputs/WARM_NATIVE_TERMINAL.json\",\"COLD_BINDING_RECEIPT.json\")),\n     \"unstarted and never-bound cold task\")\ntemplate_raw=read(root/\"INPUT.template.json\",*TEMPLATE)\ntemplate=parse(template_raw)\nneed((data[\"template_pin\"][\"bytes\"],data[\"template_pin\"][\"sha256\"])==TEMPLATE\n     and data[\"warm_input_sha256\"]==WARM_INPUT[1],\"exact template and original warm input\")\nneed(type(data[\"files\"]) is list and [r[\"name\"] for r in data[\"files\"]]==\n     [\"INPUT.json\",\"inputs/WARM_NATIVE_TERMINAL.json\"],\"closed two-file append-only set\")\nbodies={}\nfor row in data[\"files\"]:\n    body=row[\"content\"].encode(\"utf-8\")\n    need(len(body)==row[\"bytes\"] and sha(body)==row[\"sha256\"] and len(body)<=131072,\"whole bound payload\")\n    need(hashlib.sha1(b\"blob \"+str(len(body)).encode()+b\"\\0\"+body).hexdigest()==row[\"git_blob\"],\n         \"normal Git payload identity\")\n    bodies[row[\"name\"]]=body\ncfg=parse(bodies[\"INPUT.json\"])\nunbound=dict(cfg);unbound[\"warm_run\"]=None\nneed(unbound==template and cfg[\"warm_run\"] is not None,\"only warm_run may change from original template\")\nrun=cfg[\"warm_run\"]\nneed(set(run)=={\"output_root\",\"input\",\"result\",\"manifest\",\"native_terminal\",\"native_job_id\",\"native_launch_nonce\"}\n     and run[\"output_root\"]==WARM+\"/actual_one\",\"closed original warm identity\")\nterminal=parse(bodies[\"inputs/WARM_NATIVE_TERMINAL.json\"])\nneed(run[\"native_terminal\"][\"path\"]==ROOT+\"/inputs/WARM_NATIVE_TERMINAL.json\"\n     and run[\"native_terminal\"][\"bytes\"]==len(bodies[\"inputs/WARM_NATIVE_TERMINAL.json\"])\n     and run[\"native_terminal\"][\"sha256\"]==sha(bodies[\"inputs/WARM_NATIVE_TERMINAL.json\"]),\n     \"entire original native terminal payload\")\nneed(terminal[\"job_id\"]==run[\"native_job_id\"] and terminal[\"launch_nonce\"]==run[\"native_launch_nonce\"]\n     and terminal[\"exit_code\"]==0 and terminal[\"timed_out\"] is False and terminal[\"cancelled\"] is False\n     and terminal[\"output_complete\"] is True and terminal[\"output_durable\"] is True\n     and terminal[\"terminal_publication_protocol\"]==1,\"original warm native completion\")\nneed(all(terminal[\"log_synced\"][n] is True and terminal[\"log_truncated\"][n] is False\n         and terminal[\"log_errors\"][n] is None for n in (\"stdout\",\"stderr\")),\n     \"complete durable original raw logs\")\noriginals={}\nfor role,expected_path in ((\"input\",WARM+\"/INPUT.json\"),\n                          (\"result\",WARM+\"/actual_one/RESULT.json\"),\n                          (\"manifest\",WARM+\"/actual_one/MANIFEST.json\")):\n    pin=run[role];need(pin[\"path\"]==expected_path,\"exact original warm path\")\n    body=read(pin[\"path\"],pin[\"bytes\"],pin[\"sha256\"])\n    originals[role]=parse(body)\n    if role==\"input\":\n        need((len(body),sha(body))==WARM_INPUT,\"fixed original warm INPUT\")\nresult,manifest=originals[\"result\"],originals[\"manifest\"]\nneed(result[\"status\"]==\"complete\" and result[\"exit_code\"]==0 and result[\"input_sha256\"]==WARM_INPUT[1]\n     and manifest[\"functional_complete\"] is True and manifest[\"original_exit_code\"]==0,\n     \"whole completed warm family\")\nfamily=result[\"result\"]\nneed(family[\"status\"]==\"complete\" and family[\"seed_sha256\"]==cfg[\"seed_checkpoint\"][\"sha256\"]\n     and family[\"exact_work\"][\"LP_calls\"]==2 and family[\"exact_work\"][\"native_VJP\"]==0\n     and family[\"exact_work\"][\"forward_graphs\"]==0\n     and family[\"exact_work\"][\"inherited_terminal_VJP\"]==72\n     and family[\"exact_work\"][\"consumed_terminal_vectors\"]==51\n     and family[\"exact_work\"][\"analytic_resource_zero_controls\"]==1\n     and family[\"exact_work\"][\"warm_trees\"]==72\n     and len(family[\"candidates\"])==9 and family[\"selection\"] is None,\"complete2LP9role menu\")\nneed(result[\"schema\"]==cfg[\"schema\"]+\".result\" and manifest[\"schema\"]==cfg[\"schema\"]+\".manifest\"\n     and manifest[\"result\"][\"bytes\"]==run[\"result\"][\"bytes\"]\n     and manifest[\"result\"][\"sha256\"]==run[\"result\"][\"sha256\"]\n     and len({r[\"name\"] for r in manifest[\"files\"]})==len(manifest[\"files\"]),\n     \"closed current manifest and original complete result\")\nfor role,pin in cfg[\"terminal_evidence\"][\"files\"].items():\n    original=originals[\"input\"][\"terminal_evidence\"][\"files\"][role]\n    need((pin[\"bytes\"],pin[\"sha256\"])==(original[\"bytes\"],original[\"sha256\"]),\n         \"unchanged original terminal evidence\")\nneed(len(cfg[\"sources\"])==21 and set(cfg[\"sources\"])==set(originals[\"input\"][\"sources\"]),\n     \"same complete source closure\")\nfor name,pin in cfg[\"sources\"].items():\n    need(pin[\"path\"]==ROOT+\"/source/\"+name\n         and (pin[\"bytes\"],pin[\"sha256\"])==\n         (originals[\"input\"][\"sources\"][name][\"bytes\"],originals[\"input\"][\"sources\"][name][\"sha256\"]),\n         \"unchanged cold numerical source\")\n    read(pin[\"path\"],pin[\"bytes\"],pin[\"sha256\"])\ncompleted=[]\nfor row in data[\"files\"]:\n    path=root/row[\"name\"];need(path.parent.resolve()==path.parent,\"private existing parent\")\n    with path.open(\"xb\") as stream:\n        stream.write(bodies[row[\"name\"]]);stream.flush();os.fsync(stream.fileno())\n    need(path.read_bytes()==bodies[row[\"name\"]],\"whole binding readback\")\n    completed.append({k:row[k] for k in (\"name\",\"bytes\",\"sha256\",\"git_blob\")})\nreceipt=dict(schema=\"terminal-common-theta-cold-input-binding-receipt.v1\",status=\"complete\",\n             root=ROOT,files=completed,original_warm_job=run[\"native_job_id\"],\n             original_warm_launch_nonce=run[\"native_launch_nonce\"],source_mutations=0,\n             scientific_dispatches=0,model_calls=0,solver_calls=0,private_tmp_created=False)\nout=(json.dumps(receipt,sort_keys=True)+\"\\n\").encode()\nwith (root/\"COLD_BINDING_RECEIPT.json\").open(\"xb\") as stream:\n    stream.write(out);stream.flush();os.fsync(stream.fileno())\nneed((root/\"COLD_BINDING_RECEIPT.json\").read_bytes()==out,\"complete binding receipt\")\nprint(out.decode(),end=\"\",flush=True)\n",
+      "__BIND_BUNDLE_BYTES__",
+      "__BIND_BUNDLE_SHA256__"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-cold-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 60,
+    "idempotency_key": "ndu-terminal-common-theta-cold-final-bind-v1",
+    "stdin": "__EXACT_COMPLETE_BIND_BUNDLE_UTF8__"
+  },
+  "ROOT_materialization_rules": [
+    "Only replace request.args[4], request.args[5], and request.stdin using the exact binding_bundle_pin and complete binding_bundle_text from bindColdContract.",
+    "Verify the bundle <=262144 bytes, total serialized request <1048576 bytes, and the embedded Python source matches the listed whole pin.",
+    "Dispatch only once after cold source-stage completion; require exit0, durable complete original native logs and a complete COLD_BINDING_RECEIPT with exact two payload pins.",
+    "Retain any partial binding prefix and actual original job identity; do not replay or delete it. A bound scientific cold request remains unapproved until ROOT receives this binding receipt.",
+    "This metadata step does not create TMPDIR or import Torch. The fixed science BOOTSTRAP must exclusively create and verify task_root/tmp before any subprocess and Torch import."
+  ]
+}

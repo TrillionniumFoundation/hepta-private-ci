@@ -1,0 +1,1381 @@
+{
+  "schema": "B64-independent-fixed-root-byte-range-tree-coverage-review.v1",
+  "status": "INTEGRITY_AND_COVERAGE_CHECKS_PASSED_ROOT_FORMAL_ADMISSION_PENDING",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "scope": {
+    "independent_full_normal_byte_fetch": true,
+    "all_original_ranges_reconstructed_and_hashed": true,
+    "all_necessary_git_tree_binary_encodings_reconstructed": true,
+    "all50_path_blob_size_bindings_verified": true,
+    "author_file_review_attestations_bound": true,
+    "independent_full_source_semantic_reread_by_this_peer": false,
+    "semantic_review_delegated_to_B64_author": true,
+    "independent_native_confirmations": 0,
+    "source_code_modules_imported_or_executed": 0,
+    "H_calls": 0,
+    "refs_modified": 0
+  },
+  "prior": {
+    "index": "b241e1460e604c268df221eb515426f6471d7564",
+    "admission": "edf91b4acbef9b7ad6511b92c64bef637d8a8672",
+    "formal_paths": 3143,
+    "total_fixed_paths": 12636,
+    "remaining": 9493,
+    "classification_pending": 217
+  },
+  "candidate": {
+    "delivery": "14619d3fdd4aba60f8ab2ac30b6ecd1540ac5bb0",
+    "readset": "4a60a38746c1dc72dee3b75787bf2d3256a4f109",
+    "distinct_paths": 50,
+    "unique_content_blobs": 48,
+    "path_bytes": 485878,
+    "unique_source_blob_bytes": 477966,
+    "lines": 12822,
+    "ranges": 57,
+    "ancestor_trees": 43,
+    "overlap_with_formal_prior": 0,
+    "proposed_formal_paths_after_ROOT_acceptance": 3193,
+    "proposed_remaining": 9443,
+    "classification_pending_unchanged": 217,
+    "formal_count_unchanged_by_this_peer": 3143,
+    "support_files_coverage": 0,
+    "duplicate_blob_pairs": [
+      {
+        "git_blob": "023ff6a956a31e62d612feea681a89edb602067e",
+        "paths": [
+          "tools/hcsn/native_financial_r20_20261101/development01/executed_financial.rs",
+          "tools/hcsn/native_financial_r20_20261101/development02/executed_financial.rs"
+        ],
+        "coverage_unit": "distinct fixed-tree path; identical bytes explicitly disclosed"
+      },
+      {
+        "git_blob": "7a01a2c26355e9959ae24c13d8fbab9494c04d2a",
+        "paths": [
+          "tools/hcsn/native_financial_r20_20261101/development01/executed_main.rs",
+          "tools/hcsn/native_financial_r20_20261101/development02/executed_main.rs"
+        ],
+        "coverage_unit": "distinct fixed-tree path; identical bytes explicitly disclosed"
+      }
+    ]
+  },
+  "checks_passed": 3300,
+  "normal_full_objects": 59,
+  "normal_full_bytes": 5792189,
+  "normal_readset": [
+    {
+      "name": "delivery",
+      "bytes": 26945,
+      "sha256": "2c2c08513424e3d47450f489811f06f8ababc728018ceac45aaa64d7c4245cf9",
+      "git_blob": "14619d3fdd4aba60f8ab2ac30b6ecd1540ac5bb0"
+    },
+    {
+      "name": "readset",
+      "bytes": 58886,
+      "sha256": "f82dd39e20acf2eb6fe050783b3543a1d125e756a0daaaa7e55b3e228cf671ae",
+      "git_blob": "4a60a38746c1dc72dee3b75787bf2d3256a4f109"
+    },
+    {
+      "name": "findings",
+      "bytes": 31815,
+      "sha256": "20cf1ce6871bc2ac4d4d869dc061b688fc1d9de39e3cedd86ff5a7a2058737a1",
+      "git_blob": "dbbac735b3491e2a13821940e691f9d6fa1f33e4"
+    },
+    {
+      "name": "treeproof",
+      "bytes": 168368,
+      "sha256": "3e91e89b006c608677cd341ade02da8fcfaf3ab3a4baaced4096e09c7b24f75f",
+      "git_blob": "27a0564cfd223eed2be29200701f3e2cea308cba"
+    },
+    {
+      "name": "readme",
+      "bytes": 6803,
+      "sha256": "091b5327854716e0c45f53ecf2d6822c4a786cb09a4c6f4d0122c9ccd6c11a78",
+      "git_blob": "af4980c6006f125af9a3cef60ea09bd19b6dc3bd"
+    },
+    {
+      "name": "admission",
+      "bytes": 743,
+      "sha256": "823ebc17565217778c53480a1b9811a8a17a4a45fc8fe68e834103ea9dbb7aa2",
+      "git_blob": "edf91b4acbef9b7ad6511b92c64bef637d8a8672"
+    },
+    {
+      "name": "index",
+      "bytes": 4932504,
+      "sha256": "18fa505b50642973885db8e03eb6f559b4e877c423c226c39c7dadb7ce25b669",
+      "git_blob": "b241e1460e604c268df221eb515426f6471d7564"
+    },
+    {
+      "name": "FILE_REVIEWS.json",
+      "bytes": 63767,
+      "sha256": "66e28f29e5b024aa53497a912f3c3b68d87211ba82e9939564cdc363035add31",
+      "git_blob": "24b481cf07ece7740186b5f686ffd4642717110e"
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 3771,
+      "sha256": "b40a79a84cca0c4db9f740968842707398fa54c1f9b237a9ed05e364bdb7dab7",
+      "git_blob": "4c5f19b55791d96de3c77fd375e4a32a132ffaf6"
+    },
+    {
+      "name": "CANDIDATE_COVERAGE_DELTA.json",
+      "bytes": 18263,
+      "sha256": "e1e0edb3d3d39c566195731dc611479a103af9a322965def14945ed420601c7d",
+      "git_blob": "376a6234de76acc17232cd4e1c4df30f4d08de2f"
+    },
+    {
+      "name": "INTEGRATION_NOTES.md",
+      "bytes": 2358,
+      "sha256": "7d8d267fcc95ac7f08f1b5a8ba5b9b9194f92c65f029793ec6e9d2343944e219",
+      "git_blob": "b7442c8ada59648ad0bfc569dcc29173ccfaa987"
+    },
+    {
+      "name": "source:tools/hcsn/continuous_task_r19_20261101/development_source/audit_v1.py",
+      "bytes": 6902,
+      "sha256": "4062bbe5f51e0cd3375d9a7e5f9c4bd3f254524cfd90a462f6b6e193f7073a9a",
+      "git_blob": "ae1cf5d235c2a6d575479be9d443ee03d0aa4fb0"
+    },
+    {
+      "name": "source:tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+      "bytes": 8798,
+      "sha256": "5c6bf0a836a1999a5eca1772cac8d367a23f08bd1bd8f38cc9e650066706f3d1",
+      "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/development02/executed_financial.rs",
+      "bytes": 6809,
+      "sha256": "4b3d60b3aa3a56387bb07efb9ff9024a1634493dbecbd8d7c682cdd1bf5f57b4",
+      "git_blob": "023ff6a956a31e62d612feea681a89edb602067e"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/development02/executed_main.rs",
+      "bytes": 1103,
+      "sha256": "014f85b401c17c01db234656da60406ce47f72f8f3b3f9982624702c0b1fa737",
+      "git_blob": "7a01a2c26355e9959ae24c13d8fbab9494c04d2a"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/development01/executed_verify.py",
+      "bytes": 7386,
+      "sha256": "ec4d3b56ab36a6dbb92dad9e808b9bf313871a5f207859978b4f9d1b6cf19ad8",
+      "git_blob": "5f37374884b3619c6b5864fed1cd29e7a6ccec14"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/development02/executed_verify.py",
+      "bytes": 7450,
+      "sha256": "b4556d97bf720063dc9e520b67e88c901d45885276149fe688bfb582d9a5836b",
+      "git_blob": "0ccae816b09057a1ce016c6343cc7b1189f8f0cb"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "bytes": 11927,
+      "sha256": "69f5b28c61301bcb89d1c860212e7532fa292538214967e6871ed355e5e367b0",
+      "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87"
+    },
+    {
+      "name": "source:tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+      "bytes": 19966,
+      "sha256": "c76e6d128ecefe871b14ee3855e44420cfdfd4553e4afb588142db9a60931345",
+      "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287"
+    },
+    {
+      "name": "source:tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs",
+      "bytes": 7323,
+      "sha256": "c2ffbc4c80065c73a936a80e2b237458f3727c5b442f4153bc01c63052b6ffa5",
+      "git_blob": "651d0c82827872eaae55ad9dc6b834f54b80d120"
+    },
+    {
+      "name": "source:tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+      "bytes": 9961,
+      "sha256": "9bd10b8f753fe50b80a61107b5e488439f1e222ffe43e2519373af14d6b744d2",
+      "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797"
+    },
+    {
+      "name": "source:tools/hcsn/native_owner_r18_20261101/source_v1/provider.rs",
+      "bytes": 10434,
+      "sha256": "899aedf08f53ab16dce0aeb8bf3d0093ca53c086ac246154bc5e93073b08dc38",
+      "git_blob": "609c31c9b4c337dad84666d819474cb78696ee10"
+    },
+    {
+      "name": "source:tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/cell.rs",
+      "bytes": 14987,
+      "sha256": "1ecfb4185d8374f061352432949f358ac07d1d83aa4841d24258bfde929ca929",
+      "git_blob": "44175bc2cecc80038c11dbada525650d89295d78"
+    },
+    {
+      "name": "source:tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/main.rs",
+      "bytes": 2800,
+      "sha256": "8103e857bf384a3e01bab406e831207b257d8e2d600d4eead619488008d79c94",
+      "git_blob": "68ea218c6f49aa2e7e106edd0b5c38888bf6b296"
+    },
+    {
+      "name": "source:tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/native.rs",
+      "bytes": 5537,
+      "sha256": "9ad1c26ea2ed7fb37631165f7c1217ec5f57c3f7be600f00ae2855ff8decb850",
+      "git_blob": "ca4d0b85b8e55c79575dd70baca47ae69ea767fb"
+    },
+    {
+      "name": "source:tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/owner.rs",
+      "bytes": 11735,
+      "sha256": "6bf58c9d7ff6cc4038071ef43870e6287d9219df883873bd09d973e9c6f50913",
+      "git_blob": "4d5e6b6ed68aa35023780a35b1731704451f9eb1"
+    },
+    {
+      "name": "source:tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/tests.rs",
+      "bytes": 6674,
+      "sha256": "e30c215b69354365d9289c0e844a27e3bb494db86ad97578bffacdef1fc2281c",
+      "git_blob": "2d0e67dc8ce86f9785494f7665d23be1e271368b"
+    },
+    {
+      "name": "source:qualification/cognitive-types-v1/verify_vectors.py",
+      "bytes": 11596,
+      "sha256": "ce1dd961383c8106bdb6177948585b113e473819142db12b22109a45fe3ea310",
+      "git_blob": "f2d0d44a660e58468e632c0be7391a7949e76e4e"
+    },
+    {
+      "name": "source:qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/aten.cpp",
+      "bytes": 3425,
+      "sha256": "f2c22befd99623c446bcd7c44bcaf62ff21f1c046fd2763b9a85e023bf7d20cd",
+      "git_blob": "18f21d425a4dd8812c2fdf784de18cd690c33dbf"
+    },
+    {
+      "name": "source:qualification/hnmf-adversarial-reference/src/learning.rs",
+      "bytes": 10086,
+      "sha256": "dbd80e6c87e11908e91fb2b2fc4e466cf30388476eeac06043ceaf2a86a7787a",
+      "git_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731"
+    },
+    {
+      "name": "source:qualification/hnmf-adversarial-reference/src/lib.rs",
+      "bytes": 10455,
+      "sha256": "6df118a64cfd06198b729a2a38264ba570090382e6c5a417518574fa6676a799",
+      "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0"
+    },
+    {
+      "name": "source:qualification/hnmf-adversarial-reference/src/recall.rs",
+      "bytes": 17961,
+      "sha256": "bff85ed2022d195f3b11e60c28296056028e6920eab7322154f9b3f9b492d433",
+      "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18"
+    },
+    {
+      "name": "source:qualification/hnmf-adversarial-reference/src/tests.rs",
+      "bytes": 10107,
+      "sha256": "8490f6620762d2909e727d13351ccfe619c6e82c1bfd340090830a806b401eab",
+      "git_blob": "7cfb55874a31411a93f4650a49425045e797836d"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/api_bridge_tests.rs",
+      "bytes": 13610,
+      "sha256": "495f922bb50eff4e3740d735f665c98ff0e930db496cf1c3b07abc14019f93ee",
+      "git_blob": "62e153be6c388f18b751a1204de0b37d9e75f384"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/endpoint/compact.rs",
+      "bytes": 10190,
+      "sha256": "eb6b1e4873079f8929a2196b51a0bd14eee229b900b3376a2fb7557916dcea6b",
+      "git_blob": "fa70939d09f4373204c51169465a4cc663b54c8e"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/endpoint/memories.rs",
+      "bytes": 7025,
+      "sha256": "45e9c9b3163f68aa4fe1fd7318afed95927c4c1b6ab73efabec31595504f89e7",
+      "git_blob": "122ca565f70ebcd8a9cb8e53dca00a4d86210609"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/endpoint/search.rs",
+      "bytes": 11388,
+      "sha256": "e1d5b6a9da9b6fa9dc263df10bf8e8047992ea88b3ca200fb93b7a597c6aa2ed",
+      "git_blob": "131a335e26921eddadc5b25d50edbecc6812db29"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/error.rs",
+      "bytes": 1217,
+      "sha256": "3fd2ea3cd5490b1f744e98d51a283fbe09aa940bfbd7eb9bacf2f3fe9c512dd0",
+      "git_blob": "7929326aad02d0a929b19bb80ce6242fdae26629"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/files.rs",
+      "bytes": 28256,
+      "sha256": "8d171270af2448ac27b1c3f5d23541e78b36cf25cf305546e6ee4f19e0df06e1",
+      "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/rate_limits.rs",
+      "bytes": 12511,
+      "sha256": "4b3d72fd41a9bfa84c00c564643f73fe4455e63b05f13f2657c8ccbf65621d6d",
+      "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/requests/headers.rs",
+      "bytes": 1444,
+      "sha256": "98c9579a8f17327fda1792ffbf22e8d09241fdc79620c37b699d94cd9637cd47",
+      "git_blob": "c5cede8ac63c8d7da8aafc6323795e24c98f8da2"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/safety_buffering.rs",
+      "bytes": 2107,
+      "sha256": "c30b4ea92060a3f6907528457cf8417dfa4f3811f6ae8efb6c89d84c8699bbf6",
+      "git_blob": "aaf09c8eb42d311b7f16236db579afa4a6fc636e"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/search.rs",
+      "bytes": 10244,
+      "sha256": "a83fd7ddd41c86985cce2aa899a2907ca820c226d5e7337949cc7e47a35c5f4f",
+      "git_blob": "237e7a7ebff4a0eeaa6dbb7b94c457d23dfc09de"
+    },
+    {
+      "name": "source:codex-rs/codex-api/src/telemetry.rs",
+      "bytes": 2712,
+      "sha256": "25524333a8131297e0fd04c5b869417b53e9f704377febb64be70d01df8ffdb9",
+      "git_blob": "91918a65b92d69ddb9198ced8101a24277394eeb"
+    },
+    {
+      "name": "source:codex-rs/codex-api/tests/sse_end_to_end.rs",
+      "bytes": 5279,
+      "sha256": "e1a116375cfb884586d81a69eb145fdfe9eebbc8df75d871d7dfc5aaefaa1004",
+      "git_blob": "23871fb98488c0af81a0fd6a17e62675ebac2a2f"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/admission_service.py",
+      "bytes": 22115,
+      "sha256": "ce65b0118e4261f2450617ab6810735023d3fe33e5b4cac07754cb969fd69334",
+      "git_blob": "c641c03c01097dcf7a3bb52a0eb4f77117b5a9db"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/run_native_tests.py",
+      "bytes": 1093,
+      "sha256": "7279cdc8b84d89328e479c440227c44e7a8cb6348e3f384830db9bf4d488e2eb",
+      "git_blob": "a63a2e6d69f4e24f943a86e792b1bd7cc0e75943"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/tests/test_admission_service.py",
+      "bytes": 17084,
+      "sha256": "57a4701f8c64af335278b0b32bbc57f450a4198863bc330cd2f7b4afbdc10fef",
+      "git_blob": "c1619e964ec68a431c045e6ed2a5c678c34564ab"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/tests/test_procfs_namespace.py",
+      "bytes": 4370,
+      "sha256": "5b1db2a885dbed36742dc0e8b57adfd9cd6049911b0ca9576d4190f6261c51e8",
+      "git_blob": "8f349ff6a860b0a73225fc14913ad8d93760fcf2"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/tests/test_trusted_executor.py",
+      "bytes": 29222,
+      "sha256": "aee95fa7f219441767e4a848d15c5dc7b4e08bb54dbbf8f3313cc224970e068b",
+      "git_blob": "3f854c13de36f4a4da4a158d9190485f203ad614"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/tests/test_trusted_executor_review_regressions.py",
+      "bytes": 8738,
+      "sha256": "7dac304af40b192306a5c57efc97b39b265a511e633c2806399a12d2b9bef436",
+      "git_blob": "82b721e4daf2f809e763298c057d0152c1f48b99"
+    },
+    {
+      "name": "source:tools/hepta-os-evidence/trusted_executor.py",
+      "bytes": 49528,
+      "sha256": "eeb4501a2d9623fa733c5e7a390986bdd6d9ad15f2e049e5984e4609b2aede39",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe"
+    },
+    {
+      "name": "source:scripts/hepta-paper-evidence.py",
+      "bytes": 10156,
+      "sha256": "c9e2d903df2587c387de7c2c2572a3844c89844687b3b5178af6c3f028bf8eb6",
+      "git_blob": "66e072c17693d7d72f142041cfa5a5aa3c627656"
+    },
+    {
+      "name": "source:scripts/test_hepta_paper_evidence.py",
+      "bytes": 5313,
+      "sha256": "b92c974ef29b4f100cf1e2b44f0bcb0607e4350f9cea53a6a69bb2da1ca359b1",
+      "git_blob": "879938feb9697d2b66ab7f7a96979d5efcb2bc38"
+    },
+    {
+      "name": "source:codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json",
+      "bytes": 2692,
+      "sha256": "977febce240fbf5e6bf7916551f2508b3c4e4eba1cdfd9a3ff262ffa4d137c0f",
+      "git_blob": "624eae57c00ee5cb4886ed2ae7cda7cf96806d14"
+    },
+    {
+      "name": "source:codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json",
+      "bytes": 2307,
+      "sha256": "f8369fed1093c149e395cb858389fba0f4016a9bd27b04dac9422e1f9e177a71",
+      "git_blob": "ea455f355276a78364d2f7a1a8724f801a0c7592"
+    },
+    {
+      "name": "source:codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4",
+      "git_blob": "e116a688cd51797797c929ac85ce7f50ea294036"
+    },
+    {
+      "name": "source:codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da",
+      "git_blob": "0a03afb1dd13a5cc3ae5d61929ef6b0b5d7125b9"
+    },
+    {
+      "name": "source:codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8",
+      "git_blob": "ab121cec2ae8acbe2aa88ead29bf5fd515ad0c53"
+    }
+  ],
+  "range_receipts": [
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v1.py",
+      "start_line": 1,
+      "end_line": 135,
+      "bytes": 6902,
+      "sha256": "4062bbe5f51e0cd3375d9a7e5f9c4bd3f254524cfd90a462f6b6e193f7073a9a"
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+      "start_line": 1,
+      "end_line": 161,
+      "bytes": 8798,
+      "sha256": "5c6bf0a836a1999a5eca1772cac8d367a23f08bd1bd8f38cc9e650066706f3d1"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development01/executed_financial.rs",
+      "start_line": 1,
+      "end_line": 213,
+      "bytes": 6809,
+      "sha256": "4b3d60b3aa3a56387bb07efb9ff9024a1634493dbecbd8d7c682cdd1bf5f57b4"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development01/executed_main.rs",
+      "start_line": 1,
+      "end_line": 36,
+      "bytes": 1103,
+      "sha256": "014f85b401c17c01db234656da60406ce47f72f8f3b3f9982624702c0b1fa737"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development01/executed_verify.py",
+      "start_line": 1,
+      "end_line": 140,
+      "bytes": 7386,
+      "sha256": "ec4d3b56ab36a6dbb92dad9e808b9bf313871a5f207859978b4f9d1b6cf19ad8"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development02/executed_financial.rs",
+      "start_line": 1,
+      "end_line": 213,
+      "bytes": 6809,
+      "sha256": "4b3d60b3aa3a56387bb07efb9ff9024a1634493dbecbd8d7c682cdd1bf5f57b4"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development02/executed_main.rs",
+      "start_line": 1,
+      "end_line": 36,
+      "bytes": 1103,
+      "sha256": "014f85b401c17c01db234656da60406ce47f72f8f3b3f9982624702c0b1fa737"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development02/executed_verify.py",
+      "start_line": 1,
+      "end_line": 141,
+      "bytes": 7450,
+      "sha256": "b4556d97bf720063dc9e520b67e88c901d45885276149fe688bfb582d9a5836b"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "start_line": 1,
+      "end_line": 267,
+      "bytes": 11927,
+      "sha256": "69f5b28c61301bcb89d1c860212e7532fa292538214967e6871ed355e5e367b0"
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+      "start_line": 1,
+      "end_line": 389,
+      "bytes": 19966,
+      "sha256": "c76e6d128ecefe871b14ee3855e44420cfdfd4553e4afb588142db9a60931345"
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs",
+      "start_line": 1,
+      "end_line": 228,
+      "bytes": 7323,
+      "sha256": "c2ffbc4c80065c73a936a80e2b237458f3727c5b442f4153bc01c63052b6ffa5"
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+      "start_line": 1,
+      "end_line": 179,
+      "bytes": 9961,
+      "sha256": "9bd10b8f753fe50b80a61107b5e488439f1e222ffe43e2519373af14d6b744d2"
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/source_v1/provider.rs",
+      "start_line": 1,
+      "end_line": 302,
+      "bytes": 10434,
+      "sha256": "899aedf08f53ab16dce0aeb8bf3d0093ca53c086ac246154bc5e93073b08dc38"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/cell.rs",
+      "start_line": 1,
+      "end_line": 429,
+      "bytes": 14987,
+      "sha256": "1ecfb4185d8374f061352432949f358ac07d1d83aa4841d24258bfde929ca929"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/main.rs",
+      "start_line": 1,
+      "end_line": 84,
+      "bytes": 2800,
+      "sha256": "8103e857bf384a3e01bab406e831207b257d8e2d600d4eead619488008d79c94"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/native.rs",
+      "start_line": 1,
+      "end_line": 140,
+      "bytes": 5537,
+      "sha256": "9ad1c26ea2ed7fb37631165f7c1217ec5f57c3f7be600f00ae2855ff8decb850"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/owner.rs",
+      "start_line": 1,
+      "end_line": 313,
+      "bytes": 11735,
+      "sha256": "6bf58c9d7ff6cc4038071ef43870e6287d9219df883873bd09d973e9c6f50913"
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/tests.rs",
+      "start_line": 1,
+      "end_line": 190,
+      "bytes": 6674,
+      "sha256": "e30c215b69354365d9289c0e844a27e3bb494db86ad97578bffacdef1fc2281c"
+    },
+    {
+      "path": "qualification/cognitive-types-v1/verify_vectors.py",
+      "start_line": 1,
+      "end_line": 352,
+      "bytes": 11596,
+      "sha256": "ce1dd961383c8106bdb6177948585b113e473819142db12b22109a45fe3ea310"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/aten.cpp",
+      "start_line": 1,
+      "end_line": 71,
+      "bytes": 3425,
+      "sha256": "f2c22befd99623c446bcd7c44bcaf62ff21f1c046fd2763b9a85e023bf7d20cd"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+      "start_line": 1,
+      "end_line": 251,
+      "bytes": 10086,
+      "sha256": "dbd80e6c87e11908e91fb2b2fc4e466cf30388476eeac06043ceaf2a86a7787a"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+      "start_line": 1,
+      "end_line": 314,
+      "bytes": 10455,
+      "sha256": "6df118a64cfd06198b729a2a38264ba570090382e6c5a417518574fa6676a799"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "start_line": 1,
+      "end_line": 430,
+      "bytes": 17961,
+      "sha256": "bff85ed2022d195f3b11e60c28296056028e6920eab7322154f9b3f9b492d433"
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+      "start_line": 1,
+      "end_line": 375,
+      "bytes": 10107,
+      "sha256": "8490f6620762d2909e727d13351ccfe619c6e82c1bfd340090830a806b401eab"
+    },
+    {
+      "path": "codex-rs/codex-api/src/api_bridge_tests.rs",
+      "start_line": 1,
+      "end_line": 402,
+      "bytes": 13610,
+      "sha256": "495f922bb50eff4e3740d735f665c98ff0e930db496cf1c3b07abc14019f93ee"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/compact.rs",
+      "start_line": 1,
+      "end_line": 300,
+      "bytes": 10190,
+      "sha256": "eb6b1e4873079f8929a2196b51a0bd14eee229b900b3376a2fb7557916dcea6b"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/memories.rs",
+      "start_line": 1,
+      "end_line": 225,
+      "bytes": 7025,
+      "sha256": "45e9c9b3163f68aa4fe1fd7318afed95927c4c1b6ab73efabec31595504f89e7"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/search.rs",
+      "start_line": 1,
+      "end_line": 318,
+      "bytes": 11388,
+      "sha256": "e1d5b6a9da9b6fa9dc263df10bf8e8047992ea88b3ca200fb93b7a597c6aa2ed"
+    },
+    {
+      "path": "codex-rs/codex-api/src/error.rs",
+      "start_line": 1,
+      "end_line": 42,
+      "bytes": 1217,
+      "sha256": "3fd2ea3cd5490b1f744e98d51a283fbe09aa940bfbd7eb9bacf2f3fe9c512dd0"
+    },
+    {
+      "path": "codex-rs/codex-api/src/files.rs",
+      "start_line": 1,
+      "end_line": 380,
+      "bytes": 13208,
+      "sha256": "890334b405beceae2bba00dde98da4c279ccd3bb4e96e336148ec676b46c2a75"
+    },
+    {
+      "path": "codex-rs/codex-api/src/files.rs",
+      "start_line": 381,
+      "end_line": 761,
+      "bytes": 15048,
+      "sha256": "b932bb114560e8e8f48b105a2f55da540bf163c79705f9d57336780084740e4d"
+    },
+    {
+      "path": "codex-rs/codex-api/src/rate_limits.rs",
+      "start_line": 1,
+      "end_line": 380,
+      "bytes": 12511,
+      "sha256": "4b3d72fd41a9bfa84c00c564643f73fe4455e63b05f13f2657c8ccbf65621d6d"
+    },
+    {
+      "path": "codex-rs/codex-api/src/requests/headers.rs",
+      "start_line": 1,
+      "end_line": 40,
+      "bytes": 1444,
+      "sha256": "98c9579a8f17327fda1792ffbf22e8d09241fdc79620c37b699d94cd9637cd47"
+    },
+    {
+      "path": "codex-rs/codex-api/src/safety_buffering.rs",
+      "start_line": 1,
+      "end_line": 67,
+      "bytes": 2107,
+      "sha256": "c30b4ea92060a3f6907528457cf8417dfa4f3811f6ae8efb6c89d84c8699bbf6"
+    },
+    {
+      "path": "codex-rs/codex-api/src/search.rs",
+      "start_line": 1,
+      "end_line": 305,
+      "bytes": 10244,
+      "sha256": "a83fd7ddd41c86985cce2aa899a2907ca820c226d5e7337949cc7e47a35c5f4f"
+    },
+    {
+      "path": "codex-rs/codex-api/src/telemetry.rs",
+      "start_line": 1,
+      "end_line": 98,
+      "bytes": 2712,
+      "sha256": "25524333a8131297e0fd04c5b869417b53e9f704377febb64be70d01df8ffdb9"
+    },
+    {
+      "path": "codex-rs/codex-api/tests/sse_end_to_end.rs",
+      "start_line": 1,
+      "end_line": 188,
+      "bytes": 5279,
+      "sha256": "e1a116375cfb884586d81a69eb145fdfe9eebbc8df75d871d7dfc5aaefaa1004"
+    },
+    {
+      "path": "tools/hepta-os-evidence/admission_service.py",
+      "start_line": 1,
+      "end_line": 340,
+      "bytes": 10358,
+      "sha256": "cfb6101835e12b14d2f0ee0a6e7b208927c9ef207c29ab7054d91c9037c46674"
+    },
+    {
+      "path": "tools/hepta-os-evidence/admission_service.py",
+      "start_line": 341,
+      "end_line": 662,
+      "bytes": 11757,
+      "sha256": "8e19e3276114a219cc4dbb4507fc1d189be3cfd611eecd47a9eae867ab750cd3"
+    },
+    {
+      "path": "tools/hepta-os-evidence/run_native_tests.py",
+      "start_line": 1,
+      "end_line": 29,
+      "bytes": 1093,
+      "sha256": "7279cdc8b84d89328e479c440227c44e7a8cb6348e3f384830db9bf4d488e2eb"
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests/test_admission_service.py",
+      "start_line": 1,
+      "end_line": 469,
+      "bytes": 17084,
+      "sha256": "57a4701f8c64af335278b0b32bbc57f450a4198863bc330cd2f7b4afbdc10fef"
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests/test_procfs_namespace.py",
+      "start_line": 1,
+      "end_line": 104,
+      "bytes": 4370,
+      "sha256": "5b1db2a885dbed36742dc0e8b57adfd9cd6049911b0ca9576d4190f6261c51e8"
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests/test_trusted_executor.py",
+      "start_line": 1,
+      "end_line": 360,
+      "bytes": 14583,
+      "sha256": "b6ef15e230a75ec047386eff2b074f32c687e287f5e894c952472eb2143699a5"
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests/test_trusted_executor.py",
+      "start_line": 361,
+      "end_line": 730,
+      "bytes": 14639,
+      "sha256": "01f929c30affe73bd93e59f39fcfb386dde22f72bec94f9adddcbab917f907b9"
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests/test_trusted_executor_review_regressions.py",
+      "start_line": 1,
+      "end_line": 218,
+      "bytes": 8738,
+      "sha256": "7dac304af40b192306a5c57efc97b39b265a511e633c2806399a12d2b9bef436"
+    },
+    {
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "start_line": 1,
+      "end_line": 300,
+      "bytes": 8903,
+      "sha256": "b7b91ad1e6712a33d17ac09365931e81ce44e04b3dbd7345aa8f976d751f4581"
+    },
+    {
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "start_line": 301,
+      "end_line": 600,
+      "bytes": 9797,
+      "sha256": "efa73c5e0fb24f7845348d22870fe126dd1bb8eea96c31ccbc58b617d7ccc1e7"
+    },
+    {
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "start_line": 601,
+      "end_line": 900,
+      "bytes": 9839,
+      "sha256": "23a635af6f5f8c08a1c1a2344d0d37e7d55e1c653fced5e9e5544a91d2ea7a84"
+    },
+    {
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "start_line": 901,
+      "end_line": 1180,
+      "bytes": 10455,
+      "sha256": "6ea9f1accb1a01540e0264e93c541bab6d13a9a0ccb607f84594e4020b1b09e1"
+    },
+    {
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "start_line": 1181,
+      "end_line": 1451,
+      "bytes": 10534,
+      "sha256": "ab9219a93029709d1a83b8de3fee3695d9775462febd2be931b5deabe37bf615"
+    },
+    {
+      "path": "scripts/hepta-paper-evidence.py",
+      "start_line": 1,
+      "end_line": 312,
+      "bytes": 10156,
+      "sha256": "c9e2d903df2587c387de7c2c2572a3844c89844687b3b5178af6c3f028bf8eb6"
+    },
+    {
+      "path": "scripts/test_hepta_paper_evidence.py",
+      "start_line": 1,
+      "end_line": 141,
+      "bytes": 5313,
+      "sha256": "b92c974ef29b4f100cf1e2b44f0bcb0607e4350f9cea53a6a69bb2da1ca359b1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json",
+      "start_line": 1,
+      "end_line": 85,
+      "bytes": 2692,
+      "sha256": "977febce240fbf5e6bf7916551f2508b3c4e4eba1cdfd9a3ff262ffa4d137c0f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json",
+      "start_line": 1,
+      "end_line": 54,
+      "bytes": 2307,
+      "sha256": "f8369fed1093c149e395cb858389fba0f4016a9bd27b04dac9422e1f9e177a71"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+      "start_line": 1,
+      "end_line": 1,
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+      "start_line": 1,
+      "end_line": 1,
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+      "start_line": 1,
+      "end_line": 50,
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    }
+  ],
+  "tree_receipts": [
+    {
+      "path": "",
+      "git_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "bytes": 2153,
+      "children": 56
+    },
+    {
+      "path": "codex-rs",
+      "git_tree": "529c2d428ea79d260604c558b471da15220b3355",
+      "bytes": 6739,
+      "children": 166
+    },
+    {
+      "path": "codex-rs/codex-api",
+      "git_tree": "5eab1321e68743bcaafb232dd8d07053676eeafb",
+      "bytes": 176,
+      "children": 5
+    },
+    {
+      "path": "codex-rs/codex-api/src",
+      "git_tree": "02bf916c27853091219a150b00ba015b73fec1ab",
+      "bytes": 708,
+      "children": 18
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint",
+      "git_tree": "b6331bc5a14a8dd9435d1ec7c425e12ccee2ecda",
+      "bytes": 439,
+      "children": 11
+    },
+    {
+      "path": "codex-rs/codex-api/src/requests",
+      "git_tree": "6559c0492d27d168ae3bb80375bca7eeb1e0f100",
+      "bytes": 112,
+      "children": 3
+    },
+    {
+      "path": "codex-rs/codex-api/tests",
+      "git_tree": "bf3b1881449d0a528380e3bf988f9fc7e7625dc9",
+      "bytes": 185,
+      "children": 4
+    },
+    {
+      "path": "codex-rs/hepta-neuron",
+      "git_tree": "14bf2d8cf0cecaf7ca438b974980abb5efcb3534",
+      "bytes": 333,
+      "children": 9
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures",
+      "git_tree": "c2914a3859910feb326e32cee476d83b993daab7",
+      "bytes": 186,
+      "children": 4
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi",
+      "git_tree": "f7f55b804edbfbde403b4b4e1617275aa636c0a9",
+      "bytes": 853,
+      "children": 18
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests",
+      "git_tree": "dd2bd56b70ce83fdfe2a9b52c65a2321d21b5139",
+      "bytes": 293,
+      "children": 6
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures",
+      "git_tree": "a3f16cd2b22a402f247eabd4c4a64600b7678136",
+      "bytes": 158,
+      "children": 3
+    },
+    {
+      "path": "qualification",
+      "git_tree": "204bfdf275d5f7bf417311d8727bd068e6547eb1",
+      "bytes": 3334,
+      "children": 62
+    },
+    {
+      "path": "qualification/cognitive-types-v1",
+      "git_tree": "28a3e6d647b4e7f65d3a7707e2409122ce61a11a",
+      "bytes": 45,
+      "children": 1
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201",
+      "git_tree": "3cf8fd1cda9e6e9b2cb73c364e2bd1e58025679a",
+      "bytes": 43,
+      "children": 1
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader",
+      "git_tree": "b5f43fe8592f7e11eacd0735ff385df81e318a77",
+      "bytes": 142,
+      "children": 4
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src",
+      "git_tree": "bbb4dfc7465c498d67566ab840b3073a4afc78c3",
+      "bytes": 140,
+      "children": 4
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference",
+      "git_tree": "1d8ad99eaff8dc069874f50043a80576bdee57a0",
+      "bytes": 181,
+      "children": 5
+    },
+    {
+      "path": "qualification/hnmf-adversarial-reference/src",
+      "git_tree": "ec2ad5f8397e3645c52029fdbdb55403abe45d49",
+      "bytes": 146,
+      "children": 4
+    },
+    {
+      "path": "qualification/hnmf-reference",
+      "git_tree": "9371b82a292185c0cf192b2281e1d715307ec8ef",
+      "bytes": 181,
+      "children": 5
+    },
+    {
+      "path": "qualification/hnmf-reference/src",
+      "git_tree": "190fa26d4930d216818b32bd1535f1c30780f058",
+      "bytes": 34,
+      "children": 1
+    },
+    {
+      "path": "scripts",
+      "git_tree": "2661df995939139e770bd27adac33042f36d7af5",
+      "bytes": 7989,
+      "children": 149
+    },
+    {
+      "path": "tools",
+      "git_tree": "925ba16b97a7e6456e87223d2f8360967d516a85",
+      "bytes": 260,
+      "children": 6
+    },
+    {
+      "path": "tools/hcsn",
+      "git_tree": "8956db8f69fab74ece38b3a7b4d5ab9cc10cb62c",
+      "bytes": 1268,
+      "children": 24
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101",
+      "git_tree": "ce1e6bdb5dc0d471d26898406b392a7c08074066",
+      "bytes": 1915,
+      "children": 39
+    },
+    {
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source",
+      "git_tree": "782e169f5e4fab302bfd3bc392a29136a38593ff",
+      "bytes": 78,
+      "children": 2
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101",
+      "git_tree": "5c655ac4e580f97b21976d07ee5f6f1c78ecf3c5",
+      "bytes": 1318,
+      "children": 29
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development01",
+      "git_tree": "0ecd50b09a6b2dde007d3c3308f08d8a2f5b2d44",
+      "bytes": 560,
+      "children": 12
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/development02",
+      "git_tree": "ca211312ed90fcb3b63349ac6affd028663ee028",
+      "bytes": 506,
+      "children": 11
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference",
+      "git_tree": "b857899694c72b45df488702aebff378b36248bf",
+      "bytes": 111,
+      "children": 2
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031",
+      "git_tree": "bad93fec554e91460cc40cf952e9920215143147",
+      "bytes": 35,
+      "children": 1
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics",
+      "git_tree": "b98ecb3be9a782a3df6c8a017b66c21bc87c6005",
+      "bytes": 37,
+      "children": 1
+    },
+    {
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031",
+      "git_tree": "70629e9a0360a42601dd0cee7a38234d66421066",
+      "bytes": 76,
+      "children": 2
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101",
+      "git_tree": "c2a8a29947fd0ba34e57f0384fd4c67f25219712",
+      "bytes": 852,
+      "children": 19
+    },
+    {
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01",
+      "git_tree": "395f76538c980d515ad79873b9564aeeefa9295a",
+      "bytes": 392,
+      "children": 9
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101",
+      "git_tree": "c15dd3e3bb63ee05e3bbb0b1391ec0ca44c89f57",
+      "bytes": 183,
+      "children": 5
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/source_v1",
+      "git_tree": "65e919bddac3bb5782da98b96bbd90e1c864f017",
+      "bytes": 39,
+      "children": 1
+    },
+    {
+      "path": "tools/hcsn/round8_20261031",
+      "git_tree": "6b7aeae1199efaca63d9d451cfd587ba915422f7",
+      "bytes": 39,
+      "children": 1
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner",
+      "git_tree": "2f7e58bcec5fb9ecb8ea256c926c61a090347d2b",
+      "bytes": 214,
+      "children": 6
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence",
+      "git_tree": "934bb928d1b63989157286c9a07af07ced16def8",
+      "bytes": 46,
+      "children": 1
+    },
+    {
+      "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a",
+      "git_tree": "435c5fe9f035546ec3683ad9465c91840d9917ae",
+      "bytes": 179,
+      "children": 5
+    },
+    {
+      "path": "tools/hepta-os-evidence",
+      "git_tree": "2d94c39b6e4306a3daae1408e6e56a1140e6fd13",
+      "bytes": 402,
+      "children": 9
+    },
+    {
+      "path": "tools/hepta-os-evidence/tests",
+      "git_tree": "0e70efcca110c18bb845662c822bf10bb6f6375e",
+      "bytes": 228,
+      "children": 4
+    }
+  ],
+  "support_bindings": [
+    {
+      "path": "qualification/hnmf-adversarial-reference/Cargo.toml",
+      "git_blob": "3c0ddaa8aca3ae679a7b0c4f46fe95d46addbb6b",
+      "bytes": 397,
+      "coverage": 0,
+      "full_content_fetch_by_this_peer": false
+    },
+    {
+      "path": "qualification/hnmf-reference/Cargo.toml",
+      "git_blob": "c7154a0846379d29c5ddcd4d2818bc51475e693f",
+      "bytes": 303,
+      "coverage": 0,
+      "full_content_fetch_by_this_peer": false
+    },
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "bytes": 73500,
+      "coverage": 0,
+      "full_content_fetch_by_this_peer": false
+    }
+  ],
+  "finding_bindings": [
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+      "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+      "start_line": 3,
+      "end_line": 10
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+      "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+      "start_line": 308,
+      "end_line": 314
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+      "git_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731",
+      "start_line": 4,
+      "end_line": 8
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+      "git_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731",
+      "start_line": 219,
+      "end_line": 250
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+      "start_line": 4,
+      "end_line": 6
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+      "git_blob": "7cfb55874a31411a93f4650a49425045e797836d",
+      "start_line": 12,
+      "end_line": 18
+    },
+    {
+      "id": "B64-01",
+      "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+      "git_blob": "7cfb55874a31411a93f4650a49425045e797836d",
+      "start_line": 79,
+      "end_line": 81
+    },
+    {
+      "id": "B64-02",
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+      "start_line": 149,
+      "end_line": 175
+    },
+    {
+      "id": "B64-02",
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+      "start_line": 235,
+      "end_line": 250
+    },
+    {
+      "id": "B64-02",
+      "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+      "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+      "start_line": 354,
+      "end_line": 361
+    },
+    {
+      "id": "B64-02",
+      "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+      "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+      "start_line": 275,
+      "end_line": 279
+    },
+    {
+      "id": "B64-03",
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+      "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287",
+      "start_line": 229,
+      "end_line": 230
+    },
+    {
+      "id": "B64-03",
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+      "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287",
+      "start_line": 255,
+      "end_line": 276
+    },
+    {
+      "id": "B64-04",
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+      "start_line": 73,
+      "end_line": 78
+    },
+    {
+      "id": "B64-04",
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+      "start_line": 175,
+      "end_line": 180
+    },
+    {
+      "id": "B64-04",
+      "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+      "start_line": 238,
+      "end_line": 266
+    },
+    {
+      "id": "B64-05",
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+      "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+      "start_line": 93,
+      "end_line": 99
+    },
+    {
+      "id": "B64-05",
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+      "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+      "start_line": 108,
+      "end_line": 121
+    },
+    {
+      "id": "B64-05",
+      "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+      "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+      "start_line": 156,
+      "end_line": 171
+    },
+    {
+      "id": "B64-06",
+      "path": "tools/hepta-os-evidence/admission_service.py",
+      "git_blob": "c641c03c01097dcf7a3bb52a0eb4f77117b5a9db",
+      "start_line": 515,
+      "end_line": 525
+    },
+    {
+      "id": "B64-06",
+      "path": "tools/hepta-os-evidence/admission_service.py",
+      "git_blob": "c641c03c01097dcf7a3bb52a0eb4f77117b5a9db",
+      "start_line": 529,
+      "end_line": 556
+    },
+    {
+      "id": "B64-06",
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+      "start_line": 508,
+      "end_line": 513
+    },
+    {
+      "id": "B64-06",
+      "path": "tools/hepta-os-evidence/tests/test_admission_service.py",
+      "git_blob": "c1619e964ec68a431c045e6ed2a5c678c34564ab",
+      "start_line": 437,
+      "end_line": 465
+    },
+    {
+      "id": "B64-07",
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+      "start_line": 881,
+      "end_line": 912
+    },
+    {
+      "id": "B64-07",
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+      "start_line": 1155,
+      "end_line": 1192
+    },
+    {
+      "id": "B64-07",
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+      "start_line": 1351,
+      "end_line": 1354
+    },
+    {
+      "id": "B64-07",
+      "path": "tools/hepta-os-evidence/trusted_executor.py",
+      "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+      "start_line": 1389,
+      "end_line": 1403
+    },
+    {
+      "id": "B64-07",
+      "path": "tools/hepta-os-evidence/tests/test_trusted_executor.py",
+      "git_blob": "3f854c13de36f4a4da4a158d9190485f203ad614",
+      "start_line": 587,
+      "end_line": 609
+    },
+    {
+      "id": "B64-08",
+      "path": "codex-rs/codex-api/src/files.rs",
+      "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+      "start_line": 156,
+      "end_line": 177
+    },
+    {
+      "id": "B64-08",
+      "path": "codex-rs/codex-api/src/files.rs",
+      "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+      "start_line": 267,
+      "end_line": 290
+    },
+    {
+      "id": "B64-09",
+      "path": "codex-rs/codex-api/src/rate_limits.rs",
+      "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+      "start_line": 27,
+      "end_line": 50
+    },
+    {
+      "id": "B64-09",
+      "path": "codex-rs/codex-api/src/rate_limits.rs",
+      "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+      "start_line": 68,
+      "end_line": 80
+    },
+    {
+      "id": "B64-09",
+      "path": "codex-rs/codex-api/src/rate_limits.rs",
+      "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+      "start_line": 261,
+      "end_line": 265
+    },
+    {
+      "id": "B64-10",
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v1.py",
+      "git_blob": "ae1cf5d235c2a6d575479be9d443ee03d0aa4fb0",
+      "start_line": 52,
+      "end_line": 66
+    },
+    {
+      "id": "B64-10",
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+      "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+      "start_line": 51,
+      "end_line": 71
+    },
+    {
+      "id": "B64-10",
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+      "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+      "start_line": 78,
+      "end_line": 85
+    },
+    {
+      "id": "B64-10",
+      "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+      "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+      "start_line": 136,
+      "end_line": 148
+    }
+  ],
+  "findings_scope": {
+    "sourceconfirmed_in_author_report": 10,
+    "nativeconfirmed": 0,
+    "all_evidence37_ranges_bound": true,
+    "independent_semantic_verdict_added": false,
+    "all_fixes_pending_ROOT_native_acceptance": true
+  },
+  "explicit_limits": [
+    "This reviewer did not reperform all 50 complete semantic reads; original complete semantic review remains delegated, with exact bytes/ranges and per-file attestations bound.",
+    "No formal coverage index or branch was modified. ROOT alone admits candidate 50 paths.",
+    "The two duplicate content pairs are distinct fixed-tree paths; do not count them as four different implementations.",
+    "Support manifests/declaration excerpts earn zero added coverage.",
+    "Historical fixtures and archive code are not new training, new encoder forwards or current production failures.",
+    "None of the ten findings is closed by this integrity review."
+  ]
+}

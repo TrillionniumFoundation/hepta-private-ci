@@ -1,0 +1,629 @@
+{
+  "schema": "hepta-b64-source-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "sourceconfirmed_issue_count": 10,
+  "nativeconfirmed_issue_count": 0,
+  "issues": [
+    {
+      "id": "B64-01",
+      "severity": "high",
+      "category": "qualification build",
+      "title": "HNMF reference-type migration is incomplete across child modules",
+      "evidence": [
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+          "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+          "start_line": 3,
+          "end_line": 10,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+          "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+          "start_line": 308,
+          "end_line": 314,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+          "git_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731",
+          "start_line": 4,
+          "end_line": 8,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/learning.rs",
+          "git_blob": "d360840b2f9ce04b5c4441f47c710b63697d2731",
+          "start_line": 219,
+          "end_line": 250,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+          "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+          "start_line": 4,
+          "end_line": 6,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+          "git_blob": "7cfb55874a31411a93f4650a49425045e797836d",
+          "start_line": 12,
+          "end_line": 18,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/tests.rs",
+          "git_blob": "7cfb55874a31411a93f4650a49425045e797836d",
+          "start_line": 79,
+          "end_line": 81,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "Build the standalone qualification/hnmf-adversarial-reference crate at the fixed source tree.",
+      "cause": "lib.rs imports Reference-prefixed feature/state/proposal types only. learning.rs, recall.rs and tests.rs still reference legacy bare names without definitions, aliases or imports in parent scope.",
+      "effect": "The selected crate contains unresolved type names in ordinary production module code and tests; source-level compile blocker. No compiler invocation was performed by this agent.",
+      "scope": "Standalone reference qualification crate, not proof that the main workspace or a later branch currently fails.",
+      "repair": "Complete the Reference* name migration in the three child modules, preserving the distinct reference-versus-wire type boundary; do not reintroduce ambiguous public aliases.",
+      "bounded_regression": "Compile/check the exact standalone crate and run its existing finite unit suite; review exact before/after blobs. Add temporal-support regressions as a separate semantic fix. Native checks must use the authorized ROOT runner.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-02",
+      "severity": "medium",
+      "category": "recall temporal correctness",
+      "title": "Expired synapse support is filtered during expansion but still affects settling and contradictions",
+      "evidence": [
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+          "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+          "start_line": 149,
+          "end_line": 175,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+          "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+          "start_line": 235,
+          "end_line": 250,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/recall.rs",
+          "git_blob": "9aca11cdffc8b07c8007fa583b1fa27957b53f18",
+          "start_line": 354,
+          "end_line": 361,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "qualification/hnmf-adversarial-reference/src/lib.rs",
+          "git_blob": "bac436058e0d8926370dfb35f8331a54bcca5dd0",
+          "start_line": 275,
+          "end_line": 279,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "Two eligible nodes enter the expanded set independently, while a non-retired edge between them is supported only by expired/tombstoned events.",
+      "cause": "expand_nodes checks eligible support, but recurrent edge contribution and contradiction extraction check only retirement and endpoint membership.",
+      "effect": "An unreadable edge can still change active-node scores/activation paths or force contradiction abstention. This is a source-confirmed filtering inconsistency; a native fixture has not yet run.",
+      "scope": "HNMF qualification reference; production integration is a separate adoption decision.",
+      "repair": "Use one shared edge-readability predicate in expansion, recurrent contributions and contradiction extraction; preserve any-eligible-support semantics for mixed support sets.",
+      "bounded_regression": "Finite two-node fixture with a separately stored expired support event and both endpoints directly selected. Require result equivalence to no edge and no stale contradiction; retain positive control with one live support event, plus expiry boundary now==valid_to. Run only the standalone unit suite.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-03",
+      "severity": "medium",
+      "category": "numerical state ownership",
+      "title": "Historical Cell.transition exposes mutable cached transition and derivative arrays",
+      "evidence": [
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+          "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287",
+          "start_line": 229,
+          "end_line": 230,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+          "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287",
+          "start_line": 255,
+          "end_line": 276,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "A caller mutates a NumPy matrix or derivative array returned by transition().",
+      "cause": "The method returns cached ndarray objects directly, including the gradient cache; later predict() reuses the same cached matrix.",
+      "effect": "Subsequent predictions can lose mass or become inconsistent without changing model parameters. For dt=0, modifying returned [0,0] changes the later prediction of the first basis belief.",
+      "scope": "Archived R12 reference copy used by historical financial development evidence; not an observed production corruption.",
+      "repair": "For a new maintained successor, return isolated copies or enforce genuinely immutable cache/storage ownership, and define mutation/rebuild policy for public model arrays. Preserve immutable historical evidence copies.",
+      "bounded_regression": "Small admitted model, dt=0, one basis belief. Mutate returned matrix and returned gradient in isolation and require future results to remain unchanged or mutation to be rejected. No training/large sweep needed.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-04",
+      "severity": "medium",
+      "category": "numerical domain",
+      "title": "Finite input validation does not ensure finite kernel values or Jacobians",
+      "evidence": [
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+          "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+          "start_line": 73,
+          "end_line": 78,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+          "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+          "start_line": 175,
+          "end_line": 180,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/calibrated_operator_r11_20261031/numerics/kernel.py",
+          "git_blob": "95cace749982a6b48b738dfa5d369b6491589a87",
+          "start_line": 238,
+          "end_line": 266,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "Admitted theta with a very large finite nonnegative log_distance, or a mixed-precision cast that overflows output range.",
+      "cause": "State validation requires only finiteness/sign; raw equity evaluates exp(x), and output/tangent arrays are returned without finite checks.",
+      "effect": "Finite accepted input can produce nonfinite output or derivatives. This is an explicit input/output-domain gap, not a new analytic claim about the financial model.",
+      "scope": "Archived calibrated numerical reference; controlled parameter box does not bound the state coordinate.",
+      "repair": "Define the representable state/output domain and reject out-of-domain values explicitly; apply finite checks after internal evaluation and final dtype cast in a maintained successor.",
+      "bounded_regression": "A few representative admitted theta values with log_distance=1000 and normal small positive states; require explicit failure for nonrepresentable outputs and unchanged finite behavior. Test mixed32 cast boundaries without a model-training run.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-05",
+      "severity": "medium",
+      "category": "numerical evidence validation",
+      "title": "Historical verifier can discard NaN errors in maximum aggregation",
+      "evidence": [
+        {
+          "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+          "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+          "start_line": 93,
+          "end_line": 99,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+          "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+          "start_line": 108,
+          "end_line": 121,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py",
+          "git_blob": "988d74efa464edebcdade4bc0bbba183c0d85797",
+          "start_line": 156,
+          "end_line": 171,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "A decoded native output contains a nonfinite numeric value.",
+      "cause": "json.loads accepts nonfinite constants by default; max(previous_finite, NaN) need not replace the finite maximum, and no explicit all-finite check precedes numerical/mass reductions. JSON output also uses the default allow_nan setting.",
+      "effect": "Some diagnostic error maxima can remain finite despite a nonfinite observation. Other gates can still fail, and the reviewed native executable itself checks finiteness; this does not assert that all gates pass or that an existing run was invalid.",
+      "scope": "Archived R19 independent verifier; verifier robustness is distinct from native algorithm accuracy.",
+      "repair": "Reject nonfinite JSON constants and all nonfinite arrays/scalars before reductions; write evidence with allow_nan=False. Also honor each negative case's supplied prior when constructing frames.",
+      "bounded_regression": "Unit-level parser/reduction fixtures with one NaN/Infinity in each numeric field must fail before summary acceptance; one valid finite result remains accepted. Check zero-likelihood frame prior directly; no full native sweep required to establish the guard.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-06",
+      "severity": "medium",
+      "category": "resource lifecycle",
+      "title": "Admission directory descriptors leak when fsync raises",
+      "evidence": [
+        {
+          "path": "tools/hepta-os-evidence/admission_service.py",
+          "git_blob": "c641c03c01097dcf7a3bb52a0eb4f77117b5a9db",
+          "start_line": 515,
+          "end_line": 525,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/admission_service.py",
+          "git_blob": "c641c03c01097dcf7a3bb52a0eb4f77117b5a9db",
+          "start_line": 529,
+          "end_line": 556,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 508,
+          "end_line": 513,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/tests/test_admission_service.py",
+          "git_blob": "c1619e964ec68a431c045e6ed2a5c678c34564ab",
+          "start_line": 437,
+          "end_line": 465,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "Directory os.fsync raises after os.open succeeds in admitted_dir or the directory-sync tail of write_once.",
+      "cause": "Directory descriptors are closed only after successful fsync, without finally. The equivalent helper in trusted_executor correctly closes in finally.",
+      "effect": "Repeated I/O errors can leak descriptors in a long-lived caller. The operation still fails closed; no successful admission is inferred.",
+      "scope": "Admission service functional resource management, not cryptographic implementation or weakness assessment.",
+      "repair": "Use a shared local fsync_dir helper with try/finally or wrap both directory descriptors explicitly. Preserve the nonce no-retry behavior and original exception.",
+      "bounded_regression": "Inject failure only for directory fsync while counting/observing owned descriptor closure. Exercise new admitted directory and write_once tail separately; assert failure propagation, no live FD leak, and no accidental retry/publication.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-07",
+      "severity": "medium",
+      "category": "evidence truthfulness",
+      "title": "Prelaunch uncertainty is serialized as completed target contact/capture",
+      "evidence": [
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 881,
+          "end_line": 912,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 1155,
+          "end_line": 1192,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 1351,
+          "end_line": 1354,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 1389,
+          "end_line": 1403,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hepta-os-evidence/tests/test_trusted_executor.py",
+          "git_blob": "3f854c13de36f4a4da4a158d9190485f203ad614",
+          "start_line": 587,
+          "end_line": 609,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "run_harness raises before launching the fixed harness, for example containment setup or injected Popen failure.",
+      "cause": "execute sets contact_may_have_occurred=true before entering run_harness; its exception fallback passes that value into fields named target_contact_performed and capture_performed.",
+      "effect": "A failed receipt can say contact/capture occurred without launch evidence. This is conservative uncertainty in the implementation but an occurrence claim in the serialized schema; it does not promote the failed capture to success.",
+      "scope": "Failure receipt semantics; not evidence of an unauthorized external action.",
+      "repair": "Track spawn/contact state explicitly across the boundary, or use a separate uncertainty field/status instead of converting possible contact to performed. Preserve original failure context and single-shot terminalization.",
+      "bounded_regression": "Inject _enter_descendant_containment and Popen failures with Popen call-count assertions. Require performed=false for proven prelaunch failures; retain conservative unknown status for truly indeterminate postspawn failures.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-08",
+      "severity": "medium",
+      "category": "error propagation",
+      "title": "File upload create/finalize body-read errors are swallowed",
+      "evidence": [
+        {
+          "path": "codex-rs/codex-api/src/files.rs",
+          "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+          "start_line": 156,
+          "end_line": 177,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/codex-api/src/files.rs",
+          "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+          "start_line": 267,
+          "end_line": 290,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "The create or finalize HTTP response headers arrive but reading the response body fails.",
+      "cause": "response.text().await.unwrap_or_default() converts the body error into an empty string.",
+      "effect": "A successful-status response becomes a misleading JSON decode error, or a failed-status response loses the transport/body failure cause. Original retry/diagnostic information is lost.",
+      "scope": "Product codex-api file upload; no remote failure reproduced in this audit.",
+      "repair": "Propagate a typed response-body error while preserving request context and existing signed-URL redaction. Do not expose upload signed URLs or full body content in diagnostics.",
+      "bounded_regression": "Owned loopback fixture returning headers then a truncated/disconnected body for create and finalize, with a small request deadline. Assert original error category and no finalize retry after body failure; keep successful upload tests.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-09",
+      "severity": "low",
+      "category": "metadata completeness",
+      "title": "Automatic rate-limit discovery omits a nondefault secondary-only family",
+      "evidence": [
+        {
+          "path": "codex-rs/codex-api/src/rate_limits.rs",
+          "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+          "start_line": 27,
+          "end_line": 50,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/codex-api/src/rate_limits.rs",
+          "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+          "start_line": 68,
+          "end_line": 80,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/codex-api/src/rate_limits.rs",
+          "git_blob": "d0f936a81fdeba3ca74bf36db342248af1cf444b",
+          "start_line": 261,
+          "end_line": 265,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "A nondefault limit family supplies valid secondary-used-percent/window/reset headers without primary-used-percent.",
+      "cause": "The direct per-family parser supports secondary windows, but header_name_to_limit_id discovers families only from the primary-used-percent suffix.",
+      "effect": "parse_all_rate_limits silently omits the secondary-only family even though parse_rate_limit_for_limit(name) can decode it.",
+      "scope": "Rate-limit snapshot parsing; no claim about server frequency or quota-enforcement bypass.",
+      "repair": "Discover families from supported primary and secondary used-percent suffixes, deduplicating normalized IDs and preserving default snapshot compatibility.",
+      "bounded_regression": "A HeaderMap-only unit fixture with one secondary-only nondefault family; assert direct/automatic parity, one normalized entry, unchanged default behavior and dedup when both windows exist.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_native_pending"
+    },
+    {
+      "id": "B64-10",
+      "severity": "low",
+      "category": "historical verifier configuration",
+      "title": "Python optimization removes audit identity and primal validity guards",
+      "evidence": [
+        {
+          "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v1.py",
+          "git_blob": "ae1cf5d235c2a6d575479be9d443ee03d0aa4fb0",
+          "start_line": 52,
+          "end_line": 66,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+          "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+          "start_line": 51,
+          "end_line": 71,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+          "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+          "start_line": 78,
+          "end_line": 85,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py",
+          "git_blob": "8db4b15679b9a46ea976dae513db389f9ca89d08",
+          "start_line": 136,
+          "end_line": 148,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "condition": "Historical audit script is invoked under python -O or PYTHONOPTIMIZE.",
+      "cause": "Required source/freeze/parameter/primal/finite checks use assert while later verified_inputs/freeze_verified lists and pass output are not gated by explicit checks for all those conditions.",
+      "effect": "Configured assertions disappear while evidence metadata may still describe inputs as verified. No optimized execution or invalid historic result was observed.",
+      "scope": "Archived development audits; standard unoptimized runs retain assertions. This is not a mathematical failure of the derivative method.",
+      "repair": "Use explicit validation exceptions for trust/evidence prerequisites in a maintained verifier; preserve historical artifacts rather than silently rewriting them.",
+      "bounded_regression": "Small stub candidate/identity inputs under ordinary and optimized Python must reject the same mismatches before expensive solve loops. Do not rerun large training or a proof sweep for this guard.",
+      "nativeconfirmed": false,
+      "status": "sourceconfirmed_conditional_native_pending"
+    }
+  ],
+  "observations": [
+    {
+      "id": "B64-C01",
+      "title": "Finalize 30-second limit is a retry checkpoint",
+      "source": [
+        {
+          "path": "codex-rs/codex-api/src/files.rs",
+          "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+          "start_line": 20,
+          "end_line": 22,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/codex-api/src/files.rs",
+          "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+          "start_line": 267,
+          "end_line": 315,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/codex-api/src/files.rs",
+          "git_blob": "ec3f933db1787207f8cf87cce6b4198caf12d3ee",
+          "start_line": 329,
+          "end_line": 341,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "The request timeout remains 60 seconds and elapsed 30 seconds is checked only on retry status. If the contract intends an absolute 30-second stage deadline, use a remaining deadline across request/body/sleep; otherwise name/document it as a retry window.",
+      "status": "contract clarification; no native timeout claim"
+    },
+    {
+      "id": "B64-C02",
+      "title": "Bundle worker receive is not an absolute bounded-read primitive",
+      "source": [
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 1087,
+          "end_line": 1140,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "receiver.poll waits for readable data, then recv_bytes can block while a worker is stalled midframe. The fixed trusted worker normally sends a bounded message, but the outer monotonic deadline is not rechecked during that blocking read.",
+      "status": "source observation; needs bounded stalled-worker regression before promoting to native bug"
+    },
+    {
+      "id": "B64-C03",
+      "title": "Count/size caps have specific scope",
+      "source": [
+        {
+          "path": "tools/hepta-os-evidence/trusted_executor.py",
+          "git_blob": "1547ad013cf173d7aa33cf55b50a46c4a9a057fe",
+          "start_line": 999,
+          "end_line": 1032,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/native_financial_r20_20261101/reference/unified_cell_r12_20261031/cell.py",
+          "git_blob": "e34f2062e3a35e9bfe3e2a0eff6fe60ed1cb8287",
+          "start_line": 229,
+          "end_line": 273,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "tools/hcsn/round8_20261031/native_owner/evidence/source-release-456a/main.rs",
+          "git_blob": "68ea218c6f49aa2e7e106edd0b5c38888bf6b296",
+          "start_line": 1,
+          "end_line": 84,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "Bundle file count/byte limits do not bound empty-directory enumeration; historical Cell caches one entry per distinct dt; archived stdin line size is checked after line allocation. These do not alone establish global memory ceilings.",
+      "status": "resource-contract limits, no measured OOM"
+    },
+    {
+      "id": "B64-C04",
+      "title": "Evidence linkage is not scientific entailment",
+      "source": [
+        {
+          "path": "scripts/hepta-paper-evidence.py",
+          "git_blob": "66e072c17693d7d72f142041cfa5a5aa3c627656",
+          "start_line": 113,
+          "end_line": 140,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "scripts/hepta-paper-evidence.py",
+          "git_blob": "66e072c17693d7d72f142041cfa5a5aa3c627656",
+          "start_line": 211,
+          "end_line": 240,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "Retained commit/tree/blob/claim sentence links are verified; semantic truth of claims and new global NDU optimality do not follow automatically from byte/sentence identity.",
+      "status": "claim boundary"
+    },
+    {
+      "id": "B64-C05",
+      "title": "Historical fixture progression remains distinct",
+      "source": [
+        {
+          "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json",
+          "git_blob": "624eae57c00ee5cb4886ed2ae7cda7cf96806d14",
+          "start_line": 1,
+          "end_line": 85,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json",
+          "git_blob": "ea455f355276a78364d2f7a1a8724f801a0c7592",
+          "start_line": 1,
+          "end_line": 54,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+          "git_blob": "0a03afb1dd13a5cc3ae5d61929ef6b0b5d7125b9",
+          "start_line": 1,
+          "end_line": 1,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "QVI parity, previously trained checkpoint export and readout-only regression fixtures are distinct evidence lines. The readout fixture changes eight readout parameters while nine flow parameters remain exact; none is a new encoder forward or full common-theta training run by this audit.",
+      "status": "static artifact structure and metadata only"
+    },
+    {
+      "id": "B64-C06",
+      "title": "Additional low-priority contract questions",
+      "source": [
+        {
+          "path": "tools/hcsn/native_owner_r18_20261101/source_v1/provider.rs",
+          "git_blob": "609c31c9b4c337dad84666d819474cb78696ee10",
+          "start_line": 1,
+          "end_line": 302,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        },
+        {
+          "path": "scripts/hepta-paper-evidence.py",
+          "git_blob": "66e072c17693d7d72f142041cfa5a5aa3c627656",
+          "start_line": 88,
+          "end_line": 94,
+          "sourceconfirmed": true,
+          "nativeconfirmed": false
+        }
+      ],
+      "fact": "Provider replay count allocation/counters require upstream job/durable-state validation to assess reachability; paper false_authority accepts falsey non-booleans. These are retained as follow-ups rather than asserted live production failures.",
+      "status": "conditional/not promoted"
+    }
+  ],
+  "scope": "Source-confirmed means control/data flow was read at pinned bytes. Native compilation/reproduction and product adoption remain separate. No cryptanalysis or cryptographic-strength work.",
+  "all_fixes_pending_ROOT_native_acceptance": true
+}

@@ -1,0 +1,74 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling typenum v1.20.0
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.22
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.45
+   Compiling generic-array v0.14.7
+   Compiling hybrid-array v0.4.15
+   Compiling zeroize v1.9.1
+   Compiling syn v2.0.117
+   Compiling cfg-if v1.0.4
+   Compiling const-oid v0.10.2
+   Compiling semver v1.0.27
+   Compiling rustc_version v0.4.1
+   Compiling der v0.8.2
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.2
+   Compiling serde_core v1.0.228
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling cpufeatures v0.3.0
+   Compiling digest v0.10.7
+   Compiling pkcs8 v0.11.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling serde_json v1.0.149
+   Compiling signature v3.0.0
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v3.0.0
+   Compiling sha2 v0.11.0
+   Compiling serde_derive v1.0.228
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.17
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-hnmf-support-native-v3/newrepo/control/codex-rs/hepta-types)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-hnmf-support-native-v3/newrepo/control/codex-rs/hepta-cognitive-types)
+   Compiling hepta-hnmf-reference v0.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-hnmf-support-native-v3/newrepo/control/qualification/hnmf-reference)
+   Compiling hepta-hnmf-adversarial-reference v0.2.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-hnmf-support-native-v3/newrepo/control/qualification/hnmf-adversarial-reference)
+    Finished `test` profile [unoptimized] target(s) in 11.57s
+────────────
+ Nextest run ID 761f91ae-b736-424a-9c72-b56838ffa17b with nextest profile: default
+    Starting 1 test across 1 binary (13 tests skipped)
+        FAIL [   0.003s] (1/1) hepta-hnmf-adversarial-reference recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes
+  stdout ───
+
+    running 1 test
+    test recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes ... FAILED
+
+    failures:
+
+    failures:
+        recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes' (3762886) panicked at src/recall_support_tests.rs:60:13:
+    assertion `left == right` failed: unreadable edge: Associative, from=1, to=Some(9), tombstoned=false
+      left: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {"alarm", "door"}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 529000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [ReferenceActivationPath { source: 1, target: 2, relation: Associative, contribution_ppm: 39000 }], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 459500, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+     right: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {"alarm", "door"}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 490000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 440000, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.003s] 1 test run: 0 passed, 1 failed, 13 skipped
+        FAIL [   0.003s] (1/1) hepta-hnmf-adversarial-reference recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

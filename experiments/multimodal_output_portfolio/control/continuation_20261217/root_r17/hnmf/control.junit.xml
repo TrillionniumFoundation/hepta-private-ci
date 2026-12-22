@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="hnmf-control" tests="1" failures="1" errors="0" uuid="761f91ae-b736-424a-9c72-b56838ffa17b" timestamp="2026-12-21T18:36:47.989-05:00" time="0.003">
+    <testsuite name="hepta-hnmf-adversarial-reference" tests="1" disabled="0" errors="0" failures="1">
+        <testcase name="recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes" classname="hepta-hnmf-adversarial-reference" timestamp="2026-12-21T18:36:47.989-05:00" time="0.003">
+            <failure message="thread &apos;recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes&apos; (3762886) panicked at src/recall_support_tests.rs:60:13" type="test failure with exit code 101">thread &apos;recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes&apos; (3762886) panicked at src/recall_support_tests.rs:60:13:
+assertion `left == right` failed: unreadable edge: Associative, from=1, to=Some(9), tombstoned=false
+  left: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {&quot;alarm&quot;, &quot;door&quot;}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 529000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [ReferenceActivationPath { source: 1, target: 2, relation: Associative, contribution_ppm: 39000 }], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 459500, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+ right: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {&quot;alarm&quot;, &quot;door&quot;}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 490000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 440000, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes ... FAILED
+
+failures:
+
+failures:
+    recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;recall_support_tests::unreadable_support_cannot_affect_independently_selected_nodes&apos; (3762886) panicked at src/recall_support_tests.rs:60:13:
+assertion `left == right` failed: unreadable edge: Associative, from=1, to=Some(9), tombstoned=false
+  left: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {&quot;alarm&quot;, &quot;door&quot;}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 529000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [ReferenceActivationPath { source: 1, target: 2, relation: Associative, contribution_ppm: 39000 }], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 459500, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+ right: BoundRecallPacket { source_cue: ReferenceCueFeatures { modalities: {Text}, semantic_keys: {&quot;alarm&quot;, &quot;door&quot;}, seed_nodes: {}, now_unix_ms: 10 }, candidate_event_ids: [1, 2], expanded_node_ids: [1, 2], packet: ReferenceRecallState { snapshot_generation: 7, candidate_event_count: 2, selected_events: [2, 1], active_nodes: [ReferenceActiveNode { node_id: 2, population: EpisodicBinding, activation_ppm: 490000 }, ReferenceActiveNode { node_id: 1, population: SensoryTrace, activation_ppm: 390000 }], activation_paths: [], contradictions: [], coverage_ppm: 1000000, confidence_ppm: 440000, ood_ppm: 0, settling_steps: 2, abstain: None, contains_raw_source_payload: false } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

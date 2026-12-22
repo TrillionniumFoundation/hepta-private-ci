@@ -1,15 +1,31 @@
 #![forbid(unsafe_code)]
 
-use hnmf_reference::{
-    EventId, NodeId, PPM, ReferenceActivationPath, ReferenceActiveNode, ReferenceContradiction,
-    ReferenceCueFeatures, ReferenceEngramPopulation, ReferenceEngramState, ReferenceEventFeatures,
-    ReferenceFabricConfig, ReferenceFabricError, ReferenceForgetPlan, ReferenceOutcomeFeatures,
-    ReferencePlasticityProposalSet, ReferenceRecallAbstainReason, ReferenceRecallState,
-    ReferenceReplayCandidate, ReferenceReplaySelection, ReferenceSynapseRelation,
-    ReferenceSynapseState, ReferenceThresholdProposal, ReferenceWeightProposal,
-};
 use codex_hepta_cognitive_types::hnmf_learning::MAX_CANDIDATE_EVENTS;
-use std::collections::{BTreeMap, BTreeSet};
+use hnmf_reference::EventId;
+use hnmf_reference::NodeId;
+use hnmf_reference::PPM;
+use hnmf_reference::ReferenceActivationPath;
+use hnmf_reference::ReferenceActiveNode;
+use hnmf_reference::ReferenceContradiction;
+use hnmf_reference::ReferenceCueFeatures;
+use hnmf_reference::ReferenceEngramPopulation;
+use hnmf_reference::ReferenceEngramState;
+use hnmf_reference::ReferenceEventFeatures;
+use hnmf_reference::ReferenceFabricConfig;
+use hnmf_reference::ReferenceFabricError;
+use hnmf_reference::ReferenceForgetPlan;
+use hnmf_reference::ReferenceOutcomeFeatures;
+use hnmf_reference::ReferencePlasticityProposalSet;
+use hnmf_reference::ReferenceRecallAbstainReason;
+use hnmf_reference::ReferenceRecallState;
+use hnmf_reference::ReferenceReplayCandidate;
+use hnmf_reference::ReferenceReplaySelection;
+use hnmf_reference::ReferenceSynapseRelation;
+use hnmf_reference::ReferenceSynapseState;
+use hnmf_reference::ReferenceThresholdProposal;
+use hnmf_reference::ReferenceWeightProposal;
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::fmt;
 
 pub const MAX_STORED_EVENTS: usize = 65_536;
@@ -312,3 +328,7 @@ pub use learning::select_replay_hardened;
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "recall_support_tests.rs"]
+mod recall_support_tests;

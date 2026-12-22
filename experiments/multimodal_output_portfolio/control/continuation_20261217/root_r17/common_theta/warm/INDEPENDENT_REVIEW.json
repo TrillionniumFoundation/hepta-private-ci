@@ -1,0 +1,1331 @@
+{
+  "schema": "terminal-common-theta-read-only-interpretation.v1",
+  "reader_is_scientific_execution": false,
+  "source_status": "complete",
+  "source_exit_code": 0,
+  "source_error": null,
+  "all_binaries_independently_received_by_this_reader": false,
+  "heldout_claimed": false,
+  "global_optimality_claimed": false,
+  "warm_selection_performed": false,
+  "cold_selection_confirmed_by_reader": false,
+  "current_zero_reference": {
+    "all_three_eligible": true,
+    "all_values_equal": true,
+    "valid_for_scientific_comparison": true,
+    "roles": [
+      "resource_lambda_1",
+      "resource_lambda_1_2",
+      "resource_lambda_1_4"
+    ],
+    "historical_seed_scores_used": false,
+    "comparison_reference": "resource_lambda_1"
+  },
+  "direction_status": [
+    {
+      "arm": "mean",
+      "zero_reference": false,
+      "analytic_zero_reference": false,
+      "numerical_candidate_unavailable_fallback": false,
+      "vector": {
+        "bytes": 6616984,
+        "name": "directions/mean.f64le",
+        "sha256": "36fbddaf910e9af758511d997b561245765b9e3cb3dbbbce4198e329f85023f0"
+      },
+      "composition": {
+        "bytes": 25872,
+        "name": "directions/mean.json",
+        "sha256": "96ff99fe99ccf09daf6e148161877589e1a43ff9127f684bc47dccd2acb4fe4c"
+      }
+    },
+    {
+      "arm": "ndu",
+      "zero_reference": false,
+      "analytic_zero_reference": false,
+      "numerical_candidate_unavailable_fallback": false,
+      "vector": {
+        "bytes": 6616984,
+        "name": "directions/ndu.f64le",
+        "sha256": "36fbddaf910e9af758511d997b561245765b9e3cb3dbbbce4198e329f85023f0"
+      },
+      "composition": {
+        "bytes": 25872,
+        "name": "directions/ndu.json",
+        "sha256": "96ff99fe99ccf09daf6e148161877589e1a43ff9127f684bc47dccd2acb4fe4c"
+      }
+    },
+    {
+      "arm": "resource",
+      "zero_reference": true,
+      "analytic_zero_reference": true,
+      "numerical_candidate_unavailable_fallback": false,
+      "vector": {
+        "bytes": 6616984,
+        "name": "directions/resource.f64le",
+        "sha256": "a849af41b5dcef776d5834c04e494aa228edc1e1cc05ade0139c2867e1603791"
+      },
+      "composition": {
+        "bytes": 240,
+        "name": "directions/resource.json",
+        "sha256": "092c4706afdc245486ba71c534eb526ac0db5c0727b4cd6fa778ca768caaf8d8"
+      }
+    }
+  ],
+  "strong_mean_numerical_candidate_available": true,
+  "roles": [
+    {
+      "label": "mean_lambda_1",
+      "arm": "mean",
+      "step": "lambda_1",
+      "checkpoint_sha256": "913068a44081cdd3cbf2823d8f99a71e05d3683ccec76f3bfa716e5e6a81562c",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 94,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 30
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 1,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "9556633337",
+            "10227548160"
+          ],
+          "kappa": [
+            "63710889173",
+            "68183654400"
+          ],
+          "deficit": [
+            "779",
+            "204550963200"
+          ],
+          "deficit_decimal20": "0.00000000380834188122"
+        },
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "36446005751",
+            "40910192640"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "141539",
+            "409101926400"
+          ],
+          "deficit_decimal20": "0.00000034597490470286"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "12708404273977",
+            "17592186044416"
+          ],
+          [
+            "12708404273977",
+            "17592186044416"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72238914719815738862",
+          "0.72238914719815738862"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "1435134289928682240694455",
+            "2417851639229258349412352"
+          ],
+          [
+            "717567144964341120347229",
+            "1208925819614629174706176"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59355763051953089584",
+          "0.59355763051953089584"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1188639,
+        "name": "assessments/mean_lambda_1-train.json",
+        "sha256": "6d933b5743dd3b9c36d115d7122ff6ce0a907ac117f270a7d15abf7c51b167db"
+      },
+      "structure": {
+        "bytes": 49185,
+        "name": "structure/mean_lambda_1.json",
+        "sha256": "1594ed8ab295d050dec3f77bcf1ff198c51cc016810c3636ab3d4b007403e538"
+      },
+      "endpoint": {
+        "bytes": 25663,
+        "name": "endpoints/mean_lambda_1.json",
+        "sha256": "f1cfba49ae46e7d626716cea11186546595c3d063ab4ad1646d106685b45d41d"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "535714291",
+            "8796093022208"
+          ],
+          [
+            "535714291",
+            "8796093022208"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00006090366366606758",
+          "0.00006090366366606758"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "475378819307808322669",
+            "9671406556917033397649408"
+          ],
+          [
+            "59422352413476040337",
+            "1208925819614629174706176"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00004915301786872099",
+          "0.00004915301786872099"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "mean_lambda_1_2",
+      "arm": "mean",
+      "step": "lambda_1_2",
+      "checkpoint_sha256": "c393d528fa09f4dfaa2a5bf6dda87d1b0e097fc21626539b075228fd2dd9f63e",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 95,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 31
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "121486730663",
+            "136367308800"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "353",
+            "20455096320"
+          ],
+          "deficit_decimal20": "0.00000001725731301762"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "25415894608673",
+            "35184372088832"
+          ],
+          [
+            "25415894608673",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72236317148147577427",
+          "0.72236317148147577427"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "5740334436421488391161625",
+            "9671406556917033397649408"
+          ],
+          [
+            "5740334436421488391161639",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59353666942229570796",
+          "0.59353666942229570796"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1215245,
+        "name": "assessments/mean_lambda_1_2-train.json",
+        "sha256": "3fc64157fc77b4eef5bbd8648d44a25a40c1b59e0cc0ff512e104014cd5f7a32"
+      },
+      "structure": {
+        "bytes": 49131,
+        "name": "structure/mean_lambda_1_2.json",
+        "sha256": "673be241fdc2d43e5f349e50a410a23fa0faa1944fe4314edc060de74da8b091"
+      },
+      "endpoint": {
+        "bytes": 26099,
+        "name": "endpoints/mean_lambda_1_2.json",
+        "sha256": "8cf4ec3a3990bc4e6284c40c380d20a821e10f490fd973748af9717244c8912a"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "1228917883",
+            "35184372088832"
+          ],
+          [
+            "1228917883",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00003492794698445322",
+          "0.00003492794698445322"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "136327763033618353237",
+            "4835703278458516698824704"
+          ],
+          [
+            "272655526067236706503",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00002819192063353310",
+          "0.00002819192063353310"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "mean_lambda_1_4",
+      "arm": "mean",
+      "step": "lambda_1_4",
+      "checkpoint_sha256": "ff80b3ae1fc9fe1f2aebea2afb0a6ddfc17e22a4feb8d80b922654b22bc92fb1",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 95,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 31
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "20247788659",
+            "22727884800"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "3187",
+            "409101926400"
+          ],
+          "deficit_decimal20": "0.00000000779023464407"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "25415322442381",
+            "35184372088832"
+          ],
+          [
+            "25415322442381",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72234690953737867857",
+          "0.72234690953737867857"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "2870103741467759084769513",
+            "4835703278458516698824704"
+          ],
+          [
+            "5740207482935518169539039",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59352354273950938419",
+          "0.59352354273950938419"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1229210,
+        "name": "assessments/mean_lambda_1_4-train.json",
+        "sha256": "75633942f6c25f2d3a7dd2aed3436b23f4d562800167da86fe3f317b6dabcb83"
+      },
+      "structure": {
+        "bytes": 49119,
+        "name": "structure/mean_lambda_1_4.json",
+        "sha256": "32b291df21e4e3feb4f42ea2c4a06faf15c9437ae794c0d21d5267f05d4add18"
+      },
+      "endpoint": {
+        "bytes": 26215,
+        "name": "endpoints/mean_lambda_1_4.json",
+        "sha256": "37cd142d0bedd70e54e755ca90c351efac4c9f0f936bc6700f821fd9c07ba5cb"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "656751591",
+            "35184372088832"
+          ],
+          [
+            "656751591",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00001866600288735753",
+          "0.00001866600288735753"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "145702040097015083875",
+            "9671406556917033397649408"
+          ],
+          [
+            "145702040097015083903",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00001506523784720934",
+          "0.00001506523784720934"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "ndu_lambda_1",
+      "arm": "ndu",
+      "step": "lambda_1",
+      "checkpoint_sha256": "913068a44081cdd3cbf2823d8f99a71e05d3683ccec76f3bfa716e5e6a81562c",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 94,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 30
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 1,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "9556633337",
+            "10227548160"
+          ],
+          "kappa": [
+            "63710889173",
+            "68183654400"
+          ],
+          "deficit": [
+            "779",
+            "204550963200"
+          ],
+          "deficit_decimal20": "0.00000000380834188122"
+        },
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "36446005751",
+            "40910192640"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "141539",
+            "409101926400"
+          ],
+          "deficit_decimal20": "0.00000034597490470286"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "12708404273977",
+            "17592186044416"
+          ],
+          [
+            "12708404273977",
+            "17592186044416"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72238914719815738862",
+          "0.72238914719815738862"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "1435134289928682240694455",
+            "2417851639229258349412352"
+          ],
+          [
+            "717567144964341120347229",
+            "1208925819614629174706176"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59355763051953089584",
+          "0.59355763051953089584"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1188639,
+        "name": "assessments/ndu_lambda_1-train.json",
+        "sha256": "6d933b5743dd3b9c36d115d7122ff6ce0a907ac117f270a7d15abf7c51b167db"
+      },
+      "structure": {
+        "bytes": 49185,
+        "name": "structure/ndu_lambda_1.json",
+        "sha256": "1594ed8ab295d050dec3f77bcf1ff198c51cc016810c3636ab3d4b007403e538"
+      },
+      "endpoint": {
+        "bytes": 25646,
+        "name": "endpoints/ndu_lambda_1.json",
+        "sha256": "8efdadc92ce58c73c985f90e13094a3663784b4a96606e55338738e11bd497b8"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "535714291",
+            "8796093022208"
+          ],
+          [
+            "535714291",
+            "8796093022208"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00006090366366606758",
+          "0.00006090366366606758"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "475378819307808322669",
+            "9671406556917033397649408"
+          ],
+          [
+            "59422352413476040337",
+            "1208925819614629174706176"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00004915301786872099",
+          "0.00004915301786872099"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "ndu_lambda_1_2",
+      "arm": "ndu",
+      "step": "lambda_1_2",
+      "checkpoint_sha256": "c393d528fa09f4dfaa2a5bf6dda87d1b0e097fc21626539b075228fd2dd9f63e",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 95,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 31
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "121486730663",
+            "136367308800"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "353",
+            "20455096320"
+          ],
+          "deficit_decimal20": "0.00000001725731301762"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "25415894608673",
+            "35184372088832"
+          ],
+          [
+            "25415894608673",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72236317148147577427",
+          "0.72236317148147577427"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "5740334436421488391161625",
+            "9671406556917033397649408"
+          ],
+          [
+            "5740334436421488391161639",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59353666942229570796",
+          "0.59353666942229570796"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1215245,
+        "name": "assessments/ndu_lambda_1_2-train.json",
+        "sha256": "3fc64157fc77b4eef5bbd8648d44a25a40c1b59e0cc0ff512e104014cd5f7a32"
+      },
+      "structure": {
+        "bytes": 49131,
+        "name": "structure/ndu_lambda_1_2.json",
+        "sha256": "673be241fdc2d43e5f349e50a410a23fa0faa1944fe4314edc060de74da8b091"
+      },
+      "endpoint": {
+        "bytes": 26082,
+        "name": "endpoints/ndu_lambda_1_2.json",
+        "sha256": "ba7fe0a749b7d2f643907ed4df823ec5adc9f08c1e98cdab388a0f1481c10bc4"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "1228917883",
+            "35184372088832"
+          ],
+          [
+            "1228917883",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00003492794698445322",
+          "0.00003492794698445322"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "136327763033618353237",
+            "4835703278458516698824704"
+          ],
+          [
+            "272655526067236706503",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00002819192063353310",
+          "0.00002819192063353310"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "ndu_lambda_1_4",
+      "arm": "ndu",
+      "step": "lambda_1_4",
+      "checkpoint_sha256": "ff80b3ae1fc9fe1f2aebea2afb0a6ddfc17e22a4feb8d80b922654b22bc92fb1",
+      "duplicates_seed_checkpoint": false,
+      "scientific_eligible": false,
+      "original_quality_passed": 95,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 31
+      },
+      "quality_failures": [
+        {
+          "law": "legacy_hamilton16",
+          "context": 2,
+          "mode": 3,
+          "available": true,
+          "quality": [
+            "20247788659",
+            "22727884800"
+          ],
+          "kappa": [
+            "364460199049",
+            "409101926400"
+          ],
+          "deficit": [
+            "3187",
+            "409101926400"
+          ],
+          "deficit_decimal20": "0.00000000779023464407"
+        }
+      ],
+      "counts_membership_eligible": false,
+      "cell_status": "CELL_EXIT",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "25415322442381",
+            "35184372088832"
+          ],
+          [
+            "25415322442381",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72234690953737867857",
+          "0.72234690953737867857"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "2870103741467759084769513",
+            "4835703278458516698824704"
+          ],
+          [
+            "5740207482935518169539039",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59352354273950938419",
+          "0.59352354273950938419"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1229210,
+        "name": "assessments/ndu_lambda_1_4-train.json",
+        "sha256": "75633942f6c25f2d3a7dd2aed3436b23f4d562800167da86fe3f317b6dabcb83"
+      },
+      "structure": {
+        "bytes": 49119,
+        "name": "structure/ndu_lambda_1_4.json",
+        "sha256": "32b291df21e4e3feb4f42ea2c4a06faf15c9437ae794c0d21d5267f05d4add18"
+      },
+      "endpoint": {
+        "bytes": 26198,
+        "name": "endpoints/ndu_lambda_1_4.json",
+        "sha256": "7076c36b942c2cef7fb173a4b3b45a54825bd25ba5bf2b243479f279aa58a3fe"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "656751591",
+            "35184372088832"
+          ],
+          [
+            "656751591",
+            "35184372088832"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00001866600288735753",
+          "0.00001866600288735753"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "145702040097015083875",
+            "9671406556917033397649408"
+          ],
+          [
+            "145702040097015083903",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00001506523784720934",
+          "0.00001506523784720934"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "resource_lambda_1",
+      "arm": "resource",
+      "step": "lambda_1",
+      "checkpoint_sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1",
+      "duplicates_seed_checkpoint": true,
+      "scientific_eligible": true,
+      "original_quality_passed": 96,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 32
+      },
+      "quality_failures": [],
+      "counts_membership_eligible": true,
+      "cell_status": "UNCHANGED",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "12707332845395",
+            "17592186044416"
+          ],
+          [
+            "12707332845395",
+            "17592186044416"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72232824353449132104",
+          "0.72232824353449132104"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "179376930652981911076723",
+            "302231454903657293676544"
+          ],
+          [
+            "5740061780895421154455151",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59350847750166217485",
+          "0.59350847750166217485"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1238869,
+        "name": "assessments/resource_lambda_1-train.json",
+        "sha256": "124f5417e5f99c58760de000b4be92260efca19b0cb2e68d62bbc6df87f7918e"
+      },
+      "structure": {
+        "bytes": 49113,
+        "name": "structure/resource_lambda_1.json",
+        "sha256": "494318f052ef2d127f3440bc3d326fff75a2e427f7157a604d97142a26ecbbd5"
+      },
+      "endpoint": {
+        "bytes": 26419,
+        "name": "endpoints/resource_lambda_1.json",
+        "sha256": "64e3910cedc98cf299cb61d11c8158409ed49588643995990785a52aaffb08e7"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "-15",
+            "9671406556917033397649408"
+          ],
+          [
+            "15",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "-0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "resource_lambda_1_2",
+      "arm": "resource",
+      "step": "lambda_1_2",
+      "checkpoint_sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1",
+      "duplicates_seed_checkpoint": true,
+      "scientific_eligible": true,
+      "original_quality_passed": 96,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 32
+      },
+      "quality_failures": [],
+      "counts_membership_eligible": true,
+      "cell_status": "UNCHANGED",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "12707332845395",
+            "17592186044416"
+          ],
+          [
+            "12707332845395",
+            "17592186044416"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72232824353449132104",
+          "0.72232824353449132104"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "179376930652981911076723",
+            "302231454903657293676544"
+          ],
+          [
+            "5740061780895421154455151",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59350847750166217485",
+          "0.59350847750166217485"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1238869,
+        "name": "assessments/resource_lambda_1_2-train.json",
+        "sha256": "124f5417e5f99c58760de000b4be92260efca19b0cb2e68d62bbc6df87f7918e"
+      },
+      "structure": {
+        "bytes": 49113,
+        "name": "structure/resource_lambda_1_2.json",
+        "sha256": "494318f052ef2d127f3440bc3d326fff75a2e427f7157a604d97142a26ecbbd5"
+      },
+      "endpoint": {
+        "bytes": 26453,
+        "name": "endpoints/resource_lambda_1_2.json",
+        "sha256": "3215b6163fc0a168718ad79dfaeca3bf71dac29469b0dd3f8ad2049984f28a99"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "-15",
+            "9671406556917033397649408"
+          ],
+          [
+            "15",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "-0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    },
+    {
+      "label": "resource_lambda_1_4",
+      "arm": "resource",
+      "step": "lambda_1_4",
+      "checkpoint_sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1",
+      "duplicates_seed_checkpoint": true,
+      "scientific_eligible": true,
+      "original_quality_passed": 96,
+      "passed_by_law": {
+        "continuous_q": 32,
+        "fine64_q": 32,
+        "legacy_hamilton16": 32
+      },
+      "quality_failures": [],
+      "counts_membership_eligible": true,
+      "cell_status": "UNCHANGED",
+      "partition_status": "UNCHANGED",
+      "domain_and_complete": true,
+      "all_profiles": true,
+      "text_actions": true,
+      "original_radius_pass": true,
+      "policy_frozen": true,
+      "mean": {
+        "exact": [
+          [
+            "12707332845395",
+            "17592186044416"
+          ],
+          [
+            "12707332845395",
+            "17592186044416"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.72232824353449132104",
+          "0.72232824353449132104"
+        ]
+      },
+      "ndu": {
+        "exact": [
+          [
+            "179376930652981911076723",
+            "302231454903657293676544"
+          ],
+          [
+            "5740061780895421154455151",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.59350847750166217485",
+          "0.59350847750166217485"
+        ]
+      },
+      "expected_fee": [
+        "235",
+        "1024"
+      ],
+      "assessment": {
+        "bytes": 1238869,
+        "name": "assessments/resource_lambda_1_4-train.json",
+        "sha256": "124f5417e5f99c58760de000b4be92260efca19b0cb2e68d62bbc6df87f7918e"
+      },
+      "structure": {
+        "bytes": 49113,
+        "name": "structure/resource_lambda_1_4.json",
+        "sha256": "494318f052ef2d127f3440bc3d326fff75a2e427f7157a604d97142a26ecbbd5"
+      },
+      "endpoint": {
+        "bytes": 26453,
+        "name": "endpoints/resource_lambda_1_4.json",
+        "sha256": "b36eaa8353f978c66845e2f43c2a8762b3f2108290d0e5a61dcc5e2194f8b40b"
+      },
+      "delta_interpretation": "ACTUAL_CURRENT_ZERO_REFERENCE",
+      "mean_delta": {
+        "exact": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "ndu_delta": {
+        "exact": [
+          [
+            "-15",
+            "9671406556917033397649408"
+          ],
+          [
+            "15",
+            "9671406556917033397649408"
+          ]
+        ],
+        "decimal20_truncated_display_only": [
+          "-0.00000000000000000000",
+          "0.00000000000000000000"
+        ]
+      },
+      "expected_fee_delta": [
+        "0",
+        "1"
+      ],
+      "strict_mean_improvement_over_valid_zero": false,
+      "strict_ndu_improvement_over_valid_zero": false,
+      "ndu_margin_vs_entire_eligible_mean_family": null
+    }
+  ],
+  "duplicate_checkpoint_groups": [
+    {
+      "sha256": "913068a44081cdd3cbf2823d8f99a71e05d3683ccec76f3bfa716e5e6a81562c",
+      "labels": [
+        "mean_lambda_1",
+        "ndu_lambda_1"
+      ]
+    },
+    {
+      "sha256": "c393d528fa09f4dfaa2a5bf6dda87d1b0e097fc21626539b075228fd2dd9f63e",
+      "labels": [
+        "mean_lambda_1_2",
+        "ndu_lambda_1_2"
+      ]
+    },
+    {
+      "sha256": "ff80b3ae1fc9fe1f2aebea2afb0a6ddfc17e22a4feb8d80b922654b22bc92fb1",
+      "labels": [
+        "mean_lambda_1_4",
+        "ndu_lambda_1_4"
+      ]
+    },
+    {
+      "sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1",
+      "labels": [
+        "resource_lambda_1",
+        "resource_lambda_1_2",
+        "resource_lambda_1_4"
+      ]
+    }
+  ],
+  "exact_work": {
+    "LP_calls": 2,
+    "analytic_resource_zero_controls": 1,
+    "bank_admission_decode_calls": 64,
+    "checkpoints": 9,
+    "consumed_terminal_vectors": 51,
+    "forward_graphs": 0,
+    "generated_codec_decode_calls": 5472,
+    "inherited_terminal_VJP": 72,
+    "native_F64_bytes": 0,
+    "native_VJP": 0,
+    "objective_contractions": 144,
+    "quality_contractions": 2304,
+    "total_codec_decode_calls": 5536,
+    "total_codec_routine_calls": 21952,
+    "warm_trees": 72
+  },
+  "interpretation": "WARM_COMPLETE_COMPARE_FIXED_ROLES_COLD_REQUIRED",
+  "warm_improving_eligible_labels": {
+    "mean": [],
+    "ndu": []
+  },
+  "original_result_pin": {
+    "bytes": 242053,
+    "sha256": "4206c52436d082f217b4ee8687bc2f359a8be2e9df924ce1edac1894d0021bd5",
+    "git_blob": "cd4e5cc5dc6c13a3a9c5363e32b32c76122dc5c8"
+  },
+  "reader_pin": {
+    "bytes": 12423,
+    "sha256": "d42d65626f710a8f9236fdff7e8deb439234c5d56cc37ca81290104de12aa168",
+    "git_blob": "4c37b4d9f4345aa10c86e2dcdc2c46f2bde9bfd8"
+  },
+  "actual_original_job_as_reported_by_ROOT": "1a29b0cfd50-d253-69a7",
+  "total_quality_positions": 864,
+  "total_passed_quality_positions": 856,
+  "nonzero_candidate_eligible_count": 0,
+  "cold_observed": false,
+  "actual_result_checks_ran": true,
+  "model_or_solver_calls_by_reader": 0
+}

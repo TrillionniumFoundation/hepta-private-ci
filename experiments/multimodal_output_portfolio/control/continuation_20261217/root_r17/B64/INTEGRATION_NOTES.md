@@ -1,0 +1,11 @@
+# ROOT integration notes
+
+1. Base is 9b849ab60cb26677831b3fcac409317093e9585e / tree 87bc796d1993c52fb13ebd1a45edd7b0cc446af2. Fetch every payload with normal Git blob reads and verify bytes/SHA256/Git blob identity from DEL.
+2. SOURCE_READSET.json contains 50 complete source identities and 57 exact original-LF range hashes. Independently reconstruct every full source, verify contiguous 1..line_count coverage, then compare against TREE_PROOF.json. Any aborted-before-dispatch calls were never credited; the ledger contains only successful fully visible ranges. Do not infer extra coverage from supporting manifests/declaration excerpts.
+3. B63 predecessor index b241e1460e604c268df221eb515426f6471d7564 was normally full-fetched and verified in this agent (4,932,504 B, SHA256 18fa505b50642973885db8e03eb6f559b4e877c423c226c39c7dadb7ce25b669). It has 3143 formal paths. B64 adds 50 disjoint fixed paths, candidate 3193/12636, remaining 9443, pending-classification 217 unchanged. ROOT acceptance is the only admission event.
+4. All ten issue classifications are static/sourceconfirmed. Native compiler/test results are zero. Do not present suggested counterexamples as executed reproductions or mark any finding closed until product fix plus independent bounded regression is accepted.
+5. B64-01/02 are ROOT-authorized next patch priorities. Preserve Reference-prefixed reference/wire distinctions; apply a shared edge eligibility predicate consistently. Add finite expired-only/mixed-live support controls and temporal boundary tests. No broad expensive run is necessary for those guards.
+6. Archive paths retain immutable historical evidence meaning. Avoid silently editing old executed-source copies and keeping old receipts. A maintained successor needs new source identity plus regression evidence.
+7. B64-06 is a benign descriptor cleanup fix; B64-08 preserves body-error provenance and existing URL redaction. B64-07 must distinguish actual contact from uncertainty. Secondary observations remain contract questions until controlled reproduction.
+8. Payload publication via create_blob is not a commit/push; this agent did not change refs or run H. ROOT owns branch updates, native gates, final delivery and Library/user-facing artifacts.
+9. No cryptanalysis. Standard object identity computation and existing-library functional integration only.

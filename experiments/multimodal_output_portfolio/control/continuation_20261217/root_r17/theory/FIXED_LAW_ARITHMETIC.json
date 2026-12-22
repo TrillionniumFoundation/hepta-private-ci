@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.ndu.fixed-law-peer-rational-checks.v1",
+  "checks": [
+    {
+      "name": "inverse_slope_upper",
+      "exact": [
+        "8",
+        "9"
+      ],
+      "pass": true
+    },
+    {
+      "name": "twice_alpha",
+      "exact": [
+        "1",
+        "2"
+      ],
+      "pass": true
+    },
+    {
+      "name": "cubic_second_derivative_upper",
+      "exact": [
+        "1",
+        "12"
+      ],
+      "pass": true
+    },
+    {
+      "name": "local_curvature_upper",
+      "exact": [
+        "1100",
+        "2187"
+      ],
+      "pass": true
+    },
+    {
+      "name": "two_level_curvature_upper",
+      "exact": [
+        "18700",
+        "19683"
+      ],
+      "pass": true
+    },
+    {
+      "name": "Taylor_half_curvature",
+      "exact": [
+        "9350",
+        "19683"
+      ],
+      "pass": true
+    },
+    {
+      "name": "local_law_TV_conservative_coefficient",
+      "exact": [
+        "14",
+        "9"
+      ],
+      "pass": true
+    },
+    {
+      "name": "two_nearest_Q32_rounding_budgets",
+      "exact": [
+        "1",
+        "4294967296"
+      ],
+      "pass": true
+    }
+  ],
+  "count": 8,
+  "meaning": "Exact rational constants only; inequalities and applicability are proved in the accompanying analysis.",
+  "model_runs": 0,
+  "Python_Rust_H_calls": 0,
+  "formal_proof_assistant_used": false
+}

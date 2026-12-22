@@ -1,0 +1,481 @@
+{
+  "schema": "hepta-b63-candidate-coverage-delta-v1",
+  "status": "candidate; requires independent ROOT admission",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "predecessor": {
+    "coverage_index": {
+      "bytes": 4919242,
+      "sha256": "b89e35dc4024f077cfbb0e8dc0e0221dd75d53f8d2734c18d636444b8e96c0a7",
+      "git_blob": "0d2d5e6a7cb07a2cb95661dd33a2f6d4b373e450"
+    },
+    "formal_reviewed_paths": 3093,
+    "remaining_fixed_paths": 9543,
+    "batch62_acceptance_blob": "b7e8410ff5e3e3ce3f915311a7779c2b92dcbcd9"
+  },
+  "total_fixed_paths": 12636,
+  "added_paths": [
+    {
+      "path": "codex-rs/utils/pty/src/lib.rs",
+      "git_blob": "1200c1143803145682180c4b351d9e8f96b74c3e",
+      "bytes": 1882,
+      "sha256": "92475acd26e972bad0f9e0010fe970f19529ed968e12f305393d39082cfe8310",
+      "lines": 49,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/pipe.rs",
+      "git_blob": "3715ba72a404c94f8d20a0ae34978baa5694c6b4",
+      "bytes": 10629,
+      "sha256": "ce78d972bb162d5a54c47214aa4c83777f895dd316f6b32b75493c608e0654ab",
+      "lines": 373,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/pipe_tests.rs",
+      "git_blob": "afed3e933c4a65d222e138335ba58d5527858366",
+      "bytes": 526,
+      "sha256": "f9a8fc8902a869b49687d3b295abf956d7f326569b1058e3fca4d6d125cc47d4",
+      "lines": 19,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/process.rs",
+      "git_blob": "5593450b89d0578d59f3ab74cb5cfcf625c908f6",
+      "bytes": 15105,
+      "sha256": "f6dca08eec90266e43c7bebe9d1e651611d8d074614bae9df707c11c1c64d71c",
+      "lines": 481,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/process_group.rs",
+      "git_blob": "3d2e3ca4524cb094e926a90abed16d939e86d2e1",
+      "bytes": 9395,
+      "sha256": "4c9c062f990c9bfef8c61641956765379586c4f4bb8fc61db67cf1a515d084d3",
+      "lines": 305,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/process_group_tests.rs",
+      "git_blob": "4b580ccb958b611f1793beecb5489b37f11b46b6",
+      "bytes": 3355,
+      "sha256": "f28f56e7923869e73adbe30728362b14fcc7cbd5088a52e0a7cf63629879b000",
+      "lines": 94,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/pty.rs",
+      "git_blob": "1b848b33b716e952d4c96202e763faabd1692cb3",
+      "bytes": 17672,
+      "sha256": "25d04fce155c670bef1098d26d2940883ad784528dd0c796ef468d3a9a38a5f2",
+      "lines": 563,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/tests.rs",
+      "git_blob": "489bac09bb448622cdcb64cf6bad4b551395e080",
+      "bytes": 54463,
+      "sha256": "1f37923c74f894199788147785346313344ef21642ad5ce067e2878f424b535b",
+      "lines": 1585,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/unix_io.rs",
+      "git_blob": "7ed6db30ee12b8d580b378c7e9bc3f4c83f8119f",
+      "bytes": 4679,
+      "sha256": "38b308115bd016edbf2bfa84826cee66db922408cc546ed977c25018a1ed622e",
+      "lines": 123,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/unix_io_tests.rs",
+      "git_blob": "6607d41a1c728817ad789fc3192f2ef3356155c4",
+      "bytes": 1839,
+      "sha256": "6ebfe6774c751fc2ee450b4af0e7004bc0f5702c186a63edfc19c1257c75693d",
+      "lines": 51,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/conpty.rs",
+      "git_blob": "122daf1bbf19b9c2a115bcda5842cf68a8ad7231",
+      "bytes": 6112,
+      "sha256": "66842e4f146a085d90e562573d6b69ee703c9ee6f8138df72c3b1a13d108eca4",
+      "lines": 208,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/job.rs",
+      "git_blob": "b06035f72d227b4069da677e8104617ae5616283",
+      "bytes": 8506,
+      "sha256": "3c904bcd4ac33719bb843639c30be39ca6e9ceda350be311f970aaf3d748a476",
+      "lines": 232,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/mod.rs",
+      "git_blob": "05063cf66a69f9b0855e54a537ce7d53947e5424",
+      "bytes": 5869,
+      "sha256": "4f355ebc286683984158ff5b3cc3994c55e8b4eaea39775da905d91fd1fbbb14",
+      "lines": 181,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/procthreadattr.rs",
+      "git_blob": "602c417a5d95d6751dbef9314eacb226c702ceaa",
+      "bytes": 5070,
+      "sha256": "2b6ebe74b9ab378e6eeba778b6a8d298d15b64024eb6dc31dab05e573464a103",
+      "lines": 145,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/psuedocon.rs",
+      "git_blob": "d4c3a41c68714259eb7b7318c0f0ed5aa07fb713",
+      "bytes": 11902,
+      "sha256": "919099dfdc4962c5bd47c58393d9441f034f2a080907d960be6f6a96ed51e60c",
+      "lines": 368,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/windows_input.rs",
+      "git_blob": "ea38e19e6b465b0fefec44828fb7a84947e81752",
+      "bytes": 1236,
+      "sha256": "bac4b55825fe7becafb532c00d98188cd253a0ce07525f6474f8c76ad3681bad",
+      "lines": 35,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/windows_input_tests.rs",
+      "git_blob": "5f0bbc4b4741b5094b4a4779949dd4f0c2e8d04d",
+      "bytes": 706,
+      "sha256": "dca6cc92c081ca7a3bfdaaec13cc7bbf32185e3c0b343e6def76d2039a2a6921",
+      "lines": 16,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/src/windows_tests.rs",
+      "git_blob": "733635b7f3f8ff5f312d96b340764e8a9cd4c1f6",
+      "bytes": 15893,
+      "sha256": "0a5bd604c03f3ef7149937a61609a7d9e1ffad0aa253549c0a276cdd706be6c0",
+      "lines": 420,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/utils/pty/tests/conpty_search_path.rs",
+      "git_blob": "1bb5caed35be0bdcd8a18c1cbc611e0916e08442",
+      "bytes": 1982,
+      "sha256": "d2313cad3570a982a3aab1bba040b2528cda8b93cf228921b74b88e374a437e7",
+      "lines": 70,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/core/src/spawn.rs",
+      "git_blob": "bbae9308d7e8483476887cb1a1e82555001be06c",
+      "bytes": 5068,
+      "sha256": "960e85b5f6ba7f6b9d55e6800cb4cae3454f38d19051a3e966dc33c146d87db0",
+      "lines": 137,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/command_exec.rs",
+      "git_blob": "7f18d49a51aac80bd7125702c9ad695eb804dd4e",
+      "bytes": 39171,
+      "sha256": "b3712742ec4c3bd05aa80801c788fe32a0a026f452bf391923ae71e0a64cc131",
+      "lines": 1105,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/command_exec_drain_tests.rs",
+      "git_blob": "7d34ed23caa7e46f17ab06607fac9317f8780ef5",
+      "bytes": 3871,
+      "sha256": "abd4ed9deef174c3fe1537a3a52b35fa0ab584306b90f7eb23bae4730f662927",
+      "lines": 77,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/command_exec_terminal_tests.rs",
+      "git_blob": "6dd446f6a81a971737e16a3087d63b7ffdcdb931",
+      "bytes": 3235,
+      "sha256": "bbfffe657b1a9382f648e04a3c161ab93b263a9848c8df9bc984c323bcc06505",
+      "lines": 90,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/fuzzy_file_search.rs",
+      "git_blob": "f8cd61e3ad079d51616c7901b66dba0ae3ee002d",
+      "bytes": 8043,
+      "sha256": "542eb1e54f23b86c89d86c7a2435c5c426aa236c1274e5f41b50f37737a07282",
+      "lines": 256,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/transport.rs",
+      "git_blob": "62b3da44cd80f6efcdb9f6a674b8b0a648cc8d0d",
+      "bytes": 8721,
+      "sha256": "0245a0e377833def981d77767b5f269eb43c96ff47400f15d964a982d7b56019",
+      "lines": 243,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/transport_tests.rs",
+      "git_blob": "968b5a0181169ba90f756b28af40f7571db8ccdb",
+      "bytes": 18696,
+      "sha256": "b047f9221187a461f20358a9ce9832d3089daffd85e39e431fd233d3383897d0",
+      "lines": 540,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/app-server/src/message_processor_tracing_tests.rs",
+      "git_blob": "059786d4afe44e0b0ea3773e7d8859d31ec22721",
+      "bytes": 26339,
+      "sha256": "70e10209d59fee00d1c3c37d7b4bcc7a778ab3799f33cd1e2b26bb44a1866cd6",
+      "lines": 752,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/process.rs",
+      "git_blob": "bf3cc752f07a5d41097c5bf9ce727da5310746b1",
+      "bytes": 10066,
+      "sha256": "2f1f47773dc8eb3bf8472a2212183b2ee70ed88d22a0f991d1029e851d21dae0",
+      "lines": 305,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/local_process.rs",
+      "git_blob": "927276f36e75669c7b44384075d8c0d1e98a634e",
+      "bytes": 72783,
+      "sha256": "b31c2b41edcf71a8f6abebfb078d5a036b01ee24efc0fcd266da5709958bc96b",
+      "lines": 1991,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_process.rs",
+      "git_blob": "4c2d4c8e63514a3f8157f1b0275662f5407fcd68",
+      "bytes": 3909,
+      "sha256": "ca7b00a2faec610fed0e44f96fd826eeb77c1e232a166c62e680ccdc3c8ea822",
+      "lines": 137,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/environment.rs",
+      "git_blob": "251de95d7d9b3abd7795f85e5cb1e4b2a530bbda",
+      "bytes": 72313,
+      "sha256": "c803666498de5bfe8534fe4af0beb0b19fd356f589d445bc047197450318b18a",
+      "lines": 1857,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/environment/accepted.rs",
+      "git_blob": "600512b0803d060e4bca4cc636841541407f0fa6",
+      "bytes": 2518,
+      "sha256": "d6bcad984cb766cfc4e1693b9528912231fe234798e7b57f9647b0d08690e570",
+      "lines": 64,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/environment_registry.rs",
+      "git_blob": "bc0755fd68b4d5634d3728fff7d5201150b29a9e",
+      "bytes": 2536,
+      "sha256": "df7ec232d4504d638e28cf850a6c103fbde7fcdcda62aa03759f2f7e4cf46374",
+      "lines": 68,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/environment_registry_tests.rs",
+      "git_blob": "8c32e0fb45af19d862509bb8625001f1ee9840aa",
+      "bytes": 869,
+      "sha256": "3dbb5aebd1473cd053dab3135820f729d909baa558728bd3d8399fc954f6d5d1",
+      "lines": 22,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_recovery.rs",
+      "git_blob": "0c0999cb18349afed7a86fab689404030f4118ae",
+      "bytes": 37251,
+      "sha256": "0cfe4b31429c2a536798de48c15a0ee05436cf9588bf8b6b420769c520d30b73",
+      "lines": 874,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_recovery_tests.rs",
+      "git_blob": "4abc939d323955ae708971fb9bb21bc8a2248c05",
+      "bytes": 7925,
+      "sha256": "0376f014baf4bccb52dbadf5f7dfc421e67e089164e5ed172a8205c2496cd40f",
+      "lines": 262,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_transport.rs",
+      "git_blob": "add01f69d4179234a39d72662f4ebe68d6bdad87",
+      "bytes": 21508,
+      "sha256": "d074dc9342abe71450059adb02379fb9d33d133d72ea56a3f63cd9ca42d19b05",
+      "lines": 557,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_transport_tests.rs",
+      "git_blob": "411dfc0e8db9193f2d2e7cf5402bdf247b24e0ab",
+      "bytes": 15242,
+      "sha256": "a5e7d4e92435ee067ac8233f082fa31faccbe740b12cbf9da44cb362baeae8c3",
+      "lines": 431,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_api.rs",
+      "git_blob": "d07364c9ad06010bef00666ea4efdf12962ccd0b",
+      "bytes": 6475,
+      "sha256": "51222331dc7b94f7bde4c658a5ee6b708d24046d393ccddf8062714148461b39",
+      "lines": 182,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client/accepted.rs",
+      "git_blob": "535eecb694ad4fa2977edd672923445e2eb769d6",
+      "bytes": 9610,
+      "sha256": "04338a3ad702f4ccda92521e57eb69de0bb2660832a05e6069d73f1e97e90864",
+      "lines": 262,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/client/accepted_tests.rs",
+      "git_blob": "f284f1cf39a7ea8d14f10fd59c3e40cc27daed4e",
+      "bytes": 1090,
+      "sha256": "fcaec281c2b88eed55fb289fd7612b73491c5c179e3102a2292ca06198a6c911",
+      "lines": 34,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/connection.rs",
+      "git_blob": "249b63330e59cd8bb553892976809d48866936c6",
+      "bytes": 36862,
+      "sha256": "9a8685cd16a3c6bf6a7f7a8a47062cbd69d0af7a277013d6d0b1ccd0f182bab5",
+      "lines": 1042,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/file_read.rs",
+      "git_blob": "8cc84b67300df2913d25af4458c4ac39c0231bfd",
+      "bytes": 3894,
+      "sha256": "99e2e06d68f2aea044648681400eea99eb3a66fa01c7cf317e2e0e2ab6dc2bbd",
+      "lines": 128,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_file_stream.rs",
+      "git_blob": "107dea51d7d551c67ccfaa680426b3ee805725b2",
+      "bytes": 3928,
+      "sha256": "e833f18c6432fc0152ccbcfbc4b7eaf7b7b5670b14177d4929661dca74e6f902",
+      "lines": 121,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/process_handler.rs",
+      "git_blob": "4d933afbe119912bd0747be8cbc3bad4e1434677",
+      "bytes": 2109,
+      "sha256": "3bc66b3436927fa73d05f2df2eb8139ef69cd09868afc03c63a384712cc8913e",
+      "lines": 73,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/processor.rs",
+      "git_blob": "edc8d41c4645f5c57a89aba8adb17b07b8a5a5af",
+      "bytes": 21571,
+      "sha256": "1589d3b3012223f8eb7b5a7e1fff1b95f38412bfb9cdc47476eb761759f73e48",
+      "lines": 606,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/session_registry.rs",
+      "git_blob": "89a861ab7be7a7f19708cb9ab376bcfdd18960fc",
+      "bytes": 8678,
+      "sha256": "2e3ccffc3b559e606fcfe9cc2a7c249f705c0e1e5ef73691b362fd845bf30e78",
+      "lines": 270,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/request_dispatcher.rs",
+      "git_blob": "5460921e685e7f3225907da0759f12aa635a03b7",
+      "bytes": 12217,
+      "sha256": "cf33b879051a6bd55c22133ea860431d631ed6bf278483a0de74d881e0b2ff73",
+      "lines": 356,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/request_dispatcher_tests.rs",
+      "git_blob": "f8780ff1579d309eace2b521b62c411e8ecfb585",
+      "bytes": 13628,
+      "sha256": "848c41318225c5c760026a2df3ae12a1624421a03701fd292ee7ae57bc1f7070",
+      "lines": 360,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    },
+    {
+      "path": "codex-rs/exec-server/tests/exec_process.rs",
+      "git_blob": "2a6f4ae324fbf5adf53c3fb5c711cb6b54420bb3",
+      "bytes": 63302,
+      "sha256": "37ac4a373a0073f4c3efc6bf0d8a66f1fdc36efacfe9d5bd27bdc7b1ea57230b",
+      "lines": 1700,
+      "scope": "full static semantic reading of fixed blob",
+      "source_readset": "SOURCE_READSET.json"
+    }
+  ],
+  "added_count": 50,
+  "added_bytes": 720249,
+  "overlap_count": 0,
+  "formal_count_unchanged_by_this_payload": 3093,
+  "candidate_after_root_acceptance": 3143,
+  "candidate_remaining_after_root_acceptance": 9493,
+  "classification_pending_unchanged": 217,
+  "exact_per_class_remaining": null,
+  "whole_repository_audit_complete": false,
+  "main_coverage_transferred": false,
+  "native_execution": 0,
+  "not_covered": "Any unselected file, modified main/branch blobs, dynamic behavior, native tests, model training, theorem validity."
+}

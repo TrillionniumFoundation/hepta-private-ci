@@ -1,0 +1,175 @@
+{
+  "schema": "hepta-b64-static-checks-v1",
+  "execution_kind": "pure JavaScript metadata/identity/fixture structure checks only; no source module imported or executed",
+  "source_files": 50,
+  "source_bytes": 485878,
+  "source_lines": 12822,
+  "source_ranges": 57,
+  "source_unique_blobs": 48,
+  "all_source_blob_bytes_sha256_verified": true,
+  "all_read_ranges_gapless_and_untruncated": true,
+  "ancestor_tree_binary_hash_checks": 43,
+  "selected_path_size_bindings": 50,
+  "support_path_bindings": 3,
+  "overlap_B62": 0,
+  "overlap_B63": 0,
+  "overlap_current_B63_index": 0,
+  "predecessor_index": {
+    "git_blob": "b241e1460e604c268df221eb515426f6471d7564",
+    "bytes": 4932504,
+    "sha256": "18fa505b50642973885db8e03eb6f559b4e877c423c226c39c7dadb7ce25b669",
+    "formal_paths": 3143,
+    "remaining_paths": 9493
+  },
+  "fixture_integrity": {
+    "lossless_integer_token_parser": true,
+    "validated_tensor_shapes": [
+      {
+        "path": "artifact/flow/drive.bias",
+        "shape": [
+          1
+        ],
+        "elements": 1
+      },
+      {
+        "path": "artifact/flow/drive.weight",
+        "shape": [
+          1,
+          2
+        ],
+        "elements": 2
+      },
+      {
+        "path": "artifact/flow/writer.bias",
+        "shape": [
+          2
+        ],
+        "elements": 2
+      },
+      {
+        "path": "artifact/flow/writer.weight",
+        "shape": [
+          2,
+          2
+        ],
+        "elements": 4
+      },
+      {
+        "path": "artifact/readout/bias",
+        "shape": [
+          1
+        ],
+        "elements": 1
+      },
+      {
+        "path": "artifact/readout/weight",
+        "shape": [
+          1,
+          7
+        ],
+        "elements": 7
+      },
+      {
+        "path": "contract/base/boundary",
+        "shape": [
+          2
+        ],
+        "elements": 2
+      },
+      {
+        "path": "contract/base/density",
+        "shape": [
+          2,
+          3,
+          7
+        ],
+        "elements": 42
+      },
+      {
+        "path": "contract/base/flow/drive.bias",
+        "shape": [
+          1
+        ],
+        "elements": 1
+      },
+      {
+        "path": "contract/base/flow/drive.weight",
+        "shape": [
+          1,
+          2
+        ],
+        "elements": 2
+      },
+      {
+        "path": "contract/base/flow/writer.bias",
+        "shape": [
+          2
+        ],
+        "elements": 2
+      },
+      {
+        "path": "contract/base/flow/writer.weight",
+        "shape": [
+          2,
+          2
+        ],
+        "elements": 4
+      },
+      {
+        "path": "contract/base/readout/bias",
+        "shape": [
+          1
+        ],
+        "elements": 1
+      },
+      {
+        "path": "contract/base/readout/weight",
+        "shape": [
+          1,
+          7
+        ],
+        "elements": 7
+      },
+      {
+        "path": "contract/graph/buffers/centers",
+        "shape": [
+          4
+        ],
+        "elements": 4
+      },
+      {
+        "path": "contract/graph/buffers/edges",
+        "shape": [
+          5
+        ],
+        "elements": 5
+      },
+      {
+        "path": "contract/graph/buffers/reset",
+        "shape": [
+          4
+        ],
+        "elements": 4
+      }
+    ],
+    "held_rows": 48,
+    "columns_per_row": 10,
+    "all_tensor_and_row_f64_bit_patterns_finite": true,
+    "flow_exactly_unchanged_from_contract_base": true,
+    "readout_parameters_changed": 8,
+    "trainable_parameters": [
+      "readout.bias",
+      "readout.weight"
+    ],
+    "no_predictions_or_losses_recomputed": true
+  },
+  "source_confirmed_issue_count": 10,
+  "native_confirmed_issue_count": 0,
+  "native_tests_run": 0,
+  "new_encoder_forwards": 0,
+  "new_training_runs": 0,
+  "H_calls": 0,
+  "commits": 0,
+  "ref_updates": 0,
+  "cryptanalysis": false
+}

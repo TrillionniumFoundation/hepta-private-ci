@@ -1,0 +1,153 @@
+{
+  "schema": "hnmf-bounded-native-independent-review.v1",
+  "status": "LIMITED_NATIVE_SCOPE_ACCEPTED_FOR_ROOT_ADMISSION",
+  "result": {
+    "bytes": 110749,
+    "sha256": "b519b689c8c427b42ca58f6f82ff68373c9304800e377df242509045b4ea76a1",
+    "git_blob": "58bac6cb08fcc545556fd145d523c4c652b06e21"
+  },
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "base_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "scope": "HNMF Reference migration plus unreadable/expired support filtering;14 final unit tests and one exact old-filter counterexample. Not a multimodal NDU training result.",
+  "reviewer_H": 0,
+  "reviewer_native": 0,
+  "reviewer_Git_ref": 0,
+  "original_execution": {
+    "reported_host": "rog",
+    "reported_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-hnmf-support-native-v3",
+    "reported_exit": 0,
+    "reported_success": true,
+    "runner_closed_flag": false,
+    "ROOT_admission_and_publication_still_required": true
+  },
+  "native_evidence": {
+    "final_junit": {
+      "bytes": 6711,
+      "sha256": "c96103ed67b82d3c2051f516a0dd4b344ca118da8f87ad55556699af1fb2fbba",
+      "git_blob": "a4d35f8b3742f594ae1507a74c18a3bf206a8410"
+    },
+    "final_stderr": {
+      "bytes": 3879,
+      "sha256": "f67680bc5985ed82766acd5dda722992a29c20dad5ae87ee3f7ff48862f07ddf",
+      "git_blob": "0e79a10659798d3cc385832394ccb399ad84cbdd"
+    },
+    "control_junit": {
+      "bytes": 4878,
+      "sha256": "377a9eada500526a807e9f377bcbe1963cfb3406ae67254147e468217a7704ad",
+      "git_blob": "bbd50f6c91422013f844506679ca0a9de819dbce"
+    },
+    "control_stderr": {
+      "bytes": 4802,
+      "sha256": "461f158e5fcd2c5132a74af9775b89d4a07660770516e5c142900dc5cfea5b00",
+      "git_blob": "0ade08a65ac04e9c01a2336de0f8e105d336d537"
+    },
+    "final_run_id": "95851007-a979-426d-b260-6ab1cba1caa5",
+    "final_run": 14,
+    "final_pass": 14,
+    "final_skip": 0,
+    "final_ignored": 0,
+    "control_run_id": "761f91ae-b736-424a-9c72-b56838ffa17b",
+    "control_run": 1,
+    "control_fail": 1,
+    "control_selected_exclusions": 13,
+    "control_ignored": 0,
+    "expected_failure": "recall_support_tests.rs:60; Associative edge with support valid_from1/valid_to9 at now10 retained39000 contribution in old-filter control. Actual test failure after successful compilation; not a build/environment failure.",
+    "exact_names_match_original_NATIVE_INPUT": true,
+    "retries": 0,
+    "locked": true,
+    "offline": true,
+    "test_threads": 1
+  },
+  "lock": {
+    "accepted_candidate": {
+      "bytes": 10172,
+      "sha256": "30933339f4a84c214081d76867d6a806022de3a3f9a7dbef5fdc7e650bf598ff",
+      "git_blob": "998bc9f1fb57c84e12b925e77597970dbee87a95"
+    },
+    "original": {
+      "bytes": 10507,
+      "sha256": "077b9eb1010dbe284566760a75373972c292164f21bc8efc78d8a13b3e4df5c5",
+      "git_blob": "910b568e2eb1c903dccf2e03e3f4ecb3ba75847a"
+    },
+    "frozen_inventory": {
+      "bytes": 17886,
+      "sha256": "624923fd4e91a9f62cfb2c55fc8e7c0cdf8ab2abf7d6a0ec04c13dec1bcd25b5",
+      "git_blob": "90272fbbb072465856e63a304278098626bd55f6"
+    },
+    "actual_after_whole_bytes_identity_matches_candidate": true,
+    "package_and_dependency_records_exact": true,
+    "independently_recomputed_delta": {
+      "before_packages": 47,
+      "after_packages": 46,
+      "added": 20,
+      "removed": 21,
+      "changed": 6,
+      "registry": 42,
+      "local": 4
+    },
+    "all_reported_delta_records_equal": true,
+    "all42_registry_identity_checksums_match_frozen_inventory": true,
+    "all4_local_identities_match": true,
+    "no_additional_lock_change_requested": true
+  },
+  "source_scope": {
+    "accepted_formatted_product": {
+      "qualification/hnmf-adversarial-reference/src/learning.rs": {
+        "bytes": 10167,
+        "git_blob": "be103f31bb3c17bb0639da4824fa421c6af376b9",
+        "sha256": "0a4eb2cac008faf08d60d1de5ad5dd4b075e2358cf06bf3d06113539d20ce403"
+      },
+      "qualification/hnmf-adversarial-reference/src/lib.rs": {
+        "bytes": 10962,
+        "git_blob": "c4f7df86e1e06054f4ace18ffb14b131372e8cb1",
+        "sha256": "eb09a937c2104cf66171ad12a6071a36a92eb3814553641a84065586695682a7"
+      },
+      "qualification/hnmf-adversarial-reference/src/recall.rs": {
+        "bytes": 18305,
+        "git_blob": "9b06b158b718d491fa2e3131c84f36c14b56b68c",
+        "sha256": "3c0fd9c935230312aa154c2aff9d731eed5c92f35ae8a7e5a88db492b6622c1f"
+      },
+      "qualification/hnmf-adversarial-reference/src/recall_support_tests.rs": {
+        "bytes": 4069,
+        "git_blob": "d746ed943fdedbf5489fb86b6f996a5cd0846ee4",
+        "sha256": "a049297ce4d8d49f797c1776dfa95bd8e4013835c0e4de235424315cc44d4d54"
+      },
+      "qualification/hnmf-adversarial-reference/src/tests.rs": {
+        "bytes": 11023,
+        "git_blob": "11023e077ca11dac3f585ad0cf13d698d1b0351c",
+        "sha256": "803431ed406eaa53536f1c33fb95492954610c8b2e5fa1b892272e4e455ed942"
+      }
+    },
+    "old_filter_control": {
+      "bytes": 18151,
+      "git_blob": "60ba49341499d1e42704274182b7c7a4c7959aad",
+      "sha256": "5fb9e9654d0c0c215ba456fe069013a9543c2888b42d9de16ba7a3d55cf178de"
+    },
+    "formatting_only_differences": "learning unchanged;lib imports expanded/reordered;recall andcontrol whitespace;support test import order/line wrap;tests call wrapping/trailing commas. Full diffs inspected.",
+    "final_control_test_pre_post_diff_equal": true,
+    "protected_original_source_pre_post_equal": true,
+    "allowed_new_checkout_changes": "five product source files plus standalone Cargo.lock only"
+  },
+  "dependency_and_tool_observation": {
+    "native_rehashed_immutable_files": 1663,
+    "native_rehashed_immutable_bytes": 24401752,
+    "immutable_records_sha256": "ee952fd207991f5a753c48cb6e9081faf39263925bd9821ada259a500dbf7fd5",
+    "dependency_before_after_complete_records_equal": true,
+    "nextest_before_after_complete_identity_equal": true,
+    "nextest_sha256": "c30eb94a67e43308fafce4c755fe65f23798e0a4182111013dd5274ef1150b7a",
+    "tool_scope": "nextest has full before/after binary/file identity;other tools have explicit observed paths/versions. No claim all tool binaries independently rehashed.",
+    "private_tmp_mode": "0700",
+    "private_tmp_capacity_gate_passed": true,
+    "global_TMPDIR_selected": false
+  },
+  "read_scope": "Complete RESULT, original/candidate locks, frozen inventory, actual INPUT/bootstrap, nextest configs, both fullJUnit and stderr, and full raw/formatted five product sources plus control retrieved and identity-checked. Formatting/old-filter diffs and regression source inspected. Other command logs/vendor file bytes were not independently fetched;their original native checks are recorded in RESULT.",
+  "finite_pure_JS_checks": 70,
+  "unresolved_within_this_bounded_native_scope": [],
+  "excludes": [
+    "full repository audit closure",
+    "full codex-core gate",
+    "multimodal NDU training/optimality",
+    "new dependency/security research"
+  ],
+  "necessary_originals_for_this_scope_received": true
+}

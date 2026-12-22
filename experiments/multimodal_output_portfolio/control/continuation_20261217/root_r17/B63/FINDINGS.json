@@ -1,0 +1,334 @@
+{
+  "schema": "hepta-b63-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "source_confirmed_primary_defects": 4,
+  "all_items": [
+    {
+      "id": "B63-01",
+      "priority": "P2",
+      "title": "macOS FD fallback confuses descriptor count with highest FD",
+      "classification": "source-confirmed defect; native regression pending",
+      "evidence": [
+        {
+          "path": "codex-rs/utils/pty/src/pty.rs",
+          "git_blob": "1b848b33b716e952d4c96202e763faabd1692cb3",
+          "lines": [
+            463,
+            530
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/utils/pty/src/pty.rs#L463-L530"
+        },
+        {
+          "path": "codex-rs/core/src/spawn.rs",
+          "git_blob": "bbae9308d7e8483476887cb1a1e82555001be06c",
+          "lines": [
+            1,
+            137
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/core/src/spawn.rs#L1-L137"
+        }
+      ],
+      "mechanism": "The full/failed fixed-size proc_pidinfo enumeration fallback queries descriptor-table bytes and divides by record size, obtaining a count. It loops numeric FDs only below that count and returns. Sparse high-numbered inheritable descriptors are not necessarily visited.",
+      "conditions": "macOS, initial 1024-entry enumeration full or failed, size query positive, at least one non-preserved non-CLOEXEC descriptor numerically above returned record count.",
+      "impact": "Unwanted inherited descriptors survive exec cleanup and resource ownership differs from the declared preservation list.",
+      "fix": "Use actual enumerated descriptor IDs, or a valid fork-safe numeric upper bound from the FD limit, preserving intentional FDs and the std::process CLOEXEC error pipe. Do not allocate an unbounded collection inside pre_exec.",
+      "bounded_regression": "A native macOS fixture creates sparse high descriptors, forces the overflow/fallback branch, and checks allowed/preserved/CLOEXEC behavior in an isolated child. Bound descriptor count and wall time; restore/close all fixture descriptors. A pure count=1025, high_fd=8192 example validates only the arithmetic flaw, not native behavior.",
+      "dedup": "Review against prior platform FD issues before assigning a global finding number.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-02",
+      "priority": "P2",
+      "title": "openpty descriptors lack RAII across fallible CLOEXEC setup",
+      "classification": "source-confirmed defect; native regression pending",
+      "evidence": [
+        {
+          "path": "codex-rs/utils/pty/src/pty.rs",
+          "git_blob": "1b848b33b716e952d4c96202e763faabd1692cb3",
+          "lines": [
+            419,
+            460
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/utils/pty/src/pty.rs#L419-L460"
+        }
+      ],
+      "mechanism": "After successful libc::openpty, both FDs remain raw. Either set_cloexec(...)? can return before File::from_raw_fd takes ownership, leaking both handles.",
+      "conditions": "openpty succeeds and either F_GETFD/F_SETFD setup fails.",
+      "impact": "Repeated setup errors leak process FDs, potentially exhausting long-running worker resources.",
+      "fix": "Take both FDs into File/OwnedFd immediately after successful openpty and before any fallible setup; perform CLOEXEC through as_raw_fd.",
+      "bounded_regression": "Inject failure on the first and second CLOEXEC operation through a private helper with owned File inputs. Use a finite two-endpoint socket fixture and peer EOF to prove Drop, without racing reused FD integers. Also exercise success and actual openpty CLOEXEC in a Unix native test. No repository/native command has been run by this agent.",
+      "dedup": "New local batch candidate, source-confirmed.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-03",
+      "priority": "P1-candidate",
+      "title": "command/exec blocked stdin write prevents timeout/terminate selection",
+      "classification": "source-confirmed cancellation-liveness gap; finite runtime reproduction pending",
+      "evidence": [
+        {
+          "path": "codex-rs/app-server/src/command_exec.rs",
+          "git_blob": "7f18d49a51aac80bd7125702c9ad695eb804dd4e",
+          "lines": [
+            502,
+            538
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/command_exec.rs#L502-L538"
+        },
+        {
+          "path": "codex-rs/app-server/src/command_exec.rs",
+          "git_blob": "7f18d49a51aac80bd7125702c9ad695eb804dd4e",
+          "lines": [
+            648,
+            669
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/command_exec.rs#L648-L669"
+        },
+        {
+          "path": "codex-rs/utils/pty/src/pipe.rs",
+          "git_blob": "3715ba72a404c94f8d20a0ae34978baa5694c6b4",
+          "lines": [
+            220,
+            240
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/utils/pty/src/pipe.rs#L220-L240"
+        }
+      ],
+      "mechanism": "The selected Write control branch awaits bounded writer_sender.send(delta) inside the main loop. Once the downstream writer is blocked on a non-reading child and the channel is full, the outer tokio::select! cannot poll expiration, child exit, Terminate, or control closure.",
+      "conditions": "stream_stdin enabled; a finite bounded writer queue is saturated while the consumer cannot progress.",
+      "impact": "A configured timeout or later terminate request can remain ineffective until the writer makes progress, undermining finite experiment cleanup.",
+      "fix": "Keep write progress independently cancellable while the main control loop continues to poll termination/expiry; preserve write order and close_stdin semantics, bounded buffering, and correct response errors.",
+      "bounded_regression": "Use a controlled ProcessDriver/writer with capacity one and no reader, fill it, dispatch a second write, then trigger timeout/terminate under a short watchdog. Require terminator invocation, final terminal error on lost exit, no abandoned response, and bounded queued bytes. No large live-service flood is needed.",
+      "dedup": "Different from generic spawn-before-ownership orphan concerns; those were not substantiated for examined Unix backends.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-04",
+      "priority": "P1-candidate",
+      "title": "stdio TERM grace success only waits for root and skips descendant kill",
+      "classification": "source-confirmed cleanup gap; native process-tree regression pending",
+      "evidence": [
+        {
+          "path": "codex-rs/exec-server/src/connection.rs",
+          "git_blob": "249b63330e59cd8bb553892976809d48866936c6",
+          "lines": [
+            154,
+            191
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/connection.rs#L154-L191"
+        },
+        {
+          "path": "codex-rs/exec-server/src/connection.rs",
+          "git_blob": "249b63330e59cd8bb553892976809d48866936c6",
+          "lines": [
+            193,
+            238
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/connection.rs#L193-L238"
+        }
+      ],
+      "mechanism": "The natural root-exit branch kills the process group. The requested termination branch sends TERM, then if root wait finishes inside the two-second grace, only logs. A same-group descendant that ignores TERM can survive because group KILL is only in the root-timeout branch.",
+      "conditions": "Requested stdio termination; process-group leader exits promptly after TERM; at least one descendant remains in the same group and ignores TERM.",
+      "impact": "Orphaned workload processes can outlive cancelled/closed transport and hold resources.",
+      "fix": "After root wait succeeds, still kill remaining process-group members. Preserve root reaping; avoid changing Windows post-root taskkill semantics without a matching ownership test.",
+      "bounded_regression": "A Unix isolated process-group fixture makes the root exit on TERM while a descendant ignores TERM and owns a witness pipe. Wait for readiness, invoke termination, then require root exit plus witness EOF under a finite watchdog; an RAII cleanup guard always KILLs the group on test failure.",
+      "dedup": "Source gap independent of the already-correct normal-exit group cleanup.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-05",
+      "priority": "P2-contract",
+      "title": "local_process loss of exit observation becomes normal sentinel -1",
+      "classification": "source-confirmed contract difference; production reachability not established",
+      "evidence": [
+        {
+          "path": "codex-rs/exec-server/src/local_process.rs",
+          "git_blob": "927276f36e75669c7b44384075d8c0d1e98a634e",
+          "lines": [
+            930,
+            990
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/local_process.rs#L930-L990"
+        },
+        {
+          "path": "codex-rs/app-server/src/command_exec_terminal_tests.rs",
+          "git_blob": "6dd446f6a81a971737e16a3087d63b7ffdcdb931",
+          "lines": [
+            1,
+            90
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/command_exec_terminal_tests.rs#L1-L90"
+        }
+      ],
+      "mechanism": "watch_exit uses exit_rx.await.unwrap_or(-1) and publishes Exited/Closed without failure; command_exec terminal tests demand an internal error when the real exit observation disappears.",
+      "conditions": "Underlying ProcessDriver exit sender is lost before delivering a status.",
+      "impact": "A caller may receive a numeric status with no explicit indication that status was never observed.",
+      "fix": "Preserve explicit unknown-exit failure through process state, event, replay and final receipt instead of silently treating -1 as observed.",
+      "bounded_regression": "Drop the driver exit sender in a controlled fixture and assert failure remains visible through direct result and reconnect/replay.",
+      "dedup": "Cross-layer carry-forward; reconcile with existing exit-evidence findings before counting as new.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-06",
+      "priority": "P2-budget",
+      "title": "dispatcher semaphore limits active work but not queued request bytes/tasks",
+      "classification": "source-confirmed resource-budget gap",
+      "evidence": [
+        {
+          "path": "codex-rs/exec-server/src/server/request_dispatcher.rs",
+          "git_blob": "5460921e685e7f3225907da0759f12aa635a03b7",
+          "lines": [
+            215,
+            312
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/server/request_dispatcher.rs#L215-L312"
+        },
+        {
+          "path": "codex-rs/exec-server/src/server/request_dispatcher_tests.rs",
+          "git_blob": "f8780ff1579d309eace2b521b62c411e8ecfb585",
+          "lines": [
+            1,
+            360
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/server/request_dispatcher_tests.rs#L1-L360"
+        }
+      ],
+      "mechanism": "Request decoding/routing happens before worker admission; a task is spawned per request and only then acquires the lane semaphore. Pending tasks retain decoded payloads without a pending-byte ceiling.",
+      "conditions": "Incoming requests arrive faster than a bounded lane can execute them.",
+      "impact": "Active concurrency limits do not bound queued task count or retained bytes.",
+      "fix": "Admit bounded pending request count/bytes before retaining payloads or spawning waiting tasks; preserve the control lane and define explicit saturation errors/backpressure.",
+      "bounded_regression": "Use a finite fixture with fixed payload sizes and a blocked lane; exceed a small configured pending budget and require deterministic rejection/backpressure plus unblocked control messages.",
+      "dedup": "Likely overlaps prior B62 budget findings; do not double-count.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-07",
+      "priority": "P2-budget",
+      "title": "stdio stderr line reader has no per-line byte ceiling",
+      "classification": "source-confirmed independent input-budget gap",
+      "evidence": [
+        {
+          "path": "codex-rs/exec-server/src/client_transport.rs",
+          "git_blob": "add01f69d4179234a39d72662f4ebe68d6bdad87",
+          "lines": [
+            485,
+            530
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/client_transport.rs#L485-L530"
+        },
+        {
+          "path": "codex-rs/exec-server/src/connection.rs",
+          "git_blob": "249b63330e59cd8bb553892976809d48866936c6",
+          "lines": [
+            35,
+            39
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/connection.rs#L35-L39"
+        }
+      ],
+      "mechanism": "BufReader(stderr).lines() buffers until newline/EOF without a local line-length cap. The separate 64 MiB stdout JSONRPC message cap does not bound stderr.",
+      "conditions": "Child stderr emits a long newline-free sequence.",
+      "impact": "Stderr buffering may exceed the intended transport/resource budget.",
+      "fix": "Use bounded incremental stderr decoding with a documented truncation policy and bounded logging; preserve consumption so the child does not deadlock.",
+      "bounded_regression": "A short finite fixture emits slightly over a small test-configured line cap, verifies bounded retained output and continued drainage, and terminates under a watchdog.",
+      "dedup": "Potential duplicate of parent F58; carry forward without a new global claim until deduplication.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-08",
+      "priority": "P2-contract",
+      "title": "portable PTY arg0 selects executable rather than argv[0]",
+      "classification": "source-confirmed call construction difference; platform regression pending",
+      "evidence": [
+        {
+          "path": "codex-rs/utils/pty/src/pty.rs",
+          "git_blob": "1b848b33b716e952d4c96202e763faabd1692cb3",
+          "lines": [
+            153,
+            180
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/utils/pty/src/pty.rs#L153-L180"
+        },
+        {
+          "path": "codex-rs/exec-server/tests/exec_process.rs",
+          "git_blob": "2a6f4ae324fbf5adf53c3fb5c711cb6b54420bb3",
+          "lines": [
+            1,
+            1700
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/tests/exec_process.rs#L1-L1700"
+        }
+      ],
+      "mechanism": "CommandBuilder::new(arg0.as_ref().unwrap_or(&program.to_string())) changes the executable argument whenever arg0 is Some; the preserving-fd Unix path uses program separately from argv0. Existing custom-arg0 integration coverage uses non-TTY execution.",
+      "conditions": "PTY portable path with a custom arg0 differing from the executable path.",
+      "impact": "TTY and non-TTY command selection can differ or fail for the same program/arg0 request.",
+      "fix": "Use an API that supports argv0 independently while keeping executable=program, or explicitly validate/reject unsupported custom argv0 rather than launching the alias.",
+      "bounded_regression": "Finite TTY invocation of a known program with a deliberately non-executable argv0; assert actual program runs and sees the requested argv0 where the platform supports it.",
+      "dedup": "Contract candidate; check upstream portable-pty version/API before implementation.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    },
+    {
+      "id": "B63-09",
+      "priority": "P2-conditional",
+      "title": "stale file-read failure can close a newly reused handle ID",
+      "classification": "conditional API race identified statically; not reproduced",
+      "evidence": [
+        {
+          "path": "codex-rs/exec-server/src/file_read.rs",
+          "git_blob": "8cc84b67300df2913d25af4458c4ac39c0231bfd",
+          "lines": [
+            23,
+            75
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/file_read.rs#L23-L75"
+        },
+        {
+          "path": "codex-rs/exec-server/src/remote_file_stream.rs",
+          "git_blob": "107dea51d7d551c67ccfaa680426b3ee805725b2",
+          "lines": [
+            1,
+            121
+          ],
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/exec-server/src/remote_file_stream.rs#L1-L121"
+        }
+      ],
+      "mechanism": "read_block clones the old Arc<File>, executes outside the map lock, and on failure calls close(handle_id). If another request closes and reopens that ID before the old read fails, cleanup removes the new entry.",
+      "conditions": "Concurrent read error and explicit close/reopen reusing the same handle_id. Normal remote stream UUID generation reduces common-client reachability.",
+      "impact": "A stale request can invalidate an unrelated replacement file handle.",
+      "fix": "Remove on failure only if the current map entry is the captured Arc/generation; keep generic close semantics unchanged.",
+      "bounded_regression": "Use a gated blocking read error, replace the handle while it is suspended, release the error, then verify replacement remains readable.",
+      "dedup": "Do not describe as an observed production incident.",
+      "source_reviewed": true,
+      "native_confirmed": false,
+      "regression_executed": false,
+      "product_patch_applied": false
+    }
+  ],
+  "safety_scope": "Functional correctness, resource ownership, cancellation and interoperability only; no cryptanalytic work.",
+  "global_finding_numbers_assigned": false
+}
