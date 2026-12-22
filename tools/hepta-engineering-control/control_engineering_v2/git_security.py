@@ -12,7 +12,11 @@ DEFAULT_MAX_OUTPUT_BYTES = 1_048_576
 
 
 def git_environment() -> dict[str, str]:
-    environment = dict(os.environ)
+    # Ambient Git selectors/configuration must not override the explicit root.
+    # Keep unrelated process settings (PATH, TMPDIR, and platform variables).
+    environment = {
+        key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+    }
     environment.update(
         {
             "GIT_CONFIG_NOSYSTEM": "1",

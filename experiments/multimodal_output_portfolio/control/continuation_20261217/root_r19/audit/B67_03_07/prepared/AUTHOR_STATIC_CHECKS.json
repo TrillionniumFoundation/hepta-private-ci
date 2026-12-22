@@ -1,0 +1,449 @@
+{
+  "schema": "hepta.b67.plan-binding.author-static.v1",
+  "passed": 91,
+  "checks": [
+    {
+      "id": "three_delta_sections",
+      "passed": true
+    },
+    {
+      "id": "forward_full_source_tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "reverse_full_source_tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "forward_full_source_tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "reverse_full_source_tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "forward_full_source_tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "passed": true
+    },
+    {
+      "id": "reverse_full_source_tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._now",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._decode_json",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._claim",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.worker_capacity_usage",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._release_capacity_reservation",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.register_worker",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.revoke_worker",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._load_plan",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle._active_worker_and_claim",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.heartbeat_claim",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.submit_worker_result",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.expire_stale_claims",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.recover_worker_lifecycle",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.observe_claim_completion",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.worker_claim",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_worker_lifecycle.worker_completion_observation_digest",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._git_sha1",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._observation_digest",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._generation",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._item",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._decode_stored_json",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller.integration_receipt_context",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._receipt_context_matches",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller.integration_queue_generation",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller.integration_queue_item",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller._invalidate_generation_for_base_drift",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller.observe_integration_stage",
+      "passed": true
+    },
+    {
+      "id": "unchanged_function_integration_controller.reconcile_integration_item",
+      "passed": true
+    },
+    {
+      "id": "planner_excluded_from_delta",
+      "passed": true
+    },
+    {
+      "id": "no_order_sort_in_queue_helper",
+      "passed": true
+    },
+    {
+      "id": "queue_binding_after_transaction_before_insert",
+      "passed": true
+    },
+    {
+      "id": "common_v2_native_success",
+      "passed": true
+    },
+    {
+      "id": "actual_common_pin_tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "actual_common_pin_tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "actual_common_pin_tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "actual_common_pin_tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "all_EngineeringPlan_fields_bound",
+      "passed": true
+    },
+    {
+      "id": "constructed_original_plan_valid",
+      "passed": true
+    },
+    {
+      "id": "constructed_old_checker_accepts_reorder",
+      "passed": true
+    },
+    {
+      "id": "constructed_full_projection_rejects_reorder",
+      "passed": true
+    },
+    {
+      "id": "constructed_old_checker_accepts_omission",
+      "passed": true
+    },
+    {
+      "id": "constructed_full_projection_rejects_omission",
+      "passed": true
+    },
+    {
+      "id": "constructed_old_profile_order_differs",
+      "passed": true
+    },
+    {
+      "id": "constructed_new_profile_matches_existing_registration",
+      "passed": true
+    },
+    {
+      "id": "constructed_added_skill_not_equivalent",
+      "passed": true
+    },
+    {
+      "id": "constructed_removed_skill_not_equivalent",
+      "passed": true
+    },
+    {
+      "id": "canonical_plan_input_order_is_not_rewritten",
+      "passed": true
+    },
+    {
+      "id": "nineteen_carrier_spans_full_reverse_to_actual_V2",
+      "passed": true
+    },
+    {
+      "id": "literal_argv5",
+      "passed": true
+    },
+    {
+      "id": "inline_runner_INPUT_binding",
+      "passed": true
+    },
+    {
+      "id": "fresh_root_key",
+      "passed": true
+    },
+    {
+      "id": "native_bound_host",
+      "passed": true
+    },
+    {
+      "id": "native_bound_executable",
+      "passed": true
+    },
+    {
+      "id": "native_bound_cwd",
+      "passed": true
+    },
+    {
+      "id": "native_bound_env",
+      "passed": true
+    },
+    {
+      "id": "native_bound_cpu_quota_percent",
+      "passed": true
+    },
+    {
+      "id": "native_bound_memory_max_bytes",
+      "passed": true
+    },
+    {
+      "id": "native_bound_nice",
+      "passed": true
+    },
+    {
+      "id": "native_bound_timeout_seconds",
+      "passed": true
+    },
+    {
+      "id": "common4_delta3_disjoint",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "passed": true
+    },
+    {
+      "id": "inline_pin_gate_worker",
+      "passed": true
+    },
+    {
+      "id": "exact43_and3",
+      "passed": true
+    },
+    {
+      "id": "full77_and_support4_unchanged",
+      "passed": true
+    },
+    {
+      "id": "fmt_after43_no_retest",
+      "passed": true
+    },
+    {
+      "id": "common_in_both_arms",
+      "passed": true
+    },
+    {
+      "id": "control_final_has_common",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_need",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_digest",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_canonical",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_remaining",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_file_pin",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_require_pin",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_capture",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_git",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_tool_state",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_write_metadata",
+      "passed": true
+    },
+    {
+      "id": "native_function_unchanged_load_gate",
+      "passed": true
+    }
+  ],
+  "full_diff_old_lines_compared": 46,
+  "full_diff_new_lines_compared": 397,
+  "unchanged_functions": {
+    "worker_lifecycle": [
+      "_now",
+      "_decode_json",
+      "_claim",
+      "worker_capacity_usage",
+      "_release_capacity_reservation",
+      "register_worker",
+      "revoke_worker",
+      "_load_plan",
+      "_active_worker_and_claim",
+      "heartbeat_claim",
+      "submit_worker_result",
+      "expire_stale_claims",
+      "recover_worker_lifecycle",
+      "observe_claim_completion",
+      "worker_claim",
+      "worker_completion_observation_digest"
+    ],
+    "integration_controller": [
+      "_git_sha1",
+      "_observation_digest",
+      "_generation",
+      "_item",
+      "_decode_stored_json",
+      "integration_receipt_context",
+      "_receipt_context_matches",
+      "integration_queue_generation",
+      "integration_queue_item",
+      "_invalidate_generation_for_base_drift",
+      "observe_integration_stage",
+      "reconcile_integration_item"
+    ]
+  },
+  "constructed_witnesses": {
+    "kind": "finite JS observations of declared comparison rules, not Python or SQLite execution",
+    "dataclassFields": [
+      "generation_id",
+      "envelope_id",
+      "assignments",
+      "blocked",
+      "integration_order",
+      "merge_queue",
+      "base_schedule_digest",
+      "completion_frontier_digest",
+      "runtime_authority",
+      "merge_authority",
+      "release_authority"
+    ],
+    "projectedFields": [
+      "generation_id",
+      "envelope_id",
+      "assignments",
+      "blocked",
+      "integration_order",
+      "merge_queue",
+      "base_schedule_digest",
+      "completion_frontier_digest",
+      "runtime_authority",
+      "merge_authority",
+      "release_authority"
+    ],
+    "old_checker_accepts": [
+      "self-consistent reorder",
+      "self-consistent omission"
+    ],
+    "new_comparison_rejects": [
+      "self-consistent reorder",
+      "self-consistent omission"
+    ],
+    "plan_order_preserved": true
+  },
+  "native": false,
+  "H": 0,
+  "Python": 0,
+  "refs": 0,
+  "scope": "Pure JS identity, reversible diff, declared semantic comparison and carrier binding checks; none substitutes for43 actual tests."
+}

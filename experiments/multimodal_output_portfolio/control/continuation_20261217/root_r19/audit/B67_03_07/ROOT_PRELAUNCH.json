@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.b67.plan-binding.root-prelaunch.v1",
+  "decision": "ACCEPT_FOR_ONE_BOUNDED_NATIVE_GATE",
+  "delivery": {
+    "git_blob": "c54d600851d141d221a70912ec6c5b6419b70dc5",
+    "sha256": "581eee873a3b33eed94fd380744997a643b516d56175b40060592d21c3602997"
+  },
+  "source_peer": {
+    "git_blob": "9239cf27a6f7e0e24d0b19e335fabac14d9285df",
+    "sha256": "65174cbe592f91ff8fff3bd9755e1fc99a0b27c1b175656bbe31b0cc17a97980"
+  },
+  "request": {
+    "git_blob": "67f38a26fd9463fb2dae045772a7a5c96f09e4c5",
+    "sha256": "ccf5ee29f211b636a71a4f86af268e05ce6df623c45b8dfb3310d6f47521a0fe"
+  },
+  "ROOT_read": "Complete native bootstrap; complete new test diff and independent semantic peer. Whole exact payload pins; accepted previous V2 baseline and common postimages checked.",
+  "checks": [
+    {
+      "name": "whole-normal-payload:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:B67_03_07.diff",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:run_frozen_unittests.py",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:native_bootstrap.py",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:INPUT.json",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:H_PROCESS.json",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:SOURCE_BINDINGS.json",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:AUTHOR_STATIC_CHECKS.json",
+      "pass": true
+    },
+    {
+      "name": "whole-normal-payload:README_ZH.md",
+      "pass": true
+    },
+    {
+      "name": "peer source decision",
+      "pass": true
+    },
+    {
+      "name": "exact scalar H request",
+      "pass": true
+    },
+    {
+      "name": "exact explicit Python argv",
+      "pass": true
+    },
+    {
+      "name": "exact stdin",
+      "pass": true
+    },
+    {
+      "name": "fixed fresh root",
+      "pass": true
+    },
+    {
+      "name": "fixed baseline",
+      "pass": true
+    },
+    {
+      "name": "all original77 preimages same accepted native baseline",
+      "pass": true
+    },
+    {
+      "name": "all support original same",
+      "pass": true
+    },
+    {
+      "name": "four nonoverlapping accepted implementation overlays",
+      "pass": true
+    },
+    {
+      "name": "common accepted whole pin:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "pass": true
+    },
+    {
+      "name": "common accepted whole pin:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "pass": true
+    },
+    {
+      "name": "common accepted whole pin:tools/hepta-engineering-control/deployment_inventory.py",
+      "pass": true
+    },
+    {
+      "name": "common accepted whole pin:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "pass": true
+    },
+    {
+      "name": "exact product or test stdin:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "pass": true
+    },
+    {
+      "name": "original preimage:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "pass": true
+    },
+    {
+      "name": "exact product or test stdin:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "pass": true
+    },
+    {
+      "name": "original preimage:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "pass": true
+    },
+    {
+      "name": "exact product or test stdin:tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "pass": true
+    },
+    {
+      "name": "unchanged planner",
+      "pass": true
+    },
+    {
+      "name": "gate worker exact full contents",
+      "pass": true
+    },
+    {
+      "name": "three frozen semantic negative controls",
+      "pass": true
+    },
+    {
+      "name": "43 frozen unique positives",
+      "pass": true
+    },
+    {
+      "name": "9 new plus34 existing",
+      "pass": true
+    },
+    {
+      "name": "formatter admitted identity",
+      "pass": true
+    },
+    {
+      "name": "R18 fixed observed identity",
+      "pass": true
+    },
+    {
+      "name": "publication parent intentionally unassigned",
+      "pass": true
+    },
+    {
+      "name": "just fmt follows candidate gate and no later load_gate",
+      "pass": true
+    },
+    {
+      "name": "outer ownership retained until own process group cleanup",
+      "pass": true
+    }
+  ],
+  "check_count": 39,
+  "native_executed": false,
+  "scope": "Two independent fixed9b849 checkouts. The 77 baseline engineering-control files match the R18 d29a61fe preimages. Both control and after receive exactly the four B67-01/02 product postimages accepted by ROOT from actual V2 67/67; only after receives the two B67-03/07 implementation postimages. Both receive the same new regression module. This is an explicit source overlay, not a complete R18 or R19 checkout. No branch/ref is written.",
+  "format_boundary": "The repository's just fmt Python selector excludes these tools files. Command success is required and recorded, but is not a Ruff validation of these3 sources."
+}

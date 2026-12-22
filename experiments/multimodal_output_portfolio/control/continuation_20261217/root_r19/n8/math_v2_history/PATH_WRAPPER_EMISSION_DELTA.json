@@ -1,0 +1,25 @@
+{
+  "schema": "N8.path-wrapper-emission-peer-correction.v1",
+  "original_source_blob": "9c34fc566ab8c149c72cb4b1486c5ac27c5ff6ca",
+  "revised_source_blob": "70f7355cfae9023861ed98cceabc0c5c2d5d1633",
+  "forward_and_reverse_bytes_exact": true,
+  "changes": [
+    {
+      "before": "    with torch.inference_mode():\n",
+      "after": "    need(not torch.is_inference_mode_enabled(),\n         \"original no_grad route requires no surrounding inference_mode context\")\n    with torch.no_grad():\n",
+      "reason": "Match original no_grad and reject a hidden surrounding inference context."
+    },
+    {
+      "before": "    for payload, index in zip(trace[\"current_payloads\"], leaf[\"payload_ids\"]):",
+      "after": "    # The original tree uses no_grad(), and all emitted packets must replay,\n    # including an initial/first packet later overwritten by another refinement.\n    emitted_indices = list(range(4))\n    if trace[\"depth\"] > 0:\n        branch = 2*trace[\"path\"][0]+int(trace[\"path\"][1] == 1)\n        emitted_indices.append(4+9*branch)\n        if trace[\"depth\"] == 2:\n            emitted_indices.append(5+9*branch+2*trace[\"path\"][2]+int(trace[\"path\"][3] == 1))\n    need(len(trace[\"emissions\"]) == len(emitted_indices) == 4+trace[\"depth\"],\n         \"all actual selected-path emissions, not only final surviving packets\")\n    for emission, index in zip(trace[\"emissions\"], emitted_indices):\n        stored, descriptor = tree[\"payload_storage\"][index], tree[\"payloads\"][index]\n        need(emission[\"raw\"] == media_members[stored[\"name\"]] and\n             len(emission[\"raw\"]) == stored[\"bytes\"] == descriptor[\"bytes\"] and\n             sha(emission[\"raw\"]) == stored[\"sha256\"] == descriptor[\"sha256\"] and\n             emission[\"head_f32_sha256\"] == descriptor[\"head_f32_sha256\"] and\n             emission[\"emission_state_f32_hex\"] == descriptor[\"emission_public_state_f32_hex\"] and\n             emission[\"head_argument_f32_hex\"] == descriptor[\"model_head_argument_state_f32_hex\"] and\n             emission[\"complete\"] == descriptor[\"structural_complete\"] is True,\n             \"every emitted raw packet/head/state exactly replays the independent whole tree\")\n    for payload, index in zip(trace[\"current_payloads\"], leaf[\"payload_ids\"]):",
+      "reason": "Verify every original initial/refined emission, including packets overwritten later."
+    },
+    {
+      "before": "            \"whole_selected_payload_bytes_equal\": True, \"all_actor_words_equal\": True,",
+      "after": "            \"whole_selected_payload_bytes_equal\": True, \"all_actor_words_equal\": True,\n            \"all_emitted_payload_bytes_heads_and_states_equal\": True,\n            \"actual_emissions_compared\": len(emitted_indices),",
+      "reason": "Return precisely scoped whole-emission coverage."
+    }
+  ],
+  "actual_native_equivalence_still_required": true,
+  "model_execution": 0
+}

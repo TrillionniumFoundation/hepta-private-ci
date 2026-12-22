@@ -1,0 +1,44 @@
+diff --git a/tools/hepta-engineering-control/test_git_environment.py b/tools/hepta-engineering-control/test_git_environment.py
+--- a/tools/hepta-engineering-control/test_git_environment.py
++++ b/tools/hepta-engineering-control/test_git_environment.py
+@@ -125,14 +125,19 @@
+         self.assert_readers(self.head, "rev-parse", "HEAD")
+         self.assert_readers("", "status", "--porcelain=v2", "--untracked-files=all")
+ 
+-    def test_repository_selectors_do_not_redirect_readers(self):
+-        for key in ("GIT_DIR", "GIT_COMMON_DIR"):
+-            extra = {key: str(self.foreign / ".git")}
+-            self.assertEqual(
+-                self.git(self.intended, "rev-parse", "HEAD", extra=extra),
+-                self.foreign_head,
+-            )
+-            self.assert_readers(self.head, "rev-parse", "HEAD", extra=extra)
++    def test_repository_selectors_do_not_redirect_readers(self):
++        for key, locator in (("GIT_DIR", "--git-dir"),
++                             ("GIT_COMMON_DIR", "--git-common-dir")):
++            extra = {key: str(self.foreign / ".git")}
++            # COMMON_DIR selects shared storage; worktree-specific HEAD stays in
++            # GIT_DIR. Observe each selector directly instead of equating them.
++            args = ("rev-parse", "--path-format=absolute", locator)
++            self.assertEqual(
++                self.git(self.intended, *args, extra=extra),
++                str(self.foreign / ".git"),
++            )
++            self.assert_readers(str(self.intended / ".git"), *args, extra=extra)
++            self.assert_readers(self.head, "rev-parse", "HEAD", extra=extra)
+ 
+     def test_work_tree_selector_does_not_replace_explicit_root(self):
+         extra = {"GIT_WORK_TREE": str(self.foreign)}
+
+diff --git a/native_bootstrap.py b/native_bootstrap.py
+--- a/native_bootstrap.py
++++ b/native_bootstrap.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ START = time.monotonic()
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1")
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2")
+ SOURCE = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-f60-baseline-ab-v1/repo")
+ BASE = "9b849ab60cb26677831b3fcac409317093e9585e"
+ TREE = "87bc796d1993c52fb13ebd1a45edd7b0cc446af2"

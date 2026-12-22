@@ -1,0 +1,337 @@
+{
+  "schema": "hepta.b67.git-sql-fix.fixture-v2.delivery.v1",
+  "purpose": "Replace one empirically false raw-Git test precondition and execute the otherwise unchanged B67-01/02 gate once in a fresh V2 root.",
+  "status": "source_confirmed_and_static_checked; V2_native_pending_ROOT",
+  "prior_complete_delivery": {
+    "git_blob": "27aed703de31ae1b949e8e68f9ed156bcfb0eaee",
+    "sha256": "77db5047032939cc0a6a8b9f9d0a98eb80d1aec04e0ef415f7352fec9b5bf3c9",
+    "bytes": 14269
+  },
+  "prior_actual_attempt": {
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1",
+    "job_id_reported_by_ROOT": "1a29b9991e6-d253-753b",
+    "exit_code": 1,
+    "RESULT": {
+      "bytes": 167421,
+      "sha256": "a148583fed3fc2f10a4f8398f8402d54402ef9ab7630b4b23361795302fca208",
+      "git_blob": "7d1d0abd61c1430f96dbc81f01cfe7c900828611"
+    },
+    "MANIFEST": {
+      "bytes": 18703,
+      "sha256": "d221955d644e00e357723150cf7828fdd29835904d20de654a41c60f041f4bf2",
+      "git_blob": "1a17966d21882efa9d543e7f9fb2a90e357b6123"
+    },
+    "actual_git_version": {
+      "bytes": 19,
+      "sha256": "97452bcde974ef512f9552791fc4f6a3219a724877671fba270baca1a6075b74",
+      "git_blob": "dce5793dab257c5fd708eed1937ab76c67fb7d96"
+    },
+    "old_controls": {
+      "run": 3,
+      "assertion_failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "expected_by_contract": true
+    },
+    "candidate": {
+      "run": 67,
+      "success": 66,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0
+    },
+    "failed_test": "test_git_environment.GitEnvironmentTests.test_repository_selectors_do_not_redirect_readers",
+    "failure": "The raw-Git precondition assumed GIT_COMMON_DIR makes rev-parse HEAD equal foreign HEAD. Actual Git 2.53.0 returned intended HEAD. This failed before the COMMON_DIR product assertions. No format step was reached.",
+    "preservation": "V1 RESULT/MANIFEST remain failure evidence. The V2 runner contains no V1 root path; writes occur only beneath a separately fresh V2 root. No old source, old checkout, or old logs are rewritten.",
+    "read_scope": "Full normal Git RESULT, MANIFEST, and actual git --version output fetched with complete byte/hash identity. Per-command logs were not independently fetched; the failure traceback is the full string embedded in RESULT."
+  },
+  "git_semantics": {
+    "version": "git version 2.53.0",
+    "repository": "git/git",
+    "ref": "v2.53.0",
+    "references": [
+      {
+        "path": "Documentation/git.adoc",
+        "bytes": 45852,
+        "sha256": "383dbe86f4a3d99278d91793836eaabb551d4f54e984882766ae7e2e9edad7c5",
+        "git_blob": "ce099e78b8023e90353ffda4fae43a5469fad2b9",
+        "read_range": [
+          566,
+          573
+        ],
+        "finding": "GIT_COMMON_DIR selects non-worktree files; worktree-specific HEAD and index still come from GIT_DIR."
+      },
+      {
+        "path": "Documentation/git-rev-parse.adoc",
+        "bytes": 17036,
+        "sha256": "4d8e9aca13f6ea6808272eb44e417687a5cca7d23cf1ed311f25e9fdeb148902",
+        "git_blob": "5398691f3f15f751607b49827cf8a7b0e8286d29",
+        "read_range": [
+          246,
+          268
+        ],
+        "finding": "--path-format=absolute applies to following locators; --git-common-dir exposes the selected common directory."
+      },
+      {
+        "path": "builtin/rev-parse.c",
+        "bytes": 29197,
+        "sha256": "dd4b3b8a39bbf5fe9069a47b65872dd41adff3a619d9dd55d70b0d5d6729cc19",
+        "git_blob": "9032cc6327c004d520d35f52e01a00a5d160c607",
+        "read_ranges": [
+          [
+            810,
+            820
+          ],
+          [
+            1053,
+            1055
+          ]
+        ],
+        "finding": "Absolute formatting selects FORMAT_CANONICAL; --git-common-dir prints repo_get_common_dir."
+      }
+    ],
+    "scope": "Normal full source fetches, with only the listed relevant documentation/implementation ranges semantically examined. No Git native diagnostic was run by this author."
+  },
+  "minimal_change": {
+    "fixture_before": {
+      "bytes": 9388,
+      "sha256": "aaf490f72436a590bbdf2d43f4a5e51259cf34788d3d97e277c83f983c126dd1",
+      "git_blob": "b66ba31ad825363e37cf98c65df41a084086d241"
+    },
+    "fixture_after": {
+      "bytes": 9768,
+      "sha256": "e1e8994088615e55ea3a076023412c81a648cbff975b0dca35e3569952755331",
+      "git_blob": "9440b436ba805f582e8942637b2d292c8294da73"
+    },
+    "one_test_function_changed": true,
+    "raw_witness": "For GIT_DIR use --git-dir; for GIT_COMMON_DIR use --git-common-dir; both with --path-format=absolute must report the foreign .git.",
+    "product_assertions": "All four existing readers must report intended .git for the corresponding locator. The original all-four HEAD equality assertions remain for both selectors. No skip/filter/tolerance or product assertion was removed.",
+    "unchanged": "Four implementation postimages, SQL regression source, other eight Git test functions and all helpers, old three counterexamples, all 67 test IDs, unittest worker, source inventory, base and R18 comparison, source/tool/log identity checks, format order, resource envelope.",
+    "runner": "Exactly one root literal v1->v2; all runner functions and conditions are byte-identical after reversing that literal.",
+    "INPUT": "Only root and the one test-file body's content/bytes/SHA256/Git blob fields changed.",
+    "PROCESS": "Only exact runner binding, exact INPUT binding, and the distinct idempotency key changed."
+  },
+  "native_contract": {
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2",
+    "source_repo": "/home/qian-qi/HeptaRuntimeTasks/ndu-f60-baseline-ab-v1/repo",
+    "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "base_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+    "current_research_commit": "d29a61fe0ffafcd5d7676c1a12b9034dae616567",
+    "source_subtree": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+    "scope": "Two independent full fixed9b849 checkouts. The entire affected hepta-engineering-control subtree is exact-byte identical to R18 d29a61fe and previous R17 f234f2c, as are the four root formatter/instruction supports. This does not claim a complete R18 checkout or complete repository qualification. R18 implementation-map edits do not overlap this subtree.",
+    "resource_contract": {
+      "host": "rog",
+      "H_timeout_seconds": 360,
+      "work_seconds": 330,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "per_process_cpu_rlimit_seconds": [
+        300,
+        301
+      ],
+      "final_H_cost_exposed_by_provider": false,
+      "prepublication_is_not_final_H_unit_cost": true
+    },
+    "counts": {
+      "old_expected_failures": 3,
+      "new_regressions": 17,
+      "existing_regressions": 50,
+      "after_total": 67,
+      "allowed_skips": 0
+    },
+    "required_order": [
+      "exact original source/tool admission",
+      "syntax only",
+      "two fresh checkouts and frozen stage",
+      "old3 expected assertion failures",
+      "after67 actual passes",
+      "required just fmt",
+      "post-format/source/tool/log identity",
+      "complete RESULT/MANIFEST"
+    ],
+    "process": {
+      "bytes": 200210,
+      "sha256": "175a502855c075e640bba24f0f52986f010c438ec5b1d770c2c9d2dd3f2b7d1e",
+      "git_blob": "e7bb3f722861fe12254a6ae71563d2a0274e60b2"
+    },
+    "idempotency_key": "ndu-b67-git-sql-native-v2-810cabfb7912-argv5",
+    "must_accept": "ROOT must observe successful original H identity, durable full RESULT/MANIFEST/logs, product_gate_complete=true, three specified old assertion failures, all67 exact success IDs with no errors/skips, just fmt exit0, and unchanged tested/formatted/source/tool/log identities.",
+    "formatter_limit": "The repository just fmt selector excludes these tools Python paths. Its required command result is recorded; success is not a Ruff format validation of the six files. No tests run after formatting."
+  },
+  "checks": {
+    "pure_JS_passed": 78,
+    "record": {
+      "bytes": 8099,
+      "sha256": "2c04db3dbac602a5eba26c2250dc23484c074d6129319eab8f5f381181575e09",
+      "git_blob": "1f9efa48a22527ebcbd5a97d6cff09778dedb883"
+    },
+    "native": false,
+    "H_calls": 0,
+    "Git_ref_mutations": 0
+  },
+  "unchanged_product_and_worker_payloads": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "bytes": 2402,
+      "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+      "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+      "role": "ordinary_product_postimage",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "bytes": 50890,
+      "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+      "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+      "role": "ordinary_product_postimage",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "bytes": 9560,
+      "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+      "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+      "role": "ordinary_product_postimage",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "bytes": 45679,
+      "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e",
+      "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+      "role": "ordinary_product_postimage",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_schema_sql_identity.py",
+      "bytes": 5909,
+      "sha256": "47c330a1b5c97d930125e4e98b66adedd1fe5e7adca1e6d0791c4e847fa64d39",
+      "git_blob": "ff97508694196f47793f21fcab6b5f09b9c58891",
+      "role": "new_real_Git_or_SQLite_regression",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    },
+    {
+      "path": "run_frozen_unittests.py",
+      "bytes": 2920,
+      "sha256": "cd3623220d01427e06da18c3dc89edc6c07c7550cf94f09f86aefe9d70155ce4",
+      "git_blob": "4d488b928e0011762c1dff499f504a7313a35ea3",
+      "role": "review_and_execution_support",
+      "encoding": "utf-8",
+      "normal_fullfetch": true
+    }
+  ],
+  "payloads": [
+    {
+      "path": "test_git_environment.py",
+      "bytes": 9768,
+      "sha256": "e1e8994088615e55ea3a076023412c81a648cbff975b0dca35e3569952755331",
+      "git_blob": "9440b436ba805f582e8942637b2d292c8294da73",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "native_bootstrap.py",
+      "bytes": 20182,
+      "sha256": "810cabfb791233012592ab2cbbbe1811b6950af1934e16c3fc2cdb0b0aa5a430",
+      "git_blob": "9e9ef7ffad5dfe046a7c1189ac7fafc0fcc933e8",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "INPUT.json",
+      "bytes": 166748,
+      "sha256": "ae0c0740a901aefb4907f420098b0c2c359efbc40e4cd473cc2506a177b68cb7",
+      "git_blob": "518c77352673affc171973118451f3b2ee2a47ad",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "H_PROCESS.json",
+      "bytes": 200210,
+      "sha256": "175a502855c075e640bba24f0f52986f010c438ec5b1d770c2c9d2dd3f2b7d1e",
+      "git_blob": "e7bb3f722861fe12254a6ae71563d2a0274e60b2",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "B67_01_02_v2.diff",
+      "bytes": 20384,
+      "sha256": "080c00f39da499a42261cd76575c1019873ca5ff94d05c7758d4902e932b06a2",
+      "git_blob": "0ef53f746c1a67fa6f3e3dd2b8d78bbe8adecab1",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "V1_TO_V2.diff",
+      "bytes": 2243,
+      "sha256": "f4425a159bd134072b91b6397eced79df54c03d560f1dd761085768970622ffe",
+      "git_blob": "e9847a3b3d303a01b24fc3bd072520be8419e202",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "STATIC_CHECKS.json",
+      "bytes": 8099,
+      "sha256": "2c04db3dbac602a5eba26c2250dc23484c074d6129319eab8f5f381181575e09",
+      "git_blob": "1f9efa48a22527ebcbd5a97d6cff09778dedb883",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "INDEPENDENT_PEER.json",
+      "bytes": 15743,
+      "sha256": "14e275f86f5842c19aa9c48b0e2a1e6c888a2f871c64802bfdc1cdb739d00630",
+      "git_blob": "fb79db1b9012cf23d55e229a79ebec87a26bd06d",
+      "normal_full_fetch_verified": true
+    }
+  ],
+  "payload_count": 8,
+  "payload_bytes": 443377,
+  "remaining_open": [
+    "V2 full native gate pending ROOT",
+    "B67-01 after-capture output bound unchanged",
+    "B67-03",
+    "B67-04",
+    "B67-05",
+    "B67-06",
+    "B67-07"
+  ],
+  "independent_peer": {
+    "bytes": 15743,
+    "sha256": "14e275f86f5842c19aa9c48b0e2a1e6c888a2f871c64802bfdc1cdb739d00630",
+    "git_blob": "fb79db1b9012cf23d55e229a79ebec87a26bd06d",
+    "verdict": "ACCEPT_CORRECTED_EXACT_V2_PROCESS_FOR_ROOT_NATIVE_VERIFICATION",
+    "checks": 109,
+    "native": 0
+  },
+  "draft_error_retained": {
+    "invalid_process": {
+      "bytes": 200266,
+      "sha256": "96d11302573c8e30d3aa4211d69ca78078e5f5471ac6d7f33ef86e60419c93bc",
+      "git_blob": "64abe77d752dc4959f917ef099b480b46a976464"
+    },
+    "problem": "Author wrote runner/input digest at argv indices2/3 instead of3/4, deleting -c and leaving the old digest. Independent review caught the launch blocker before ROOT acceptance. Invalid draft is expressly superseded; final argv is exactly[-I,-B,-c,runner,new-input-sha].",
+    "native_execution_by_author": 0
+  },
+  "entrypoints": {
+    "PROCESS": {
+      "bytes": 200210,
+      "sha256": "175a502855c075e640bba24f0f52986f010c438ec5b1d770c2c9d2dd3f2b7d1e",
+      "git_blob": "e7bb3f722861fe12254a6ae71563d2a0274e60b2"
+    },
+    "INPUT": {
+      "bytes": 166748,
+      "sha256": "ae0c0740a901aefb4907f420098b0c2c359efbc40e4cd473cc2506a177b68cb7",
+      "git_blob": "518c77352673affc171973118451f3b2ee2a47ad"
+    },
+    "runner": {
+      "bytes": 20182,
+      "sha256": "810cabfb791233012592ab2cbbbe1811b6950af1934e16c3fc2cdb0b0aa5a430",
+      "git_blob": "9e9ef7ffad5dfe046a7c1189ac7fafc0fcc933e8"
+    },
+    "test": {
+      "bytes": 9768,
+      "sha256": "e1e8994088615e55ea3a076023412c81a648cbff975b0dca35e3569952755331",
+      "git_blob": "9440b436ba805f582e8942637b2d292c8294da73"
+    }
+  }
+}

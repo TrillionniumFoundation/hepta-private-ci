@@ -1,0 +1,367 @@
+{
+  "schema": "hepta.b67.plan-binding.complete-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author": "/root/audit_recovery",
+  "status": "SOURCE_CONFIRMED_STATIC_CANDIDATE; independent peer pending; ROOT-native43 pending",
+  "actual_observed_branch_head": "d29a61fe0ffafcd5d7676c1a12b9034dae616567",
+  "publication_parent_commit": null,
+  "publication_note": "ROOT will bind actual R19 parent before publishing. No current R19 commit/tree is invented.",
+  "finding_scope": [
+    "B67-03 multi-skill profile order at claim",
+    "B67-07 caller queue not bound to persisted complete plan"
+  ],
+  "minimal_product_changes": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "before": "10fba38fc3f69270f898b953894ebd5c965f0abc",
+      "after": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+      "behavior": "One-line profile comparison uses the registration side's existing sorted skill tuple. Signed receipts and persisted plan records remain unchanged."
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "before": "4161735b10d881bda82dce3bd05b331e72bddb02",
+      "after": "46f3d683999e00b73676448a32b178ac3753609b",
+      "behavior": "Read/hash-check full plan_json inside the queue publication transaction; compare all11 EngineeringPlan fields; validate ordered queue derivation both at publication and when computing the later integration context."
+    }
+  ],
+  "preserved_planner": {
+    "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+    "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+    "whole_bytes_unchanged": true,
+    "reason": "Preserve original request order, historical generation digests and exact request replay. Do not create a new equivalence policy for distinct persisted requests."
+  },
+  "withdrawn_unexecuted_drafts": {
+    "orchestration": "a0b1b6fb7c5359e041dbab98b65fe7e655d880af",
+    "test": "dce0549694c22958ce05aaaf7ffc6ae2789c5f8d",
+    "reason": "Early proposed producer canonicalization could break replay of historical unsorted generations; removed before any H/native execution."
+  },
+  "diff": {
+    "bytes": 19647,
+    "sha256": "c206a31351d90f5a37a28b78ff8e848eacd15b7c6c0e7b1bf0a87e87ac27a7bf",
+    "git_blob": "e0aa7b17d59e39f3195354c3d7f874b5da0fc5d9",
+    "files": 3,
+    "hunks": 7,
+    "added_lines": 361,
+    "removed_lines": 10,
+    "forward_and_reverse_whole_source_equality": true
+  },
+  "native_entrypoints": {
+    "runner": {
+      "bytes": 20675,
+      "sha256": "a1d8ec1e1e3bc872345b982fef87dc779529771eafc69c4c7e84afb173daec9a",
+      "git_blob": "5e8e0311f2bd2d00015ff5d397e7c4f7a660bc2b"
+    },
+    "gate_worker": {
+      "bytes": 2925,
+      "sha256": "43c5feedac5de20e16eef49cea72e277d4e8c8b93155935377fd0f6a623413e8",
+      "git_blob": "354766adf0ac40f6f79a585f484067c68dffa610"
+    },
+    "INPUT": {
+      "bytes": 247866,
+      "sha256": "bbf8b424e882f77907173bdf34a8e34c7d71bb597e5fe0183750770e06efb5aa",
+      "git_blob": "5d5113c7a912225b3c99e65ffd6b45e188c4043b"
+    },
+    "H_PROCESS": {
+      "bytes": 287153,
+      "sha256": "ccf5ee29f211b636a71a4f86af268e05ce6df623c45b8dfb3310d6f47521a0fe",
+      "git_blob": "67f38a26fd9463fb2dae045772a7a5c96f09e4c5"
+    },
+    "idempotency_key": "ndu-b67-plan-binding-native-v1-a1d8ec1e1e3b-bbf8b424e882",
+    "argv_prefix": [
+      "-I",
+      "-B",
+      "-c"
+    ],
+    "argc": 5
+  },
+  "native_scope": {
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1",
+    "source_repo": "/home/qian-qi/HeptaRuntimeTasks/ndu-f60-baseline-ab-v1/repo",
+    "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "base_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+    "source_subtree": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+    "common4": [
+      {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+        "bytes": 2402,
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4",
+        "new": false,
+        "before": {
+          "bytes": 2168,
+          "sha256": "ac8d701e60e03758b0bbd71d4b2dc72b255005507f5f85401f03c1e57832ceb3",
+          "git_blob": "dfa1b823b1dda596e598af4eb365a4549b8a4300"
+        }
+      },
+      {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "bytes": 50890,
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4",
+        "new": false,
+        "before": {
+          "bytes": 51122,
+          "sha256": "5644da0d71fd740a4be31ae92abddfe4eed1f9901638f94e6b6ab9aa7f664017",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c"
+        }
+      },
+      {
+        "path": "tools/hepta-engineering-control/deployment_inventory.py",
+        "bytes": 9560,
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a",
+        "new": false,
+        "before": {
+          "bytes": 9464,
+          "sha256": "3395470456a2a0efe7fcc4ace57aa33cd8ef327939722a4feb54ab46bda579f0",
+          "git_blob": "0216b4fcf68b61049595495b4419f0b0a98cd05c"
+        }
+      },
+      {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "bytes": 45679,
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e",
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e",
+        "new": false,
+        "before": {
+          "bytes": 45148,
+          "sha256": "0f4ed59324f5e3d7cf9d6fb478d1e8ca89cd1ef0f3073e8ce6c739e0a01e4351",
+          "git_blob": "cc02bfc1201096d60b66014d97d53b79e1499d60"
+        }
+      }
+    ],
+    "common_acceptance": {
+      "RESULT": {
+        "bytes": 230937,
+        "sha256": "36beef27f5473f8bb572bc568484eaaa6946b296fd7ddfa67dfc8d46faaef85b",
+        "git_blob": "ff775aa4e480fe6aaed73084a8349ba7b4b0be38"
+      },
+      "ROOT_admission": {
+        "bytes": 75974,
+        "sha256": "5679e10cf0ed26077737d30b11d55ea3de5fcff893af3393f2d424f2a9d7d609",
+        "git_blob": "f6abc4523c7d68b625f65bc75d533e5e8ec124cf"
+      },
+      "scope": "Actual V2 old3 expected assertions;67/67 successes;just fmt exit0/no-op;four common implementation postimages match formatted/tested bytes."
+    },
+    "scope": "Two independent fixed9b849 checkouts. The 77 baseline engineering-control files match the R18 d29a61fe preimages. Both control and after receive exactly the four B67-01/02 product postimages accepted by ROOT from actual V2 67/67; only after receives the two B67-03/07 implementation postimages. Both receive the same new regression module. This is an explicit source overlay, not a complete R18 or R19 checkout. No branch/ref is written.",
+    "resources": {
+      "host": "rog",
+      "H_timeout_seconds": 360,
+      "work_seconds": 330,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "per_process_cpu_rlimit_seconds": [
+        300,
+        301
+      ],
+      "final_H_cost_exposed_by_provider": false,
+      "prepublication_is_not_final_H_unit_cost": true
+    },
+    "exact_counts": {
+      "old_expected_failures": 3,
+      "new_regressions": 9,
+      "existing_regressions": 34,
+      "after_total": 43,
+      "allowed_skips": 0
+    },
+    "negative_controls": [
+      {
+        "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+        "required_failure_text": "multi-skill claim rejected: worker_profile_drift"
+      },
+      {
+        "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+        "required_failure_text": "EngineeringError not raised"
+      },
+      {
+        "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes",
+        "required_failure_text": "EngineeringError not raised"
+      }
+    ],
+    "positive_test_ids": [
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_plan_replay_keeps_input_identity_and_unsorted_skills_survive_reopen",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_changed_skill_membership_still_rejects_before_claim",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_binds_remaining_public_plan_fields",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_changed_persisted_payload_with_unchanged_digest",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_context_rejects_legacy_queue_order_even_with_matching_queue_digest",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_exact_plan_queue_preserves_priority_order_and_replays_after_reopen",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_claim_heartbeat_worker_result_and_independent_completion",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_ack_loss_replays_are_idempotent_across_reopen",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_result_after_heartbeat_deadline_is_rejected_before_reconcile",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_timeout_requeues_but_semantic_failure_never_retries",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_cross_generation_capacity_is_atomic_persistent_and_released_once",
+      "test_worker_lifecycle.WorkerLifecycleTests.test_claim_requires_registered_assigned_worker_and_fenced_lease",
+      "test_integration_controller.IntegrationControllerTests.test_signed_stage_receipt_is_bound_to_complete_owner_source_base_and_queue_context",
+      "test_integration_controller.IntegrationControllerTests.test_raw_reconciliation_is_not_a_package_root_product_surface",
+      "test_integration_controller.IntegrationControllerTests.test_authenticated_stage_observations_gate_product_readiness_projection",
+      "test_integration_controller.IntegrationControllerTests.test_evidence_progression_reopen_and_terminal_observation",
+      "test_integration_controller.IntegrationControllerTests.test_base_drift_invalidates_generation_and_requires_replan",
+      "test_integration_controller.IntegrationControllerTests.test_observation_digest_drift_invalidates_instead_of_replacing",
+      "test_integration_controller.IntegrationControllerTests.test_terminal_requires_authenticated_observer_receipt",
+      "test_integration_controller.IntegrationControllerTests.test_terminal_outcome_cannot_skip_review_or_ci",
+      "test_integration_controller.IntegrationControllerTests.test_identical_observation_retry_is_revision_stable_noop",
+      "test_integration_controller.IntegrationControllerTests.test_repeated_base_drift_is_revision_stable_noop",
+      "test_integration_controller.IntegrationControllerTests.test_review_and_ci_cannot_precede_candidate_binding",
+      "test_integration_controller.IntegrationControllerTests.test_terminal_retry_is_idempotent_but_conflicting_terminal_is_rejected",
+      "test_orchestration.OrchestrationTests.test_signed_failed_completion_cannot_advance_predecessor_frontier",
+      "test_orchestration.OrchestrationTests.test_package_root_does_not_export_unauthenticated_scheduler_aliases",
+      "test_orchestration.OrchestrationTests.test_authenticated_completion_and_multidimensional_capacity",
+      "test_orchestration.OrchestrationTests.test_value_ordering_and_durable_generation_are_identical",
+      "test_orchestration.OrchestrationTests.test_infeasible_high_score_does_not_consume_assignment_slot",
+      "test_orchestration.OrchestrationTests.test_package_owner_self_attestation_cannot_complete_predecessor",
+      "test_orchestration.OrchestrationTests.test_unsigned_completion_cannot_satisfy_predecessor",
+      "test_orchestration.OrchestrationTests.test_completion_cannot_predate_or_outlive_its_owner_generation",
+      "test_orchestration.OrchestrationTests.test_signed_completion_requires_real_durable_assignment_generation",
+      "test_orchestration.OrchestrationTests.test_resource_planner_rejects_package_outside_envelope",
+      "test_orchestration.OrchestrationTests.test_plan_rejects_envelope_not_identical_to_admitted_owner_state",
+      "test_orchestration.OrchestrationTests.test_plan_rejects_duplicate_and_unbounded_capacity_dimensions",
+      "test_orchestration.OrchestrationTests.test_worker_scope_is_canonicalized_before_matching",
+      "test_orchestration.OrchestrationTests.test_signed_source_receipt_caps_work_envelope_lifetime",
+      "test_orchestration.OrchestrationTests.test_repository_envelope_rejects_dirty_and_untracked_source",
+      "test_orchestration.OrchestrationTests.test_repository_envelope_binds_real_head_tree_and_remote"
+    ],
+    "required_order": [
+      "exact original 77-file source/tool admission",
+      "syntax only",
+      "two fresh checkouts with common accepted4, exact old/new2 and shared new regression",
+      "old3 required semantic assertion failures",
+      "after43 actual passes",
+      "required just fmt",
+      "post-format/source/tool/log identity",
+      "complete RESULT/MANIFEST"
+    ],
+    "only_ROOT_may_execute": true,
+    "author_has_executed": false
+  },
+  "source_admission": {
+    "bindings": {
+      "bytes": 10530,
+      "sha256": "59a4eb8a72894f0f5a12fc0ce3d309d1fa2944463cfdb6c9b20b679286015f99",
+      "git_blob": "5dae8a58fdd820935c8820b9bb7beeea902b1539"
+    },
+    "whole_semantic_reread_files": 6,
+    "whole_semantic_reread_bytes": 181860,
+    "whole_semantic_reread_lines": 4677,
+    "new_formal_audit_credit": 0,
+    "readset_is_fix_development_not_new_batch_coverage": true
+  },
+  "checks": {
+    "author_pure_JS_checks": 91,
+    "record": {
+      "bytes": 11281,
+      "sha256": "93cd8015258cd4266d1dc20752a92019158351ee554b29fce8359d68bb5b0a7f",
+      "git_blob": "480dd41e783630498188bbb3b3598f973f2e719b"
+    },
+    "old_diff_lines_compared": 46,
+    "new_diff_lines_compared": 397,
+    "unchanged_product_functions": 28,
+    "carrier_reversible_spans_from_actual_V2": 19,
+    "Python_compile": 0,
+    "native": 0,
+    "H": 0,
+    "ref_mutations": 0
+  },
+  "independent_peer": {
+    "status": "requested_after_higher_priority_N8_review",
+    "not_claimed_complete": true,
+    "expected_scope": "Final two product sources, new9-test module and exact diff; carrier delta can be reviewed separately by ROOT."
+  },
+  "gate_acceptance": "Require the original frozen H request to complete successfully with durable full logs, RESULT/MANIFEST and product_gate_complete=true; old3 must be exactly required semantic assertion failures; all43 unique exact test IDs must actually pass with zero errors/skips; just fmt must exit0 followed by unchanged tested/formatted/source/tool/log identities. No tests after formatting. A hard stop or incomplete result never closes a finding.",
+  "formatter_boundary": "The repository's just fmt Python selector excludes these tools files. Command success is required and recorded, but is not a Ruff validation of these3 sources.",
+  "retained_boundaries": [
+    "No schema, dependency, planner priority/resource algorithm, signature implementation or existing test changes.",
+    "Historical inconsistent queues are rejected; not silently repaired or resorted.",
+    "B67-01 after-capture output limit remains open.",
+    "B67-04/B67-05/B67-06 remain open.",
+    "No complete-repository or scientific/multimodal closure is inferred.",
+    "Actual publication parent remains ROOT-owned; native source overlay is explicit and is not a complete R19 checkout."
+  ],
+  "payload_count": 11,
+  "payload_bytes": 697408,
+  "payloads": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "bytes": 41722,
+      "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f",
+      "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+      "role": "product_postimage",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "bytes": 37968,
+      "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83",
+      "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+      "role": "product_postimage",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_orchestration_plan_binding.py",
+      "bytes": 13190,
+      "sha256": "197a3ecad1a27f46489b722a472bfa9896e3159cc5632f586e2d1cc7f1d5542a",
+      "git_blob": "70be9cd6513b542497e8735e5d5e075beea96d6a",
+      "role": "new_behavioral_regressions",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "B67_03_07.diff",
+      "bytes": 19647,
+      "sha256": "c206a31351d90f5a37a28b78ff8e848eacd15b7c6c0e7b1bf0a87e87ac27a7bf",
+      "git_blob": "e0aa7b17d59e39f3195354c3d7f874b5da0fc5d9",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "run_frozen_unittests.py",
+      "bytes": 2925,
+      "sha256": "43c5feedac5de20e16eef49cea72e277d4e8c8b93155935377fd0f6a623413e8",
+      "git_blob": "354766adf0ac40f6f79a585f484067c68dffa610",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "native_bootstrap.py",
+      "bytes": 20675,
+      "sha256": "a1d8ec1e1e3bc872345b982fef87dc779529771eafc69c4c7e84afb173daec9a",
+      "git_blob": "5e8e0311f2bd2d00015ff5d397e7c4f7a660bc2b",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "INPUT.json",
+      "bytes": 247866,
+      "sha256": "bbf8b424e882f77907173bdf34a8e34c7d71bb597e5fe0183750770e06efb5aa",
+      "git_blob": "5d5113c7a912225b3c99e65ffd6b45e188c4043b",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "H_PROCESS.json",
+      "bytes": 287153,
+      "sha256": "ccf5ee29f211b636a71a4f86af268e05ce6df623c45b8dfb3310d6f47521a0fe",
+      "git_blob": "67f38a26fd9463fb2dae045772a7a5c96f09e4c5",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "SOURCE_BINDINGS.json",
+      "bytes": 10530,
+      "sha256": "59a4eb8a72894f0f5a12fc0ce3d309d1fa2944463cfdb6c9b20b679286015f99",
+      "git_blob": "5dae8a58fdd820935c8820b9bb7beeea902b1539",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "AUTHOR_STATIC_CHECKS.json",
+      "bytes": 11281,
+      "sha256": "93cd8015258cd4266d1dc20752a92019158351ee554b29fce8359d68bb5b0a7f",
+      "git_blob": "480dd41e783630498188bbb3b3598f973f2e719b",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 4451,
+      "sha256": "2effaf8cc63e16361f9659cda22df7d4b6ccc8b762270c954baa99e33ef1c740",
+      "git_blob": "a09cf23a74382e4c80b0d33dd3fd37eee684b382",
+      "normal_full_fetch_verified": true
+    }
+  ]
+}

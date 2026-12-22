@@ -1,0 +1,2140 @@
+{
+  "schema": "hepta.latest_main.research_source_semantic_review.v1",
+  "reviewer": "/root/independent_review",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_source": {
+    "commit": "20b364bbb7d36da37a7d2015134468322d637412",
+    "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448"
+  },
+  "prior_full_merkle_and_identity_report": "73a9692491bc8ec278579d14de5d698264fac772",
+  "prior_product_source_review": "0a6b627b2303123c73eb30ffbc47c28bd5f6f837",
+  "classification": {
+    "normal_git_complete_source_fetch": true,
+    "semantic_fullread_files": 19,
+    "source_bytes": 177491,
+    "source_lines": 3842,
+    "additional_fullread_dependency_files": 3,
+    "additional_dependency_bytes": 27122,
+    "additional_dependency_lines": 783,
+    "native_confirmed_by_this_review": false,
+    "H_calls": 0,
+    "ref_updates": 0,
+    "product_edits": 0,
+    "formal_index_changed": false,
+    "formal_coverage_increment": 0,
+    "cryptanalysis_performed": false
+  },
+  "conclusion": "这 19 个源文件有实际算子、精确有限评估、离散 QVI 灵敏度/训练与可达逆编辑代码，不能概括为只有文档。它们尚不能单独支撑原始全模态 encoder 到同一共享参数全局 NDU 最优训练/推理已经闭合。源级发现一个具体的全状态比较形状检查漏项；其余限制按实际作用域列明，不把未执行当作已通过。",
+  "goal_map": [
+    {
+      "area": "HIA",
+      "observed": "终端风险选择、字级替换与 extent 接纳具有确定的有限程序和输入构造；已有保留证据收集入口。",
+      "remaining": "HIA 在此承担小范围可验证算子/接纳边界。没有自动求全模态模型最优组合的语言语义或求解器；本轮未独立收取所述历史机器执行证据。"
+    },
+    {
+      "area": "encoder / 初值",
+      "observed": "缓存 85 特征 gate 与 5 维外部归一化 QVI 输入都是实际接口。",
+      "remaining": "这批文件没有原始文字/声音/图片/视频 encoder 的端到端训练与生产绑定。它们不能证明原输入→初态链已经就绪。"
+    },
+    {
+      "area": "控制 / NDU",
+      "observed": "固定终端风险选择、固定 CVaR 配置、有限 law 下精确 DP、已存在的条件式 WSP→NDU 适配器均有代码。",
+      "remaining": "终端效用、平均逐世界 CVaR 价格、产品 NDU profile 与 N 系列隐式递归 NDU 是不同目标，必须显式映射。共享参数可实现集合及 law/codec 跳变仍不能用 rectangular Bellman/Merton 直觉代替。"
+    },
+    {
+      "area": "学习 / 推断",
+      "observed": "LP 与梯度三臂、完整离散 JVP/VJP/FD 比较训练、可达逆编辑的自由 forward 接纳均有可读实现。",
+      "remaining": "梯度一致性 passed 不等于质量提升；开放环可达不等于共享参数实现；float CE 界不是区间证书。本轮没有原生运行或新的数值结果。"
+    },
+    {
+      "area": "全局最优与规模",
+      "observed": "有限状态、固定 law、固定数据与指定参数子空间的定义较清楚。",
+      "remaining": "没有由本批源码得到全分布、全权重、原始全模态或连续 Merton 最优性证书。需要保留可行性、局部/有限改善、运行时可复现和全局最优的不同接收层。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "LM19-01",
+      "class": "source_confirmed_validation_gap",
+      "status": "OPEN_NO_PATCH_OR_NATIVE_TEST",
+      "severity": "moderate; protects full-state qualification",
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+      "git_blob": "03a7712e99faa54b454832b8d3c62415f04fb7ec",
+      "source_ranges": [
+        [
+          21,
+          26
+        ],
+        [
+          66,
+          74
+        ]
+      ],
+      "description": "compare(v, base) 使用 zip 截取较短长度，未验证非空及两个长度均等于该 world 的实际状态数。E6/R3 文件有完整字节 pin，但文件身份并不代替 values_exact 的形状契约。",
+      "consequence": "若绑定的参考文件被错误构造为截短向量，缺失尾部状态不进入 negative_states，可能把并非已核完整状态的比较当作全状态无退化。空参考会抛错；不等长非空才是此漏项。",
+      "counterexample": {
+        "candidate_values": [
+          1,
+          -1
+        ],
+        "truncated_reference": [
+          0
+        ],
+        "zip_deltas": [
+          1
+        ],
+        "reported_negative_states": 0,
+        "reported_positive_root": true,
+        "uncompared_state_index": 1,
+        "interpretation": "完整参考若是 [0,0]，第二状态会显示 -1；本例纯 JS 等价演示 zip 截断，不是执行 Python 原脚本或证明现存数据错误。"
+      },
+      "observed_current_data_corruption": false,
+      "current_saved_result_invalidated": false,
+      "suggested_minimal_fix": "在 compare 或其调用入口显式要求非空，len(v)==len(base)==world_state_count；对两份参考及每个实际评价向量执行同一检查。保留所有原比较与资格门。",
+      "required_regression": "等长正常参考原行为不变；空、较短、较长参考及与 world_state_count 不一致均拒绝。只给候选修复建议，本轮未修改源码或运行测试。"
+    }
+  ],
+  "execution_boundaries": [
+    "collect_retained.py 的原始 native/VM 次数属于它准备验证的保存材料；本轮没有用阅读脚本替代实际历史结果接收。",
+    "train_compare.rs 的 passed 面向数值导数/轨迹/计数及冻结 head，不承诺 CE 或准确率改善。",
+    "run_reachable_inverse.py 的子进程捕获没有内建 timeout/字节上限；边界化执行需独立外层 owner。write_text 不等于 fsync durable。未据此断言已有外层载体缺少约束。",
+    "两份 module_audit/source Rust 文件与原产品同 blob，新增 research 路径不代表新增产品实现。",
+    "所有范围均为此固定 main commit；不自动迁移到后续 R19 或其他 refs。"
+  ],
+  "exact_source_copies": [
+    {
+      "research_path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs",
+      "actual_path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "kind": "exact existing source identity; separate new research pathname"
+    },
+    {
+      "research_path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs",
+      "actual_path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "git_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "kind": "exact existing source identity; separate new research pathname"
+    }
+  ],
+  "files": [
+    {
+      "path": "research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia",
+      "bytes": 2174,
+      "sha256": "4b9b87aaf843d223f557a9ff26d5ebae7dda3a2a7c352afd07eda703c3549f7b",
+      "git_blob": "e125f2845b1318bbc8604c109e56d89c383c8014",
+      "lines": 63,
+      "semantic_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_terminal_risk_selector_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "40b8fd86684b4f259e8e89542e7a48f55502d446"
+        },
+        {
+          "tree": "40b8fd86684b4f259e8e89542e7a48f55502d446",
+          "name": "selector.hia",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "e125f2845b1318bbc8604c109e56d89c383c8014",
+          "bytes": 2174
+        }
+      ],
+      "title": "HIA 终端风险选择器",
+      "implementation": "六个 u32 参数承载三个 binary64 数的高低字。先规范化负零，检查 p、下阈值、上阈值的取值域，再以严格阈值比较返回 0、4 或 5。程序无副作用、无循环。",
+      "scope_and_limits": "这是一个具体的终端控制算子；阈值的风险意义由外部输入契约绑定。源码没有 encoder、连续控制求解或模型训练。",
+      "class": "HIA_pure_program",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py",
+      "bytes": 2429,
+      "sha256": "eb58c69237aa2f0a4f062daa58585aa04149767f67626b5cccd4c6cff65036f5",
+      "git_blob": "50662d6e74e83dc242a1a29a06b40b3ab7921340",
+      "lines": 53,
+      "semantic_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_terminal_risk_selector_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "40b8fd86684b4f259e8e89542e7a48f55502d446"
+        },
+        {
+          "tree": "40b8fd86684b4f259e8e89542e7a48f55502d446",
+          "name": "core_builder.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "50662d6e74e83dc242a1a29a06b40b3ab7921340",
+          "bytes": 2429
+        }
+      ],
+      "title": "HIA Core 构造器",
+      "implementation": "生成单入口、六参数、至多 64 操作的 hepta.hia.program.v8 Core 与匹配汇编；常量复用及操作编号确定。",
+      "scope_and_limits": "构造器不是类型检查器或原生编译器。形状与操作数上限用 Python assert，复用时须保留断言及独立验证器。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py",
+      "bytes": 10220,
+      "sha256": "2c5910476e468f8aec752015ba8042ccc1c46e655a49340c0219a5219812422d",
+      "git_blob": "af87a24241403e7c2b086a6d95bf25c55fc6df85",
+      "lines": 203,
+      "semantic_ranges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_terminal_risk_selector_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "40b8fd86684b4f259e8e89542e7a48f55502d446"
+        },
+        {
+          "tree": "40b8fd86684b4f259e8e89542e7a48f55502d446",
+          "name": "build_inputs.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "af87a24241403e7c2b086a6d95bf25c55fc6df85",
+          "bytes": 10220
+        }
+      ],
+      "title": "风险阈值与工作负载构造",
+      "implementation": "用 Fraction 从三个实际损益直接计算期望效用；另由代数阈值生成 binary64 内向边界，检查相邻浮点数与严格决策等价。覆盖负零、次正规数、无穷、NaN 和组合错误。产物采用 xb 创建。",
+      "scope_and_limits": "固定 eta、lambda 下的终端效用不等于多步全局 NDU。代码明确未运行 Actor、模型、DP 或原生程序；机器码 refinement 仍依赖独立检查器。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py",
+      "bytes": 9201,
+      "sha256": "11d80e7d8254418b580dc065bcf794c6c9dce913060f2418745efcd72768c36f",
+      "git_blob": "0c10431153b66535972128ff707cf65502fea5b0",
+      "lines": 109,
+      "semantic_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_terminal_risk_selector_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "40b8fd86684b4f259e8e89542e7a48f55502d446"
+        },
+        {
+          "tree": "40b8fd86684b4f259e8e89542e7a48f55502d446",
+          "name": "collect_retained.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "0c10431153b66535972128ff707cf65502fea5b0",
+          "bytes": 9201
+        }
+      ],
+      "title": "保留证据收集",
+      "implementation": "校验分片、整件、既有原始 job 身份、native/VM 观察值、五条已保存证明义务及按 context 归属的成本；保留未知外部发现成本和不采用模型的标记。",
+      "scope_and_limits": "这是既有证据的复核程序。仅阅读本源不能确认其所述 2,516 次 native、2,516 次 VM 或证明器实际运行。save 使用 exists/write_bytes，不能当作一般并发安全的原子写入器。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_hia_actual196_admission_20261221_0b80/extent.hia",
+      "bytes": 1877,
+      "sha256": "fd5cc84b70a141c88d32fa2995dd46ecdffec21a084dc98b8aa2b360fe7fa57f",
+      "git_blob": "7283ba57b6378c3dc03afb8361f01894453f68cc",
+      "lines": 49,
+      "semantic_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_actual196_admission_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "d5e8d857df31de665dceefa95763f696fb7e2c50"
+        },
+        {
+          "tree": "d5e8d857df31de665dceefa95763f696fb7e2c50",
+          "name": "extent.hia",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "7283ba57b6378c3dc03afb8361f01894453f68cc",
+          "bytes": 1877
+        }
+      ],
+      "title": "HIA 文件与张量范围门",
+      "implementation": "u32 输入扩宽到 u64 后检查 header、tensor、单个 F64 元素范围及索引；限制文件不超过 2^31 字节，张量长度至少 8 且为 8 的倍数，拒绝 index_hi 非零。",
+      "scope_and_limits": "只证明调用者声明的范围关系。实际文件、header 解析和张量身份仍须由调用者绑定。",
+      "class": "HIA_pure_program",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_hia_actual196_admission_20261221_0b80/word.hia",
+      "bytes": 939,
+      "sha256": "dc959c56e11a782c4ae786296fb70b9a44912b3b38f956934b1df264b4f9dfc5",
+      "git_blob": "ac44a069da44b99d20a1adeb9eaf8a1c04adc23f",
+      "lines": 23,
+      "semantic_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_hia_actual196_admission_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "d5e8d857df31de665dceefa95763f696fb7e2c50"
+        },
+        {
+          "tree": "d5e8d857df31de665dceefa95763f696fb7e2c50",
+          "name": "word.hia",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "ac44a069da44b99d20a1adeb9eaf8a1c04adc23f",
+          "bytes": 939
+        }
+      ],
+      "title": "HIA F64 字门",
+      "implementation": "按位比对 expected 与 observed，并检查 expected、replacement 的指数位排除无穷/NaN，返回独立错误位。",
+      "scope_and_limits": "该门不判定替换值的模型质量，也不认证 checkpoint、张量形状或原始读取过程。",
+      "class": "HIA_pure_program",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs",
+      "bytes": 20378,
+      "sha256": "7e76375ec124f66be95ca9f534a6cd0b8ad4593a4d7d05b3a04ac3aadba2ec97",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "lines": 562,
+      "semantic_ranges": [
+        [
+          1,
+          562
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_aware_three_arm_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "f092c90d6cde40c4a12e7841c90d10118f584bf9"
+        },
+        {
+          "tree": "f092c90d6cde40c4a12e7841c90d10118f584bf9",
+          "name": "module_audit",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "aec8afd51c794426ca573cbf72f5b2e488b1cdf8"
+        },
+        {
+          "tree": "aec8afd51c794426ca573cbf72f5b2e488b1cdf8",
+          "name": "source",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "630f29901d1212cb0741d2241aa28a4f99ebf915"
+        },
+        {
+          "tree": "630f29901d1212cb0741d2241aa28a4f99ebf915",
+          "name": "planner_weight.main.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+          "bytes": 20378
+        }
+      ],
+      "title": "产品 WSP→NDU 适配器的研究副本",
+      "implementation": "真正调用现有 NDU planner；缺少上下文、注册价格或成本观察即 Unpriced。完整输入绑定 objective、generation、candidate/base、owner、资源预约，使用保守质量端点和上界风险/资源。",
+      "scope_and_limits": "与 codex-rs/hepta-control-plane/src/planner_weight.rs 同 blob。状态限于 ConditionalScenario 或 ProfileBoundAdvisory；不执行参数更新、激活、全状态净收益证明或全权重最优证明。",
+      "class": "existing_product_source_snapshot",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs",
+      "bytes": 12185,
+      "sha256": "fe20f12d3c77cbca9cc50e135cbeb3811aad9a0bb355f2e581a7fb9b4b049461",
+      "git_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "lines": 368,
+      "semantic_ranges": [
+        [
+          1,
+          368
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_aware_three_arm_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "f092c90d6cde40c4a12e7841c90d10118f584bf9"
+        },
+        {
+          "tree": "f092c90d6cde40c4a12e7841c90d10118f584bf9",
+          "name": "module_audit",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "aec8afd51c794426ca573cbf72f5b2e488b1cdf8"
+        },
+        {
+          "tree": "aec8afd51c794426ca573cbf72f5b2e488b1cdf8",
+          "name": "source",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "630f29901d1212cb0741d2241aa28a4f99ebf915"
+        },
+        {
+          "tree": "630f29901d1212cb0741d2241aa28a4f99ebf915",
+          "name": "weight_edit.main.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+          "bytes": 12185
+        }
+      ],
+      "title": "产品仿射权重编译器的研究副本",
+      "implementation": "两次重正交化行 QR 求冻结特征的仿射编辑；检查声明的事件/decoder 配对、重复特征冲突、数值秩、正交性、实际浮点 L2 及全部输入行残差。",
+      "scope_and_limits": "与 codex-rs/hepta-neuron/src/weight_edit.rs 同 blob。最小范数解释属于可行实数系统；返回 F64 候选还需实际 decoder、精确参数预算与质量门。NduValue 枚举本身不证明目标确为 NDU。",
+      "class": "existing_product_source_snapshot",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py",
+      "bytes": 9939,
+      "sha256": "c91f2b0baa3c9dd851cdc27c0704ebb7d1180cc256b12587ae455bace025ea43",
+      "git_blob": "f5759a2ea20c15e2d6fffa6459ea27963b9f44f0",
+      "lines": 146,
+      "semantic_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_aware_three_arm_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "f092c90d6cde40c4a12e7841c90d10118f584bf9"
+        },
+        {
+          "tree": "f092c90d6cde40c4a12e7841c90d10118f584bf9",
+          "name": "root_aware_edit",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "7af0be3bdbab528fb5228f854f603becb23b81eb"
+        },
+        {
+          "tree": "7af0be3bdbab528fb5228f854f603becb23b81eb",
+          "name": "fit.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "f5759a2ea20c15e2d6fffa6459ea27963b9f44f0",
+          "bytes": 9939
+        }
+      ],
+      "title": "根节点感知三臂构造",
+      "implementation": "从 76,984 个绑定缓存状态中取得 22,545 条保护约束及一个目标；比较最小 L∞ LP 与两个同为 86 可训练参数的梯度基线，后者包含 Adam 与 L-BFGS。输出 87 个 F64 字，其中 alpha 固定为 1。",
+      "scope_and_limits": "复用了既有 feature/teacher/value 字，未重新跑原始 Actor 或 encoder。每臂失败独立保留；顶层 completed 只表示已处理全部尝试，不意味着全部优化成功。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+      "bytes": 8506,
+      "sha256": "e9ed88509973c2e5cbfbffeffb09a7be976f26c679c825fa35d0a4208430b390",
+      "git_blob": "03a7712e99faa54b454832b8d3c62415f04fb7ec",
+      "lines": 109,
+      "semantic_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_root_aware_three_arm_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "f092c90d6cde40c4a12e7841c90d10118f584bf9"
+        },
+        {
+          "tree": "f092c90d6cde40c4a12e7841c90d10118f584bf9",
+          "name": "root_aware_edit",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "7af0be3bdbab528fb5228f854f603becb23b81eb"
+        },
+        {
+          "tree": "7af0be3bdbab528fb5228f854f603becb23b81eb",
+          "name": "evaluate.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "03a7712e99faa54b454832b8d3c62415f04fb7ec",
+          "bytes": 8506
+        }
+      ],
+      "title": "实际 residual gate 与精确 DP 评估",
+      "implementation": "对 177 个固定世界逐状态运行真实标量 gate，构造合法动作；在 independent、learned 两个固定 law 下以 Fraction DP 比较 E6/R3 的全状态及根值。开发资格要求 E6 无负状态并有正根。",
+      "scope_and_limits": "只覆盖有限开发图和缓存特征，无新 heldout、无原始 encoder、无生产授权。compare() 缺少等长校验，截短参考向量可能遗漏后续状态退化，详见 LM19-01。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py",
+      "bytes": 8442,
+      "sha256": "2bb94a3ff4f99abf5ef843929f003e1f4b66b54eaef803cead5d997b894f2cb3",
+      "git_blob": "1370d14916ebc61affd337c7199baaab869b8f09",
+      "lines": 152,
+      "semantic_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_stop_terminal_risk_20261221_0b80",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "85d3dbf781de1c34cadda70bfd01ed7bbc65c78f"
+        },
+        {
+          "tree": "85d3dbf781de1c34cadda70bfd01ed7bbc65c78f",
+          "name": "exact_terminal_risk.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "1370d14916ebc61affd337c7199baaab869b8f09",
+          "bytes": 8442
+        }
+      ],
+      "title": "固定停止 CVaR 配置",
+      "implementation": "在合成固定终端 prior/fee 下枚举 eta 原子，将各子问题转为带符号风险的 fractional knapsack，并与确定性策略两两混合的独立精确参考比较。",
+      "scope_and_limits": "非负增益 p≥1/2、固定停止分布和固定损益是必要条件。没有优化停止规则、动态 law 或同一神经参数；合成参考结果不能外推真实 checkpoint。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py",
+      "bytes": 3660,
+      "sha256": "5660c0662759dfbcf7d4c543078281987f5c6e91e579db475d4032d7627f5406",
+      "git_blob": "df93eef53ca51fef27ff7c6200bc27d3307bdd70",
+      "lines": 61,
+      "semantic_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "research",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "5ea69ead4c47ad10a4218a7b86955db2f68a970d"
+        },
+        {
+          "tree": "5ea69ead4c47ad10a4218a7b86955db2f68a970d",
+          "name": "wsp_e6_guard_bp_confirm64_20261221_a467",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "ec0184a8b353d7b8aee5df7b9ea15fd198d83684"
+        },
+        {
+          "tree": "ec0184a8b353d7b8aee5df7b9ea15fd198d83684",
+          "name": "source",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "17f30157393dd922a55d0c777fc117b7f64265f6"
+        },
+        {
+          "tree": "17f30157393dd922a55d0c777fc117b7f64265f6",
+          "name": "e6_comparison_v1",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "8b656ce256d6f3a352e317fca59f859a09abdee6"
+        },
+        {
+          "tree": "8b656ce256d6f3a352e317fca59f859a09abdee6",
+          "name": "analyze_ndu.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "df93eef53ca51fef27ff7c6200bc27d3307bdd70",
+          "bytes": 3660
+        }
+      ],
+      "title": "固定候选族的价格条件",
+      "implementation": "用 Fraction 计算 U-cN-lambdaR 的支配关系，以及另一价格为零时的单轴最优区间。风险项明确是平均逐世界 CVaR95。",
+      "scope_and_limits": "不是 pooled CVaR，不是 N 系列的递归隐式 NDU，也不是完整二维价格面或全模型最优；源码保留 no_population_guarantee/no_adoption。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/boundary_channels_20261221/channels.rs",
+      "bytes": 4961,
+      "sha256": "b9b3132c434e045c73746174e9e10350b9ecbabbb33b089e517d1b0de26cc1ee",
+      "git_blob": "2a01e9b0de4cf999cf03d5ce9a092c6a67e452a7",
+      "lines": 152,
+      "semantic_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "boundary_channels_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "e3b116e8bdcdec4a513cb329df1dc421ac0d9164"
+        },
+        {
+          "tree": "e3b116e8bdcdec4a513cb329df1dc421ac0d9164",
+          "name": "channels.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "2a01e9b0de4cf999cf03d5ce9a092c6a67e452a7",
+          "bytes": 4961
+        }
+      ],
+      "title": "边界包含的参考价值通道",
+      "implementation": "在距离 0..0.005 使用命中概率、贴现命中与 16 点 Gauss–Legendre 积分，外部范围委托原 baseline；十个 tangent 与五个输出均须有限。",
+      "scope_and_limits": "实际近边界数值参考实现依赖 libm 与积分精度。它不单独证明连续自由边界解、全局控制最优或 encoder；原 baseline 接纳契约仍是依赖。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+      "bytes": 12199,
+      "sha256": "daa342cf10e57e2763bef366355a8ea4dacefc046cdef2967c624c5e4a798896",
+      "git_blob": "e828649cbeee818b692b1b6e19e65563b9ffa59c",
+      "lines": 323,
+      "semantic_ranges": [
+        [
+          1,
+          323
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "qvi_sensitivity_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+        },
+        {
+          "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+          "name": "tangent.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "e828649cbeee818b692b1b6e19e65563b9ffa59c",
+          "bytes": 12199
+        }
+      ],
+      "title": "离散 QVI 前向敏感度",
+      "implementation": "复用原始完整 primal 轨迹，传播 learned initial boundary、归一化 B3 reset deposition、active/age/escape 概率流、反馈观测、上下层边界输入和 readout 的 JVP。",
+      "scope_and_limits": "对象为 166 参数、8 cells、5 个外部归一化特征的离散分类器。不是连续 PDE 误差证明，也不是原始全模态 encoder 的梯度。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+      "bytes": 9345,
+      "sha256": "edf41821178b2425b1274ed06962a0c07a273e04dc5b996da56ab8246d7bbcfb",
+      "git_blob": "9f76481eb88c6fd53fbc44844cbf09b92b0ce618",
+      "lines": 191,
+      "semantic_ranges": [
+        [
+          1,
+          191
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "qvi_sensitivity_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+        },
+        {
+          "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+          "name": "reverse.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "9f76481eb88c6fd53fbc44844cbf09b92b0ce618",
+          "bytes": 9345
+        }
+      ],
+      "title": "离散 QVI 反向敏感度",
+      "implementation": "单次 reverse sweep 转置同一离散步；覆盖新边界坐标下的 reset release、FIFO、escape、观测与初始 deposition，返回全部参数和输入梯度。",
+      "scope_and_limits": "与已读取 primal/JVP 数据流相符，但本轮未执行 dot-product 或有限差分门。渐近复杂度针对实现的离散状态。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+      "bytes": 18982,
+      "sha256": "cb388c914a051e4eec95fe239ab23548ccf31006e3e881ad44a82de5cc87b6af",
+      "git_blob": "a2d1734d8c9675f6fea23c587bb1c69cbabe0024",
+      "lines": 466,
+      "semantic_ranges": [
+        [
+          1,
+          466
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "qvi_sensitivity_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+        },
+        {
+          "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+          "name": "train_compare.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "a2d1734d8c9675f6fea23c587bb1c69cbabe0024",
+          "bytes": 18982
+        }
+      ],
+      "title": "三种梯度计算的真实训练驱动",
+      "implementation": "固定 rank-4 DCT 子空间更新 76 个 body 参数，90 个 head 参数保持按位不变；比较 reverse、4 个 JVP、central FD。先做 166 坐标×两步长 CE 门，再做 25×32 样本更新和前后 1,495 个开发样本评估。",
+      "scope_and_limits": "passed 检查梯度/轨迹一致性、计数和 head 不变，不要求 CE 或准确率改善。协议入口只检查 schema 子串，完整冻结身份须由外层执行载体保证。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/reachable_inverse_20261221/reachability.rs",
+      "bytes": 13420,
+      "sha256": "e474856bd0a332817810a7ef0506803978d7626003c49360ec78d92dd9d28e3e",
+      "git_blob": "f177731e41fdbf19a0176e2afc2a62e78527122e",
+      "lines": 324,
+      "semantic_ranges": [
+        [
+          1,
+          324
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "reachable_inverse_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "70aecf59017de4c4ad83762eea6d5608ee66cfa4"
+        },
+        {
+          "tree": "70aecf59017de4c4ad83762eea6d5608ee66cfa4",
+          "name": "reachability.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "f177731e41fdbf19a0176e2afc2a62e78527122e",
+          "bytes": 13420
+        }
+      ],
+      "title": "前向可达性缩放",
+      "implementation": "对 256 个 fit 样本的 80×4 个上层状态约束计算共同向量 beta，保留 beta=0；按原实际浮点次序复核四个 scale 的严格 q、边界和速度，再输出收缩目标。",
+      "scope_and_limits": "开放环边界轨迹可达不等于共享参数可同时实现。零 beta 不代表进展。该模块不导入 BP/JVP；源码阅读不确认原生可行性。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/reachable_inverse_20261221/reachable_targets.py",
+      "bytes": 6865,
+      "sha256": "10c602dc48b22cd7e776a7484c55ca8cea07562790b11f073803756c4b4a42a1",
+      "git_blob": "c5f8c145b2e8f9f45f04057918abdf4fc5144473",
+      "lines": 114,
+      "semantic_ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "reachable_inverse_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "70aecf59017de4c4ad83762eea6d5608ee66cfa4"
+        },
+        {
+          "tree": "70aecf59017de4c4ad83762eea6d5608ee66cfa4",
+          "name": "reachable_targets.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "c5f8c145b2e8f9f45f04057918abdf4fc5144473",
+          "bytes": 6865
+        }
+      ],
+      "title": "固定 head 目标与 CE 界诊断",
+      "implementation": "使用 e_y-softmax 的 ridge 方向，保留未截断方向，逐样本整向量截断，并精确核对 beta 收缩后的文件；记录含求解残差修正的四尺度固定 head CE 界。",
+      "scope_and_limits": "Hessian ≤1/2 给出 alpha(1-alpha/4) 项，公式相符。代码明确为浮点诊断，不是区间证书或拟合 body 的下降保证。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+      "bytes": 21769,
+      "sha256": "e869d471fb4ef8eb5e42d035e40a487fcf227f04e2c06e728a2403a6c40375ca",
+      "git_blob": "5a28261949b671fc727573fc426ef7c20f01fc5b",
+      "lines": 374,
+      "semantic_ranges": [
+        [
+          1,
+          374
+        ]
+      ],
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "reachable_inverse_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "70aecf59017de4c4ad83762eea6d5608ee66cfa4"
+        },
+        {
+          "tree": "70aecf59017de4c4ad83762eea6d5608ee66cfa4",
+          "name": "run_reachable_inverse.py",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "5a28261949b671fc727573fc426ef7c20f01fc5b",
+          "bytes": 21769
+        }
+      ],
+      "title": "可达逆编辑执行编排",
+      "implementation": "串接 fit-only 目标、可达性、collocation、回归和新自由 forward；选择要求严格 CE 下降且正确数量不减，最终按位检查只改注册的 32 个上层 body 参数，选择结束才评估 development。",
+      "scope_and_limits": "保留失败候选和未知 worker 计数；然而子进程 capture_output 没有自身 timeout/字节上限，write_text 也不保证 fsync 持久性。边界化执行与终态证据须由外部 owner 保证。",
+      "class": "research_source",
+      "source_confirmed": true,
+      "native_confirmed_by_this_review": false
+    }
+  ],
+  "additional_dependencies": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "lines": 541,
+      "semantic_ranges": [
+        [
+          1,
+          541
+        ]
+      ],
+      "whole_semantic_read": true,
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "codex-rs",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "72e4b67887554cc41f7750496b1edd9687cde22c"
+        },
+        {
+          "tree": "72e4b67887554cc41f7750496b1edd9687cde22c",
+          "name": "hepta-neuron",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "14bf2d8cf0cecaf7ca438b974980abb5efcb3534"
+        },
+        {
+          "tree": "14bf2d8cf0cecaf7ca438b974980abb5efcb3534",
+          "name": "src",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "0937e89f84de7283fe8145fff11a7dd9edd1b698"
+        },
+        {
+          "tree": "0937e89f84de7283fe8145fff11a7dd9edd1b698",
+          "name": "hcsn_qvi.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+          "bytes": 18313
+        }
+      ],
+      "scope": "已全文核对离散 primal，166 参数、8 cells、active/age/escape 流与新边界 reset frame。",
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "bytes": 4953,
+      "sha256": "b23015a2ba27fd0059d65ed01a9ca943a4d3e277eb6eb9b41d0eaa0241225c97",
+      "git_blob": "0010eba03114e207b19a000f76a13d50db6d73af",
+      "lines": 146,
+      "semantic_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "whole_semantic_read": true,
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "qvi_sensitivity_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+        },
+        {
+          "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+          "name": "training_common.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "0010eba03114e207b19a000f76a13d50db6d73af",
+          "bytes": 4953
+        }
+      ],
+      "scope": "已全文核对冻结参数、DCT basis、数据及指标辅助函数。",
+      "native_confirmed_by_this_review": false
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_preflight.rs",
+      "bytes": 3856,
+      "sha256": "36b31a9b4f3a9e1b97beda7dc60b2afc9f307e48a128c64194115e047c977f90",
+      "git_blob": "aeeaf23be6d2e1897c4c44e36e55339bca6a50cc",
+      "lines": 96,
+      "semantic_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "whole_semantic_read": true,
+      "tree_chain": [
+        {
+          "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+          "name": "tools",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "37a1079ef5457c95429c5164e09facd03f2d8ea5"
+        },
+        {
+          "tree": "37a1079ef5457c95429c5164e09facd03f2d8ea5",
+          "name": "hcsn",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "4e7eadeab3750044f07f7b77952f8004de2340dd"
+        },
+        {
+          "tree": "4e7eadeab3750044f07f7b77952f8004de2340dd",
+          "name": "qvi_sensitivity_20261221",
+          "type": "tree",
+          "mode": "040000",
+          "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+        },
+        {
+          "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+          "name": "training_preflight.rs",
+          "type": "blob",
+          "mode": "100644",
+          "sha": "aeeaf23be6d2e1897c4c44e36e55339bca6a50cc",
+          "bytes": 3856
+        }
+      ],
+      "scope": "已全文核对全坐标两步长有限差分 CE 预检。",
+      "native_confirmed_by_this_review": false
+    }
+  ],
+  "actual_static_identity_checks": {
+    "checks": 237,
+    "rows": [
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_terminal_risk_selector_20261221_0b80/core_builder.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_terminal_risk_selector_20261221_0b80/build_inputs.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_terminal_risk_selector_20261221_0b80/collect_retained.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/extent.hia:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_actual196_admission_20261221_0b80/extent.hia",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_actual196_admission_20261221_0b80/extent.hia",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/word.hia:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/word.hia:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_actual196_admission_20261221_0b80/word.hia:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/word.hia:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/word.hia:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_hia_actual196_admission_20261221_0b80/word.hia:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_hia_actual196_admission_20261221_0b80/word.hia:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_hia_actual196_admission_20261221_0b80/word.hia:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_hia_actual196_admission_20261221_0b80/word.hia",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_hia_actual196_admission_20261221_0b80/word.hia",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:4",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs:4",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/planner_weight.main.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:3",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:4",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs:4",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_root_aware_three_arm_20261221_0b80/module_audit/source/weight_edit.main.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:3",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/fit.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:3",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_root_aware_three_arm_20261221_0b80/root_aware_edit/evaluate.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py:2",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_stop_terminal_risk_20261221_0b80/exact_terminal_risk.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:3",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:3",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:3",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:4",
+        "passed": true
+      },
+      {
+        "check": "path component research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py:4",
+        "passed": true
+      },
+      {
+        "check": "exact leaf research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval research/wsp_e6_guard_bp_confirm64_20261221_a467/source/e6_comparison_v1/analyze_ndu.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/boundary_channels_20261221/channels.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/boundary_channels_20261221/channels.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/boundary_channels_20261221/channels.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/boundary_channels_20261221/channels.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/boundary_channels_20261221/channels.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/boundary_channels_20261221/channels.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/boundary_channels_20261221/channels.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/boundary_channels_20261221/channels.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/boundary_channels_20261221/channels.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/boundary_channels_20261221/channels.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/boundary_channels_20261221/channels.rs:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/boundary_channels_20261221/channels.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/boundary_channels_20261221/channels.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/tangent.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/tangent.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/tangent.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/tangent.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/tangent.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/tangent.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/tangent.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/tangent.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/tangent.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/tangent.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/tangent.rs:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/reverse.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/reverse.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/reverse.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/reverse.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/reverse.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/reverse.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/reverse.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/reverse.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/reverse.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/reverse.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/reverse.rs:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/qvi_sensitivity_20261221/train_compare.rs:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachability.rs:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachability.rs:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachability.rs:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachability.rs:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachability.rs:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachability.rs:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachability.rs:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachability.rs:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachability.rs:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachability.rs:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachability.rs:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/reachable_inverse_20261221/reachability.rs",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/reachable_inverse_20261221/reachability.rs",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachable_targets.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachable_targets.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachable_targets.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachable_targets.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachable_targets.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachable_targets.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachable_targets.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachable_targets.py:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/reachable_targets.py:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/reachable_targets.py:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/reachable_targets.py:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/reachable_inverse_20261221/reachable_targets.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/reachable_inverse_20261221/reachable_targets.py",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:0",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:0",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:0",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:1",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:1",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:1",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:2",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:2",
+        "passed": true
+      },
+      {
+        "check": "ancestor directory tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:2",
+        "passed": true
+      },
+      {
+        "check": "complete cached tree tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:3",
+        "passed": true
+      },
+      {
+        "check": "path component tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py:3",
+        "passed": true
+      },
+      {
+        "check": "exact leaf tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+        "passed": true
+      },
+      {
+        "check": "full source semantic interval tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+        "passed": true
+      },
+      {
+        "check": "planner source-copy identity",
+        "passed": true
+      },
+      {
+        "check": "affine edit source-copy identity",
+        "passed": true
+      }
+    ],
+    "all_passed": true
+  },
+  "method": "逐文件正常 Git 全文接收、完整语义阅读和 direct shallow-tree 祖先绑定；237 项纯 JS 检查核路径/树/完整读取区间与两份源码同一性。哈希和结构检查不替代语义阅读。记录本轮有限范围，不修改 ROOT 正式覆盖索引。"
+}

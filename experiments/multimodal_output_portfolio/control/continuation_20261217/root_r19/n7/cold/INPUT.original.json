@@ -1,0 +1,677 @@
+{
+  "schema": "video-bias-joint-event-cold.v1",
+  "phase": "cold",
+  "cpu_affinity": [
+    5
+  ],
+  "budget": {
+    "work_cpu": 300,
+    "work_wall": 420,
+    "publish_cpu": 320,
+    "publish_wall": 460,
+    "memory_bytes": 2147483648,
+    "swap_bytes": 0,
+    "cpu_quota_percent": 100,
+    "total_output_bytes": 268435456,
+    "single_file_bytes": 8388608,
+    "total_input_bytes": 2147483648,
+    "service_seconds": 470
+  },
+  "sources": {
+    "neural_media_codecs.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "neural_media_model.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "neural_media_tree.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/neural_media_tree.py",
+      "bytes": 24665,
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f"
+    },
+    "recursive_ndu_adjoint.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f"
+    },
+    "neural_ndu_bridge.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/neural_ndu_bridge.py",
+      "bytes": 8779,
+      "sha256": "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6",
+      "git_blob": "9ec11c09d1b2016801296f6d8518a77df92aaa7b"
+    },
+    "shared_ndu_step.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/shared_ndu_step.py",
+      "bytes": 25353,
+      "sha256": "dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13",
+      "git_blob": "bcdbd667b56a6ae5ea01c13283308801ca33bbc1"
+    },
+    "worker_helpers.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/worker_helpers.py",
+      "bytes": 53465,
+      "sha256": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+      "git_blob": "97481871a5e3907985dc8bc9cbfa88364450a4d8"
+    },
+    "actual_ndu_assessment.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/actual_ndu_assessment.py",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "empirical_entropic_interval.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/empirical_entropic_interval.py",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "primal32_adjoint64.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/primal32_adjoint64.py",
+      "bytes": 15952,
+      "sha256": "872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f",
+      "git_blob": "6072b1074c5e68543b494dda9a62709d829f7ca4"
+    },
+    "joint_ndu_bundle.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/joint_ndu_bundle.py",
+      "bytes": 46504,
+      "sha256": "aedb6f77b8adb2d128d9d4ce10f311aaa4a47109b8f5c51ffb9429749bccc275",
+      "git_blob": "14f1faff3bb5baea782a44177ea069b48f3b43b6"
+    },
+    "anchored_norm_matrix.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/anchored_norm_matrix.py",
+      "bytes": 33879,
+      "sha256": "9a079b3be4c80c99655bca356da20cada0a40aaa2b114a3719aba496d6355cc0",
+      "git_blob": "bd96fecf9b6c8477bbf005d935eb24a24bdcdf01"
+    },
+    "collect_common_objectives.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/collect_common_objectives.py",
+      "bytes": 41181,
+      "sha256": "e9324575e7d69ff2ca47ddfd6ca1776e3f0db4dcbb6fdda93ffa8759a1e4c3d8",
+      "git_blob": "9f9be310766d9dffebd7336c936b8afbc80705e7"
+    },
+    "contract_common_objectives.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/contract_common_objectives.py",
+      "bytes": 8281,
+      "sha256": "d4516a2c54cb514d4753d9bc278858d7702fd6499c18b403ac4d78ae8c13b4d4",
+      "git_blob": "28961855be5584b30185bdefc660e6d2c41166e5"
+    },
+    "certify_target_objectives.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/certify_target_objectives.py",
+      "bytes": 10256,
+      "sha256": "784d85692e49db519363d81b83dbb98b76ae6940951f1562e3981ed664b5fda6",
+      "git_blob": "7a0492e62144d2ff9f530edfbb57427e2daf2862"
+    },
+    "common_seed_admission.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/common_seed_admission.py",
+      "bytes": 13684,
+      "sha256": "8999ef0001b58a2507b510adc2285c20a4290186bb0b3e443e422fb90581cb09",
+      "git_blob": "9ceb8b179ecad17e381749344f3f3d5d76789538"
+    },
+    "common_actual_family.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/common_actual_family.py",
+      "bytes": 23859,
+      "sha256": "ab142aa7665a8c055edee18ab4fef54b4b7df992d3e4e7e16f9f54bff68cca3c",
+      "git_blob": "35384a095f39808457a898214500b093fe51d431"
+    },
+    "common_selection.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/common_selection.py",
+      "bytes": 7774,
+      "sha256": "c6c6d56625a7875c76ba058bd88902c594c5640b34680a9bfb3b3892994b7e2d",
+      "git_blob": "29af077f0b43831ec12e1fdd47f5a426bf48393a"
+    },
+    "run_common_theta.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/run_common_theta.py",
+      "bytes": 36914,
+      "sha256": "1ba7eb6d194f7dda8b81bb7234ab5c4f4e6d960c3e68cd89ee0f4dc5836b0a22",
+      "git_blob": "9f8b919a392d5c6988f5ba4410a07c72064e3b77"
+    },
+    "solve_common_targets.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/solve_common_targets.py",
+      "bytes": 18309,
+      "sha256": "2e03277b821412625dcee0c2ee44357a429ba8db4f7329d6e4a4dbcb83234e32",
+      "git_blob": "0fb5c1ad340ae1ce09890720061d7477916e2264"
+    },
+    "terminal_gradient_admission.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/terminal_gradient_admission.py",
+      "bytes": 11356,
+      "sha256": "4b0806ba808f4d656fdb257d97f24b7e6c5c6464117636b4bb3db5961cc16383",
+      "git_blob": "af2391cdff387f4de074ee5a2822e47b749b5ead"
+    }
+  },
+  "python": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "bytes": 8014048,
+    "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+  },
+  "qualified_seed": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/COMMON_SEED.json",
+    "bytes": 44428,
+    "sha256": "bb7fa22d9917a517d87f599a45bc638a2d48de1045e853257359bca71497ad8e",
+    "git_blob": "d1b3efdfe0fc829780e81498875527c578fd6ed6"
+  },
+  "seed_evidence": {
+    "root_acceptance": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/ROOT_ACCEPTANCE.json",
+      "bytes": 4453,
+      "sha256": "d3e44e4fe86ad0211bebcfa7b06c89596e0dff81a944049cfd09a9a0d1f59d08",
+      "git_blob": "6911cb74e505d1557828dfc3731c7ee63ea95463"
+    },
+    "independent_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/ROOT_CHECKS.json",
+      "bytes": 2930,
+      "sha256": "bbfb307b4106197e0e90a948ac1b9ba912be236abeeb5c667828112aafa43b1f",
+      "git_blob": "04138f51da85bbc9b40d9880208fe450d25a8197"
+    },
+    "independent_quality": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/SEED_ENDPOINT.json",
+      "bytes": 188094,
+      "sha256": "b14ab3068cb11a203d811656ad226e60c841388e1ba6beb2b6ba02e6d4ce065d",
+      "git_blob": "1241c7fa9e5dd7defd42aa4a10e77292e27671ec"
+    },
+    "independent_parameters": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/ROOT_CHECKS.json",
+      "bytes": 2930,
+      "sha256": "bbfb307b4106197e0e90a948ac1b9ba912be236abeeb5c667828112aafa43b1f",
+      "git_blob": "04138f51da85bbc9b40d9880208fe450d25a8197"
+    },
+    "complete_cold_seed": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/SEED_COLD.json",
+      "bytes": 20301,
+      "sha256": "2ea570e3c9b50ee0bce390faa2bc8f6d934885a8db3ec73afd68e65e57563d3c",
+      "git_blob": "a9e1972233b96df33f78d2c44a83710a1e0ee740"
+    },
+    "public_cohort": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/SEED_ENDPOINT.json",
+      "bytes": 188094,
+      "sha256": "b14ab3068cb11a203d811656ad226e60c841388e1ba6beb2b6ba02e6d4ce065d",
+      "git_blob": "1241c7fa9e5dd7defd42aa4a10e77292e27671ec"
+    },
+    "original_kappa": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/ORIGINAL_FLOORS.json",
+      "bytes": 1104,
+      "sha256": "6d3b977e404b7a51a7e85435042e5eb61357cb4d7c24b111cc797961717a59ae",
+      "git_blob": "cfe5bc8b06076e960d60f1ab8c2e23683149e19d"
+    },
+    "radius_plan": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/RADIUS_PLAN.json",
+      "bytes": 844,
+      "sha256": "05cac9f9649e90b5ef735b9277e53b802e5da59142dee7907de3225d94e22545",
+      "git_blob": "a1b2496af9192e26500d6ff257482b5880220504"
+    },
+    "train_manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01/BANK_MANIFEST.json",
+      "bytes": 61803,
+      "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+    },
+    "layout": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/checkpoints/lambda_1.layout.json",
+      "name": "checkpoints/lambda_1.layout.json",
+      "bytes": 1234,
+      "sha256": "ea938b7b80035d45c1123d2db3f9879ff1e0e8f875f1cad67e41b21646d71b57",
+      "git_blob": "a230f8d6972086a0b53f2103bcd43358dbf42b0e"
+    }
+  },
+  "seed_checkpoint": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/checkpoints/lambda_1.f32le",
+    "bytes": 3308492,
+    "name": "checkpoints/lambda_1.f32le",
+    "sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1"
+  },
+  "seed_layout": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/checkpoints/lambda_1.layout.json",
+    "bytes": 1234,
+    "name": "checkpoints/lambda_1.layout.json",
+    "sha256": "ea938b7b80035d45c1123d2db3f9879ff1e0e8f875f1cad67e41b21646d71b57",
+    "git_blob": "a230f8d6972086a0b53f2103bcd43358dbf42b0e"
+  },
+  "seed_assessment": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/SEED_ASSESSMENT.json",
+    "name": "assessments/lambda_1-train.json",
+    "bytes": 1238869,
+    "sha256": "124f5417e5f99c58760de000b4be92260efca19b0cb2e68d62bbc6df87f7918e",
+    "git_blob": "df8c3298f8231d1b6e7ad57cc35c8be5e0194df6"
+  },
+  "seed_manifest": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-common-theta-three-arm-v1/inputs/SEED_MANIFEST.json",
+    "bytes": 17708,
+    "sha256": "af4d704c0f545c989673c7f6b76088af40564b8a6b2f9417eedb9db226c4da79",
+    "git_blob": "06a89a82f407a73c2e90cebd227339acdf69e537"
+  },
+  "seed_archives": [
+    {
+      "bytes": 1103584,
+      "name": "trees/lambda_1/train/00.zip",
+      "sha256": "d6ca6481f313dc30200531479dafd8faf0988544c4f4f7ab7c3558fd7508d91d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/00.zip"
+    },
+    {
+      "bytes": 1103685,
+      "name": "trees/lambda_1/train/01.zip",
+      "sha256": "09321c7ef80f072986ec668864cf20667c4e955d68af9ce7af1a8b3a81871fe7",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/01.zip"
+    },
+    {
+      "bytes": 1103596,
+      "name": "trees/lambda_1/train/02.zip",
+      "sha256": "2bba4e087cf8efc8f9ea228fed063e68769ff260ab969884e5f46b3a3385a80b",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/02.zip"
+    },
+    {
+      "bytes": 1103476,
+      "name": "trees/lambda_1/train/03.zip",
+      "sha256": "5e190a110ee687049d7027c96e6551b4e336ce1f27a1bd908bd8376204092925",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/03.zip"
+    },
+    {
+      "bytes": 1103753,
+      "name": "trees/lambda_1/train/04.zip",
+      "sha256": "311300a6dff318b99d3f33c5235b4c65b0c2206c0d4dcad951f3ddbeab94c91d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/04.zip"
+    },
+    {
+      "bytes": 1103478,
+      "name": "trees/lambda_1/train/05.zip",
+      "sha256": "e759cf267aa7bede4bb3e96a8fb53c9440e9ff3c62caf1a2388afecc47eb7918",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/05.zip"
+    },
+    {
+      "bytes": 1103573,
+      "name": "trees/lambda_1/train/06.zip",
+      "sha256": "f20dd0f05561e1208b55fda21e88d9499b6ac49a5cc3eca69520434aaf4708a2",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/06.zip"
+    },
+    {
+      "bytes": 1103498,
+      "name": "trees/lambda_1/train/07.zip",
+      "sha256": "2f4467d354e1f7d9c3de55ede365b3c81fedf72a71744ed8fe0a0a53b354066c",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one/trees/lambda_1/train/07.zip"
+    }
+  ],
+  "original_theta0": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-v1/inputs/checkpoint_theta0.f32le",
+    "bytes": 3308492,
+    "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "git_blob": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4",
+    "original_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/checkpoints/incumbent.f32le",
+    "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/inputs/checkpoint_677d.f32le"
+  },
+  "bank_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01",
+  "bank_manifest": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01/BANK_MANIFEST.json",
+    "bytes": 61803,
+    "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+    "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+  },
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-cold-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-cold-v1/actual_one",
+  "event_sources": {
+    "run_joint_bias_cold.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-cold-v1/source/run_joint_bias_cold.py",
+      "bytes": 27620,
+      "sha256": "18f480661f125990aaba2d3e09e9ca206c362ef18e5a8036eadf74fe4246b340",
+      "git_blob": "2b1034a7f194b3458d86710ea54a0fe196a5a9a5"
+    }
+  },
+  "current_zero_reference": {
+    "job": "1a29b0cfd50-d253-69a7",
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/actual_one/RESULT.json",
+      "bytes": 242053,
+      "sha256": "4206c52436d082f217b4ee8687bc2f359a8be2e9df924ce1edac1894d0021bd5",
+      "git_blob": "cd4e5cc5dc6c13a3a9c5363e32b32c76122dc5c8"
+    },
+    "manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/actual_one/MANIFEST.json",
+      "bytes": 21748,
+      "sha256": "97b2269fd922a96e4308e7a3171062465da64310cc0ce87899544741f6fd9d32",
+      "git_blob": "942f0ed1fe36b5401a981b81f38abaf98a19f1f1"
+    },
+    "all_three_zero_controls_must_be_currently_eligible": true,
+    "all8_archives_must_equal_pinned_seed": true
+  },
+  "selection": {
+    "primary_law": "legacy_hamilton16",
+    "primary_profile": "implicit_cubic_q8over9",
+    "mean_nondecreasing_required": true,
+    "exact_expected_fees_unchanged_required": true,
+    "actual_NDU_lower_must_exceed_current_zero_upper": true,
+    "supervised_training_proposal": true,
+    "test_time_policy_claimed": false,
+    "three_arm_comparison_claimed": false,
+    "global_optimum_claimed": false,
+    "cold_replay_required_before_adoption": true,
+    "larger_gain_target_separate_from_scientific_feasibility": true,
+    "larger_gain_multiplier_vs_N6_upper": 16,
+    "finite_greedy_global_optimum_claimed": false,
+    "post_guard_reselection": false
+  },
+  "dispatch_authority": "ROOT only; this null warm_run template cannot execute. Bind actual accepted original N7 warm outputs and original native terminal; one fixed endpoint cold replay, no event selection/LP/VJP/retry/adoption.",
+  "pilot_reference": {
+    "warm_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1/actual_one/RESULT.json",
+      "bytes": 33630,
+      "sha256": "4461b099d05b072eb64eb9f526104cbd5bf7c4160db9d65b9cd6596d0400e663",
+      "git_blob": "02f9c23a3ef26d709088b52ee4293359e4853d3b"
+    },
+    "warm_manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1/actual_one/MANIFEST.json",
+      "bytes": 5483,
+      "sha256": "5de27f2f47c4e6c8e5554e321b9e630d914ad5ccaee67939aeb8f05fe5682ada",
+      "git_blob": "666ce8f504dfaf8a17f36b047ce448677294ee79"
+    },
+    "cold_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/actual_one/RESULT.json",
+      "bytes": 2445,
+      "sha256": "f7d50478daf7aa304669d628f1821b2fedc6f36047906befa554ba934a560dfe",
+      "git_blob": "b9566b6bec95b91682e4ecbaa7836ec3f23aef76"
+    },
+    "cold_manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/actual_one/MANIFEST.json",
+      "bytes": 5220,
+      "sha256": "2b044822971ffd210e9ad41ad131d98174e6a2e5ba636d1d7bb46f681ae00b91",
+      "git_blob": "7f61897b8433b520a4d361acbdd622dda45c1d30"
+    },
+    "cold_receipt": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/actual_one/COMPLETE_COLD_RECEIPT.json",
+      "bytes": 10567,
+      "sha256": "a174152ffb980d67a37b62149702b460a25279b3f1d6b472976b924d0dd56b28",
+      "git_blob": "9b2088490d0f223b50e8478d67b9e5472638273d"
+    },
+    "baseline_probe": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1/actual_one/BASELINE_VIDEO_PROBE.json",
+      "bytes": 86857,
+      "sha256": "792b69220dbd5af1f33be0a43b996f7ca214ea93241fe28fc656ea0add880b48",
+      "git_blob": "6e629e83d9e37f50d5a2ceb43e2252ea3bd5726a"
+    },
+    "event_selection": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1/actual_one/EVENT_SELECTION.json",
+      "bytes": 626,
+      "sha256": "9279dd1559f91b05d8774c49c0a8461d70b9b85c58d1d91bf9fb58d5e3dd056d",
+      "git_blob": "c23fb2f0e64e1e3548f1da477d94464fc71cc546"
+    }
+  },
+  "warm_libraries": {
+    "joint_bias_core.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/source/joint_bias_core.py",
+      "bytes": 21730,
+      "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+      "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a"
+    },
+    "run_joint_bias.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/source/run_joint_bias.py",
+      "bytes": 34411,
+      "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+      "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f"
+    }
+  },
+  "original_warm_event_plan": {
+    "bias_only": true,
+    "minimum_rows": 16,
+    "maximum_rows": 1024,
+    "finite_pixels": 12288,
+    "early_video_calls": 24,
+    "terminal_video_calls": 128,
+    "baseline_video_heads": 152,
+    "candidate_probe_heads": 152,
+    "full_candidate_heads": 608,
+    "full_candidate_trees": 8,
+    "original_quality_gates": 96,
+    "LP_calls_maximum": 0,
+    "actual_candidates_maximum": 1,
+    "gradients": 0,
+    "heldout_contexts": 0,
+    "raw_encoder_forwards": 0,
+    "early_payload_bytes_must_be_exact": true,
+    "all_terminal_SSE_nonincrease": true,
+    "all_selected_coordinate_errors_nonincrease": true,
+    "all_unselected_coordinates_exact": true,
+    "all_actual_Q32_nondecrease": true,
+    "one_positive_probability_Q32_strict": true,
+    "original_radius": [
+      "1",
+      "8"
+    ],
+    "joint_step_L2_cap": [
+      "21",
+      "256"
+    ],
+    "original_thetaF_is_only_seed": true,
+    "no_post_probe_reselection": true,
+    "larger_NDU_gain_multiplier": 16,
+    "automatic_adoption": false
+  },
+  "warm_original_input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/INPUT.json",
+    "bytes": 21099,
+    "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+    "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043"
+  },
+  "warm_run": {
+    "schema": "joint-bias-event-actual-warm-binding.v1",
+    "terminal": {
+      "original_execution_verified_by_ROOT": true,
+      "status": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": false,
+      "cancelled": false,
+      "timed_out": false,
+      "terminal_publication_protocol": 1,
+      "full_stdout_bytes": 1758,
+      "full_stderr_bytes": 434,
+      "job_id": "1a29b745aec-d253-71b6",
+      "idempotency_key": "ndu-head-bias-joint-warm-v1-d543c5429d49",
+      "request_digest": "0e626fe83089a2de4b4274ed09cb613e352b0f28765a9061018721ef0eb0a60d",
+      "contract_nonce": "521b84d314f7451c84775ea79aac91d1",
+      "native_launch_nonce": "28598fdd69e2767756ac262b603ab971",
+      "source_input_sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "whole_cgroup_CPU_seconds": null,
+      "wall_seconds": null,
+      "final_resource_unavailable_reason": "ROOT reported original complete durable H success and full logs without exact final CPU/wall fields; these remain null, and separately bound RUNTIME is explicitly prepublication.",
+      "nonce_provenance": "contract_nonce is the frozen prepared bootstrap/request nonce; native_launch_nonce is the distinct actual native nonce reported by ROOT.",
+      "provenance": "Normalized only from ROOT original H observations. This child did not call H or fabricate native observations."
+    },
+    "prepublication_runtime_observation": {
+      "source_sha256": "ff7ae819fff6dd4a9820ea98431674a70b1b649e078b33e020fccf11fe3bca38",
+      "not_final_resource_cost": true,
+      "whole_cgroup_CPU_seconds": 57.489407,
+      "wall_seconds_since_entry": 59.524470021016896
+    },
+    "input": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/INPUT.json",
+      "bytes": 21099,
+      "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043"
+    },
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/RESULT.json",
+      "bytes": 96741,
+      "sha256": "eee6818061882281daaa668404ef2837acd2bbdb725079d53dd5b91c63b4428f"
+    },
+    "manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/MANIFEST.json",
+      "bytes": 5654,
+      "sha256": "400182d0a96428ba1a5e59358039355c3ce2a1f402f9680f6d0992bcabc68267"
+    },
+    "artifacts": {
+      "checkpoint": {
+        "name": "checkpoints/head_bias_joint.f32le",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/checkpoints/head_bias_joint.f32le",
+        "bytes": 3308492,
+        "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+      },
+      "layout": {
+        "name": "checkpoints/head_bias_joint.layout.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/checkpoints/head_bias_joint.layout.json",
+        "bytes": 1234,
+        "sha256": "de840ae6c4098f1bd17a5476a1ce679395c0d1476c8060d3e8d4a0378efbfc70"
+      },
+      "edit": {
+        "name": "checkpoints/head_bias_joint.edit.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/checkpoints/head_bias_joint.edit.json",
+        "bytes": 3317,
+        "sha256": "8482604b38b9417b652ffb0894aed06e76286fcfde65fa903b748cf225f4d746"
+      },
+      "event_selection": {
+        "name": "EVENT_SELECTION.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/EVENT_SELECTION.json",
+        "bytes": 115059,
+        "sha256": "3ed93bc422009f03c5b5a836acb1ee8f0c86e194ebea01f0cab57c0d1ddbea77"
+      },
+      "event_menu": [
+        {
+          "name": "event_menu/00.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/00.json",
+          "bytes": 23666,
+          "sha256": "de534f5586a7826d803083b510ca777aa10d7d1cb4ed167a4ce3b0cf4abd9917"
+        },
+        {
+          "name": "event_menu/01.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/01.json",
+          "bytes": 21493,
+          "sha256": "acea411ce3ee3afc5a95a207f3426857f23c2738992f3cfc1fad3c42b6ed030a"
+        },
+        {
+          "name": "event_menu/02.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/02.json",
+          "bytes": 16035,
+          "sha256": "b8e4dfdaea18fb7276378c201b619832ab1befd3ea8bc6fd0804858fa45723f3"
+        },
+        {
+          "name": "event_menu/03.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/03.json",
+          "bytes": 21460,
+          "sha256": "dd55d22ab1a137471ff0b7d96ff787010c53ddd532d6e78c67a3a5644f269ee2"
+        },
+        {
+          "name": "event_menu/04.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/04.json",
+          "bytes": 14397,
+          "sha256": "8f768db60ab942b16adbd85836283a95ec817819ca6cb10313965a389bee7927"
+        },
+        {
+          "name": "event_menu/05.json",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/event_menu/05.json",
+          "bytes": 17145,
+          "sha256": "fd9c96ebddde1713fa224e833345103e63824bd51f2f98887a8c8a5dad253da8"
+        }
+      ],
+      "assessment": {
+        "name": "assessments/mean_lambda_1-train.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/assessments/mean_lambda_1-train.json",
+        "bytes": 1238576,
+        "sha256": "209c766d6319191f4168101390d9ff6cef47a77945c69edcec7102c140379a18"
+      },
+      "structure": {
+        "name": "structure/mean_lambda_1.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/structure/mean_lambda_1.json",
+        "bytes": 49113,
+        "sha256": "494318f052ef2d127f3440bc3d326fff75a2e427f7157a604d97142a26ecbbd5"
+      },
+      "endpoint": {
+        "name": "endpoints/mean_lambda_1.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/endpoints/mean_lambda_1.json",
+        "bytes": 26198,
+        "sha256": "62737dd7033c7cb7e370e4e9a35b2fa44d17b4c3febde644303e6e1ea83fb70d"
+      },
+      "probe_guard": {
+        "name": "ACTUAL_VIDEO_PROBE_GUARD.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/ACTUAL_VIDEO_PROBE_GUARD.json",
+        "bytes": 54383,
+        "sha256": "bb48019ad2055608116449ef0a71bd9877bd6c6a0d37e13c93ffcec51bab803a"
+      },
+      "tree_guard": {
+        "name": "FULL_ACTUAL_TREE_GUARD.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/FULL_ACTUAL_TREE_GUARD.json",
+        "bytes": 11535,
+        "sha256": "6897ac7308a9db731ea6038e319a0f9a73001507eb7d71bd676e7508151ab9d8"
+      },
+      "operation_counts": {
+        "name": "ACTUAL_OPERATION_COUNTS.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/ACTUAL_OPERATION_COUNTS.json",
+        "bytes": 6544,
+        "sha256": "17aaf0392410e8dbde13247af35eb026084a5f93f89630ad6a7bb037a10441c0"
+      },
+      "runtime": {
+        "name": "RUNTIME.json",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/RUNTIME.json",
+        "bytes": 10218,
+        "sha256": "ff7ae819fff6dd4a9820ea98431674a70b1b649e078b33e020fccf11fe3bca38"
+      },
+      "archives": [
+        {
+          "name": "trees/mean_lambda_1/train/00.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/00.zip",
+          "bytes": 1103550,
+          "sha256": "09f0efbcdab8574f6dcd36dd5dbd4f65ccf4918bd6cc7aaf0ca4be5011f2136b"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/01.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/01.zip",
+          "bytes": 1103715,
+          "sha256": "534ae617ceb7c2f8dfb826221866a0aac804eb7f7b2092c385ff682e1c69c2a2"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/02.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/02.zip",
+          "bytes": 1103605,
+          "sha256": "1388f3eb9ee439555a63104acb689d7f3c66fbad87bdb6789a9d0d48def71a73"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/03.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/03.zip",
+          "bytes": 1103451,
+          "sha256": "933f2c9ddb47b319d29623d2f78ef9487c534e7a19049175b5cfafe94207e8b7"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/04.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/04.zip",
+          "bytes": 1103799,
+          "sha256": "4edcbdf863ae6dec8599554c9f0b1bf3eb28d1691ab715ab8ba49060c686d412"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/05.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/05.zip",
+          "bytes": 1103454,
+          "sha256": "eb79ba07c0f2719fd055f5dcb822ac4048cbad7ef7ce709fa52a05a81a3cf1fc"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/06.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/06.zip",
+          "bytes": 1103650,
+          "sha256": "1f829b525731ecd2b2854661a94d47b2fb66210633f7f0c2e3cdb789be23c413"
+        },
+        {
+          "name": "trees/mean_lambda_1/train/07.zip",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/actual_one/trees/mean_lambda_1/train/07.zip",
+          "bytes": 1103462,
+          "sha256": "8e44727de28a4bd88dd769f072facb0df5789608729b4e8a75cc3651c5efba11"
+        }
+      ]
+    }
+  },
+  "cold_plan": {
+    "new_LP": 0,
+    "new_VJP": 0,
+    "new_event_selection": 0,
+    "new_candidates": 0,
+    "fixed_endpoint_reconstructions": 1,
+    "baseline_video_heads": 152,
+    "candidate_probe_heads": 152,
+    "actual_tree_heads": 608,
+    "original_quality_positions": 96,
+    "actual_leaf_Q32_positions": 584,
+    "all16_scientific_artifacts_byte_equal_required": true,
+    "heldout_contexts": 0,
+    "automatic_adoption": false
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "schema": "hepta.b67.v2.fixture-and-corrected-carrier.independent-peer.v1",
+  "reviewer": "/root/independent_review",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "verdict": "ACCEPT_CORRECTED_EXACT_V2_PROCESS_FOR_ROOT_NATIVE_VERIFICATION",
+  "previous_whole_source_and_carrier_peer": "62ebd8016ddb65d166e58fa86df6ec3efef28a94",
+  "reviewed": {
+    "test": {
+      "git_blob": "9440b436ba805f582e8942637b2d292c8294da73",
+      "bytes": 9768,
+      "sha256": "e1e8994088615e55ea3a076023412c81a648cbff975b0dca35e3569952755331",
+      "normal_fullfetch": true
+    },
+    "runner": {
+      "git_blob": "9e9ef7ffad5dfe046a7c1189ac7fafc0fcc933e8",
+      "bytes": 20182,
+      "sha256": "810cabfb791233012592ab2cbbbe1811b6950af1934e16c3fc2cdb0b0aa5a430",
+      "normal_fullfetch": true
+    },
+    "INPUT": {
+      "git_blob": "518c77352673affc171973118451f3b2ee2a47ad",
+      "bytes": 166748,
+      "sha256": "ae0c0740a901aefb4907f420098b0c2c359efbc40e4cd473cc2506a177b68cb7",
+      "normal_fullfetch": true
+    },
+    "PROCESS": {
+      "git_blob": "e7bb3f722861fe12254a6ae71563d2a0274e60b2",
+      "bytes": 200210,
+      "sha256": "175a502855c075e640bba24f0f52986f010c438ec5b1d770c2c9d2dd3f2b7d1e",
+      "normal_fullfetch": true
+    },
+    "diff": {
+      "git_blob": "e9847a3b3d303a01b24fc3bd072520be8419e202",
+      "bytes": 2243,
+      "sha256": "f4425a159bd134072b91b6397eced79df54c03d560f1dd761085768970622ffe",
+      "normal_fullfetch": true
+    },
+    "saved_V1_RESULT": {
+      "git_blob": "7d1d0abd61c1430f96dbc81f01cfe7c900828611",
+      "bytes": 167421,
+      "sha256": "a148583fed3fc2f10a4f8398f8402d54402ef9ab7630b4b23361795302fca208",
+      "normal_fullfetch": true
+    },
+    "saved_Git_version_stdout": {
+      "git_blob": "dce5793dab257c5fd708eed1937ab76c67fb7d96",
+      "bytes": 19,
+      "sha256": "97452bcde974ef512f9552791fc4f6a3219a724877671fba270baca1a6075b74",
+      "normal_fullfetch": true
+    }
+  },
+  "static_findings": [
+    {
+      "code": "V1_FIXTURE_RAW_HEAD_ASSUMPTION",
+      "status": "corrected_in_candidate_only",
+      "detail": "The saved V1 report has67 actual started tests,66 successes and a single assertion failure in test_repository_selectors_do_not_redirect_readers. The old fixture assumed both GIT_DIR and GIT_COMMON_DIR redirects must make raw rev-parse HEAD equal the foreign HEAD. Official Git2.53.0 documents that COMMON_DIR redirects shared storage while HEAD/index remain worktree-specific. Direct selector path observation is the appropriate precondition, without requiring that numerical HEAD outcome.",
+      "honesty": "The earlier V1 static peer did not identify this faulty raw-control assumption. Its old opinion and failed native run remain unchanged."
+    },
+    {
+      "code": "V2_SELECTOR_WITNESS",
+      "status": "no_remaining_static_blocker",
+      "detail": "The updated221-line test module was fully read. GIT_DIR uses --git-dir and COMMON_DIR uses --git-common-dir, both preceded by --path-format=absolute. Raw Git must expose the foreign path; each of4 production reader surfaces must expose the intended path. Original2x4 product HEAD assertions remain. The same9 methods, other8 SQLite tests and all67 IDs remain frozen; this strengthens direct selector coverage and removes the invalid raw-control requirement.",
+      "scope": "The planned Linux carrier creates a canonical fresh private TMPDIR. No assertion is made about every external test environment with noncanonical/symlink temporary paths."
+    },
+    {
+      "code": "V2_MISSING_PYTHON_C_OPTION",
+      "status": "blocked_old_draft_and_corrected_final",
+      "invalid_PROCESS": "64abe77d752dc4959f917ef099b480b46a976464",
+      "detail": "The first V2 request put runner at argv index2 and new INPUT digest at index3, retained the V1 digest at4, and omitted -c. It would interpret source as a filename. Reviewer explicitly notified ROOT and author to stop that draft. The final request e7bb3f722861fe12254a6ae71563d2a0274e60b2 has exact5 arguments [-I,-B,-c,full runner,new digest], no stale V1 digest and a fresh -argv5 key.",
+      "invalid_draft_preserved": true
+    }
+  ],
+  "retained_native_history": {
+    "saved_RESULT_exit_code": 1,
+    "product_gate_complete": false,
+    "native_regressions_confirmed": [],
+    "old_controls": {
+      "run": 3,
+      "assertion_failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "semantic_traces": [
+        "repository_mismatch",
+        "https://github.com/fixture/foreign.git",
+        "EngineeringError not raised"
+      ]
+    },
+    "candidate_tests": {
+      "run": 67,
+      "passed": 66,
+      "failed": 1,
+      "errors": 0,
+      "skips": 0,
+      "failed_id": "test_git_environment.GitEnvironmentTests.test_repository_selectors_do_not_redirect_readers"
+    },
+    "fmt_reached": false,
+    "saved_source_before_after_equal": true,
+    "saved_result_input_binding": "fc309be4838657b5ff4ccc84a62ffe15d656ab8fa6f08db1968dad08392fb059",
+    "raw_H_outer_receipt_independently_read": false,
+    "full_67_test_raw_stdout_stderr_independently_read": false,
+    "interpretation": "These are independently checked fields and complete traces within ROOT-supplied normal saved RESULT, not a new execution or independent H terminal probe."
+  },
+  "unchanged_contract": {
+    "four_product_files": true,
+    "SQL_test_module": true,
+    "old_three_negative_controls": true,
+    "all67_frozen_IDs": true,
+    "all77_baseline_sources": true,
+    "four_formatter_supports": true,
+    "gate_worker": true,
+    "private_UV_pin": true,
+    "resources": {
+      "host": "rog",
+      "H_wall_seconds": 360,
+      "work_wall_seconds": 330,
+      "cpu_percent": 100,
+      "memory_bytes": 536870912,
+      "nice": 15
+    },
+    "order": "old3 -> all67 -> required just fmt -> source/tool/log post-checks; no post-format retest",
+    "required_native": "Exact final V2 request must still produce all67 actual passes and old3 semantic failures with preserved identities and complete original logs. No test count, expected failure witness, resource or product boundary was weakened."
+  },
+  "final_request": {
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2",
+    "idempotency_key": "ndu-b67-git-sql-native-v2-810cabfb7912-argv5",
+    "argv": [
+      "-I",
+      "-B",
+      "-c",
+      {
+        "inline_source_git_blob": "9e9ef7ffad5dfe046a7c1189ac7fafc0fcc933e8"
+      },
+      "ae0c0740a901aefb4907f420098b0c2c359efbc40e4cd473cc2506a177b68cb7"
+    ],
+    "old_v1_directory_reused_or_modified": false
+  },
+  "official_primary_sources": [
+    {
+      "repository": "git/git",
+      "ref": "v2.53.0",
+      "path": "Documentation/git.adoc",
+      "git_blob": "ce099e78b8023e90353ffda4fae43a5469fad2b9",
+      "bytes": 45852,
+      "sha256": "383dbe86f4a3d99278d91793836eaabb551d4f54e984882766ae7e2e9edad7c5",
+      "normal_whole_received": true,
+      "semantic_read_ranges": [
+        [
+          555,
+          585
+        ]
+      ],
+      "url": "https://github.com/git/git/blob/v2.53.0/Documentation/git.adoc"
+    },
+    {
+      "repository": "git/git",
+      "ref": "v2.53.0",
+      "path": "Documentation/git-rev-parse.adoc",
+      "git_blob": "5398691f3f15f751607b49827cf8a7b0e8286d29",
+      "bytes": 17036,
+      "sha256": "4d8e9aca13f6ea6808272eb44e417687a5cca7d23cf1ed311f25e9fdeb148902",
+      "normal_whole_received": true,
+      "semantic_read_ranges": [
+        [
+          238,
+          272
+        ]
+      ],
+      "url": "https://github.com/git/git/blob/v2.53.0/Documentation/git-rev-parse.adoc"
+    },
+    {
+      "repository": "git/git",
+      "ref": "v2.53.0",
+      "path": "builtin/rev-parse.c",
+      "git_blob": "9032cc6327c004d520d35f52e01a00a5d160c607",
+      "bytes": 29197,
+      "sha256": "dd4b3b8a39bbf5fe9069a47b65872dd41adff3a619d9dd55d70b0d5d6729cc19",
+      "normal_whole_received": true,
+      "semantic_read_ranges": [
+        [
+          1040,
+          1062
+        ]
+      ],
+      "url": "https://github.com/git/git/blob/v2.53.0/builtin/rev-parse.c"
+    }
+  ],
+  "mechanical_checks": {
+    "checks_passed": 109,
+    "checks": [
+      "same-file diff path",
+      "valid hunk",
+      "same-file diff path",
+      "valid hunk",
+      "exactly test and root-location changes",
+      "ordered hunk tools/hepta-engineering-control/test_git_environment.py",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:125",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:126",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:127",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:128",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:129",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:130",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:131",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:132",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:133",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:134",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:135",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:136",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:137",
+      "exact old line tools/hepta-engineering-control/test_git_environment.py:138",
+      "exact hunk counts tools/hepta-engineering-control/test_git_environment.py",
+      "whole forward bytes tools/hepta-engineering-control/test_git_environment.py",
+      "ordered hunk tools/hepta-engineering-control/test_git_environment.py",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:125",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:126",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:127",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:128",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:129",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:130",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:131",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:132",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:133",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:134",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:135",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:136",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:137",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:138",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:139",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:140",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:141",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:142",
+      "exact new line tools/hepta-engineering-control/test_git_environment.py:143",
+      "exact hunk counts tools/hepta-engineering-control/test_git_environment.py",
+      "whole reverse bytes tools/hepta-engineering-control/test_git_environment.py",
+      "ordered hunk native_bootstrap.py",
+      "exact old line native_bootstrap.py:9",
+      "exact old line native_bootstrap.py:10",
+      "exact old line native_bootstrap.py:11",
+      "exact old line native_bootstrap.py:12",
+      "exact old line native_bootstrap.py:13",
+      "exact old line native_bootstrap.py:14",
+      "exact old line native_bootstrap.py:15",
+      "exact hunk counts native_bootstrap.py",
+      "whole forward bytes native_bootstrap.py",
+      "ordered hunk native_bootstrap.py",
+      "exact new line native_bootstrap.py:9",
+      "exact new line native_bootstrap.py:10",
+      "exact new line native_bootstrap.py:11",
+      "exact new line native_bootstrap.py:12",
+      "exact new line native_bootstrap.py:13",
+      "exact new line native_bootstrap.py:14",
+      "exact new line native_bootstrap.py:15",
+      "exact hunk counts native_bootstrap.py",
+      "whole reverse bytes native_bootstrap.py",
+      "runner only one fresh-root replacement",
+      "INPUT only root and updated Git test",
+      "fresh v2 root binding",
+      "file order/path invariant",
+      "unchanged exact source tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "file order/path invariant",
+      "unchanged exact source tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "file order/path invariant",
+      "unchanged exact source tools/hepta-engineering-control/deployment_inventory.py",
+      "file order/path invariant",
+      "unchanged exact source tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "file order/path invariant",
+      "new exact fixture body and pins",
+      "only Git-test content pins change",
+      "file order/path invariant",
+      "unchanged exact source tools/hepta-engineering-control/test_schema_sql_identity.py",
+      "correct exact argc and Python-c prefix",
+      "whole final embedded source/stdin digest closure",
+      "no obsolete V1 digest argument",
+      "fresh corrected v2 idempotency binding",
+      "unchanged request host",
+      "unchanged request executable",
+      "unchanged request cwd",
+      "unchanged request env",
+      "unchanged request cpu_quota_percent",
+      "unchanged request memory_max_bytes",
+      "unchanged request nice",
+      "unchanged request timeout_seconds",
+      "distinct direct selector witnesses",
+      "canonical selector isolation plus retained2x4HEAD assertions",
+      "same nine Git methods",
+      "unchanged exact67 and old3",
+      "actual V1 saved result bound to reviewed original input",
+      "historical native failure retained",
+      "actual saved old3 expected assertion witnesses",
+      "saved actual67 equals66pass1failure",
+      "sole failure exact fixture",
+      "original failed gate never reached fmt",
+      "actual version-output blob2.53.0 bound",
+      "saved specific old assertion witness test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+      "saved specific old assertion witness test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+      "saved specific old assertion witness test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation",
+      "saved old3 actually collected and started",
+      "saved exact67 actually collected and started",
+      "saved original source before/after equality"
+    ],
+    "old_line_comparisons": 21,
+    "new_line_comparisons": 26,
+    "H": 0,
+    "native": 0,
+    "Python": 0,
+    "refs": 0,
+    "final_PROCESS": "e7bb3f722861fe12254a6ae71563d2a0274e60b2",
+    "obsolete_PROCESS_rejected": "64abe77d752dc4959f917ef099b480b46a976464"
+  },
+  "limits": [
+    "V2 has not been compiled/imported/run by this reviewer. ROOT is the only native/H executor.",
+    "The inherited formatter limitation remains: current just fmt scoped Python selection excludes these tools files; a command success does not mean Ruff validated them.",
+    "B67-01 capture-before-length-limit and B67-03 through07 remain open.",
+    "No branch/ref update, source edit, native run, H call, Python execution, formal coverage increment or cryptanalysis occurred in this peer."
+  ]
+}

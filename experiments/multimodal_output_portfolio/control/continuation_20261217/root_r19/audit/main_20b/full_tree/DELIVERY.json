@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.latest-main-complete-diff-and-audit-identity.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "/root/independent_review",
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "base_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "target_commit": "20b364bbb7d36da37a7d2015134468322d637412",
+  "target_tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448",
+  "formal_index": "551f0b27099479b57b8702ca1b46b93c734f2ea1",
+  "payload_count": 8,
+  "payload_bytes": 5404620,
+  "payloads": [
+    {
+      "path": "README.md",
+      "git_blob": "9ba36a8bc5ffdd71a569e0bb0a681fd35bb47eae",
+      "bytes": 7733,
+      "sha256": "d825fff658ffd088a6db37f13c01804b26db08f1ba92486caa8c0c0344741dde",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "COMMIT_BINDINGS.json",
+      "git_blob": "c41fd094ebd0ae802f59c8895677b26672175450",
+      "bytes": 3629,
+      "sha256": "2af07f1bc4fc684bd9ae72d6466ddc1f763a85836eb3bedc865d8f04f28b5b99",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "TREE_PROOF.json",
+      "git_blob": "6ca69676d5ab8482ad31803a067910ad082d8df5",
+      "bytes": 2041963,
+      "sha256": "1027c3ef0bd99a64134109d0adcc136f6ad0e61b23a42fd78d11b9692c8f4cf6",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "COMPLETE_DIFF.json",
+      "git_blob": "dae33b978ae2040f4bc9ef8923006e9b36edd1ab",
+      "bytes": 704446,
+      "sha256": "b3f524f8fff55cefee2a4a32b099aca92159eaed5d15781f0c67cc42df5b2882",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "INDEX_IDENTITY_MIGRATION.json",
+      "git_blob": "944bd0cd3e09d1d3057dc15c362dfa416e182ee4",
+      "bytes": 2620574,
+      "sha256": "7335cad16352290beb28b4a18927661de361c7d359ed04797fc42baff63861ea",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "verify_migration.js",
+      "git_blob": "2c76f3d4ad021e2bfc15327d92137917e8e503c6",
+      "bytes": 9615,
+      "sha256": "049dd2d3180a64bd7841ac4758613bb7adc5cff0f52e7ce49ebfab10b64b46b0",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "VERIFICATION.json",
+      "git_blob": "50f3406b4c8f875fb96361f5ed4225b5502c6b60",
+      "bytes": 1135,
+      "sha256": "325e8c80ccee5cdd25606106cd615cca4b329b7c87d6c29315348de7f137d466",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    },
+    {
+      "path": "PRIORITY_REVIEW_SCOPE.json",
+      "git_blob": "989df33a9f2c53e15991e614badb23f768937df4",
+      "bytes": 15525,
+      "sha256": "447ee75b0ddcc5da99f405fe816eba7e59d968651dc209d579a8833a737155ad",
+      "normal_create_confirmed": true,
+      "normal_full_readback_verified": true
+    }
+  ],
+  "result": {
+    "complete_leaf_diff": {
+      "added": 1792,
+      "modified": 17,
+      "deleted": 0
+    },
+    "formal3343_identity": {
+      "same_path_blob_mode": 3326,
+      "changed_blob": 17,
+      "invalid_formal_rows": 0,
+      "deleted": 0,
+      "mode_only": 0
+    },
+    "shallow_tree_objects": 804,
+    "explicit_tree_entries": 8038,
+    "complete_nonrecursive_diff": true,
+    "root_and_each_tree_git_identity_verified": true,
+    "independent_pure_JS_assertions": 99704,
+    "negative_controls_rejected": 2,
+    "new_source_semantic_reviews": 0,
+    "new_formal_coverage": 0,
+    "native": 0,
+    "H": 0,
+    "refs": 0
+  },
+  "scope": "Full metadata diff and exact identity migration proposal; not full repository semantic completion. ROOT admission remains required before any target-specific formal count is published. Same-object inherited evidence preserves old native/source classes unchanged.",
+  "read_order": [
+    "README.md",
+    "COMMIT_BINDINGS.json",
+    "COMPLETE_DIFF.json",
+    "INDEX_IDENTITY_MIGRATION.json",
+    "TREE_PROOF.json",
+    "verify_migration.js",
+    "VERIFICATION.json",
+    "PRIORITY_REVIEW_SCOPE.json"
+  ],
+  "next_authorized_work": "Inspect18 actual codex-rs source/test changes, then the19 fixed NDU/HIA/control/learning sources listed in PRIORITY_REVIEW_SCOPE. These paths are not yet counted as newly semantically reviewed.",
+  "warnings": [
+    "Moving main is bound only at20b364bbb7d36da37a7d2015134468322d637412; no branch-ref mutation or ancestry assertion.",
+    "No blob content in added research/tool paths was treated as reviewed merely because its tree entry was enumerated.",
+    "No cryptanalysis; hashes serve existing Git content identity only."
+  ]
+}

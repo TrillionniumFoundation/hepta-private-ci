@@ -1,0 +1,63 @@
+test_multiskill_worker_claim_accepts_either_registration_order (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order) ... FAIL
+test_queue_rejects_self_consistent_reordering_without_writes (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes) ... FAIL
+test_queue_rejects_self_consistent_omission_without_writes (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes) ... FAIL
+
+======================================================================
+FAIL: test_multiskill_worker_claim_accepts_either_registration_order (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 121, in test_multiskill_worker_claim_accepts_either_registration_order
+    claim = self.claim(store, plan)
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 88, in claim
+    return claim_assignment(
+        store, plan.generation_id, "package-z", "worker", "lease-z",
+        heartbeat_ttl_ns=100, now_ns=self.now + 2,
+    )
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py", line 434, in claim_assignment
+    raise EngineeringError("worker_profile_drift")
+control_engineering_v2.control_plane.EngineeringError: worker_profile_drift
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 123, in test_multiskill_worker_claim_accepts_either_registration_order
+    self.fail("multi-skill claim rejected: " + error.code)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: multi-skill claim rejected: worker_profile_drift
+
+======================================================================
+FAIL: test_queue_rejects_self_consistent_reordering_without_writes (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 179, in test_queue_rejects_self_consistent_reordering_without_writes
+    self.reject_plan(store, reversed_plan)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 109, in reject_plan
+    with self.assertRaisesRegex(
+         ~~~~~~~~~~~~~~~~~~~~~~^
+        EngineeringError, "^orchestration_generation_mismatch$"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: EngineeringError not raised
+
+======================================================================
+FAIL: test_queue_rejects_self_consistent_omission_without_writes (test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 189, in test_queue_rejects_self_consistent_omission_without_writes
+    self.reject_plan(store, reduced)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py", line 109, in reject_plan
+    with self.assertRaisesRegex(
+         ~~~~~~~~~~~~~~~~~~~~~~^
+        EngineeringError, "^orchestration_generation_mismatch$"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: EngineeringError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.072s
+
+FAILED (failures=3)

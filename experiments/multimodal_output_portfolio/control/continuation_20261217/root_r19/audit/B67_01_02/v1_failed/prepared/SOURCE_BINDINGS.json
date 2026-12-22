@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.b67.git-sql.source-bindings.v1",
+  "source_only_native_pending": true,
+  "actual_inspected_ref": "d29a61fe0ffafcd5d7676c1a12b9034dae616567",
+  "actual_inspected_root_tree": "395946c18b15ca422d271b8e7c63b175be221d69",
+  "actual_inspected_tools_tree": "8f26f71374e5fb1bbbf1da3115bc7a77d681eac0",
+  "affected_subtree": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+  "audit_base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "audit_base_root_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "affected_subtree_identical_across_these_commits": true,
+  "all4_product_preimages_individually_normal_current_ref_fetched": true,
+  "inherited_rules": {
+    "root_AGENTS": {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    "no_tools_or_descendant_AGENTS": true,
+    "tests_before_required_just_fmt": true,
+    "no_tests_after_fmt": true,
+    "no_Rust_dependency_changes": true,
+    "bazel_lock_update_not_triggered": true,
+    "existing_fmt_recipe_scope_note": "scripts/format.py currently selects Python formatters only for scripts/.github and sdk/python. Required just fmt will still run; its successful no-op is not claimed to format tools Python. The actual post-format source bytes must remain exactly the tested bytes."
+  },
+  "source_changes": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "before": {
+        "bytes": 2168,
+        "sha256": "ac8d701e60e03758b0bbd71d4b2dc72b255005507f5f85401f03c1e57832ceb3",
+        "git_blob": "dfa1b823b1dda596e598af4eb365a4549b8a4300"
+      },
+      "after": {
+        "bytes": 2402,
+        "sha256": "137161a3c2a9f13718fbbeee8da6f7c1a1a9630aeaabad0bce7d3a66de557ec1",
+        "git_blob": "5933cc597384bb769e56372637192549e2406bf4"
+      },
+      "new": false,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "before": {
+        "bytes": 51122,
+        "sha256": "5644da0d71fd740a4be31ae92abddfe4eed1f9901638f94e6b6ab9aa7f664017",
+        "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c"
+      },
+      "after": {
+        "bytes": 50890,
+        "sha256": "09aa19774e47f1efe2860532593f9c57ac28a51b5076859e8905b43d06cd7722",
+        "git_blob": "fe58834ec626b4dc2d8febe8743fbe40d88372c4"
+      },
+      "new": false,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "before": {
+        "bytes": 9464,
+        "sha256": "3395470456a2a0efe7fcc4ace57aa33cd8ef327939722a4feb54ab46bda579f0",
+        "git_blob": "0216b4fcf68b61049595495b4419f0b0a98cd05c"
+      },
+      "after": {
+        "bytes": 9560,
+        "sha256": "29e1a3221477732206c7b0139bb03e2a3bf28e373cd57079c71bf91fc55eae78",
+        "git_blob": "d09efa47fb2a6c3cfac5d24991464a2f85fc051a"
+      },
+      "new": false,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "before": {
+        "bytes": 45148,
+        "sha256": "0f4ed59324f5e3d7cf9d6fb478d1e8ca89cd1ef0f3073e8ce6c739e0a01e4351",
+        "git_blob": "cc02bfc1201096d60b66014d97d53b79e1499d60"
+      },
+      "after": {
+        "bytes": 45679,
+        "sha256": "26b2a9182eecf403b7c553c6d7f7b955439283f54996fbada3a4e0045cb77f9e",
+        "git_blob": "3676bf3172d859902450c58fc971181443e72f9e"
+      },
+      "new": false,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_git_environment.py",
+      "before": null,
+      "after": {
+        "bytes": 9388,
+        "sha256": "aaf490f72436a590bbdf2d43f4a5e51259cf34788d3d97e277c83f983c126dd1",
+        "git_blob": "b66ba31ad825363e37cf98c65df41a084086d241"
+      },
+      "new": true,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_schema_sql_identity.py",
+      "before": null,
+      "after": {
+        "bytes": 5909,
+        "sha256": "47c330a1b5c97d930125e4e98b66adedd1fe5e7adca1e6d0791c4e847fa64d39",
+        "git_blob": "ff97508694196f47793f21fcab6b5f09b9c58891"
+      },
+      "new": true,
+      "mode": "100644"
+    }
+  ],
+  "unaffected_runtime_consumers": {
+    "w0_snapshot": "b58f96ec2ac2eb8da345154fd4dc9a1293654caa",
+    "orchestration": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+    "SCHEMA_sql": "2fc6e24d9830513fc348004a8c2896434f2c6fce"
+  },
+  "native_checkout_scope": "Two independent full fixed9b849 checkouts. The entire affected hepta-engineering-control subtree is exact-byte identical to R18 d29a61fe and previous R17 f234f2c, as are the four root formatter/instruction supports. This does not claim a complete R18 checkout or complete repository qualification. R18 implementation-map edits do not overlap this subtree.",
+  "expected_native_gate_order": [
+    "exact original source/tool admission",
+    "syntax only",
+    "two fresh checkouts and frozen stage",
+    "old3 expected assertion failures",
+    "after67 actual passes",
+    "required just fmt",
+    "post-format/source/tool/log identity",
+    "complete RESULT/MANIFEST"
+  ],
+  "expected_counterexamples": [
+    {
+      "id": "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+      "required_failure_text": "repository_mismatch"
+    },
+    {
+      "id": "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+      "required_failure_text": "https://github.com/fixture/foreign.git"
+    },
+    {
+      "id": "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation",
+      "required_failure_text": "EngineeringError not raised"
+    }
+  ],
+  "expected_after_tests": [
+    "test_git_environment.GitEnvironmentTests.test_clean_source_reads_remain_exact",
+    "test_git_environment.GitEnvironmentTests.test_repository_selectors_do_not_redirect_readers",
+    "test_git_environment.GitEnvironmentTests.test_work_tree_selector_does_not_replace_explicit_root",
+    "test_git_environment.GitEnvironmentTests.test_alternate_index_does_not_change_source_status",
+    "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+    "test_git_environment.GitEnvironmentTests.test_object_storage_selector_does_not_hide_selected_commit",
+    "test_git_environment.GitEnvironmentTests.test_candidate_stream_reads_the_selected_repository",
+    "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+    "test_git_environment.GitEnvironmentTests.test_unrelated_process_environment_is_preserved",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_unmodified_version10_store_reopens",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_literal_whitespace_is_not_equivalent",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_if_not_exists_inside_a_literal_is_not_removed",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_doubled_quotes_do_not_expose_literal_whitespace",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_quoted_identifier_contents_are_preserved",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_keyword_case_and_outer_whitespace_remain_equivalent",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_comments_do_not_change_following_literal_boundaries",
+    "test_consolidated_engineering.OwnerTransactionTests.test_deep_dependency_graph_and_deep_cycle",
+    "test_consolidated_engineering.OwnerTransactionTests.test_active_lease_capacity_rejects_and_release_recovers",
+    "test_consolidated_engineering.OwnerTransactionTests.test_future_schema_is_rejected_without_modifying_database",
+    "test_consolidated_engineering.OwnerTransactionTests.test_current_schema_missing_column_is_rejected_at_open",
+    "test_consolidated_engineering.OwnerTransactionTests.test_current_schema_unexpected_trigger_and_view_are_rejected_at_open",
+    "test_consolidated_engineering.OwnerTransactionTests.test_current_schema_constraint_drift_is_rejected_at_open",
+    "test_consolidated_engineering.OwnerTransactionTests.test_failed_predecessor_migration_rolls_back_version_publication",
+    "test_consolidated_engineering.OwnerTransactionTests.test_schema_version_metadata_disagreement_is_rejected_at_open",
+    "test_consolidated_engineering.OwnerTransactionTests.test_schema_v5_adds_current_owner_tables_through_v10",
+    "test_consolidated_engineering.OwnerTransactionTests.test_schema_v3_migrates_without_losing_owner_facts",
+    "test_consolidated_engineering.OwnerTransactionTests.test_scheduler_failure_rolls_back_frontier_assignment_and_audit",
+    "test_consolidated_engineering.OwnerTransactionTests.test_two_connections_cannot_acquire_overlapping_leases",
+    "test_control_engineering_v2.StoreTests.test_fenced_lease_schedule_reopen_and_audit",
+    "test_control_engineering_v2.StoreTests.test_envelope_and_generation_semantic_conflicts",
+    "test_control_engineering_v2.StoreTests.test_cycle_and_out_of_scope_paths_reject",
+    "test_control_engineering_v2.StoreTests.test_constructor_closes_connection_when_audit_is_corrupt",
+    "test_orchestration.OrchestrationTests.test_repository_envelope_rejects_dirty_and_untracked_source",
+    "test_orchestration.OrchestrationTests.test_repository_envelope_binds_real_head_tree_and_remote",
+    "test_candidate_changeset.CandidateChangeSetTests.test_atomic_multi_file_candidate_is_one_identity",
+    "test_candidate_changeset.CandidateChangeSetTests.test_generation_applies_envelope_changed_file_limit",
+    "test_candidate_changeset.CandidateChangeSetTests.test_atomic_changeset_can_create_only_required_parent_directories",
+    "test_candidate_changeset.CandidateChangeSetTests.test_rename_can_create_required_destination_parent_directory",
+    "test_candidate_changeset.CandidateChangeSetTests.test_rename_is_bound_as_two_path_change",
+    "test_candidate_changeset.CandidateChangeSetTests.test_binary_rename_uses_streaming_digest_precondition",
+    "test_candidate_changeset.CandidateChangeSetTests.test_rename_digest_precondition_must_be_sha256",
+    "test_candidate_changeset.CandidateChangeSetTests.test_inline_oracle_source_is_immutable_even_without_test_filename",
+    "test_w0_snapshot.W0SnapshotTests.test_exact_seven_lane_and_forty_module_proposals",
+    "test_w0_snapshot.W0SnapshotTests.test_missing_and_duplicate_lanes_reject",
+    "test_w0_snapshot.W0SnapshotTests.test_missing_and_duplicate_modules_reject",
+    "test_w0_snapshot.W0SnapshotTests.test_guide_digest_drift_rejects",
+    "test_w0_snapshot.W0SnapshotTests.test_exclusive_path_collision_rejects",
+    "test_w0_snapshot.W0SnapshotTests.test_contract_drift_precedes_dirty_observation",
+    "test_w0_snapshot.W0SnapshotTests.test_source_provenance_drift_rejects",
+    "test_w0_snapshot.W0SnapshotTests.test_malformed_and_duplicate_key_snapshot_reject",
+    "test_w0_snapshot.W0SnapshotTests.test_expected_maps_must_be_objects",
+    "test_w0_snapshot.W0SnapshotTests.test_declared_blob_size_blocks_read_before_git_show",
+    "test_w0_snapshot.W0SnapshotTests.test_short_snapshot_read_rejects_as_changed",
+    "test_w0_snapshot.W0SnapshotTests.test_regular_path_swapped_to_fifo_cannot_block_open",
+    "test_w0_snapshot.W0SnapshotTests.test_excessive_compare_nesting_rejects_with_fixed_code",
+    "test_w0_snapshot.W0SnapshotTests.test_nested_snapshot_cli_never_emits_traceback",
+    "test_deployment_inventory.MappingTests.test_source_is_not_deployment",
+    "test_deployment_inventory.MappingTests.test_missing_root_remains_missing",
+    "test_deployment_inventory.MappingTests.test_symlink_is_not_materialized_source",
+    "test_deployment_inventory.MappingTests.test_unknown_and_duplicate_owners_reject",
+    "test_deployment_inventory.MappingTests.test_forbidden_writer_rejects",
+    "test_deployment_inventory.MappingTests.test_unknown_organ_binding_and_edge_reject",
+    "test_deployment_inventory.MappingTests.test_qualification_is_not_fabricated_module",
+    "test_deployment_inventory.MappingTests.test_path_escape_and_duplicate_json_reject",
+    "test_deployment_inventory.MappingTests.test_projection_is_deterministic_and_nonmutating",
+    "test_deployment_inventory.MappingTests.test_inventory_uses_committed_bytes_not_dirty_worktree"
+  ],
+  "known_open": [
+    "B67-03",
+    "B67-04",
+    "B67-05",
+    "B67-06",
+    "B67-07",
+    "B67-01 secondary after-capture output-length limitation"
+  ],
+  "H_calls": 0,
+  "native_runs": 0,
+  "ref_changes": 0,
+  "audit_coverage_awarded": 0,
+  "previous_inspected_ref": "f234f2c052d955197e73a917995e55d5ae3887d5",
+  "previous_inspected_root_tree": "8d64ba9bc6ced4f85a84fcfa157526b7c6972424",
+  "ROOT_R18_actual_nonoverlap": [
+    "scripts/hepta-implementation-maps.py",
+    "scripts/test_hepta_closed_world_evidence.py"
+  ],
+  "private_formatter_uv": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+    "bytes": 38861440,
+    "sha256": "e930174cfb1365088be3adfe0c11fc34bf7416696210a38d696fc028c9b0d001",
+    "evidence": "ROOT actual B65 format-v2 tool observation; admitted before use and checked unchanged after",
+    "scope": "private PATH prepend only for required just fmt; no install or system modification"
+  }
+}

@@ -83,8 +83,24 @@ def _schema_sql_path() -> Path:
 def _normalize_schema_sql(value: str | None) -> str | None:
     if value is None:
         return None
-    result = re.sub(r"\bIF\s+NOT\s+EXISTS\b", "", value, flags=re.IGNORECASE)
-    return " ".join(result.split()).lower()
+    # Preserve literals, quoted identifiers, and comments verbatim. Quotes in a
+    # comment must not change how the following SQL literal is tokenized.
+    parts = re.split(
+        r"('(?:''|[^'])*'"
+        r'|"(?:\x22\x22|[^\x22])*"'
+        r"|\x60(?:\x60\x60|[^\x60])*\x60"
+        r"|\[[^\]]*\]"
+        r"|--[^\n]*(?:\n|$)"
+        r"|/\*.*?\*/)",
+        value,
+        flags=re.DOTALL,
+    )
+    for index in range(0, len(parts), 2):
+        unquoted = re.sub(
+            r"\bIF\s+NOT\s+EXISTS\b", "", parts[index], flags=re.IGNORECASE
+        )
+        parts[index] = re.sub(r"\s+", " ", unquoted).lower()
+    return "".join(parts).strip()
 
 
 def _schema_manifest(connection: sqlite3.Connection) -> dict[tuple[str, str], tuple[str, str | None]]:

@@ -1,0 +1,43 @@
+{
+  "collected_ids": [
+    "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+    "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation"
+  ],
+  "elapsed_seconds": 0.5207706037908792,
+  "errors": [],
+  "expected_failures": [],
+  "failures": [
+    {
+      "id": "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2/control/tools/hepta-engineering-control/test_git_environment.py\", line 205, in test_repository_selectors_cannot_redirect_source_admission\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        self.probe(\"admit\", self.head, self.tree,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   str(self.directory / \"isolated.sqlite3\"), extra=extra), expected,\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: {'error': 'repository_mismatch'} != {'value': {'commit': 'b9f2a7735e7c3a02eac80[69 chars]21'}}\n- {'error': 'repository_mismatch'}\n+ {'value': {'commit': 'b9f2a7735e7c3a02eac80241541db12d3329edf5',\n+            'tree': 'f7197b43e3c2ade793488f02425397d9c9803c21'}}\n"
+    },
+    {
+      "id": "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2/control/tools/hepta-engineering-control/test_git_environment.py\", line 175, in test_environment_config_cannot_replace_repository_config\n    self.assert_readers(expected, \"config\", \"--get\", \"remote.origin.url\",\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        extra=extra)\n                        ^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2/control/tools/hepta-engineering-control/test_git_environment.py\", line 121, in assert_readers\n    self.assertEqual(self.probe(reader, *args, extra=extra),\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     {\"value\": expected}, reader)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'value': 'https://github.com/fixture/foreign.git'} != {'value': 'https://github.com/fixture/intended.git'}\n- {'value': 'https://github.com/fixture/foreign.git'}\n?                                       ^^^ --\n\n+ {'value': 'https://github.com/fixture/intended.git'}\n?                                       ^^^  +++\n : security\n"
+    },
+    {
+      "id": "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v2/control/tools/hepta-engineering-control/test_schema_sql_identity.py\", line 73, in test_current_schema_literal_case_drift_is_rejected_without_mutation\n    with self.assertRaisesRegex(\n         ~~~~~~~~~~~~~~~~~~~~~~^\n        EngineeringError, \"^store_schema_definition_mismatch$\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\nAssertionError: EngineeringError not raised\n"
+    }
+  ],
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "requested_ids": [
+    "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+    "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation"
+  ],
+  "schema": "hepta.b67.git-sql.unittest-result.v1",
+  "skipped": [],
+  "spec_sha256": "66269bcc2cd41984d7db00af035ab0d53d4ba104a39692ea3f8ec092b70e84ca",
+  "sqlite": "3.46.1",
+  "started_ids": [
+    "test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission",
+    "test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config",
+    "test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation"
+  ],
+  "success_ids": [],
+  "successful": false,
+  "tests_run": 3,
+  "unexpected_successes": []
+}

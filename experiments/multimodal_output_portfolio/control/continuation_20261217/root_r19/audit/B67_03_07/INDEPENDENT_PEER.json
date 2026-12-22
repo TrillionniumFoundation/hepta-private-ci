@@ -1,0 +1,215 @@
+{
+  "schema": "B67.03-07.independent-static-source-peer.v1",
+  "reviewer": "/root/independent_review",
+  "decision": "NO_NEW_STATIC_BLOCKER_FOR_PRECISE_NATIVE_GATES",
+  "scope": "Two product afterimages plus one new SQLite test source, exact diff, and listed unchanged orchestration ranges. This source opinion does not sign a native carrier or R19 parent binding.",
+  "readset": [
+    {
+      "role": "worker_before",
+      "bytes": 41714,
+      "sha256": "5ccf4bc13d0ac08db9c6c9f5372195098e49a0c8c76a40312869790b043d1841",
+      "git_blob": "10fba38fc3f69270f898b953894ebd5c965f0abc",
+      "normal_fullfetch": true,
+      "lines": 1151,
+      "semantic_ranges": [],
+      "whole_semantic_read": false
+    },
+    {
+      "role": "worker_after",
+      "bytes": 41722,
+      "sha256": "7706270e55865e3acbcca910dceb91fc24ef32e1bb069617b6423e535dd5ab5f",
+      "git_blob": "18ffdc6e68ea859094eff6da02ab92fd3728f67c",
+      "normal_fullfetch": true,
+      "lines": 1151,
+      "semantic_ranges": [
+        [
+          1,
+          1151
+        ]
+      ],
+      "whole_semantic_read": true
+    },
+    {
+      "role": "controller_before",
+      "bytes": 35369,
+      "sha256": "6a83c2f064c5d85c6bafe2347ba535b96a99565181ece367e2d59a5e4f196319",
+      "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+      "normal_fullfetch": true,
+      "lines": 900,
+      "semantic_ranges": [],
+      "whole_semantic_read": false
+    },
+    {
+      "role": "controller_after",
+      "bytes": 37968,
+      "sha256": "e998c990ad6abd86d153b522786347d7d3b82d0d268006dfe076f0964f57ee83",
+      "git_blob": "46f3d683999e00b73676448a32b178ac3753609b",
+      "normal_fullfetch": true,
+      "lines": 955,
+      "semantic_ranges": [
+        [
+          1,
+          955
+        ]
+      ],
+      "whole_semantic_read": true
+    },
+    {
+      "role": "test_after",
+      "bytes": 13190,
+      "sha256": "197a3ecad1a27f46489b722a472bfa9896e3159cc5632f586e2d1cc7f1d5542a",
+      "git_blob": "70be9cd6513b542497e8735e5d5e075beea96d6a",
+      "normal_fullfetch": true,
+      "lines": 296,
+      "semantic_ranges": [
+        [
+          1,
+          296
+        ]
+      ],
+      "whole_semantic_read": true
+    },
+    {
+      "role": "orchestration",
+      "bytes": 28244,
+      "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e",
+      "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "normal_fullfetch": true,
+      "lines": 747,
+      "semantic_ranges": [
+        [
+          1,
+          155
+        ],
+        [
+          281,
+          747
+        ]
+      ],
+      "whole_semantic_read": false
+    },
+    {
+      "role": "diff",
+      "bytes": 19647,
+      "sha256": "c206a31351d90f5a37a28b78ff8e848eacd15b7c6c0e7b1bf0a87e87ac27a7bf",
+      "git_blob": "e0aa7b17d59e39f3195354c3d7f874b5da0fc5d9",
+      "normal_fullfetch": true,
+      "lines": 424,
+      "semantic_ranges": [],
+      "whole_semantic_read": false
+    }
+  ],
+  "semantic_review": [
+    {
+      "finding": "B67-03",
+      "source": "worker_lifecycle.py",
+      "line": 429,
+      "conclusion": "Exactly one expression changes: expected worker profile skills are sorted to match existing registration canonicalization. Registration still verifies the original receipt before deriving its canonical profile. Claim still validates the full profile, assignment worker, registration state/expiry, fenced lease scope, capacity and envelope before mutation.",
+      "compatibility": "The signed receipt, registration code, persisted plan JSON and original planner digest are unchanged. Sorting this comparison removes order-only false drift while changed skill membership still fails."
+    },
+    {
+      "finding": "B67-07",
+      "source": "integration_controller.py",
+      "ranges": [
+        [
+          193,
+          221
+        ],
+        [
+          269,
+          291
+        ],
+        [
+          437,
+          570
+        ]
+      ],
+      "conclusion": "Publisher now reads and verifies complete persisted plan_json inside the transaction, recomputes its semantic digest, and compares canonical serialization of every 11 EngineeringPlan fields before replay or mutation. It then checks the exact ordered queue derivation. Context reconstruction independently binds all persisted queue items to the same authoritative plan.",
+      "ordering": "The helper checks assignment/order/assigned/mergeQueue agreement, unique package IDs, contiguous integer positions and proposal-only flags. It does not sort the queue. Actual producer assigns integration_order directly from assignments and constructs merge_queue in that order.",
+      "compatibility": "Original valid plans and exact replay remain representable. Internally self-consistent historical reordered queues now fail context binding, even when their own queue digest matches."
+    },
+    {
+      "finding": "Withdrawn planner change excluded",
+      "source": "orchestration.py",
+      "blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "conclusion": "The planner remains byte-identical. Request skill order remains part of its persisted payload and generation identity. The withdrawn a0b1b6 planner-sort draft and dce054 test draft are not accepted. No migration of historical plan digests is required by these final sources."
+    }
+  ],
+  "test_review": [
+    {
+      "name": "test_multiskill_worker_claim_accepts_either_registration_order",
+      "assessment": "Actual signed registration in either skill order yields the same canonical profile; an unsorted plan then claims a worker and reserves one unit. Old expected-profile code rejects the order-only mismatch."
+    },
+    {
+      "name": "test_plan_replay_keeps_input_identity_and_unsorted_skills_survive_reopen",
+      "assessment": "The same unsorted plan request replays without database/audit/change-count drift; reordered input at the same generation still conflicts. Reopen then claim tests persisted unsorted historical data."
+    },
+    {
+      "name": "test_changed_skill_membership_still_rejects_before_claim",
+      "assessment": "Two real changed skill memberships still reject before claim, with unchanged database/audit/change-count and zero reservations."
+    },
+    {
+      "name": "test_queue_rejects_self_consistent_reordering_without_writes",
+      "assessment": "Reversed assignments/order/queue are internally self-consistent but retain the old plan digest. New full binding rejects them before writes; old publisher checks would admit them."
+    },
+    {
+      "name": "test_queue_rejects_self_consistent_omission_without_writes",
+      "assessment": "A shortened self-consistent plan similarly retains the old digest. New full binding rejects this omission before writes."
+    },
+    {
+      "name": "test_queue_binds_remaining_public_plan_fields",
+      "assessment": "Eight variants cover worker, score, blocked records, envelope, completion frontier and three authority flags; every rejection requires unchanged persisted state."
+    },
+    {
+      "name": "test_queue_rejects_changed_persisted_payload_with_unchanged_digest",
+      "assessment": "Actual stored plan_json is changed in a field absent from the public plan object while stored digest is unchanged. New whole-payload verification rejects it."
+    },
+    {
+      "name": "test_context_rejects_legacy_queue_order_even_with_matching_queue_digest",
+      "assessment": "After a valid context check, a consistent historical reversed queue plus matching queue digest is constructed. Context-to-plan binding rejects it; queue self-digest alone would not."
+    },
+    {
+      "name": "test_exact_plan_queue_preserves_priority_order_and_replays_after_reopen",
+      "assessment": "Original nonlexical priority order is preserved; cold reopen replays both queue and context without writes."
+    }
+  ],
+  "static_checks": {
+    "count": 490,
+    "all_passed": true,
+    "old_line_assertions": 46,
+    "hunks": 7,
+    "added": 361,
+    "deleted": 10,
+    "complete_diff_applies_to_all_three_exact_afterimages": true,
+    "worker_has_only_one_profile_expression_change": true,
+    "all_Eleven_EngineeringPlan_fields_bound": true,
+    "planner_skill_order_retained": true,
+    "full_check_rows_sha256": "c895722140410aebab6f4da6ad79e1bdde7a99d6915748f4b492a0a66fbfde5c",
+    "class": "Pure JavaScript source reconstruction and structural checks. No Python compilation, SQLite test or native execution."
+  },
+  "native_gate_candidates": {
+    "old_control_exact_tests": [
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+      "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes"
+    ],
+    "old_control_rule": "Use identical final test source and dependencies with only the two old product preimages. Require exactly the intended three assertion failures and their traces; import/schema/infrastructure failures are not successful negative controls.",
+    "after_rule": "Require all 9 new tests plus the ROOT-approved 34 adjacent existing tests to execute and pass. Pin unchanged orchestration and the previously accepted 01/02 dependencies. Do not reduce counts or count early returns as coverage.",
+    "carrier_rule": "The final fresh root, exact parent tree, all source/tool pins, resource limits, child cleanup and complete logs require separate carrier review. If just fmt is last, retain post-format identities and do not present that selector as Python/Ruff coverage."
+  },
+  "limitations": [
+    "Whole afterimages were fully semantically read. Exact diff proves unchanged portions, and every removed old line was read; this is not a claim to have independently executed either version.",
+    "Other B67 findings remain open; no whole engineering-control completion follows.",
+    "Receipt interfaces are preserved; no cryptographic primitive, attack or hardness analysis was undertaken.",
+    "The author's reported 01/02 native success is not independently re-read native evidence in this opinion.",
+    "No product files or refs were modified by this reviewer."
+  ],
+  "counters": {
+    "H": 0,
+    "native": 0,
+    "Python": 0,
+    "SQLite_execution": 0,
+    "refs": 0,
+    "formal_coverage_delta": 0
+  }
+}

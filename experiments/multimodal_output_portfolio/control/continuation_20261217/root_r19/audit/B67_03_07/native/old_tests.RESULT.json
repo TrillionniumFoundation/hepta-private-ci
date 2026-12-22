@@ -1,0 +1,43 @@
+{
+  "collected_ids": [
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes"
+  ],
+  "elapsed_seconds": 0.07199378591030836,
+  "errors": [],
+  "expected_failures": [],
+  "failures": [
+    {
+      "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 121, in test_multiskill_worker_claim_accepts_either_registration_order\n    claim = self.claim(store, plan)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 88, in claim\n    return claim_assignment(\n        store, plan.generation_id, \"package-z\", \"worker\", \"lease-z\",\n        heartbeat_ttl_ns=100, now_ns=self.now + 2,\n    )\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py\", line 434, in claim_assignment\n    raise EngineeringError(\"worker_profile_drift\")\ncontrol_engineering_v2.control_plane.EngineeringError: worker_profile_drift\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 123, in test_multiskill_worker_claim_accepts_either_registration_order\n    self.fail(\"multi-skill claim rejected: \" + error.code)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: multi-skill claim rejected: worker_profile_drift\n"
+    },
+    {
+      "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 179, in test_queue_rejects_self_consistent_reordering_without_writes\n    self.reject_plan(store, reversed_plan)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 109, in reject_plan\n    with self.assertRaisesRegex(\n         ~~~~~~~~~~~~~~~~~~~~~~^\n        EngineeringError, \"^orchestration_generation_mismatch$\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\nAssertionError: EngineeringError not raised\n"
+    },
+    {
+      "id": "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes",
+      "trace": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 189, in test_queue_rejects_self_consistent_omission_without_writes\n    self.reject_plan(store, reduced)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-plan-binding-native-v1/control/tools/hepta-engineering-control/test_orchestration_plan_binding.py\", line 109, in reject_plan\n    with self.assertRaisesRegex(\n         ~~~~~~~~~~~~~~~~~~~~~~^\n        EngineeringError, \"^orchestration_generation_mismatch$\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\nAssertionError: EngineeringError not raised\n"
+    }
+  ],
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "requested_ids": [
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes"
+  ],
+  "schema": "hepta.b67.plan-binding.unittest-result.v1",
+  "skipped": [],
+  "spec_sha256": "de5d863c8ab7bc490fc45dc960cc0d1d445ef8744576f4b2546d307c952d1dba",
+  "sqlite": "3.46.1",
+  "started_ids": [
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_multiskill_worker_claim_accepts_either_registration_order",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_reordering_without_writes",
+    "test_orchestration_plan_binding.OrchestrationPlanBindingTests.test_queue_rejects_self_consistent_omission_without_writes"
+  ],
+  "success_ids": [],
+  "successful": false,
+  "tests_run": 3,
+  "unexpected_successes": []
+}

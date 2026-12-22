@@ -1,0 +1,1562 @@
+{
+  "schema": "hepta.latest-main.product-delta.semantic-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "/root/independent_review",
+  "base": {
+    "commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2"
+  },
+  "target": {
+    "commit": "20b364bbb7d36da37a7d2015134468322d637412",
+    "tree": "4a37ace6cb14131bc5e6a59a18c4cd26e6a0c448"
+  },
+  "complete_tree_migration": {
+    "DEL": "73a9692491bc8ec278579d14de5d698264fac772",
+    "tree_proof": "6ca69676d5ab8482ad31803a067910ad082d8df5",
+    "complete_diff": "dae33b978ae2040f4bc9ef8923006e9b36edd1ab",
+    "identity_migration": "944bd0cd3e09d1d3057dc15c362dfa416e182ee4",
+    "prior_index": "551f0b27099479b57b8702ca1b46b93c734f2ea1",
+    "prior_index_paths": 3343,
+    "same_identity": 3326,
+    "modified": 17,
+    "added_test_path": 1
+  },
+  "verdict": {
+    "source_confirmed": true,
+    "scope": "All18 actual codex-rs delta paths:17modified+1new. Full after semantic reads; exact entire before/after line reconstruction; changed-block before-context reads. Dependency ranges stated separately.",
+    "new_static_blocker_found": false,
+    "native_confirmed": false,
+    "all_blockers_closed": false,
+    "formal_coverage_increment": 0,
+    "H_calls": 0,
+    "native_executions": 0,
+    "ref_mutations": 0,
+    "research_additions_review_complete": false
+  },
+  "counts": {
+    "files": 18,
+    "after_bytes": 440004,
+    "after_lines": 12002,
+    "added_lines": 1015,
+    "deleted_lines": 19
+  },
+  "full_after_readset": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+        "bytes": 11131
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+        "bytes": 11241,
+        "sha256": "135596f1a32cbd76465bf6c9a4dd785d5e8bc954220943bd264bae60ce7c1c9f"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          319
+        ]
+      ],
+      "lines": 319,
+      "added_lines": 4,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "75046549cfaf19475dcca8740bdde83433fca52b",
+        "bytes": 10269
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+        "bytes": 10379,
+        "sha256": "080fd6bf5e4910fae37779d7f2dbdcd70115f77ed385ece2ce69137936965672"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "lines": 284,
+      "added_lines": 4,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "0422f822665e95a08b9eee1e2e170cedfda8edec",
+        "bytes": 7069
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "431f2510b8c060687bac71d2e930800f8d5f0229",
+        "bytes": 7179,
+        "sha256": "e7fd5d81804ba72fd952c269d413a17c8cfba774d4919ac7be600ab84a7f56e7"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "lines": 185,
+      "added_lines": 4,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "f4e4ebdf30e5df9b0a806e483aceac5b86475e78",
+        "bytes": 18430
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+        "bytes": 18593,
+        "sha256": "41cf33d1e13896d024c77239d05951abb0613f60575de470f884a588284285d2"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          471
+        ]
+      ],
+      "lines": 471,
+      "added_lines": 3,
+      "deleted_lines": 1
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/automation_taskflow.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "653713c961a005581434e264d0cc48e803b19633",
+        "bytes": 36896
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "423880b4ad3a237d196727c971557543765862eb",
+        "bytes": 36898,
+        "sha256": "1dade0703b8e49bdf065d44b4381b98915db500290f39cb772fdba3bd0eee8a4"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          931
+        ]
+      ],
+      "lines": 931,
+      "added_lines": 1,
+      "deleted_lines": 1
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+      "before": null,
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "3c562537d0c744664c2d3d6be5b54c8bd7876fa8",
+        "bytes": 8324,
+        "sha256": "d441d56c6acec4f467088654189ce003c495f4ec378ae192c79486654b3e7f3b"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          219
+        ]
+      ],
+      "lines": 219,
+      "added_lines": 219,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_kernel.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "6ff5ffa99b044e3cde266e34f770401ad09b7690",
+        "bytes": 24300
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "59efffc1c6cd6440fd601f76062b1db8c901d77d",
+        "bytes": 24542,
+        "sha256": "fdfe272d08f037f7da8872d56e3bff80a099484076ff650095f1c89493950dbe"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          633
+        ]
+      ],
+      "lines": 633,
+      "added_lines": 12,
+      "deleted_lines": 4
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "58ed59765077e9f7a9580eb78e7b6bdf0065425a",
+        "bytes": 98706
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "a449036ed612f749bc41281c42494fbcf381637b",
+        "bytes": 99014,
+        "sha256": "ba09e37cabd80e975e3bcb84c5b330696e40259e186b2e32ab86bde984b33ba6"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          2504
+        ]
+      ],
+      "lines": 2504,
+      "added_lines": 7,
+      "deleted_lines": 1
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "cd38411236e725b4c81e40af5e034dfcc40d2071",
+        "bytes": 42257
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "74a9486ce79ea6e66123d0ae713bfca1f05a6b5f",
+        "bytes": 47622,
+        "sha256": "e981cbfabbdbe80b7e41b298a8813970f7aa746758662d0f5b796a43533502b0"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          1479
+        ]
+      ],
+      "lines": 1479,
+      "added_lines": 169,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "da1bbf09fb31b3d1422020b129ee2333eb8824a6",
+        "bytes": 30671
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "0192004c362cdc5db12a1e5971786ed0bd1d4ffb",
+        "bytes": 35057,
+        "sha256": "90873391ec85609f4f94e7b6ba64986373e95fe70f4fbdae932d9108054cbb20"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          1072
+        ]
+      ],
+      "lines": 1072,
+      "added_lines": 117,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "27fa9bbbfde2fa936f35da0e4d90a9b9bb272e82",
+        "bytes": 2356
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "fb22f233cc34c9faac021ebf272318e287adc673",
+        "bytes": 11453,
+        "sha256": "27199209e1fab94746d80cac999613e7fe97360cdc46a94a81b214cc252f3975"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          347
+        ]
+      ],
+      "lines": 347,
+      "added_lines": 266,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+        "bytes": 11392
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+        "bytes": 12063,
+        "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          369
+        ]
+      ],
+      "lines": 369,
+      "added_lines": 21,
+      "deleted_lines": 8
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "1625b6282b28a6da31a69fdf97357a1e487dcfdf",
+        "bytes": 18868
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "71386f3cae17d97a942a00ed44fff4e3494c6fd9",
+        "bytes": 19238,
+        "sha256": "7eb334719e051d24519712024b651e7609d9bea8d52906894442d991aeb7ab07"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          532
+        ]
+      ],
+      "lines": 532,
+      "added_lines": 10,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8",
+        "bytes": 12287
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "6669282f4122ae9cffdf23262f28ea3126dfe52e",
+        "bytes": 12781,
+        "sha256": "ff0e5e45165acd2498a332159920e26b4e88aa601844e223ce008396dd123d45"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          318
+        ]
+      ],
+      "lines": 318,
+      "added_lines": 14,
+      "deleted_lines": 2
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "5075cdf298069971caa5dbd8001d7cd774ceae96",
+        "bytes": 10736
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "d5daa7abad09ed48d51edc29a9d20553cde27c06",
+        "bytes": 11981,
+        "sha256": "d8b3d1808c407876b1dd978b8f9b33b8dfd5269a5ec372ab4e38b6f946bf321a"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          365
+        ]
+      ],
+      "lines": 365,
+      "added_lines": 39,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+        "bytes": 28220
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30",
+        "bytes": 29404,
+        "sha256": "f9c10e33c5140cb6b9070cf8922578c133b61644a31a3231506084a7b465a1de"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          729
+        ]
+      ],
+      "lines": 729,
+      "added_lines": 24,
+      "deleted_lines": 2
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "bbb589cf33c70a48bc26d2d995a05dbd81956e3d",
+        "bytes": 10571
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9",
+        "bytes": 13251,
+        "sha256": "9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          379
+        ]
+      ],
+      "lines": 379,
+      "added_lines": 89,
+      "deleted_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split.rs",
+      "before": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "2dd4a5c45ac755824b0b8cc07d00269d13c2c53c",
+        "bytes": 30608
+      },
+      "after": {
+        "type": "blob",
+        "mode": "100644",
+        "sha": "5a941404e8d5a42121c8b45611861c96ca02e774",
+        "bytes": 30984,
+        "sha256": "3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a"
+      },
+      "semantic_ranges": [
+        [
+          1,
+          866
+        ]
+      ],
+      "lines": 866,
+      "added_lines": 12,
+      "deleted_lines": 0
+    }
+  ],
+  "semantic_units": {
+    "agentd": {
+      "files": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+          "sha": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+          "read": [
+            1,
+            319
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "sha": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+          "read": [
+            1,
+            284
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+          "sha": "431f2510b8c060687bac71d2e930800f8d5f0229",
+          "read": [
+            1,
+            185
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "sha": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+          "read": [
+            1,
+            471
+          ]
+        }
+      ],
+      "delta": "Three existing integration entry bodies run inside a LocalSet; shared real Agentd run task changes tokio::spawn to spawn_local. No assertion/body changes otherwise.",
+      "caller_scan": {
+        "tree": "8e950b6827f46772a398bd3af3422031284b5f40",
+        "direct_rs_entries": 22,
+        "normal_fulltext_literal_scan_only": true,
+        "matched_entries": 3,
+        "all_matched_wrapped": true,
+        "scope": "Direct tests/*.rs entries, not claimed as whole repository semantic read."
+      },
+      "tests": "Existing real daemon/physical app-server with fixture SSE provider; stale pre-dispatch fencing; known-or-unknown cancellation ACK handled honestly; journal close/reopen and query-only recovery; history explicitly does not certify separately rejected relation. Local fixture keys/provider not user usefulness or training evidence.",
+      "residual_boundary": "Requires Unix plus source-built executable and protected short socket ancestry; no current ARM/Linux native receipt reviewed. Host shutdown remains explicit on success; error-path lifecycle not newly proven by this wrapper.",
+      "static_blocker": false,
+      "native_confirmed": false
+    },
+    "fleet": {
+      "source_rows": [
+        "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "codex-rs/hepta-fleet/src/lease_ledger_tests.rs"
+      ],
+      "source_read_full": true,
+      "tests_read_full": true,
+      "assessment": "No new static blocker. Checked_add generation is computed from immutable clone before changing revoked/expires. Expired reactivation at <=now excludes old commitment then conservatively re-adds it before mutation. Active renewals avoid double counting. Tests cover all3 capacity axes, resource addition overflow, generation overflow, final-generation idempotency and exact complete map preservation.",
+      "classification": "functional lease correctness; does not implement neural learning or global NDU",
+      "native_confirmed": false
+    },
+    "prompt": {
+      "files": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+          "sha": "71386f3cae17d97a942a00ed44fff4e3494c6fd9",
+          "read": [
+            1,
+            532
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+          "sha": "6669282f4122ae9cffdf23262f28ea3126dfe52e",
+          "read": [
+            1,
+            318
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+          "sha": "d5daa7abad09ed48d51edc29a9d20553cde27c06",
+          "read": [
+            1,
+            365
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+          "sha": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30",
+          "read": [
+            1,
+            729
+          ]
+        }
+      ],
+      "source_change": "Only Debug/Display categories: explicit exhaustive stable match, no opaque details; typed variants remain matchable. Compilation/materialization/serialization/exercise unchanged.",
+      "tests": "pipeline seven string-bearing variants each Display/Debug/pretty Debug; delivery nested Pipeline error; existing exact payload, budget/tokenizer drift, time rollback, revocation and mandatory provider-evidence tests intact.",
+      "goal_boundary": "Consumes selected portfolio, does not invoke provider; fixture canonical selection is heuristic no certificate. observe_prompt_delivery_v1 always ProviderEvidenceRequired, so this layer alone is not true provider delivery evidence, encoder training, NDU control or global optimum.",
+      "static_blocker": false,
+      "native_confirmed": false
+    },
+    "cell_split": {
+      "files": [
+        {
+          "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+          "sha": "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9",
+          "read": [
+            1,
+            379
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-types/src/cell_split.rs",
+          "sha": "5a941404e8d5a42121c8b45611861c96ca02e774",
+          "read": [
+            1,
+            866
+          ]
+        }
+      ],
+      "delta": "Adds SharedImmutable sibling-equality checks for cell adapter and head, through existing validate_shared_mode and validate_plan chain; generic runtime candidate also validates. Modes CloneMutable/Reset/Distill continue allowing distinct digests.",
+      "tests": "New positive shared-sibling case, negative cell adapter/head/organ adapter mismatches for plan and final record, all three non-shared modes permit distinct components; baseline generic runtime binding and independent evaluator identity tests retained.",
+      "goal_boundary": "This is a typed authority-free semantic plan with immutable policy/evaluation references. It does not execute neural state transforms, load tensors, train heads, migrate caches, or admit/activate a cell by itself. Resource field sum is only bounded structural validation, not a measured NDU cost.",
+      "static_blocker": false,
+      "native_confirmed": false
+    },
+    "automation_fence": {
+      "source": "423880b4ad3a237d196727c971557543765862eb",
+      "read": [
+        1,
+        931
+      ],
+      "delta": "Expired Running takeover compares current_fence.generation, not raw lease.lease_generation. generation=(lease_generation-1)*1000000+step_attempt with checked arithmetic and step_attempt in1..1000000, so comparison now uses same units as run.generation. claim_taskflow_run remains next gate.",
+      "boundary": "Existing durable automation scheduler/queue composition, not a new scheduler. Queue admission explicitly Indeterminate; terminal observer and proven absence are separate. Does not implement neural portfolio optimization.",
+      "native": false,
+      "test": {
+        "sha": "0192004c362cdc5db12a1e5971786ed0bd1d4ffb",
+        "read": [
+          1,
+          1072
+        ],
+        "new_case": "expired_encoded_generation_recovers_after_cold_open; initial generation1000001 then same scheduler generation ->1000002 and later scheduler generation ->2000002, same occurrence/message/run identity; stale old fence rejected; second cold open exact projection. Never queues provider."
+      }
+    },
+    "taskflow": {
+      "source": "a449036ed612f749bc41281c42494fbcf381637b",
+      "source_read": [
+        1,
+        2504
+      ],
+      "test": "New test first rejects takeover of unknown, supplies trusted fixture absence through recovery, verifies immutable settled observation, closes/reopens, rejects same generation unchanged, then admits new fence and keeps history; no redispatch counted. Existing final-use drift, wire bytes, crash/unknown recovery and compensation cases remain.",
+      "test_read": [
+        1,
+        1479
+      ],
+      "delta": "claim_taskflow_run uses COALESCE(reconciliation.observation, original.observation) joined by exact owner/run/step/attempt, matching existing effect_dispatch_attempt reader. NULL/indeterminate/succeeded/failed remain unresolved for takeover; all attempts must be proven_absent and run must be durably Queued. Strict generation/epoch and cancel checks unchanged.",
+      "dependency_reads": [
+        {
+          "sha": "46f85c1052b6d444229a1304cb87def38414db75",
+          "ranges": [
+            [
+              1,
+              350
+            ]
+          ]
+        },
+        {
+          "sha": "7a34e096893b859ebd20496af360c1c7ff87def4",
+          "ranges": [
+            [
+              580,
+              726
+            ],
+            [
+              901,
+              1463
+            ]
+          ]
+        },
+        {
+          "sha": "db8e533b282e37472af9bd3a414c16f8093ff991",
+          "ranges": [
+            [
+              1,
+              82
+            ]
+          ]
+        },
+        {
+          "sha": "790ccc918f4d66409511adf9cc8808e5f0703fc4",
+          "ranges": [
+            [
+              1,
+              41
+            ]
+          ]
+        },
+        {
+          "sha": "db3b59b54af3817d1bf60547bae6184a03e33720",
+          "ranges": [
+            [
+              1,
+              11
+            ]
+          ]
+        }
+      ],
+      "schema_basis": "Both observation and reconciliation have unique owner/run/step/attempt PK; reconciliation terminal enum excludes indeterminate; append-only UPDATE/DELETE triggers. Existing writer only reconciles a prior indeterminate observation and checks duplicate exact evidence. Not a new provider validation layer.",
+      "boundary": "recover_authorized_taskflow_effect contract trusts caller to obtain provider-owned recovery; it validates digest shape then records prior to projection settlement. This review does not elevate test fixture digest to independently verified live provider absence.",
+      "new_static_blocker": false,
+      "native": false
+    },
+    "kernel": {
+      "source": "59efffc1c6cd6440fd601f76062b1db8c901d77d",
+      "test": "3c562537d0c744664c2d3d6be5b54c8bd7876fa8",
+      "read": [
+        [
+          1,
+          633
+        ],
+        [
+          1,
+          219
+        ]
+      ],
+      "delta": "Structural replay accepts Indeterminate -> RequeueProvenAbsent/CancelProvenAbsent, matching trusted base writer; proof field shape still checked, no production external proof verifier added.",
+      "tests": "Real SQLite owner/definition/run/start/indeterminate; public apply rejects private absence transitions without mutation; private existing writer accepts after expiry; cold reopen exact projection and 5-event structural replay; replay read-only. Both requeue and cancel loop arms.",
+      "boundary": "Feature/qualification seam only; report compares structural projection and parses envelopes, not independent proof of external effect absence or all state digests. No scheduling/encoder/training/NDU runtime.",
+      "native": false
+    }
+  },
+  "direct_caller_scan": {
+    "tree": "8e950b6827f46772a398bd3af3422031284b5f40",
+    "entries": [
+      {
+        "path": "authbus_text_product.rs",
+        "sha": "8f67e11b6a1b25a59a042cb005c915cecdbbc9f1",
+        "bytes": 14645,
+        "hits": []
+      },
+      {
+        "path": "cognitive_product_e2e.rs",
+        "sha": "f8c0ab649059308c6abb72be7a68b4d805075b1f",
+        "bytes": 97977,
+        "hits": []
+      },
+      {
+        "path": "cognitive_store_product_writer.rs",
+        "sha": "8b1877fb268b9dde1ecabd3ba6e5bd99d4650cd3",
+        "bytes": 23189,
+        "hits": []
+      },
+      {
+        "path": "decision_replay_binding.rs",
+        "sha": "895b7f4d59c6c122bdce06ac0a14650b8cae83f7",
+        "bytes": 17835,
+        "hits": []
+      },
+      {
+        "path": "five_agent_rolling_upgrade.rs",
+        "sha": "634da2d536b046f3884de82755df61426137109d",
+        "bytes": 32673,
+        "hits": []
+      },
+      {
+        "path": "fleet_harness_diagnostics.rs",
+        "sha": "95a936a5f0b44af10f5329017eac99ff46968c8b",
+        "bytes": 3872,
+        "hits": []
+      },
+      {
+        "path": "intuition_policy_commit_boundary.rs",
+        "sha": "70757165c60856f31b9865241be1944d26ba5980",
+        "bytes": 9327,
+        "hits": []
+      },
+      {
+        "path": "intuition_policy_product.rs",
+        "sha": "d7e6c014a45b47b7c2b4fe21bed02f2ce0ae1598",
+        "bytes": 12922,
+        "hits": []
+      },
+      {
+        "path": "intuition_policy_product_v3.rs",
+        "sha": "0bb0f5337d528167aa4af1b88fa84cabaf2b7f0d",
+        "bytes": 23148,
+        "hits": []
+      },
+      {
+        "path": "kernel_evidence_product.rs",
+        "sha": "9f01a7ba6375e8e14b9b99bf844d1062434baeba",
+        "bytes": 30341,
+        "hits": []
+      },
+      {
+        "path": "native_terminal_capture_driver.rs",
+        "sha": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+        "bytes": 11241,
+        "hits": [
+          {
+            "line": 24,
+            "text": "#[path = \"support/native_capture_driver_host.rs\"]"
+          },
+          {
+            "line": 56,
+            "text": "    let mut host = DriverHost::start(&server.uri()).await?;"
+          }
+        ]
+      },
+      {
+        "path": "native_terminal_capture_durable_driver.rs",
+        "sha": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+        "bytes": 10379,
+        "hits": [
+          {
+            "line": 25,
+            "text": "#[path = \"support/native_capture_driver_host.rs\"]"
+          },
+          {
+            "line": 44,
+            "text": "    let mut host = host::DriverHost::start(&server.uri()).await?;"
+          }
+        ]
+      },
+      {
+        "path": "native_terminal_capture_durable_history.rs",
+        "sha": "431f2510b8c060687bac71d2e930800f8d5f0229",
+        "bytes": 7179,
+        "hits": [
+          {
+            "line": 26,
+            "text": "#[path = \"support/native_capture_driver_host.rs\"]"
+          },
+          {
+            "line": 45,
+            "text": "    let host = host::DriverHost::start(&server.uri()).await?;"
+          }
+        ]
+      },
+      {
+        "path": "optional_module_restart.rs",
+        "sha": "3daf4a52df206121125d8218a72582cc6ee3e352",
+        "bytes": 21700,
+        "hits": []
+      },
+      {
+        "path": "plasticity_process_e2e.rs",
+        "sha": "e91fa3d4d3e671cbcc99abae8a3d2d3058c0b7b7",
+        "bytes": 24041,
+        "hits": []
+      },
+      {
+        "path": "queue_capacity_product.rs",
+        "sha": "5f69f6093946680243d7c9ef4a2bc272a384aa36",
+        "bytes": 12198,
+        "hits": []
+      },
+      {
+        "path": "runtime_codex_product_e2e.rs",
+        "sha": "a3101b5730e9062a4af334179a0a755730e51100",
+        "bytes": 9622,
+        "hits": []
+      },
+      {
+        "path": "runtime_shutdown_outcomes.rs",
+        "sha": "664da435c9da89432ea66171a9757aa3633e5bcd",
+        "bytes": 8341,
+        "hits": []
+      },
+      {
+        "path": "supervised_two_agents.rs",
+        "sha": "58caeec071839c9f88eda4e80d19e52bd240b203",
+        "bytes": 9066,
+        "hits": []
+      },
+      {
+        "path": "supervisord_product_e2e.rs",
+        "sha": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+        "bytes": 26661,
+        "hits": []
+      },
+      {
+        "path": "terminal_cell_owner.rs",
+        "sha": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28",
+        "bytes": 33606,
+        "hits": []
+      },
+      {
+        "path": "two_agent_turn_recovery.rs",
+        "sha": "5ed24159c7ae6204a4f2c58fe15f2dbfeb906671",
+        "bytes": 41774,
+        "hits": []
+      }
+    ],
+    "semantic_scope": "Only three changed entry files fully semantically read; other19 only full-text literal callsite scan."
+  },
+  "verification": {
+    "schema": "hepta.latest-main.product-delta.static-review-checks.v1",
+    "checks_passed": 124,
+    "checks": [
+      {
+        "label": "18 complete codex-rs changed paths",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-automation/src/automation_taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/src/taskflow_kernel_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-automation/src/taskflow_kernel.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-automation/src/taskflow.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-types/src/cell_split_tests.rs",
+        "ok": true
+      },
+      {
+        "label": "after Git identity codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "after bytes codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "whole semantic read codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "old diff reconstruction codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "new diff reconstruction codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "before Git identity codex-rs/hepta-types/src/cell_split.rs",
+        "ok": true
+      },
+      {
+        "label": "exact changed lines 1015 added 19 deleted",
+        "ok": true
+      },
+      {
+        "label": "18 source bytes and lines",
+        "ok": true
+      },
+      {
+        "label": "22 direct test source caller scan",
+        "ok": true
+      },
+      {
+        "label": "exactly three direct caller files",
+        "ok": true
+      },
+      {
+        "label": "LocalSet caller native_terminal_capture_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "LocalSet caller native_terminal_capture_durable_driver.rs",
+        "ok": true
+      },
+      {
+        "label": "LocalSet caller native_terminal_capture_durable_history.rs",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "gate support fetched",
+        "ok": true
+      },
+      {
+        "label": "actual feature name",
+        "ok": true
+      },
+      {
+        "label": "kernel opt-in gate",
+        "ok": true
+      },
+      {
+        "label": "no old assertion-opening line deleted in these test deltas",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "files": 18,
+      "after_bytes": 440004,
+      "after_lines": 12002,
+      "added_lines": 1015,
+      "deleted_lines": 19
+    },
+    "native_tests_executed": 0,
+    "checker_development_note": "An initial reporting check mistakenly stripped the source terminal newline and rejected a valid exact diff. Corrected to byte-for-byte join preserving terminal empty split member; source and diff artifacts unchanged.",
+    "all_passed": true
+  },
+  "gate_support_reads": [
+    {
+      "path": "codex-rs/hepta-automation/Cargo.toml",
+      "git_blob": "4a5f0fa0db6a0f27d685012c89f87d0406f2f41b",
+      "bytes": 1324,
+      "sha256": "e8e39e69d52921298a29ed75a12ae46790298fae8d031625c502258f0b12c78d",
+      "semantic_ranges": [
+        [
+          1,
+          44
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "git_blob": "8426af206280fa2963e0553d26ba510c3fd183a3",
+      "bytes": 8787,
+      "sha256": "4db698fe6256498d6226cff450286766e34b78e66d2d16bbdd61846896f33f43",
+      "semantic_ranges": [
+        [
+          1,
+          199
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "git_blob": "753e54835f933be4bf647417b2fb4c90a5e55181",
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+      "semantic_ranges": [
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-fleet/Cargo.toml",
+      "git_blob": "83d94f8284e6aa9148eff95e7904ad74f034c62d",
+      "bytes": 915,
+      "sha256": "008f82f386f5c9b87b31326b754ea93bf9150b9150552e521da9b9773a6fbd4a",
+      "semantic_ranges": [
+        [
+          1,
+          37
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+      "bytes": 1544,
+      "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+      "semantic_ranges": [
+        [
+          1,
+          40
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "bytes": 4856,
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "semantic_ranges": [
+        [
+          1,
+          126
+        ]
+      ]
+    }
+  ],
+  "conclusions_zh": [
+    "18个产品/测试后像已逐行完整审阅：440,004字节、12,002行；完整差异新增1,015行、删除19行，没有删除旧测试assert开头。未发现阻止原生验证的新静态blocker，不等于Rust编译或原生回归已通过。",
+    "TaskFlow的lease接管比较修正了原始generation与编码generation混用；COALESCE采用后续明确reconciliation，未知结果仍不准接管。结构重放补齐现有私有writer的Indeterminate恢复，而公共apply入口仍拒绝absence变迁。",
+    "Agentd的变动是三个fixture入口LocalSet加共享spawn_local，不是新增生产推理算法。Fleet在过期续租时重审容量并防止generation溢出导致部分变更；CellSplit补齐SharedImmutable的adapter/head同值约束；Prompt只将内层opaque诊断改为稳定类别。",
+    "这些变化没有新增raw多模态encoder、NDU训练器或全局最优控制器。Prompt消费既有selected portfolio且observe明确要求真实provider证据；CellSplit是无权直接执行的语义计划；TaskFlow kernel通过显式feature启用，只有只读结构核验。",
+    "没有自动迁移正式审计计数。本报告与3343路径对象身份迁移分开；新增research/HIA/学习19路径仍按989df33a9f2c53e15991e614badb23f768937df4范围继续审，不把新增文件数量当功能落地或全仓闭合。"
+  ],
+  "native_gate_candidates": {
+    "executed": false,
+    "working_directory": "ROOT-qualified exact target checkout/codex-rs; do not overwrite baseline; this main snapshot is not interchangeable with R18.",
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-fleet",
+        "--lib",
+        "lease_ledger"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-types",
+        "--lib",
+        "cell_split"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-intelligence",
+        "--lib",
+        "prompt_"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-automation",
+        "--test",
+        "authorized_effect",
+        "--test",
+        "durable_causal_chain"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-automation",
+        "--features",
+        "taskflow-structural-qualification",
+        "--lib",
+        "indeterminate_absence_writer_transitions_replay_after_cold_open"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "--test",
+        "native_terminal_capture_durable_driver",
+        "--test",
+        "native_terminal_capture_durable_history"
+      ]
+    ],
+    "acceptance": "ROOT binds actual toolchain/lock/binaries/fixture inputs and full stdout/stderr; require intended case bodies, not zero matches or early skips. Kernel needs explicit structural feature. Agentd tests need Unix, real source-built Codex executable, protected short socket ancestry and separate test-process Codex home. No new native budget is requested here.",
+    "not_claims": [
+      "whole-core regression",
+      "ARM native qualification",
+      "independently verified live provider absence from fixture digest",
+      "new learning-quality/NDU improvement",
+      "global optimum"
+    ]
+  }
+}

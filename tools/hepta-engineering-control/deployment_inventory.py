@@ -14,6 +14,8 @@ import subprocess
 import tomllib
 from pathlib import Path, PurePosixPath
 
+from control_engineering_v2.git_security import git_environment
+
 REGISTRIES = {
     "modules": "docs/modules/MODULES.json",
     "organs": "docs/cns/CNS_ARCHITECTURE.json",
@@ -59,6 +61,7 @@ def git(root: Path, *args: str) -> bytes:
     result = subprocess.run(
         ["git", "-C", str(root), *args], check=False,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+        env=git_environment(),
     )
     if result.returncode != 0 or len(result.stdout) > MAX_BYTES:
         raise InventoryError("Git read failed or exceeded inventory budget")

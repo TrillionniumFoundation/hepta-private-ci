@@ -426,7 +426,7 @@ def claim_assignment(
         expected_profile = {
             "workerId": worker_id,
             "workerSigningIdentity": str(registration["worker_signing_identity"]),
-            "skills": tuple(plan_worker.get("skills", ())),
+            "skills": tuple(sorted(plan_worker.get("skills", ()))),
             "capacityUnits": plan_worker.get("capacity_units"),
             "allowedPaths": tuple(plan_worker.get("allowed_paths", ())),
         }

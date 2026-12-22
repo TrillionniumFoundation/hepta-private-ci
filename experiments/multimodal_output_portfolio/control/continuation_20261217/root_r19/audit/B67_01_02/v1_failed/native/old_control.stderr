@@ -1,0 +1,61 @@
+test_repository_selectors_cannot_redirect_source_admission (test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission) ... FAIL
+test_environment_config_cannot_replace_repository_config (test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config) ... FAIL
+test_current_schema_literal_case_drift_is_rejected_without_mutation (test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation) ... FAIL
+
+======================================================================
+FAIL: test_repository_selectors_cannot_redirect_source_admission (test_git_environment.GitEnvironmentTests.test_repository_selectors_cannot_redirect_source_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1/control/tools/hepta-engineering-control/test_git_environment.py", line 200, in test_repository_selectors_cannot_redirect_source_admission
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        self.probe("admit", self.head, self.tree,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   str(self.directory / "isolated.sqlite3"), extra=extra), expected,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: {'error': 'repository_mismatch'} != {'value': {'commit': '511c3a1933a4c83a82f0e[69 chars]21'}}
+- {'error': 'repository_mismatch'}
++ {'value': {'commit': '511c3a1933a4c83a82f0e1b9c6b7866236debb67',
++            'tree': 'f7197b43e3c2ade793488f02425397d9c9803c21'}}
+
+======================================================================
+FAIL: test_environment_config_cannot_replace_repository_config (test_git_environment.GitEnvironmentTests.test_environment_config_cannot_replace_repository_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1/control/tools/hepta-engineering-control/test_git_environment.py", line 170, in test_environment_config_cannot_replace_repository_config
+    self.assert_readers(expected, "config", "--get", "remote.origin.url",
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        extra=extra)
+                        ^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1/control/tools/hepta-engineering-control/test_git_environment.py", line 121, in assert_readers
+    self.assertEqual(self.probe(reader, *args, extra=extra),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"value": expected}, reader)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'value': 'https://github.com/fixture/foreign.git'} != {'value': 'https://github.com/fixture/intended.git'}
+- {'value': 'https://github.com/fixture/foreign.git'}
+?                                       ^^^ --
+
++ {'value': 'https://github.com/fixture/intended.git'}
+?                                       ^^^  +++
+ : security
+
+======================================================================
+FAIL: test_current_schema_literal_case_drift_is_rejected_without_mutation (test_schema_sql_identity.SchemaSqlIdentityTests.test_current_schema_literal_case_drift_is_rejected_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-git-sql-native-v1/control/tools/hepta-engineering-control/test_schema_sql_identity.py", line 73, in test_current_schema_literal_case_drift_is_rejected_without_mutation
+    with self.assertRaisesRegex(
+         ~~~~~~~~~~~~~~~~~~~~~~^
+        EngineeringError, "^store_schema_definition_mismatch$"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: EngineeringError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.734s
+
+FAILED (failures=3)

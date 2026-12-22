@@ -16,6 +16,7 @@ import re
 from .control_plane import (
     EngineeringError,
     EngineeringStore,
+    canonical_json,
     checked_id,
     checked_sha256,
     semantic_digest,
@@ -189,6 +190,37 @@ def _decode_stored_json(value: object, code: str):
         raise EngineeringError(code) from None
 
 
+def _plan_queue_items(plan: dict[str, object]) -> list[dict[str, object]]:
+    """Keep the persisted assignment/queue order; it is not a sortable set."""
+    assignments = plan.get("assignments")
+    order = plan.get("integrationOrder")
+    queue = plan.get("mergeQueue")
+    if (
+        not isinstance(assignments, list)
+        or not isinstance(order, list)
+        or not isinstance(queue, list)
+        or any(not isinstance(row, dict) for row in assignments + queue)
+        or any(not isinstance(package_id, str) for package_id in order)
+        or len(set(order)) != len(order)
+        or [row.get("package_id") for row in assignments] != order
+        or plan.get("assigned") != order
+        or [row.get("package_id") for row in queue] != order
+        or any(
+            type(row.get("position")) is not int
+            or row["position"] != index + 1
+            or row.get("state") != "awaiting_candidate_evidence"
+            or row.get("merge_authority") is not False
+            or row.get("release_authority") is not False
+            for index, row in enumerate(queue)
+        )
+    ):
+        raise EngineeringError("orchestration_generation_invalid")
+    return [
+        {"position": row["position"], "packageId": row["package_id"]}
+        for row in queue
+    ]
+
+
 def integration_context_binding(
     store: EngineeringStore,
     queue_generation_id: str,
@@ -247,6 +279,8 @@ def integration_context_binding(
     orchestration_digest = str(orchestration["semantic_digest"])
     if not isinstance(plan, dict) or semantic_digest(plan) != orchestration_digest:
         raise EngineeringError("orchestration_generation_invalid")
+    if queue_record["items"] != _plan_queue_items(plan):
+        raise EngineeringError("integration_queue_context_invalid")
 
     assignment = store.connection.execute(
         "SELECT envelope_id,semantic_digest FROM assignment_generations "
@@ -419,15 +453,6 @@ def publish_integration_queue(
     base_tree = _git_sha1(base_tree, "integration_base_tree")
     now = store._now(now_ns)
 
-    persisted = store.connection.execute(
-        "SELECT semantic_digest FROM orchestration_generations WHERE generation_id=?",
-        (plan.generation_id,),
-    ).fetchone()
-    if persisted is None:
-        raise EngineeringError("orchestration_generation_unknown")
-    if str(persisted["semantic_digest"]) != plan.base_schedule_digest:
-        raise EngineeringError("orchestration_generation_mismatch")
-
     assignment_ids = tuple(row.package_id for row in plan.assignments)
     queue_ids = tuple(row.package_id for row in plan.merge_queue)
     positions = tuple(row.position for row in plan.merge_queue)
@@ -457,6 +482,36 @@ def publish_integration_queue(
     digest = semantic_digest(record)
 
     with store._transaction():
+        persisted = store.connection.execute(
+            "SELECT semantic_digest,plan_json FROM orchestration_generations "
+            "WHERE generation_id=?",
+            (plan.generation_id,),
+        ).fetchone()
+        if persisted is None:
+            raise EngineeringError("orchestration_generation_unknown")
+        stored_plan = _decode_stored_json(
+            persisted["plan_json"], "orchestration_generation_invalid"
+        )
+        stored_digest = str(persisted["semantic_digest"])
+        if not isinstance(stored_plan, dict) or semantic_digest(stored_plan) != stored_digest:
+            raise EngineeringError("orchestration_generation_invalid")
+        expected_plan = {
+            "generation_id": plan.generation_id,
+            "envelope_id": stored_plan.get("envelopeId"),
+            "assignments": stored_plan.get("assignments"),
+            "blocked": stored_plan.get("blocked"),
+            "integration_order": stored_plan.get("integrationOrder"),
+            "merge_queue": stored_plan.get("mergeQueue"),
+            "base_schedule_digest": stored_digest,
+            "completion_frontier_digest": stored_plan.get("completionFrontierDigest"),
+            "runtime_authority": False,
+            "merge_authority": False,
+            "release_authority": False,
+        }
+        if canonical_json(asdict(plan)) != canonical_json(expected_plan):
+            raise EngineeringError("orchestration_generation_mismatch")
+        if record["items"] != _plan_queue_items(stored_plan):
+            raise EngineeringError("integration_plan_invalid")
         existing = store.connection.execute(
             "SELECT * FROM integration_queue_generations WHERE queue_generation_id=?",
             (queue_generation_id,),

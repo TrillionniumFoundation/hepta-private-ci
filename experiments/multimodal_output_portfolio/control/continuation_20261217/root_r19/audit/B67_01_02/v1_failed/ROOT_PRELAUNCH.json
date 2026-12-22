@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.root.b67-fix-prelaunch.v1",
+  "delivery": "27aed703de31ae1b949e8e68f9ed156bcfb0eaee",
+  "peer": "62ebd8016ddb65d166e58fa86df6ec3efef28a94",
+  "source_review": {
+    "runner_full": true,
+    "worker_full": true,
+    "product_diff_full": true,
+    "tests_full": true
+  },
+  "checks": [
+    "R18 exact current parent",
+    "root only native zero",
+    "whole request stdin equals complete INPUT",
+    "request code equals fully read runner",
+    "input identity pinned in argv",
+    "bounded frozen H host resources",
+    "exact controlled Python interpreter argv",
+    "fresh single idempotency key",
+    "peer exact runner",
+    "peer exact INPUT",
+    "peer exact PROCESS",
+    "peer 307 checks",
+    "base and scope frozen",
+    "six product and test sources",
+    "whole embedded source tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+    "whole embedded source tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+    "whole embedded source tools/hepta-engineering-control/deployment_inventory.py",
+    "whole embedded source tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+    "whole embedded source tools/hepta-engineering-control/test_git_environment.py",
+    "whole embedded source tools/hepta-engineering-control/test_schema_sql_identity.py",
+    "exact worker",
+    "17 new plus50 existing",
+    "peer exact test IDs",
+    "private existing uv fixed",
+    "format no retest"
+  ],
+  "actual_checks": 25,
+  "actual_native_results": false,
+  "scope": "B67-01 Git environment isolation and B67-02 quoted SQL identity only; other findings remain open",
+  "required_final_formatter_scope": "run required just fmt, no tools-directory Ruff verification claim, no post-fmt tests"
+}
