@@ -31,17 +31,14 @@ fn existing_temporary_file_preserves_checkpoint_and_reserved_bytes() -> Result<(
     let directory = directory("existing-temp")?;
     let path = directory.join("checkpoint");
     let owner = owner()?;
-    owner.save_checkpoint(&path)?;
+    let checksum = owner.save_checkpoint(&path)?;
     let checkpoint = fs::read(&path)?;
     let temp = path.with_extension("decision.checkpoint.tmp");
     let reserved = b"another writer owns these bytes";
     fs::write(&temp, reserved)?;
     let state = owner.state().clone();
 
-    assert_eq!(
-        owner.save_checkpoint(&path),
-        Err(DecisionCellOwnerErrorV1::DurableIo)
-    );
+    assert_eq!(owner.save_checkpoint(&path), Ok(checksum));
     assert_eq!(fs::read(&temp)?, reserved);
     assert_eq!(fs::read(&path)?, checkpoint);
     assert_eq!(owner.state(), &state);
@@ -57,17 +54,16 @@ fn hard_linked_temporary_file_cannot_overwrite_another_file() -> Result<(), Box<
     let victim = directory.join("unrelated");
     let bytes = b"unrelated committed bytes";
     fs::write(&victim, bytes)?;
-    let temp = path.with_extension("decision.checkpoint.tmp");
+    let temp = path.with_extension(format!("decision.checkpoint.{}.0.tmp", std::process::id()));
     fs::hard_link(&victim, &temp)?;
     let owner = owner()?;
 
-    assert_eq!(
-        owner.save_checkpoint(&path),
-        Err(DecisionCellOwnerErrorV1::DurableIo)
-    );
+    let checksum = owner.save_checkpoint(&path)?;
     assert_eq!(fs::read(&victim)?, bytes);
     assert_eq!(fs::read(&temp)?, bytes);
-    assert!(!path.try_exists()?);
+    let mut restored = self::owner()?;
+    assert_eq!(restored.restore_checkpoint(&path)?, checksum);
+    assert_eq!(restored.state(), owner.state());
     fs::remove_dir_all(directory)?;
     Ok(())
 }
@@ -168,6 +164,80 @@ fn noncanonical_tombstone_tag_is_rejected_even_with_a_valid_checksum() -> Result
     );
     assert_eq!(owner.state(), &state);
     assert_eq!(fs::read(&path)?, payload);
+    fs::remove_dir_all(directory)?;
+    Ok(())
+}
+
+#[test]
+fn restored_checkpoint_can_be_saved_with_abandoned_staging_files() -> Result<(), Box<dyn Error>> {
+    let directory = directory("abandoned-stages")?;
+    let path = directory.join("checkpoint");
+    let owner = owner()?;
+    let original_checksum = owner.save_checkpoint(&path)?;
+    let original_state = owner.state().clone();
+    let legacy = path.with_extension("decision.checkpoint.tmp");
+    let abandoned =
+        path.with_extension(format!("decision.checkpoint.{}.0.tmp", std::process::id()));
+    let partial = b"incomplete checkpoint from an interrupted save";
+    fs::write(&legacy, partial)?;
+    fs::write(&abandoned, partial)?;
+
+    let mut restored = self::owner()?;
+    assert_eq!(restored.restore_checkpoint(&path)?, original_checksum);
+    assert_eq!(restored.state(), &original_state);
+    assert_eq!(restored.save_checkpoint(&path)?, original_checksum);
+    restored.tombstone(Digest32::of_bytes(b"retire restored decision"))?;
+    let updated_state = restored.state().clone();
+    let updated_checksum = restored.save_checkpoint(&path)?;
+    assert_ne!(updated_checksum, original_checksum);
+    assert_eq!(restored.state(), &updated_state);
+
+    let mut recovered = self::owner()?;
+    assert_eq!(recovered.restore_checkpoint(&path)?, updated_checksum);
+    assert_eq!(recovered.state(), &updated_state);
+    assert_eq!(fs::read(&legacy)?, partial);
+    assert_eq!(fs::read(&abandoned)?, partial);
+    assert_eq!(
+        fs::read_dir(&directory)?
+            .collect::<Result<Vec<_>, _>>()?
+            .len(),
+        3
+    );
+    fs::remove_dir_all(directory)?;
+    Ok(())
+}
+
+#[test]
+fn exhausted_staging_attempts_preserve_checkpoint_and_all_reserved_files()
+-> Result<(), Box<dyn Error>> {
+    let directory = directory("exhausted-stages")?;
+    let path = directory.join("checkpoint");
+    let owner = owner()?;
+    owner.save_checkpoint(&path)?;
+    let checkpoint = fs::read(&path)?;
+    let state = owner.state().clone();
+    let reserved = b"another save owns this staging entry";
+    let stages: Vec<_> = (0..DECISION_CHECKPOINT_STAGE_ATTEMPTS_V1)
+        .map(|attempt| {
+            path.with_extension(format!(
+                "decision.checkpoint.{}.{attempt}.tmp",
+                std::process::id()
+            ))
+        })
+        .collect();
+    for stage in &stages {
+        fs::write(stage, reserved)?;
+    }
+
+    assert_eq!(
+        owner.save_checkpoint(&path),
+        Err(DecisionCellOwnerErrorV1::DurableIo)
+    );
+    assert_eq!(fs::read(&path)?, checkpoint);
+    assert_eq!(owner.state(), &state);
+    for stage in &stages {
+        assert_eq!(fs::read(stage)?, reserved);
+    }
     fs::remove_dir_all(directory)?;
     Ok(())
 }

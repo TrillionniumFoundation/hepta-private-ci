@@ -36,6 +36,7 @@ use crate::DecisionResultV1;
 pub const DECISION_CELL_OWNER_SCHEMA_V1: &str = "hepta.decision-cell.owner.v1";
 const DECISION_CHECKPOINT_MAGIC_V1: &[u8] = b"HEPTA-DECISION-CHECKPOINT-V1\0";
 const DECISION_CHECKPOINT_MAX_HISTORY_V1: usize = 1_000_000;
+const DECISION_CHECKPOINT_STAGE_ATTEMPTS_V1: u32 = 32;
 // The largest existing V1 encoding: ID, generation, four identity/state
 // digests, sequence, history, optional tombstone, and the trailing checksum.
 const DECISION_CHECKPOINT_MAX_BYTES_V1: usize = DECISION_CHECKPOINT_MAGIC_V1.len()
@@ -255,8 +256,9 @@ impl DecisionCellOwnerV1 {
     /// Definition, policy and artifact bytes remain immutable external
     /// artifacts and are identified by their digests in the checkpoint.
     ///
-    /// An existing temporary file is never overwritten. On Unix the parent
-    /// directory flush must succeed; other platforms flush the replaced file.
+    /// A bounded set of process-specific staging names is tried with exclusive
+    /// creation; existing entries are never overwritten or removed. On Unix the
+    /// parent directory flush must succeed; other platforms flush the replaced file.
     /// This does not establish platform power-loss or single-writer qualification.
     pub fn save_checkpoint(
         &self,
@@ -268,8 +270,6 @@ impl DecisionCellOwnerV1 {
         let checksum = Digest32::of_parts(&[b"hepta.decision-cell.checkpoint.v1", &payload]);
         let mut bytes = payload;
         bytes.extend_from_slice(checksum.as_array());
-        let temp = path.with_extension("decision.checkpoint.tmp");
-        reject_checkpoint_path(&temp)?;
         let mut options = fs::OpenOptions::new();
         options.write(true).create_new(true);
         #[cfg(unix)]
@@ -277,14 +277,32 @@ impl DecisionCellOwnerV1 {
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
-        let mut file = options
-            .open(&temp)
-            .map_err(|_| DecisionCellOwnerErrorV1::DurableIo)?;
-        file.write_all(&bytes)
-            .and_then(|_| file.sync_all())
-            .map_err(|_| DecisionCellOwnerErrorV1::DurableIo)?;
-        drop(file);
-        fs::rename(&temp, path).map_err(|_| DecisionCellOwnerErrorV1::DurableIo)?;
+        let mut staged = None;
+        for attempt in 0..DECISION_CHECKPOINT_STAGE_ATTEMPTS_V1 {
+            let temp = path.with_extension(format!(
+                "decision.checkpoint.{}.{attempt}.tmp",
+                std::process::id()
+            ));
+            match options.open(&temp) {
+                Ok(file) => {
+                    staged = Some((temp, file));
+                    break;
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(_) => return Err(DecisionCellOwnerErrorV1::DurableIo),
+            }
+        }
+        let (temp, mut file) = staged.ok_or(DecisionCellOwnerErrorV1::DurableIo)?;
+        let publish = (|| {
+            file.write_all(&bytes)?;
+            file.sync_all()?;
+            drop(file);
+            fs::rename(&temp, path)
+        })();
+        if publish.is_err() {
+            let _ = fs::remove_file(&temp);
+            return Err(DecisionCellOwnerErrorV1::DurableIo);
+        }
         #[cfg(unix)]
         {
             let parent = path
