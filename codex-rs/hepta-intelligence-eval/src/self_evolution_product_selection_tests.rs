@@ -1,5 +1,6 @@
 //! Product binding checks reuse the current runner-generated sealed fixture.
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn prepare_product(
     fixture: &Fixture,

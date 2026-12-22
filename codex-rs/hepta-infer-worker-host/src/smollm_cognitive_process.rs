@@ -18,6 +18,11 @@ use crate::model_worker::ResourceGrant;
 use crate::smollm_cognitive_host::SmolLmCognitiveHostInputsV1;
 use crate::smollm_neural_read::SmolLmNeuralReadConfigV1;
 
+#[path = "smollm_cognitive_process_v2.rs"]
+mod v2;
+pub use v2::load_smollm_cognitive_cell_host_inputs_v2;
+pub use v2::load_smollm_cognitive_host_inputs_v2;
+
 const MAX_HOST_FILE_BYTES: u64 = 64 * 1024;
 const MAX_CONTRACT_BYTES: u64 = 1024 * 1024;
 
@@ -83,6 +88,10 @@ pub fn load_smollm_cognitive_host_inputs_v1(
     if file.schema != "hepta-smollm-cognitive-host-v1" {
         return Err("unsupported neural cognitive host schema".to_owned());
     }
+    decode_host_fields(file)
+}
+
+fn decode_host_fields(file: HostFile) -> Result<SmolLmCognitiveHostInputsV1, String> {
     let raw = file.worker;
     let target_contract = read_pinned_file(
         &raw.target_contract.path,

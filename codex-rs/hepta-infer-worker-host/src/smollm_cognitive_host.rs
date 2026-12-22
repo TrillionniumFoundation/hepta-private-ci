@@ -15,6 +15,7 @@ use std::sync::OnceLock;
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::NeuralCognitiveInferencePortV1;
 use codex_hepta_agentd::NeuralCognitiveObservationV1;
+use codex_hepta_agentd::NeuralCognitivePinV1;
 use codex_hepta_agentd::NeuralCognitiveRequestV1;
 use codex_hepta_agentd::load_neural_cognitive_process_bootstrap_v1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -24,9 +25,14 @@ use tokio_util::sync::CancellationToken;
 
 use crate::final_use_authorizer::UnixFinalUseAuthorizer;
 use crate::model_worker::ResourceGrant;
+use crate::smollm_neural_read::ControlledCellInputsV2;
+use crate::smollm_neural_read::RuntimeSnapshot;
+use crate::smollm_neural_read::SmolLmCellStartOwnerV1;
 use crate::smollm_neural_read::SmolLmNeuralReadConfigV1;
 use crate::smollm_neural_read::SmolLmNeuralReadPortV1;
 use crate::smollm_neural_read::SmolLmStartupExecutionV1;
+use crate::smollm_neural_read::VerifiedCellMaterialV1;
+use crate::smollm_neural_read::verify_controlled_cell_material_v2;
 
 const MAX_PARAMETER_BYTES: u64 = 2 * 1024 * 1024;
 
@@ -54,6 +60,38 @@ pub struct SmolLmCognitiveHostInputsV1 {
     pub inference_journal: PathBuf,
     pub inference_journal_capacity: usize,
     pub final_use_authorizer_config: PathBuf,
+}
+
+/// Explicit runtime-bound inputs decoded from the protected host-v2 file.
+/// The current V1 public configuration and caller-owned fields remain unchanged.
+pub struct SmolLmCognitiveHostInputsV2 {
+    pub(crate) owner: SmolLmCognitiveHostInputsV1,
+    pub(crate) runtime_snapshot: Vec<u8>,
+}
+
+/// A protected Cell snapshot that supplements its original runtime owner.
+/// Only the host-file decoder constructs these independently pinned inputs.
+pub struct SmolLmCognitiveCellHostInputsV2 {
+    pub(crate) owner: SmolLmCognitiveHostInputsV2,
+    pub(crate) cell: ControlledCellInputsV2,
+}
+
+enum CellAdmission {
+    OriginalOwner(RuntimeSnapshot),
+    PinnedClosure {
+        cell: ControlledCellInputsV2,
+        runtime_snapshot: Vec<u8>,
+    },
+}
+
+enum SelectedMaterial {
+    Original {
+        config: SmolLmNeuralReadConfigV1,
+        pin: NeuralCognitivePinV1,
+        parameters: Vec<u8>,
+        runtime_snapshot: RuntimeSnapshot,
+    },
+    Cell(VerifiedCellMaterialV1),
 }
 
 /// Ready to pass to the original `codex_hepta_agentd::run`. Preparation has
@@ -128,6 +166,48 @@ pub async fn prepare_smollm_neural_agentd_v1(
     config: AgentdConfig,
     inputs: SmolLmCognitiveHostInputsV1,
 ) -> Result<PreparedSmolLmAgentdV1, String> {
+    prepare_with_cell_admission(
+        config,
+        inputs,
+        CellAdmission::OriginalOwner(RuntimeSnapshot::OriginalV1),
+    )
+    .await
+}
+
+/// Replay qualification with the explicitly pinned V2 runtime snapshot.
+pub async fn prepare_smollm_neural_agentd_v2(
+    config: AgentdConfig,
+    inputs: SmolLmCognitiveHostInputsV2,
+) -> Result<PreparedSmolLmAgentdV1, String> {
+    prepare_with_cell_admission(
+        config,
+        inputs.owner,
+        CellAdmission::OriginalOwner(RuntimeSnapshot::PinnedV2(inputs.runtime_snapshot)),
+    )
+    .await
+}
+
+/// Measure the complete Cell closure before opening original inference owners.
+pub async fn prepare_smollm_cell_neural_agentd_v2(
+    config: AgentdConfig,
+    inputs: SmolLmCognitiveCellHostInputsV2,
+) -> Result<PreparedSmolLmAgentdV1, String> {
+    prepare_with_cell_admission(
+        config,
+        inputs.owner.owner,
+        CellAdmission::PinnedClosure {
+            cell: inputs.cell,
+            runtime_snapshot: inputs.owner.runtime_snapshot,
+        },
+    )
+    .await
+}
+
+async fn prepare_with_cell_admission(
+    config: AgentdConfig,
+    inputs: SmolLmCognitiveHostInputsV1,
+    cell: CellAdmission,
+) -> Result<PreparedSmolLmAgentdV1, String> {
     let runtime = tokio::runtime::Handle::try_current()
         .map_err(|error| format!("neural host runtime: {error}"))?;
     let worker_runtime = runtime.clone();
@@ -137,7 +217,7 @@ pub async fn prepare_smollm_neural_agentd_v1(
     // qualification. The loader must not restart it.
     let startup = SmolLmStartupExecutionV1::new(cancellation);
     let result = runtime
-        .spawn_blocking(move || prepare(config, inputs, worker_runtime, startup))
+        .spawn_blocking(move || prepare(config, inputs, cell, worker_runtime, startup))
         .await
         .map_err(|error| format!("neural composition worker: {error}"))?;
     pending.0 = None;
@@ -147,6 +227,7 @@ pub async fn prepare_smollm_neural_agentd_v1(
 fn prepare(
     config: AgentdConfig,
     inputs: SmolLmCognitiveHostInputsV1,
+    cell: CellAdmission,
     runtime: tokio::runtime::Handle,
     startup: SmolLmStartupExecutionV1,
 ) -> Result<PreparedSmolLmAgentdV1, String> {
@@ -187,6 +268,32 @@ fn prepare(
         .with_evaluated_neural_cognitive_bootstrap(bootstrap)
         .map_err(|error| format!("neural qualified selection/CURRENT: {error}"))?;
 
+    // A Cell plan supplies no selection or parameter path. Its measured bytes
+    // must match the selected payload FD and the independently pinned runtime.
+    load_execution.check()?;
+    let selected = match cell {
+        CellAdmission::OriginalOwner(runtime_snapshot) => SelectedMaterial::Original {
+            config: inputs.worker,
+            pin,
+            parameters,
+            runtime_snapshot,
+        },
+        CellAdmission::PinnedClosure {
+            cell,
+            runtime_snapshot,
+        } => SelectedMaterial::Cell(
+            verify_controlled_cell_material_v2(
+                cell,
+                inputs.worker,
+                pin,
+                parameters,
+                runtime_snapshot,
+                &load_execution,
+            )
+            .map_err(|error| format!("neural complete Cell bytes: {error}"))?,
+        ),
+    };
+
     // No inference journal is opened, resource entered, issuer called or model
     // started until the original qualification and selection factories succeed.
     load_execution.check()?;
@@ -200,22 +307,32 @@ fn prepare(
         DurableInferenceControl::open(inputs.inference_journal, inputs.inference_journal_capacity)
             .map_err(|error| format!("neural original inference.control: {error}"))?,
     ));
-    let port = Arc::new(
-        SmolLmNeuralReadPortV1::start_with_execution(
-            inputs.worker,
+    let owner = SmolLmCellStartOwnerV1 {
+        owner_id: owner,
+        body_generation: generation,
+        worker_id: inputs.worker_id,
+        grant: inputs.resource_grant,
+        control,
+        authorizer,
+        runtime: runtime.clone(),
+    };
+    let port = match selected {
+        SelectedMaterial::Original {
+            config,
+            pin,
+            parameters,
+            runtime_snapshot,
+        } => SmolLmNeuralReadPortV1::start_runtime_bound_with_execution(
+            config,
             pin,
             parameters,
             owner,
-            generation,
-            inputs.worker_id,
-            inputs.resource_grant,
-            control,
-            authorizer,
-            runtime.clone(),
+            runtime_snapshot,
             startup,
-        )
-        .map_err(|error| format!("neural original model load: {error}"))?,
-    );
+        ),
+        SelectedMaterial::Cell(material) => material.start_with_execution(owner, startup),
+    };
+    let port = Arc::new(port.map_err(|error| format!("neural original model load: {error}"))?);
     if let Err(error) = load_execution.check() {
         let cleanup = port.shutdown();
         return Err(format!(

@@ -89,7 +89,11 @@ async fn finite_application_catalog_survives_model_tool_mode_and_experimental_to
     .map(str::to_owned)
     .collect();
     let names = router.registered_tool_names_for_test();
-    assert!(names.iter().all(|name| name.is_default_namespace()));
+    assert!(
+        names
+            .iter()
+            .all(codex_protocol::ToolName::is_default_namespace)
+    );
     assert_eq!(
         names
             .into_iter()

@@ -447,10 +447,11 @@ pub fn plan_memory_meta_pre_ticks_shadow_v1(
 
     let mut conflict_counts: BTreeMap<ContractDigestV1, usize> = BTreeMap::new();
     for cell in &by_identity {
-        if cell.support_digest.is_some() && cell.relevance_ppm >= policy.minimum_relevance_ppm {
-            if let Some(group) = cell.contradiction_group_digest {
-                *conflict_counts.entry(group).or_default() += 1;
-            }
+        if cell.support_digest.is_some()
+            && cell.relevance_ppm >= policy.minimum_relevance_ppm
+            && let Some(group) = cell.contradiction_group_digest
+        {
+            *conflict_counts.entry(group).or_default() += 1;
         }
     }
     let mut ranked = by_identity;

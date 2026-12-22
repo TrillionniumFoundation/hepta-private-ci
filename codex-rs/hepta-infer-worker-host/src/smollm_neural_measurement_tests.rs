@@ -280,3 +280,105 @@ fn settled_load_output_is_separate_from_ready_and_cannot_rebind() {
     observations.clear();
     assert!(observations.observe(|_, _| ()).is_err());
 }
+
+#[test]
+fn runtime_bound_ready_and_forward_keep_the_observed_schema_and_settled_owner() {
+    let mut observations = Measurements::default();
+    let mut ready_v2 = ready();
+    ready_v2["schema"] = json!(SCHEMA_V2);
+    ready_v2["runtime_snapshot_sha256"] = json!(hash("runtime-bound snapshot fixture"));
+    let ready_raw = bytes(&ready_v2);
+    observations.retain_ready(&ready_raw).unwrap();
+    assert!(observations.observe(|_, _| ()).is_err());
+    observations.settle_load(&admitted("runtime-bound-load"));
+
+    let mut response_v2 = response();
+    response_v2["schema"] = json!(SCHEMA_V2);
+    let forward_raw = bytes(&response_v2);
+    observations
+        .retain_forward(
+            &admitted("original-query"),
+            &forward_raw,
+            Digest32::of_bytes(&forward_raw),
+        )
+        .unwrap();
+    observations
+        .observe(|load, forward| {
+            assert_eq!(load.ready_digest(), Digest32::of_bytes(&ready_raw));
+            assert_eq!(
+                load.control_load_ids(),
+                Some(("runtime-bound-load", "reservation-runtime-bound-load"))
+            );
+            let forward = forward.unwrap();
+            assert_eq!(forward.ready_digest(), load.ready_digest());
+            assert_eq!(
+                forward.control_ids(),
+                ("original-query", "reservation-original-query")
+            );
+            assert_eq!(forward.response_digest(), Digest32::of_bytes(&forward_raw));
+        })
+        .unwrap();
+
+    let original_response = bytes(&response());
+    assert!(
+        observations
+            .retain_forward(
+                &admitted("original-query"),
+                &original_response,
+                Digest32::of_bytes(&original_response),
+            )
+            .is_err()
+    );
+    assert!(
+        observations
+            .observe(|_, forward| forward.is_none())
+            .unwrap()
+    );
+
+    observations.retain_ready(&bytes(&ready())).unwrap();
+    observations.settle_load(&admitted("original-load"));
+    assert!(
+        observations
+            .retain_forward(
+                &admitted("original-query"),
+                &forward_raw,
+                Digest32::of_bytes(&forward_raw),
+            )
+            .is_err()
+    );
+    assert!(
+        observations
+            .observe(|_, forward| forward.is_none())
+            .unwrap()
+    );
+}
+
+#[test]
+fn versioned_ready_decoding_keeps_required_unknown_and_duplicate_field_checks() {
+    let mut observations = Measurements::default();
+    let mut ready_v2 = ready();
+    ready_v2["schema"] = json!(SCHEMA_V2);
+    assert!(observations.retain_ready(&bytes(&ready_v2)).is_err());
+
+    ready_v2["runtime_snapshot_sha256"] = json!(hash("runtime-bound snapshot fixture"));
+    observations.retain_ready(&bytes(&ready_v2)).unwrap();
+
+    let mut legacy_with_snapshot = ready_v2.clone();
+    legacy_with_snapshot["schema"] = json!(SCHEMA);
+    assert!(
+        observations
+            .retain_ready(&bytes(&legacy_with_snapshot))
+            .is_err()
+    );
+
+    let raw = serde_json::to_string(&ready_v2).unwrap();
+    let duplicate = format!(
+        "{{\"runtime_snapshot_sha256\":\"{}\",{}",
+        hash("runtime-bound snapshot fixture"),
+        &raw[1..],
+    );
+    assert!(observations.retain_ready(duplicate.as_bytes()).is_err());
+
+    ready_v2["unregistered_runtime_input"] = json!(true);
+    assert!(observations.retain_ready(&bytes(&ready_v2)).is_err());
+}

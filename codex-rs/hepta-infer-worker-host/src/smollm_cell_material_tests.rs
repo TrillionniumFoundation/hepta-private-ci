@@ -227,7 +227,7 @@ fn production_declaration_phase_rejects_semantic_generation_source_and_roster_re
     assert!(
         validate_declaration(
             &sidecar,
-            &f.config,
+            &RuntimeProfile::new(&f.config, &RuntimeSnapshot::OriginalV1),
             &f.pin,
             &f.parameters,
             "original-controlled-op"
@@ -256,7 +256,7 @@ fn production_declaration_phase_rejects_semantic_generation_source_and_roster_re
         assert!(
             validate_declaration(
                 &sidecar,
-                &f.config,
+                &RuntimeProfile::new(&f.config, &RuntimeSnapshot::OriginalV1),
                 &f.pin,
                 &f.parameters,
                 "original-controlled-op"
@@ -294,7 +294,7 @@ fn production_declaration_phase_rejects_semantic_generation_source_and_roster_re
         assert!(
             validate_declaration(
                 &sidecar,
-                &f.config,
+                &RuntimeProfile::new(&f.config, &RuntimeSnapshot::OriginalV1),
                 &f.pin,
                 &f.parameters,
                 "original-controlled-op"
@@ -306,7 +306,7 @@ fn production_declaration_phase_rejects_semantic_generation_source_and_roster_re
     assert!(
         validate_declaration(
             &sidecar,
-            &f.config,
+            &RuntimeProfile::new(&f.config, &RuntimeSnapshot::OriginalV1),
             &f.pin,
             b"different parameters",
             "original-controlled-op"

@@ -7,8 +7,9 @@ use codex_hepta_types::Digest32;
 
 use super::Exchange;
 use super::Response;
-use super::profile::Ready;
 use super::profile::SCHEMA;
+use super::runtime_profile::SCHEMA_V2;
+use super::runtime_profile::decode_ready;
 use crate::smollm_neural_read::Admitted;
 
 #[derive(Default)]
@@ -29,6 +30,7 @@ pub(in crate::smollm_neural_read) struct Measurements {
 /// No raw upstream model-file digest is returned by the current worker protocol.
 #[derive(Debug)]
 pub struct SmolLmMeasuredLoadV1 {
+    worker_schema: String,
     ready_digest: Digest32,
     parameter_file_digest: Digest32,
     adapter_digest: Digest32,
@@ -165,7 +167,7 @@ impl Measurements {
         if raw.len() > 65536 {
             return Err("Ready measurement bound".to_owned());
         }
-        let ready: Ready = serde_json::from_slice(raw).map_err(|error| error.to_string())?;
+        let ready = decode_ready(raw)?.ready;
         let mut sources = ready
             .source_pins
             .iter()
@@ -177,7 +179,7 @@ impl Measurements {
                 digest(&ready.worker_source)?,
             )
             .is_some()
-            || ready.schema != SCHEMA
+            || (ready.schema != SCHEMA && ready.schema != SCHEMA_V2)
             || !ready.authority.denied()
             || ready.generation == 0
             || ready.observed_rss_bytes == 0
@@ -185,6 +187,7 @@ impl Measurements {
             return Err("incomplete actual Ready measurement".to_owned());
         }
         self.ready = Some(SmolLmMeasuredLoadV1 {
+            worker_schema: ready.schema,
             ready_digest: Digest32::of_bytes(raw),
             parameter_file_digest: digest(&ready.file_sha256)?,
             adapter_digest: digest(&ready.actual_loaded_parent)?,
@@ -260,7 +263,7 @@ impl Measurements {
             .ok_or("actual Ready measurement unavailable")?;
         if !self.available
             || ready.load_ids.is_none()
-            || response.schema != SCHEMA
+            || response.schema != ready.worker_schema
             || response.request_id != admitted.request_id
             || digest(&response.file_sha256)? != ready.parameter_file_digest
             || digest(&response.artifact)? != ready.adapter_digest

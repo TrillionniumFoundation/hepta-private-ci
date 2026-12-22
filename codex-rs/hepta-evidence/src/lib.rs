@@ -23,7 +23,11 @@ mod provider_insert;
 mod provider_record;
 mod provider_store;
 mod qualification;
+mod recovery_effect_frontier;
 mod recovery_frontier;
+mod recovery_frontier_v3;
+mod recovery_invocation_frontier;
+mod recovery_invocation_schema;
 mod schema_validation;
 mod store;
 mod summary;
@@ -108,6 +112,7 @@ pub use qualification::qualification_envelope_bytes;
 pub use qualification::qualification_subject;
 pub use recovery_frontier::EVIDENCE_DATABASE_LINEAGE;
 pub use recovery_frontier::EvidenceRecoverySnapshotV1;
+pub use recovery_frontier_v3::EvidenceRecoverySnapshotV3;
 pub use store::AppendDisposition;
 pub use store::HeptaEvidenceStore;
 pub use store::StoredActionEvidence;
@@ -160,6 +165,14 @@ mod provider_turn_tests;
 #[cfg(test)]
 #[path = "provider_effect_tests.rs"]
 mod provider_effect_tests;
+
+#[cfg(test)]
+#[path = "recovery_effect_frontier_tests.rs"]
+mod recovery_effect_frontier_tests;
+
+#[cfg(test)]
+#[path = "recovery_invocation_frontier_tests.rs"]
+mod recovery_invocation_frontier_tests;
 
 #[cfg(test)]
 #[path = "summary_tests.rs"]

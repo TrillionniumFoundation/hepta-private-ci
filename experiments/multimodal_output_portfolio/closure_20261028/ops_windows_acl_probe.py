@@ -1,7 +1,7 @@
-"""Run production Windows token/ACL code in an isolated, locked native probe.
+"""Run production Windows token/ACL code through its locked Cargo workspace.
 
 The output distinguishes completed observations from permissions satisfying the
-original invariants. This diagnostic never alters the main Cargo workspace.
+original invariants. Only the owned native fixture and build output are mutable.
 """
 
 import argparse
@@ -28,15 +28,7 @@ CONFIG = (
     "codex-rs/windows-sandbox-rs/Cargo.toml",
     ".github/workflows/ndu-windows-storage-probe.yml",
 )
-HARNESS = ("ops_windows_acl_probe.rs", "ops_windows_acl_probe_support.rs")
-FEATURES = (
-    "Win32_Foundation",
-    "Win32_Security",
-    "Win32_Security_Authorization",
-    "Win32_System_Threading",
-    "Win32_System_Diagnostics_Debug",
-    "Win32_Storage_FileSystem",
-)
+HARNESS = ("ops_windows_acl_probe.rs", "ops_windows_acl_probe_support.rs", "ops_windows_acl_probe_main.rs")
 
 
 REFUSED_ADMISSION = (
@@ -88,24 +80,52 @@ def bind_sources(root, expected_head):
     head = git(root, "rev-parse", "HEAD").decode().strip()
     if head != expected_head or not re.fullmatch(r"[0-9a-f]{40}", head):
         raise ValueError("checkout is not the exact requested commit")
-    paths = (*PRODUCTION, *CONFIG, *((RELATIVE / p).as_posix() for p in HARNESS))
-    paths += ((RELATIVE / "ops_windows_acl_probe.py").as_posix(),)
-    records, blobs = {}, {}
-    for path in paths:
-        entry = git(root, "ls-tree", "HEAD", "--", path).decode().strip()
-        metadata, listed = entry.split("\t")
-        mode, kind, blob = metadata.split()
-        content = git(root, "cat-file", "blob", blob)
-        if listed != path or kind != "blob" or mode != "100644":
+    required = (*PRODUCTION, *CONFIG, *((RELATIVE / p).as_posix() for p in HARNESS))
+    required += ((RELATIVE / "ops_windows_acl_probe.py").as_posix(),)
+    # Include the complete production workspace so newly added modules cannot
+    # silently fall outside this observation's source binding.
+    entries = git(root, "ls-tree", "-r", "-z", "HEAD", "--", "codex-rs", *required)
+    records, blobs, link_targets = {}, {}, []
+    for entry in entries.split(b"\0"):
+        if not entry:
+            continue
+        metadata, path_bytes = entry.split(b"\t", 1)
+        mode, kind, blob = metadata.decode().split()
+        path = path_bytes.decode("utf-8")
+        if kind != "blob" or mode not in ("100644", "100755", "120000"):
             raise ValueError(f"unexpected committed source kind/mode: {path}")
-        if (root / path).is_symlink() or (root / path).read_bytes() != content:
+        local = root / path
+        if mode == "120000":
+            # Git for Windows can materialize committed links as ordinary files.
+            if local.is_symlink():
+                content = os.readlink(local).encode("utf-8")
+            elif sys.platform == "win32" and git(root, "config", "--bool", "--default=false", "core.symlinks").strip() == b"false":
+                content = local.read_bytes()
+            else:
+                raise ValueError(f"working-tree link differs from commit: {path}")
+            target = (local.parent / content.decode("utf-8")).resolve()
+            if not target.is_relative_to((root / "codex-rs").resolve()):
+                raise ValueError(f"source link escapes the bound workspace: {path}")
+            link_targets.append(target.relative_to(root.resolve()).as_posix())
+        else:
+            if local.is_symlink():
+                raise ValueError(f"working-tree bytes differ from commit: {path}")
+            content = local.read_bytes()
+        git_blob = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content, usedforsecurity=False).hexdigest()
+        if git_blob != blob:
             raise ValueError(f"working-tree bytes differ from commit: {path}")
-        if git(root, "diff", "--cached", "HEAD", "--", path):
-            raise ValueError(f"index differs from commit: {path}")
         records[path] = {"git_blob": blob, "mode": mode, "sha256": sha(content)}
-        blobs[path] = content
+        if path in required:
+            blobs[path] = content
+    if set(required) - records.keys():
+        raise ValueError("required production or probe source is absent from commit")
+    if set(link_targets) - records.keys():
+        raise ValueError("production source link target is not bound to the commit")
+    if git(root, "diff", "--cached", "--no-ext-diff", "--no-textconv", "HEAD", "--", "codex-rs", *required):
+        raise ValueError("index differs from commit in production or probe sources")
+    if git(root, "ls-files", "--others", "--exclude-standard", "--", "codex-rs"):
+        raise ValueError("untracked production source could change the Cargo build")
     return records, blobs
-
 
 def dependency_closure(lock_bytes):
     packages = tomllib.loads(lock_bytes.decode())["package"]
@@ -135,46 +155,6 @@ def dependency_closure(lock_bytes):
     return [selected[key] for key in sorted(selected)]
 
 
-def isolated_lock(packages):
-    root = {
-        "name": "hepta-windows-acl-native-probe",
-        "version": "0.0.0",
-        "dependencies": ["anyhow", "windows-sys"],
-    }
-    lines = ["# This file is automatically @generated by Cargo.", "# It is not intended for manual editing.", "version = 4", ""]
-    for package in sorted([root, *packages], key=lambda p: (p["name"], p["version"])):
-        lines.append("[[package]]")
-        for key in ("name", "version", "source", "checksum"):
-            if key in package:
-                lines.append(f"{key} = {json.dumps(package[key])}")
-        if package.get("dependencies"):
-            dependencies = [p.split()[0] for p in package["dependencies"]]
-            lines.append("dependencies = [")
-            lines.extend(f" {json.dumps(dependency)}," for dependency in dependencies)
-            lines.append("]")
-        lines.append("")
-    return "\n".join(lines).encode()
-
-
-def prepare(crate, blobs):
-    (crate / "src").mkdir(parents=True)
-    for source in PRODUCTION:
-        (crate / "src" / Path(source).name).write_bytes(blobs[source])
-    for source, target in zip(HARNESS, ("main.rs", "support.rs")):
-        (crate / "src" / target).write_bytes(blobs[(RELATIVE / source).as_posix()])
-    edition = tomllib.loads(blobs[CONFIG[1]].decode())["workspace"]["package"]["edition"]
-    if edition not in ("2021", "2024"):
-        raise ValueError("unexpected production Rust edition")
-    manifest = (
-        '[package]\nname = "hepta-windows-acl-native-probe"\nversion = "0.0.0"\n'
-        f'edition = "{edition}"\n\n[workspace]\n\n[dependencies]\n'
-        'anyhow = "=1.0.103"\n[dependencies.windows-sys]\nversion = "=0.52.0"\n'
-        f"features = {json.dumps(FEATURES)}\n"
-    ).encode()
-    locked = isolated_lock(dependency_closure(blobs[CONFIG[0]]))
-    (crate / "Cargo.toml").write_bytes(manifest)
-    (crate / "Cargo.lock").write_bytes(locked)
-    return manifest, locked
 
 
 def observations(stdout):
@@ -259,7 +239,7 @@ def main():
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": "hepta.windows-acl-native-observation.v2",
+        "schema": "hepta.windows-acl-native-observation.v3",
         "expected_head": args.expected_head,
         "qualification": False,
         "original_cases_observed": 0,
@@ -275,32 +255,32 @@ def main():
         root = Path(__file__).resolve().parents[3]
         records, blobs = bind_sources(root, args.expected_head)
         report["sources"] = records
+        report["production_workspace_tree"] = git(root, "rev-parse", "HEAD:codex-rs").decode().strip()
+        report["direct_registry_dependency_closure"] = dependency_closure(blobs[CONFIG[0]])
         toolchain = tomllib.loads(blobs[CONFIG[2]].decode())["toolchain"]["channel"]
         if not re.fullmatch(r"\d+\.\d+\.\d+", toolchain):
             raise ValueError("production toolchain is not an exact release")
         report["toolchain"] = toolchain
         with tempfile.TemporaryDirectory(prefix="hepta-acl-native-") as temporary:
             temporary = Path(temporary).resolve()
-            crate, fixture = temporary / "crate", temporary / "fixture"
+            fixture = temporary / "fixture"
             fixture.mkdir()
-            manifest, locked = prepare(crate, blobs)
-            (output / "isolated-Cargo.toml").write_bytes(manifest)
-            (output / "isolated-Cargo.lock").write_bytes(locked)
-            command = ["cargo", f"+{toolchain}", "run", "--locked", "--manifest-path", str(crate / "Cargo.toml"), "--target-dir", str(crate / "target"), "--", str(fixture)]
+            workspace = root / "codex-rs"
+            locked = blobs[CONFIG[0]]
+            (output / "production-Cargo.toml").write_bytes(blobs[CONFIG[3]])
+            (output / "production-Cargo.lock").write_bytes(locked)
+            command = ["cargo", f"+{toolchain}", "run", "--locked", "--manifest-path", str(workspace / "Cargo.toml"), "--package", "codex-windows-sandbox", "--example", "hepta-windows-acl-native-probe", "--target-dir", str(temporary / "target"), "--", str(fixture)]
             report["command"] = command
             with (output / "native-stdout.tsv").open("wb") as stdout, (output / "native-stderr.log").open("wb") as stderr:
-                completed = subprocess.run(command, cwd=crate, stdout=stdout, stderr=stderr, timeout=480)
+                completed = subprocess.run(command, cwd=workspace, stdout=stdout, stderr=stderr, timeout=2400)
             report["native_exit_code"] = completed.returncode
-            if (crate / "Cargo.lock").read_bytes() != locked:
-                raise ValueError("isolated lock changed during --locked execution")
+            if (workspace / "Cargo.lock").read_bytes() != locked:
+                raise ValueError("production lock changed during --locked execution")
             final_records, _ = bind_sources(root, args.expected_head)
             if final_records != records:
                 raise ValueError("production or probe source binding changed during observation")
             if completed.returncode:
                 raise RuntimeError("native build or probe failed; inspect native-stderr.log")
-            for source in PRODUCTION:
-                if (crate / "src" / Path(source).name).read_bytes() != blobs[source]:
-                    raise ValueError("copied production source changed during observation")
             report.update(observation_report(
                 (output / "native-stdout.tsv").read_text(encoding="utf-8")
             ))

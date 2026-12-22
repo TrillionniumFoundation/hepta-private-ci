@@ -1,23 +1,24 @@
 //! Observes unchanged production token and ACL behavior only on an owned fixture.
 #![allow(dead_code)]
 
-mod acl;
-mod legacy_admission;
+#[path = "ops_windows_acl_probe_support.rs"]
 mod support;
-mod token;
-mod winutil;
+
+use codex_windows_sandbox as acl;
+use codex_windows_sandbox as legacy_admission;
+use codex_windows_sandbox as token;
 
 use anyhow::Result;
 use std::fs;
 use std::path::Path;
+use support::Impersonation;
+use support::OwnedToken;
 use support::check;
 use support::dump_acl;
 use support::dump_token;
 use support::open_matrix;
 use support::operation;
 use support::permission_denied;
-use support::Impersonation;
-use support::OwnedToken;
 use token::LocalSid;
 use windows_sys::Win32::Storage::FileSystem::FILE_ALL_ACCESS;
 
@@ -218,7 +219,7 @@ fn workspace_token_admitted() -> Result<bool> {
     }
 }
 
-fn main() -> Result<()> {
+pub(super) fn run() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
     anyhow::ensure!(args.len() == 2, "expected one owned fixture path");
     let root = Path::new(&args[1]);

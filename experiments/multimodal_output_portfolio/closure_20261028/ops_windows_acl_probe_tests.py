@@ -35,7 +35,8 @@ class ProbeIntegrityTests(unittest.TestCase):
         paths += ((probe.RELATIVE / "ops_windows_acl_probe.py").as_posix(),)
         with tempfile.TemporaryDirectory(prefix="hepta-acl-custody-") as temporary:
             fixture = Path(temporary)
-            for relative in paths:
+            indirect = "codex-rs/windows-sandbox-rs/src/fresh_managed_base.rs"
+            for relative in (*paths, indirect):
                 path = fixture / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes((ROOT / relative).read_bytes())
@@ -56,11 +57,22 @@ class ProbeIntegrityTests(unittest.TestCase):
             source.write_bytes(original)
             with self.assertRaisesRegex(ValueError, "index differs"):
                 probe.bind_sources(fixture, head)
-            crate = fixture / "isolated"
-            probe.prepare(crate, blobs)
-            for path in probe.PRODUCTION:
-                self.assertEqual((crate / "src" / Path(path).name).read_bytes(), blobs[path])
             self.assertEqual(records[probe.PRODUCTION[0]]["sha256"], probe.sha(original))
+            self.assertEqual(blobs[probe.PRODUCTION[0]], original)
+            git("reset", "--", probe.PRODUCTION[0])
+            indirect_source = fixture / indirect
+            indirect_original = indirect_source.read_bytes()
+            indirect_source.write_bytes(indirect_original + b"\n// changed transitive module\n")
+            with self.assertRaisesRegex(ValueError, "working-tree bytes"):
+                probe.bind_sources(fixture, head)
+            indirect_source.write_bytes(indirect_original)
+            shadow = fixture / "codex-rs/windows-sandbox-rs/src/untracked_probe_module.rs"
+            shadow.write_text("// untracked module\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "untracked production source"):
+                probe.bind_sources(fixture, head)
+            shadow.unlink()
+            final_records, _ = probe.bind_sources(fixture, head)
+            self.assertEqual(final_records, records)
 
     def test_complete_transcript_keeps_false_invariant_as_observed_failure(self):
         lines = complete_transcript()

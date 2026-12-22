@@ -3,7 +3,6 @@
 //! This method neither writes a journal nor creates a current qualification.
 
 use codex_hepta_learning_ledger::AuthenticatedPrincipalV1;
-use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 

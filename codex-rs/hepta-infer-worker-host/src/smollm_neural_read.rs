@@ -44,6 +44,9 @@ use driver::Mailbox;
 mod query;
 #[path = "smollm_neural_settled_read.rs"]
 mod settled;
+pub(crate) use driver::ControlledCellInputsV2;
+pub(crate) use driver::RuntimeProfile;
+pub(crate) use driver::RuntimeSnapshot;
 pub use driver::SmolLmCellStartOwnerV1;
 use driver::SmolLmDriver;
 pub use driver::SmolLmFirstExchangeFailureV1;
@@ -53,6 +56,7 @@ pub use driver::SmolLmMeasuredLoadV1;
 pub use driver::SmolLmNeuralReadConfigV1;
 pub use driver::VerifiedCellMaterialV1;
 pub use driver::verify_controlled_cell_material_v1;
+pub(crate) use driver::verify_controlled_cell_material_v2;
 
 #[path = "smollm_runtime_identity.rs"]
 pub(crate) mod runtime_identity;
@@ -177,6 +181,35 @@ impl SmolLmNeuralReadPortV1 {
             authorizer,
             runtime,
             startup,
+            RuntimeSnapshot::OriginalV1,
+        )
+    }
+
+    pub(crate) fn start_runtime_bound_with_execution(
+        config: SmolLmNeuralReadConfigV1,
+        pin: NeuralCognitivePinV1,
+        parameter_bytes: Vec<u8>,
+        owner: SmolLmCellStartOwnerV1,
+        runtime_snapshot: RuntimeSnapshot,
+        startup: SmolLmStartupExecutionV1,
+    ) -> Result<Self, String> {
+        let identity = SmolLmRuntimeIdentityV1::from(&pin);
+        let scope = pin.compatibility_digest();
+        Self::start_physical(
+            config,
+            Some(pin),
+            identity,
+            scope,
+            parameter_bytes,
+            owner.owner_id,
+            owner.body_generation,
+            owner.worker_id,
+            owner.grant,
+            owner.control,
+            owner.authorizer,
+            owner.runtime,
+            startup,
+            runtime_snapshot,
         )
     }
 
@@ -210,6 +243,7 @@ impl SmolLmNeuralReadPortV1 {
             authorizer,
             runtime,
             SmolLmStartupExecutionV1::new(cancellation),
+            RuntimeSnapshot::OriginalV1,
         )
     }
 
@@ -229,6 +263,7 @@ impl SmolLmNeuralReadPortV1 {
         authorizer: Arc<dyn TurnStartAuthorizer>,
         runtime: tokio::runtime::Handle,
         startup: SmolLmStartupExecutionV1,
+        runtime_snapshot: RuntimeSnapshot,
     ) -> Result<Self, String> {
         let SmolLmStartupExecutionV1 {
             execution: load_execution,
@@ -241,7 +276,8 @@ impl SmolLmNeuralReadPortV1 {
             || grant.maximum_active_requests != 1
             || grant.maximum_memory_bytes != 8 * 1024 * 1024 * 1024
             || grant.expires_at_ms < now.saturating_add(720_000)
-            || config.execution_profile_digest()? != identity.execution_profile_digest
+            || RuntimeProfile::new(&config, &runtime_snapshot).execution_profile_digest()?
+                != identity.execution_profile_digest
             || Digest32::of_bytes(&parameter_bytes) != identity.payload_digest
         {
             return Err(
@@ -289,7 +325,7 @@ impl SmolLmNeuralReadPortV1 {
             model_digest,
         };
         let mailbox = Arc::new(Mutex::new(Default::default()));
-        let driver = SmolLmDriver::new(
+        let mut driver = SmolLmDriver::new(
             config,
             identity.clone(),
             parameter_bytes,
@@ -298,6 +334,7 @@ impl SmolLmNeuralReadPortV1 {
             cancellation,
             load_execution.deadline(),
         );
+        driver.runtime_snapshot = runtime_snapshot;
         let mut worker = InferenceWorker::new(now, worker_id, grant.generation, grant, driver)
             .map_err(|error| error.to_string())?;
         let remaining_ms = u64::try_from(load_execution.remaining()?.as_millis())

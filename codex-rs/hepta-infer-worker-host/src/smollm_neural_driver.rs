@@ -25,13 +25,23 @@ use crate::model_worker::WorkerRequest;
 
 #[path = "smollm_neural_environment.rs"]
 mod environment;
+use environment::configure_pinned_python_environment;
 use environment::configure_python_environment;
+
+#[path = "smollm_python_runtime.rs"]
+mod python_runtime;
+#[path = "smollm_neural_runtime_profile.rs"]
+mod runtime_profile;
+pub(crate) use runtime_profile::RuntimeProfile;
+pub(crate) use runtime_profile::RuntimeSnapshot;
 
 #[path = "smollm_cell_material.rs"]
 mod cell_material;
+pub(crate) use cell_material::ControlledCellInputsV2;
 pub use cell_material::SmolLmCellStartOwnerV1;
 pub use cell_material::VerifiedCellMaterialV1;
 pub use cell_material::verify_controlled_cell_material_v1;
+pub(crate) use cell_material::verify_controlled_cell_material_v2;
 
 #[path = "smollm_neural_failure.rs"]
 mod failure;
@@ -52,8 +62,6 @@ pub use measurement::SmolLmMeasuredForwardV1;
 pub use measurement::SmolLmMeasuredLoadV1;
 use profile::NoAuthority;
 use profile::PROFILE;
-use profile::Ready;
-use profile::SCHEMA;
 pub use profile::SmolLmNeuralReadConfigV1;
 use session::Session;
 use session::write_private;
@@ -88,6 +96,7 @@ pub(super) type Mailbox = Arc<Mutex<MailboxState>>;
 
 pub(super) struct SmolLmDriver {
     pub(super) config: SmolLmNeuralReadConfigV1,
+    pub(super) runtime_snapshot: RuntimeSnapshot,
     pub(super) pin: SmolLmRuntimeIdentityV1,
     pub(super) parameters: Vec<u8>,
     pub(super) mailbox: Mailbox,
@@ -109,6 +118,7 @@ impl SmolLmDriver {
     ) -> Self {
         Self {
             config,
+            runtime_snapshot: RuntimeSnapshot::OriginalV1,
             pin,
             parameters,
             mailbox,
@@ -125,8 +135,10 @@ impl SmolLmDriver {
             self.cancellation.clone(),
         );
         startup_execution.check()?;
-        let config = &self.config;
+        let profile = RuntimeProfile::new(&self.config, &self.runtime_snapshot);
+        let config = &profile;
         config.verify_sources()?;
+        config.verify_runtime(&startup_execution)?;
         if self.parameters.len() > 2 * 1024 * 1024
             || self.parameters.is_empty()
             || Digest32::of_bytes(&self.parameters) != self.pin.payload_digest
@@ -168,6 +180,24 @@ impl SmolLmDriver {
         let actions = serde_json::to_vec(&config.actions()).map_err(|error| error.to_string())?;
         write_private(&root.join("parent.json"), &parent)?;
         write_private(&root.join("actions.json"), &actions)?;
+        let runtime_inputs = if let Some(snapshot) = config.runtime_bytes() {
+            let source_pins = serde_json::to_vec(
+                &config
+                    .source_pins
+                    .iter()
+                    .map(|(path, digest)| (path, digest.to_string()))
+                    .collect::<std::collections::BTreeMap<_, _>>(),
+            )
+            .map_err(|error| error.to_string())?;
+            write_private(&root.join("runtime-snapshot.json"), snapshot)?;
+            write_private(&root.join("source-pins.json"), &source_pins)?;
+            Some((
+                source_pins,
+                python_runtime::snapshot_digest(snapshot)?.to_string(),
+            ))
+        } else {
+            None
+        };
         let log = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -189,11 +219,30 @@ impl SmolLmDriver {
             &self.cancellation,
         )?;
         let mut command = Command::new(&config.python);
-        configure_python_environment(&mut command);
+        match &self.runtime_snapshot {
+            RuntimeSnapshot::OriginalV1 => configure_python_environment(&mut command),
+            RuntimeSnapshot::PinnedV2(_) => {
+                configure_pinned_python_environment(&mut command)?;
+                command.arg("-X").arg(format!(
+                    "pycache_prefix={}",
+                    root.join("unused-python-bytecode").display()
+                ));
+            }
+        }
+        command.arg(&config.script).arg("serve");
+        if let Some((source_pins, snapshot_digest)) = &runtime_inputs {
+            command
+                .arg("--source-pins")
+                .arg(root.join("source-pins.json"))
+                .arg("--source-pins-sha256")
+                .arg(Digest32::of_bytes(source_pins).to_string())
+                .arg("--runtime-snapshot")
+                .arg(root.join("runtime-snapshot.json"))
+                .arg("--runtime-snapshot-sha256")
+                .arg(snapshot_digest);
+        }
         session.spawn(
             command
-                .arg(&config.script)
-                .arg("serve")
                 .arg("--materials")
                 .arg(&config.materials)
                 .arg("--parent")
@@ -223,12 +272,17 @@ impl SmolLmDriver {
             .as_mut()
             .ok_or("neural session missing")?
             .wait_ready(&startup_execution)?;
-        let ready: Ready = serde_json::from_slice(&raw_ready).map_err(|error| error.to_string())?;
+        let runtime_profile::DecodedReady {
+            ready,
+            runtime_snapshot_sha256,
+        } = runtime_profile::decode_ready(&raw_ready)?;
         let mut sources = config.source_identities()?;
         let worker_source = sources
             .remove("llm_neural_read_worker.py")
             .ok_or("worker source pin")?;
-        if ready.schema != SCHEMA
+        if ready.schema != config.schema()
+            || runtime_snapshot_sha256.as_deref()
+                != runtime_inputs.as_ref().map(|(_, digest)| digest.as_str())
             || ready.actual_loaded_parent != config.adapter_digest.to_string()
             || ready.file_sha256 != self.pin.payload_digest.to_string()
             || ready.contract != config.contract_digest.to_string()
@@ -270,7 +324,8 @@ impl ModelDriver for SmolLmDriver {
         request: &WorkerRequest,
     ) -> Result<DriverRunObservation, Error> {
         let execute = || -> Result<DriverRunObservation, String> {
-            self.config.verify_sources()?;
+            let profile = RuntimeProfile::new(&self.config, &self.runtime_snapshot);
+            profile.verify_sources()?;
             if handle.opaque_id != self.pin.payload_digest.to_string() {
                 return Err("neural handle mismatch".to_owned());
             }
@@ -327,7 +382,7 @@ impl ModelDriver for SmolLmDriver {
             let response: Response = serde_json::from_slice(&raw)
                 .map_err(|error| failure.retain(decode.message(error.to_string())))?;
             let contract = Attempt::new("response_contract");
-            if response.schema != SCHEMA
+            if response.schema != profile.schema()
                 || response.profile != PROFILE
                 || response.request_id != request.request_id
                 || response.input_sha256 != Digest32::of_bytes(&bytes).to_string()
