@@ -34,14 +34,20 @@ fn observation(sequence: u32, regression_count: u32) -> StructuralCanaryObservat
 #[test]
 fn regression_counter_cannot_rewind_or_change_committed_history() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 1)?)?;
-    let before = controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 1))?;
+    let before = controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 1,
+    ))?;
 
     assert_eq!(
-        controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 0)),
+        controller.observe(observation(
+            /*sequence*/ 2, /*regression_count*/ 0
+        )),
         Err(StructuralCanaryErrorV1::Sequence)
     );
     assert_eq!(controller.receipt(), before);
-    let continued = controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 1))?;
+    let continued = controller.observe(observation(
+        /*sequence*/ 2, /*regression_count*/ 1,
+    ))?;
     assert_eq!(continued.successful_steps, 1);
     Ok(())
 }
@@ -49,10 +55,14 @@ fn regression_counter_cannot_rewind_or_change_committed_history() -> TestResult 
 #[test]
 fn delayed_regression_count_is_accepted_and_revises_successful_steps() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 3)?)?;
-    let before = controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 0))?;
+    let before = controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 0,
+    ))?;
     assert_eq!(before.successful_steps, 1);
 
-    let updated = controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 2))?;
+    let updated = controller.observe(observation(
+        /*sequence*/ 2, /*regression_count*/ 2,
+    ))?;
     assert_eq!(updated.successful_steps, 0);
     assert_eq!(updated.state, StructuralCanaryStateV1::Running);
     assert_eq!(
@@ -65,9 +75,13 @@ fn delayed_regression_count_is_accepted_and_revises_successful_steps() -> TestRe
 #[test]
 fn tolerated_regression_does_not_satisfy_the_success_requirement() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 1)?)?;
-    let regressed = controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 1))?;
+    let regressed = controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 1,
+    ))?;
     assert_eq!(regressed.successful_steps, 0);
-    controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 1))?;
+    controller.observe(observation(
+        /*sequence*/ 2, /*regression_count*/ 1,
+    ))?;
 
     assert_eq!(
         controller.finish(),
@@ -80,9 +94,15 @@ fn tolerated_regression_does_not_satisfy_the_success_requirement() -> TestResult
 #[test]
 fn allowed_regression_then_enough_healthy_steps_can_finish() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 1)?)?;
-    controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 1))?;
-    controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 1))?;
-    let before = controller.observe(observation(/*sequence*/ 3, /*regression_count*/ 1))?;
+    controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 1,
+    ))?;
+    controller.observe(observation(
+        /*sequence*/ 2, /*regression_count*/ 1,
+    ))?;
+    let before = controller.observe(observation(
+        /*sequence*/ 3, /*regression_count*/ 1,
+    ))?;
     assert_eq!(before.successful_steps, 2);
     let accepted = controller.finish()?;
     assert_eq!(accepted.state, StructuralCanaryStateV1::Accepted);
@@ -95,14 +115,20 @@ fn allowed_regression_then_enough_healthy_steps_can_finish() -> TestResult {
 #[test]
 fn delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 1)?)?;
-    let before = controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 0))?;
+    let before = controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 0,
+    ))?;
     assert_eq!(before.successful_steps, 1);
-    let aborted = controller.observe(observation(/*sequence*/ 2, /*regression_count*/ 2))?;
+    let aborted = controller.observe(observation(
+        /*sequence*/ 2, /*regression_count*/ 2,
+    ))?;
     assert_eq!(aborted.state, StructuralCanaryStateV1::Aborted);
     assert_eq!(aborted.successful_steps, 0);
     assert_eq!(controller.finish()?, aborted);
     assert_eq!(
-        controller.observe(observation(/*sequence*/ 3, /*regression_count*/ 2)),
+        controller.observe(observation(
+            /*sequence*/ 3, /*regression_count*/ 2
+        )),
         Err(StructuralCanaryErrorV1::Terminal)
     );
     Ok(())
@@ -111,7 +137,9 @@ fn delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts() -> TestRe
 #[test]
 fn terminal_fault_does_not_earn_success_or_keep_reclassified_successes() -> TestResult {
     let mut controller = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 3)?)?;
-    controller.observe(observation(/*sequence*/ 1, /*regression_count*/ 0))?;
+    controller.observe(observation(
+        /*sequence*/ 1, /*regression_count*/ 0,
+    ))?;
     let mut fault = observation(/*sequence*/ 2, /*regression_count*/ 1);
     fault.safety_violation = true;
     let aborted = controller.observe(fault)?;
