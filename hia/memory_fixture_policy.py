@@ -34,13 +34,21 @@ SOURCES = {
     "codex-rs/hepta-memory/src/local_compact_executor_tests.rs":
         "7c2f82651f2386ada60282779d3b42b6061bcc4e06f5f7d2a62701cb804b1d50",
     "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs":
-        "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+        "4867b2200c892a5b55aabbe6f97f8920a37fc7616e5303b2488b8df58a717fcc",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs":
         "abfb970c3931af5c7de8219762425fb2fe94d1c9455806976191c5044b390716",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs":
         "86a844d382b6fe9363c49a3e99423dcc8d97b245958d4bb4854d759bed34ecfb",
     "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs":
         "a1b1b0dd64ac6472f2e8504d921c73c16724e456388d94ebbb722e9b6a56105f",
+}
+# The current file only appends the five settlement test module declarations.
+# Preserve the complete original fixture independently of its renewed full hash.
+ORIGINAL_SOURCE_PREFIXES = {
+    "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs": {
+        "bytes": 102753,
+        "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+    },
 }
 IGNORED_HELPERS = {"cognitive_store_tests::kg_projection_crash_child"}
 FIXTURE_ENVIRONMENT_PREFIXES = (
@@ -126,10 +134,20 @@ def original_inventory(repo):
     return expected
 
 
-def admit_inventory(repo, path):
+def admit_sources(repo):
     observed = {name: hashlib.sha256((repo / name).read_bytes()).hexdigest()
                 for name in SOURCES}
     require(observed == SOURCES, "memory fixture source needs renewed review")
+    for name, original in ORIGINAL_SOURCE_PREFIXES.items():
+        data = (repo / name).read_bytes()
+        require(len(data) >= original["bytes"]
+                and hashlib.sha256(data[:original["bytes"]]).hexdigest() == original["sha256"],
+                "original memory fixture prefix changed: " + name)
+    return observed
+
+
+def admit_inventory(repo, path):
+    observed = admit_sources(repo)
     original = original_inventory(repo)
     data = json.loads(path.read_text())
     suites = data.get("rust-suites")

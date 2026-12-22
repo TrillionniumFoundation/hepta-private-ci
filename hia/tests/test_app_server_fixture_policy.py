@@ -52,7 +52,7 @@ class AppFixturePolicy(unittest.TestCase):
 
     def test_both_modes_keep_every_old_identity_and_only_the_reviewed_additions(self):
         old = json.loads(FIXTURE.read_text())
-        for native, new_count in ((False, 4), (True, 7)):
+        for native, new_count in ((False, 14), (True, 17)):
             with self.subTest(native=native):
                 result = self.admit(inventory(native), native)
                 self.assertEqual(result["compiled_test_count"], 1347 + new_count)
@@ -82,13 +82,22 @@ class AppFixturePolicy(unittest.TestCase):
 
     def test_missing_old_test_parent_or_new_regression_is_rejected(self):
         old = json.loads(FIXTURE.read_text())
-        for key in (old[0], [policy.BINARY, policy.PARENT], policy.new_ids(False)[0]):
+        for key in [old[0], [policy.BINARY, policy.PARENT]] + policy.new_ids(False):
             with self.subTest(identity=key):
                 data = inventory(False)
                 del data["rust-suites"][key[0]]["testcases"][key[1]]
                 data["test-count"] -= 1
                 with self.assertRaises(ValueError):
                     self.admit(data)
+
+    def test_unreviewed_lifecycle_identity_is_rejected(self):
+        data = inventory(False)
+        data["rust-suites"][policy.PACKAGE]["testcases"][
+            "otel_reloader::tests::unreviewed_shutdown_behavior"
+        ] = {"kind": "test", "ignored": False, "filter-match": {"status": "matches"}}
+        data["test-count"] += 1
+        with self.assertRaisesRegex(ValueError, "identities differ"):
+            self.admit(data)
 
     def test_filtered_test_count_and_source_drift_are_rejected(self):
         data = inventory(False)
@@ -111,7 +120,7 @@ class AppFixturePolicy(unittest.TestCase):
                  for binary, name in selection["selected_test_ids"]]
         log = ("using zsh path for zsh-fork test: /qualified/zsh\n" * 4)
         result = policy.admit_result(selection, cases, ["2"], log)
-        self.assertEqual(result["executed_test_count"], 1349)
+        self.assertEqual(result["executed_test_count"], 1359)
         for bad_cases in (cases[:-1], cases + [cases[0]]):
             with self.assertRaisesRegex(ValueError, "JUnit differs"):
                 policy.admit_result(selection, bad_cases, ["2"], log)

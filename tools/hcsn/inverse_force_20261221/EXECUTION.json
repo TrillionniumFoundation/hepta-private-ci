@@ -1,0 +1,198 @@
+{
+  "schema": "hcsn.inverse-force.full-execution.v2",
+  "host": "current workspace CPU",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "input_archive_sha256": "f4b4aa025ba6e36f494ef4fb39f28f7bd356643e59caad0e0dae65ea3a2e9056",
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "size": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq",
+      "size": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+      "size": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+      "size": 12608,
+      "sha256": "618abd3048da6e51add46d6fb889d51caaaae2888c958224e1159ef65ca0b88b"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+      "size": 9699,
+      "sha256": "e8b7be38c839fd025127cd6f1d5a07c8c7ce4ae35d154fde7bc33984b090f93f"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "size": 5014,
+      "sha256": "701577d4b2c9bed77c6112132d1ddfbe99dfe38ed78d47bf601230af495671d8"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/METHOD.md",
+      "size": 14592,
+      "sha256": "43346efdb70d1a72c392f7345d546a55caadda3a2a2f92cc6c294197b37602b4"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/PROTOCOL.json",
+      "size": 7828,
+      "sha256": "ab052311814c8dadefea996b0bf5af6b47ea78e908f9b49ad4371375615f4925"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/PROTOCOL_HISTORY.md",
+      "size": 2800,
+      "sha256": "9e13ec90fcb8544b6530775f3bef26ae654a086802ba6ccdc73644b9c07a5675"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/README.md",
+      "size": 5344,
+      "sha256": "c9a58ccc3b17f109ee58df6175f4c1f6519716a235cca79e916a62055c757557"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/baseline_common.rs",
+      "size": 3672,
+      "sha256": "80e4996acae5ce971ef09aef4d5979876fdf6763b3489070def931d64ff09757"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/baseline_reverse.rs",
+      "size": 10095,
+      "sha256": "386953ae833bba49b0e328e124e229950d44cff7617147bf547119c7d800df02"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_collocation.rs",
+      "size": 10029,
+      "sha256": "ca2a0402c0bc5b0e457e611b00ff07ee885d062a7fd971c9b2888f3f6ab0aa8b"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_solver.py",
+      "size": 9279,
+      "sha256": "cb1d6ba33ebe6a10fb88ed4a991d3b4b7612faa98a4525a8d41d69d7045cae29"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "size": 6494,
+      "sha256": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/PROTOCOL.json",
+      "size": 6945,
+      "sha256": "1aa96eee34bf1a2987b5968b27a3c0a59ac892d6cab0dbcdcff9792056de7563"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/SNAPSHOT.json",
+      "size": 335,
+      "sha256": "96a6d1ac335f808f229341e6fcc666db3fd2598554266a1a261c6727ae111294"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/preexec_v1/force_solver.py",
+      "size": 7202,
+      "sha256": "7b78f472731640b084ce98f858b374afd0b9af6231c0b686dd3762f14176afc6"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/run_inverse_force.py",
+      "size": 18574,
+      "sha256": "3329878dac5b13c8303b8e4736520404c6b33c2511b5a6cc9ed5ff4edcc620c6"
+    },
+    {
+      "path": "data/fit_inputs.bin",
+      "size": 965859,
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"
+    },
+    {
+      "path": "data/ENCODING_RECEIPT.json",
+      "size": 2178,
+      "sha256": "648bd163de34fd89d28622c311d667d7ce2c5d81f6859f601b723e5040cb031f"
+    },
+    {
+      "path": "data/RESTORE_RECEIPT.json",
+      "size": 1091,
+      "sha256": "9b49778b7bbd6abe39e5b3ac62c116d3836655cc3f6a95a6cbb34394cb6d1ea1"
+    }
+  ],
+  "source_roles": "frozen before any inverse/baseline execution",
+  "phases": [
+    {
+      "phase": "build_inverse",
+      "command": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+        "-o",
+        "inverse_force"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 2.6159630970000762,
+      "cpu_seconds": 4.575245,
+      "cumulative_children_max_rss_kib_including_compilers": 173688
+    },
+    {
+      "phase": "build_baseline",
+      "command": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "tools/hcsn/inverse_force_20261221/baseline_reverse.rs",
+        "-o",
+        "baseline_reverse"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 3.346531824000067,
+      "cpu_seconds": 6.404892,
+      "cumulative_children_max_rss_kib_including_compilers": 181144
+    },
+    {
+      "phase": "inverse",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/hcsn/inverse_force_20261221/run_inverse_force.py",
+        "--worker",
+        "/workspace/scratch/da8d4b2df479/audit/inverse_force_v2/execution/inverse_force",
+        "--fixtures",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi",
+        "--fit-inputs",
+        "data/fit_inputs.bin",
+        "--protocol",
+        "tools/hcsn/inverse_force_20261221/PROTOCOL.json",
+        "--output",
+        "inverse_output"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 4.80820161299971,
+      "cpu_seconds": 3.8344250000000013,
+      "cumulative_children_max_rss_kib_including_compilers": 181144
+    },
+    {
+      "phase": "baseline",
+      "command": [
+        "./baseline_reverse",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi",
+        "data/fit_inputs.bin",
+        "baseline_output"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 5.549568621999697,
+      "cpu_seconds": 5.074627000000001,
+      "cumulative_children_max_rss_kib_including_compilers": 181144
+    }
+  ],
+  "remote_training_launched": false,
+  "fallback_reason": "desktop binary-upload SSH deadline; no remote training launch",
+  "all_phases_succeeded": true,
+  "wall_seconds_before_final_receipt_and_archive": 16.548183290999987
+}

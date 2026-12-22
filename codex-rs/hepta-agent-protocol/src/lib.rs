@@ -4,6 +4,7 @@
 
 mod authbus;
 mod capabilities;
+mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
 pub use authbus::AuthBusObjectiveBody;
@@ -22,6 +23,11 @@ pub use capabilities::AgentdCapability;
 pub use capabilities::AgentdCapabilitySet;
 pub use capabilities::NegotiatedAgentdCapabilities;
 pub use capabilities::negotiate_capabilities;
+pub use cognitive_retrieval_selector::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY;
+pub use cognitive_retrieval_selector::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1;
+pub use cognitive_retrieval_selector::CognitiveContextAcknowledgmentV1;
+pub use cognitive_retrieval_selector::CognitiveRetrievalAssignmentCurrentV1;
+pub use cognitive_retrieval_selector::CognitiveRetrievalAssignmentSelectorV1;
 pub use evidence::KernelEvidenceAppendIngress;
 pub use evidence::KernelEvidenceCandidateV1;
 pub use evidence::KernelEvidenceQueryV1;
@@ -340,7 +346,7 @@ impl AgentdRequest {
             method: AgentdMethod::AutomationExecuteEffect {
                 intent,
                 wire_payload_hex,
-                signed_grant,
+                signed_grant: Box::new(signed_grant),
                 command_id,
             },
         }
@@ -609,6 +615,16 @@ pub enum AgentdMethod {
         items: Vec<CognitiveContextItem>,
         plan: Option<CognitiveContextPlan>,
     },
+    CognitiveContextAcknowledgeV1 {
+        snapshot_digest: String,
+        read_digest: String,
+        omitted_records: u64,
+        items: Vec<CognitiveContextItem>,
+        plan: Option<CognitiveContextPlan>,
+    },
+    CognitiveRetrievalAssignmentCurrentV1 {
+        selector: CognitiveRetrievalAssignmentSelectorV1,
+    },
     Events {
         after_cursor: u64,
         limit: u16,
@@ -654,7 +670,7 @@ pub enum AgentdMethod {
     AutomationExecuteEffect {
         intent: AuthorizedEffectIntent,
         wire_payload_hex: String,
-        signed_grant: SignedFinalUseGrant,
+        signed_grant: Box<SignedFinalUseGrant>,
         command_id: String,
     },
     AutomationReconcileEffect {
@@ -751,6 +767,8 @@ pub enum AgentdPayload {
     ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
+    CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
+    CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),
     AuthBusTextStatus(AuthBusTextStatus),
     KernelEvidenceResult(KernelEvidenceResult),
     Events(EventBatch),
@@ -1206,6 +1224,24 @@ mod tests {
 
     #[test]
     fn automation_effect_wire_round_trip_is_strict_and_bounded() {
+        #[derive(Serialize)]
+        struct LegacyEffectMethod<'a> {
+            #[serde(rename = "type")]
+            kind: &'static str,
+            intent: &'a AuthorizedEffectIntent,
+            wire_payload_hex: &'a str,
+            signed_grant: &'a SignedFinalUseGrant,
+            command_id: &'a str,
+        }
+
+        #[derive(Serialize)]
+        struct LegacyEffectRequest<'a> {
+            schema_version: u32,
+            request_id: u64,
+            spawn_generation: u64,
+            method: LegacyEffectMethod<'a>,
+        }
+
         let payload = b"{\"effect\":\"test\"}";
         let payload_digest = Sha256Digest::for_bytes(payload);
         let intent = AuthorizedEffectIntent {
@@ -1240,6 +1276,19 @@ mod tests {
             .iter()
             .flat_map(|byte| format!("{byte:02x}").chars().collect::<Vec<_>>())
             .collect::<String>();
+        let legacy_bytes = serde_json::to_vec(&LegacyEffectRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: 11,
+            spawn_generation: 3,
+            method: LegacyEffectMethod {
+                kind: "automation_execute_effect",
+                intent: &intent,
+                wire_payload_hex: &wire_payload_hex,
+                signed_grant: &signed_grant,
+                command_id: "effect-command",
+            },
+        })
+        .expect("serialize the original by-value wire layout");
         let request = AgentdRequest::automation_execute_effect(
             11,
             3,
@@ -1249,11 +1298,20 @@ mod tests {
             "effect-command".to_string(),
         );
         let bytes = serde_json::to_vec(&request).expect("serialize effect request");
+        assert_eq!(bytes, legacy_bytes);
+        assert!(std::mem::size_of::<AgentdMethod>() < 512);
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
             request
         );
+
+        let mut unknown = serde_json::to_value(&request).expect("effect JSON");
+        unknown["method"]["unexpected"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<AgentdRequest>(unknown).is_err());
+        let mut null_grant = serde_json::to_value(&request).expect("effect JSON");
+        null_grant["method"]["signed_grant"] = serde_json::Value::Null;
+        assert!(serde_json::from_value::<AgentdRequest>(null_grant).is_err());
 
         let response =
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {

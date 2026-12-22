@@ -51,6 +51,8 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "cognitive-revalidation",
+    feature = "ledger-validation",
     feature = "tabular-grid-lookup",
     feature = "cognitive-learned-order",
     feature = "memory-engram-active-confidence",
@@ -60,6 +62,7 @@ impl Error for NativeAbiError {}
     feature = "tabular-statistics",
     feature = "objective-timestamp",
     feature = "intuition-request-admission",
+    feature = "intuition-routing",
     feature = "intuition-distribution",
     feature = "intuition-selection",
     feature = "intuition-assignment",
@@ -68,11 +71,13 @@ impl Error for NativeAbiError {}
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
+    feature = "inference-journal-budget",
     feature = "native-reserve-admission",
     feature = "native-dispatch-admission",
     feature = "native-event-admission",
     feature = "native-observation-admission",
     feature = "artifact-registry-decision",
+    feature = "artifact-lifecycle",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
@@ -86,6 +91,8 @@ impl Error for NativeAbiError {}
     feature = "operations-claim-transition",
     feature = "memory-outcome-transition",
     feature = "memory-claim-transition",
+    feature = "memory-candidate-admission",
+    feature = "memory-recall-decision",
     feature = "operations-terminal-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
@@ -347,6 +354,11 @@ mod inference_admission;
 #[cfg(feature = "inference-admission")]
 pub use inference_admission::inference_admission;
 
+#[cfg(feature = "inference-journal-budget")]
+mod inference_journal_budget;
+#[cfg(feature = "inference-journal-budget")]
+pub use inference_journal_budget::inference_journal_budget;
+
 #[cfg(feature = "native-reserve-admission")]
 mod native_reserve_admission;
 #[cfg(feature = "native-reserve-admission")]
@@ -456,3 +468,33 @@ pub use ndu_preference::ndu_preference;
 mod ndu_aggregation;
 #[cfg(feature = "ndu-aggregation")]
 pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "artifact-lifecycle")]
+mod artifact_lifecycle;
+#[cfg(feature = "artifact-lifecycle")]
+pub use artifact_lifecycle::artifact_lifecycle;
+
+#[cfg(feature = "ledger-validation")]
+mod ledger_validation;
+#[cfg(feature = "ledger-validation")]
+pub use ledger_validation::ledger_validation;
+
+#[cfg(feature = "intuition-routing")]
+mod intuition_routing;
+#[cfg(feature = "intuition-routing")]
+pub use intuition_routing::intuition_routing;
+
+#[cfg(feature = "cognitive-revalidation")]
+mod revalidation;
+#[cfg(feature = "cognitive-revalidation")]
+pub use revalidation::cognitive_revalidation;
+
+#[cfg(feature = "memory-candidate-admission")]
+mod memory_candidate_admission;
+#[cfg(feature = "memory-candidate-admission")]
+pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "memory-recall-decision")]
+mod memory_recall_decision;
+#[cfg(feature = "memory-recall-decision")]
+pub use memory_recall_decision::memory_recall_decision;

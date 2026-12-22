@@ -1,0 +1,172 @@
+{
+  "schema": "hcsn.qvi.body-subspace-gradient-pilot.protocol.v2",
+  "registered_before_pilot_execution": true,
+  "base_checkpoint": "trained_raw.hcsnq",
+  "data_role": "original 5999 fit source, fixed first1000 training eligibility; frozen1495 previously exposed development probe; official test is unopened",
+  "sequence_steps": 80,
+  "partition_intervals": "zero-based, start inclusive, end exclusive",
+  "optimization": {
+    "parameterization": "theta_body = theta_raw_body + B z; head90 frozen bitwise",
+    "body_parameters": 76,
+    "subspace_dimension": 4,
+    "basis": "DCT-II columns k=0,1,2,3: B[i,0]=1/sqrt(76); B[i,k]=sqrt(2/76)*cos(pi*(i+0.5)*k/76)",
+    "initial_z": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "steps": 25,
+    "batch_size": 32,
+    "sample_index": "(37 * (step * 32 + position) + 17) % 1000",
+    "distinct_training_examples_used": 800,
+    "objective": "mean stabilized softmax cross entropy",
+    "optimizer": "SGD: z <- z - learning_rate * gradient",
+    "learning_rate": 0.01,
+    "momentum": 0.0,
+    "gradient_clipping": false,
+    "weight_decay": 0.0,
+    "early_stopping": false,
+    "candidate_rejection_or_selection": false,
+    "finite_difference_step": 1e-05,
+    "routes": [
+      "reverse: one primal trace and one logits VJP per example, then B^T g",
+      "jvp: one primal trace and four B-column JVPs per example, contracted with CE logits cotangent",
+      "central_fd: baseline primal plus two original forward CE evaluations per B column and example"
+    ]
+  },
+  "comparison": {
+    "scope": "same constrained optimizer, objective, minibatches, step count and starting checkpoint",
+    "gradient_path_comparison": "same step and minibatch, at each route's own evolving z; first step shares exactly the same state",
+    "independent_runs": "deterministic reverse, jvp, central_fd order; no cross-route trajectory correction",
+    "dct_gram_max_absolute_error_limit": 1e-12,
+    "scaled_error": "abs(a-b)/(1+abs(a)+abs(b))",
+    "performance_success_threshold": null,
+    "failure_policy": "retain and report failures without rerunning altered hyperparameters under this protocol",
+    "shared_scaled_consistency_gate": 1e-06,
+    "consistency_gate_applies_to": [
+      "first-step K=4 gradient pairs",
+      "every step K=4 path gradient pairs",
+      "every step pre-update and post-update z pairs",
+      "final 76 body-parameter pairs"
+    ],
+    "first_step_gradients": "record all K=4 gradients for all three routes at their shared raw starting model",
+    "trajectory_records": "trajectory_comparisons.csv has each compared route, step and direction with gradients, pre/post z, absolute and scaled errors"
+  },
+  "timing": {
+    "hardware": "single process and serial routes on the same verified host; actual environment recorded by executor",
+    "route_total_includes": [
+      "checkpoint, original fit-input file and frozen development file loading/parsing, basis construction",
+      "initial evaluation of all frozen1495 development examples",
+      "all 25 optimizer updates and all gradient queries",
+      "all primal trajectory creation and retention",
+      "all VJP/JVP computations or all eight FD queries per example",
+      "final evaluation of all frozen1495 development examples",
+      "per-step records, full final prediction records and model writes"
+    ],
+    "reported_separately": [
+      "once-only CE preflight",
+      "setup",
+      "initial_evaluation",
+      "training",
+      "final_evaluation",
+      "route_total",
+      "whole_process"
+    ],
+    "excluded_from_route_total": [
+      "Rust compilation",
+      "remote transfer and orchestration",
+      "cross-route comparison and final aggregate report serialization"
+    ],
+    "no_speedup_claim_from_kernel_timing_alone": true
+  },
+  "expected_per_route_counters": {
+    "all_routes": {
+      "updates": 25,
+      "training_examples": 800,
+      "evaluation_examples": 2990
+    },
+    "reverse": {
+      "retained_forward_examples": 800,
+      "omitted_forward_examples": 2990,
+      "vjp_examples": 800,
+      "jvp_directions": 0,
+      "fd_forward_examples": 0
+    },
+    "jvp": {
+      "retained_forward_examples": 800,
+      "omitted_forward_examples": 2990,
+      "vjp_examples": 0,
+      "jvp_directions": 3200,
+      "fd_forward_examples": 0
+    },
+    "central_fd": {
+      "retained_forward_examples": 0,
+      "omitted_forward_examples": 10190,
+      "vjp_examples": 0,
+      "jvp_directions": 0,
+      "fd_forward_examples": 6400
+    }
+  },
+  "reporting": "preflight all332 coordinate/step checks; three first-step K=4 gradient vectors; per-step path comparisons; initial/final full1495 development CE/correct/accuracy; all minibatch CE/accuracy/gradients/z; full final development logits/predictions; exact head invariance; pairwise gradient/z/body/prediction differences; all counters and wall times",
+  "interpretation_limits": [
+    "rank-four body adaptation of a pretrained model, not training from scratch",
+    "JVP uses end-to-end derivatives; central FD estimates the same projected gradient",
+    "does not implement general weight-space programming or establish a BP-free large-model training advantage",
+    "development probe was already exposed; original official test remains unopened",
+    "a single deterministic pilot gives no cross-seed or large-scale timing claim"
+  ],
+  "production_activation": false,
+  "preflight": {
+    "required_before_any_training": true,
+    "execution_count": 1,
+    "sample_index": 17,
+    "checkpoint": "trained_raw.hcsnq",
+    "objective": "true softmax cross entropy on fixture label",
+    "coordinates": {
+      "body": 76,
+      "head": 90,
+      "total": 166
+    },
+    "analytic": "one retained original primal trace, one CE logits VJP",
+    "oracle": "unchanged original forward CE central difference",
+    "central_difference_steps": [
+      1e-05,
+      1e-06
+    ],
+    "expected_forward_counters": {
+      "retained": 1,
+      "omitted_fd": 664,
+      "vjp": 1
+    },
+    "expected_comparisons": 332,
+    "scaled_error": "abs(analytic-fd)/(1+abs(analytic)+abs(fd))",
+    "scaled_error_limit": 5e-06,
+    "artifacts": [
+      "rawchecks.csv",
+      "PREFLIGHT_RESULTS.json"
+    ],
+    "timing": "includes fixture loading/parsing, original trace, VJP, all 664 FD forwards, coordinate model construction and rawchecks writes; reported once and included in whole_process",
+    "failure_policy": "complete and save all numerical check records, then stop before any training if the gate fails",
+    "sample_source": "original fit input file, zero-based index17"
+  },
+  "protocol_history": "PROTOCOL_TRAINING_HISTORY.md; superseded v1 preserved before any pilot execution",
+  "training_dataset": {
+    "file": "fit_inputs.bin (explicit CLI argument)",
+    "source_examples": 5999,
+    "eligible_zero_based_interval": [
+      0,
+      1000
+    ],
+    "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "binary_schema": "HCSNI01\\0; u32be sample_count,unique8,repeats10; f32le inputs then u8 labels"
+  },
+  "development_dataset": {
+    "file": "development_inputs.bin",
+    "examples": 1495,
+    "role": "whole frozen development probe; not divided and not an independent test",
+    "encoder_gate": "recovered encoder reproduces frozen development bytes; source receipt is ENCODING_RECEIPT.json",
+    "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "git_blob": "27baaaf87cda2505631d42faf71584f9e1807346"
+  }
+}

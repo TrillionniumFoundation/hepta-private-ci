@@ -253,55 +253,54 @@ async fn write_local_rehydration_witness_inner(
     }
 
     let store = lease.store();
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    let current_lease = lease
-        .verify_current_in_transaction(&mut transaction)
-        .await?;
-    if current_lease.generation != fence.generation
-        || current_lease.fencing_token != fence.fencing_token
-        || current_lease.authority_epoch != Some(compact_binding.authority_epoch)
-        || current_lease.owner_epoch != Some(compact_binding.owner_epoch)
-        || current_lease.lease_expires_at_unix_seconds
-            != Some(compact_binding.lease_expires_at_unix_seconds)
-        || current_lease.lease_sha256 != compact_binding.lease_head_sha256
-    {
-        return Err(LocalAtomicWitnessError::FenceMismatch(
-            "current lease head changed before witness append".to_string(),
-        ));
-    }
+    let mut transaction = store.begin_write_transaction().await?;
+    let result: Result<_, LocalAtomicWitnessError> = async {
+        let current_lease = lease
+            .verify_current_in_transaction(transaction.transaction())
+            .await?;
+        if current_lease.generation != fence.generation
+            || current_lease.fencing_token != fence.fencing_token
+            || current_lease.authority_epoch != Some(compact_binding.authority_epoch)
+            || current_lease.owner_epoch != Some(compact_binding.owner_epoch)
+            || current_lease.lease_expires_at_unix_seconds
+                != Some(compact_binding.lease_expires_at_unix_seconds)
+            || current_lease.lease_sha256 != compact_binding.lease_head_sha256
+        {
+            return Err(LocalAtomicWitnessError::FenceMismatch(
+                "current lease head changed before witness append".to_string(),
+            ));
+        }
 
-    let mut journal = executor.load_journal(&mut transaction).await?;
-    let checkpoint_sha256 = checkpoint_digest(checkpoint)
-        .map_err(LocalCompactExecutorError::from)
-        .map_err(LocalAtomicWitnessError::from)?;
-    let before = journal.entries().len();
-    let append = journal
-        .record_rehydration(&operation_id, &checkpoint_sha256, expected_revision)
-        .map_err(LocalCompactExecutorError::from)
-        .map_err(LocalAtomicWitnessError::from)?;
-    for entry in &journal.entries()[before..] {
-        executor.insert_event(&mut transaction, entry).await?;
+        let mut journal = executor.load_journal(transaction.transaction()).await?;
+        let checkpoint_sha256 = checkpoint_digest(checkpoint)
+            .map_err(LocalCompactExecutorError::from)
+            .map_err(LocalAtomicWitnessError::from)?;
+        let before = journal.entries().len();
+        let append = journal
+            .record_rehydration(&operation_id, &checkpoint_sha256, expected_revision)
+            .map_err(LocalCompactExecutorError::from)
+            .map_err(LocalAtomicWitnessError::from)?;
+        for entry in &journal.entries()[before..] {
+            executor
+                .insert_event(transaction.transaction(), entry)
+                .await?;
+        }
+        if fault == Some(LocalAtomicWitnessFault::AfterWitnessInsertBeforeCommit)
+            && before != journal.entries().len()
+        {
+            return Err(LocalAtomicWitnessError::TransactionAborted(
+                "fault injected after compact witness insert".to_string(),
+            ));
+        }
+        let witness = journal.rehydration(&operation_id).cloned().ok_or_else(|| {
+            LocalAtomicWitnessError::Invalid(
+                "compact journal accepted witness but returned none".to_string(),
+            )
+        })?;
+        Ok((append, witness, checkpoint_sha256))
     }
-    if fault == Some(LocalAtomicWitnessFault::AfterWitnessInsertBeforeCommit)
-        && before != journal.entries().len()
-    {
-        return Err(LocalAtomicWitnessError::TransactionAborted(
-            "fault injected after compact witness insert".to_string(),
-        ));
-    }
-    let witness = journal.rehydration(&operation_id).cloned().ok_or_else(|| {
-        LocalAtomicWitnessError::Invalid(
-            "compact journal accepted witness but returned none".to_string(),
-        )
-    })?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    .await;
+    let (append, witness, checkpoint_sha256) = transaction.finish(result).await?;
 
     let receipt = LocalRehydrationWitnessReceipt {
         schema_version: LOCAL_ATOMIC_WITNESS_SCHEMA_VERSION,

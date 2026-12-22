@@ -362,3 +362,6 @@ async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes
     capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+#[path = "native_retrieval_terminal_capture_tests.rs"]
+mod retrieval;

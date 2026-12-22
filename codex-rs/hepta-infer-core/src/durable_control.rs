@@ -13,6 +13,9 @@ use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
+#[path = "journal_budget.rs"]
+mod journal_budget;
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
 #[path = "native_control.rs"]
@@ -20,6 +23,16 @@ pub mod native;
 #[path = "neuron_feature_journal.rs"]
 mod neuron;
 pub use neuron::NeuronFeatureJournalRecordV1;
+
+#[path = "native_retrieval_terminal.rs"]
+mod retrieval_terminal;
+
+pub use retrieval_terminal::NativeRetrievalTerminalViewV1;
+
+#[path = "native_retrieval_selector.rs"]
+mod retrieval_selector;
+pub use retrieval_selector::NativeRetrievalAssignmentSelectorV1;
+pub use retrieval_selector::NativeRetrievalAssignmentTerminalViewV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -178,6 +191,8 @@ pub struct DurableInferenceControl {
     file: File,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
+    retrieval_selectors: retrieval_selector::NativeRetrievalSelectorJournal,
+    native_pre_effect_owner: std::sync::Arc<()>,
     capture: capture::NativeCaptureJournal,
     neuron: neuron::NeuronFeatureJournal,
     capacity: usize,
@@ -218,6 +233,7 @@ impl DurableInferenceControl {
         })?;
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
+        let mut retrieval_selectors = retrieval_selector::NativeRetrievalSelectorJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
@@ -249,6 +265,8 @@ impl DurableInferenceControl {
             }
             if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
                 native.replay(json)?;
+            } else if let Some(json) = line.strip_prefix(retrieval_selector::JOURNAL_PREFIX) {
+                retrieval_selectors.replay(json, &native.records)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
             } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
@@ -264,14 +282,17 @@ impl DurableInferenceControl {
                 return Err(Error::CapacityExceeded);
             }
         }
-        let reserved = capture
-            .pending_response_bytes()
-            .checked_add(neuron.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(journal_bytes))
-            .ok_or(Error::ArithmeticOverflow)?;
-        if reserved > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
+        journal_budget::Budget {
+            journal_bytes,
+            encoded_bytes: 0,
+            capture_reserved_bytes: capture.pending_response_bytes(),
+            neuron_reserved_bytes: neuron.pending_receipt_bytes(),
+            new_response_reserved_bytes: 0,
+            dispatch_output_headroom_bytes: 0,
+            maximum_line_bytes: u64::MAX,
+            maximum_journal_bytes: MAX_JOURNAL_BYTES,
         }
+        .validate()?;
         #[cfg(unix)]
         {
             let parent = path
@@ -285,6 +306,8 @@ impl DurableInferenceControl {
             file,
             records,
             native,
+            retrieval_selectors,
+            native_pre_effect_owner: std::sync::Arc::new(()),
             capture,
             neuron,
             capacity,
@@ -512,15 +535,23 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
-            .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
+        journal_budget::Budget {
+            journal_bytes: self.journal_bytes,
+            encoded_bytes: encoded.len() as u64,
+            capture_reserved_bytes: pending_response_bytes,
+            neuron_reserved_bytes: 0,
+            new_response_reserved_bytes: 0,
+            dispatch_output_headroom_bytes: 0,
+            maximum_line_bytes: MAX_JOURNAL_LINE_BYTES as u64,
+            maximum_journal_bytes: MAX_JOURNAL_BYTES,
         }
-        let persisted = self
-            .file
-            .write_all(encoded.as_bytes())
+        .validate()?;
+        #[cfg(feature = "hia-native")]
+        let persisted =
+            codex_utils_hia_native::fd_transfer::write_all(&mut self.file, encoded.as_bytes());
+        #[cfg(not(feature = "hia-native"))]
+        let persisted = self.file.write_all(encoded.as_bytes());
+        let persisted = persisted
             .and_then(|()| self.file.flush())
             .and_then(|()| self.file.sync_all());
         if let Err(error) = persisted {

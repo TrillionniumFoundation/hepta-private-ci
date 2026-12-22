@@ -1023,3 +1023,6 @@ async fn sqlite_context_native_order_failure_closes_ranker_without_registering_l
         );
     }
 }
+
+#[path = "cognitive_rank_grid_owner_tests.rs"]
+mod grid_owner_tests;

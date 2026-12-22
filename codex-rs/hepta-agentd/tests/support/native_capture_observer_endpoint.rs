@@ -19,8 +19,8 @@ use tokio::io::AsyncWriteExt;
 use tokio::net::UnixListener;
 use tokio::sync::Notify;
 
-use crate::TestResult;
-use crate::observer::Observer;
+use super::TestResult;
+use super::observer::Observer;
 
 pub(super) enum ReplyMode {
     Immediate,
@@ -86,16 +86,38 @@ impl Endpoint {
                         if path.exists() {
                             return Err("fixture saw a repeated Submit".into());
                         }
-                        let payload: NativeObserverPayloadV1 = serde_json::from_str(json)?;
-                        let binding = payload.binding()?;
-                        let signed = observer
-                            .attest(
-                                &binding,
-                                payload.expected_predecessor.parse()?,
-                                &payload.output,
-                            )
-                            .await
-                            .map_err(std::io::Error::other)?;
+                        let version = serde_json::from_str::<serde_json::Value>(json)?
+                            .get("schema_version")
+                            .and_then(serde_json::Value::as_u64)
+                            .ok_or("fixture missing capture payload version")?;
+                        let signed = match version {
+                            1 => {
+                                let payload: NativeObserverPayloadV1 = serde_json::from_str(json)?;
+                                let binding = payload.binding()?;
+                                observer
+                                    .attest(
+                                        &binding,
+                                        payload.expected_predecessor.parse()?,
+                                        &payload.output,
+                                    )
+                                    .await
+                                    .map_err(std::io::Error::other)?
+                            }
+                            2 => {
+                                let payload: NativeRetrievalObserverPayloadV2 =
+                                    serde_json::from_str(json)?;
+                                let binding = payload.binding()?;
+                                observer
+                                    .attest_retrieval(
+                                        &binding,
+                                        payload.expected_predecessor.parse()?,
+                                        &payload.output,
+                                    )
+                                    .await
+                                    .map_err(std::io::Error::other)?
+                            }
+                            _ => return Err("fixture unsupported capture payload version".into()),
+                        };
                         let response = NativeObserverResponseV1 {
                             schema_version: NATIVE_OBSERVER_SCHEMA_V1,
                             attempt_id: request.attempt_id.clone(),

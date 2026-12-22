@@ -915,6 +915,48 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-compact-engine",
+          "path": "codex-rs/hepta-compact-engine",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-native-gateway",
+          "path": "codex-rs/hepta-native-gateway",
+          "via": [
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-hepta-native-gateway",
+              "path": "codex-rs/hepta-native-gateway"
+            },
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_identity_abi.py",
@@ -932,11 +974,53 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance",
+      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance; Hepta --serve-ui reaches NativeGateway -> HeptaRuntime::status_wire_v2 -> EnvelopeV2::new without enabling mutation authority",
       "consumer_packages": [
         {
           "package": "codex-hepta-wire",
           "path": "codex-rs/hepta-wire"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-native-gateway",
+          "path": "codex-rs/hepta-native-gateway",
+          "via": [
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-hepta-native-gateway",
+              "path": "codex-rs/hepta-native-gateway"
+            },
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_wire_digest_abi.py",
@@ -1335,6 +1419,16 @@
         {
           "package": "codex-app-server",
           "path": "codex-rs/app-server"
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-app-server",
+              "path": "codex-rs/app-server"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_app_thread_status_abi.py",
@@ -3232,6 +3326,287 @@
       "authored_from_revision": "9139986e187d767b541c1bd58835a32dd6950afe",
       "integration_parent": "2d228e56bb01826fd9c22e7f02b011319649640b",
       "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
+    },
+    {
+      "module": "artifact_lifecycle",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_lifecycle.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original lifecycle and bounded iteration state-validation predicates only; existing typed owners retain metadata, authority, error ordering and single-writer persistence. Registry production decisions remain in the separate artifact_registry_decision module and its original typed owner. The retained artifact_lifecycle raw oracle still covers the historical registry predicate without selecting it for the current production registry path.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_artifact_lifecycle_abi.py",
+      "source_revision": "c2de36a0ab2b2a8dee9e5c3ec30654cf59a8f60c",
+      "source_git_blob": "5bb74236cce8f9cfc306cacbad0042aad5fdd200",
+      "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b"
+    },
+    {
+      "module": "ledger_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ledger_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure outcome-state and exact credit-conservation predicates only; the existing Ledger remains the sole authoritative writer and durable recovery owner. Current retrieval-assignment validation remains in the separate learning_ledger_retrieval module and its typed owner. The retained ledger_validation raw oracle still covers historical retrieval-assignment cases without routing current production retrieval through that domain.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ledger_validation_abi.py",
+      "source_revision": "91bd22c250ff257b72eb1dbd87ccac79a9233d1d",
+      "source_git_blob": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350",
+      "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b"
+    },
+    {
+      "module": "intuition_routing",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_routing.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original stable eligible filtering and HighRisk/ProfileSlowPath/empty-eligible precedence, after ordered request admission. Its pure route is consumed only after the original assignment validator succeeds. The existing selection/distribution kernels, canonical request encoding, authenticated outer checks, receipt binding and single writers retain their positions.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-routing"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-routing"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-routing"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_routing_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "5335ab8508929df112bc4f84ea5f5b84eb571c88",
+      "abi_contract": "hia/intuition_routing.buffer_contract.json",
+      "source_sha256": "7650a0d104d7b732e3f27fd53932bc03171fce0b93fd3ca8703d93958dfbce0e",
+      "source_git_blob": "4a8f01361ff4f9f2b53ae9ec472f9edd94b076ea"
+    },
+    {
+      "module": "cognitive_revalidation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revalidation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing revalidate_memory_candidate_tx after unchanged scope authorization, same-transaction head revision lookup and complete explanation decoding. HIA compares the full ordered original scope, content hash, verification, lifecycle reason, signed validity, citation IDs and source hashes, KG generation and digest; eligibility remains last. Bounded borrowed frames stream all original lengths without truncation or a new String/Vec bound. NativeBoundary is propagated without Rust decision fallback. SQL, one read snapshot, authoritative writers and recovery remain with their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "link_feature": "cognitive-revalidation"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ],
+          "link_feature": "cognitive-revalidation"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revalidation_abi.py",
+      "source_git_blob": "9e6f1f6dd6ce155728a9734021dd67f8ef694516",
+      "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
+      "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8",
+      "authored_from_revision": "8ac08058580e8546e7aa8433dbaf05cec4c57db6",
+      "abi_contract": "hia/cognitive_revalidation.buffer_contract.json"
+    },
+    {
+      "module": "memory_candidate_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_candidate_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original generation-bound and Engram retrieval score/OOD inclusion over the validated ordered Q32 candidate union. HIA preserves both admitted populations and the 512-candidate budget. Existing owners retain score creation, identity, ordering, graph settling, observations, assignment publication and the sole authoritative writer; native failures propagate before publication.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_candidate_admission_abi.py",
+      "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
+      "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
+      "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
+    },
+    {
+      "module": "memory_recall_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_recall_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing read-only legacy Stage-1 shadow_recall after unchanged request validation, Unicode tokenization, authorization/lifecycle/binding filtering and unique MemoryId ordering. HIA decides bounded lexical score, signed recency, source quotas and token selection. Native failure produces explicit NativeBoundary and never a Rust selection fallback. Cognitive Plane ownership, legacy_attachment_enabled and every production activation default retain their existing gates; modern cognitive retrieval/RRF and authoritative writers are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-memory-extension",
+          "path": "codex-rs/ext/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_recall_decision_abi.py",
+      "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
+      "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
+      "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
+    },
+    {
+      "module": "inference_journal_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inference_journal_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "DurableInferenceControl begin_native_capture preflight, append_with_reserved_bytes admission and final replay budget validation. The existing Rust owner retains response-reserve counters, append byte accounting, write/flush/sync, poisoning and file ownership. No second writer or Rust semantic fallback when the HIA feature is enabled.",
+      "raw_abi_gate": "test_inference_journal_budget_abi.py",
+      "source_revision": null,
+      "source_git_blob": "4a6f5c10970a56c1a13b02c69d2677bf99bdaaa2",
+      "source_sha256": "4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956",
+      "authored_from_revision": "fa398d463920751aa34b047ad62700586f7c3b95",
+      "abi_contract": "hia/inference_journal_budget.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "inference-journal-budget"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
+          "link_feature": "inference-journal-budget"
+        }
+      ]
     }
   ],
   "platform_components": [
@@ -3245,11 +3620,27 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes; DurableInferenceControl encoded capture-journal append uses the same strict transfer bridge after existing reservation, serialization and capacity admission; Rust retains file ownership, locking, flush/sync, replay validation and poisoning",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
           "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
           "link_feature": "fd-transfer"
         }
       ],

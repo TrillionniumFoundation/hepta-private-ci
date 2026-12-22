@@ -36,6 +36,10 @@ mod distribution;
 #[path = "calibrated_request_admission.rs"]
 mod request_admission;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_routing.rs"]
+mod routing_native;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;
@@ -220,29 +224,43 @@ pub(crate) fn decide_calibrated_with_routing(
 ) -> Result<CalibratedIntuitionReceiptV1, CalibratedError> {
     validate_request(&request)?;
 
-    let mut legal_count = 0usize;
-    let mut ood_count = 0usize;
-    let mut low_confidence_count = 0usize;
-    let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
+    #[cfg(feature = "hia-native")]
+    let routing_result = routing_native::classify(&request, routing);
+    #[cfg(feature = "hia-native")]
+    let eligible = routing_result.eligible;
+    #[cfg(not(feature = "hia-native"))]
+    let (legal_count, ood_count, low_confidence_count, eligible) = {
+        let mut legal_count = 0usize;
+        let mut ood_count = 0usize;
+        let mut low_confidence_count = 0usize;
+        let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
 
-    for candidate in &request.candidates {
-        if !candidate.legal || candidate.hard_veto {
-            continue;
+        for candidate in &request.candidates {
+            if !candidate.legal || candidate.hard_veto {
+                continue;
+            }
+            legal_count += 1;
+            if candidate.ood_score > request.ood.maximum_in_domain_score {
+                ood_count += 1;
+                continue;
+            }
+            if candidate.calibrated_confidence < request.minimum_confidence {
+                low_confidence_count += 1;
+                continue;
+            }
+            eligible.push(candidate);
         }
-        legal_count += 1;
-        if candidate.ood_score > request.ood.maximum_in_domain_score {
-            ood_count += 1;
-            continue;
-        }
-        if candidate.calibrated_confidence < request.minimum_confidence {
-            low_confidence_count += 1;
-            continue;
-        }
-        eligible.push(candidate);
-    }
+        (legal_count, ood_count, low_confidence_count, eligible)
+    };
 
     validate_assignment(&request, &eligible)?;
 
+    #[cfg(feature = "hia-native")]
+    let disposition = match routing_result.disposition {
+        Some(disposition) => disposition,
+        None => select(&request, &eligible)?,
+    };
+    #[cfg(not(feature = "hia-native"))]
     let disposition =
         if request.risk_class == RiskClass::High || routing == KernelRiskRouting::ProfileSlowPath {
             CalibratedDispositionV1::SlowPath(SlowPathReasonV1::HighRisk)

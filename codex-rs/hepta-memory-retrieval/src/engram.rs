@@ -29,6 +29,7 @@ use crate::RecallSelectionV1;
 use crate::RetrievalChannelCandidateV1;
 use crate::RetrievalPolicyV1;
 use crate::build_candidate_union;
+use crate::generation_bound::admit_entries;
 use crate::generation_bound::admitted_distinct_channel_count;
 use crate::generation_bound::contradiction_population_count;
 use crate::generation_bound::risk_admitted_entries;
@@ -1063,8 +1064,8 @@ pub fn recall_with_engram(
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
     let union =
         build_candidate_union(cue, retrieval_policy, candidates).map_err(EngramErrorV1::Recall)?;
-    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
-    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    let (score_admitted, admitted) =
+        admit_entries(&union.entries, retrieval_policy).map_err(EngramErrorV1::Recall)?;
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
     let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
@@ -1075,12 +1076,14 @@ pub fn recall_with_engram(
     } else {
         EngramContradictionPolicy::DeferToRetrieval
     };
-    let disposition = engram_disposition(
+    let disposition = engram_disposition_for_admitted(
         &union,
         retrieval_policy,
         &engram,
         &selections,
         contradiction_policy,
+        &score_admitted,
+        &admitted,
     );
     let omitted_count = if disposition == RecallDispositionV1::Recalled {
         u32::try_from(union.entries.len().saturating_sub(selections.len())).unwrap_or(u32::MAX)
@@ -1124,8 +1127,28 @@ pub(crate) fn engram_disposition(
 ) -> RecallDispositionV1 {
     let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
     let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    engram_disposition_for_admitted(
+        union,
+        retrieval_policy,
+        engram,
+        selections,
+        contradiction_policy,
+        &score_admitted,
+        &admitted,
+    )
+}
+
+fn engram_disposition_for_admitted(
+    union: &CandidateUnionV1,
+    retrieval_policy: &RetrievalPolicyV1,
+    engram: &EngramRecallReceiptV1,
+    selections: &[RecallSelectionV1],
+    contradiction_policy: EngramContradictionPolicy,
+    score_admitted: &[&CandidateUnionEntryV1],
+    admitted: &[&CandidateUnionEntryV1],
+) -> RecallDispositionV1 {
     let contradiction =
-        !engram.contradictions.is_empty() || contradiction_population_count(&admitted) > 0;
+        !engram.contradictions.is_empty() || contradiction_population_count(admitted) > 0;
     let reason = if union.entries.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
     } else if score_admitted.is_empty() {
@@ -1134,7 +1157,7 @@ pub(crate) fn engram_disposition(
         Some(RecallAbstentionReasonV1::OutOfDistribution)
     } else if engram.selected_support.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
-    } else if admitted_distinct_channel_count(&admitted)
+    } else if admitted_distinct_channel_count(admitted)
         < usize::try_from(retrieval_policy.minimum_distinct_channels).unwrap_or(usize::MAX)
     {
         Some(RecallAbstentionReasonV1::InsufficientChannelCoverage)

@@ -1,0 +1,86 @@
+{
+  "schema": "wsp0b80.fixed241.saved-X85-alias-audit.v1",
+  "event_id": "wsp0b80-fixed241-X85-mask-optimal-set-alias-audit-20261221-v1",
+  "status": "FROZEN_METHOD_AND_INPUT_MANIFESTS_BEFORE_ALIAS_INSPECTION",
+  "scope": "Read-only arithmetic and byte comparisons on the already-exposed fixed 241 worlds. No Actor, encoder, hidden-trace, DP solve, optimizer, sampling, fitting or weight modification.",
+  "inputs": {
+    "actor_epoch_root": "/tmp/wsp0b80-epoch241-rog-v1",
+    "actor_input_manifest_sha256": "b597d6f0a36700ecc0bf5d7a34c06eac5af6f807ddcb457bbaec2ea332bc4814",
+    "actor_output_manifest_sha256": "fa7bf574516727749a6139996ed1bd7e5e8228ad4420ab5cb96a3914feb9e3f8",
+    "actor_numeric_profile_sha256": "184e362b2f4514bbf97f27f2ca5b90d91ed812b68c5f2e65012201d5be8beba8",
+    "c_root": "/tmp/wsp0b80-six-arm-rog-v1",
+    "c_input_manifest_sha256": "9f796a544d41a68edc80acb7a879fc5261f004c7de341ed39e6b37fb43b8872d",
+    "c_output_manifest_sha256": "c411dd1d0b7f47aca964ad3a822eb0f4ae9e8a13f4abfeb1b8eba51c782269d8",
+    "cases": 241,
+    "states": 105400,
+    "groups": {
+      "development177": 177,
+      "previous_validation64": 64
+    },
+    "c_files": [
+      "ALLOWED_WORLD.json.gz",
+      "C_RAW_OWN_GRAPH.json.gz",
+      "C_OPTIMAL.json.gz",
+      "joint_C_ACTIONS.u8"
+    ],
+    "law": "learned/OwnTableLaw only, after exact graph identity; no independent-law V* substitution"
+  },
+  "binding_checks": [
+    "Rehash frozen manifests and every consumed compressed/raw file against declared pin; ensure exact 241 case_id/output_name/ordinal/group/split and state axes.",
+    "Compare all original public/states/masks/root fields with ALLOWED_WORLD by canonical JSON; reject mismatches.",
+    "Require C_RAW_OWN_GRAPH to equal original learned raw law at canonical stored F64 words and transition order; also require C_GRAPH_IDENTITY.equal and its two raw SHA values agree.",
+    "Parse C V*,Q*,gaps as exact Fraction. Confirm illegal-null layout, legal max V*, every complete optimal set, gaps=V*-Q* and stored first-legal maximal action.",
+    "Verify one-step Q Bellman equalities using IMMUTABLE SAVED V* and stored exact-normalized F64 rows, never update/solve V and never call policy evaluation or DP.",
+    "Saved E6/R3 policy values are read only and matched to the same learned law. For each row, Q*(saved E6 action)>=V_E6 is a mandatory self-check.",
+    "All same raw X85+mask members must have same saved E6 action. Empty E6-floor intersection is a binding/label failure, not model impossibility."
+  ],
+  "equivalence": {
+    "representation": "Exactly 680 stored bytes (85 little-endian F64 words), no tolerance, rounding or hashing-only equality.",
+    "primary": "Within the same world, same raw X85 and same 6-bit legal mask.",
+    "secondary": "Across different world identities, same raw X85 and mask, explicitly separated; not automatically an encoder defect or a single identifiable environment.",
+    "unequal_masks": "Group same raw X85 but enumerate all 6! strict total score orders with external legal-mask argmax. Mask difference or differing single tie-broken argmax alone is never a contradiction.",
+    "ordering": "Sort output groups by first (case ordinal,state index); no cherry-picking witnesses."
+  },
+  "targets": [
+    {
+      "name": "all_optimal",
+      "set": "all legal a with Q*(a)==V*"
+    },
+    {
+      "name": "e6_floor",
+      "set": "all legal a with Q*(a)>=saved V_E6"
+    },
+    {
+      "name": "r3_floor",
+      "set": "all legal a with Q*(a)>=saved V_R3"
+    },
+    {
+      "name": "max_e6_r3_floor",
+      "set": "all legal a with Q*(a)>=max(saved V_E6,saved V_R3)"
+    }
+  ],
+  "tests": {
+    "equal_mask": "Exact intersection of full allowed action bitsets for every equivalence class. Empty intersection is a necessary deterministic fixed-representation impossibility certificate for that declared target.",
+    "unequal_mask": "For each target, retain all total orders that select an allowed action for each member mask. Empty order set is a deterministic shared-score impossibility certificate.",
+    "regret_bound": "For identical X+mask classes, w_i=1 and L=min_a sum_i(V*_i-Q*_i(a)); exact Fraction. This is a finite all-state regret lower bound. No root occupancy or sampling distribution is inferred.",
+    "random_policies": "No randomized-policy LP run. Empty deterministic intersection/order set does not imply randomized floor infeasibility; relaxed LP feasibility would not establish realizability of all future fixed-feature actions.",
+    "h48": "Absent from saved forward; no reconstruction. Same X cannot be separated by any deterministic downstream h48/head. Different X becoming same h48 remains unaudited."
+  },
+  "outputs": {
+    "complete": "All duplicate-class memberships, masks, complete target intersections/order counts and exact lower bounds in compressed private JSONL; per-world/group/global counts in RESULT.json.",
+    "witnesses": "First three failure classes per scope/target in stable order; only minimal state indices, hashes, actual differing top-level state fields and exact saved target values. Full X/market/history content is not printed.",
+    "negative_findings": "Zero conflicts is retained as a negative finite-data result, not a proof of sufficient representation or head capacity.",
+    "changed_parameters": 0
+  },
+  "resource": {
+    "host": "rog",
+    "python": "/usr/bin/python3",
+    "libraries": "stdlib only",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "wall_limit_seconds": 600,
+    "output_cap_bytes": 67108864
+  },
+  "freeze_rule": "Before label grouping execution, freeze exact audit source SHA and this protocol SHA in a create-only launch receipt. Any real binding error preserves failure; no threshold/protocol change to pass.",
+  "source_semantics_correction": "Actual pending contains source_tick and due_tick only; reliability is public.reliability[due_tick-1], observation_tick=due_tick. Do not invent an omitted independent pending reliability/observation_tick field."
+}

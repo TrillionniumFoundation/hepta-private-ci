@@ -34,6 +34,12 @@ def update_field(path, key, value):
     path.write_text("\n".join(lines) + "\n")
 
 
+def mutation_cases(root, paths):
+    """Give every scheduled mutation its own stable, fixture-relative identity."""
+    for index, path in enumerate(paths):
+        yield f"changed-bytes-{index}-{path.relative_to(root).as_posix()}", path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, required=True)
@@ -166,14 +172,14 @@ def main():
             source_path.write_bytes(inputs[source_path])
         module = mutation_module
         receipt = native / f"{module}.link"
-        for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
+        for label, path in mutation_cases(base, [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
                      *(fixture_hia / f"{m}.hepta" for m in modules), native / "build.json",
                      native / f"{module}.namespaced.o", native / f"libcodex_hia_{module}.a",
-                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]:
+                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]):
             original = path.read_bytes()
             path.write_bytes(original + b"\n")
             selected = path.stem if path.suffix == ".hepta" and path.stem in modules else module
-            run(f"changed-bytes-{path.name}", selected, False)
+            run(label, selected, False)
             path.write_bytes(original)
         for key, value in [("mode", "seed-only"), ("symbol", "f0"), ("object", "../other.o"),
                            ("archive", "../other.a"), ("revision", "0" * 40)]:

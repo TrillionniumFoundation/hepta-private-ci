@@ -55,6 +55,7 @@ jobs:
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
+          python3 .github/scripts/test_hepta_hia_required.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
@@ -85,6 +86,15 @@ jobs:
     uses: ./.github/workflows/hepta-contract-gate.yml
     with:
       profile: development
+    secrets: inherit
+
+  hia-native:
+    name: HIA native owners
+    needs: scope
+    if: needs.scope.outputs.native == 'true'
+    uses: ./.github/workflows/hia-native.yml
+    with:
+      source_revision: ${{ github.event.pull_request.head.sha || github.sha }}
     secrets: inherit
 
   bazel:
@@ -273,6 +283,7 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - hia-native
       - bazel
       - blob-size-policy
       - cargo-deny

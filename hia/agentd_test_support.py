@@ -459,7 +459,16 @@ def prepare_profile(run, repo, native, profile, environment, dependencies, cli, 
         directory = run.output / "agentd-process-support"
         directory.mkdir(mode=0o700, exist_ok=True)
         state["support"] = freeze_artifacts(built["result"], directory / name)
-        bind_cli(state, cli["result"], Path(cli["stdout"]))
+        cargo_log = Path(cli["stdout"])
+        if native:
+            expected = cli["result"]["native_policy"]["actual_cargo_log"]
+            cargo_log = Path(expected["path"])
+            actual = file_record(cargo_log)
+            require(cargo_log.is_absolute()
+                    and all(actual[key] == expected[key] for key in ("path", "bytes", "sha256"))
+                    and cli["result"]["input_hashes"].get(str(cargo_log)) == expected["sha256"],
+                    "Agentd native CLI Cargo log differs from its policy receipt")
+        bind_cli(state, cli["result"], cargo_log)
         return state["support"]
     frozen = run.stage(name + "-support-freeze", depends=(built, cli), check=freeze)
     def bind(_):

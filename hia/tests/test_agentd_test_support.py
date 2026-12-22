@@ -102,6 +102,126 @@ result={'bindings':{key:os.environ[key] for key in keys},
                                "--exact", case, "--nocapture"], env=child,
                               capture_output=True, text=True, timeout=10)
 
+    def prepared_profile(self, native, mutation=None, suffix=""):
+        root = self.root / (("native" if native else "default") + suffix)
+        target = root / "target"
+        target.mkdir(parents=True)
+        support_binary = target / binding.PACKAGE
+        support_binary.write_bytes(b"source-built-agentd-process")
+        support_binary.chmod(0o700)
+        cargo_binary = target / "codex"
+        cargo_binary.write_bytes(b"source-built-codex-process")
+        cargo_binary.chmod(0o700)
+        snapshot = root / "codex-snapshot"
+        snapshot.write_bytes(cargo_binary.read_bytes())
+        snapshot.chmod(0o500)
+        features = ["hia-native"] if native else []
+        artifact = {"reason": "compiler-artifact", "package_id": "codex-cli",
+                    "target": {"kind": ["bin"], "name": "codex"},
+                    "features": features, "profile": {"test": False},
+                    "executable": str(cargo_binary)}
+        cargo_log = root / "cargo.stdout"
+        cargo_log.write_text(json.dumps(artifact) + "\n" +
+                             json.dumps({"reason": "build-finished", "success": True}) + "\n")
+        policy_log = root / "policy.stdout"
+        policy_log.write_text(json.dumps({"schema": "policy-admission", "passed": True}) + "\n")
+        record = binding.file_record(cargo_log)
+        receipt = {"schema": "codex.hia.agentd-cli-fixture.v1", "package": "codex-cli",
+                   "mode": "native" if native else "default", "features": features,
+                   "cargo_executable": str(cargo_binary), "executable": str(snapshot),
+                   "sha256": binding.file_record(snapshot)["sha256"],
+                   "input_hashes": {str(path): binding.file_record(path)["sha256"]
+                                    for path in (snapshot, cargo_log, policy_log)}}
+        if native:
+            receipt["native_policy"] = {"actual_cargo_log": {
+                key: record[key] for key in ("path", "bytes", "sha256")}}
+        if mutation is not None:
+            mutation(receipt, cargo_log, policy_log, artifact)
+        cli = {"status": "passed", "result": receipt,
+               "stdout": str(policy_log if native else cargo_log)}
+        admitted_support = {"native": native, "consumer_profile": "production",
+                            "input_hashes": {},
+                            "binaries": {binding.PACKAGE: binding.file_record(support_binary)}}
+        output = root / "output"
+        output.mkdir()
+
+        class Run:
+            def __init__(self):
+                self.output = output
+                self.stages = []
+
+            def stage(self, name, command=None, **kwargs):
+                row = {"name": name, "status": "passed"}
+                if any(item["status"] != "passed" for item in kwargs.get("depends", ())):
+                    row["status"] = "blocked"
+                elif name.endswith("-support-build"):
+                    row["result"] = admitted_support
+                else:
+                    try:
+                        row["result"] = kwargs["check"](row)
+                    except (KeyError, ValueError) as error:
+                        row.update(status="failed", error=str(error))
+                self.stages.append(row)
+                return row
+
+        run = Run()
+        with patch.object(binding, "bind_runtime", return_value=None):
+            _, _, state = binding.prepare_profile(run, root, native, "production",
+                {"CARGO_TARGET_DIR": str(target)}, (), cli, {"profile": "production"})
+        return run, state, cli, cargo_log
+
+    def test_native_policy_stage_freezes_from_bound_cargo_log(self):
+        run, state, cli, cargo_log = self.prepared_profile(True)
+        self.assertEqual(state["admitted"]["status"], "passed", run.stages)
+        self.assertNotEqual(cli["stdout"], str(cargo_log))
+        original = Path(cli["result"]["cargo_executable"])
+        frozen = Path(state["support"]["binaries"]["codex"]["path"])
+        self.assertEqual(frozen.read_bytes(), original.read_bytes())
+        self.assertNotEqual(frozen.stat().st_ino, original.stat().st_ino)
+        self.assertEqual(stat.S_IMODE(frozen.stat().st_mode), 0o500)
+        self.assertEqual(state["support"]["cargo_binaries"]["codex"]["path"], str(original))
+
+    def test_default_stage_keeps_its_direct_cargo_log(self):
+        run, state, cli, cargo_log = self.prepared_profile(False)
+        self.assertEqual(state["admitted"]["status"], "passed", run.stages)
+        self.assertEqual(cli["stdout"], str(cargo_log))
+        self.assertNotIn("native_policy", cli["result"])
+        self.assertEqual(state["support"]["binaries"]["codex"]["features"], [])
+
+    def test_native_bound_cargo_log_tampering_fails_before_cli_freeze(self):
+        for field in ("bytes", "sha256", "input_hash"):
+            def mutate(receipt, cargo_log, policy_log, artifact):
+                if field == "input_hash":
+                    receipt["input_hashes"].pop(str(cargo_log))
+                elif field == "bytes":
+                    receipt["native_policy"]["actual_cargo_log"][field] += 1
+                else:
+                    receipt["native_policy"]["actual_cargo_log"][field] = "0" * 64
+            with self.subTest(field=field):
+                run, state, _, _ = self.prepared_profile(True, mutate, "-" + field)
+                self.assertEqual(state["admitted"]["status"], "blocked")
+                self.assertEqual(run.stages[1]["status"], "failed")
+                self.assertIn("Cargo log differs from its policy receipt", run.stages[1]["error"])
+                self.assertNotIn("codex", state["support"]["binaries"])
+
+    def test_native_cargo_artifact_checks_still_reject_policy_and_duplicate_logs(self):
+        for kind in ("policy", "duplicate"):
+            def mutate(receipt, cargo_log, policy_log, artifact):
+                if kind == "policy":
+                    path = policy_log
+                else:
+                    path = cargo_log
+                    path.write_text(json.dumps(artifact) + "\n" + json.dumps(artifact) + "\n")
+                record = binding.file_record(path)
+                receipt["input_hashes"][str(path)] = record["sha256"]
+                receipt["native_policy"]["actual_cargo_log"] = {
+                    key: record[key] for key in ("path", "bytes", "sha256")}
+            with self.subTest(kind=kind):
+                run, state, _, _ = self.prepared_profile(True, mutate, "-" + kind)
+                self.assertEqual(state["admitted"]["status"], "blocked")
+                self.assertIn("lacks its actual Cargo artifact", run.stages[1]["error"])
+                self.assertNotIn("codex", state["support"]["binaries"])
+
     def test_exact_six_profile_feature_routes(self):
         for native in (False, True):
             for profile in ("production", "read-only", "qualification"):

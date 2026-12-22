@@ -83,6 +83,10 @@ impl AgentdState {
         // not gate core Agent readiness. The required cognitive owner is
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
+        let wants_retrieval_selector = matches!(
+            &method,
+            crate::AgentdMethod::CognitiveContextAcknowledgeV1 { .. }
+        );
         let payload = match method {
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
@@ -135,6 +139,16 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
+                if self.cognitive_retrieval_learning.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::AGENTD_RUN_LIFECYCLE_CAPABILITY_ID,
@@ -324,7 +338,7 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                let result = crate::cognitive_context::prepare_with_retrieval_context_and_learning(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -350,6 +364,11 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
+                // Read preparation has performed no Ledger append. Only this
+                // dispatcher, after its original generation/readiness fences,
+                // admits the response lease that a later consumer may ACK.
+                let result = result
+                    .map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
                 match result {
                     Ok(snapshot) => AgentdPayload::CognitiveContext(snapshot),
                     Err(CognitiveContextError::Store(error)) => {
@@ -368,6 +387,9 @@ impl AgentdState {
                         message: "selected ranker is unavailable; explicit reload required"
                             .to_string(),
                     },
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
+                    }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_context_unavailable".to_string(),
@@ -382,7 +404,64 @@ impl AgentdState {
                     }
                 }
             }
+            crate::AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 { selector } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(sink) = self.cognitive_retrieval_learning.get().cloned() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        AgentdPayload::Error {
+                            code: "cognitive_retrieval_selector_unavailable".to_string(),
+                            message: "this Agent has no configured retrieval Ledger owner"
+                                .to_string(),
+                        },
+                    );
+                };
+                let owner = self.identity.agent_id.clone();
+                let observed = tokio::task::spawn_blocking(move || {
+                    sink.current_assignment_selector(&owner, &selector)
+                })
+                .await;
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                match observed {
+                    Ok(Ok(observed)) => {
+                        AgentdPayload::CognitiveRetrievalAssignmentCurrentV1(observed)
+                    }
+                    _ => AgentdPayload::Error {
+                        code: "cognitive_retrieval_selector_unavailable".to_string(),
+                        message: "the original active witnessed assignment is unavailable"
+                            .to_string(),
+                    },
+                }
+            }
             crate::AgentdMethod::CognitiveContextRevalidate {
+                snapshot_digest,
+                read_digest,
+                omitted_records,
+                items,
+                plan,
+            }
+            | crate::AgentdMethod::CognitiveContextAcknowledgeV1 {
                 snapshot_digest,
                 read_digest,
                 omitted_records,
@@ -405,7 +484,7 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
-                let result = crate::cognitive_context::revalidate_with_retrieval_context(
+                let result = crate::cognitive_context::prepare_revalidation_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
                     &self.identity.agent_id,
@@ -432,8 +511,35 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
+                // The exact-response ACK has passed both owner and serving
+                // generation fences. Its durable exposure is historical fact;
+                // final use still needs fresh fences after the Ledger I/O.
+                // Physical model use is proved by the inference journal.
+                let result = match result {
+                    Ok(prepared) => prepared.acknowledge_with_selector().await,
+                    Err(error) => Err(error),
+                };
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
                 match result {
-                    Ok(revalidation) => AgentdPayload::CognitiveContextRevalidated(revalidation),
+                    Ok(acknowledgment) => {
+                        if wants_retrieval_selector {
+                            AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment)
+                        } else {
+                            AgentdPayload::CognitiveContextRevalidated(acknowledgment.revalidation)
+                        }
+                    }
                     Err(CognitiveContextError::Store(error)) => {
                         return self.cognitive_error_response(
                             request_id,
@@ -455,6 +561,9 @@ impl AgentdState {
                                     .to_string(),
                             },
                         );
+                    }
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
                     }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {

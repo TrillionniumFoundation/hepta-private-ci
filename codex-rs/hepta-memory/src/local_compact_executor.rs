@@ -441,45 +441,40 @@ impl LocalCompactExecutor {
         F: FnOnce(&mut CompactPersistenceJournal) -> Result<R, E>,
         E: Into<LocalCompactExecutorError>,
     {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        if let Some(lease) = self.bound_lease.as_ref() {
-            let current = lease
-                .verify_current_in_transaction(&mut transaction)
-                .await?;
-            let binding = self.lease_binding.as_ref().ok_or_else(|| {
-                LocalCompactExecutorError::Invalid(
-                    "bound compact executor is missing its lease binding".to_string(),
-                )
-            })?;
-            if current.lease_id != binding.lease_id
-                || current.lease_sha256 != binding.lease_head_sha256
-                || current.authority_epoch != Some(binding.authority_epoch)
-                || current.owner_epoch != Some(binding.owner_epoch)
-                || current.lease_expires_at_unix_seconds
-                    != Some(binding.lease_expires_at_unix_seconds)
-            {
-                return Err(LocalLeaseOutboxError::StaleFence(
-                    "bound compact executor lease head changed after open".to_string(),
-                )
-                .into());
+        let mut transaction = self.store.begin_write_transaction().await?;
+        let result: Result<_, LocalCompactExecutorError> = async {
+            if let Some(lease) = self.bound_lease.as_ref() {
+                let current = lease
+                    .verify_current_in_transaction(transaction.transaction())
+                    .await?;
+                let binding = self.lease_binding.as_ref().ok_or_else(|| {
+                    LocalCompactExecutorError::Invalid(
+                        "bound compact executor is missing its lease binding".to_string(),
+                    )
+                })?;
+                if current.lease_id != binding.lease_id
+                    || current.lease_sha256 != binding.lease_head_sha256
+                    || current.authority_epoch != Some(binding.authority_epoch)
+                    || current.owner_epoch != Some(binding.owner_epoch)
+                    || current.lease_expires_at_unix_seconds
+                        != Some(binding.lease_expires_at_unix_seconds)
+                {
+                    return Err(LocalLeaseOutboxError::StaleFence(
+                        "bound compact executor lease head changed after open".to_string(),
+                    )
+                    .into());
+                }
             }
+            let mut journal = self.load_journal(transaction.transaction()).await?;
+            let before = journal.entries().len();
+            let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;
+            for entry in &journal.entries()[before..] {
+                self.insert_event(transaction.transaction(), entry).await?;
+            }
+            Ok(result)
         }
-        let mut journal = self.load_journal(&mut transaction).await?;
-        let before = journal.entries().len();
-        let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;
-        for entry in &journal.entries()[before..] {
-            self.insert_event(&mut transaction, entry).await?;
-        }
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(result)
+        .await;
+        transaction.finish(result).await
     }
 
     pub(crate) async fn load_journal(

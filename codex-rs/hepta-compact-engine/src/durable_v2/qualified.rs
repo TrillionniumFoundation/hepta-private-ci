@@ -27,6 +27,9 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
+#[path = "qualified_input_validation.rs"]
+mod input_validation;
+
 pub const MAX_QUALIFIED_COMPACTION_INPUTS: usize = 65_536;
 pub const MAX_PROTECTED_COMPACTION_REFS: usize = 4_096;
 pub const MAX_QUALIFIED_COMPACTION_BYTES: u64 =
@@ -775,10 +778,10 @@ pub fn build_qualified_candidate(
         return Err(QualifiedCompactionError::InputLimitExceeded);
     }
 
-    let mut snapshot_heads = BTreeMap::<StableId, MemoryRecord>::new();
+    let mut snapshot_heads = BTreeMap::<StableId, &MemoryRecord>::new();
     for record in &source_memory_snapshot.records {
         if snapshot_heads
-            .insert(record.record_id.clone(), record.clone())
+            .insert(record.record_id.clone(), record)
             .is_some()
         {
             return Err(QualifiedCompactionError::SourceSnapshotNotHeadOnly(
@@ -787,9 +790,9 @@ pub fn build_qualified_candidate(
         }
     }
 
+    input_validation::validate(&inputs, trusted_tokenizer)?;
     let mut by_record = BTreeMap::<StableId, Vec<CompactionInputRecordV2>>::new();
     for input in inputs {
-        input.validate(trusted_tokenizer)?;
         by_record
             .entry(input.record.record_id.clone())
             .or_default()
@@ -828,7 +831,7 @@ pub fn build_qualified_candidate(
         let Some(head) = lineage.pop() else {
             return Err(QualifiedCompactionError::EmptyLineage);
         };
-        if snapshot_heads.get(&record_id) != Some(&head.record) {
+        if snapshot_heads.get(&record_id).copied() != Some(&head.record) {
             return Err(QualifiedCompactionError::SourceSnapshotRecordMismatch(
                 record_id.to_string(),
             ));

@@ -28,6 +28,10 @@ use crate::AgentdIntuitionPolicyError;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
+use crate::SharedRetrievalDatasetEvidenceV1;
+use crate::SharedRetrievalDatasetHistoryV1;
+use crate::SharedRetrievalDatasetV1;
+use crate::SharedRetrievalPublicationHistoryV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
@@ -35,6 +39,16 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    PrepareNativeRetrievalTerminal {
+        policy_id: Sha256Digest,
+        observation: Box<super::NativeTerminalObservationV1>,
+        decision: Box<super::NativeTerminalDecisionV1>,
+        retrieval: Box<super::NativeRetrievalTerminalInputV1>,
+    },
+    CommitNativeRetrievalTerminal {
+        prepared: Box<super::PreparedNativeRetrievalTerminalCaptureV2>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    },
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -68,6 +82,30 @@ pub enum SharedTerminalRuntimeRequestV1 {
     Freeze {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
+    },
+    FreezeRetrieval {
+        plan: DatasetFreezePlanV2,
+        evidence: Box<SharedRetrievalDatasetEvidenceV1>,
+    },
+    RestoreRetrieval {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalDatasetHistoryV1>,
+    },
+    RestoreRetrievalPublication {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalPublicationHistoryV1>,
+    },
+    TrainRetrievalBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
+    TrainRetrievalSupportedBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
     Train {
         policy_id: Sha256Digest,
@@ -108,11 +146,13 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    NativeRetrievalTerminalPrepared(Box<super::PreparedNativeRetrievalTerminalCaptureV2>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
+    RetrievalDataset(Box<SharedRetrievalDatasetV1>),
     Candidate(Box<SharedTerminalCandidateV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
@@ -220,6 +260,11 @@ impl SharedTerminalRuntimeHandleV1 {
             observation,
             decision,
             ..
+        }
+        | SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
+            observation,
+            decision,
+            ..
         } = &request
         {
             observation.validate()?;
@@ -228,6 +273,14 @@ impl SharedTerminalRuntimeHandleV1 {
                     "native Decision candidate bounds",
                 ));
             }
+        }
+        if let SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
+            observation,
+            retrieval,
+            ..
+        } = &request
+        {
+            retrieval.validate(observation)?;
         }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
@@ -239,7 +292,24 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
+        if let SharedTerminalRuntimeRequestV1::FreezeRetrieval { evidence, .. } = &request {
+            evidence.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrieval { history, .. } = &request {
+            history.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication { history, .. } =
+            &request
+        {
+            history.validate_bounds()?;
+        }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound {
             source_bindings, ..
         } = &request
             && !(1..=4096).contains(&source_bindings.len())
@@ -247,6 +317,13 @@ impl SharedTerminalRuntimeHandleV1 {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
             ));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound { profile, .. } =
+            &request
+        {
+            profile
+                .validate_bounds()
+                .map_err(SharedTerminalCellError::from)?;
         }
         let (response, receive) = oneshot::channel();
         self.sender

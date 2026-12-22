@@ -2,6 +2,21 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_MEMORY_RECALL_DECISION").is_some() {
+        link_native("memory_recall_decision");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
+        link_native("cognitive_revalidation");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
+        link_native("memory_candidate_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_LEDGER_VALIDATION").is_some() {
+        link_native("ledger_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
+        link_native("artifact_lifecycle");
+    }
     if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
         link_native("tabular_grid_lookup");
     }
@@ -25,6 +40,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");
+    }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_ROUTING").is_some() {
+        link_native("intuition_routing");
     }
     if std::env::var_os("CARGO_FEATURE_INTUITION_REQUEST_ADMISSION").is_some() {
         link_native("intuition_request_admission");
@@ -58,6 +76,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
         link_native("inference_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_INFERENCE_JOURNAL_BUDGET").is_some() {
+        link_native("inference_journal_budget");
     }
     if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
         link_native("native_reserve_admission");

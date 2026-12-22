@@ -215,11 +215,25 @@ def _main(argv: list[str]) -> int:
         help="fail when compiled packages are unclaimed",
     )
     parser.add_argument("--pretty", action="store_true", help="indent JSON output")
+    parser.add_argument(
+        "--workspace-coverage",
+        metavar="COMMIT",
+        help="generate a read-only whole-workspace view from an exact commit SHA",
+    )
     args = parser.parse_args(argv)
     try:
-        report = compare_registry(
-            args.root, modules_path=args.modules, cargo_root=args.cargo_root
-        )
+        if args.workspace_coverage is not None:
+            if args.strict or args.cargo_root != DEFAULT_CARGO_ROOT:
+                parser.error("--workspace-coverage cannot use --strict or --cargo-root")
+            from hepta_workspace_coverage import workspace_coverage
+
+            report = workspace_coverage(
+                args.root, args.workspace_coverage, modules_path=args.modules
+            )
+        else:
+            report = compare_registry(
+                args.root, modules_path=args.modules, cargo_root=args.cargo_root
+            )
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"FAIL_HEPTA_MODULE_REGISTRY: {error}", file=sys.stderr)
         return 2
