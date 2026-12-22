@@ -40,22 +40,40 @@ impl AgentdIntelligenceProductRunnerV1 {
 
     // The permit belongs to the worker, not the request future. Aborting a
     // running spawn_blocking task cannot stop its computation; releasing its
-    // permit on request timeout would allow unbounded abandoned work.
+    // permit on request timeout would allow unbounded abandoned work. A
+    // preparation may hand the same permit to its final post-await read phase.
     pub(super) fn spawn_owner_work<F, T>(
         &self,
         work: F,
     ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>
     where
-        F: FnOnce() -> T + Send + 'static,
+        F: FnOnce(tokio::sync::OwnedSemaphorePermit) -> T + Send + 'static,
         T: Send + 'static,
     {
         let permit = std::sync::Arc::clone(&self.worker_slots)
             .try_acquire_owned()
             .map_err(|_| AgentdIntelligenceProductError::Busy)?;
-        Ok(tokio::task::spawn_blocking(move || {
-            let _permit = permit;
-            work()
-        }))
+        Ok(tokio::task::spawn_blocking(move || work(permit)))
+    }
+
+    pub(super) async fn await_owner_work<T>(
+        deadline: tokio::time::Instant,
+        mut worker: tokio::task::JoinHandle<T>,
+    ) -> Result<T, AgentdIntelligenceProductError> {
+        let remaining = deadline.saturating_duration_since(tokio::time::Instant::now());
+        let outcome = timeout(remaining, &mut worker)
+            .await
+            .map_err(|_| {
+                worker.abort();
+                AgentdIntelligenceProductError::TimedOut
+            })?
+            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?;
+        // A ready JoinHandle may be polled before an already-expired timer.
+        // It must not return a late preparation or restart a phase's budget.
+        if tokio::time::Instant::now() >= deadline {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(outcome)
     }
 
     pub async fn prepare(
@@ -174,6 +192,9 @@ impl AgentdIntelligenceProductRunnerV1 {
 
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
+        let deadline = tokio::time::Instant::now()
+            .checked_add(Duration::from_micros(timeout_micros))
+            .ok_or(AgentdIntelligenceProductError::Clock)?;
         let started_ms = wall_clock_ms()?;
         let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
         let deadline_ms = started_ms
@@ -187,33 +208,39 @@ impl AgentdIntelligenceProductRunnerV1 {
                 inputs.signed_evaluation.take()
             }
         };
-        let evaluation_session = match signed_evaluation {
+        let evaluation_trust = match &signed_evaluation {
             None => None,
-            Some(signed) => {
-                let trust = self
-                    .evaluation_trust
+            Some(_) => Some(std::sync::Arc::clone(
+                self.evaluation_trust
                     .as_ref()
-                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    authority_file.clone(),
-                    authority_verifier.clone(),
-                );
-                let owner_id = StableId::new("learning.eval")
-                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let current_owner = oracle
-                    .current(&owner_id)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
-                    run_id: request.run_id.clone(),
-                    current_owner,
-                    trust: std::sync::Arc::clone(trust),
-                    signed,
-                })
-            }
+                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
+            )),
         };
         let memory_route = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemory(_));
         let body_generation = snapshot.body_generation().get();
-        let mut worker = self.spawn_owner_work(move || {
+        let worker = self.spawn_owner_work(move |permit| {
+            let evaluation_session = match signed_evaluation {
+                None => None,
+                Some(signed) => {
+                    let trust = evaluation_trust
+                        .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                    let mut oracle = FileBackedFreshnessOracleV1::new(
+                        authority_file.clone(),
+                        authority_verifier.clone(),
+                    );
+                    let owner_id = StableId::new("learning.eval")
+                        .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                    let current_owner = oracle
+                        .current(&owner_id)
+                        .map_err(AgentdIntelligenceProductError::Canonical)?;
+                    Some(AgentdEvaluationSessionV1 {
+                        run_id: request.run_id.clone(),
+                        current_owner,
+                        trust,
+                        signed,
+                    })
+                }
+            };
             let mut ports = match inputs {
                 AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => {
                     AgentdOwnerPortsV1::new(*inputs, evaluation_session)
@@ -228,36 +255,36 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }
             };
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle);
-            (outcome, ports.memory_observation)
+            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)
+                .map_err(AgentdIntelligenceProductError::Canonical)?;
+            Ok::<_, AgentdIntelligenceProductError>((outcome, ports.memory_observation, permit))
         })?;
-        let (outcome, memory_observation) =
-            timeout(Duration::from_micros(timeout_micros), &mut worker)
-            .await
-            .map_err(|_| {
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?;
-        let outcome = outcome.map_err(AgentdIntelligenceProductError::Canonical)?;
+        let (outcome, memory_observation, permit) =
+            Self::await_owner_work(deadline, worker).await??;
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    self.authority_file.clone(),
-                    self.authority_verifier.clone(),
-                );
-                validate_current_snapshot(&snapshot, &mut oracle)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                if memory_route {
-                    memory_observation
-                        .as_ref()
-                        .ok_or(AgentdIntelligenceProductError::CurrentNeuron(
-                            AgentdMemoryNeuronErrorV1::MissingObservation,
-                        ))?
-                        .revalidate()
-                        .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
-                }
+                let authority_file = self.authority_file.clone();
+                let authority_verifier = self.authority_verifier.clone();
+                let final_snapshot = snapshot.clone();
+                let worker = tokio::task::spawn_blocking(move || {
+                    let _permit = permit;
+                    let mut oracle =
+                        FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
+                    validate_current_snapshot(&final_snapshot, &mut oracle)
+                        .map_err(AgentdIntelligenceProductError::Canonical)?;
+                    if memory_route {
+                        memory_observation
+                            .as_ref()
+                            .ok_or(AgentdIntelligenceProductError::CurrentNeuron(
+                                AgentdMemoryNeuronErrorV1::MissingObservation,
+                            ))?
+                            .revalidate()
+                            .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
+                    }
+                    Ok::<(), AgentdIntelligenceProductError>(())
+                });
+                Self::await_owner_work(deadline, worker).await??;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
@@ -290,6 +317,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
+                if tokio::time::Instant::now() >= deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
                 Ok(AgentdIntelligenceProductOutcomeV1::Ready(
                     PreparedAgentdIntelligenceRunV1 {
                         envelope,

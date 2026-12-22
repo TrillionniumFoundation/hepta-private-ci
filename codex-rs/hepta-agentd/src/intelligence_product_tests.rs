@@ -961,7 +961,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         let (started, ready) = tokio::sync::oneshot::channel();
         let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
         let worker = runner
-            .spawn_owner_work(move || {
+            .spawn_owner_work(move |_permit| {
                 started.send(()).expect("announce worker start");
                 finish.recv().expect("test releases worker");
             })
@@ -994,7 +994,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         MAX_CANONICAL_OWNER_WORKERS
     );
     let ready = runner
-        .spawn_owner_work(|| 7_u32)
+        .spawn_owner_work(|_permit| 7_u32)
         .expect("capacity restored");
     assert_eq!(ready.await.expect("new work completes"), 7);
 }

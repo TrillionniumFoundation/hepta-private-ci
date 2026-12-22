@@ -10,6 +10,7 @@ use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -35,11 +36,43 @@ pub(super) enum CalibrationFixture {
     AlwaysAbstain,
 }
 
+struct WitnessReadGate {
+    call: usize,
+    entered: tokio::sync::oneshot::Sender<std::thread::ThreadId>,
+    release: std::sync::mpsc::Receiver<()>,
+    finished: tokio::sync::oneshot::Sender<()>,
+}
+
+pub(super) struct BlockingWitnessRead {
+    pub(super) entered: Option<tokio::sync::oneshot::Receiver<std::thread::ThreadId>>,
+    pub(super) finished: Option<tokio::sync::oneshot::Receiver<()>>,
+    release: Option<std::sync::mpsc::SyncSender<()>>,
+}
+
+impl BlockingWitnessRead {
+    pub(super) fn release(&mut self) {
+        self.release
+            .take()
+            .expect("one release")
+            .send(())
+            .expect("release blocked witness");
+    }
+}
+
+impl Drop for BlockingWitnessRead {
+    fn drop(&mut self) {
+        if let Some(release) = self.release.take() {
+            let _ = release.try_send(());
+        }
+    }
+}
+
 pub(super) struct WitnessProbe {
     inner: FileAnchorWitnessStore,
     reads: Arc<AtomicUsize>,
     fail_read_at: Arc<AtomicUsize>,
     fail_cas: Arc<AtomicBool>,
+    read_gate: Arc<Mutex<Option<WitnessReadGate>>>,
 }
 
 impl AnchorWitnessStore for WitnessProbe {
@@ -47,6 +80,24 @@ impl AnchorWitnessStore for WitnessProbe {
         let call = self.reads.fetch_add(1, Ordering::SeqCst) + 1;
         if call >= self.fail_read_at.load(Ordering::SeqCst) {
             return Err(WitnessStoreError::Unavailable);
+        }
+        let gate = {
+            let mut slot = self.read_gate.lock().map_err(|_| WitnessStoreError::Unavailable)?;
+            if slot.as_ref().is_some_and(|gate| gate.call == call) {
+                slot.take()
+            } else {
+                None
+            }
+        };
+        if let Some(gate) = gate {
+            let _ = gate.entered.send(std::thread::current().id());
+            let result = if gate.release.recv_timeout(Duration::from_secs(15)).is_ok() {
+                self.inner.current()
+            } else {
+                Err(WitnessStoreError::Unavailable)
+            };
+            let _ = gate.finished.send(());
+            return result;
         }
         self.inner.current()
     }
@@ -74,6 +125,7 @@ pub(super) struct ModelFixture {
     reads: Arc<AtomicUsize>,
     fail_read_at: Arc<AtomicUsize>,
     fail_cas: Arc<AtomicBool>,
+    read_gate: Arc<Mutex<Option<WitnessReadGate>>>,
 }
 
 impl ModelFixture {
@@ -190,6 +242,7 @@ impl ModelFixture {
             reads: Arc::new(AtomicUsize::new(0)),
             fail_read_at: Arc::new(AtomicUsize::new(usize::MAX)),
             fail_cas: Arc::new(AtomicBool::new(false)),
+            read_gate: Arc::new(Mutex::new(None)),
         };
         let journal = fixture.file("journal");
         let witness = fixture.file("witness");
@@ -233,6 +286,7 @@ impl ModelFixture {
             reads: Arc::clone(&self.reads),
             fail_read_at: Arc::clone(&self.fail_read_at),
             fail_cas: Arc::clone(&self.fail_cas),
+            read_gate: Arc::clone(&self.read_gate),
         }
     }
 
@@ -309,6 +363,26 @@ impl ModelFixture {
     pub(super) fn fail_second_read(&self) {
         self.reads.store(0, Ordering::SeqCst);
         self.fail_read_at.store(2, Ordering::SeqCst);
+    }
+
+    pub(super) fn block_second_read(&self) -> BlockingWitnessRead {
+        self.reads.store(0, Ordering::SeqCst);
+        let (entered, entry) = tokio::sync::oneshot::channel();
+        let (release, released) = std::sync::mpsc::sync_channel(1);
+        let (finished, completion) = tokio::sync::oneshot::channel();
+        let mut slot = self.read_gate.lock().expect("witness read gate");
+        assert!(slot.is_none(), "only one deliberate read block");
+        *slot = Some(WitnessReadGate {
+            call: 2,
+            entered,
+            release: released,
+            finished,
+        });
+        BlockingWitnessRead {
+            entered: Some(entry),
+            finished: Some(completion),
+            release: Some(release),
+        }
     }
 
     pub(super) fn fail_cas(&self) {
