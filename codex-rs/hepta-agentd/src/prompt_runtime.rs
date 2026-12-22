@@ -228,6 +228,12 @@ impl AgentdPromptRuntimeOwner {
         )
         .map_err(|error| AgentdPromptRuntimeError::Adapter(error.to_string()))?;
 
+        // The profile already binds these exact serialized bytes. A different
+        // provider model cannot acquire them through a new runtime label.
+        if Digest32::of_bytes(model.as_bytes()) != compiled.model_profile.provider_model_digest {
+            return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+        }
+
         let key = PromptRuntimeKey {
             thread_id: thread_id.to_owned(),
             turn_id: turn_id.to_owned(),
