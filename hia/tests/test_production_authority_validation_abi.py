@@ -105,6 +105,10 @@ def main():
         fixed = tail[:tail.index(marker)].replace(
             b"pub(super) fn validate_for_agent_original(",
             b"pub(crate) fn validate_for_agent(", 1)
+        # The blank separator may consume the original final LF after rustfmt.
+        # Restore only that exact boundary; the whole-method hash still decides.
+        if fixed.endswith(b"    }"):
+            fixed += b"\n"
         authority = contract["source_authority"]["original_method"]
         require(len(fixed) == authority["bytes"] and hashlib.sha256(fixed).hexdigest() == authority["sha256"], "complete original method differs")
         exercise(library, report)
