@@ -198,8 +198,8 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         operation_started_at: u64,
     ) -> Result<(OriginalCellQ24TrainingCompletionV1, Option<u64>), Error> {
         source.require_current(&self.receipts.config.dataset)?;
-        self.training
-            .require_profiled_batch(source.material.batch())?;
+        let batch = source.material.batch();
+        self.training.require_profiled_batch(batch)?;
         let prepared = self.prepare_profiled_training(cancellation, operation_started_at)?;
         // A completed native fit is not permission to sign withdrawn material.
         source.require_current(&self.receipts.config.dataset)?;
@@ -217,8 +217,8 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         source: &ProfiledCellQ24TrainingSourceV1<SW>,
     ) -> Result<OriginalCellQ24TrainingCompletionV1, Error> {
         source.require_current(&self.receipts.config.dataset)?;
-        self.training
-            .require_profiled_batch(source.material.batch())?;
+        let batch = source.material.batch();
+        self.training.require_profiled_batch(batch)?;
         self.read_original_completion()?;
         source.require_current(&self.receipts.config.dataset)?;
         Ok(self.read_original_completion()?)

@@ -42,6 +42,7 @@ pub use history::CellWitnessedHistoryV1;
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;
 
+#[cfg(target_os = "linux")]
 #[path = "cell_journal_image.rs"]
 mod image;
 #[cfg(target_os = "linux")]

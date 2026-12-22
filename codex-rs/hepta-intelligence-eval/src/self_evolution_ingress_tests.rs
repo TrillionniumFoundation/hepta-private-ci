@@ -114,40 +114,85 @@ struct Fixture {
 impl Fixture {
     fn new(publication_namespace: Digest32) -> Self {
         let signers = Signers::new();
+        let generator = &signers.principals[0];
+        let observer = &signers.principals[2];
         let mut ledger = LearningLedger::new();
+        // Synthetic core facts exercise the current projection, not writer admission.
         ledger
-            .append(LedgerEvent::Decision(EpisodeDecision {
-                record_id: id("source-decision"),
-                episode_id: id("source-episode"),
-                objective_digest: digest("objective"),
-                policy_id: id("source-policy"),
-                candidate_ids: vec![id("observed-action"), id("abstain")],
-                selected_candidate_id: id("observed-action"),
-                selected_propensity: ProbabilityQ32::ONE,
-                completeness: CandidateSetCompleteness::Complete,
-                support_digest: digest("synthetic-source-support"),
-            }))
+            .append(LedgerEvent::AuthenticatedDecisionV2(
+                AuthenticatedDecisionRecordV2 {
+                    record_id: id("source-decision"),
+                    episode_id: id("source-episode"),
+                    run_snapshot_digest: digest("synthetic-source-run"),
+                    objective_digest: digest("objective"),
+                    policy_digest: digest("source-policy"),
+                    generator_id: generator.principal_id.clone(),
+                    generator_controller_id: generator.principal_id.clone(),
+                    generator_credential_chain_digest: generator.credential_chain_digest,
+                    generator_signing_key_digest: generator.signing_key_digest,
+                    generator_scope_digest: generator.scope_digest,
+                    generator_authority_epoch: generator.authority_epoch,
+                    candidate_ids: vec![id("observed-action"), id("abstain")],
+                    selected_candidate_id: id("observed-action"),
+                    selected_propensity: ProbabilityQ32::ONE,
+                    candidate_completeness_digest: digest("synthetic-source-completeness"),
+                    support_digest: digest("synthetic-source-support"),
+                    authentication_digest: digest("synthetic-source-generator-evidence"),
+                },
+            ))
+            .unwrap();
+        ledger
+            .append(LedgerEvent::AuthenticatedOutcomeV2(
+                AuthenticatedOutcomeRecordV2 {
+                    record_id: id("source-observation"),
+                    outcome_id: id("source-outcome"),
+                    episode_id: id("source-episode"),
+                    observer_id: observer.principal_id.clone(),
+                    observer_controller_id: observer.principal_id.clone(),
+                    observer_credential_chain_digest: observer.credential_chain_digest,
+                    observer_signing_key_digest: observer.signing_key_digest,
+                    observer_scope_digest: observer.scope_digest,
+                    observer_authority_epoch: observer.authority_epoch,
+                    observed_at: Some(50),
+                    value: Some(FixedQ32::ZERO),
+                    unit_profile_digest: digest("synthetic-source-unit"),
+                    support_digest: digest("synthetic-outcome-support"),
+                    latest_observable_at: 50,
+                    expected_delay_profile_digest: digest("synthetic-source-delay"),
+                    terminality: AuthenticatedOutcomeTerminality::Terminal,
+                    censoring_reason: None,
+                    correction_predecessor: None,
+                    finalized_at: Some(50),
+                    authentication_digest: digest("synthetic-source-observer-evidence"),
+                },
+            ))
             .unwrap();
         let ledger = ledger.snapshot();
+        let dataset = freeze_dataset_from_ledger(
+            &ledger,
+            DatasetFreezePlanV2 {
+                snapshot_id: id("dataset"),
+                objective_digest: digest("objective"),
+                inclusion_policy_digest: digest("inclusion"),
+            },
+            generator.clone(),
+            /*now*/ 70,
+        )
+        .unwrap();
         let dataset_request = DatasetFreezeRequestV1 {
-            snapshot_id: id("dataset"),
-            producer: signers.principals[0].clone(),
-            ledger_head_digest: ledger.head_digest,
-            objective_digest: digest("objective"),
-            eligible_frontier: 1,
-            outcome_watermark: 50,
-            correction_cut_digest: digest("corrections"),
-            revocation_cut_digest: digest("revocations"),
-            inclusion_policy_digest: digest("inclusion"),
-            source_record_digests: ledger
-                .records()
-                .iter()
-                .map(|row| row.event_digest)
-                .collect(),
-            pending_outcomes: 0,
-            censored_outcomes: 0,
+            snapshot_id: dataset.snapshot.snapshot_id.clone(),
+            producer: dataset.producer.clone(),
+            ledger_head_digest: dataset.snapshot.ledger_head_digest,
+            objective_digest: dataset.snapshot.objective_digest,
+            eligible_frontier: dataset.snapshot.eligible_frontier,
+            outcome_watermark: dataset.snapshot.outcome_watermark,
+            correction_cut_digest: dataset.correction_cut_digest,
+            revocation_cut_digest: dataset.revocation_cut_digest,
+            inclusion_policy_digest: dataset.inclusion_policy_digest,
+            source_record_digests: dataset.snapshot.source_record_digests.clone(),
+            pending_outcomes: dataset.snapshot.pending_outcomes,
+            censored_outcomes: dataset.snapshot.censored_outcomes,
         };
-        let dataset = freeze_dataset_receipt_v3(dataset_request.clone(), /*now*/ 70).unwrap();
         let roles = vec![MetricRoleContractV2 {
             metric_id: id("quality"),
             role: MetricRoleV2::PrimarySuperiority {
@@ -439,7 +484,8 @@ fn public_preparation_retains_observed_time_and_authoritative_dataset_checks() {
         ))
     ));
     let mut fixture = Fixture::new(digest("publication"));
-    fixture.policy.minimum_dataset_records = 2;
+    fixture.policy.minimum_dataset_records =
+        u32::try_from(fixture.dataset.snapshot.source_record_digests.len()).unwrap() + 1;
     assert!(matches!(
         fixture.prepare(),
         Err(SelfEvolutionSelectionError::DatasetTooSmall)
