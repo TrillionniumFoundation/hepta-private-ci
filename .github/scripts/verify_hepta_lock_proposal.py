@@ -110,6 +110,7 @@ def inspect_cargo_delta(before, after, policy):
         ("codex-hepta-shadow-qualification", "0.0.0", None),
         ("codex-hepta-supervisor", "0.0.0", None),
         ("codex-utils-windows-private-state", "0.0.0", None),
+        ("core_test_support", "0.0.0", None),
     }
     new_local = {key for key, row in local_map.items() if row["beforePackage"] is None}
     assert new_local == {

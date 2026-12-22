@@ -13,6 +13,7 @@ use std::time::Duration;
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::anyhow;
+use codex_agent_graph_store::AgentGraphStore;
 use codex_config::CloudConfigBundleLoader;
 use codex_core::CodexThread;
 use codex_core::StartThreadOptions;
@@ -86,6 +87,9 @@ use crate::wait_for_event_with_timeout;
 use wiremock::Match;
 use wiremock::matchers::path_regex;
 
+type ThreadStoreWrapper = dyn Fn(Arc<dyn ThreadStore>) -> Arc<dyn ThreadStore> + Send + Sync;
+type AgentGraphStoreWrapper =
+    dyn Fn(Arc<dyn AgentGraphStore>) -> Arc<dyn AgentGraphStore> + Send + Sync;
 type ConfigMutator = dyn FnOnce(&mut Config) + Send;
 type PreBuildHook = dyn FnOnce(&Path) + Send + 'static;
 type WorkspaceSetup = dyn FnOnce(AbsolutePathBuf, Arc<dyn ExecutorFileSystem>) -> BoxFuture<'static, Result<()>>
@@ -397,6 +401,8 @@ pub struct TestCodexBuilder {
     user_shell_override: Option<Shell>,
     exec_server_url: Option<String>,
     extensions: Arc<ExtensionRegistry<Config>>,
+    agent_graph_store_wrapper: Option<Arc<AgentGraphStoreWrapper>>,
+    thread_store_wrapper: Option<Arc<ThreadStoreWrapper>>,
     user_instructions_provider: Option<Arc<dyn UserInstructionsProvider>>,
     supports_openai_form_elicitation: bool,
     external_time_provider: Option<Arc<dyn TimeProvider>>,
@@ -522,6 +528,24 @@ impl TestCodexBuilder {
 
     pub fn with_extensions(mut self, extensions: Arc<ExtensionRegistry<Config>>) -> Self {
         self.extensions = extensions;
+        self
+    }
+
+    /// Wraps the configured store when constructing a test thread manager.
+    pub fn with_thread_store_wrapper<F>(mut self, wrapper: F) -> Self
+    where
+        F: Fn(Arc<dyn ThreadStore>) -> Arc<dyn ThreadStore> + Send + Sync + 'static,
+    {
+        self.thread_store_wrapper = Some(Arc::new(wrapper));
+        self
+    }
+
+    /// Wraps the actual local graph store when constructing a test thread manager.
+    pub fn with_agent_graph_store_wrapper<F>(mut self, wrapper: F) -> Self
+    where
+        F: Fn(Arc<dyn AgentGraphStore>) -> Arc<dyn AgentGraphStore> + Send + Sync + 'static,
+    {
+        self.agent_graph_store_wrapper = Some(Arc::new(wrapper));
         self
     }
 
@@ -795,6 +819,10 @@ impl TestCodexBuilder {
         let auth = self.auth.clone();
         let state_db = codex_core::init_state_db_bound(&mut config).await;
         let thread_store = thread_store_from_config(&config, state_db.clone());
+        let thread_store = match &self.thread_store_wrapper {
+            Some(wrapper) => wrapper(thread_store),
+            None => thread_store,
+        };
         let installation_id = resolve_installation_id(&config.codex_home).await?;
         let user_instructions_provider =
             self.user_instructions_provider.clone().unwrap_or_else(|| {
@@ -817,6 +845,14 @@ impl TestCodexBuilder {
         } else {
             Arc::clone(&self.extensions)
         };
+        let agent_graph_store =
+            codex_core::local_agent_graph_store_from_state_db(state_db.as_ref());
+        let agent_graph_store = match &self.agent_graph_store_wrapper {
+            Some(wrapper) => Some(wrapper(
+                agent_graph_store.context("graph store wrapper requires the actual SQLite store")?,
+            )),
+            None => agent_graph_store,
+        };
         let thread_manager = ThreadManager::new(
             &config,
             auth_manager.clone(),
@@ -828,7 +864,7 @@ impl TestCodexBuilder {
             user_instructions_provider,
             /*analytics_events_client*/ None,
             Arc::clone(&thread_store),
-            codex_core::local_agent_graph_store_from_state_db(state_db.as_ref()),
+            agent_graph_store,
             installation_id,
             /*attestation_provider*/ None,
             /*external_time_provider*/ self.external_time_provider.clone(),
@@ -1524,6 +1560,8 @@ pub fn test_codex() -> TestCodexBuilder {
         user_shell_override: None,
         exec_server_url: None,
         extensions: empty_extension_registry(),
+        agent_graph_store_wrapper: None,
+        thread_store_wrapper: None,
         user_instructions_provider: None,
         supports_openai_form_elicitation: false,
         external_time_provider: None,

@@ -110,6 +110,8 @@ mod model_switching;
 mod model_visible_layout;
 mod models_cache_ttl;
 mod models_etag_responses;
+#[path = "multi_agent_close_tests.rs"]
+mod multi_agent_close;
 mod multi_agent_mode;
 mod multi_agent_resume;
 #[cfg(unix)]
