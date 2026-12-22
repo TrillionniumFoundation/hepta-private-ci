@@ -21,6 +21,11 @@ from hepta_ci_dependencies import ExactTree, WORKSPACE, git, graph, matches
 from hepta_module_registry import DEFAULT_CARGO_BINDINGS, DEFAULT_MODULES
 from hepta_module_registry import load_cargo_bindings, load_module_registry
 from hepta_module_source_roots import resolve_source_roots
+from hepta_workspace_coverage_ownership import (
+    PATH_OWNERSHIP,
+    WORK_PACKAGES,
+    ownership_coverage,
+)
 
 SCHEMA = "hepta.workspace-migration-coverage.v1"
 TOOL_ROOT = Path(__file__).resolve().parents[1]
@@ -243,6 +248,7 @@ def workspace_coverage(
                         },
                     }
                 )
+            ownership = ownership_coverage(snapshot, modules, rows)
             paths = {r["path"] for r in rows}
             count = lambda predicate: sum(bool(predicate(r)) for r in rows)
             code = {
@@ -250,6 +256,10 @@ def workspace_coverage(
                 TOOL_ROOT / "scripts/hepta_module_registry.py",
                 TOOL_ROOT / "scripts/hepta_ci_dependencies.py",
                 TOOL_ROOT / "scripts/hepta_module_source_roots.py",
+                TOOL_ROOT / "scripts/hepta_workspace_coverage_ownership.py",
+                TOOL_ROOT / "scripts/hepta-docs.py",
+                TOOL_ROOT / "scripts/hepta_metadata.py",
+                TOOL_ROOT / "scripts/hepta_workflow_commands.py",
                 TOOL_ROOT / "hia/validate.py",
                 TOOL_ROOT / "hia/consumer_manifest.py",
                 TOOL_ROOT / "hia/platform_manifest.py",
@@ -266,6 +276,8 @@ def workspace_coverage(
                 "scope": {
                     "workspace": WORKSPACE,
                     "ownershipSource": DEFAULT_CARGO_BINDINGS.as_posix(),
+                    "namespaceOwnershipSource": PATH_OWNERSHIP,
+                    "deliveryOwnershipSource": WORK_PACKAGES,
                     "unknownPolicy": "Missing explicit ownership and qualification remain unknown/open.",
                     "sourceEvidenceIsOwnership": False,
                     "selectionIsQualification": False,
@@ -375,6 +387,7 @@ def workspace_coverage(
                     for p in sorted(code)
                 ],
                 "packages": rows,
+                "ownership": ownership,
             }
     except (subprocess.CalledProcessError, KeyError, TypeError) as error:
         raise ValueError(
