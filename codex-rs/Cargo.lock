@@ -3808,10 +3808,12 @@ dependencies = [
 name = "codex-hepta-fleet"
 version = "0.0.0"
 dependencies = [
+ "aws-lc-rs",
  "codex-hepta-contracts",
  "codex-hepta-paths",
  "codex-utils-path",
  "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
@@ -3912,6 +3914,8 @@ dependencies = [
  "codex-hepta-types",
  "ed25519-dalek",
  "pretty_assertions",
+ "serde",
+ "serde_json",
  "tempfile",
 ]
 

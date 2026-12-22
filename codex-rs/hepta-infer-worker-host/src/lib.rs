@@ -24,6 +24,13 @@ pub mod smollm_cognitive_process;
 #[cfg(target_os = "linux")]
 pub mod smollm_neural_read;
 
+mod actor_latency;
+mod actor_mailbox;
+mod actor_observation;
+mod actor_policy;
+mod actor_record_observation;
+pub mod control_actor;
+pub mod control_port;
 pub mod final_use_authorizer;
 pub mod native_app_server;
 pub mod neuron_feature_intent;
@@ -32,6 +39,25 @@ pub mod neuron_worker_control;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+pub use actor_latency::NativeLatencySummary;
+pub use control_actor::DispatchedNativeEffect;
+pub use control_actor::NativeControlActorError;
+pub use control_actor::NativeJournalWriterActor;
+pub use control_actor::NativeJournalWriterHandle;
+pub use control_actor::NativePublishedMetrics;
+pub use control_actor::NativePublishedRecord;
+pub use control_actor::NativePublishedRecordCacheMetrics;
+pub use control_actor::NativeReconcilerActor;
+pub use control_actor::NativeWriterLimits;
+pub use control_actor::PreparedNativeEffect;
+pub use control_port::NativeControlPort;
+pub use control_port::NativeControlPortError;
+pub mod output_protection;
+pub mod unix_output_protector;
+pub use output_protection::NativeOutputProtectionFuture;
+pub use output_protection::NativeOutputProtector;
+pub use unix_output_protector::UnixOutputProtector;
+pub use unix_output_protector::UnixOutputProtectorConfig;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
@@ -307,6 +333,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     bytes.extend_from_slice(&u32::try_from(raw.len()).unwrap_or(u32::MAX).to_be_bytes());
     bytes.extend_from_slice(raw);
 }
+
+#[cfg(test)]
+mod control_actor_signed_fixture;
 
 #[cfg(test)]
 #[path = "lib_tests.rs"]

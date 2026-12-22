@@ -50,3 +50,29 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
     }
     Ok(())
 }
+
+#[test]
+fn expired_evidence_preserves_its_typed_error_when_distribution_also_expires()
+-> Result<(), Box<dyn std::error::Error>> {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let request = decision();
+    let payload = decision_signing_payload_v2(&request)?;
+    let evidence = sign(
+        writer.verifier(),
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        &payload,
+    );
+    assert!(!writer.trust.is_current_at(/*now*/ 91));
+    let before = writer_bytes(&mut writer)?;
+    let frontier = writer.witness_frontier()?;
+    assert!(matches!(
+        writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 91),
+        Err(ProductionLedgerError::Evidence(_))
+    ));
+    assert!(writer.records()?.is_empty());
+    assert_eq!(writer.witness_frontier()?, frontier);
+    assert_eq!(writer_bytes(&mut writer)?, before);
+    Ok(())
+}

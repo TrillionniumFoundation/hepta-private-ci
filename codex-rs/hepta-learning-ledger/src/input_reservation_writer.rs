@@ -47,7 +47,7 @@ pub enum InputReservationAppendOutcomeV1 {
 #[derive(Debug)]
 #[must_use]
 pub struct FreshAcknowledgedInputReservationV1 {
-    record: AuthenticatedInputReservationRecordV1,
+    record: Box<AuthenticatedInputReservationRecordV1>,
     append: AppendReceipt,
     witness: LedgerWitnessFrontier,
 }
@@ -165,7 +165,7 @@ impl LedgerWriter {
         }
         Ok(InputReservationAppendOutcomeV1::Fresh(
             FreshAcknowledgedInputReservationV1 {
-                record,
+                record: Box::new(record),
                 append,
                 witness,
             },

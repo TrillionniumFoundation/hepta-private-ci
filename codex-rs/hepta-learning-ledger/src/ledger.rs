@@ -349,6 +349,9 @@ impl LearningLedger {
         match event {
             LedgerEvent::Decision(value) => self.validate_decision(value),
             LedgerEvent::RetrievalAssignment(value) => self.validate_retrieval_assignment(value),
+            LedgerEvent::RetrievalPrepared(value) => {
+                self.validate_retrieval_assignment(&value.wire_assignment())
+            }
             LedgerEvent::Outcome(value) => self.validate_outcome(value),
             LedgerEvent::Credit(value) => self.validate_credit(value),
             LedgerEvent::PromptDelivery(value) => self.validate_prompt_delivery(value),
@@ -822,7 +825,7 @@ impl LearningLedger {
         self.record_kinds
             .insert(record_id, event_kind(&record.event));
         match &record.event {
-            LedgerEvent::RetrievalAssignment(_) => {}
+            LedgerEvent::RetrievalAssignment(_) | LedgerEvent::RetrievalPrepared(_) => {}
             LedgerEvent::AuthenticatedInputReservationV1(value) => {
                 self.input_reservations
                     .insert(value.episode_id.clone(), value.record_id.clone());
@@ -929,7 +932,8 @@ impl LearningLedger {
             LedgerEvent::Decision(_)
             | LedgerEvent::AuthenticatedDecisionV2(_)
             | LedgerEvent::AuthenticatedInputReservationV1(_)
-            | LedgerEvent::RetrievalAssignment(_) => true,
+            | LedgerEvent::RetrievalAssignment(_)
+            | LedgerEvent::RetrievalPrepared(_) => true,
             LedgerEvent::AuthenticatedDecisionV3(value) => self
                 .decisions
                 .get(&value.decision.episode_id)
@@ -1054,6 +1058,10 @@ fn token_positions_digest(positions: &[u32]) -> Option<Digest32> {
 
 fn validate_support_digests(event: &LedgerEvent) -> Result<(), LedgerError> {
     match event {
+        LedgerEvent::RetrievalPrepared(value) => {
+            value.validate_unexposed()?;
+            validate_support_digests(&LedgerEvent::RetrievalAssignment(value.wire_assignment()))?;
+        }
         LedgerEvent::AuthenticatedInputReservationV1(value) => value.validate_structure()?,
         LedgerEvent::RetrievalAssignment(value) => {
             for (name, digest) in [
@@ -1210,6 +1218,41 @@ fn require_digest(digest: Digest32, label: &'static str) -> Result<(), LedgerErr
 
 fn normalize_event(event: &mut LedgerEvent) -> Result<(), LedgerError> {
     match event {
+        LedgerEvent::RetrievalPrepared(value) => {
+            value.validate_unexposed()?;
+            // The legacy tag-9 normalizer remains unchanged. Retain the new
+            // preparation sequence by identity across its canonical remapping.
+            let prepared_digests = value
+                .prepared_candidate_indices
+                .iter()
+                .map(|index| {
+                    let index = usize::try_from(*index)
+                        .map_err(|_| LedgerError::RetrievalIndexOutOfRange)?;
+                    value
+                        .assignment
+                        .enumerated_candidate_digests
+                        .get(index)
+                        .copied()
+                        .ok_or(LedgerError::RetrievalIndexOutOfRange)
+                })
+                .collect::<Result<Vec<_>, LedgerError>>()?;
+            let mut shape = LedgerEvent::RetrievalAssignment(value.wire_assignment());
+            normalize_event(&mut shape)?;
+            let LedgerEvent::RetrievalAssignment(mut assignment) = shape else {
+                return Err(LedgerError::InternalInvariant);
+            };
+            assignment.delivered_candidate_indices = prepared_digests
+                .iter()
+                .map(|digest| {
+                    let position = assignment
+                        .enumerated_candidate_digests
+                        .binary_search(digest)
+                        .map_err(|_| LedgerError::InternalInvariant)?;
+                    u32::try_from(position).map_err(|_| LedgerError::RetrievalIndexOutOfRange)
+                })
+                .collect::<Result<Vec<_>, LedgerError>>()?;
+            *value = crate::RetrievalPreparationFactV1::from_wire_assignment(assignment);
+        }
         LedgerEvent::RetrievalAssignment(assignment) => {
             if assignment.enumerated_candidate_digests.len() > MAX_RETRIEVAL_CANDIDATES {
                 return Err(LedgerError::RetrievalCandidateLimitExceeded);
@@ -1324,6 +1367,7 @@ fn receipt(record: &LedgerRecord, disposition: AppendDisposition) -> AppendRecei
 #[derive(Clone, Copy)]
 enum EventKind {
     RetrievalAssignment,
+    RetrievalPrepared,
     PromptDelivery,
     Decision,
     Outcome,
@@ -1352,6 +1396,7 @@ const fn event_kind_code(kind: EventKind) -> u8 {
         EventKind::RetrievalAssignment => 9,
         EventKind::AuthenticatedInputReservationV1 => 10,
         EventKind::AuthenticatedDecisionV3 => 11,
+        EventKind::RetrievalPrepared => 12,
     }
 }
 
@@ -1359,6 +1404,7 @@ fn event_kind(event: &LedgerEvent) -> u8 {
     let kind = match event {
         LedgerEvent::Decision(_) => EventKind::Decision,
         LedgerEvent::RetrievalAssignment(_) => EventKind::RetrievalAssignment,
+        LedgerEvent::RetrievalPrepared(_) => EventKind::RetrievalPrepared,
         LedgerEvent::Outcome(_) => EventKind::Outcome,
         LedgerEvent::Credit(_) => EventKind::Credit,
         LedgerEvent::PromptDelivery(_) => EventKind::PromptDelivery,
@@ -1386,6 +1432,9 @@ pub(crate) fn encode_event(event: &LedgerEvent) -> Vec<u8> {
     match event {
         LedgerEvent::Decision(value) => push_decision(&mut bytes, value),
         LedgerEvent::RetrievalAssignment(value) => push_retrieval_assignment(&mut bytes, value),
+        LedgerEvent::RetrievalPrepared(value) => {
+            push_retrieval_assignment(&mut bytes, &value.wire_assignment())
+        }
         LedgerEvent::Outcome(value) => push_outcome(&mut bytes, value),
         LedgerEvent::Credit(value) => push_credit(&mut bytes, value),
         LedgerEvent::PromptDelivery(value) => push_prompt_delivery(&mut bytes, value),

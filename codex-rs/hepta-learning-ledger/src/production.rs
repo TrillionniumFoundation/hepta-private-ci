@@ -730,12 +730,34 @@ impl LedgerWriter {
         self.append_retrieval_assignment(predecessor, assignment)
     }
 
+    /// Append an unexposed preparation using the existing writer/witness CAS.
+    pub fn append_retrieval_preparation_current(
+        &mut self,
+        assignment: crate::RetrievalPreparationFactV1,
+    ) -> Result<AppendReceipt, ProductionLedgerError> {
+        let core = self.backend.core()?;
+        let predecessor = core
+            .record_by_id(&assignment.assignment.record_id)?
+            .map_or_else(
+                || {
+                    core.records()
+                        .last()
+                        .map_or(Digest32::ZERO, |record| record.chain_digest)
+                },
+                |record| record.predecessor_chain_digest,
+            );
+        self.commit(predecessor, LedgerEvent::RetrievalPrepared(assignment))
+    }
+
     /// Revalidate a frozen dataset immediately before final artifact use.
     ///
-    /// The receipt first verifies its own immutable identity, then every frozen
-    /// source event must still be present in the current canonical active
+    /// Current root authority and objective must match. The receipt's immutable
+    /// prefix must be witnessed, and every frozen source must be within it and
+    /// still present in the current canonical active
     /// projection. A later correction, revocation or unlearning event therefore
     /// invalidates stale datasets without rewriting their historical receipts.
+    /// This checks metadata consistency, not signed receipt issuance; consumers
+    /// requiring issuance must retain freeze evidence and re-derive the receipt.
     pub fn revalidate_dataset_snapshot(
         &self,
         receipt: &DatasetSnapshotReceiptV3,
