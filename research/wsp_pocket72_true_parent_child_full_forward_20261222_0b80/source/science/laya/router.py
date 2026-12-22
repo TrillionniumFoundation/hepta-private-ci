@@ -929,3 +929,502 @@ class Router(HookRegistry):
         with self._lock:
             if key in self._order:
                 self._order.remove(key)
+            self._order.append(key)
+
+    def _evict_locked(self) -> List[str]:
+        """Drop least-recently-used agents until `max_loaded` holds. Returns evicted names."""
+        evicted: List[str] = []
+        while len(self._order) > self.max_loaded:
+            victim = self._order.pop(0)
+            agent = self._agents.pop(victim, None)
+            if agent is not None:
+                evicted.append(victim)
+                del agent
+        if len(self._order) < len(self._agents):     # keep the two views consistent
+            for k in list(self._agents):
+                if k not in self._order:
+                    agent = self._agents.pop(k, None)
+                    if agent is not None:
+                        evicted.append(k)
+                        del agent
+        if evicted:
+            gc.collect()
+            try:
+                import torch
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                if hasattr(torch, "mps") and torch.backends.mps.is_available():
+                    torch.mps.empty_cache()
+            except Exception:
+                pass
+        return evicted
+
+    def _evict(self) -> List[str]:
+        with self._lock:
+            return self._evict_locked()
+
+    def _dispatch_lifecycle(self, event: str, names: List[str]) -> None:
+        for name in names:
+            dispatch(compose_hooks(self.hooks), event,
+                     PredictContext(states=[], questions={}, model=name, router=self),
+                     raise_errors=self.hooks_raise, lock=self._hooks_lock, timeout=self.hooks_timeout)
+
+    def attach(self, name: str, agent: Any):
+        """Register an already-built Agent under `name` instead of loading a second copy.
+
+        Useful when the process has a checkpoint loaded for other reasons: a demo that already
+        built `convaiinnovations/laya` can hand it to the router rather than pay for -- and hold
+        in memory -- a duplicate 421M parameters.
+
+        A name the Router does not know yet is registered on the spot, with no source: the agent
+        serves under that name while resident, and loading it again after an unload needs
+        `register(name, source)` first.
+        """
+        with self._lock:
+            try:
+                key = self.resolve(name)
+            except ValueError:
+                key = self._add(name, None)
+            self._agents[key] = agent
+            self._touch(key)
+            self.max_loaded = max(self.max_loaded, len(self._agents))
+        return agent
+
+    def preload(self, names: Optional[List[str]] = None):
+        """Download and build checkpoints up front so no request ever pays a model load.
+
+        A cold load costs seconds; language detection costs microseconds. With every
+        checkpoint resident, routing is effectively free -- which is what you want in a
+        server or a demo. `max_loaded` is raised to fit both the requested checkpoints and
+        all already-resident agents, so incremental preloading does not evict either.
+        """
+        if names is None:
+            # Every checkpoint that has a source to build from; an `attach`ed agent registered
+            # without one is resident already and would raise here once evicted.
+            with self._lock:
+                names = [n for n, source in self.models.items() if source is not None]
+        names = [self.resolve(n) for n in names]
+        with self._lock:
+            self.max_loaded = max(self.max_loaded, len(set(names) | set(self._agents)))
+        for n in names:
+            with self._lock:
+                already = n in self._agents    # an attached agent is already built
+            if not already:
+                # load() dispatches on_load outside the lock; do not hold it across the call.
+                self.load(n)
+        return self
+
+    def _unload_key(self, key: str) -> List[str]:
+        """`unload` for a canonical key that may already be gone from `models`; returns what it freed."""
+        freed: List[str] = []
+        while True:
+            with self._lock:
+                inflight = self._loading.get(key)
+                if inflight is None:
+                    agent = self._agents.pop(key, None)
+                    if key in self._order:
+                        self._order.remove(key)
+                    freed = [key] if agent is not None else []
+                    del agent
+                    gc.collect()
+                    try:
+                        import torch
+                        if torch.cuda.is_available():
+                            torch.cuda.empty_cache()
+                        if hasattr(torch, "xpu") and torch.xpu.is_available():
+                            torch.xpu.empty_cache()
+                        if hasattr(torch, "mps") and torch.backends.mps.is_available():
+                            torch.mps.empty_cache()
+                    except Exception:
+                        pass
+                    break
+            inflight.done.wait()
+        return freed
+
+    def unload(self, name: Optional[str] = None):
+        """Free one model, or all of them."""
+        # When unloading a specific checkpoint, wait only for an in-flight build of THAT
+        # checkpoint so unrelated builds holding `_build_lock` do not stall this unload.
+        # When unloading all checkpoints (`name is None`), wait for all in-flight builds.
+        freed: List[str] = []
+        if name is not None:
+            freed = self._unload_key(self.resolve(name))
+        else:
+            while True:
+                with self._lock:
+                    inflights = list(self._loading.values())
+                    if not inflights:
+                        freed = list(self._order)
+                        self._agents.clear()
+                        self._order.clear()
+                        gc.collect()
+                        try:
+                            import torch
+                            if torch.cuda.is_available():
+                                torch.cuda.empty_cache()
+                            if hasattr(torch, "xpu") and torch.xpu.is_available():
+                                torch.xpu.empty_cache()
+                            if hasattr(torch, "mps") and torch.backends.mps.is_available():
+                                torch.mps.empty_cache()
+                        except Exception:
+                            pass
+                        break
+                for inflight in inflights:
+                    inflight.done.wait()
+
+        self._dispatch_lifecycle("on_evict", freed)
+
+    @property
+    def loaded(self) -> List[str]:
+        with self._lock:
+            return list(self._order)
+
+    @property
+    def loaded_revisions(self) -> Dict[str, Optional[str]]:
+        """Commit SHA each resident agent was loaded from (None for local paths)."""
+        with self._lock:
+            return {name: getattr(agent, "revision", None) for name, agent in self._agents.items()}
+
+    def _resolve_hint(self, hint: Any, state: Union[str, dict, list, None]) -> Optional[bool]:
+        """True/False for a hint about whether the English checkpoint can read `state`.
+
+        `hint` is either a language code or a callable taking the state. Anything the hint
+        cannot answer returns None, which makes `route` fall through to detection rather than
+        picking a checkpoint on no evidence.
+        """
+        if hint is None:
+            return None
+        if callable(hint):
+            hint = hint(state)
+        return _english_from_code(hint)
+
+    # ------------------------------------------------------------------ routing
+    def route(
+        self,
+        state: Union[str, dict, list, None],
+        questions: Optional[Dict[str, Any]] = None,
+        model: Optional[str] = None,
+        task: Optional[str] = None,
+        lang: Optional[str] = None,
+        lang_guess: Optional[Any] = None,
+        hooks=None,
+        hooks_raise: Optional[bool] = None,
+        hooks_timeout: Optional[float] = None,
+    ) -> RouteDecision:
+        """Decide which checkpoint to use, then let `on_route` hooks observe or replace it.
+
+        `ctx.decision` is the `RouteDecision`; a hook may replace it (for example to pin a
+        checkpoint) and the replacement is what gets returned and used. `hooks` are per-call
+        hooks, appended after any installed on the Router.
+        """
+        if questions is not None and not isinstance(questions, dict):
+            raise TypeError("questions must be a dict of question id -> definition, got %s" % type(questions).__name__)
+        decision = self._route(state, questions, model=model, task=task, lang=lang, lang_guess=lang_guess)
+        raise_errors = self.hooks_raise if hooks_raise is None else bool(hooks_raise)
+        active = compose_hooks(self.hooks, hooks)
+        timeout = self.hooks_timeout if hooks_timeout is None else validate_timeout(hooks_timeout)
+        ctx = PredictContext(states=[state], questions=questions or {}, decision=decision, router=self)
+        dispatch(active, "on_route", ctx, raise_errors=raise_errors, lock=self._hooks_lock, timeout=timeout)
+        return ctx.decision
+
+    def _route(
+        self,
+        state: Union[str, dict, list, None],
+        questions: Optional[Dict[str, Any]] = None,
+        model: Optional[str] = None,
+        task: Optional[str] = None,
+        lang: Optional[str] = None,
+        lang_guess: Optional[Any] = None,
+    ) -> RouteDecision:
+        """Decide which checkpoint to use, without loading or running anything.
+
+        Precedence: explicit `model` > explicit `task` > detected workflow (opt-in) >
+        explicit `lang` > `lang_guess` > detected script/language > default.
+
+        `lang_guess` is an opt-in hint -- a language code or a callable taking the state --
+        checked after an explicit `lang` and before the built-in detection. It only answers
+        "can the English checkpoint read this?", so any non-English code routes to the
+        multilingual checkpoint. A hint that resolves to nothing falls through to detection,
+        which lets a language-identification model abstain. Pass one here, or set
+        `Router(lang_guess=...)` to apply it to every request.
+        """
+        # `.get`, not `[]`: a concurrent `unregister` can remove the name between `resolve` and this
+        # lookup, and the decision then reports no repo rather than raising.
+        if model is not None:
+            key = self.resolve(model)
+            return RouteDecision(model=key, repo=_repo_str(self.models.get(key)), reason="explicit model=%r" % model,
+                                 detection=None, workflow=None)
+
+        if task is not None:
+            key = self.resolve("typed-decisions" if str(task).lower().replace("-", "_") == "typed_decisions" else task)
+            return RouteDecision(model=key, repo=_repo_str(self.models.get(key)), reason="explicit task=%r" % task,
+                                 detection=None, workflow=None)
+
+        workflow = match_typed_decisions_workflow(questions or {})
+        if workflow and self.auto_task_detection:
+            return RouteDecision(model="typed-decisions", repo=_repo_str(self.models["typed-decisions"]),
+                                 reason="question ids match the %r typed-decisions workflow" % workflow,
+                                 detection=None, workflow=workflow)
+
+        if lang is not None:
+            # An explicit `lang` is decisive only when the code names a language. Blank or
+            # whitespace resolves to no usable hint, so it falls through to lang_guess/detection
+            # exactly as an abstaining hint does; real English/non-English codes still route now.
+            resolved = _english_from_code(lang)
+            if resolved is not None:
+                key = "english" if resolved else "multilingual"
+                return RouteDecision(model=key, repo=_repo_str(self.models[key]), reason="explicit lang=%r" % lang,
+                                     detection=None, workflow=workflow)
+
+        # Caller-supplied hint, per-call first then the one installed on the Router. Only a hint
+        # that actually answers the question routes here; anything else falls through.
+        for source, hint in (("lang_guess", lang_guess), ("Router(lang_guess=...)", self.lang_guess)):
+            resolved = self._resolve_hint(hint, state)
+            if resolved is not None:
+                key = "english" if resolved else "multilingual"
+                return RouteDecision(
+                    model=key, repo=_repo_str(self.models[key]),
+                    reason="%s: the caller identified this as %s text" % (
+                        source, "English" if resolved else "non-English"),
+                    detection=None, workflow=workflow)
+
+        det = analyse(state)
+        if det["script"] == "unknown":
+            key = self.default
+            reason = "no letters detected in state; using default (%s)" % key
+        elif det["script"] != "latin":
+            key = "multilingual"
+            reason = "non-Latin script (%s, %.0f%% of letters); the English checkpoint cannot read it" % (
+                det["script"], 100 * float(det["non_latin_fraction"]))
+        elif not det["is_english"]:
+            key = "multilingual"
+            if det.get("mixed_segment"):
+                reason = ("Latin script, mostly English, but a line or field reads as %r (%r); "
+                          "the English checkpoint cannot read it" % (det["language"], det["mixed_segment"][:60]))
+            elif det["language"]:
+                reason = "Latin script but language looks like %r, not English" % det["language"]
+            else:
+                # Unidentified Latin-script language: routed on the non-English letters alone,
+                # because no stopword list here covers it.
+                reason = ("Latin script, language not identified but %.0f%% non-English letters; "
+                          "not safe for the English checkpoint" % (100 * float(det["diacritic_rate"])))
+        elif det["language_undecided"]:
+            # Nothing identifies the language: too short, or only content words ("Quero cancelar",
+            # "Esqueci minha senha"). That is no evidence of English either, so it takes the same
+            # `default` as a state with no letters. A deployment that serves mostly non-English
+            # traffic sets `Router(default="multilingual")`; the stock default keeps it English.
+            key = self.default
+            reason = ("Latin script, language not identified and no non-English letters; "
+                      "using default (%s)" % key)
+        else:
+            key = "english"
+            reason = "English Latin text"
+        return RouteDecision(model=key, repo=_repo_str(self.models[key]), reason=reason,
+                             detection=det, workflow=workflow)
+
+    # ------------------------------------------------------------------ running
+    def predict(
+        self,
+        state: Union[str, dict, list],
+        questions: Dict[str, Any],
+        model: Optional[str] = None,
+        task: Optional[str] = None,
+        lang: Optional[str] = None,
+        lang_guess: Optional[Any] = None,
+        hooks=None,
+        on_predict_start=None,
+        on_predict_end=None,
+        hooks_raise: Optional[bool] = None,
+        hooks_timeout: Optional[float] = None,
+        max_len: Optional[int] = None,
+        head_max_len: Optional[int] = None,
+        min_confidence: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """Route, then answer every question in one forward pass on the chosen checkpoint.
+
+        The result is the usual `system_one` payload plus a `routing` key recording the decision.
+        Router-level `on_predict_start` / `on_predict_end` hooks wrap the whole route+infer call
+        and see `ctx.decision`; see `laya.hooks`. `max_len` / `head_max_len` override the agent
+        token budget for this call (a start hook may set `ctx.max_len` / `ctx.head_max_len`).
+        """
+        if state is None:
+            raise TypeError("state must not be None; pass a string, dict, or list")
+        if not isinstance(questions, dict):
+            raise TypeError("questions must be a dict of question id -> definition, got %s" % type(questions).__name__)
+        mc = check_min_confidence(min_confidence) if min_confidence is not None else None
+        active = compose_hooks(self.hooks, hooks, on_predict_start, on_predict_end)
+        raise_errors = self.hooks_raise if hooks_raise is None else bool(hooks_raise)
+        timeout = self.hooks_timeout if hooks_timeout is None else validate_timeout(hooks_timeout)
+
+        ctx = PredictContext(
+            states=[state],
+            questions=questions,
+            decision=None,
+            model=None,
+            agent=None,
+            router=self,
+            max_len=max_len,
+            head_max_len=head_max_len,
+        )
+        # Read and clear: this call owns the scan, and a hook that calls back into `predict` must
+        # not inherit it. `predict_long` restores the previous value when it returns.
+        scan = _SCAN.get()
+        if scan is not None:
+            _SCAN.set(None)
+        try:
+            # Per-call hooks apply to the whole call, including on_route inside route().
+            decision = self.route(state, questions, model=model, task=task, lang=lang,
+                                  lang_guess=lang_guess, hooks=hooks, hooks_raise=hooks_raise,
+                                  hooks_timeout=hooks_timeout)
+            ctx.decision = dict(decision)
+            ctx.model = decision["model"]
+            agent = self.load(decision["model"])
+            ctx.agent = agent
+            effective_lang = lang
+            if effective_lang is None and decision.get("detection") and decision["detection"].get("language"):
+                effective_lang = decision["detection"]["language"]
+
+            # Keep the existing success-path timing contract: elapsed_ms starts here, after
+            # route/load and immediately before the prediction start hook.
+            ctx.started_at = time.perf_counter()
+            dispatch(active, "on_predict_start", ctx, raise_errors=raise_errors, lock=self._hooks_lock, timeout=timeout)
+            if ctx.results is None:
+                skip = _SKIP_DEFAULTS.set(True)
+                try:
+                    if scan is not None:
+                        # After the start chain, not inside it: the scan is laya's own forward pass,
+                        # so it is not bounded by `hooks_timeout`, does not hold the hooks lock, and
+                        # runs under `_SKIP_DEFAULTS` like every other inference this method does.
+                        # It sizes its windows from `window`/`stride` and the agent's own config, so
+                        # `ctx.max_len`/`ctx.head_max_len` do not reach it -- as has always been the
+                        # case, and as `predict_long` documents by not accepting them.
+                        result = scan.run(ctx)
+                    else:
+                        # Pass token-budget overrides only when set, so any Agent-like object that
+                        # does not accept them still works on the default path.
+                        overrides = {}
+                        if ctx.max_len is not None:
+                            overrides["max_len"] = ctx.max_len
+                        if ctx.head_max_len is not None:
+                            overrides["head_max_len"] = ctx.head_max_len
+                        try:
+                            result = agent.system_one(ctx.states[0], ctx.questions,
+                                                      lang=effective_lang, **overrides)
+                        except TypeError as e:
+                            if "unexpected keyword argument 'lang'" in str(e):
+                                result = agent.system_one(ctx.states[0], ctx.questions, **overrides)
+                            else:
+                                raise
+                finally:
+                    _SKIP_DEFAULTS.reset(skip)
+                if scan is not None:
+                    # `setdefault`, because the scan used to set `ctx.results` from inside the
+                    # hook chain and reach the branch below: an agent whose `predict_long` returns
+                    # its own `routing` kept it, and that stays true.
+                    result.setdefault("routing", dict(decision))
+                else:
+                    result["routing"] = dict(decision)
+                ctx.results = [result]
+            else:
+                # A cache hit short-circuits inference, but Router.predict still promises a
+                # `routing` key. Add it without overwriting a routing the cached payload has.
+                for result in ctx.results:
+                    if isinstance(result, dict):
+                        result.setdefault("routing", dict(decision))
+        except BaseException as exc:
+            ctx.error = exc
+            try:
+                dispatch(active, "on_error", ctx, raise_errors=raise_errors, lock=self._hooks_lock, timeout=timeout)
+            except BaseException as hook_exc:
+                exc.__context__ = hook_exc
+            raise
+        finally:
+            ctx.elapsed_ms = (time.perf_counter() - ctx.started_at) * 1000.0
+            if ctx.results is not None:
+                ctx.usage = aggregate_usage(ctx.results)
+                apply_confidence_gate(ctx.results, mc)
+            try:
+                dispatch(active, "on_predict_end", ctx, raise_errors=raise_errors, lock=self._hooks_lock, timeout=timeout)
+            except BaseException as hook_exc:
+                if ctx.error is not None:
+                    ctx.error.__context__ = hook_exc
+                else:
+                    raise
+        return ctx.results[0]
+
+    def predict_long(self, state: Union[str, dict, list], questions: Dict[str, Any],
+                     model: Optional[str] = None, task: Optional[str] = None,
+                     lang: Optional[str] = None, lang_guess: Optional[Any] = None,
+                     window: Optional[int] = None, stride: Optional[int] = None,
+                     aggregate: str = "auto", batch_size: Optional[int] = None,
+                     hooks=None, on_predict_start=None, on_predict_end=None,
+                     hooks_raise: Optional[bool] = None, hooks_timeout: Optional[float] = None,
+                     ) -> Dict[str, Any]:
+        """Route, then scan every window of the state instead of only its first one.
+
+        `predict` scores a state from a single window: anything past `max_len` is cut off (the
+        first window, or for a conversation list the last) and never reaches the model. This
+        routes exactly as `predict` does -- the same `model`/`task`/`lang` hints, the same
+        router-level hooks, the same `routing` key and `usage` -- and scores the routed state with
+        that agent's `predict_long`, which splits it into overlapping windows and aggregates per
+        question. The aggregation rules are `laya.agent.Agent.predict_long`'s: `noul` takes the
+        strongest window, `choice`/`score` the most confident one.
+
+        Per-call hooks (`hooks`, `on_predict_start`, `on_predict_end`, `hooks_raise`,
+        `hooks_timeout`) wrap the whole route+scan exactly as they wrap `predict`: the scan runs
+        last, so a start hook that answers (`ctx.skip(...)`) or rewrites the state wins.
+        `max_len` / `head_max_len` are not accepted here -- a window is sized by `window` or the
+        checkpoint budget, and overriding the single-window truncation is what `predict_long` is for.
+
+        Args:
+            window: state tokens per window. Defaults to the routed checkpoint's budget
+                    (`max_len - head_max_len - 8`), capped at the room the questions leave for the
+                    state so no window is truncated again on the way in; a smaller window isolates
+                    a localized span.
+            stride: token step between windows; defaults to half the effective window (50%
+                    overlap). A stride past that window is a `ValueError`, since the tokens between
+                    windows would reach no model.
+            aggregate: "auto" (the per-type rules above) is the only mode.
+            batch_size: cap on windows per forward pass, to bound memory on very long states.
+
+        Returns:
+            The usual `predict` payload, with `usage["windows"]` counting the windows scored.
+
+        Raises:
+            TypeError: the routed agent has no `predict_long` -- one attached by hand, since both
+                    `Agent` and `ONNXAgent` implement it -- so there is nothing to scan with.
+                    Always raised, whatever `hooks_raise` is, and so is every other error the scan
+                    itself raises -- none are caught: the scan is this method's own work, not a
+                    caller's hook, so the hook error policy does not decide whether it may be
+                    skipped. It previously ran as a start hook, where `hooks_raise=False` swallowed
+                    this and returned one window scored by `system_one` -- a different question than
+                    the one asked. An agent whose `predict_long` has no `lang` parameter is scanned
+                    without one and warned about, not failed; that is a signature check, not a
+                    swallowed error.
+        """
+        token = _SCAN.set(_ScanLong(window=window, stride=stride, aggregate=aggregate,
+                                    batch_size=batch_size, lang=lang))
+        try:
+            return self.predict(state, questions, model=model, task=task, lang=lang,
+                                lang_guess=lang_guess,
+                                hooks=normalise_hooks(hooks, on_predict_start, on_predict_end),
+                                hooks_raise=hooks_raise, hooks_timeout=hooks_timeout)
+        finally:
+            _SCAN.reset(token)
+
+    def decide(self, state: Union[str, dict, list], schema: Any = None, *,
+               questions: Optional[Dict[str, Any]] = None, return_details: bool = False,
+               min_confidence: Optional[float] = None,
+               **predict_kwargs) -> Any:
+        """Answer `state` against a schema (JSON schema or pydantic model) and return typed values.
+
+        See `laya.structured`. Pass exactly one of `schema` or `questions`; extra keyword arguments
+        (for example `model=`, `task=`, `hooks=`) are forwarded to `predict`.
+        """
+        from .structured import decide as _decide
+        return _decide(self, state, schema, questions=questions,
+                       return_details=return_details, min_confidence=min_confidence, **predict_kwargs)
+
+    def decide_batch(self, states: Sequence[Any], schema: Any = None, *,
+                     questions: Optional[Dict[str, Any]] = None,
+                     return_details: bool = False, min_confidence: Optional[float] = None,
