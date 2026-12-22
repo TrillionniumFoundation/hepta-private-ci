@@ -1,0 +1,12 @@
+--- before
++++ after
+@@ -1,6 +1,7 @@
+ //! One durable g2 readout service. This is not canonical CNS/whole-Cell adoption.
+-//! Real Memory/Artifact/Ledger reads use the caller's current fixed-time now;
+-//! saved request times and historical acknowledgements never renew permission.
++//! Ledger/artifact checks use caller-supplied current now; Memory reads its own
++//! host wall clock. These are sequential observations, not a cross-store atomic
++//! time. Saved times and historical acknowledgements never renew permission.
+ use std::sync::Arc;
+ use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+ use codex_hepta_learning_ledger::LedgerWriter;

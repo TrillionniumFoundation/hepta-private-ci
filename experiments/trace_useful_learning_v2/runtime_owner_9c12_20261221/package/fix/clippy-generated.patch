@@ -1,0 +1,31 @@
+--- a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+--- a/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
+@@ -208,7 +208,7 @@
+         if rows != original.rows {
+             return Err(SharedRidgeCellErrorV1::Binding("descendant exact member coverage"));
+         }
+-        let numerical: Vec<_> = rows.values().map(|row| row.training_row()).collect();
++        let numerical: Vec<_> = rows.values().map(crate::shared_ridge_rows::AuthenticatedRidgeRowV1::training_row).collect();
+         let statistics = HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)?;
+         if statistics != original.snapshot.statistics {
+             return Err(SharedRidgeCellErrorV1::Binding("descendant fixed-anchor moments"));

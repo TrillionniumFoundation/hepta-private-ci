@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.runtime-owner.raw-tool-authority.v1",
+  "scope": "Actual tool output data; original gate RESULT files are preserved separately. The fix start does not assert terminal qualification.",
+  "entries": [
+    {
+      "store_key": "ridgeOwner9cGateAttempt3Start",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/nice -n 15 /opt/homebrew/bin/python3 /private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/run-gate-v1.py attempt3\"\n    ],\n    \"created_unix_ms\": 1797917181077,\n    \"cwd\": \"/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c370495-d253-7f6c\",\n    \"idempotency_key\": \"ridge-owner-9c-normal-just-gate-attempt3\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c370495-d253-7f6c\",\n    \"request_digest\": \"e4e6c73dd351dfd5f2303fdd96eba2cf24bdbce392095058bbae6c0f4d7a3fa0\",\n    \"request_fingerprint\": 16494089753643311061,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c370495-d253-7f6c\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 64910,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c370495-d253-7f6c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cAttempt3TerminalAndFix0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917229582,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c370495-d253-7f6c\",\n  \"launch_nonce\": \"2338b7aabf037fc54e07ad3bef868bd2\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 26641,\n      \"stored\": 26641\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cWrapperV2Review1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797916210172,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 100,\n  \"job_id\": \"1a29c21bd22-d253-7e38\",\n  \"launch_nonce\": \"1d91b19b4e52e9fdf730c8b84d30da63\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 26647,\n      \"stored\": 26647\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3Result0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917060966,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a29c352e51-d253-7f54\",\n  \"launch_nonce\": \"b42fdb2e4a91d84457fbae5ef887f179\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 91,\n      \"stored\": 91\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3Corrected0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917157408,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c369ca0-d253-7f66\",\n  \"launch_nonce\": \"9be9d2448d11c6b3a3407088b5392765\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1421,\n      \"stored\": 1421\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cApplyGateRepairStartV1",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 - <<'PY'\\nimport pathlib,hashlib,json,difflib,tomllib\\nR=pathlib.Path('/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc'); S=R/'source'; O=R/'gate-repair-v1'\\nprior=json.loads((R/'gate-attempt2/RESULT.json').read_bytes())\\nassert prior['exit_code']==100 and not prior['source_mismatches']\\nD=R/'DRAFT_GATE_REPAIR_V1.json';assert hashlib.sha256(D.read_bytes()).hexdigest()=='53cf6254faa4119a96fa0285ef7c789666f5f5542a2215ab31d4ef24e2393e3e'\\nd=json.loads(D.read_bytes()); O.mkdir()\\nchanges=[]\\nfor f in d['files']:\\n p=pathlib.Path(f['path']); assert p.is_relative_to(S)\\n old=p.read_bytes(); assert hashlib.sha256(old).hexdigest()==f['old_sha256'],str(p)\\n changes.append((p,old,f['text'].encode()))\\np=pathlib.Path(d['lock_edit']['path']);old=p.read_bytes()\\nm=json.loads((R/'gate-source-attempt2/FULL_SOURCE_MANIFEST.json').read_bytes())\\nv=next(x for x in m['files'] if x['path']=='codex-rs/Cargo.lock')\\nassert hashlib.sha256(old).hexdigest()==v['sha256']\\nt=old.decode(); start=t.index('[[package]]\\\\nname = \\\"codex-hepta-agentd\\\"\\\\n'); end=t.index('\\\\n[[package]]',start+1)\\nblock=t[start:end]; assert ' \\\"tracing-subscriber\\\",' not in block\\nnewblock=block.replace(' \\\"tracing\\\",\\\\n',' \\\"tracing\\\",\\\\n \\\"tracing-subscriber\\\",\\\\n')\\nassert newblock!=block\\nnew=(t[:start]+newblock+t[end:]).encode()\\na=tomllib.loads(t);b=tomllib.loads(new.decode())\\nap=next(x for x in a['package'] if x['name']=='codex-hepta-agentd');ap['dependencies'].append('tracing-subscriber');ap['dependencies'].sort()\\nbp=next(x for x in b['package'] if x['name']=='codex-hepta-agentd');bp['dependencies'].sort()\\nassert a==b\\nchanges.append((p,old,new)); patches=[]; entries=[]\\nfor p,old,new in changes:\\n rel=p.relative_to(S)\\n for side,buf in [('before',old),('after',new)]:\\n  q=O/side/rel;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(buf)\\n patches.extend(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile='a/'+str(rel),tofile='b/'+str(rel)))\\n p.write_bytes(new)\\n entries.append({'path':str(rel),'before_sha256':hashlib.sha256(old).hexdigest(),'after_sha256':hashlib.sha256(new).hexdigest(),'bytes':len(new)})\\npatch=''.join(patches).encode();(O/'gate-repair-v1.patch').write_bytes(patch)\\ndeps=[]\\nfor rel in ['codex-rs/state/src/sqlite.rs','codex-rs/third_party/sqlx-sqlite-0.9.0/src/connection/worker.rs']:\\n p=S/rel;raw=p.read_bytes();q=O/'dependencies'/rel;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(raw)\\n deps.append({'path':rel,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})\\nout={'schema':'hepta.ridge-owner.gate-repair-applied.v1','prior_result':prior,'files':entries,'patch_sha256':hashlib.sha256(patch).hexdigest(),'phase_dependencies':deps,'lock_change':'only codex-hepta-agentd dev dependency edge to already-locked tracing-subscriber; package versions and sources unchanged'}\\n(O/'APPLIED.json').write_text(json.dumps(out,indent=2)+'\\\\n')\\nprint(json.dumps({'files':entries,'patch_bytes':len(patch),'patch_sha256':out['patch_sha256'],'dependencies':deps,'existing_scripts':[str(p.name) for p in R.glob('*.py')]}))\\nPY\"\n    ],\n    \"created_unix_ms\": 1797917011830,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c346f76-d253-7f4b\",\n    \"idempotency_key\": \"ridge-owner-9c-apply-gate-repairs-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c346f76-d253-7f4b\",\n    \"request_digest\": \"4adbb86a623cff1feacafb8d0a6f79310ced98d57ed68c43dae2ba90f020b1c9\",\n    \"request_fingerprint\": 5394107745760509727,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c346f76-d253-7f4b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 62459,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c346f76-d253-7f4b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cAppliedRepairV10",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917012169,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c346f76-d253-7f4b\",\n  \"launch_nonce\": \"c88cf96667bc8d718ab109a47f004030\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2204,\n      \"stored\": 2204\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFixStartV1",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/nice -n 15 /opt/homebrew/bin/python3 /private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/run-fix-v1.py\"\n    ],\n    \"created_unix_ms\": 1797917339462,\n    \"cwd\": \"/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c396f46-d253-7f9b\",\n    \"idempotency_key\": \"ridge-owner-9c-scoped-just-fix-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c396f46-d253-7f9b\",\n    \"request_digest\": \"55c16468ac27ae3bec91cadece4ef5ed97a72acd02348c7822342b71d7def307\",\n    \"request_fingerprint\": 6179330564456689211,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c396f46-d253-7f9b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 67453,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c396f46-d253-7f9b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}

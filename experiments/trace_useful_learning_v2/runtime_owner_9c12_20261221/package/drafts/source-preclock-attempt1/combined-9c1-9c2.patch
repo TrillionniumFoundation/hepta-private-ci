@@ -1,0 +1,1818 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 7a81809d95ee0171b978a5c5d579ed258eec8e5e..39858526eae645b2413a88704f5fc5a04ac6df14 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -59,6 +59,7 @@ mod shared_ridge_circuit_error;
+ mod shared_ridge_circuit_execution;
+ mod shared_ridge_circuit_receipt;
+ mod shared_ridge_continuation_sources;
++mod shared_ridge_descendant_target;
+ mod shared_ridge_error;
+ mod shared_ridge_parent;
+ mod shared_ridge_profile;
+@@ -107,6 +108,10 @@ pub use shared_ridge_continuation_sources::PreparedSharedRidgeContinuationV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationOutcomeV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationSummaryV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeSourceBatchV2;
++pub use shared_ridge_descendant_target::DescendantRidgeReplayHostV2;
++pub use shared_ridge_descendant_target::FixedAnchorRidgeTargetV2;
++pub use shared_ridge_continuation_sources::DescendantRidgeInputSummaryV2;
++pub use shared_ridge_continuation_sources::PreparedDescendantRidgeInputV2;
+ pub use shared_ridge_error::SharedRidgeCellErrorV1;
+ pub use shared_ridge_parent::CurrentPublishedRidgeParent;
+ pub use shared_ridge_profile::NumericObservationRidgeProfileV1;
+@@ -363,3 +368,6 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
+ pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
+ pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
+ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
++
++mod shared_ridge_readout;
++pub use shared_ridge_readout::{PendingRidgeReadoutV1, RidgeReadoutBindingV1, RidgeReadoutErrorV1, RidgeReadoutFilesV1, RidgeReadoutHistoryV1, RidgeReadoutReceiptV1, RidgeReadoutRecordKindV1, RidgeReadoutResultV1, RidgeReadoutSlotV1, RidgeReadoutVersionV1};
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+index 1df591293e15e556ae93af1508f44937a498c8a6..39677b9aeb8a78100ef390e1ca52d10cac1933e3 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+@@ -28,6 +28,8 @@ pub use fixed_anchor::FixedAnchorRidgeCheckpointV1;
+ pub use fixed_anchor::FixedAnchorRidgeMemberV1;
+ pub use fixed_anchor::FixedAnchorRidgeSnapshotV1;
+ pub use fixed_anchor::FixedAnchorRidgeStateV1;
++pub use fixed_anchor::DescendantRidgeInputSummaryV2;
++pub use fixed_anchor::PreparedDescendantRidgeInputV2;
+ 
+ const MAX_SOURCES: usize = 64;
+ const MAX_ROWS: usize = 65_536;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3508bd5ba3ec0d9eb159eb2437cd2eb676c18fa
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
+@@ -0,0 +1,276 @@
++//! Explicit new-target authorization of an exact existing fixed-anchor state.
++//! A child of fixed_anchor keeps reconstruction private; old V1 APIs are unchanged.
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++use std::sync::Arc;
++
++use codex_hepta_intelligence::CellRidgeRowSourcesV1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_types::Digest32;
++
++use super::FixedAnchorRidgeSnapshotV1;
++use super::FixedAnchorRidgeStateV1;
++use super::FixedAnchorStateInnerV1;
++use super::super::MAX_ROWS;
++use super::super::MAX_SOURCE_BYTES;
++use super::super::MAX_SOURCES;
++use super::super::SharedRidgeSourceBatchV2;
++use super::super::row_index_digest;
++use crate::CurrentPublishedRidgeParent;
++use crate::DescendantRidgeReplayHostV2;
++use crate::SharedRidgeCellErrorV1;
++use crate::shared_ridge_rows::compile_rows;
++use crate::shared_ridge_parent::RidgeParentUseGuardV2;
++use crate::verify_decision_replay_bindings_v1;
++
++/// Historical compilation metadata; it cannot authorize a fit or an install.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DescendantRidgeInputSummaryV2 {
++    pub target_digest: Digest32,
++    pub original_member_index_digest: Digest32,
++    pub numerical_snapshot_digest: Digest32,
++    pub training_closure_frontier: Digest32,
++    pub running_g2_source_frontier: Digest32,
++    pub member_count: usize,
++    pub new_authorization_count: usize,
++    pub source_dataset_digests: Vec<Digest32>,
++}
++
++struct AuthorizedDescendantInnerV2 {
++    memory_owner: Arc<CognitiveStore>,
++    original: FixedAnchorStateInnerV1,
++    batches: Vec<SharedRidgeSourceBatchV2>,
++}
++
++/// An exact input collection with both old and new source obligations.
++/// Any failed revalidation closes it. No production fitting entry consumes it.
++pub struct PreparedDescendantRidgeInputV2 {
++    summary: DescendantRidgeInputSummaryV2,
++    inner: Option<AuthorizedDescendantInnerV2>,
++}
++
++impl PreparedDescendantRidgeInputV2 {
++    pub fn summary(&self) -> &DescendantRidgeInputSummaryV2 {
++        &self.summary
++    }
++
++    pub fn snapshot(&self) -> Result<&FixedAnchorRidgeSnapshotV1, SharedRidgeCellErrorV1> {
++        self.inner.as_ref().map(|inner| &inner.original.snapshot)
++            .ok_or(SharedRidgeCellErrorV1::Binding("descendant input closed"))
++    }
++}
++
++struct ObservedDescendantSourceV2 {
++    original: SharedExperienceUseV1,
++    batch: SharedRidgeSourceBatchV2,
++    relation_digest: Digest32,
++    row_sources: CellRidgeRowSourcesV1,
++}
++
++impl DescendantRidgeReplayHostV2 {
++    /// Consume an original-target collection and require explicit new-target
++    /// authorization for every semantic member. This does not request grants,
++    /// sign relations, fit, publish, install, or advance a model generation.
++    pub async fn prepare_descendant_ridge_sources_v2(
++        &self,
++        mut state: FixedAnchorRidgeStateV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<PreparedDescendantRidgeInputV2, SharedRidgeCellErrorV1> {
++        let mut guard = RidgeParentUseGuardV2::new(parent);
++        let previous = state.inner.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))?;
++        let result = self.collect_descendant(
++            &previous, guard.parent(), ledger, owner, batches, now,
++        ).await?;
++        guard.commit();
++        Ok(result)
++    }
++
++    /// Repeat all real old/new owner reads. Cached grants, statistics, historical
++    /// ACKs and the target descriptor alone never renew permission.
++    pub async fn revalidate_descendant_ridge_sources_v2(
++        &self,
++        prepared: &mut PreparedDescendantRidgeInputV2,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        let mut guard = RidgeParentUseGuardV2::new(parent);
++        let previous = prepared.inner.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("descendant input closed"))?;
++        if !Arc::ptr_eq(&previous.memory_owner, self.original.ridge_memory_owner()) {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant prepared Memory owner"));
++        }
++        let next = self.collect_descendant(
++            &previous.original, guard.parent(), ledger, owner, &previous.batches, now,
++        ).await?;
++        if next.summary != prepared.summary {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant closure changed"));
++        }
++        prepared.inner = next.inner;
++        guard.commit();
++        Ok(())
++    }
++
++    #[allow(clippy::too_many_arguments, reason = "retain independent owners and exact previous collection")]
++    async fn collect_descendant(
++        &self,
++        previous: &FixedAnchorStateInnerV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<PreparedDescendantRidgeInputV2, SharedRidgeCellErrorV1> {
++        self.target.require_parent(parent)?;
++        if !Arc::ptr_eq(self.original.ridge_memory_owner(), &parent.memory_owner) {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant Memory owner"));
++        }
++        if batches.is_empty() || batches.len() > MAX_SOURCES
++            || batches.iter().any(|batch| !(1..=4096).contains(&batch.relations.len())
++                || !(1..=4096).contains(&batch.dataset.snapshot.source_record_digests.len()))
++            || previous.snapshot.member_index_digest != row_index_digest(parent, &previous.rows)
++        {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant bounds/original row scope"));
++        }
++        let original = self.original.collect_fixed_anchor_state(
++            parent, ledger, owner, &previous.batches, now,
++        ).await?;
++        if original.snapshot != previous.snapshot || original.rows != previous.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant original state changed"));
++        }
++        let mut rows = BTreeMap::new();
++        let mut observed = Vec::new();
++        let mut entry_digests = BTreeSet::new();
++        let mut dependencies: BTreeSet<_> =
++            original.snapshot.source_dataset_digests.iter().copied().collect();
++        let mut total_bytes = 0_usize;
++        let mut total_rows = 0_usize;
++        for batch in batches {
++            let current = self.descendant.read_source(&batch.policy_id).await?;
++            let SharedExperiencePurposeV1::Replay { parameter_scope, .. } = current.purpose()
++            else {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant Replay purpose"));
++            };
++            if parameter_scope != self.target.parameter_scope()
++                || current.consumer() != parent.source.original.consumer()
++                || current.memory().content.len() > 1 << 20
++            {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant exact Replay target"));
++            }
++            total_bytes = total_bytes.checked_add(current.memory().content.len())
++                .ok_or(SharedRidgeCellErrorV1::Binding("descendant source bytes"))?;
++            let records = ledger.read_dataset_records(&batch.dataset, now)?;
++            let relation_digest = verify_decision_replay_bindings_v1(
++                &current, current.consumer(), &batch.dataset, &records,
++                ledger.verifier(), &batch.relations, now,
++            )?;
++            let compiled = compile_rows(
++                &current, &batch.dataset, &parent.source.profile, &records, relation_digest,
++            )?;
++            total_rows = total_rows.checked_add(compiled.rows.len())
++                .ok_or(SharedRidgeCellErrorV1::Binding("descendant source rows"))?;
++            if total_bytes > MAX_SOURCE_BYTES || total_rows > MAX_ROWS {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant aggregate bounds"));
++            }
++            for row in compiled.rows {
++                if let Some(previous_row) = rows.get(&row.member)
++                    && previous_row != &row
++                {
++                    return Err(SharedRidgeCellErrorV1::Binding("conflicting descendant Decision row"));
++                }
++                rows.insert(row.member.clone(), row);
++            }
++            dependencies.extend(compiled.row_sources.source_dataset_digests());
++            entry_digests.insert(compiled.row_sources.digest());
++            observed.push(ObservedDescendantSourceV2 {
++                original: current,
++                batch: batch.clone(),
++                relation_digest,
++                row_sources: compiled.row_sources,
++            });
++        }
++        // Compare exact semantic keys, sample identities and all coordinates.
++        // A matching Gram/RHS alone is insufficient; dropped zero rows also fail.
++        if rows != original.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant exact member coverage"));
++        }
++        let numerical: Vec<_> = rows.values().map(|row| row.training_row()).collect();
++        let statistics = HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)?;
++        if statistics != original.snapshot.statistics {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant fixed-anchor moments"));
++        }
++        let numerical_snapshot_digest = statistics.snapshot_binding()?.0;
++        dependencies.insert(numerical_snapshot_digest);
++        if dependencies.len() > MAX_SOURCES {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant 64-source union"));
++        }
++        for source in &observed {
++            let current = self.descendant.read_source(source.original.policy_id()).await?;
++            if current != source.original {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant current grant changed"));
++            }
++            let records = ledger.read_dataset_records(&source.batch.dataset, now)?;
++            let relation = verify_decision_replay_bindings_v1(
++                &current, current.consumer(), &source.batch.dataset, &records,
++                ledger.verifier(), &source.batch.relations, now,
++            )?;
++            let compiled = compile_rows(
++                &current, &source.batch.dataset, &parent.source.profile, &records, relation,
++            )?;
++            if relation != source.relation_digest || compiled.row_sources != source.row_sources {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant relation/source changed"));
++            }
++        }
++        let after = self.original.collect_fixed_anchor_state(
++            parent, ledger, owner, &original.batches, now,
++        ).await?;
++        self.target.require_parent(parent)?;
++        if after.snapshot != original.snapshot || after.rows != original.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant original postcheck changed"));
++        }
++        let mut closure = Vec::new();
++        for values in [&original.snapshot.source_entry_digests,
++            &entry_digests.iter().copied().collect::<Vec<_>>(),
++            &dependencies.iter().copied().collect::<Vec<_>>()] {
++            closure.extend_from_slice(&(values.len() as u64).to_be_bytes());
++            for value in values {
++                closure.extend_from_slice(value.as_array());
++            }
++        }
++        let summary = DescendantRidgeInputSummaryV2 {
++            target_digest: self.target.digest(),
++            original_member_index_digest: original.snapshot.member_index_digest,
++            numerical_snapshot_digest,
++            training_closure_frontier: Digest32::of_parts(&[
++                b"hepta.shared-ridge.dual-authorized-closure.v2",
++                self.target.digest().as_array(),
++                original.snapshot.member_index_digest.as_array(),
++                numerical_snapshot_digest.as_array(),
++                &closure,
++            ]),
++            running_g2_source_frontier: parent.source.row_sources.digest(),
++            member_count: rows.len(),
++            new_authorization_count: entry_digests.len(),
++            source_dataset_digests: dependencies.into_iter().collect(),
++        };
++        Ok(PreparedDescendantRidgeInputV2 {
++            summary,
++            inner: Some(AuthorizedDescendantInnerV2 {
++                memory_owner: Arc::clone(self.original.ridge_memory_owner()),
++                original: after,
++                batches: batches.to_vec(),
++            }),
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs b/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d27165e562e3b1dcbbad52adc0c570d9f8363e0
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs
+@@ -0,0 +1,148 @@
++//! Exact one-hop Replay target. A target describes a request, never a grant.
++use std::sync::Arc;
++
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::Digest32;
++
++use crate::AgentdSharedReplayHostV1;
++use crate::CurrentPublishedRidgeParent;
++use crate::SharedRidgeCellErrorV1;
++
++/// The original g1 objective and one actual published g2 parent, with successor
++/// fixed to g3. Only current real-owner reconstruction creates this descriptor.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct FixedAnchorRidgeTargetV2 {
++    digest: Digest32,
++    parent_binding: Digest32,
++    parameter_scope: String,
++}
++
++impl FixedAnchorRidgeTargetV2 {
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++
++    pub fn parameter_scope(&self) -> &str {
++        &self.parameter_scope
++    }
++
++    pub fn successor_generation(&self) -> u64 {
++        3
++    }
++
++    pub(crate) fn require_parent(
++        &self,
++        parent: &CurrentPublishedRidgeParent,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        if self.parent_binding != parent_binding(parent)? {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant exact parent/owner"));
++        }
++        Ok(())
++    }
++}
++
++/// Two immutable purposes on the same native Memory/consumer composition.
++/// The old purpose continues to validate g2; the new purpose requires explicit
++/// new grants and exact original Generator relations for every retained member.
++pub struct DescendantRidgeReplayHostV2 {
++    pub(crate) original: AgentdSharedReplayHostV1,
++    pub(crate) descendant: AgentdSharedReplayHostV1,
++    pub(crate) target: FixedAnchorRidgeTargetV2,
++}
++
++impl DescendantRidgeReplayHostV2 {
++    pub fn target(&self) -> &FixedAnchorRidgeTargetV2 {
++        &self.target
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Describe one target after current owner checks. No grant is issued here,
++    /// and this interface neither fits a successor nor proves installation.
++    pub async fn ridge_descendant_target_v2(
++        &self,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<DescendantRidgeReplayHostV2, SharedRidgeCellErrorV1> {
++        let mut loaded = parent.loaded.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("published parent closed"))?;
++        if !Arc::ptr_eq(self.ridge_memory_owner(), &parent.memory_owner) {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant Memory owner"));
++        }
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now).await?;
++        let parent_binding = parent_binding(parent)?;
++        let digest = Digest32::of_parts(&[
++            b"hepta.shared-ridge.fixed-anchor.exact-g2-to-g3-target.v2",
++            parent_binding.as_array(),
++            &3_u64.to_be_bytes(),
++        ]);
++        let target = FixedAnchorRidgeTargetV2 {
++            digest,
++            parent_binding,
++            parameter_scope: format!("hepta.ridge.fixed-anchor.g2g3.v2:{digest}"),
++        };
++        let result = DescendantRidgeReplayHostV2 {
++            original: self.ridge_host_with_scope(parent.source.profile.parameter_scope()?)?,
++            descendant: self.ridge_host_with_scope(target.parameter_scope.clone())?,
++            target,
++        };
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now).await?;
++        parent.loaded = Some(loaded);
++        Ok(result)
++    }
++}
++
++fn append(bytes: &mut Vec<u8>, value: &[u8]) {
++    bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
++    bytes.extend_from_slice(value);
++}
++
++pub(crate) fn parent_binding(
++    parent: &CurrentPublishedRidgeParent,
++) -> Result<Digest32, SharedRidgeCellErrorV1> {
++    let profile = &parent.source.profile;
++    let anchor = profile.prior_head()?;
++    if parent.head.generation().get() != 2
++        || anchor.generation().get() != 1
++        || parent.genesis_manifest.manifest.generation.get() != 1
++    {
++        return Err(SharedRidgeCellErrorV1::Binding("descendant exact g1/g2 generations"));
++    }
++    let mut ids = Vec::new();
++    for value in [
++        parent.artifact_id().as_str(),
++        parent.genesis_manifest.manifest.artifact_id.as_str(),
++        profile.cell_id().as_str(),
++        parent.source.original.consumer().agent_id().as_str(),
++        parent.source.original.consumer().workspace_sha256().as_str(),
++    ] {
++        append(&mut ids, value.as_bytes());
++    }
++    // This version permits every action affine coefficient, and no auxiliary
++    // coefficient or threshold. Ordered schemas also bind the exact positions.
++    let mask = Digest32::of_parts(&[
++        b"hepta.fixed-anchor.all-action-weights-and-bias.only.v2",
++        &(profile.feature_ids().len() as u64).to_be_bytes(),
++        &(profile.action_ids().len() as u64).to_be_bytes(),
++    ]);
++    Ok(Digest32::of_parts(&[
++        b"hepta.shared-ridge.descendant-parent-and-objective.v2",
++        &ids,
++        parent.ledger.digest().as_array(),
++        parent.principal.as_array(),
++        parent.manifest.manifest_digest.as_array(),
++        parent.manifest.manifest.bytes_digest.as_array(),
++        parent.head_digest().as_array(),
++        parent.genesis_manifest.manifest_digest.as_array(),
++        anchor.head_digest().as_array(),
++        profile.contract()?.digest()?.as_array(),
++        profile.feature_schema_digest().as_array(),
++        profile.action_schema_digest().as_array(),
++        profile.normalization_digest().as_array(),
++        &profile.regularization_q24().to_be_bytes(),
++        mask.as_array(),
++    ]))
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+index a18928fe3718fef99b83f9a56787ea898338677f..334078978f92ea0c9e635a3b242050f6436e31a9 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+@@ -24,6 +24,10 @@ use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
+ 
+ #[path = "shared_ridge_fixed_anchor_codec.rs"]
+ mod codec;
++#[path = "shared_ridge_descendant_sources.rs"]
++mod descendant_sources;
++pub use descendant_sources::DescendantRidgeInputSummaryV2;
++pub use descendant_sources::PreparedDescendantRidgeInputV2;
+ 
+ /// Expected identity retained independently by the host, outside checkpoint
+ /// bytes. It is not a permission, monotonic checkpoint owner or trusted clock.
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_parent.rs b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+index f8e61120ad544d4283c84aa13e143b257ba7bfec..e94a41de3e7d80c531add74e4c0341035481504e 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+@@ -2,6 +2,7 @@
+ //! V1's actual g1 genesis and complete g2 source are still the only accepted chain.
+ 
+ use std::fs::File;
++use std::sync::Arc;
+ 
+ use codex_hepta_intelligence::LoadedCellRidgeArtifactV2;
+ use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+@@ -9,6 +10,7 @@ use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
+ use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
+ use codex_hepta_learning_ledger::LedgerWriter;
+ use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_memory::CognitiveStore;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+@@ -51,9 +53,11 @@ impl RidgeLedgerIdentityV2 {
+ /// rechecks the real owners. This is not an installed-parent or fit capability.
+ pub struct CurrentPublishedRidgeParent {
+     pub(crate) source: SharedRidgeSourceV1,
++    pub(crate) memory_owner: Arc<CognitiveStore>,
+     pub(crate) loaded: Option<LoadedCellRidgeArtifactV2>,
+     pub(crate) head: CellHeadV1,
+     pub(crate) manifest: ValidatedArtifactManifestV2,
++    pub(crate) genesis_manifest: ValidatedArtifactManifestV2,
+     pub(crate) ledger: RidgeLedgerIdentityV2,
+     pub(crate) principal: Digest32,
+ }
+@@ -106,10 +110,12 @@ impl AgentdSharedReplayHostV1 {
+             return Err(SharedRidgeCellErrorV1::Binding("parent Ledger changed"));
+         }
+         Ok(CurrentPublishedRidgeParent {
++            memory_owner: Arc::clone(self.ridge_memory_owner()),
+             source,
+             loaded: Some(loaded),
+             head,
+             manifest: request.admission.validated_manifest.clone(),
++            genesis_manifest: pin.artifact.numerical.parent_manifest.clone(),
+             ledger: identity,
+             principal: pin.artifact.numerical.update.scope.principal_digest,
+         })
+@@ -136,3 +142,32 @@ impl AgentdSharedReplayHostV1 {
+         })?
+     }
+ }
++
++/// A new-interface operation may temporarily let an existing helper restore the
++/// loaded consumer. Every early return or cancelled future must still close it.
++pub(crate) struct RidgeParentUseGuardV2<'a> {
++    parent: &'a mut CurrentPublishedRidgeParent,
++    committed: bool,
++}
++
++impl<'a> RidgeParentUseGuardV2<'a> {
++    pub(crate) fn new(parent: &'a mut CurrentPublishedRidgeParent) -> Self {
++        Self { parent, committed: false }
++    }
++
++    pub(crate) fn parent(&mut self) -> &mut CurrentPublishedRidgeParent {
++        self.parent
++    }
++
++    pub(crate) fn commit(mut self) {
++        self.committed = true;
++    }
++}
++
++impl Drop for RidgeParentUseGuardV2<'_> {
++    fn drop(&mut self) {
++        if !self.committed {
++            self.parent.loaded.take();
++        }
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..834499c3c89bfb020536646ab45a5e1986dc745b
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+@@ -0,0 +1,188 @@
++//! One durable g2 readout service. This is not canonical CNS/whole-Cell adoption.
++//! Real Memory/Artifact/Ledger reads use the caller's current fixed-time now;
++//! saved request times and historical acknowledgements never renew permission.
++use std::sync::Arc;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::{Digest32, StableId};
++use crate::{AgentdSharedReplayHostV1, CurrentPublishedRidgeParent, SharedRidgeCellErrorV1};
++use crate::shared_ridge_descendant_target::parent_binding;
++
++#[path="shared_ridge_readout_types.rs"] mod types;
++#[path="shared_ridge_readout_files.rs"] mod files;
++#[path="shared_ridge_readout_state.rs"] mod state;
++#[path="shared_ridge_readout_journal.rs"] mod journal;
++pub use types::*;
++use journal::Journal;
++use state::{Event, Query};
++type Error=RidgeReadoutErrorV1;
++
++/// The owner holds the actual owner-loaded g2 model and executes its native
++/// head, not a manifest-only token. No g3 fit/publish/adopt entry exists here.
++pub struct RidgeReadoutSlotV1 {
++    host: AgentdSharedReplayHostV1,
++    parent: Option<CurrentPublishedRidgeParent>,
++    journal: Journal,
++}
++impl AgentdSharedReplayHostV1 {
++    /// Bootstrap or cold-open a same-Cell g2 readout slot from an actual current
++    /// owner-loaded payload. Reopening aborts residual pending work durably and
++    /// advances the epoch. A completed lost-ACK record keeps its original result.
++    #[allow(clippy::too_many_arguments, reason="independent real owners and native files")]
++    pub async fn open_ridge_readout_slot_v1(
++        &self, slot_id: StableId, mut parent: CurrentPublishedRidgeParent,
++        files: RidgeReadoutFilesV1, ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService, now: u64,
++    ) -> Result<RidgeReadoutSlotV1,Error> {
++        let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
++        if !Arc::ptr_eq(self.ridge_memory_owner(),&parent.memory_owner) {
++            return Err(Error::Binding("actual Memory composition"));
++        }
++        self.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        let memory=self.ridge_memory_owner();
++        let binding=RidgeReadoutBindingV1 {
++            slot_id:slot_id.clone(),cell_id:parent.head.cell_id().clone(),
++            artifact_id:parent.artifact_id().clone(),manifest_digest:parent.manifest.manifest_digest,
++            payload_digest:parent.manifest.manifest.bytes_digest,head_digest:parent.head_digest(),
++            exact_parent_digest:parent_binding(&parent)?,
++            memory_owner_domain:Digest32::of_parts(&[
++                b"hepta.ridge-readout.native-memory-namespace.v1",
++                memory.owner_agent_id().as_str().as_bytes(),
++                memory.path().as_os_str().as_encoded_bytes(),
++            ]),
++            original_objective_digest:parent.source.profile.contract()?.digest().map_err(SharedRidgeCellErrorV1::from)?,
++            running_g2_source_frontier:parent.source.row_sources.digest(),
++            feature_width:parent.head.input_width(),action_width:parent.head.action_width(),
++        };
++        let mut journal=Journal::open(files,&slot_id,Some(&binding))?;
++        if journal.state.epoch==0 {
++            journal.reserve(2)?;
++            journal.append(Event::Bootstrap,1)?;
++        } else {
++            journal.reserve(if journal.state.pending.is_some() { 2 } else { 1 })?;
++            if let Some(pending)=journal.state.pending.clone() {
++                journal.append(Event::Aborted(pending.query.operation_id),journal.state.epoch)?;
++            }
++            let next=journal.state.epoch.checked_add(1).ok_or(Error::Capacity)?;
++            journal.append(Event::EpochAdvance,next)?;
++        }
++        if let Err(source)=self.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await {
++            return Err(Error::CommittedUnavailable {
++                receipt:Box::new(journal.state.receipts.last().cloned().ok_or(Error::Binding("open receipt"))?),
++                source:Box::new(source),
++            });
++        }
++        parent.loaded=Some(loaded);
++        let host=self.ridge_host_with_scope(parent.source.profile.parameter_scope()?).map_err(SharedRidgeCellErrorV1::from)?;
++        Ok(RidgeReadoutSlotV1 {host,parent:Some(parent),journal})
++    }
++}
++impl RidgeReadoutHistoryV1 {
++    /// Historical recovery can acknowledge one complete lost-ACK frame or retire
++    /// an incomplete unacknowledged tail. It never loads/uses a model, changes an
++    /// epoch, or turns stored receipts into current grants.
++    pub fn recover(files: RidgeReadoutFilesV1, slot_id: &StableId) -> Result<Self,Error> {
++        Ok(Journal::open(files,slot_id,None)?.history())
++    }
++}
++impl RidgeReadoutSlotV1 {
++    pub fn history(&self) -> RidgeReadoutHistoryV1 { self.journal.history() }
++    /// Observation only. Every use below still reads all actual current owners.
++    pub fn version(&self) -> Result<RidgeReadoutVersionV1,Error> {
++        if self.parent.is_none() { return Err(Error::Closed); }
++        self.journal.reserve(0)?;
++        Ok(RidgeReadoutVersionV1 {
++            binding:self.journal.binding_digest,epoch:self.journal.state.epoch,
++            anchor:self.journal.anchor.ok_or(Error::Binding("uncommitted slot"))?,
++        })
++    }
++    fn require_version(&self, expected:&RidgeReadoutVersionV1) -> Result<(),Error> {
++        if &self.version()?!=expected { return Err(Error::Conflict); } Ok(())
++    }
++    /// Commit pending before native arithmetic. Three records are reserved:
++    /// begin, completion-or-abort, and a subsequent recovery epoch.
++    #[allow(clippy::too_many_arguments, reason="CAS, request and actual current owners")]
++    pub async fn begin(
++        &mut self, expected:&RidgeReadoutVersionV1, operation_id:StableId,
++        request_id:StableId, features:&[i64], ledger:&LedgerWriter,
++        owner:&LearningArtifactOwnerService, now:u64,
++    ) -> Result<PendingRidgeReadoutV1,Error> {
++        if self.journal.state.pending.is_some() { return Err(Error::Pending); }
++        self.require_version(expected)?;
++        let mut parent=self.parent.take().ok_or(Error::Closed)?;
++        let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
++        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        parent.source.profile.features_for_head(&parent.head,request_id.clone(),features)?;
++        let query=Query { operation_id:operation_id.clone(),request_id,features:features.to_vec() };
++        let request_digest=query.digest()?;
++        self.journal.reserve(3)?;
++        self.journal.append(Event::Begin(query),self.journal.state.epoch)?;
++        parent.loaded=Some(loaded); self.parent=Some(parent);
++        Ok(PendingRidgeReadoutV1 { version:self.version()?,operation_id,request_digest })
++    }
++    /// Complete one durable pending call using the actual held owner's head.
++    /// Any error or cancelled future leaves this consumer closed and preserves
++    /// the durable pending record; recovery cannot silently retry that ticket.
++    pub async fn complete(
++        &mut self, ticket:&PendingRidgeReadoutV1, ledger:&LedgerWriter,
++        owner:&LearningArtifactOwnerService, now:u64,
++    ) -> Result<RidgeReadoutResultV1,Error> {
++        let mut parent=self.parent.take().ok_or(Error::Closed)?;
++        let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
++        let pending=self.journal.state.pending.clone().ok_or(Error::Binding("no pending operation"))?;
++        if ticket.version.binding!=self.journal.binding_digest
++            || ticket.version.epoch!=self.journal.state.epoch || ticket.version.anchor!=pending.anchor
++            || ticket.operation_id!=pending.query.operation_id || ticket.request_digest!=pending.query.digest()? {
++            return Err(Error::Conflict);
++        }
++        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        let output=loaded.with_head(owner,now,|head| {
++            let features=parent.source.profile.features_for_head(head,pending.query.request_id.clone(),&pending.query.features)?;
++            Ok::<_,SharedRidgeCellErrorV1>(head.evaluate(&features)?)
++        }).map_err(SharedRidgeCellErrorV1::from)??;
++        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        let receipt=self.journal.append(Event::Complete(pending.query.operation_id,output.clone().into()),self.journal.state.epoch)?;
++        parent.loaded=Some(loaded); self.parent=Some(parent);
++        Ok(RidgeReadoutResultV1 {output,receipt})
++    }
++    /// Exact prior committed output, after new owner reads. No native forward
++    /// is repeated and a changed request cannot borrow another operation ID.
++    pub async fn readback(
++        &mut self, operation_id:&StableId, request_id:&StableId, features:&[i64],
++        ledger:&LedgerWriter, owner:&LearningArtifactOwnerService, now:u64,
++    ) -> Result<RidgeReadoutResultV1,Error> {
++        let mut parent=self.parent.take().ok_or(Error::Closed)?;
++        let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
++        let operation=self.journal.state.operations.get(operation_id).ok_or(Error::Binding("unknown operation"))?;
++        if &operation.query.request_id!=request_id || operation.query.features!=features {
++            return Err(Error::Conflict);
++        }
++        if operation.aborted { return Err(Error::Binding("operation was durably aborted")); }
++        let (output,receipt)=operation.completion.clone().ok_or(Error::Binding("operation has no completed result"))?;
++        // Preserve exact commit identity when current owner reads deny output.
++        // Metadata and recorded output cannot renew a source grant.
++        for _ in 0..2 {
++            if let Err(source)=self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await {
++                return Err(Error::CommittedUnavailable {receipt:Box::new(receipt),source:Box::new(source)});
++            }
++        }
++        parent.loaded=Some(loaded); self.parent=Some(parent);
++        Ok(RidgeReadoutResultV1 {output:output.native(),receipt})
++    }
++    /// Same-model writer fence, not parameter adoption. Pending calls must first
++    /// finish or the owner must close and perform explicit aborted recovery.
++    pub async fn advance_epoch(
++        &mut self, expected:&RidgeReadoutVersionV1, ledger:&LedgerWriter,
++        owner:&LearningArtifactOwnerService, now:u64,
++    ) -> Result<RidgeReadoutVersionV1,Error> {
++        if self.journal.state.pending.is_some() { return Err(Error::Pending); }
++        self.require_version(expected)?;
++        let mut parent=self.parent.take().ok_or(Error::Closed)?;
++        let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
++        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        let next=self.journal.state.epoch.checked_add(1).ok_or(Error::Capacity)?;
++        self.journal.append(Event::EpochAdvance,next)?;
++        parent.loaded=Some(loaded); self.parent=Some(parent);
++        self.version()
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0ea028f64a86a0d579a32b617de912b71632bb9
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs
+@@ -0,0 +1,63 @@
++//! Actual descriptor identity and same-process exclusion, before any flock.
++use std::collections::BTreeSet;
++use std::fs::{File, TryLockError};
++use std::sync::{Mutex, OnceLock};
++use codex_hepta_types::Digest32;
++use super::RidgeReadoutErrorV1 as Error;
++
++#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++struct Identity([u64; 3]);
++fn identity(file: &File) -> Result<Identity, Error> {
++    if !file.metadata()?.is_file() { return Err(Error::Binding("regular file required")); }
++    #[cfg(unix)] {
++        use std::os::unix::fs::MetadataExt;
++        let meta = file.metadata()?;
++        if meta.nlink() != 1 || meta.mode() & 0o777 != 0o600 {
++            return Err(Error::Binding("private single-link file required"));
++        }
++        Ok(Identity([1, meta.dev(), meta.ino()]))
++    }
++    #[cfg(windows)] {
++        let info = winapi_util::file::information(file)?;
++        if info.number_of_links() != 1 || info.file_attributes() & 0x400 != 0 {
++            return Err(Error::Binding("single regular Windows file required"));
++        }
++        Ok(Identity([2, u64::from(info.volume_serial_number()), info.file_index()]))
++    }
++    #[cfg(not(any(unix, windows)))] {
++        Err(Error::Binding("unsupported file identity platform"))
++    }
++}
++fn active() -> &'static Mutex<BTreeSet<Identity>> {
++    static ACTIVE: OnceLock<Mutex<BTreeSet<Identity>>> = OnceLock::new();
++    ACTIVE.get_or_init(|| Mutex::new(BTreeSet::new()))
++}
++pub(super) struct PairLease { identities: [Identity; 2], pub(super) digest: Digest32 }
++impl PairLease {
++    pub(super) fn acquire(journal: &File, witness: &File) -> Result<Self, Error> {
++        let identities = [identity(journal)?, identity(witness)?];
++        if identities[0] == identities[1] { return Err(Error::Binding("journal and witness must differ")); }
++        let mut held = active().lock().map_err(|_| Error::Binding("file registry poisoned"))?;
++        if identities.iter().any(|id| held.contains(id)) { return Err(Error::Busy); }
++        let mut bytes = Vec::new();
++        for id in identities { for value in id.0 { bytes.extend_from_slice(&value.to_be_bytes()); } }
++        held.extend(identities);
++        Ok(Self { identities, digest: Digest32::of_parts(&[b"hepta.ridge-readout.actual-file-pair.v1", &bytes]) })
++    }
++}
++impl Drop for PairLease {
++    fn drop(&mut self) {
++        if let Ok(mut held) = active().lock() { for id in self.identities { held.remove(&id); } }
++    }
++}
++pub(super) struct LockedJournal(pub(super) File);
++impl LockedJournal {
++    pub(super) fn acquire(file: File) -> Result<Self, Error> {
++        match file.try_lock() {
++            Ok(()) => Ok(Self(file)),
++            Err(TryLockError::WouldBlock) => Err(Error::Busy),
++            Err(TryLockError::Error(error)) => Err(error.into()),
++        }
++    }
++}
++impl Drop for LockedJournal { fn drop(&mut self) { let _ = self.0.unlock(); } }
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d49a9dd20a2a07a6c40d2cde9b3ae67c25b4b3e0
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs
+@@ -0,0 +1,168 @@
++//! Actual append journal + independent witness CAS. No logical sidecar authority.
++use std::io::{Read, Seek, SeekFrom, Write};
++use codex_hepta_neuron::{AnchorWitnessStore, FileAnchorWitnessStore, JournalAnchor, JournalScope};
++use codex_hepta_types::{Digest32, Generation, StableId};
++use crate::shared_ridge_restore_codec::{Reader, Wire};
++use super::files::{LockedJournal, PairLease};
++use super::state::{Event, State};
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1 as Error, RidgeReadoutFilesV1, RidgeReadoutHistoryV1, RidgeReadoutReceiptV1};
++
++const MAGIC: &[u8;8] = b"HPTRDS01";
++const MAX_FRAME: usize = 4096;
++const MAX_BYTES: u64 = 16 << 20;
++pub(super) struct Journal {
++    file: LockedJournal,
++    witness: FileAnchorWitnessStore,
++    _lease: PairLease,
++    pub(super) binding: RidgeReadoutBindingV1,
++    pub(super) binding_digest: Digest32,
++    pub(super) state: State,
++    pub(super) anchor: Option<JournalAnchor>,
++    header_digest: Digest32,
++    end: u64,
++    capacity: usize,
++    poisoned: bool,
++}
++impl Journal {
++    pub(super) fn open(files: RidgeReadoutFilesV1, slot: &StableId, expected: Option<&RidgeReadoutBindingV1>) -> Result<Self, Error> {
++        if !(3..=4096).contains(&files.record_capacity) { return Err(Error::Capacity); }
++        // Reject any overlap before try_lock: a rejected dup must never unlock
++        // an existing owner that shares the same open-file description.
++        let lease=PairLease::acquire(&files.journal,&files.witness)?;
++        let mut file=LockedJournal::acquire(files.journal)?;
++        let mut bytes=Vec::new();
++        let length=file.0.metadata()?.len();
++        if length>MAX_BYTES { return Err(Error::Capacity); }
++        let witness_length=files.witness.metadata()?.len();
++        if length==0 {
++            if witness_length!=0 { return Err(Error::Binding("empty journal with existing witness")); }
++            let binding=expected.ok_or(Error::Binding("historical journal absent"))?;
++            let mut body=Vec::new();
++            lease.digest.put(&mut body)?;
++            files.record_capacity.put(&mut body)?;
++            binding.put(&mut body)?;
++            if body.len()>MAX_FRAME { return Err(Error::Capacity); }
++            bytes.extend_from_slice(MAGIC);
++            (body.len() as u32).put(&mut bytes)?;
++            bytes.extend_from_slice(&body);
++            let digest=Digest32::of_bytes(&bytes);
++            digest.put(&mut bytes)?;
++            file.0.seek(SeekFrom::Start(0))?;
++            file.0.write_all(&bytes)?;
++            file.0.sync_all()?;
++        } else {
++            file.0.seek(SeekFrom::Start(0))?;
++            (&mut file.0).take(MAX_BYTES+1).read_to_end(&mut bytes)?;
++            if bytes.len() as u64!=length { return Err(Error::Binding("journal length changed")); }
++        }
++        let mut reader=Reader::new(&bytes);
++        if reader.take(8)?!=MAGIC { return Err(Error::Binding("journal magic")); }
++        let size=u32::get(&mut reader)? as usize;
++        if size>MAX_FRAME { return Err(Error::Capacity); }
++        let body=reader.take(size)?;
++        let header_digest=Digest32::get(&mut reader)?;
++        let header_end=12+size+32;
++        if Digest32::of_bytes(&bytes[..12+size])!=header_digest { return Err(Error::Binding("journal header checksum")); }
++        let mut header=Reader::new(body);
++        if Digest32::get(&mut header)?!=lease.digest || usize::get(&mut header)?!=files.record_capacity {
++            return Err(Error::Binding("actual file pair/capacity"));
++        }
++        let binding=RidgeReadoutBindingV1::get(&mut header)?;
++        if header.remaining()!=0 || &binding.slot_id!=slot
++            || !(1..=64).contains(&binding.feature_width) || !(1..=16).contains(&binding.action_width)
++            || expected.is_some_and(|value|value!=&binding) {
++            return Err(Error::Binding("readout binding"));
++        }
++        if witness_length==0 && bytes.len()>header_end { return Err(Error::Binding("recorded journal lost witness")); }
++        let binding_digest=binding.digest()?;
++        let scope=JournalScope {
++            scope_digest:Digest32::of_parts(&[b"hepta.ridge-readout.journal-scope.v1",binding_digest.as_array(),lease.digest.as_array()]),
++            objective_digest:binding.original_objective_digest,
++        };
++        let mut witness=FileAnchorWitnessStore::open(files.witness,scope,Generation::new(2).map_err(|_|Error::Binding("g2"))?,files.record_capacity)?;
++        let acknowledged=witness.current()?;
++        let mut state=State::default();
++        let mut anchor=None;
++        let mut offset=header_end;
++        while offset<bytes.len() {
++            if bytes.len()-offset<4 { break; }
++            let frame_size=u32::from_be_bytes(bytes[offset..offset+4].try_into().map_err(|_|Error::Binding("frame length"))?) as usize;
++            if !(49..=MAX_FRAME).contains(&frame_size) { return Err(Error::Binding("journal frame size")); }
++            let end=offset.checked_add(4+frame_size+32).ok_or(Error::Capacity)?;
++            if end>bytes.len() { break; }
++            let frame=&bytes[offset+4..offset+4+frame_size];
++            let digest=Digest32::from_array(bytes[end-32..end].try_into().map_err(|_|Error::Binding("frame digest"))?);
++            if digest!=Digest32::of_parts(&[b"hepta.ridge-readout.frame.v1",header_digest.as_array(),frame]) {
++                return Err(Error::Binding("journal frame checksum"));
++            }
++            let mut input=Reader::new(frame);
++            let sequence=u64::get(&mut input)?;
++            let predecessor=Digest32::get(&mut input)?;
++            let epoch=u64::get(&mut input)?;
++            let event=Event::get(&mut input)?;
++            let previous: Option<JournalAnchor>=anchor;
++            if input.remaining()!=0 || sequence!=previous.map_or(1,|v|v.sequence+1)
++                || predecessor!=previous.map_or(Digest32::ZERO,|v|v.checkpoint_digest)
++                || sequence>files.record_capacity as u64 {
++                return Err(Error::Binding("journal predecessor/sequence"));
++            }
++            let next=JournalAnchor { sequence,checkpoint_digest:digest };
++            state.apply(event,epoch,next,&binding)?;
++            anchor=Some(next); offset=end;
++        }
++        let ack_sequence=acknowledged.map_or(0,|v|v.sequence);
++        if let Some(ack)=acknowledged {
++            let actual=state.receipts.get((ack.sequence-1) as usize)
++                .ok_or(Error::Binding("journal below acknowledged witness"))?;
++            if actual.checkpoint_digest!=ack.checkpoint_digest { return Err(Error::Binding("witness prefix mismatch")); }
++        }
++        let complete_count=state.receipts.len() as u64;
++        if complete_count>ack_sequence+1 || complete_count<ack_sequence {
++            return Err(Error::Binding("unacknowledged journal sequence"));
++        }
++        let partial=offset<bytes.len();
++        if partial && complete_count!=ack_sequence { return Err(Error::Binding("multiple unacknowledged tails")); }
++        if complete_count==ack_sequence+1 {
++            file.0.sync_data()?;
++            witness.compare_and_swap(acknowledged,anchor.ok_or(Error::Binding("missing complete frame"))?)?;
++        }
++        // Only incomplete, unacknowledged bytes after a proven witness prefix
++        // may be retired. A full invalid frame is retained and rejected above.
++        if partial { file.0.set_len(offset as u64)?; file.0.sync_data()?; }
++        Ok(Self { file,witness,_lease:lease,binding,binding_digest,state,anchor,
++            header_digest,end:offset as u64,capacity:files.record_capacity,poisoned:false })
++    }
++    pub(super) fn reserve(&self, records: usize) -> Result<(), Error> {
++        if self.poisoned { return Err(Error::Closed); }
++        if self.state.receipts.len().checked_add(records).is_none_or(|n|n>self.capacity)
++            || self.end.checked_add((records*(MAX_FRAME+36)) as u64).is_none_or(|n|n>MAX_BYTES) {
++            return Err(Error::Capacity);
++        } Ok(())
++    }
++    pub(super) fn append(&mut self, event: Event, epoch: u64) -> Result<RidgeReadoutReceiptV1, Error> {
++        self.reserve(1)?;
++        let sequence=self.anchor.map_or(1,|v|v.sequence+1);
++        let mut frame=Vec::new();
++        sequence.put(&mut frame)?;
++        self.anchor.map_or(Digest32::ZERO,|v|v.checkpoint_digest).put(&mut frame)?;
++        epoch.put(&mut frame)?;
++        event.put(&mut frame)?;
++        if frame.len()>MAX_FRAME { return Err(Error::Capacity); }
++        let digest=Digest32::of_parts(&[b"hepta.ridge-readout.frame.v1",self.header_digest.as_array(),&frame]);
++        let next=JournalAnchor { sequence,checkpoint_digest:digest };
++        let mut state=self.state.clone();
++        state.apply(event,epoch,next,&self.binding)?;
++        let mut bytes=Vec::new();
++        (frame.len() as u32).put(&mut bytes)?;
++        bytes.extend_from_slice(&frame); digest.put(&mut bytes)?;
++        self.poisoned=true;
++        if self.file.0.seek(SeekFrom::End(0))?!=self.end { return Err(Error::Binding("journal changed outside owner")); }
++        self.file.0.write_all(&bytes)?; self.file.0.sync_data()?;
++        self.witness.compare_and_swap(self.anchor,next)?;
++        self.end+=bytes.len() as u64; self.anchor=Some(next); self.state=state; self.poisoned=false;
++        self.state.receipts.last().cloned().ok_or(Error::Binding("missing committed receipt"))
++    }
++    pub(super) fn history(&self) -> RidgeReadoutHistoryV1 {
++        RidgeReadoutHistoryV1 { binding:self.binding.clone(),epoch:self.state.epoch,records:self.state.receipts.clone() }
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6e861206f0f4a222158d54fdd99eed7d1fa4308
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs
+@@ -0,0 +1,137 @@
++//! Deterministic journal transitions and exact native output encoding.
++use std::collections::BTreeMap;
++use std::sync::Arc;
++use codex_hepta_neuron::{CellHeadOutputV1, JournalAnchor};
++use codex_hepta_types::{Digest32, StableId};
++use crate::shared_ridge_restore_codec::{Reader, Wire};
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1 as Error, RidgeReadoutRecordKindV1 as Kind, RidgeReadoutReceiptV1};
++
++macro_rules! wire_struct {
++    ($ty:ty { $($field:ident),+ $(,)? }) => {
++        impl Wire for $ty {
++            fn put(&self, bytes: &mut Vec<u8>) -> Result<(), crate::SharedRidgeRestoreErrorV1> {
++                $(self.$field.put(bytes)?;)+ Ok(())
++            }
++            fn get(input: &mut Reader<'_>) -> Result<Self, crate::SharedRidgeRestoreErrorV1> {
++                Ok(Self { $($field: Wire::get(input)?,)+ })
++            }
++        }
++    };
++}
++wire_struct!(RidgeReadoutBindingV1 {
++    slot_id, cell_id, artifact_id, manifest_digest, payload_digest, head_digest,
++    exact_parent_digest, memory_owner_domain, original_objective_digest, running_g2_source_frontier,
++    feature_width, action_width
++});
++impl RidgeReadoutBindingV1 {
++    pub(super) fn digest(&self) -> Result<Digest32, Error> {
++        let mut bytes = Vec::new(); self.put(&mut bytes)?;
++        Ok(Digest32::of_parts(&[b"hepta.ridge-readout.g2-binding.v1", &bytes]))
++    }
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(super) struct Query {
++    pub(super) operation_id: StableId, pub(super) request_id: StableId, pub(super) features: Vec<i64>,
++}
++wire_struct!(Query { operation_id, request_id, features });
++impl Query {
++    pub(super) fn digest(&self) -> Result<Digest32, Error> {
++        let mut bytes = Vec::new(); self.put(&mut bytes)?;
++        Ok(Digest32::of_parts(&[b"hepta.ridge-readout.request.v1", &bytes]))
++    }
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(super) struct Output {
++    cell_id: StableId, head_digest: Digest32, action_digest: Digest32,
++    logits: Vec<i64>, value: i64, uncertainty: i64, abstain: u8,
++}
++wire_struct!(Output { cell_id, head_digest, action_digest, logits, value, uncertainty, abstain });
++impl From<CellHeadOutputV1> for Output {
++    fn from(v: CellHeadOutputV1) -> Self {
++        Self { cell_id:v.cell_id, head_digest:v.head_digest, action_digest:v.action_digest,
++            logits:v.action_logits_q24.to_vec(), value:v.value_q24, uncertainty:v.uncertainty_q24, abstain:u8::from(v.abstain) }
++    }
++}
++impl Output {
++    pub(super) fn native(&self) -> CellHeadOutputV1 {
++        CellHeadOutputV1 { cell_id:self.cell_id.clone(), head_digest:self.head_digest,
++            action_digest:self.action_digest, action_logits_q24:Arc::from(self.logits.clone()),
++            value_q24:self.value, uncertainty_q24:self.uncertainty, abstain:self.abstain==1 }
++    }
++    fn validate(&self, binding: &RidgeReadoutBindingV1) -> Result<(), Error> {
++        let limit = 8_i64 << 24;
++        if self.cell_id != binding.cell_id || self.head_digest != binding.head_digest
++            || self.action_digest.is_zero() || self.logits.len()!=binding.action_width
++            || self.logits.iter().chain([&self.value,&self.uncertainty]).any(|v| !(-limit..=limit).contains(v))
++            || self.uncertainty<0 || self.abstain>1 {
++            return Err(Error::Binding("recorded output binding/range"));
++        } Ok(())
++    }
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(super) enum Event { Bootstrap, EpochAdvance, Begin(Query), Complete(StableId, Output), Aborted(StableId) }
++impl Event {
++    pub(super) fn put(&self, bytes: &mut Vec<u8>) -> Result<(), Error> {
++        match self {
++            Self::Bootstrap => 0_u8.put(bytes)?,
++            Self::EpochAdvance => 1_u8.put(bytes)?,
++            Self::Begin(q) => { 2_u8.put(bytes)?; q.put(bytes)?; }
++            Self::Complete(id,out) => { 3_u8.put(bytes)?; id.put(bytes)?; out.put(bytes)?; }
++            Self::Aborted(id) => { 4_u8.put(bytes)?; id.put(bytes)?; }
++        } Ok(())
++    }
++    pub(super) fn get(input: &mut Reader<'_>) -> Result<Self, Error> {
++        Ok(match u8::get(input)? {
++            0=>Self::Bootstrap, 1=>Self::EpochAdvance, 2=>Self::Begin(Query::get(input)?),
++            3=>Self::Complete(StableId::get(input)?,Output::get(input)?),
++            4=>Self::Aborted(StableId::get(input)?),
++            _=>return Err(Error::Binding("journal event tag")),
++        })
++    }
++}
++#[derive(Clone)]
++pub(super) struct Pending { pub(super) query: Query, pub(super) anchor: JournalAnchor }
++#[derive(Clone)]
++pub(super) struct Operation {
++    pub(super) query: Query,
++    pub(super) completion: Option<(Output, RidgeReadoutReceiptV1)>,
++    pub(super) aborted: bool,
++}
++#[derive(Clone, Default)]
++pub(super) struct State {
++    pub(super) epoch: u64,
++    pub(super) pending: Option<Pending>,
++    pub(super) operations: BTreeMap<StableId, Operation>,
++    pub(super) receipts: Vec<RidgeReadoutReceiptV1>,
++}
++impl State {
++    pub(super) fn apply(&mut self, event: Event, epoch: u64, anchor: JournalAnchor, binding: &RidgeReadoutBindingV1) -> Result<(), Error> {
++        let (kind, operation_id) = match &event {
++            Event::Bootstrap => (Kind::Bootstrap,None),
++            Event::EpochAdvance => (Kind::EpochAdvance,None),
++            Event::Begin(q) => (Kind::Begin,Some(q.operation_id.clone())),
++            Event::Complete(id,_) => (Kind::Complete,Some(id.clone())),
++            Event::Aborted(id) => (Kind::Aborted,Some(id.clone())),
++        };
++        let receipt = RidgeReadoutReceiptV1 { sequence:anchor.sequence,checkpoint_digest:anchor.checkpoint_digest,epoch,operation_id,kind };
++        match event {
++            Event::Bootstrap if self.epoch==0 && epoch==1 && anchor.sequence==1 => self.epoch=1,
++            Event::EpochAdvance if self.epoch>0 && self.pending.is_none() && self.epoch.checked_add(1)==Some(epoch) => self.epoch=epoch,
++            Event::Begin(query) if self.epoch>0 && epoch==self.epoch && self.pending.is_none() && query.features.len()==binding.feature_width && !self.operations.contains_key(&query.operation_id) => {
++                self.operations.insert(query.operation_id.clone(),Operation { query:query.clone(),completion:None,aborted:false });
++                self.pending=Some(Pending { query, anchor });
++            }
++            Event::Complete(id,output) if epoch==self.epoch && self.pending.as_ref().is_some_and(|p|p.query.operation_id==id) => {
++                output.validate(binding)?;
++                self.operations.get_mut(&id).ok_or(Error::Binding("missing operation"))?.completion=Some((output,receipt.clone()));
++                self.pending=None;
++            }
++            Event::Aborted(id) if epoch==self.epoch && self.pending.as_ref().is_some_and(|p|p.query.operation_id==id) => {
++                self.operations.get_mut(&id).ok_or(Error::Binding("missing operation"))?.aborted=true;
++                self.pending=None;
++            }
++            _=>return Err(Error::Binding("journal transition")),
++        }
++        self.receipts.push(receipt); Ok(())
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..65c1f6b2fdee9b027e600113106ae1235e286547
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs
+@@ -0,0 +1,77 @@
++//! Public bounded readout records. These are history, never grants or CNS adoption.
++use std::fs::File;
++use codex_hepta_neuron::{CellHeadOutputV1, JournalAnchor, WitnessStoreError};
++use codex_hepta_types::{Digest32, StableId};
++use crate::SharedRidgeCellErrorV1;
++
++/// Native host-owned handles. No path or authority is decoded from the journal.
++pub struct RidgeReadoutFilesV1 {
++    pub journal: File,
++    pub witness: File,
++    /// Native host budget, persisted exactly; valid range is 3..=4096 records.
++    pub record_capacity: usize,
++}
++
++#[derive(Debug, thiserror::Error)]
++pub enum RidgeReadoutErrorV1 {
++    #[error("ridge readout owner: {0}")] Owner(#[from] SharedRidgeCellErrorV1),
++    #[error("ridge readout I/O: {0}")] Io(#[from] std::io::Error),
++    #[error("ridge readout witness: {0}")] Witness(#[from] WitnessStoreError),
++    #[error("ridge readout encoding: {0}")] Codec(#[from] crate::SharedRidgeRestoreErrorV1),
++    #[error("ridge readout binding: {0}")] Binding(&'static str),
++    #[error("ridge readout capacity")] Capacity,
++    #[error("ridge readout file already owned")] Busy,
++    #[error("ridge readout consumer closed")] Closed,
++    #[error("ridge readout epoch/checkpoint conflict")] Conflict,
++    #[error("ridge readout operation pending")] Pending,
++    #[error("ridge readout commit retained but consumer unavailable: {source}")]
++    CommittedUnavailable { receipt: Box<RidgeReadoutReceiptV1>, source: Box<SharedRidgeCellErrorV1> },
++}
++
++/// Exact g2 readout binding, not a full CellDefinition or canonical CNS slot.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutBindingV1 {
++    pub slot_id: StableId,
++    pub cell_id: StableId,
++    pub artifact_id: StableId,
++    pub manifest_digest: Digest32,
++    pub payload_digest: Digest32,
++    pub head_digest: Digest32,
++    pub exact_parent_digest: Digest32,
++    /// Native Memory owner namespace; current grants still require actual reads.
++    pub memory_owner_domain: Digest32,
++    pub original_objective_digest: Digest32,
++    pub running_g2_source_frontier: Digest32,
++    pub feature_width: usize,
++    pub action_width: usize,
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum RidgeReadoutRecordKindV1 { Bootstrap, EpochAdvance, Begin, Complete, Aborted }
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutReceiptV1 {
++    pub sequence: u64, pub checkpoint_digest: Digest32, pub epoch: u64,
++    pub operation_id: Option<StableId>, pub kind: RidgeReadoutRecordKindV1,
++}
++/// An opaque compare-and-swap observation from this actual readout owner.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutVersionV1 {
++    pub(crate) binding: Digest32, pub(crate) epoch: u64, pub(crate) anchor: JournalAnchor,
++}
++impl RidgeReadoutVersionV1 {
++    pub fn epoch(&self) -> u64 { self.epoch }
++    pub fn checkpoint_digest(&self) -> Digest32 { self.anchor.checkpoint_digest }
++}
++/// Ticket for one already durable pending call; it does not authorize effects.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct PendingRidgeReadoutV1 {
++    pub(crate) version: RidgeReadoutVersionV1,
++    pub(crate) operation_id: StableId,
++    pub(crate) request_digest: Digest32,
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutResultV1 { pub output: CellHeadOutputV1, pub receipt: RidgeReadoutReceiptV1 }
++/// Readable after source withdrawal. Outputs require the live readback interface.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutHistoryV1 {
++    pub binding: RidgeReadoutBindingV1, pub epoch: u64, pub records: Vec<RidgeReadoutReceiptV1>,
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+index cf41ee70b14473f8c590e3b593b0021642268709..c358f8fd029e5b0f2e80d6211bcade97d67205ba 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -161,6 +161,14 @@ pub struct AgentdSharedReplayHostV1 {
+ }
+ 
+ impl AgentdSharedReplayHostV1 {
++    pub(crate) fn ridge_memory_owner(&self) -> &Arc<CognitiveStore> {
++        &self.source
++    }
++
++    pub(crate) fn ridge_host_with_scope(&self, parameter_scope: String) -> Result<Self, SharedTerminalCellError> {
++        Self::new(Arc::clone(&self.source), self.consumer.clone(), parameter_scope, self.consumer.agent_id().clone())
++    }
++
+     pub(crate) fn require_native_consumer(
+         &self,
+         agent_id: &AgentId,
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f0e34c41f01d33cc98736dc4eedfffb057ec7cb
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs
+@@ -0,0 +1,245 @@
++//! Real-owner descendant grants, exact members and cancellation regression.
++use super::*;
++use codex_hepta_agentd::{CurrentPublishedRidgeParent, DescendantRidgeReplayHostV2, FixedAnchorRidgeStateV1, PreparedDescendantRidgeInputV2};
++use std::sync::atomic::{AtomicUsize, Ordering};
++use tracing::instrument::WithSubscriber;
++
++async fn original(r: &Ready) -> (CurrentPublishedRidgeParent, FixedAnchorRidgeStateV1, DescendantRidgeReplayHostV2) {
++    let mut p = r.parent().await;
++    let state = r.host.prepare_fixed_anchor_ridge_state_v1(&mut p, &r.experiment.owner, &r.owner, &[], 50).await.unwrap();
++    let host = r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.unwrap();
++    (p, state, host)
++}
++async fn grant(r: &Ready, source: &SharedExperienceUseV1, host: &DescendantRidgeReplayHostV2) -> SharedExperienceUseV1 {
++    r.store.grant_shared_experience(&r.memory_owner, &SharedExperienceGrantV1 {
++        memory_id: source.memory().id.memory_id.clone(),
++        memory_revision: source.memory().id.revision,
++        consumer: source.consumer().clone(),
++        purpose: SharedExperiencePurposeV1::Replay {
++            parameter_scope: host.target().parameter_scope().to_owned(),
++            artifact_consumer: source.consumer().agent_id().clone(),
++        },
++        expires_at_unix_seconds: source.expires_at_unix_seconds(),
++    }, 0).await.unwrap()
++}
++async fn authorized(r: &Ready) -> (CurrentPublishedRidgeParent, DescendantRidgeReplayHostV2, PreparedDescendantRidgeInputV2, SharedExperienceUseV1) {
++    let (mut p, state, host) = original(r).await;
++    let source = grant(r, &r.current, &host).await;
++    let batch = r.batch(&source, r.experiment.dataset.clone());
++    let prepared = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &[batch], 50).await.unwrap();
++    (p, host, prepared, source)
++}
++
++#[tokio::test]
++async fn descendant_explicit_grants_preserve_exact_members_and_objective() {
++    let r = Ready::new(500).await;
++    let registry = r.owner.registry().snapshot();
++    let records = r.experiment.owner.records().unwrap();
++    let (mut p, state, host) = original(&r).await;
++    let before = state.snapshot().unwrap().clone();
++    let source = grant(&r, &r.current, &host).await;
++    let mut prepared = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner,
++        &[r.batch(&source, r.experiment.dataset.clone())], 50).await.unwrap();
++    assert_eq!(prepared.snapshot().unwrap(), &before);
++    assert_eq!(prepared.summary().member_count, 2);
++    assert_ne!(prepared.summary().training_closure_frontier, prepared.summary().running_g2_source_frontier);
++    host.revalidate_descendant_ridge_sources_v2(&mut prepared, &mut p, &r.experiment.owner, &r.owner, 50).await.unwrap();
++    assert_eq!(prepared.snapshot().unwrap(), &before);
++    assert_eq!(r.owner.registry().snapshot(), registry);
++    assert_eq!(r.experiment.owner.records().unwrap(), records);
++    assert_eq!(p.generation().get(), 2);
++}
++
++#[tokio::test]
++async fn descendant_requires_new_relation_and_original_recipient() {
++    let r = Ready::new(500).await;
++    let wrong = AgentId::parse("00000000-0000-4000-8000-000000000099").unwrap();
++    assert!(AgentdSharedReplayHostV1::new(r.store.clone(), r.current.consumer().clone(),
++        fixture::profile().parameter_scope().unwrap(), wrong.clone()).is_err());
++    let wrong_consumer = FederationConsumerAccess::new(wrong.clone(), r.current.consumer().workspace_sha256().clone());
++    let other_host = AgentdSharedReplayHostV1::new(r.store.clone(), wrong_consumer,
++        fixture::profile().parameter_scope().unwrap(), wrong).unwrap();
++    let mut p = r.parent().await;
++    assert!(other_host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    assert!(r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    for old_policy in [true, false] {
++        let (mut p, state, host) = original(&r).await;
++        let source = grant(&r, &r.current, &host).await;
++        let mut batch = r.batch(&source, r.experiment.dataset.clone());
++        if old_policy { batch.policy_id = r.current.policy_id().clone(); }
++        else { batch.relations = r.experiment.signed.clone(); }
++        assert!(host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &[batch], 50).await.is_err());
++        assert!(r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    }
++}
++
++#[tokio::test]
++async fn descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail() {
++    let mut r = Ready::new(500).await;
++    let (mut p, state, host) = original(&r).await;
++    let source = grant(&r, &r.current, &host).await;
++    let (wrapper, _) = r.wrapper("descendant-wrapper", &fixture::content()).await;
++    let wrapper = grant(&r, &wrapper, &host).await;
++    let batches = [r.batch(&source, r.experiment.dataset.clone()), r.batch(&wrapper, r.experiment.dataset.clone())];
++    let first = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &batches, 50).await.unwrap();
++    let (mut p, state, _) = original(&r).await;
++    let mut reversed = batches.to_vec(); reversed.reverse();
++    let second = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &reversed, 50).await.unwrap();
++    assert_eq!(first.summary(), second.summary());
++    assert_eq!(first.snapshot().unwrap(), second.snapshot().unwrap());
++    assert_eq!(first.summary().member_count, 2);
++    let mut body = fixture::content();
++    r.append_equal_decision("descendant-third", &mut body);
++    let (third, _) = r.wrapper("descendant-third-wrapper", &body).await;
++    let dataset = freeze(&r.experiment.owner, "descendant-all-three");
++    let mut p = r.parent().await;
++    let state = r.host.prepare_fixed_anchor_ridge_state_v1(&mut p, &r.experiment.owner, &r.owner,
++        &[r.batch(&third, dataset.clone())], 50).await.unwrap();
++    assert_eq!(state.snapshot().unwrap().members.len(), 3);
++    assert!(host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &batches, 50).await.is_err());
++    let mut p = r.parent().await;
++    let state = r.host.prepare_fixed_anchor_ridge_state_v1(&mut p, &r.experiment.owner, &r.owner,
++        &[r.batch(&third, dataset.clone())], 50).await.unwrap();
++    let source = grant(&r, &third, &host).await;
++    let full = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner,
++        &[r.batch(&source, dataset)], 50).await.unwrap();
++    assert_eq!(full.summary().member_count, 3);
++    let (mut p, state, _) = original(&r).await;
++    let mut changed = fixture::content();
++    changed["observations"][0]["features_q24"][0] = serde_json::json!(fixture::Q);
++    let (changed, _) = r.wrapper("descendant-conflict", &changed).await;
++    let changed = grant(&r, &changed, &host).await;
++    assert!(host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner,
++        &[r.batch(&changed, r.experiment.dataset.clone())], 50).await.is_err());
++}
++
++#[tokio::test]
++async fn descendant_old_and_new_grants_remain_independent_live_obligations() {
++    for revoke_old in [true, false] {
++        let r = Ready::new(500).await;
++        let (mut p, host, mut prepared, new_source) = authorized(&r).await;
++        let (revoked, retained) = if revoke_old { (&r.current, &new_source) } else { (&new_source, &r.current) };
++        r.store.revoke_shared_experience(&r.memory_owner, revoked).await.unwrap();
++        r.store.revalidate_shared_experience(retained).await.unwrap();
++        assert!(host.revalidate_descendant_ridge_sources_v2(&mut prepared, &mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++        assert!(prepared.snapshot().is_err());
++        assert!(r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    }
++}
++
++pub(super) async fn cloned_store(r: &Ready) -> (tempfile::TempDir, Arc<CognitiveStore>) {
++    use sqlx::Connection;
++    let root = tempfile::tempdir().unwrap();
++    let destination = root.path().join(r.store.path().canonicalize().unwrap().strip_prefix(r._root.path().canonicalize().unwrap()).unwrap());
++    std::fs::create_dir_all(destination.parent().unwrap()).unwrap();
++    let options = sqlx::sqlite::SqliteConnectOptions::new().filename(r.store.path());
++    let mut connection = sqlx::SqliteConnection::connect_with(&options).await.unwrap();
++    sqlx::query("VACUUM main INTO ?").bind(destination.to_str().unwrap()).execute(&mut connection).await.unwrap();
++    connection.close().await.unwrap();
++    #[cfg(unix)] {
++        use std::os::unix::fs::PermissionsExt;
++        std::fs::set_permissions(&destination, std::fs::Permissions::from_mode(0o600)).unwrap();
++    }
++    let store = reopen(&root, &r.current).await;
++    let actual = store.read_shared_experience(r.current.consumer(), r.current.policy_id(), r.current.purpose()).await.unwrap();
++    assert_eq!(actual, r.current, "other real owner has byte-equal receipt values");
++    (root, store)
++}
++
++#[tokio::test]
++async fn descendant_equal_receipts_in_another_real_memory_cannot_replace_composition() {
++    let r = Ready::new(500).await;
++    let (mut p, host_a, mut prepared, _) = authorized(&r).await;
++    let (_other_root, store_b) = cloned_store(&r).await;
++    let host_b = host(store_b, &r.current);
++    assert!(host_b.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    let (snapshot, payload) = r.publication.parameter_files(&r.owner, &r.request);
++    let mut p = host_b.read_current_published_ridge_parent(&r.pin, &r.experiment.owner, &r.owner, &r.request, snapshot, payload, 50).await.unwrap();
++    let descendant_b = host_b.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.unwrap();
++    assert_eq!(descendant_b.target(), host_a.target(), "descriptor equality is not owner authority");
++    assert!(descendant_b.revalidate_descendant_ridge_sources_v2(&mut prepared, &mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    assert!(prepared.snapshot().is_err());
++    assert!(host_b.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++}
++
++/// Observe real SQLx completion events, without replacing an owner or query.
++#[derive(Clone)]
++pub(super) struct SourceQueryCounter {
++    pub(super) count: Arc<AtomicUsize>,
++    pub(super) stop_after: usize,
++    pub(super) notify: Arc<tokio::sync::Notify>,
++}
++impl tracing::Subscriber for SourceQueryCounter {
++    fn enabled(&self, _: &tracing::Metadata<'_>) -> bool { true }
++    fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id { tracing::span::Id::from_u64(1) }
++    fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
++    fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
++    fn enter(&self, _: &tracing::span::Id) {}
++    fn exit(&self, _: &tracing::span::Id) {}
++    fn event(&self, event: &tracing::Event<'_>) {
++        struct Query(bool);
++        impl tracing::field::Visit for Query {
++            fn record_debug(&mut self, _: &tracing::field::Field, value: &dyn std::fmt::Debug) {
++                let text = format!("{value:?}");
++                self.0 |= text.contains("SELECT") && text.contains("shared_experience_use_events");
++            }
++            fn record_str(&mut self, _: &tracing::field::Field, value: &str) {
++                self.0 |= value.contains("SELECT") && value.contains("shared_experience_use_events");
++            }
++        }
++        let mut query = Query(false); event.record(&mut query);
++        if query.0 && self.count.fetch_add(1, Ordering::SeqCst) + 1 == self.stop_after { self.notify.notify_one(); }
++    }
++}
++#[tokio::test]
++async fn descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared() {
++    let r = Ready::new(500).await;
++    let (mut p, state, host) = original(&r).await;
++    let source = grant(&r, &r.current, &host).await;
++    let batches = [r.batch(&source, r.experiment.dataset.clone())];
++    let measure = SourceQueryCounter { count: Arc::new(AtomicUsize::new(0)), stop_after: usize::MAX, notify: Arc::new(tokio::sync::Notify::new()) };
++    r.host.prepare_fixed_anchor_ridge_state_v1(&mut p, &r.experiment.owner, &r.owner, &[], 50).with_subscriber(measure.clone()).await.unwrap();
++    let original_queries = measure.count.load(Ordering::SeqCst);
++    assert!(original_queries > 0, "real SQLx completion events must be observed");
++    let observer = SourceQueryCounter { count: Arc::new(AtomicUsize::new(0)), stop_after: original_queries + 1, notify: Arc::new(tokio::sync::Notify::new()) };
++    {
++        let future = host.prepare_descendant_ridge_sources_v2(state, &mut p, &r.experiment.owner, &r.owner, &batches, 50).with_subscriber(observer.clone());
++        tokio::pin!(future);
++        tokio::select! {
++            biased;
++            _ = observer.notify.notified() => {},
++            result = &mut future => panic!("must cancel inside new-source reads, got success={}", result.is_ok()),
++        }
++    }
++    assert!(observer.count.load(Ordering::SeqCst) > original_queries);
++    assert!(r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++    let (mut p, host, mut prepared, _) = authorized(&r).await;
++    let observer = SourceQueryCounter { count: Arc::new(AtomicUsize::new(0)), stop_after: original_queries + 1, notify: Arc::new(tokio::sync::Notify::new()) };
++    {
++        let future = host.revalidate_descendant_ridge_sources_v2(&mut prepared, &mut p, &r.experiment.owner, &r.owner, 50).with_subscriber(observer.clone());
++        tokio::pin!(future);
++        tokio::select! {
++            biased;
++            _ = observer.notify.notified() => {},
++            result = &mut future => panic!("must cancel a new-source read, got success={}", result.is_ok()),
++        }
++    }
++    assert!(prepared.snapshot().is_err());
++    assert!(r.host.ridge_descendant_target_v2(&mut p, &r.experiment.owner, &r.owner, 50).await.is_err());
++}
++
++#[tokio::test]
++async fn descendant_enforces_union_bound_with_real_new_grants() {
++    let r=Ready::new(500).await;
++    let (mut p,state,host)=original(&r).await;
++    let mut batches=Vec::new();
++    for i in 0..63 {
++        let (wrapper,_)=r.wrapper(&format!("bounded-descendant-{i}"),&fixture::content()).await;
++        let source=grant(&r,&wrapper,&host).await;
++        batches.push(r.batch(&source,r.experiment.dataset.clone()));
++    }
++    assert!(matches!(host.prepare_descendant_ridge_sources_v2(
++        state,&mut p,&r.experiment.owner,&r.owner,&batches,50).await,
++        Err(SharedRidgeCellErrorV1::Binding("descendant 64-source union"))));
++    assert!(r.host.ridge_descendant_target_v2(&mut p,&r.experiment.owner,&r.owner,50).await.is_err());
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+index 1a8c12ff6b1d2063397c5b09b1abb497e5ae7885..d8896cda200d216a6aa2be1e7afa23a2b4813cb9 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+@@ -532,3 +532,9 @@ async fn exact_64_dependency_boundary_retains_every_old_source() {
+ 
+ #[path = "shared_ridge_fixed_anchor.rs"]
+ mod fixed_anchor;
++
++#[path = "shared_ridge_descendant.rs"]
++mod descendant;
++
++#[path = "shared_ridge_readout.rs"]
++mod readout;
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..59f5da32bd5599c0699d3c47be2e2292b9496814
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs
+@@ -0,0 +1,293 @@
++//! Real g2 readout, actual durable files and current-owner failure boundaries.
++use super::*;
++use codex_hepta_agentd::{RidgeReadoutFilesV1, RidgeReadoutHistoryV1, RidgeReadoutRecordKindV1, RidgeReadoutSlotV1};
++use std::fs::{File, OpenOptions};
++use std::io::Write;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use tracing::instrument::WithSubscriber;
++
++struct Files { root:tempfile::TempDir, capacity:usize }
++impl Files {
++    fn new(capacity:usize)->Self { Self {root:tempfile::tempdir().unwrap(),capacity} }
++    fn file(&self,name:&str)->File {
++        let mut options=OpenOptions::new();
++        options.read(true).write(true).create(true).truncate(false);
++        #[cfg(unix)] { use std::os::unix::fs::OpenOptionsExt; options.mode(0o600); }
++        options.open(self.root.path().join(name)).unwrap()
++    }
++    fn handles(&self)->RidgeReadoutFilesV1 {
++        RidgeReadoutFilesV1 {journal:self.file("journal"),witness:self.file("witness"),record_capacity:self.capacity}
++    }
++    fn bytes(&self,name:&str)->Vec<u8> { std::fs::read(self.root.path().join(name)).unwrap() }
++    fn replace(&self,name:&str,bytes:&[u8]) {
++        let mut file=self.file(name); file.set_len(0).unwrap(); file.write_all(bytes).unwrap(); file.sync_all().unwrap();
++    }
++}
++async fn open(r:&Ready,files:&Files)->RidgeReadoutSlotV1 {
++    r.host.open_ridge_readout_slot_v1(id("readout-slot"),r.parent().await,files.handles(),
++        &r.experiment.owner,&r.owner,50).await.unwrap()
++}
++async fn reopen_ready(r:Ready)->Ready {
++    let Ready {_root,store,memory_owner,current,experiment,host,publication,owner,request,pin}=r;
++    drop(host); drop(store); drop(owner);
++    let store=reopen(&_root,&current).await;
++    let host=super::host(store.clone(),&current);
++    let owner=LearningArtifactOwnerService::open(publication.config.clone()).unwrap();
++    let Experiment {_files,owner:ledger,dataset,records,signed}=experiment;
++    let frontier=ledger.witness_frontier().unwrap(); drop(ledger);
++    let experiment=Experiment {owner:_files.recover_writer(64,frontier),_files,dataset,records,signed};
++    Ready {_root,store,memory_owner,current,experiment,host,publication,owner,request,pin}
++}
++
++#[tokio::test]
++async fn readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let registry=r.owner.registry().snapshot();
++    let records=r.experiment.owner.records().unwrap();
++    let (snapshot,payload)=r.publication.parameter_files(&r.owner,&r.request);
++    let mut reference=r.host.load_ridge(&r.pin,&r.experiment.owner,&r.owner,&r.request,snapshot,payload,50).await.unwrap();
++    let expected=r.host.predict_ridge(&mut reference,&r.experiment.owner,&r.owner,id("readout-query"),&[-fixture::Q,0,0],50).await.unwrap();
++    drop(reference);
++    let mut slot=open(&r,&files).await;
++    let initial=slot.version().unwrap();
++    let pending=slot.begin(&initial,id("readout-operation"),id("readout-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    assert!(slot.advance_epoch(&initial,&r.experiment.owner,&r.owner,50).await.is_err());
++    let output=slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.unwrap();
++    assert_eq!(output.output,expected);
++    let history=slot.history();
++    assert_eq!(history.records.len(),3);
++    assert_eq!(r.owner.registry().snapshot(),registry);
++    assert_eq!(r.experiment.owner.records().unwrap(),records);
++    drop(slot);
++    let r=reopen_ready(r).await;
++    let mut slot=open(&r,&files).await;
++    assert_eq!(slot.version().unwrap().epoch(),2);
++    assert!(slot.begin(&initial,id("stale-epoch"),id("stale-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.is_err());
++    let actual=slot.readback(&id("readout-operation"),&id("readout-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    assert_eq!(actual,output);
++    assert_eq!(&slot.history().records[..3],history.records.as_slice());
++    assert!(slot.readback(&id("readout-operation"),&id("different-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.is_err());
++    assert!(slot.version().is_err());
++}
++
++#[tokio::test]
++async fn readout_pending_is_durable_and_recovery_reserves_abort_and_epoch() {
++    let r=Ready::new(500).await;
++    let files=Files::new(4);
++    let mut slot=open(&r,&files).await;
++    let version=slot.version().unwrap();
++    let pending=slot.begin(&version,id("pending-operation"),id("pending-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    let history=slot.history();
++    assert_eq!(history.records.last().unwrap().kind,RidgeReadoutRecordKindV1::Begin);
++    drop(slot);
++    let mut slot=open(&r,&files).await;
++    assert_eq!(slot.history().records.iter().map(|x|x.kind.clone()).collect::<Vec<_>>(),
++        vec![RidgeReadoutRecordKindV1::Bootstrap,RidgeReadoutRecordKindV1::Begin,RidgeReadoutRecordKindV1::Aborted,RidgeReadoutRecordKindV1::EpochAdvance]);
++    assert_eq!(slot.version().unwrap().epoch(),2);
++    assert!(slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.is_err());
++    assert!(slot.version().is_err());
++    drop(slot);
++    let history=RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap();
++    assert_eq!(history.records.len(),4);
++    assert!(r.host.open_ridge_readout_slot_v1(id("readout-slot"),r.parent().await,files.handles(),&r.experiment.owner,&r.owner,50).await.is_err());
++    assert_eq!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap(),history);
++}
++
++#[tokio::test]
++async fn readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let original=files.handles();
++    let duplicate=RidgeReadoutFilesV1 {journal:original.journal.try_clone().unwrap(),witness:original.witness.try_clone().unwrap(),record_capacity:32};
++    let overlap=RidgeReadoutFilesV1 {journal:original.journal.try_clone().unwrap(),witness:files.file("other-witness"),record_capacity:32};
++    let swapped=RidgeReadoutFilesV1 {journal:original.witness.try_clone().unwrap(),witness:original.journal.try_clone().unwrap(),record_capacity:32};
++    let mut slot=r.host.open_ridge_readout_slot_v1(id("readout-slot"),r.parent().await,original,&r.experiment.owner,&r.owner,50).await.unwrap();
++    for other in [duplicate,overlap,swapped] {
++        assert!(RidgeReadoutHistoryV1::recover(other,&id("readout-slot")).is_err());
++    }
++    let version=slot.version().unwrap();
++    let pending=slot.begin(&version,id("after-dup"),id("after-dup-query"),&[fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.unwrap();
++    drop(slot);
++    let copy=Files::new(32);
++    copy.replace("journal",&files.bytes("journal")); copy.replace("witness",&files.bytes("witness"));
++    assert!(RidgeReadoutHistoryV1::recover(copy.handles(),&id("readout-slot")).is_err());
++    assert_eq!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap().records.len(),3);
++}
++
++#[tokio::test]
++async fn readout_complete_lost_ack_is_recovered_without_a_second_completion() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let mut slot=open(&r,&files).await;
++    let pending=slot.begin(&slot.version().unwrap(),id("lost-ack"),id("lost-ack-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    let witness_before_completion=files.bytes("witness");
++    let output=slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.unwrap();
++    let journal_completed=files.bytes("journal");
++    let witness_completed=files.bytes("witness");
++    drop(slot);
++    // Real file fault image: complete journal frame persisted, independent
++    // witness still at the immediately previous acknowledged begin.
++    files.replace("witness",&witness_before_completion);
++    let history=RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap();
++    assert_eq!(history.records.last(),Some(&output.receipt));
++    assert_eq!(files.bytes("journal"),journal_completed);
++    assert_eq!(files.bytes("witness"),witness_completed);
++    let mut slot=open(&r,&files).await;
++    let actual=slot.readback(&id("lost-ack"),&id("lost-ack-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    assert_eq!(actual,output);
++    assert_eq!(slot.history().records.iter().filter(|r|r.kind==RidgeReadoutRecordKindV1::Complete).count(),1);
++}
++
++#[tokio::test]
++async fn readout_partial_tail_repair_requires_the_real_witness_prefix() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let slot=open(&r,&files).await;
++    let history=slot.history(); drop(slot);
++    let original=files.bytes("journal");
++    let mut partial=original.clone(); partial.extend_from_slice(&[0,0,0]);
++    files.replace("journal",&partial);
++    assert_eq!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap(),history);
++    assert_eq!(files.bytes("journal"),original);
++    let truncated=&original[..original.len()-1];
++    files.replace("journal",truncated);
++    assert!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).is_err());
++    assert_eq!(files.bytes("journal"),truncated);
++    files.replace("journal",&original);
++    let mut corrupt=original.clone();
++    *corrupt.last_mut().unwrap()^=1;
++    files.replace("journal",&corrupt);
++    assert!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).is_err());
++    assert_eq!(files.bytes("journal"),corrupt);
++}
++
++#[tokio::test]
++async fn readout_withdrawal_closes_output_but_keeps_exact_committed_history() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let mut slot=open(&r,&files).await;
++    let pending=slot.begin(&slot.version().unwrap(),id("withdrawn-result"),id("withdrawn-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    let output=slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.unwrap();
++    let history=slot.history();
++    r.store.revoke_shared_experience(&r.memory_owner,&r.current).await.unwrap();
++    let denied=slot.readback(&id("withdrawn-result"),&id("withdrawn-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.unwrap_err();
++    match denied {
++        codex_hepta_agentd::RidgeReadoutErrorV1::CommittedUnavailable {receipt,..} => assert_eq!(*receipt,output.receipt),
++        other => panic!("must preserve committed receipt: {other}"),
++    }
++    assert!(slot.version().is_err());
++    assert_eq!(slot.history(),history);
++    assert_eq!(history.records.last(),Some(&output.receipt));
++    drop(slot);
++    assert_eq!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap(),history);
++    let (snapshot,payload)=r.publication.parameter_files(&r.owner,&r.request);
++    assert!(r.host.read_current_published_ridge_parent(&r.pin,&r.experiment.owner,&r.owner,&r.request,snapshot,payload,50).await.is_err());
++}
++
++#[tokio::test]
++async fn readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail() {
++    let r=Ready::new(60).await;
++    let files=Files::new(32);
++    let slot=open(&r,&files).await; let history=slot.history(); drop(slot);
++    let (_root,store)=super::descendant::cloned_store(&r).await;
++    let other=super::host(store,&r.current);
++    let (snapshot,payload)=r.publication.parameter_files(&r.owner,&r.request);
++    let parent=other.read_current_published_ridge_parent(&r.pin,&r.experiment.owner,&r.owner,&r.request,snapshot,payload,50).await.unwrap();
++    assert!(other.open_ridge_readout_slot_v1(id("readout-slot"),parent,files.handles(),&r.experiment.owner,&r.owner,50).await.is_err());
++    assert_eq!(RidgeReadoutHistoryV1::recover(files.handles(),&id("readout-slot")).unwrap(),history);
++
++    let mut slot=open(&r,&files).await;
++    let foreign=publication::PublicationFixture::new(id("other-readout-trainer"));
++    let owner=LearningArtifactOwnerService::open(foreign.config.clone()).unwrap();
++    assert!(slot.begin(&slot.version().unwrap(),id("wrong-artifact"),id("wrong-artifact-query"),&[0,0,0],&r.experiment.owner,&owner,50).await.is_err());
++    assert!(slot.version().is_err()); drop(slot);
++    let mut slot=open(&r,&files).await;
++    let pending=slot.begin(&slot.version().unwrap(),id("expiring"),id("expiring-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    assert!(slot.complete(&pending,&r.experiment.owner,&r.owner,60).await.is_err());
++    assert!(slot.version().is_err());
++    assert_eq!(slot.history().records.last().unwrap().kind,RidgeReadoutRecordKindV1::Begin);
++}
++
++#[tokio::test]
++async fn readout_cancel_during_post_forward_owner_read_keeps_durable_pending() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let mut slot=open(&r,&files).await;
++    let pending=slot.begin(&slot.version().unwrap(),id("cancelled"),id("cancelled-query"),&[-fixture::Q,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++    let observer=super::descendant::SourceQueryCounter {
++        count:Arc::new(AtomicUsize::new(0)),stop_after:2,notify:Arc::new(tokio::sync::Notify::new()),
++    };
++    {
++        let future=slot.complete(&pending,&r.experiment.owner,&r.owner,50).with_subscriber(observer.clone());
++        tokio::pin!(future);
++        tokio::select! {
++            biased;
++            _=observer.notify.notified()=>{},
++            result=&mut future=>panic!("must cancel at post-forward source read, success={}",result.is_ok()),
++        }
++    }
++    assert!(observer.count.load(Ordering::SeqCst)>=2);
++    assert!(slot.version().is_err());
++    let history=slot.history();
++    assert_eq!(history.records.last().unwrap().kind,RidgeReadoutRecordKindV1::Begin);
++    assert!(!history.records.iter().any(|r|r.kind==RidgeReadoutRecordKindV1::Complete));
++    drop(slot);
++    let slot=open(&r,&files).await;
++    assert_eq!(slot.history().records.iter().map(|r|r.kind.clone()).collect::<Vec<_>>(),
++        vec![RidgeReadoutRecordKindV1::Bootstrap,RidgeReadoutRecordKindV1::Begin,RidgeReadoutRecordKindV1::Aborted,RidgeReadoutRecordKindV1::EpochAdvance]);
++}
++
++#[tokio::test]
++async fn readout_ledger_correction_and_unlearning_close_pending_use() {
++    for unlearning in [false,true] {
++        let mut r=Ready::new(500).await;
++        let files=Files::new(32);
++        let mut slot=open(&r,&files).await;
++        let pending=slot.begin(&slot.version().unwrap(),id("ledger-pending"),id("ledger-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.unwrap();
++        let artifact=slot.history().binding.artifact_id;
++        let owner=&mut r.experiment.owner;
++        if unlearning {
++            let request=UnlearningLineageRequestV1 {
++                record_id:id("readout-unlearn"),lineage_id:id("readout-lineage"),
++                source_record_id:id("first.decision"),dataset_snapshot_id:r.experiment.dataset.snapshot.snapshot_id.clone(),
++                dataset_digest:r.experiment.dataset.snapshot.dataset_digest,artifact_id:artifact,reason_digest:digest("readout-withdrawal"),
++            };
++            let evidence=sign(owner.verifier(),"privacy-owner",LearningEvidenceRoleV1::UnlearningAuthority,&unlearning_signing_payload_v1(&request));
++            let head=owner.witness_frontier().unwrap().anchor.chain_digest;
++            owner.append_unlearning(head,request,&r.experiment.dataset,&evidence,50).unwrap();
++        } else {
++            let mut correction=outcome("first.corrected","first.corrected.outcome",Some("first.outcome"),1);
++            correction.episode_id=id("first.episode");
++            let evidence=sign(owner.verifier(),"observer",LearningEvidenceRoleV1::Observer,&outcome_signing_payload_v2(&correction));
++            let head=owner.witness_frontier().unwrap().anchor.chain_digest;
++            owner.append_outcome(head,correction,&evidence,50).unwrap();
++        }
++        assert!(slot.complete(&pending,&r.experiment.owner,&r.owner,50).await.is_err());
++        assert!(slot.version().is_err());
++        assert_eq!(slot.history().records.last().unwrap().kind,RidgeReadoutRecordKindV1::Begin);
++    }
++}
++#[tokio::test]
++async fn readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail() {
++    let r=Ready::new(500).await;
++    let files=Files::new(32);
++    let mut slot=open(&r,&files).await;
++    let other_files=Fixture::new();
++    let binding=digest("readout-other-ledger");
++    let backend=DurableLedger::create(other_files.file("ledger"),binding,64).unwrap();
++    let witness=LedgerWitnessStore::create(other_files.file("witness"),binding).unwrap();
++    let (root,signed)=support::signed_trust_fixture();
++    let trust=activate_learning_trust(&root,signed,None,50).unwrap();
++    let other=LedgerWriter::from_durable(backend,witness,trust,&other_files.directory(),&other_files.directory()).unwrap();
++    assert_ne!(other.binding_digest(),r.experiment.owner.binding_digest());
++    assert!(slot.begin(&slot.version().unwrap(),id("wrong-ledger"),id("wrong-ledger-query"),&[0,0,0],&other,&r.owner,50).await.is_err());
++    assert!(slot.version().is_err());
++    let files=Files::new(3);
++    let mut slot=open(&r,&files).await;
++    let history=slot.history();
++    assert!(slot.begin(&slot.version().unwrap(),id("capacity"),id("capacity-query"),&[0,0,0],&r.experiment.owner,&r.owner,50).await.is_err());
++    assert_eq!(slot.history(),history);
++    assert!(slot.version().is_err());
++}

@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.runtime-owner.raw-tool-authority.v1",
+  "scope": "Actual terminal status and launch outputs for scoped cleanup/final seal preparation; includes failed metadata freeze before schema correction. These are not additional functional test executions.",
+  "entries": [
+    {
+      "store_key": "ridgeOwner9cFixStartV1",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/nice -n 15 /opt/homebrew/bin/python3 /private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/run-fix-v1.py\"\n    ],\n    \"created_unix_ms\": 1797917339462,\n    \"cwd\": \"/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c396f46-d253-7f9b\",\n    \"idempotency_key\": \"ridge-owner-9c-scoped-just-fix-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c396f46-d253-7f9b\",\n    \"request_digest\": \"55c16468ac27ae3bec91cadece4ef5ed97a72acd02348c7822342b71d7def307\",\n    \"request_fingerprint\": 6179330564456689211,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c396f46-d253-7f9b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 67453,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c396f46-d253-7f9b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFixStatus2",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797917568468,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c396f46-d253-7f9b\",\n  \"launch_nonce\": \"55cfdd659f9222b020dbb40c275b8fef\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 14543,\n      \"stored\": 14543\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFmtStartV1",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/nice -n 15 /opt/homebrew/bin/python3 /private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/run-fmt-v1.py\"\n    ],\n    \"created_unix_ms\": 1797917759510,\n    \"cwd\": \"/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c3fd816-d253-8029\",\n    \"idempotency_key\": \"ridge-owner-9c-scoped-just-fmt-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c3fd816-d253-8029\",\n    \"request_digest\": \"a71a396197ce4d19ca103147cc5475731c61e48822bd9dbfff6ac2014e59378f\",\n    \"request_fingerprint\": 12040999645049933081,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c3fd816-d253-8029\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 2354,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c3fd816-d253-8029\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFmtTerminalV1_0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917762356,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c3fd816-d253-8029\",\n  \"launch_nonce\": \"fe9d65dadea2d34338d7e6fc9cc0633e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 17057,\n      \"stored\": 17057\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFinalFreezeStart",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 - <<'PY'\\nimport os,pathlib,hashlib,json,subprocess,shutil,xml.etree.ElementTree as ET\\nR=pathlib.Path('/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc');S=R/'source';O=R/'final-source';O.mkdir()\\nfr=json.loads((R/'fmt-v1/RESULT.json').read_bytes());assert fr['exit_code']==0 and not fr['unexpected_changes']\\nbase=json.loads((R/'BASE_SOURCE_MANIFEST.json').read_bytes()); prior=json.loads((R/'gate-source-attempt3/FULL_SOURCE_MANIFEST.json').read_bytes()); bm={f['path']:f for f in base['entries']}\\ndef raw(p):return os.readlink(p).encode() if p.is_symlink() else p.read_bytes()\\nchanged=[f['path'] for f in prior['files'] if f['path'] not in bm or hashlib.sha256(raw(S/f['path'])).hexdigest()!=bm[f['path']]['sha256']]\\nassert len(changed)==17\\nenv=dict(os.environ,GIT_INDEX_FILE=str(O/'index'))\\ndef git(*a):return subprocess.check_output(['/usr/bin/git',*a],cwd=S,env=env)\\ngit('read-tree',base['tree']);git('add','--',*changed)\\ntree=git('write-tree').decode().strip();code=git('rev-parse',tree+':codex-rs').decode().strip()\\nfiles=[]\\nfor record in git('ls-files','--stage','-z').split(b'\\\\0'):\\n if not record:continue\\n meta,p=record.decode().split('\\\\t',1);mode,blob,stage=meta.split();assert stage=='0'\\n buf=raw(S/p);assert hashlib.sha1(b'blob '+str(len(buf)).encode()+b'\\\\0'+buf).hexdigest()==blob\\n files.append({'path':p,'mode':mode,'blob':blob,'type':'blob','bytes':len(buf),'sha256':hashlib.sha256(buf).hexdigest()})\\nassert len(files)==13603\\nfor p in changed:\\n q=O/'changed-source'/p;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(S/p,q)\\nm={'schema':'hepta.full-source-manifest.v1','base_tree':base['tree'],'tree':tree,'codex_tree':code,'files':files}\\nmb=(json.dumps(m,indent=2)+'\\\\n').encode();(O/'FULL_SOURCE_MANIFEST.json').write_bytes(mb)\\npatch=git('diff','--cached','--binary','--full-index',base['tree']);(O/'c1-c2-final.patch').write_bytes(patch)\\npin={f['path']:f for f in files};details=[pin[p] for p in changed]\\nout={'tree':tree,'codex_tree':code,'source_count':len(files),'manifest_sha256':hashlib.sha256(mb).hexdigest(),'patch_bytes':len(patch),'patch_sha256':hashlib.sha256(patch).hexdigest(),'changed_files':details,'tested_tree':prior['tree'],'mechanical_changes':'one retained Clippy method reference, thirteen rustfmt-modified files; fifteen Rust files selected','post_format_functional_tests':False}\\n(O/'FREEZE.json').write_text(json.dumps(out,indent=2)+'\\\\n')\\ncases={}\\nfor a in ['attempt2','attempt3']:\\n x=ET.fromstring((R/f'gate-{a}/junit.xml').read_bytes())\\n cases[a]={'root_attributes':x.attrib,'suites':[s.attrib for s in x.iter('testsuite')],'cases':[{'name':c.attrib.get('name'),'classname':c.attrib.get('classname'),'time':c.attrib.get('time'),'children':[k.tag for k in c]} for c in x.iter('testcase')]}\\n(R/'GATE_CASES_V1.json').write_text(json.dumps(cases,indent=2)+'\\\\n')\\nprint(json.dumps(out))\\nPY\"\n    ],\n    \"created_unix_ms\": 1797917808628,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c4097f4-d253-803c\",\n    \"idempotency_key\": \"ridge-owner-9c-final-source-freeze-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c4097f4-d253-803c\",\n    \"request_digest\": \"4c529a51ac716dfbda9a606e15a628a559049ee41807596d119a85e7d74d648f\",\n    \"request_fingerprint\": 5499627770548940283,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c4097f4-d253-803c\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 3064,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c4097f4-d253-803c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFinalFreezeResult0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917812549,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c4097f4-d253-803c\",\n  \"launch_nonce\": \"6fc2e6afe49e795ae7af70e92439e0cd\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 4733,\n      \"stored\": 4733\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3Result0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917060966,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a29c352e51-d253-7f54\",\n  \"launch_nonce\": \"b42fdb2e4a91d84457fbae5ef887f179\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 91,\n      \"stored\": 91\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3Result1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29c352e51-d253-7f54\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737464696e3e222c206c696e6520352c20696e203c6d6f64756c653e0a4b65794572726f723a202766696c6573270a\",\n    \"eof\": true,\n    \"next_offset\": 91,\n    \"offset\": 0,\n    \"size\": 91,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 5, in <module>\\nKeyError: 'files'\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3CorrectedStart",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 - <<'PY'\\nimport os,pathlib,hashlib,json,subprocess,shutil\\nR=pathlib.Path('/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc');S=R/'source';O=R/'gate-source-attempt3'\\nassert O.is_dir() and not list(O.iterdir());O.rename(R/'gate-source-attempt3-schema-failed')\\nO.mkdir()\\nbase=json.loads((R/'BASE_SOURCE_MANIFEST.json').read_bytes())\\nprior=json.loads((R/'gate-source-attempt2/FULL_SOURCE_MANIFEST.json').read_bytes())\\nbm={f['path']:f for f in base['entries']}\\npaths=[f['path'] for f in prior['files']]\\ndef raw(p):return os.readlink(p).encode() if p.is_symlink() else p.read_bytes()\\nchanged=[p for p in paths if p not in bm or hashlib.sha256(raw(S/p)).hexdigest()!=bm[p]['sha256']]\\nassert len(changed)==17,changed\\nenv=dict(os.environ,GIT_INDEX_FILE=str(O/'index'))\\ndef git(*a):return subprocess.check_output(['/usr/bin/git',*a],cwd=S,env=env)\\nbase_tree='8a93482db2f40823ed85ddbdb7a16adedb122411';assert base['tree']==base_tree\\ngit('read-tree',base_tree);git('add','--',*changed)\\ntree=git('write-tree').decode().strip();code=git('rev-parse',tree+':codex-rs').decode().strip()\\nfiles=[]\\nfor record in git('ls-files','--stage','-z').split(b'\\\\0'):\\n if not record:continue\\n meta,p=record.decode().split('\\\\t',1);mode,blob,stage=meta.split();assert stage=='0'\\n data=raw(S/p)\\n assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\\\0'+data).hexdigest()==blob,p\\n files.append({'path':p,'mode':mode,'blob':blob,'type':'blob','bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})\\nassert len(files)==13603\\nfor p in changed:\\n q=O/'changed-source'/p;q.parent.mkdir(parents=True,exist_ok=True)\\n if (S/p).is_symlink():q.symlink_to(os.readlink(S/p))\\n else:shutil.copy2(S/p,q)\\nm={'schema':'hepta.full-source-manifest.v1','base_tree':base_tree,'tree':tree,'codex_tree':code,'files':files}\\nmb=(json.dumps(m,indent=2)+'\\\\n').encode();(O/'FULL_SOURCE_MANIFEST.json').write_bytes(mb)\\npatch=git('diff','--cached','--binary','--full-index',base_tree);(O/'combined-9c1-9c2.patch').write_bytes(patch)\\nout={'tree':tree,'codex_tree':code,'source_count':len(files),'manifest_sha256':hashlib.sha256(mb).hexdigest(),'patch_bytes':len(patch),'patch_sha256':hashlib.sha256(patch).hexdigest(),'changed_files':changed,'gate':'attempt3; 18 new integration cases, full binary; not yet executed','prior_freeze_schema_error_job':'1a29c352e51-d253-7f54'}\\n(O/'FREEZE.json').write_text(json.dumps(out,indent=2)+'\\\\n');print(json.dumps(out))\\nPY\"\n    ],\n    \"created_unix_ms\": 1797917154464,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c369ca0-d253-7f66\",\n    \"idempotency_key\": \"ridge-owner-9c-freeze-gate-attempt3-schema-corrected\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c369ca0-d253-7f66\",\n    \"request_digest\": \"5e0a869ef504d39e1c98ff53fbde0ef5a6addedb8797798d52cf058521a05b31\",\n    \"request_fingerprint\": 6776376606606021534,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c369ca0-d253-7f66\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 64609,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c369ca0-d253-7f66\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "store_key": "ridgeOwner9cFreezeAttempt3Corrected0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797917157408,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c369ca0-d253-7f66\",\n  \"launch_nonce\": \"9be9d2448d11c6b3a3407088b5392765\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1421,\n      \"stored\": 1421\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    }
+  ]
+}

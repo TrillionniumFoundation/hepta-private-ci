@@ -1,0 +1,24 @@
+--- core-v1/shared_ridge_readout.rs
++++ core-v2/shared_ridge_readout.rs
+@@ -153,13 +153,19 @@
+     ) -> Result<RidgeReadoutResultV1,Error> {
+         let mut parent=self.parent.take().ok_or(Error::Closed)?;
+         let mut loaded=parent.loaded.take().ok_or(Error::Closed)?;
+-        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
+         let operation=self.journal.state.operations.get(operation_id).ok_or(Error::Binding("unknown operation"))?;
+         if &operation.query.request_id!=request_id || operation.query.features!=features {
+             return Err(Error::Conflict);
+         }
++        if operation.aborted { return Err(Error::Binding("operation was durably aborted")); }
+         let (output,receipt)=operation.completion.clone().ok_or(Error::Binding("operation has no completed result"))?;
+-        self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await?;
++        // Preserve exact commit identity when current owner reads deny output.
++        // Metadata and recorded output cannot renew a source grant.
++        for _ in 0..2 {
++            if let Err(source)=self.host.check_ridge_parent_current(&parent,&mut loaded,ledger,owner,now).await {
++                return Err(Error::CommittedUnavailable {receipt:Box::new(receipt),source:Box::new(source)});
++            }
++        }
+         parent.loaded=Some(loaded); self.parent=Some(parent);
+         Ok(RidgeReadoutResultV1 {output:output.native(),receipt})
+     }

@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/opt/homebrew/bin/just",
+    "fix",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--offline"
+  ],
+  "source_tree": "3de7cedf61f1988001d000e78bec445c3bb45427",
+  "source_manifest_sha256": "f4b94a6a96837d1497724cbc395a87f86c0ec50498dd16b4d22bcf7dcb19c6c4",
+  "start_unix": 1797917341.249111,
+  "environment": {
+    "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/target-9c-rust196-main",
+    "CARGO_NET_OFFLINE": "true",
+    "TMPDIR": "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/tmp-9c-main",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_INCREMENTAL": null
+  },
+  "exit_code": 0,
+  "wall_seconds": 227.18103194236755,
+  "child_user_cpu_seconds": 307.618974,
+  "child_system_cpu_seconds": 64.775753,
+  "child_maxrss_bytes_darwin": 1894629376,
+  "changed": [
+    {
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "before_sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576",
+      "after_sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+      "before_sha256": "65149b2d53761b1b545b46ff8e7680eb545a70020383aaf738d439fc9335cb6f",
+      "after_sha256": "9608e4855145817a6793a930550352876b7062551d74fb7481fe77a09c23b026"
+    }
+  ],
+  "patch_sha256": "28b32a872353acc335095fb542f27257443b674038e27b02b4cb8e15ddd4447d",
+  "log_sha256": "5902869bbb3af1af5b8c202b0b52fcb95de8d9c372c6aafdbe3d46b783c787eb",
+  "log_bytes": 96299
+}

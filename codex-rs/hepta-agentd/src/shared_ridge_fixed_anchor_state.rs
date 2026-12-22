@@ -24,6 +24,10 @@ use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
 
 #[path = "shared_ridge_fixed_anchor_codec.rs"]
 mod codec;
+#[path = "shared_ridge_descendant_sources.rs"]
+mod descendant_sources;
+pub use descendant_sources::DescendantRidgeInputSummaryV2;
+pub use descendant_sources::PreparedDescendantRidgeInputV2;
 
 /// Expected identity retained independently by the host, outside checkpoint
 /// bytes. It is not a permission, monotonic checkpoint owner or trusted clock.

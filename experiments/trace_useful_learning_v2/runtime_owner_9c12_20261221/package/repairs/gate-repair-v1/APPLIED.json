@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.ridge-owner.gate-repair-applied.v1",
+  "prior_result": {
+    "attempt": "attempt2",
+    "command": [
+      "/opt/homebrew/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "decision_replay_binding",
+      "--locked",
+      "--offline",
+      "--test-threads",
+      "2"
+    ],
+    "manifest_sha256": "9d14a8773297898dfa285bd1b8c15cdcfe5dcaa9e07a71a65d38624ed728a95b",
+    "tree": "8e967f72fd7cae571becd20b0abcdbfc4538b421",
+    "codex_tree": "bb2494854e2b5f13d4e9d622445e3dc349321ceb",
+    "source_count": 13603,
+    "start_unix": 1797915788.0900521,
+    "environment": {
+      "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/target-9c-rust196-main",
+      "CARGO_NET_OFFLINE": "true",
+      "TMPDIR": "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/tmp-9c-main",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "RUSTC_WRAPPER": null,
+      "RUSTC_WORKSPACE_WRAPPER": null,
+      "CARGO_BUILD_TARGET": null,
+      "CARGO_INCREMENTAL": null
+    },
+    "scope": "new main 9C source; no retired Linux gate retry; unchanged normal just/nextest local profile",
+    "exit_code": 100,
+    "wall_seconds": 420.71950578689575,
+    "child_user_cpu_seconds": 595.503037,
+    "child_system_cpu_seconds": 80.271853,
+    "child_maxrss_bytes_darwin": 3764158464,
+    "source_mismatches": [],
+    "log_bytes": 108043,
+    "log_sha256": "76870d17791f981643fc449f9365181678d65ef27b2c4723e5000d7c17d64353",
+    "junit_sha256": "57ea39d6c429b158315a4c66a58086ad2f95051d4cc5fd1810ec98f0c59bd49a"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_parent.rs",
+      "before_sha256": "d0ae809e73f59958732158b222f766bab35b186ec63e981c2efa27ffc80fd2e9",
+      "after_sha256": "1c190a61322b74f6e0364ccf6b827440cc5f168879e87a34d840eb2b69f50411",
+      "bytes": 6784
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+      "before_sha256": "53544708ca1bf0741f36be29e88b6464dd78a03400cdab35892ad39d157b8bdb",
+      "after_sha256": "65149b2d53761b1b545b46ff8e7680eb545a70020383aaf738d439fc9335cb6f",
+      "bytes": 12996
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+      "before_sha256": "96cbead37307c2130b220f31e9a79f81d210443052fee4bf0877f5ec50643423",
+      "after_sha256": "b74d1cb25ace77eb9fdcaa36bd7be1c681cc31adee9a0f6aaeeac9ace7a1871f",
+      "bytes": 11240
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+      "before_sha256": "6dcb1866c76637f276da640ee9cecf14a2555b0602fc5af90baafd312c7f357e",
+      "after_sha256": "7104db9544c5039d90de3cf6a1358a9290b46d8422fdca61ca0961be90d5ea46",
+      "bytes": 16411
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs",
+      "before_sha256": "e6d53e061233c10aa10181a628095cc5414584b11229db244d69a88c98c96129",
+      "after_sha256": "47fc49a720ead864ebb6ea53e42e9168d98b376f1c0001bd8536d70fd29dbedb",
+      "bytes": 17425
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "before_sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "after_sha256": "6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb",
+      "bytes": 4898
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "before_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+      "after_sha256": "178b2241eda990c4d11519bc13d0ff38f1a2d22f519e237b35ccf09c3a001389",
+      "bytes": 419848
+    }
+  ],
+  "patch_sha256": "0d8e6f4710672d5f846db2cb611e18fa82dbef5be7c85067d6e7774b54fb9dcb",
+  "phase_dependencies": [
+    {
+      "path": "codex-rs/state/src/sqlite.rs",
+      "bytes": 16455,
+      "sha256": "4ff52d83222048daac4ec9257f579a3f8fa9571a365c010611c045a5b001740e"
+    },
+    {
+      "path": "codex-rs/third_party/sqlx-sqlite-0.9.0/src/connection/worker.rs",
+      "bytes": 22669,
+      "sha256": "f121f11f767f44af2a942851ead9025c3747d02b382ff64158bfd1ed32c4bb34"
+    }
+  ],
+  "lock_change": "only codex-hepta-agentd dev dependency edge to already-locked tracing-subscriber; package versions and sources unchanged"
+}

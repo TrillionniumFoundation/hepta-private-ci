@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.runtime-owner.root-installation-check.v1",
+  "source_tree": "45caf5b958603099b5e0ed19745fa2d8d1c53647",
+  "codex_tree": "5ee4032550726466e550087f3015dbf110788a8b",
+  "tested_tree": "3de7cedf61f1988001d000e78bec445c3bb45427",
+  "source_paths_checked": 13603,
+  "source_bytes_checked": 215991241,
+  "source_manifest_sha256": "3c2d20c1afaa2f7c7474554c47edd13123d9cb2a3bd5b9d51b1ab17064630a6e",
+  "changed_source_paths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_parent.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs"
+  ],
+  "independently_reconstructed_three_whole_trees_and_codex_trees": true,
+  "single_clippy_method_reference_verified": true,
+  "unrelated_clippy_edits_restored": true,
+  "actual_gate_cases": [
+    {
+      "job": "1a29c21bd22-d253-7e38",
+      "exit_code": 100,
+      "run_cases": 61,
+      "unique_passes": 58,
+      "stdout_sha256": "fadaf1d2427c6370b4daa1d2558c0866d82d0506e24386807091c8bc63304006",
+      "exit_sha256": "8b1fbfe1005a73beb6e53af841fe9c89e6efeb1cc535d5b241ce88de4e588222"
+    },
+    {
+      "job": "1a29c370495-d253-7f6c",
+      "exit_code": 0,
+      "run_cases": 62,
+      "unique_passes": 62,
+      "stdout_sha256": "c1d142b098621d34cf835261b78a5330d27c96db8b8272262e04843a757f4313",
+      "exit_sha256": "2abc81604c52d18efa69bd304ebbd9960e5d5333037416f783189e6091c2ae8f"
+    }
+  ],
+  "new_functional_runs": 0,
+  "checker_sha256": "ad20273ba2dcff3ddec85ac84751c142e2f7b256d63d61f4ff45d97097c47cb7"
+}

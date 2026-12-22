@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="61" skipped="0" failures="3" errors="0" uuid="490549b3-1e42-4199-8a46-35eab1187aa7" timestamp="2026-12-22T13:09:37.246+08:00" time="31.554">
+    <testsuite name="codex-hepta-agentd::decision_replay_binding" tests="61" skipped="0" errors="0" failures="3">
+        <testcase name="dataset_records_and_original_decision_support_cannot_be_substituted" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.247+08:00" time="0.185"/>
+        <testcase name="actual_replay_revision_scope_consumer_and_owner_are_exact" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.247+08:00" time="0.222"/>
+        <testcase name="incomplete_duplicate_extra_and_other_dataset_relations_are_rejected" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.436+08:00" time="0.111"/>
+        <testcase name="real_owner_relation_preserves_distinct_commitments_and_canonical_order" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.470+08:00" time="0.151"/>
+        <testcase name="ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.547+08:00" time="1.684"/>
+        <testcase name="ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:37.621+08:00" time="1.740"/>
+        <testcase name="ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:39.231+08:00" time="1.652"/>
+        <testcase name="ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:39.360+08:00" time="1.651"/>
+        <testcase name="ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:40.883+08:00" time="1.669"/>
+        <testcase name="ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:41.012+08:00" time="1.784"/>
+        <testcase name="ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:42.552+08:00" time="1.941"/>
+        <testcase name="ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:44.493+08:00" time="1.549"/>
+        <testcase name="ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:42.799+08:00" time="3.772"/>
+        <testcase name="ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:46.042+08:00" time="1.476"/>
+        <testcase name="ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:46.574+08:00" time="1.707"/>
+        <testcase name="ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:48.281+08:00" time="1.905"/>
+        <testcase name="ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:47.518+08:00" time="2.799"/>
+        <testcase name="ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:50.186+08:00" time="0.486"/>
+        <testcase name="ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:50.672+08:00" time="0.483"/>
+        <testcase name="ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:50.317+08:00" time="0.996"/>
+        <testcase name="ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:51.156+08:00" time="0.173"/>
+        <testcase name="ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:51.313+08:00" time="0.592"/>
+        <testcase name="ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:51.329+08:00" time="0.615"/>
+        <testcase name="ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:51.905+08:00" time="0.615"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:51.944+08:00" time="0.696">
+            <failure message="thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854731) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854731) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5:
+real SQLx completion events must be observed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <rerunFailure timestamp="2026-12-22T13:09:52.644+08:00" time="0.691" message="thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854758) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854758) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5:
+real SQLx completion events must be observed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+                <system-out>
+running 1 test
+test ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.68s
+
+</system-out>
+                <system-err>
+thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854758) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5:
+real SQLx completion events must be observed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+test ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.68s
+
+</system-out>
+            <system-err>
+thread &apos;ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared&apos; (80854731) panicked at hepta-agentd/tests/support/shared_ridge_descendant.rs:203:5:
+real SQLx completion events must be observed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:52.520+08:00" time="1.238"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:53.335+08:00" time="0.658"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:53.759+08:00" time="0.643"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:54.401+08:00" time="0.600"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:53.994+08:00" time="1.328"/>
+        <testcase name="ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:55.001+08:00" time="0.838"/>
+        <testcase name="ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:55.323+08:00" time="0.658"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:55.981+08:00" time="0.626"/>
+        <testcase name="ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:55.839+08:00" time="0.970"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:56.607+08:00" time="0.563"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:56.809+08:00" time="0.638"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:57.171+08:00" time="0.690"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:57.447+08:00" time="0.697"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:57.861+08:00" time="0.670"/>
+        <testcase name="ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:58.144+08:00" time="0.734"/>
+        <testcase name="ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:58.879+08:00" time="0.638"/>
+        <testcase name="ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:59.516+08:00" time="0.744"/>
+        <testcase name="ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:09:58.531+08:00" time="2.745"/>
+        <testcase name="ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:00.260+08:00" time="0.648">
+            <failure message="thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855411) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855411) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33:
+must cancel at post-forward source read, success=true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <rerunFailure timestamp="2026-12-22T13:10:00.910+08:00" time="0.619" message="thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855485) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855485) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33:
+must cancel at post-forward source read, success=true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+                <system-out>
+running 1 test
+test ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.61s
+
+</system-out>
+                <system-err>
+thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855485) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33:
+must cancel at post-forward source read, success=true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+test ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.64s
+
+</system-out>
+            <system-err>
+thread &apos;ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending&apos; (80855411) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:228:33:
+must cancel at post-forward source read, success=true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:01.276+08:00" time="0.747"/>
+        <testcase name="ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:01.532+08:00" time="0.733"/>
+        <testcase name="ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:02.265+08:00" time="0.776"/>
+        <testcase name="ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:02.028+08:00" time="1.412"/>
+        <testcase name="ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:03.041+08:00" time="0.810"/>
+        <testcase name="ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:03.440+08:00" time="0.896"/>
+        <testcase name="ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:03.852+08:00" time="0.764"/>
+        <testcase name="ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:04.336+08:00" time="0.767"/>
+        <testcase name="ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:05.103+08:00" time="0.157"/>
+        <testcase name="ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:05.260+08:00" time="0.496"/>
+        <testcase name="ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:05.756+08:00" time="0.562"/>
+        <testcase name="ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:04.616+08:00" time="0.807">
+            <failure message="thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855758) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855758) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5:
+assertion failed: slot.complete(&amp;pending, &amp;r.experiment.owner, &amp;r.owner, 60).await.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <rerunFailure timestamp="2026-12-22T13:10:05.425+08:00" time="0.931" message="thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855926) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5" type="test failure with exit code 101">thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855926) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5:
+assertion failed: slot.complete(&amp;pending, &amp;r.experiment.owner, &amp;r.owner, 60).await.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+                <system-out>
+running 1 test
+test ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.92s
+
+</system-out>
+                <system-err>
+thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855926) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5:
+assertion failed: slot.complete(&amp;pending, &amp;r.experiment.owner, &amp;r.owner, 60).await.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+test ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail ... FAILED
+
+failures:
+
+failures:
+    ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.80s
+
+</system-out>
+            <system-err>
+thread &apos;ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail&apos; (80855758) panicked at hepta-agentd/tests/support/shared_ridge_readout.rs:208:5:
+assertion failed: slot.complete(&amp;pending, &amp;r.experiment.owner, &amp;r.owner, 60).await.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:06.318+08:00" time="0.148"/>
+        <testcase name="signatures_roles_and_validity_windows_are_checked_by_existing_verifier" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:06.466+08:00" time="0.244"/>
+        <testcase name="training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:06.711+08:00" time="0.470"/>
+        <testcase name="valid_signatures_cannot_borrow_a_changed_generator_identity" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:07.181+08:00" time="0.209"/>
+        <testcase name="shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-22T13:10:06.356+08:00" time="2.444"/>
+    </testsuite>
+</testsuites>

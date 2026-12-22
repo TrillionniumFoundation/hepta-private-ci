@@ -2,12 +2,15 @@
 //! V1's actual g1 genesis and complete g2 source are still the only accepted chain.
 
 use std::fs::File;
+use std::sync::Arc;
 
 use codex_hepta_intelligence::LoadedCellRidgeArtifactV2;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
+use codex_hepta_learning_artifacts::validate_artifact_manifest_v2;
 use codex_hepta_learning_ledger::LedgerWriter;
+use codex_hepta_memory::CognitiveStore;
 use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -51,9 +54,11 @@ impl RidgeLedgerIdentityV2 {
 /// rechecks the real owners. This is not an installed-parent or fit capability.
 pub struct CurrentPublishedRidgeParent {
     pub(crate) source: SharedRidgeSourceV1,
+    pub(crate) memory_owner: Arc<CognitiveStore>,
     pub(crate) loaded: Option<LoadedCellRidgeArtifactV2>,
     pub(crate) head: CellHeadV1,
     pub(crate) manifest: ValidatedArtifactManifestV2,
+    pub(crate) genesis_manifest: ValidatedArtifactManifestV2,
     pub(crate) ledger: RidgeLedgerIdentityV2,
     pub(crate) principal: Digest32,
 }
@@ -106,10 +111,12 @@ impl AgentdSharedReplayHostV1 {
             return Err(SharedRidgeCellErrorV1::Binding("parent Ledger changed"));
         }
         Ok(CurrentPublishedRidgeParent {
+            memory_owner: Arc::clone(self.ridge_memory_owner()),
             source,
             loaded: Some(loaded),
             head,
             manifest: request.admission.validated_manifest.clone(),
+            genesis_manifest: pin.artifact.numerical.parent_manifest.clone(),
             ledger: identity,
             principal: pin.artifact.numerical.update.scope.principal_digest,
         })
@@ -126,6 +133,14 @@ impl AgentdSharedReplayHostV1 {
         if parent.ledger != RidgeLedgerIdentityV2::current(ledger) {
             return Err(SharedRidgeCellErrorV1::Binding("parent Ledger owner/scope"));
         }
+        // Registry eligibility and a formerly valid manifest do not refresh the
+        // time window of an ancestor. The supported V1 chain has exactly these
+        // retained g1 and g2 manifests; current owner checks still follow.
+        for retained in [&parent.genesis_manifest, &parent.manifest] {
+            if validate_artifact_manifest_v2(retained.manifest.clone(), now)? != *retained {
+                return Err(SharedRidgeCellErrorV1::Binding("parent manifest changed"));
+            }
+        }
         self.revalidate_ridge_source(&parent.source, ledger, now)
             .await?;
         loaded.with_head(owner, now, |head| {
@@ -134,5 +149,37 @@ impl AgentdSharedReplayHostV1 {
             }
             Ok(())
         })?
+    }
+}
+
+/// A new-interface operation may temporarily let an existing helper restore the
+/// loaded consumer. Every early return or cancelled future must still close it.
+pub(crate) struct RidgeParentUseGuardV2<'a> {
+    parent: &'a mut CurrentPublishedRidgeParent,
+    committed: bool,
+}
+
+impl<'a> RidgeParentUseGuardV2<'a> {
+    pub(crate) fn new(parent: &'a mut CurrentPublishedRidgeParent) -> Self {
+        Self {
+            parent,
+            committed: false,
+        }
+    }
+
+    pub(crate) fn parent(&mut self) -> &mut CurrentPublishedRidgeParent {
+        self.parent
+    }
+
+    pub(crate) fn commit(mut self) {
+        self.committed = true;
+    }
+}
+
+impl Drop for RidgeParentUseGuardV2<'_> {
+    fn drop(&mut self) {
+        if !self.committed {
+            self.parent.loaded.take();
+        }
     }
 }

@@ -161,6 +161,22 @@ pub struct AgentdSharedReplayHostV1 {
 }
 
 impl AgentdSharedReplayHostV1 {
+    pub(crate) fn ridge_memory_owner(&self) -> &Arc<CognitiveStore> {
+        &self.source
+    }
+
+    pub(crate) fn ridge_host_with_scope(
+        &self,
+        parameter_scope: String,
+    ) -> Result<Self, SharedTerminalCellError> {
+        Self::new(
+            Arc::clone(&self.source),
+            self.consumer.clone(),
+            parameter_scope,
+            self.consumer.agent_id().clone(),
+        )
+    }
+
     pub(crate) fn require_native_consumer(
         &self,
         agent_id: &AgentId,

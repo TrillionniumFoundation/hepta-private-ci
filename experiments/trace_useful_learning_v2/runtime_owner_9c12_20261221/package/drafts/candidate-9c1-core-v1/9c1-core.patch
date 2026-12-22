@@ -1,0 +1,516 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 7a81809d95ee0171b978a5c5d579ed258eec8e5e..b34163d231e92cd39458561fe3f0b8a9561cd01d 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -59,6 +59,7 @@ mod shared_ridge_circuit_error;
+ mod shared_ridge_circuit_execution;
+ mod shared_ridge_circuit_receipt;
+ mod shared_ridge_continuation_sources;
++mod shared_ridge_descendant_target;
+ mod shared_ridge_error;
+ mod shared_ridge_parent;
+ mod shared_ridge_profile;
+@@ -107,6 +108,10 @@ pub use shared_ridge_continuation_sources::PreparedSharedRidgeContinuationV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationOutcomeV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationSummaryV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeSourceBatchV2;
++pub use shared_ridge_descendant_target::DescendantRidgeReplayHostV2;
++pub use shared_ridge_descendant_target::FixedAnchorRidgeTargetV2;
++pub use shared_ridge_continuation_sources::DescendantRidgeInputSummaryV2;
++pub use shared_ridge_continuation_sources::PreparedDescendantRidgeInputV2;
+ pub use shared_ridge_error::SharedRidgeCellErrorV1;
+ pub use shared_ridge_parent::CurrentPublishedRidgeParent;
+ pub use shared_ridge_profile::NumericObservationRidgeProfileV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+index 1df591293e15e556ae93af1508f44937a498c8a6..39677b9aeb8a78100ef390e1ca52d10cac1933e3 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+@@ -28,6 +28,8 @@ pub use fixed_anchor::FixedAnchorRidgeCheckpointV1;
+ pub use fixed_anchor::FixedAnchorRidgeMemberV1;
+ pub use fixed_anchor::FixedAnchorRidgeSnapshotV1;
+ pub use fixed_anchor::FixedAnchorRidgeStateV1;
++pub use fixed_anchor::DescendantRidgeInputSummaryV2;
++pub use fixed_anchor::PreparedDescendantRidgeInputV2;
+ 
+ const MAX_SOURCES: usize = 64;
+ const MAX_ROWS: usize = 65_536;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..50e9915e7f2ca4a9ba71150b67c9b503269a8c37
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs
+@@ -0,0 +1,275 @@
++//! Explicit new-target authorization of an exact existing fixed-anchor state.
++//! A child of fixed_anchor keeps reconstruction private; old V1 APIs are unchanged.
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++
++use codex_hepta_intelligence::CellRidgeRowSourcesV1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_types::Digest32;
++
++use super::FixedAnchorRidgeSnapshotV1;
++use super::FixedAnchorRidgeStateV1;
++use super::FixedAnchorStateInnerV1;
++use super::super::MAX_ROWS;
++use super::super::MAX_SOURCE_BYTES;
++use super::super::MAX_SOURCES;
++use super::super::SharedRidgeSourceBatchV2;
++use super::super::row_index_digest;
++use crate::CurrentPublishedRidgeParent;
++use crate::DescendantRidgeReplayHostV2;
++use crate::SharedRidgeCellErrorV1;
++use crate::shared_ridge_rows::compile_rows;
++use crate::verify_decision_replay_bindings_v1;
++
++/// Historical compilation metadata; it cannot authorize a fit or an install.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DescendantRidgeInputSummaryV2 {
++    pub target_digest: Digest32,
++    pub original_member_index_digest: Digest32,
++    pub numerical_snapshot_digest: Digest32,
++    pub training_closure_frontier: Digest32,
++    pub running_g2_source_frontier: Digest32,
++    pub member_count: usize,
++    pub new_authorization_count: usize,
++    pub source_dataset_digests: Vec<Digest32>,
++}
++
++struct AuthorizedDescendantInnerV2 {
++    original: FixedAnchorStateInnerV1,
++    batches: Vec<SharedRidgeSourceBatchV2>,
++}
++
++/// An exact input collection with both old and new source obligations.
++/// Any failed revalidation closes it. No production fitting entry consumes it.
++pub struct PreparedDescendantRidgeInputV2 {
++    summary: DescendantRidgeInputSummaryV2,
++    inner: Option<AuthorizedDescendantInnerV2>,
++}
++
++impl PreparedDescendantRidgeInputV2 {
++    pub fn summary(&self) -> &DescendantRidgeInputSummaryV2 {
++        &self.summary
++    }
++
++    pub fn snapshot(&self) -> Result<&FixedAnchorRidgeSnapshotV1, SharedRidgeCellErrorV1> {
++        self.inner.as_ref().map(|inner| &inner.original.snapshot)
++            .ok_or(SharedRidgeCellErrorV1::Binding("descendant input closed"))
++    }
++}
++
++struct ObservedDescendantSourceV2 {
++    original: SharedExperienceUseV1,
++    batch: SharedRidgeSourceBatchV2,
++    relation_digest: Digest32,
++    row_sources: CellRidgeRowSourcesV1,
++}
++
++impl DescendantRidgeReplayHostV2 {
++    /// Consume an original-target collection and require explicit new-target
++    /// authorization for every semantic member. This does not request grants,
++    /// sign relations, fit, publish, install, or advance a model generation.
++    pub async fn prepare_descendant_ridge_sources_v2(
++        &self,
++        mut state: FixedAnchorRidgeStateV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<PreparedDescendantRidgeInputV2, SharedRidgeCellErrorV1> {
++        let previous = state.inner.take().ok_or_else(|| {
++            parent.loaded.take();
++            SharedRidgeCellErrorV1::Binding("fixed-anchor state closed")
++        })?;
++        let result = self.collect_descendant(&previous, parent, ledger, owner, batches, now).await;
++        if result.is_err() {
++            parent.loaded.take();
++        }
++        result
++    }
++
++    /// Repeat all real old/new owner reads. Cached grants, statistics, historical
++    /// ACKs and the target descriptor alone never renew permission.
++    pub async fn revalidate_descendant_ridge_sources_v2(
++        &self,
++        prepared: &mut PreparedDescendantRidgeInputV2,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        let previous = prepared.inner.take().ok_or_else(|| {
++            parent.loaded.take();
++            SharedRidgeCellErrorV1::Binding("descendant input closed")
++        })?;
++        let result = self.collect_descendant(
++            &previous.original, parent, ledger, owner, &previous.batches, now,
++        ).await;
++        match result {
++            Ok(next) if next.summary == prepared.summary => {
++                prepared.inner = next.inner;
++                Ok(())
++            }
++            Ok(_) => {
++                parent.loaded.take();
++                Err(SharedRidgeCellErrorV1::Binding("descendant closure changed"))
++            }
++            Err(error) => {
++                parent.loaded.take();
++                Err(error)
++            }
++        }
++    }
++
++    #[allow(clippy::too_many_arguments, reason = "retain independent owners and exact previous collection")]
++    async fn collect_descendant(
++        &self,
++        previous: &FixedAnchorStateInnerV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<PreparedDescendantRidgeInputV2, SharedRidgeCellErrorV1> {
++        self.target.require_parent(parent)?;
++        if batches.is_empty() || batches.len() > MAX_SOURCES
++            || batches.iter().any(|batch| !(1..=4096).contains(&batch.relations.len())
++                || !(1..=4096).contains(&batch.dataset.snapshot.source_record_digests.len()))
++            || previous.snapshot.member_index_digest != row_index_digest(parent, &previous.rows)
++        {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant bounds/original row scope"));
++        }
++        let original = self.original.collect_fixed_anchor_state(
++            parent, ledger, owner, &previous.batches, now,
++        ).await?;
++        if original.snapshot != previous.snapshot || original.rows != previous.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant original state changed"));
++        }
++        let mut rows = BTreeMap::new();
++        let mut observed = Vec::new();
++        let mut entry_digests = BTreeSet::new();
++        let mut dependencies: BTreeSet<_> =
++            original.snapshot.source_dataset_digests.iter().copied().collect();
++        let mut total_bytes = 0_usize;
++        let mut total_rows = 0_usize;
++        for batch in batches {
++            let current = self.descendant.read_source(&batch.policy_id).await?;
++            let SharedExperiencePurposeV1::Replay { parameter_scope, .. } = current.purpose()
++            else {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant Replay purpose"));
++            };
++            if parameter_scope != self.target.parameter_scope()
++                || current.consumer() != parent.source.original.consumer()
++                || current.memory().content.len() > 1 << 20
++            {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant exact Replay target"));
++            }
++            total_bytes = total_bytes.checked_add(current.memory().content.len())
++                .ok_or(SharedRidgeCellErrorV1::Binding("descendant source bytes"))?;
++            let records = ledger.read_dataset_records(&batch.dataset, now)?;
++            let relation_digest = verify_decision_replay_bindings_v1(
++                &current, current.consumer(), &batch.dataset, &records,
++                ledger.verifier(), &batch.relations, now,
++            )?;
++            let compiled = compile_rows(
++                &current, &batch.dataset, &parent.source.profile, &records, relation_digest,
++            )?;
++            total_rows = total_rows.checked_add(compiled.rows.len())
++                .ok_or(SharedRidgeCellErrorV1::Binding("descendant source rows"))?;
++            if total_bytes > MAX_SOURCE_BYTES || total_rows > MAX_ROWS {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant aggregate bounds"));
++            }
++            for row in compiled.rows {
++                if let Some(previous_row) = rows.get(&row.member)
++                    && previous_row != &row
++                {
++                    return Err(SharedRidgeCellErrorV1::Binding("conflicting descendant Decision row"));
++                }
++                rows.insert(row.member.clone(), row);
++            }
++            dependencies.extend(compiled.row_sources.source_dataset_digests());
++            entry_digests.insert(compiled.row_sources.digest());
++            observed.push(ObservedDescendantSourceV2 {
++                original: current,
++                batch: batch.clone(),
++                relation_digest,
++                row_sources: compiled.row_sources,
++            });
++        }
++        // Compare exact semantic keys, sample identities and all coordinates.
++        // A matching Gram/RHS alone is insufficient; dropped zero rows also fail.
++        if rows != original.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant exact member coverage"));
++        }
++        let numerical: Vec<_> = rows.values().map(|row| row.training_row()).collect();
++        let statistics = HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)?;
++        if statistics != original.snapshot.statistics {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant fixed-anchor moments"));
++        }
++        let numerical_snapshot_digest = statistics.snapshot_binding()?.0;
++        dependencies.insert(numerical_snapshot_digest);
++        if dependencies.len() > MAX_SOURCES {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant 64-source union"));
++        }
++        for source in &observed {
++            let current = self.descendant.read_source(source.original.policy_id()).await?;
++            if current != source.original {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant current grant changed"));
++            }
++            let records = ledger.read_dataset_records(&source.batch.dataset, now)?;
++            let relation = verify_decision_replay_bindings_v1(
++                &current, current.consumer(), &source.batch.dataset, &records,
++                ledger.verifier(), &source.batch.relations, now,
++            )?;
++            let compiled = compile_rows(
++                &current, &source.batch.dataset, &parent.source.profile, &records, relation,
++            )?;
++            if relation != source.relation_digest || compiled.row_sources != source.row_sources {
++                return Err(SharedRidgeCellErrorV1::Binding("descendant relation/source changed"));
++            }
++        }
++        let after = self.original.collect_fixed_anchor_state(
++            parent, ledger, owner, &original.batches, now,
++        ).await?;
++        self.target.require_parent(parent)?;
++        if after.snapshot != original.snapshot || after.rows != original.rows {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant original postcheck changed"));
++        }
++        let mut closure = Vec::new();
++        for values in [&original.snapshot.source_entry_digests,
++            &entry_digests.iter().copied().collect::<Vec<_>>(),
++            &dependencies.iter().copied().collect::<Vec<_>>()] {
++            closure.extend_from_slice(&(values.len() as u64).to_be_bytes());
++            for value in values {
++                closure.extend_from_slice(value.as_array());
++            }
++        }
++        let summary = DescendantRidgeInputSummaryV2 {
++            target_digest: self.target.digest(),
++            original_member_index_digest: original.snapshot.member_index_digest,
++            numerical_snapshot_digest,
++            training_closure_frontier: Digest32::of_parts(&[
++                b"hepta.shared-ridge.dual-authorized-closure.v2",
++                self.target.digest().as_array(),
++                original.snapshot.member_index_digest.as_array(),
++                numerical_snapshot_digest.as_array(),
++                &closure,
++            ]),
++            running_g2_source_frontier: parent.source.row_sources.digest(),
++            member_count: rows.len(),
++            new_authorization_count: entry_digests.len(),
++            source_dataset_digests: dependencies.into_iter().collect(),
++        };
++        Ok(PreparedDescendantRidgeInputV2 {
++            summary,
++            inner: Some(AuthorizedDescendantInnerV2 {
++                original: after,
++                batches: batches.to_vec(),
++            }),
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs b/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..0d7f649425785afc7edfa5b72b6d25fc52b8ba23
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs
+@@ -0,0 +1,143 @@
++//! Exact one-hop Replay target. A target describes a request, never a grant.
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::Digest32;
++
++use crate::AgentdSharedReplayHostV1;
++use crate::CurrentPublishedRidgeParent;
++use crate::SharedRidgeCellErrorV1;
++
++/// The original g1 objective and one actual published g2 parent, with successor
++/// fixed to g3. Only current real-owner reconstruction creates this descriptor.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct FixedAnchorRidgeTargetV2 {
++    digest: Digest32,
++    parent_binding: Digest32,
++    parameter_scope: String,
++}
++
++impl FixedAnchorRidgeTargetV2 {
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++
++    pub fn parameter_scope(&self) -> &str {
++        &self.parameter_scope
++    }
++
++    pub fn successor_generation(&self) -> u64 {
++        3
++    }
++
++    pub(crate) fn require_parent(
++        &self,
++        parent: &CurrentPublishedRidgeParent,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        if self.parent_binding != parent_binding(parent)? {
++            return Err(SharedRidgeCellErrorV1::Binding("descendant exact parent/owner"));
++        }
++        Ok(())
++    }
++}
++
++/// Two immutable purposes on the same native Memory/consumer composition.
++/// The old purpose continues to validate g2; the new purpose requires explicit
++/// new grants and exact original Generator relations for every retained member.
++pub struct DescendantRidgeReplayHostV2 {
++    pub(crate) original: AgentdSharedReplayHostV1,
++    pub(crate) descendant: AgentdSharedReplayHostV1,
++    pub(crate) target: FixedAnchorRidgeTargetV2,
++}
++
++impl DescendantRidgeReplayHostV2 {
++    pub fn target(&self) -> &FixedAnchorRidgeTargetV2 {
++        &self.target
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Describe one target after current owner checks. No grant is issued here,
++    /// and this interface neither fits a successor nor proves installation.
++    pub async fn ridge_descendant_target_v2(
++        &self,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<DescendantRidgeReplayHostV2, SharedRidgeCellErrorV1> {
++        let mut loaded = parent.loaded.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("published parent closed"))?;
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now).await?;
++        let parent_binding = parent_binding(parent)?;
++        let digest = Digest32::of_parts(&[
++            b"hepta.shared-ridge.fixed-anchor.exact-g2-to-g3-target.v2",
++            parent_binding.as_array(),
++            &3_u64.to_be_bytes(),
++        ]);
++        let target = FixedAnchorRidgeTargetV2 {
++            digest,
++            parent_binding,
++            parameter_scope: format!("hepta.ridge.fixed-anchor.g2g3.v2:{digest}"),
++        };
++        let result = DescendantRidgeReplayHostV2 {
++            original: self.ridge_host_with_scope(parent.source.profile.parameter_scope()?)?,
++            descendant: self.ridge_host_with_scope(target.parameter_scope.clone())?,
++            target,
++        };
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now).await?;
++        parent.loaded = Some(loaded);
++        Ok(result)
++    }
++}
++
++fn append(bytes: &mut Vec<u8>, value: &[u8]) {
++    bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
++    bytes.extend_from_slice(value);
++}
++
++pub(crate) fn parent_binding(
++    parent: &CurrentPublishedRidgeParent,
++) -> Result<Digest32, SharedRidgeCellErrorV1> {
++    let profile = &parent.source.profile;
++    let anchor = profile.prior_head()?;
++    if parent.head.generation().get() != 2
++        || anchor.generation().get() != 1
++        || parent.genesis_manifest.manifest.generation.get() != 1
++    {
++        return Err(SharedRidgeCellErrorV1::Binding("descendant exact g1/g2 generations"));
++    }
++    let mut ids = Vec::new();
++    for value in [
++        parent.artifact_id().as_str(),
++        parent.genesis_manifest.manifest.artifact_id.as_str(),
++        profile.cell_id().as_str(),
++        parent.source.original.consumer().agent_id().as_str(),
++        parent.source.original.consumer().workspace_sha256().as_str(),
++    ] {
++        append(&mut ids, value.as_bytes());
++    }
++    // This version permits every action affine coefficient, and no auxiliary
++    // coefficient or threshold. Ordered schemas also bind the exact positions.
++    let mask = Digest32::of_parts(&[
++        b"hepta.fixed-anchor.all-action-weights-and-bias.only.v2",
++        &(profile.feature_ids().len() as u64).to_be_bytes(),
++        &(profile.action_ids().len() as u64).to_be_bytes(),
++    ]);
++    Ok(Digest32::of_parts(&[
++        b"hepta.shared-ridge.descendant-parent-and-objective.v2",
++        &ids,
++        parent.ledger.digest().as_array(),
++        parent.principal.as_array(),
++        parent.manifest.manifest_digest.as_array(),
++        parent.manifest.manifest.bytes_digest.as_array(),
++        parent.head_digest().as_array(),
++        parent.genesis_manifest.manifest_digest.as_array(),
++        anchor.head_digest().as_array(),
++        profile.contract()?.digest()?.as_array(),
++        profile.feature_schema_digest().as_array(),
++        profile.action_schema_digest().as_array(),
++        profile.normalization_digest().as_array(),
++        &profile.regularization_q24().to_be_bytes(),
++        mask.as_array(),
++    ]))
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+index a18928fe3718fef99b83f9a56787ea898338677f..334078978f92ea0c9e635a3b242050f6436e31a9 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+@@ -24,6 +24,10 @@ use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
+ 
+ #[path = "shared_ridge_fixed_anchor_codec.rs"]
+ mod codec;
++#[path = "shared_ridge_descendant_sources.rs"]
++mod descendant_sources;
++pub use descendant_sources::DescendantRidgeInputSummaryV2;
++pub use descendant_sources::PreparedDescendantRidgeInputV2;
+ 
+ /// Expected identity retained independently by the host, outside checkpoint
+ /// bytes. It is not a permission, monotonic checkpoint owner or trusted clock.
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_parent.rs b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+index f8e61120ad544d4283c84aa13e143b257ba7bfec..cb0893608043268c105b51dbc8ad049169e6b649 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+@@ -54,6 +54,7 @@ pub struct CurrentPublishedRidgeParent {
+     pub(crate) loaded: Option<LoadedCellRidgeArtifactV2>,
+     pub(crate) head: CellHeadV1,
+     pub(crate) manifest: ValidatedArtifactManifestV2,
++    pub(crate) genesis_manifest: ValidatedArtifactManifestV2,
+     pub(crate) ledger: RidgeLedgerIdentityV2,
+     pub(crate) principal: Digest32,
+ }
+@@ -110,6 +111,7 @@ impl AgentdSharedReplayHostV1 {
+             loaded: Some(loaded),
+             head,
+             manifest: request.admission.validated_manifest.clone(),
++            genesis_manifest: pin.artifact.numerical.parent_manifest.clone(),
+             ledger: identity,
+             principal: pin.artifact.numerical.update.scope.principal_digest,
+         })
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+index cf41ee70b14473f8c590e3b593b0021642268709..b978009e6402ca4e2635edd4c5829e16eecea340 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -161,6 +161,10 @@ pub struct AgentdSharedReplayHostV1 {
+ }
+ 
+ impl AgentdSharedReplayHostV1 {
++    pub(crate) fn ridge_host_with_scope(&self, parameter_scope: String) -> Result<Self, SharedTerminalCellError> {
++        Self::new(Arc::clone(&self.source), self.consumer.clone(), parameter_scope, self.consumer.agent_id().clone())
++    }
++
+     pub(crate) fn require_native_consumer(
+         &self,
+         agent_id: &AgentId,
