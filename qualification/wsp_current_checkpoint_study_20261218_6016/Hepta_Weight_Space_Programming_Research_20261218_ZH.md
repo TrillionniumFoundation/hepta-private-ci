@@ -1,5 +1,30 @@
 # Hepta 权重空间编程研究：当前结果、可编辑性与六模块问题地图
 
+**V82 接续记录。** 用户日历按 2026-12-20（America/New_York）；远端原始日期保留。下方 V80 内容仍是对应版本的历史结果。共享执行工作区现已离线，实际错误为 exec-server websocket HTTP 502；远端原运行身份继续保留。
+
+## V81–V82 新增结果
+
+**Pocket4 最新只读状态为资源预检暂停。** HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；114 completed、2 failed、0 running/admitted。可用内存7,458,201,600 B，低于8 GiB门槛。本次没有刷新训练数据，成熟标签数未重新评价。当前9,988 B adapter SHA仍为94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0。[P4V81]
+
+**五个语义特征通过了全部继承组的常值检查。** V81先完成32/32参考组件资格；V82唯一完整表运行随后exit0：177世界、10,740状态、53,700特征值和14,930组内比较全部完成，五列各自为6,455/6,455组常值，178数据文件内部完整读回。CPU4.66004614秒、wall6.415008498秒。RESULT为2176 B，SHA905e545762e2757f291b1002ae2d8f25adac55605d215721a32668b9dc43a09c。独立after-only文件复核尚未执行；运行本身没有模型、求解器或系数选择。[V82RECORD]
+
+这支持复用原分组压缩，尚不证明完整参数约束可行或NDU提高。计数勘误：19,036继承成员比较+5,086 root=24,122；加294盒约束才为24,416。冻结协议中“不包括参数盒”的一句文字有误，执行计数未改。下一步先核原Q147绝对参数/增量、B49/body及R3/E6父身份，再定义八个新增F32槽的零父预算和最终RN64裕量。
+
+**3072参数工具的审计命名修复已通过独立构建。** 三个正式工具名的精确白名单保留旧审计规则。六个新增审计测试全部通过，原controller 1a29c49f094-d253-80fd权威exit0；binary121,448,712 B，SHA f19ad109896d81a83f1ee5302e2cef65ea0bd4f100fb03bc4311aed60331599d，独立file_info匹配。构建RESULT为10151 B，SHA c1634343afc81d4595c0053698af87df4a46402f5ca5f3d74fe8c622ad3cf967。原V80派发前失败保留，修复后完整原生生命周期尚待独立执行。[V82RECORD]
+
+**新GPT复现的A阶段已实际Colab完成并释放资源。** 两次原模型观察前向、32行；31工件及provider日志已正常收集到ROG。执行和collect回执均已由root读取。完整导出包3,705,266 B，SHA1b66c1540c18d600035b70e6ad0cc65244f61af7c3326069b1a89384525a8542；工作区离线影响后续取回，不能把会话缓存当已落盘原件。独立GPT编辑、DAG求解和B质量评价均未调用。[V82RECORD]
+
+**同预算Adam32的独立C源码提案已完成。** 方法在GPT响应前固定：同一train16、2,688坐标，实际F32总修改平方范数≤4、单坐标绝对修改≤1/4，Adam32学习率0.01。每步F64裁剪/径向收缩、F32量化、精确原字预算检查；三个切片共享原父中心预算。它不是交集的精确欧氏投影。方法SHA73f509758f486769f7fc080a58ec160d66741721f38e612702dbec983b1dd4a6。C尚未云执行；相同接受域也不表示相同实际范数或总计算成本。[V82RECORD]
+
+### 最新文献对方法的约束
+
+2026-12-16的《Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs》评估14个模型，未发现跨全部任务稳定成功者；独立网络样本很少，作者没有把同一网络的多次回答当独立样本。大型语言模型编辑任务未纳入该评测。[OPENWSP] 本研究据此保留全部观察、工具、候选与验证成本，分别检查规划、数值执行和质量。
+
+Goworek等独立复现确认小网络权重构造可重复，同时发现权重阅读常恢复输入布局而未恢复新游戏机制。[WSPREPL] 对Hepta的具体启示是用解析结构约束可执行编辑，并用干预消融验证机制理解；不能用读权重的自然语言解释替代实际行为证据。上述文献按预印本/研究报告引用。
+
+
+## V80 历史报告
+
 **V80 研究报告。** 用户日历基准为 2026-12-20，America/New_York；仓库和远端设备原日期保留。本版新增真实 Pocket4 激活上的四臂同预算实验、Q147 可观察特征与必要系数分析、固定风险阈值的 NDU 改善证明、GPT 有界参数程序的25项实际资格，以及主线2ab6b604的63个新增提交审查。此前精确插值预算障碍、公开 ICL 八组合与Adam32比较、原生1024项回滚和失败原件继续保留。本报告仍未获得 Pocket4 新模型的生产采用结论。[V80RESULT] [V78TAPS] [V79THRESH] [NDUPROOF80] [DAGV4] [MAIN80]
 
 ## V80 新增结果与当前状态
@@ -736,3 +761,8 @@ HeptaRuntime V75的首个PUT失败观测修订已正式部署并推送98827dbc5b
 [DAGV4]: ../wsp_research_continuation_20261220_v80_6016/gpt_discovery_v4/ACTUAL_LOCAL_QUALIFICATION_ZH.md
 [MAIN80]: ../wsp_research_continuation_20261220_v80_6016/main2ab6_delta_v80/MAIN_DELTA_AUDIT_ZH.md
 [MAIN77]: ../wsp_research_continuation_20261220_v80_6016/main5608_complete_audit_v77/MAIN_DELTA_AUDIT_ZH.md
+
+[P4V81]: ../wsp_research_continuation_20261220_v81_6016/pocket4_readonly_refresh_v81/READONLY_FINDINGS_ZH.md
+[V82RECORD]: ../wsp_research_continuation_20261220_v82_6016/V82_CONTINUATION_RECORD.json
+[OPENWSP]: https://arxiv.org/html/2612.27474v1
+[WSPREPL]: https://arxiv.org/abs/2611.21449
