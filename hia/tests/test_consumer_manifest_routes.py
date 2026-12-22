@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "hia"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from consumer_manifest import select_consumers
 import test_hia_bridge_feature_routes as bridge_features
 
