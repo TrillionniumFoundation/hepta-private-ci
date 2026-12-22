@@ -1,6 +1,6 @@
 # Hepta 权重空间编程研究：当前结果、可编辑性与六模块问题地图
 
-**V75 研究报告。** 用户日历基准为 2026-12-20，America/New_York；远端设备时间按原件保留。本版新增 Pocket4 联合激活精确满秩、唯一 rank4 候选及实际父权重预算不可行性；公开 ICL 三切片全部八种组合与同支持 Adam32 的真实 Colab 比较；连续状态可达净收益推导；固定 main5608567 的第二批前瞻比较和最新 HCSN/费用通道诊断。12月18日 ASPIRE 与12月16日 WSP–GRPO 的原文及公开源码范围也已核验。此前原生组件资格、失败和成本继续保留；报告尚未获得 Pocket4 新模型的生产采用结论。[BASE68] [NORM75] [ICLV3]
+**V76 研究报告。** 用户日历基准为 2026-12-20，America/New_York；远端设备时间按原件保留。本版新增 Pocket4 联合激活精确满秩、唯一 rank4 候选及实际父权重预算不可行性；公开 ICL 三切片全部八种组合与同支持 Adam32 的真实 Colab 比较；连续状态可达净收益推导；固定 main5608567 的第二批前瞻比较和最新 HCSN/费用通道诊断。12月18日 ASPIRE 与12月16日 WSP–GRPO 的原文及公开源码范围也已核验。本版补充全部5,130条生成的独立复核、两种严格评分、实际父范数的独立精确核对及原生1024项完整回滚原件。此前原生组件资格、失败和成本继续保留；报告尚未获得 Pocket4 新模型的生产采用结论。[BASE68] [NORM75] [ICLV3]
 
 ## 一、目前可以下的结论
 
@@ -182,6 +182,17 @@ V3在正常HeptaRuntime Colab T4合同下完成一次唯一执行，九臂、完
 24窗PPL为base17.3425579071、完整直接补丁17.3706150055、Adam18.8500194550。训练CE由2.96618485降至.10656218，没有选择中间最优步。实际1548次target forward、32次backward、32次optimizer，180次generate、5130条保存生成；九次完整参数恢复和每次114条基线token重验均通过。原始与最终全参数SHA相同。[ICLV3]
 
 科学worker CPU276.2751秒、wall343.3295秒；父窗口345.4267秒，GPU峰allocated2,683,695,104 B。完整patch应用/支持核验约6.643秒，Adam训练阶段约14.978秒，这两项不是全部发现与验证成本。作者原补丁发现的746.4秒、44次前向和外部模型费用为历史来源，未在本次重放重测。结果支持具体支持/格式下的取舍，尚无同发现预算、同范数、独立新任务的胜出结论。[ICLV3]
+
+完整原始输出取回后，独立逐行核对5130条生成、576个训练状态向量和20份完整参数清单，新增模型调用为0。冻结的作者主指标保持原样；严格首行完全匹配作为事后描述，显示QA的直接编辑/Adam排序反转：[ICLV3REVIEW]
+
+| 格式 | 完整直接补丁：作者主指标 | Adam32：作者主指标 | 完整直接补丁：严格首行 | Adam32：严格首行 |
+|---|---:|---:|---:|---:|
+| 原模板 | 103/114 | 67/114 | 100/114 | 67/114 |
+| QA | 82/114 | 65/114 | 26/114 | 58/114 |
+| 箭头 | 10/114 | 50/114 | 2/114 | 9/114 |
+| word_answer | 92/114 | 82/114 | 92/114 | 82/114 |
+
+QA完整补丁的56个额外认可项来自正确别名后接空格或逗号的前缀规则；Adam对应7项。两种评分衡量的输出要求不同，严格首行也不是一般推理能力的统一指标。最多8个生成token且未设置答案停止符，还会影响完整生成匹配。该分析没有选择新模型、修改主指标或新增holdout。[ICLV3REVIEW]
 
 ## 四、实际方法比较：求解正确、存储正确、质量改善是三件事
 
@@ -411,6 +422,8 @@ rank4适配器增加1544参数，从2379到3923。新的唯一工作区候选使
 
 本轮3次矩阵乘法、3713217项列明精确整数乘法/平方全部返回；CPU4.39491秒、wall4.59141秒，新增模型、训练、SVD和候选搜索均0。这个结果使planner可在继续训练前拒绝同一过强合同。下一候选需明确改为动作/风险要求、改变表示或换编辑支撑，不能把继续迭代当成解决预算冲突。[NORM75]
 
+随后一次独立原字审查完成2056项检查、604353项列明向量乘积与平方，实际父权重的591104个F32字范数及所有保存比例均一致。没有重构Y、矩阵乘法、新SVD或模型；自身CPU0.369215秒另计。用同一保存见证还得到事后必要界：任何范数不超过0.1的实数编辑，其旧合同总响应残差至少约0.0385068；实际层预算严格小于0.1。这个有限响应结论不限制其他任务相关动作目标。[NORMCHECK75]
+
 ## 七、原生权重规划：组件实际覆盖与尚未完成的闭环
 
 ### 7.1 全147族的实际结果是一段策略平台
@@ -537,10 +550,11 @@ First-Passage版本按互斥的首次命中事件求和，不能把每次访问�
 | Q147元数据V74后继对账 | 两次带范围的不存在观测后ALLOCATION_ABSENCE_RECONCILED | 不把原allocate未知重写为成功，也不产生科学结果 |
 | Q147工作区V75 | 元数据实际通过；科学入口因audit denied import终止，只有ENTRY_BINDING、counts={} | 完整失败原件保留，未运行Actor/DP/solver；cp437源码依赖诊断与新版本修复另行记录 |
 | Q147工作区V76 | 正常cp437依赖已绑定；读取236原件后在saved exact original-margin obstruction断言停止，exit2且10工件完整收取 | 尚未提取新特征或计算十列均值；该入口断言失败不否定旧99行原证明，也不是新语义特征无效的结论 |
+| Q147工作区V77 | 三个原证明状态分别绑定；同一输入在旧行action incidence的命名空间检查处停止，exit2且10工件完整保留 | 尚未world解压/特征/十列均值；先完成全部99行身份映射的静态核对，再冻结新版本；不重投V77 |
 | Pocket4 rank4工作区V75 | 精确秩504通过；唯一F32候选严格响应失败；实际父预算精确不可行 | 存储候选失败不是所有F32实现不可能，实数下界限定冻结响应合同 |
 | ICL独立V3 | 九臂完成，32工件及2日志收取，完整恢复和release通过 | same support不等于same norm/发现成本；所有格式及不利PPL均保留 |
 | 原生1024子集V75 | 一次inspect/patch/restore，完整基线原字恢复，进程正常退出 | 子集未做科学评价；不是完整3072事务、生产模型回滚或HIA端到端资格 |
-| Colab三分块正常路径V75 | 原execute succeeded、cloud_execution_stopped=true、submit1；唯一collect报FIXED_RUNTIME_NOT_FOUND | 输入完整性检查结果与manifest已经形成；收集和释放尚不能写成完成，不重投原请求 |
+| Colab三分块正常路径V75 | 原execute succeeded、cloud_execution_stopped=true、submit1；唯一collect报FIXED_RUNTIME_NOT_FOUND | 完整17件原件已只读取回；archive PUT三次及readback成功，科学输出完整；正式collect的release阶段尚未完成，不重投原请求 |
 | HCSN v3本轮源码恢复 | 原f64修订typecheck通过；先行完整构建60秒超时保留 | 当前root未执行模型，主线run3另有真实结果，不能混同两次身份 |
 
 科学阶段与after-only费用分别记录；ZIP中的重复原件副本不是重复执行。源码准备中的 SOURCE_ONLY 是当时状态，实际结果由独立终态更新，不回写历史。本版新增功能资格和两例数学原语检查单独记账，没有借环境恢复重跑已完成的模型实验。独立新合同不得被用来重投历史效果未知的科学请求。
@@ -562,6 +576,8 @@ HeptaRuntime V75的首个PUT失败观测修订已正式部署并推送98827dbc5b
 旧问题不能无限延长：原Q147固定线性合同已经有精确障碍；训练32×19全部预激活等价类已经满秩；固定负方向单ReLU族已达到其训练上限；all147原独立族在固定语义下已是策略平台。后继应明确改变表达类、行为目标或评价分布中的哪一项，而不是在已关闭的问题上继续增加迭代并称为新进展。
 
 ## 十一、原件与版本入口
+
+完整 ICL V3 源码、原始输出、32步训练向量、失败和控制原件已经保存为 [Hepta_ICL_Capital_Sparse_Ablation_V3_Complete_Evidence_20261220.private.zip][ICLV3RAW]，13,825,851 B，SHA256 `712a8e991787809b8e89dcd8c5b9a3b877ab039b191e23e496c1b6be154a7200`。原生1024项事务的 [完整私包][NATIVE75RAW] 与 Q147 V75/V76 的 [完整关闭原件][Q147V76RAW] 也已保存；各自ID只指向自己的实际范围。公开 ICL 的解释入口为 [九臂完整报告][ICLV3REPORT]，保留严格评分引起的Q&A排序反转及各格式不利结果。
 
 本文引用的Git链接均固定到具体提交；Library链接指向相应保存工件。公开摘要保留源、结果和支持映射，原张量、完整模型、私有输入及账户控制原件仍在私有完整归档。下表列出本版最重要的新增身份，不替代各包内完整manifest。
 
@@ -691,3 +707,10 @@ HeptaRuntime V75的首个PUT失败观测修订已正式部署并推送98827dbc5b
 [NATIVE75]: ../wsp_research_continuation_20261220_v72_6016/native_weight_transaction_v75/subset_proposal/actual_execute/small_files/RESULT.json
 [NATIVEDESIGN75]: ../wsp_research_continuation_20261220_v72_6016/native_weight_transaction_v75/COHORT_3072_VERSIONED_DESIGN_ZH.md
 [MARGINS75]: ../wsp_research_continuation_20261220_v72_6016/Action_Margins_Under_Actual_Weight_Budgets_ZH.md
+[NORMCHECK75]: ../wsp_research_continuation_20261220_v72_6016/independent_reviews/rank4_norm_independent_review_v75/AFTER_ONLY_REVIEW_ZH.md
+[ICLV3REVIEW]: ../wsp_research_continuation_20261220_v72_6016/icl_capital_ablation_v3/actual_v3/analysis/review_v2/INDEPENDENT_REVIEW_RESULT.json
+
+[ICLV3REPORT]: ../wsp_research_continuation_20261220_v72_6016/icl_capital_ablation_v3/ICL_V3_Same_Support_Comparison_Actual_ZH.md
+[ICLV3RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-45a78c8e1b888191a65ad62d547b165b_8da960a3c0b48191a74898256d846263&account_id=personal
+[NATIVE75RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-54a949e72f648191a44ed6040ddf3d45_8da960a3c0b48191a74898256d846263&account_id=personal
+[Q147V76RAW]: https://chatgpt.com/library?file_id=libfile_fde3_f-455fb0b2179c8191af6318810694939f_8da960a3c0b48191a74898256d846263&account_id=personal
