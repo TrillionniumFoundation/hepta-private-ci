@@ -14,8 +14,10 @@ doctest = false
 workspace = true
 
 [dependencies]
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-wire = { path = "../hepta-wire" }
+ed25519-dalek = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }

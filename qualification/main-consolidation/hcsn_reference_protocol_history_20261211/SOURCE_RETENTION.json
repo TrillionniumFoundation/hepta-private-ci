@@ -1,0 +1,846 @@
+{
+  "externalReferences": [
+    {
+      "disposition": "Original external citation retained. Paper payload not imported or revalidated.",
+      "kind": "paper",
+      "url": "https://www.princeton.edu/~wxiong/papers/rollover.pdf"
+    },
+    {
+      "disposition": "Original historical research reference retained; external evidence not imported.",
+      "kind": "pull-request",
+      "number": 7273
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "disposition": "Referenced source commit retained by true donor ancestry and exact local snapshots.",
+      "kind": "pull-request",
+      "number": 7284
+    },
+    {
+      "disposition": "Prior experiment reference retained; previous scores are not new qualification.",
+      "kind": "pull-request",
+      "number": 7149
+    },
+    {
+      "disposition": "Original reference and recorded digest only. Dataset not acquired, imported, or newly verified.",
+      "doi": "10.24432/C54S4K",
+      "kind": "dataset",
+      "name": "UCI HAR v1.0",
+      "originalRecordedArchiveSha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+      "url": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones"
+    },
+    {
+      "disposition": "Original execution prerequisites documented; no historical dependency environment installed or qualified.",
+      "kind": "dependencies",
+      "names": [
+        "Python",
+        "PyTorch",
+        "NumPy",
+        "SciPy"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "c665014b834c968bdfad53c93b301998ac78615f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "da2a5ae3e2160c901820017323c65da868b54fa5a540ae15637442a6a8099d2b",
+      "size": 9036
+    },
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "4c1d86428eb54d9bea8f8da43c73f7b6106396b1dab6fc3823caf2bb7f4125f7",
+      "size": 6714
+    },
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/5e00592415e5/original-tree/qualification/hcsn_har9_20261128/PROTOCOL.md",
+      "gitSha": "b310172eae0fbd65cdbd05fd8d9b91f9370a9e1f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn_har9_20261128/PROTOCOL.md",
+      "originalTree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b",
+      "sha256": "a71974f936f037d27e4750db87b96d6eac2922297ab7534b2d20362d8769f6f1",
+      "size": 4853
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "c665014b834c968bdfad53c93b301998ac78615f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "da2a5ae3e2160c901820017323c65da868b54fa5a540ae15637442a6a8099d2b",
+      "size": 9036
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/identification/PROTOCOL.md",
+      "gitSha": "bc440c7105fff9c40f5f5600dc1384cef20c4dc5",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/PROTOCOL.md",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "6a380bd4425c0b02a0f12274a28a1aa9dbd06763a525fc0c3f7747efe2718633",
+      "size": 1602
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/64dfcb2350d2/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "f5e12846747398d103ff7c473cfbf3e351b86767",
+      "sha256": "4c1d86428eb54d9bea8f8da43c73f7b6106396b1dab6fc3823caf2bb7f4125f7",
+      "size": 6714
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/896a2432ce71/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "14d407b38f9c80d07410b21d380d5ece231e9869",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/896a2432ce71/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "14d407b38f9c80d07410b21d380d5ece231e9869",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/896a2432ce71/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "c665014b834c968bdfad53c93b301998ac78615f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "14d407b38f9c80d07410b21d380d5ece231e9869",
+      "sha256": "da2a5ae3e2160c901820017323c65da868b54fa5a540ae15637442a6a8099d2b",
+      "size": 9036
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/896a2432ce71/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "14d407b38f9c80d07410b21d380d5ece231e9869",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/896a2432ce71/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "14d407b38f9c80d07410b21d380d5ece231e9869",
+      "sha256": "4c1d86428eb54d9bea8f8da43c73f7b6106396b1dab6fc3823caf2bb7f4125f7",
+      "size": 6714
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/9956cab2245a/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/9956cab2245a/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/9956cab2245a/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "06410e47c81a44f76e6c56c63ad261715e5c051a",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3",
+      "sha256": "15679f73e7d73a8de1bb8ff22e741ef030cda0e879f396ff2c10ba952c443420",
+      "size": 8594
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/9956cab2245a/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/9956cab2245a/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "4ad3c4f85a988febb6f698987e05c013acd06983",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3",
+      "sha256": "79e581a830416e5b8a0c3ce7198cf78a2bb552cbbf8a17a9695ed7a5a13af404",
+      "size": 4863
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "c665014b834c968bdfad53c93b301998ac78615f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "da2a5ae3e2160c901820017323c65da868b54fa5a540ae15637442a6a8099d2b",
+      "size": 9036
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/identification/PROTOCOL.md",
+      "gitSha": "bc440c7105fff9c40f5f5600dc1384cef20c4dc5",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/PROTOCOL.md",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "6a380bd4425c0b02a0f12274a28a1aa9dbd06763a525fc0c3f7747efe2718633",
+      "size": 1602
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/identification/TIMING_PROTOCOL.md",
+      "gitSha": "566f9ccd60b0a53416cf7b90d6793ba552dff501",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/TIMING_PROTOCOL.md",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "f05bd10a8c7a060a4b280a6605b59b047a7436cd6562e8a1f10f0e31bac4ee43",
+      "size": 1556
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/aaf015018995/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "c75a53aa42dbf91188175c57b6140594058e327a",
+      "sha256": "4c1d86428eb54d9bea8f8da43c73f7b6106396b1dab6fc3823caf2bb7f4125f7",
+      "size": 6714
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/README.md",
+      "gitSha": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/README.md",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "1b1b313fc6202da259c78a5e74c5a060630d92a28cc95f973ce07cb57bb15f8b",
+      "size": 3615
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "gitSha": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "f7c7019cae3a5af8644b71b884013dd809d90636819e4f8c03f40372949be2af",
+      "size": 310
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/hepta_spiking/network.py",
+      "gitSha": "c665014b834c968bdfad53c93b301998ac78615f",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/network.py",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "da2a5ae3e2160c901820017323c65da868b54fa5a540ae15637442a6a8099d2b",
+      "size": 9036
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "gitSha": "c407196927e11ff15553b10728513c19506ff678",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+      "size": 4438
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/identification/PROTOCOL.md",
+      "gitSha": "bc440c7105fff9c40f5f5600dc1384cef20c4dc5",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/PROTOCOL.md",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "6a380bd4425c0b02a0f12274a28a1aa9dbd06763a525fc0c3f7747efe2718633",
+      "size": 1602
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/identification/STACK_PROTOCOL.md",
+      "gitSha": "048ab222eb66de70b8362572e5fecb774325e238",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/STACK_PROTOCOL.md",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "6274ea9f5f69ee3c175078d38760d63a4320256a9321659d829f02dc44a17a87",
+      "size": 1313
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/identification/TIMING_PROTOCOL.md",
+      "gitSha": "566f9ccd60b0a53416cf7b90d6793ba552dff501",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/identification/TIMING_PROTOCOL.md",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "f05bd10a8c7a060a4b280a6605b59b047a7436cd6562e8a1f10f0e31bac4ee43",
+      "size": 1556
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "destination": "qualification/main-consolidation/hcsn_reference_protocol_history_20261211/cdbc29b696a0/original-tree/qualification/hcsn-reference/test_reference.py",
+      "gitSha": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+      "mode": "100644",
+      "originalPath": "qualification/hcsn-reference/test_reference.py",
+      "originalTree": "d48897a7f734208c6f061e436debabb2b5111ebf",
+      "sha256": "4c1d86428eb54d9bea8f8da43c73f7b6106396b1dab6fc3823caf2bb7f4125f7",
+      "size": 6714
+    }
+  ],
+  "graph": {
+    "completeNativeGraphSource": "/home/qq/hepta-private-ci-audit-7e588/hydration.git",
+    "deduplication": {
+      "currentApiAheadCounts": {
+        "5e00592415e533bb086db99440a7fc08a5a77220": 3,
+        "cdbc29b696a0bb3d2f5d843c876996986362324d": 5
+      },
+      "currentBaseContainsPriorAndMainAsTrueParents": true,
+      "nativeNovelSetsEqualPendingExcludedSets": true,
+      "noOverlapWithAlreadyPublished67Nodes": true,
+      "priorPublishedBase": "a0599e9d82531ba1b48f8966e7bab49476918674",
+      "reason": "Current base contains the prior retained bases; each donor's equal ahead count proves its complete native novel set did not shrink. Their six-node union is unchanged."
+    },
+    "externalOriginalParents": [
+      "732e934ba496d90fbe042b8d41d479ef901643e5"
+    ],
+    "externalParentsRetainedOnMain": true,
+    "mainObserved": "5056e94b4a2b2625a9ba74ce0a89b2aee260c459",
+    "novelNodeCount": 6,
+    "ordinaryRefsCovered": {
+      "research/hcsn-har9-raw-boundary-20261128": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "research/hcsn-reference-clean-main-9de7": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "research/hcsn-scalar-boundary-identification-20261128": "cdbc29b696a0bb3d2f5d843c876996986362324d"
+    },
+    "originalDonorParents": [
+      "5e00592415e533bb086db99440a7fc08a5a77220",
+      "cdbc29b696a0bb3d2f5d843c876996986362324d"
+    ],
+    "originalNodes": [
+      {
+        "files": [
+          {
+            "after": "b310172eae0fbd65cdbd05fd8d9b91f9370a9e1f",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn_har9_20261128/PROTOCOL.md",
+            "status": "A"
+          }
+        ],
+        "parents": [
+          "896a2432ce7170cdd6ee2c39be4b830d3f83ae61"
+        ],
+        "sha": "5e00592415e533bb086db99440a7fc08a5a77220",
+        "tree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b"
+      },
+      {
+        "files": [
+          {
+            "after": "bc440c7105fff9c40f5f5600dc1384cef20c4dc5",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/identification/PROTOCOL.md",
+            "status": "A"
+          }
+        ],
+        "parents": [
+          "896a2432ce7170cdd6ee2c39be4b830d3f83ae61"
+        ],
+        "sha": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+        "tree": "f5e12846747398d103ff7c473cfbf3e351b86767"
+      },
+      {
+        "files": [
+          {
+            "after": "c665014b834c968bdfad53c93b301998ac78615f",
+            "before": "06410e47c81a44f76e6c56c63ad261715e5c051a",
+            "newMode": "100644",
+            "oldMode": "100644",
+            "path": "qualification/hcsn-reference/hepta_spiking/network.py",
+            "status": "M"
+          },
+          {
+            "after": "dc6223cf86f6218d51ff5415468f987b1408ec43",
+            "before": "4ad3c4f85a988febb6f698987e05c013acd06983",
+            "newMode": "100644",
+            "oldMode": "100644",
+            "path": "qualification/hcsn-reference/test_reference.py",
+            "status": "M"
+          }
+        ],
+        "parents": [
+          "9956cab2245ae7148fe3d8c63bdbcc55040062da"
+        ],
+        "sha": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+        "tree": "14d407b38f9c80d07410b21d380d5ece231e9869"
+      },
+      {
+        "files": [
+          {
+            "after": "249fc39f30a85dfeaad4217ff55f9d0b6305f063",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/README.md",
+            "status": "A"
+          },
+          {
+            "after": "8573824b7fe9182e40efa954e6f1d4e635ac6e32",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+            "status": "A"
+          },
+          {
+            "after": "06410e47c81a44f76e6c56c63ad261715e5c051a",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/hepta_spiking/network.py",
+            "status": "A"
+          },
+          {
+            "after": "c407196927e11ff15553b10728513c19506ff678",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+            "status": "A"
+          },
+          {
+            "after": "4ad3c4f85a988febb6f698987e05c013acd06983",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/test_reference.py",
+            "status": "A"
+          }
+        ],
+        "parents": [
+          "732e934ba496d90fbe042b8d41d479ef901643e5"
+        ],
+        "sha": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+        "tree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3"
+      },
+      {
+        "files": [
+          {
+            "after": "566f9ccd60b0a53416cf7b90d6793ba552dff501",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/identification/TIMING_PROTOCOL.md",
+            "status": "A"
+          }
+        ],
+        "parents": [
+          "64dfcb2350d20d6e1ec62973e048af32f8d4378d"
+        ],
+        "sha": "aaf01501899524eae344de168e4f21e29854ebd5",
+        "tree": "c75a53aa42dbf91188175c57b6140594058e327a"
+      },
+      {
+        "files": [
+          {
+            "after": "048ab222eb66de70b8362572e5fecb774325e238",
+            "before": "0000000000000000000000000000000000000000",
+            "newMode": "100644",
+            "oldMode": "000000",
+            "path": "qualification/hcsn-reference/identification/STACK_PROTOCOL.md",
+            "status": "A"
+          }
+        ],
+        "parents": [
+          "aaf01501899524eae344de168e4f21e29854ebd5"
+        ],
+        "sha": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+        "tree": "d48897a7f734208c6f061e436debabb2b5111ebf"
+      }
+    ],
+    "protectedNodeIntersection": [],
+    "protectedNodeUnionCount": 2009,
+    "publicationBase": "71a05996cbc13ccb9f8b3e8bdcf55d271efe3d3d",
+    "publicationBaseTree": "9488f64ed6514acdfb0dbd479a078556dc770ea2"
+  },
+  "localReferenceClosure": {
+    "edges": [
+      {
+        "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "c665014b834c968bdfad53c93b301998ac78615f"
+      },
+      {
+        "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      },
+      {
+        "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "c665014b834c968bdfad53c93b301998ac78615f"
+      },
+      {
+        "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      },
+      {
+        "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "c665014b834c968bdfad53c93b301998ac78615f"
+      },
+      {
+        "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      },
+      {
+        "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "06410e47c81a44f76e6c56c63ad261715e5c051a"
+      },
+      {
+        "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      },
+      {
+        "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "c665014b834c968bdfad53c93b301998ac78615f"
+      },
+      {
+        "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      },
+      {
+        "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+        "module": ".network",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "targetBlob": "c665014b834c968bdfad53c93b301998ac78615f"
+      },
+      {
+        "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+        "module": ".pricing",
+        "source": "qualification/hcsn-reference/hepta_spiking/network.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/pricing.py",
+        "targetBlob": "c407196927e11ff15553b10728513c19506ff678"
+      },
+      {
+        "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+        "module": "hepta_spiking",
+        "source": "qualification/hcsn-reference/test_reference.py",
+        "target": "qualification/hcsn-reference/hepta_spiking/__init__.py",
+        "targetBlob": "8573824b7fe9182e40efa954e6f1d4e635ac6e32"
+      }
+    ],
+    "externalImports": [
+      "dataclasses",
+      "math",
+      "scipy",
+      "torch",
+      "typing",
+      "unittest"
+    ],
+    "method": "Static Python AST import resolution within each complete original-tree snapshot."
+  },
+  "preservation": {
+    "coherentSnapshots": 6,
+    "distinctOriginalBlobs": 11,
+    "distinctOriginalBytes": 46894,
+    "originalBytesPreserved": true,
+    "originalFilePositions": 37,
+    "originalModesPreserved": true
+  },
+  "purpose": "Retain six original qualification commits without activating historical research code.",
+  "qualificationScope": "Retention, identity, local reference closure, and unchanged current repository asset policies. No original research code, tests, training, timing experiment, publisher, or dataset download was run.",
+  "schema": "hepta-historical-source-retention-v1",
+  "snapshots": [
+    {
+      "commit": "5e00592415e533bb086db99440a7fc08a5a77220",
+      "directory": "5e00592415e5/original-tree",
+      "fileCount": 6,
+      "parents": [
+        "896a2432ce7170cdd6ee2c39be4b830d3f83ae61"
+      ],
+      "tree": "775a6545e395bbb71b1a6ab1cb4f49ec1a44714b"
+    },
+    {
+      "commit": "64dfcb2350d20d6e1ec62973e048af32f8d4378d",
+      "directory": "64dfcb2350d2/original-tree",
+      "fileCount": 6,
+      "parents": [
+        "896a2432ce7170cdd6ee2c39be4b830d3f83ae61"
+      ],
+      "tree": "f5e12846747398d103ff7c473cfbf3e351b86767"
+    },
+    {
+      "commit": "896a2432ce7170cdd6ee2c39be4b830d3f83ae61",
+      "directory": "896a2432ce71/original-tree",
+      "fileCount": 5,
+      "parents": [
+        "9956cab2245ae7148fe3d8c63bdbcc55040062da"
+      ],
+      "tree": "14d407b38f9c80d07410b21d380d5ece231e9869"
+    },
+    {
+      "commit": "9956cab2245ae7148fe3d8c63bdbcc55040062da",
+      "directory": "9956cab2245a/original-tree",
+      "fileCount": 5,
+      "parents": [
+        "732e934ba496d90fbe042b8d41d479ef901643e5"
+      ],
+      "tree": "a667a9a3a76543e5373c0e3cd2b25f9a0864f9d3"
+    },
+    {
+      "commit": "aaf01501899524eae344de168e4f21e29854ebd5",
+      "directory": "aaf015018995/original-tree",
+      "fileCount": 7,
+      "parents": [
+        "64dfcb2350d20d6e1ec62973e048af32f8d4378d"
+      ],
+      "tree": "c75a53aa42dbf91188175c57b6140594058e327a"
+    },
+    {
+      "commit": "cdbc29b696a0bb3d2f5d843c876996986362324d",
+      "directory": "cdbc29b696a0/original-tree",
+      "fileCount": 8,
+      "parents": [
+        "aaf01501899524eae344de168e4f21e29854ebd5"
+      ],
+      "tree": "d48897a7f734208c6f061e436debabb2b5111ebf"
+    }
+  ],
+  "sourceDisposition": {
+    "activeRustAndCi": "Unchanged by this archive.",
+    "originalHistory": "Both donor heads must be real parents of the consolidating commit.",
+    "protocolMarkdown": "Four prospective research protocols; no protocol execution or new result is claimed.",
+    "referencePython": "Historical reference only; exact code, original tests, and scalar extension retained."
+  }
+}

@@ -31,9 +31,22 @@ Required evidence per run: source commit; machine/device identity; model and tok
 
 ## E3: data plane and authority constraints
 
-Current contracts have `MAX_INPUT_FEATURES = 512` in `hepta-neuron/src/runtime_types.rs` and `MAX_FEATURES = 512` in `hepta-infer-core/src/neuron_feature.rs`; `NeuronFeatureRequestV1.feature_vector_q24: Vec<i64>`, with a clone in `hepta-neuron/src/inference_control.rs`. Therefore **no zero-copy execution claim** is valid yet.
+The current Rust binding uses `StemFeatureRefV1`, `StemAccessContextV1`, and `StemHeadBindingV1` in `codex-rs/hepta-infer-core/src/stem_feature_binding.rs`. Preserve their single-owner contract when integrating feature sharing: the reference binds the principal, scope, Stem generation, authority epoch, lease, input, model weights, tokenizer, preprocessing, projection, and feature width. The selected Head must match that complete binding. A caller-supplied access context remains a claim that the inference-control owner must independently authenticate and refresh before dispatch and final use.
 
-Prototype a new opt-in shared `FeatureSnapshotRef` carrying feature content digest, frozen encoder/tokenizer/preprocessor/normalizer/quantizer digests, generation, authorization scope, feature shape, read-only buffer identity and lifecycle lease. Content digest alone confers no authority. Bind first use and final use to scope/generation/fence; reject stale refs, mismatched shape and wrong decoder generation. Keep existing V1 request wire semantics for replay compatibility. Benchmark actual copies, allocations, caching invalidation and batch dispatch, not just internal pointer reuse.
+`SharedStemQ24BufferV1` holds one private immutable `Arc<[i64]>`. Its constructor checks the bounded Q24 vector and computes the frozen pipeline and source-reference identities once. Every `borrow_for_head` call still checks the current principal, scope, generation, epoch, lease, revocation claim, and selected Head. The buffer does not create another authority owner. The ordinary `borrow_stem_feature_request_v1` entry point validates the actual bytes of an arbitrary caller-owned slice on every use.
+
+`StemFeatureRequestViewV1` shares the existing `NeuronFeatureRequestViewV1` representation. Owned V1 conversion requires refreshed access and an unchanged source/Head binding; `materialize_owned_for_head` allocates the one vector required by the existing wire representation after its live checks. Requests retain `AuthorityPosture::DENY_ALL`; actual execution still requires the existing owner admission, final-use fence, worker dispatch, and terminal receipt. An immutable allocation or matching content identity cannot authorize execution.
+
+For `C` compatible Heads using one immutable `D`-element vector, the repeated input-content validation work can move from `O(C * D)` to one `O(D)` construction, while the required access and Head checks remain `O(C)`. This describes the implemented storage path, not measured end-to-end performance. The 4,096 logical-Head regression checks allocation reuse and V1 identity; it does not run 4,096 encoders or establish target-host latency, RSS, authenticated admission, or recovery results.
+
+The original borrowed-view integration requirements from [the canonical Stem branch](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1df926462c5b5d0c23567ec3beae0001fcfaa320) are carried forward here. Validate the exact candidate with the repository's normal test entry point:
+
+```sh
+just test --locked -p codex-hepta-infer-core
+just test --locked -p codex-hepta-infer-worker-host
+```
+
+Preserve all owned/borrowed replay, allocation, stale-context, revocation, Head-drift, and invalid-width regressions. Follow the repository's scoped fix and formatting steps after tests. A passing package result establishes only that exact source and test scope. The runtime integration must also reconcile any snapshot or worker optimization into the existing owner path, retain artifact/CAS checks, count actual Encoder forwards and vector copies, and measure checkpoint/WAL costs, backend batching, lease/revocation behavior, and restart recovery. E4 and the matched-task model comparison remain separate empirical gates.
 
 ## E4: scale and deployment
 

@@ -18,6 +18,8 @@ use crate::RuntimeComposition;
 use std::fs::OpenOptions;
 
 use super::*;
+use crate::intelligence_authority_test_support::authority_test_directory;
+use crate::intelligence_authority_test_support::fixture_runner;
 use codex_hepta_context_compiler::ContextItem;
 use codex_hepta_context_compiler::ContextRole;
 use codex_hepta_intelligence::CanonicalBudgetV1;
@@ -82,10 +84,12 @@ use codex_hepta_objective::admit_and_compile_objective_v1;
 use codex_hepta_objective::canonical_objective_intent_digest_v1;
 use codex_hepta_prompt_optimizer::PromptCandidate;
 use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use std::str::FromStr;
 
 const Q24: i64 = 1 << 24;
 const OBSERVED_MICROS: u64 = 1_788_861_600_000_000;
@@ -116,15 +120,15 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
         constraint_id: id(&format!("resource.{name}.ceiling")),
         axis: id(&format!("resource.{name}")),
         class,
-        q32_per_source_unit: FixedQ32::from_raw(1),
+        q32_per_source_unit: FixedQ32::from_raw(/*raw*/ 1),
         evidence_source: id("objective.resource.profile"),
     }
 }
 
-fn objective_profile() -> ObjectiveAdmissionProfileV1 {
+pub(crate) fn objective_profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.agentd.v1"),
-        profile_revision: revision(1),
+        profile_revision: revision(/*value*/ 1),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -186,25 +190,25 @@ fn objective_profile() -> ObjectiveAdmissionProfileV1 {
             class: ConstraintClass::Principal,
             risk_constraint_id: id("risk.class"),
             risk_axis: id("risk.class.value"),
-            low_value: FixedQ32::from_raw(0),
-            medium_value: FixedQ32::from_raw(1),
-            high_value: FixedQ32::from_raw(2),
-            critical_value: FixedQ32::from_raw(3),
+            low_value: FixedQ32::from_raw(/*raw*/ 0),
+            medium_value: FixedQ32::from_raw(/*raw*/ 1),
+            high_value: FixedQ32::from_raw(/*raw*/ 2),
+            critical_value: FixedQ32::from_raw(/*raw*/ 3),
             rollback_constraint_id: id("risk.rollback"),
             rollback_axis: id("risk.rollback.value"),
-            rollback_none_value: FixedQ32::from_raw(0),
-            rollback_reversible_value: FixedQ32::from_raw(1),
-            rollback_compensatable_value: FixedQ32::from_raw(2),
-            rollback_irreversible_value: FixedQ32::from_raw(3),
+            rollback_none_value: FixedQ32::from_raw(/*raw*/ 0),
+            rollback_reversible_value: FixedQ32::from_raw(/*raw*/ 1),
+            rollback_compensatable_value: FixedQ32::from_raw(/*raw*/ 2),
+            rollback_irreversible_value: FixedQ32::from_raw(/*raw*/ 3),
             compensation_constraint_id: id("risk.compensation"),
             compensation_axis: id("risk.compensation.value"),
-            compensation_false_value: FixedQ32::from_raw(0),
-            compensation_true_value: FixedQ32::from_raw(1),
+            compensation_false_value: FixedQ32::from_raw(/*raw*/ 0),
+            compensation_true_value: FixedQ32::from_raw(/*raw*/ 1),
             abstention_constraint_id: id("risk.abstention"),
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_string(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -291,7 +295,7 @@ fn objective_context(
     envelope: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: revision(7),
+        revision: revision(/*value*/ 7),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: profile.digest().expect("profile digest"),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {
@@ -332,13 +336,36 @@ fn authority_verifier() -> IntelligenceAuthorityVerifierV1 {
     IntelligenceAuthorityVerifierV1 {
         signer_id: "qualification.intelligence-authority".to_string(),
         verifying_key: signing.verifying_key().to_bytes(),
+        signer_key_epoch: 1,
     }
 }
 
 fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], frontier: Digest32) {
+    let not_before_ms = wall_clock_ms().expect("authority fixture clock");
+    write_authority_file_with_window(
+        path,
+        owners,
+        frontier,
+        not_before_ms,
+        not_before_ms.checked_add(60_000).expect("fixture expiry"),
+        /*signer_key_epoch*/ 1,
+    );
+}
+
+fn write_authority_file_with_window(
+    path: &std::path::Path,
+    owners: &[OwnerBindingV1],
+    frontier: Digest32,
+    not_before_ms: u64,
+    expires_at_ms: u64,
+    signer_key_epoch: u64,
+) {
     let file = IntelligenceAuthorityFileV1 {
-        schema_version: 1,
+        schema_version: 2,
         authority_epoch: 11,
+        not_before_ms,
+        expires_at_ms,
+        signer_key_epoch,
         revocation_frontier_digest: frontier.to_string(),
         owners: owners
             .iter()
@@ -364,7 +391,7 @@ fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], front
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(/*mode*/ 0o600))
             .expect("private authority file");
     }
 }
@@ -383,6 +410,23 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owners)
+}
+
+fn fixture_from_objective(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+) -> Fixture {
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owner_bindings())
+}
+
+fn fixture_from_objective_with_owners(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+    owners: Vec<OwnerBindingV1>,
+) -> Fixture {
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -402,12 +446,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     };
     let mut utility_contributions = ContributionSet {
         objective_digest,
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         contributions: vec![UtilityContribution {
             candidate_id: id("action.read"),
             organ_id: id("planner"),
             objective_digest,
-            generation: generation(7),
+            generation: generation(/*value*/ 7),
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
                 axis: id("quality.ratio"),
@@ -462,7 +506,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let neural_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -486,7 +530,8 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None).expect("neural tick");
+    let (_, neural_receipt) =
+        sparse_tick(&neural_config, &neural_tick, /*previous*/ None).expect("neural tick");
 
     let prompt_registry = digest("prompt-registry");
     let prompt_request = OptimizationRequest {
@@ -575,7 +620,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
         authority_epoch: 11,
-        body_generation: generation(7),
+        body_generation: generation(/*value*/ 7),
         configuration_digest: digest("agentd-intelligence-config"),
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.clone(),
@@ -666,14 +711,14 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_owner_product_path_records_decision_outcome_and_reopens() {
     let (fixture, evaluation_trust) = signed::signed_fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+    let runner = fixture_runner(authority, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("host-root evaluator trust");
@@ -803,7 +848,7 @@ async fn real_owner_product_path_records_decision_outcome_and_reopens() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn unsigned_currentness_substitution_fails_before_owner_use() {
     let fixture = fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
@@ -819,8 +864,7 @@ async fn unsigned_currentness_substitution_fails_before_owner_use() {
         serde_json::to_vec(&value).expect("tampered authority json"),
     )
     .expect("tamper authority");
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
@@ -835,14 +879,14 @@ async fn unsigned_currentness_substitution_fails_before_owner_use() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn final_use_revocation_race_fails_before_decision_publication() {
     let (fixture, evaluation_trust) = signed::signed_fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority.clone(), authority_verifier())
+    let runner = fixture_runner(authority.clone(), authority_verifier())
         .expect("runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("host-root evaluator trust");
@@ -853,6 +897,12 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("ready");
     };
+    let checkpoint = runner
+        .authority_rollback
+        .current()
+        .expect("accepted checkpoint");
+    let floor_path = runner.authority_rollback.path().to_owned();
+    let floor_bytes = std::fs::read(&floor_path).expect("durable checkpoint bytes");
 
     write_authority_file(
         &authority,
@@ -877,16 +927,26 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
             id("intuition.policy"),
         ),
         Err(AgentdIntelligenceLedgerError::Currentness(
-            CanonicalIntelligenceError::RevocationFrontierDrift(_)
+            CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+    // The same epoch now names a different signed manifest. The independent
+    // floor rejects it before the canonical frontier comparison can run.
+    assert_eq!(
+        runner.authority_rollback.current().expect("checkpoint"),
+        checkpoint
+    );
+    assert_eq!(
+        std::fs::read(&floor_path).expect("durable checkpoint"),
+        floor_bytes
+    );
     assert!(ledger.records().expect("records").is_empty());
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn missing_current_owner_fails_before_product_use() {
     let fixture = fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     let mut owners = fixture.owners.clone();
     owners.retain(|owner| owner.owner_id.as_str() != "utility.ndu");
@@ -895,8 +955,7 @@ async fn missing_current_owner_fails_before_product_use() {
         &owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
@@ -905,6 +964,70 @@ async fn missing_current_owner_fails_before_product_use() {
             CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn authority_manifest_validity_and_signer_epoch_fail_closed() {
+    // Keep the original three manifest failures at the real product runner,
+    // in addition to the lower-level whole-manifest and durable-floor cases.
+    for case in 0..3 {
+        let fixture = fixture();
+        let temp = authority_test_directory().expect("private authority directory");
+        let authority = temp.path().join("intelligence-authority.json");
+        let now_ms = wall_clock_ms().expect("authority wall clock");
+        let (not_before_ms, expires_at_ms, signer_key_epoch) = match case {
+            0 => (
+                now_ms.checked_sub(2_000).expect("past issue"),
+                now_ms.checked_sub(1_000).expect("past expiry"),
+                3,
+            ),
+            1 => (
+                now_ms.checked_add(60_000).expect("future issue"),
+                now_ms.checked_add(61_000).expect("future expiry"),
+                3,
+            ),
+            2 => (
+                now_ms.checked_sub(1_000).expect("current issue"),
+                now_ms.checked_add(60_000).expect("current expiry"),
+                4,
+            ),
+            _ => unreachable!("three original authority cases"),
+        };
+        write_authority_file_with_window(
+            &authority,
+            &fixture.owners,
+            fixture.request.snapshot.revocation_frontier_digest(),
+            not_before_ms,
+            expires_at_ms,
+            signer_key_epoch,
+        );
+        let mut verifier = authority_verifier();
+        verifier.signer_key_epoch = 3;
+        let runner = fixture_runner(authority, verifier).expect("runner");
+        let before = runner
+            .authority_rollback
+            .current()
+            .expect("trusted checkpoint");
+        assert!(
+            matches!(
+                runner
+                    .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
+                    .await,
+                Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::FreshnessUnavailable(_)
+                ))
+            ),
+            "original authority case {case}"
+        );
+        assert_eq!(
+            runner
+                .authority_rollback
+                .current()
+                .expect("unchanged floor"),
+            before,
+            "original authority case {case}"
+        );
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -920,15 +1043,14 @@ async fn total_budget_timeout_never_creates_a_dispatch_or_ledger_capability() {
         context_micros: 1,
         evaluation_micros: 1,
     };
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     let result = runner
         .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
         .await;
@@ -949,12 +1071,9 @@ async fn total_budget_timeout_never_creates_a_dispatch_or_ledger_capability() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
-    let temp = tempfile::tempdir().expect("tempdir");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
-        temp.path().join("authority.json"),
-        authority_verifier(),
-    )
-    .expect("runner");
+    let temp = authority_test_directory().expect("tempdir");
+    let runner =
+        fixture_runner(temp.path().join("authority.json"), authority_verifier()).expect("runner");
     let mut releases = Vec::new();
     let mut workers = Vec::new();
     for _ in 0..MAX_CANONICAL_OWNER_WORKERS {
@@ -999,6 +1118,8 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
     assert_eq!(ready.await.expect("new work completes"), 7);
 }
 
+#[path = "intelligence_product_deadline_tests.rs"]
+mod deadline;
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
@@ -1034,7 +1155,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     let (evaluation_trust, signed_evaluation) =
         super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
     fixture.inputs.signed_evaluation = Some(signed_evaluation);
-    let tmp = tempfile::tempdir().expect("temporary authority root");
+    let tmp = authority_test_directory().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("test agent");
@@ -1054,12 +1175,19 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let mut record = crate::objective_runtime::test_run_start_record(
         fixture.request.run_id.as_str(),
-        1,
+        /*sequence*/ 1,
         RunStartObjectiveDispositionV1::Compiled,
     );
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = running;
+    let observed_micros =
+        crate::intelligence_run_start::wall_clock_micros().expect("current clock");
+    record.admission.observed_at_unix_micros = observed_micros;
+    record.admission.deadline_unix_micros = observed_micros
+        .checked_add(fixture.request.budget.total_micros)
+        .expect("bounded original deadline");
+    let canonical_snapshot = fixture.request.snapshot.clone();
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
 
@@ -1069,6 +1197,9 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
+    let expected_canonical_request_digest =
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&fixture.request)
+            .expect("canonical request commitment");
     let invocation = crate::AgentdIntelligenceInvocationV1 {
         request: fixture.request,
         inputs: fixture.inputs,
@@ -1083,7 +1214,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     shifted.snapshot.generation = running;
     shifted.snapshot.fence_digest = digest("foreign process fence");
     assert!(invocation.validate(&identity, &shifted).is_err());
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+    let runner = fixture_runner(authority, authority_verifier())
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
@@ -1094,8 +1225,181 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("expected ready fixture");
     };
+    assert_eq!(
+        prepared.canonical_request_digest(),
+        expected_canonical_request_digest
+    );
     assert_eq!(prepared.run_snapshot().generation, running);
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
+    assert_eq!(prepared.snapshot, canonical_snapshot);
+    assert_eq!(
+        prepared.run_snapshot().request_digest,
+        record.admission.admitted_source_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().body_digest,
+        record.runtime_body_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().artifact_set_digest,
+        record.snapshot.artifact_set_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().deadline_ms,
+        record.admission.deadline_unix_micros.div_ceil(1_000)
+    );
+    prepared
+        .require_run_start(&record)
+        .expect("exact original provenance");
+    let mut wrong_dispatch = prepared.clone();
+    wrong_dispatch.dispatch_proposal_digest = digest("other dispatch proposal");
+    assert!(matches!(
+        wrong_dispatch.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_commitment = prepared.clone();
+    wrong_commitment.canonical_request_digest = digest("other canonical request");
+    assert!(matches!(
+        wrong_commitment.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut other = record.clone();
+    other.authentication.sequence += 1;
+    assert!(matches!(
+        prepared.require_run_start(&other),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut no_provenance = prepared.clone();
+    no_provenance.run_start = None;
+    assert!(matches!(
+        no_provenance.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_runtime = prepared.clone();
+    wrong_runtime.run_snapshot.request_digest = digest("other admitted source").to_string();
+    assert!(matches!(
+        wrong_runtime.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let original = crate::AgentRunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms: record.admission.deadline_unix_micros.div_ceil(1_000),
+    };
+    pretty_assertions::assert_eq!(prepared.run_snapshot(), original);
+    pretty_assertions::assert_eq!(prepared.snapshot.body_generation().get(), running);
+    pretty_assertions::assert_ne!(
+        original.request_digest,
+        prepared.envelope.trace_digest.to_string()
+    );
+    pretty_assertions::assert_ne!(
+        original.artifact_set_digest,
+        prepared.envelope.snapshot_digest.to_string()
+    );
+    prepared
+        .require_run_start(&record)
+        .expect("complete original RunStart");
+    let mut mixed = prepared.clone();
+    mixed.context_attachment.artifact_set_digest = digest("replacement-artifacts").to_string();
+    assert!(mixed.require_run_start(&record).is_err());
+    let mut mixed = prepared.clone();
+    mixed.run_snapshot.generation = running.checked_add(/*rhs*/ 1).expect("next generation");
+    assert!(mixed.require_run_start(&record).is_err());
+    pretty_assertions::assert_eq!(
+        prepared.context_attachment(),
+        crate::AgentContextAttachment {
+            run_id: original.run_id,
+            request_digest: original.request_digest,
+            objective_digest: original.objective_digest,
+            body_digest: original.body_digest,
+            artifact_set_digest: original.artifact_set_digest,
+            authority_epoch: original.authority_epoch,
+            generation: original.generation,
+            fence_digest: original.fence_digest,
+            deadline_ms: original.deadline_ms,
+            context_digest: prepared.envelope.context_receipt_digest.to_string(),
+            compilation_receipt_digest: prepared.envelope.envelope_digest.to_string(),
+        }
+    );
+    let mut wrong_context = prepared;
+    wrong_context.context_attachment.body_digest = digest("other runtime body").to_string();
+    assert!(matches!(
+        wrong_context.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn durable_preparation_does_not_restart_an_elapsed_original_budget() -> anyhow::Result<()> {
+    let fixture = fixture();
+    let mut record = crate::objective_runtime::test_run_start_record(
+        fixture.request.run_id.as_str(),
+        /*sequence*/ 1,
+        codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled,
+    );
+    record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
+    record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
+    record.snapshot.generation = fixture.request.snapshot.body_generation().get();
+    let now = crate::intelligence_run_start::wall_clock_micros()?;
+    record.admission.observed_at_unix_micros = now
+        .checked_sub(2_000)
+        .ok_or_else(|| anyhow::anyhow!("fixture observation"))?;
+    record.admission.deadline_unix_micros = now
+        .checked_sub(1_000)
+        .ok_or_else(|| anyhow::anyhow!("fixture deadline"))?;
+    let root = authority_test_directory()?;
+    let runner = fixture_runner(
+        root.path()
+            .join("authority-not-needed-for-expired-admission.json"),
+        authority_verifier(),
+    )?;
+    assert!(matches!(
+        runner
+            .prepare_for_run_start(&record, fixture.request, fixture.inputs)
+            .await,
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
+    Ok(())
+}
+
+#[path = "intelligence_request_commitment_tests.rs"]
+mod request_commitment;
+
+#[path = "intelligence_product_worker_tests.rs"]
+mod worker_lifecycle;
+
+#[path = "intelligence_invocation_worker_tests.rs"]
+mod invocation_worker;
+
+#[path = "intelligence_owner_work_tests.rs"]
+mod owner_work;
+
+#[path = "intelligence_prepared_integrity_tests.rs"]
+mod prepared_integrity;
+
+#[path = "intelligence_product_observability_tests.rs"]
+mod observability;

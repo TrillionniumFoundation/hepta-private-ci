@@ -5,12 +5,15 @@ use super::*;
 use std::collections::BTreeSet;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseGrant;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::Sha256Digest;
@@ -75,8 +78,8 @@ fn production_authority(owner: AgentId) -> ProductionAuthorityLease {
     ProductionAuthorityLease::from_verified_parts(
         owner,
         Sha256Digest::for_bytes(b"real-target-production-grant"),
-        90,
-        100,
+        /*authority_epoch*/ 90,
+        /*owner_epoch*/ 100,
         unix_seconds() + 3_600,
         ProductionAuthorityToken::from_verified_bytes(b"real-target-production-token".to_vec())
             .expect("token"),
@@ -127,7 +130,7 @@ fn operation(
         StableId::new(COGNITIVE_SOURCE_DESTINATION_V1).expect("destination"),
         Digest32::of_bytes(payload.as_bytes()),
         scope_digest(draft),
-        Generation::new(1).expect("policy generation"),
+        Generation::new(/*value*/ 1).expect("policy generation"),
         predecessor,
     )
     .expect("operation intent")
@@ -253,6 +256,107 @@ impl crate::FinalUseProductionOutboxTarget for LostAckTarget {
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
                     ProductionTerminalObservation::Quarantined { reason }
                 }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
+                CognitiveSourceTerminalObservation::Unavailable { reason } => {
+                    ProductionTerminalObservation::Unavailable { reason }
+                }
+            }
+        })
+    }
+}
+
+#[derive(Clone, Debug)]
+struct PausedTarget {
+    inner: CognitiveSourceOutboxTarget,
+    entered: Arc<tokio::sync::Notify>,
+    release: Arc<tokio::sync::Notify>,
+}
+
+impl ProductionOutboxTarget for PausedTarget {
+    fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
+        Box::pin(async move {
+            self.entered.notify_one();
+            self.release.notified().await;
+            self.inner.dispatch(request).await
+        })
+    }
+}
+
+impl crate::FinalUseProductionOutboxTarget for PausedTarget {
+    fn destination_id(&self) -> &str {
+        COGNITIVE_SOURCE_DESTINATION_V1
+    }
+
+    fn observe_terminal<'a>(
+        &'a self,
+        request: &'a ProductionDispatchRequest,
+    ) -> ProductionTerminalObservationFuture<'a> {
+        Box::pin(async move {
+            match self.inner.observe_terminal(request).await {
+                CognitiveSourceTerminalObservation::Applied { receipt } => {
+                    ProductionTerminalObservation::Applied { receipt }
+                }
+                CognitiveSourceTerminalObservation::NotApplied => {
+                    ProductionTerminalObservation::NotApplied {
+                        reason: "destination terminal proof records NotApplied".to_string(),
+                    }
+                }
+                CognitiveSourceTerminalObservation::Quarantined { reason } => {
+                    ProductionTerminalObservation::Quarantined { reason }
+                }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
+                CognitiveSourceTerminalObservation::Unavailable { reason } => {
+                    ProductionTerminalObservation::Unavailable { reason }
+                }
+            }
+        })
+    }
+}
+
+#[derive(Clone, Debug)]
+struct CountingTarget {
+    inner: CognitiveSourceOutboxTarget,
+    entries: Arc<AtomicUsize>,
+}
+
+impl ProductionOutboxTarget for CountingTarget {
+    fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
+        Box::pin(async move {
+            self.entries.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            self.inner.dispatch(request).await
+        })
+    }
+}
+
+impl crate::FinalUseProductionOutboxTarget for CountingTarget {
+    fn destination_id(&self) -> &str {
+        COGNITIVE_SOURCE_DESTINATION_V1
+    }
+
+    fn observe_terminal<'a>(
+        &'a self,
+        request: &'a ProductionDispatchRequest,
+    ) -> ProductionTerminalObservationFuture<'a> {
+        Box::pin(async move {
+            match self.inner.observe_terminal(request).await {
+                CognitiveSourceTerminalObservation::Applied { receipt } => {
+                    ProductionTerminalObservation::Applied { receipt }
+                }
+                CognitiveSourceTerminalObservation::NotApplied => {
+                    ProductionTerminalObservation::NotApplied {
+                        reason: "destination terminal proof records NotApplied".to_string(),
+                    }
+                }
+                CognitiveSourceTerminalObservation::Quarantined { reason } => {
+                    ProductionTerminalObservation::Quarantined { reason }
+                }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
                 CognitiveSourceTerminalObservation::Unavailable { reason } => {
                     ProductionTerminalObservation::Unavailable { reason }
                 }
@@ -272,7 +376,13 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 
     let operation_id = "operation:cognitive-dedupe";
     let (draft, payload) = source_payload(operation_id, b"stable-source-content");
-    let intent = operation(&owner, operation_id, &payload, &draft, None);
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
     let request = direct_request(&intent, payload);
 
     let first = target.dispatch(request.clone()).await;
@@ -298,10 +408,10 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 #[tokio::test]
 async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_transaction() {
     let temp = TempDir::new().expect("temp");
-    let store = store(&temp).await;
-    let owner = store.owner_agent_id().clone();
+    let database = store(&temp).await;
+    let owner = database.owner_agent_id().clone();
     let target =
-        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+        CognitiveSourceOutboxTarget::new(database, CognitiveAccess::agent_private(owner.clone()))
             .expect("target");
 
     let operation_id = "operation:cognitive-predecessor-mismatch";
@@ -310,14 +420,55 @@ async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_tr
     let intent = operation(&owner, operation_id, &payload, &draft, Some(predecessor));
     let request = direct_request(&intent, payload);
 
-    assert!(matches!(
-        target.dispatch(request.clone()).await,
-        ProductionTargetOutcome::NotApplied { .. }
-    ));
+    let first = target.dispatch(request.clone()).await;
+    assert!(matches!(first, ProductionTargetOutcome::NotApplied { .. }));
+    drop(target);
+    let reopened =
+        CognitiveSourceOutboxTarget::new(store(&temp).await, CognitiveAccess::agent_private(owner))
+            .expect("reopened target");
     assert_eq!(
-        target.observe_terminal(&request).await,
+        reopened.observe_terminal(&request).await,
         CognitiveSourceTerminalObservation::NotApplied
     );
+    assert_eq!(reopened.dispatch(request).await, first);
+    let proof_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM cognitive_operation_destination_terminal
+         WHERE destination_id = ? AND operation_scope_sha256 = ?
+           AND operation_id = ? AND disposition = 'not_applied'",
+    )
+    .bind(COGNITIVE_SOURCE_DESTINATION_V1)
+    .bind(scope_digest(&draft).to_string())
+    .bind(operation_id)
+    .fetch_one(&reopened.store.pool)
+    .await
+    .expect("terminal proof count");
+    assert_eq!(proof_count, 1);
+}
+
+#[tokio::test]
+async fn absent_destination_record_does_not_prove_an_operation_was_not_applied() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let target =
+        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+            .expect("target");
+
+    let operation_id = "operation:cognitive-not-yet-entered";
+    let (draft, payload) = source_payload(operation_id, b"not-yet-entered");
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
+    let request = direct_request(&intent, payload);
+
+    assert!(matches!(
+        target.observe_terminal(&request).await,
+        CognitiveSourceTerminalObservation::Indeterminate { .. }
+    ));
 }
 
 #[tokio::test]
@@ -331,7 +482,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
         production_authority(owner.clone()),
         &AllowVerifier,
         "production:h4:real-cognitive-source",
-        1,
+        /*generation*/ 1,
     )
     .await
     .expect("production writer");
@@ -350,7 +501,13 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     let (draft, payload) = source_payload(operation_id, b"durable-real-effect");
     let queued = writer
         .prepare_operation(
-            operation(&owner, operation_id, &payload, &draft, None),
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
             COGNITIVE_SOURCE_TOPIC_V1,
             &payload,
         )
@@ -375,7 +532,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
 
     assert_eq!(
         dispatcher
-            .reconcile(&writer, 8)
+            .reconcile(&writer, /*limit*/ 8)
             .await
             .expect("observer-only reconciliation"),
         1
@@ -390,7 +547,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     );
     let retained = terminal_journal_tests::retained_journal(&store, operation_id).await?;
     assert_eq!(retained, expected);
-    assert_eq!(dispatcher.reconcile(&writer, 8).await?, 0);
+    assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 8).await?, 0);
 
     drop(dispatcher);
     drop(real_target);
@@ -403,6 +560,177 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
         expected
     );
     Ok(())
+}
+
+#[tokio::test]
+async fn revocation_before_async_effect_entry_keeps_target_entry_count_zero() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let writer = ProductionDurableWriter::open(
+        store.clone(),
+        production_authority(owner.clone()),
+        &AllowVerifier,
+        "production:h4:revoked-before-entry",
+        /*generation*/ 1,
+    )
+    .await
+    .expect("production writer");
+    let entries = Arc::new(AtomicUsize::new(/*v*/ 0));
+    let target = Arc::new(CountingTarget {
+        inner: CognitiveSourceOutboxTarget::new(
+            store,
+            CognitiveAccess::agent_private(owner.clone()),
+        )
+        .expect("target"),
+        entries: entries.clone(),
+    });
+    let issuer = SigningKey::from_bytes(&[92; 32]);
+    let final_use = final_use(&temp, &issuer);
+
+    let operation_id = "operation:cognitive-revoked-before-entry";
+    let (draft, payload) = source_payload(operation_id, b"must-not-enter");
+    let queued = writer
+        .prepare_operation(
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
+            COGNITIVE_SOURCE_TOPIC_V1,
+            &payload,
+        )
+        .await
+        .expect("prepare");
+    let binding = writer
+        .final_use_binding(&queued, COGNITIVE_SOURCE_DESTINATION_V1)
+        .await
+        .expect("binding");
+    let signed = signed_final_use(&issuer, binding.clone(), "revoked-before-entry-grant");
+    final_use
+        .update_revocations(FinalUseRevocations {
+            authority_epoch: 111,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::from([signed.grant.grant_id.clone()]),
+        })
+        .expect("revoke before effect entry");
+    let dispatcher = ProductionFinalUseOutboxDispatcher::attach(final_use, target);
+
+    assert!(matches!(
+        dispatcher
+            .dispatch(&writer, &signed, &binding, queued)
+            .await,
+        Err(crate::ProductionWriterError::FinalUse(
+            FinalUseError::Revoked
+        ))
+    ));
+    assert_eq!(entries.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        writer.status(operation_id).await.expect("status"),
+        LocalOutcomeState::Rejected
+    );
+}
+
+#[tokio::test]
+async fn active_async_effect_blocks_revocation_and_absence_cannot_terminalize_it() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let writer = ProductionDurableWriter::open(
+        store.clone(),
+        production_authority(owner.clone()),
+        &AllowVerifier,
+        "production:h4:active-async-effect",
+        /*generation*/ 1,
+    )
+    .await
+    .expect("production writer");
+    let real_target =
+        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+            .expect("target");
+    let entered = Arc::new(tokio::sync::Notify::new());
+    let release = Arc::new(tokio::sync::Notify::new());
+    let target = Arc::new(PausedTarget {
+        inner: real_target,
+        entered: entered.clone(),
+        release: release.clone(),
+    });
+    let issuer = SigningKey::from_bytes(&[93; 32]);
+    let final_use = final_use(&temp, &issuer);
+    let dispatcher = ProductionFinalUseOutboxDispatcher::attach(final_use.clone(), target);
+
+    let operation_id = "operation:cognitive-active-async-effect";
+    let (draft, payload) = source_payload(operation_id, b"late-commit");
+    let queued = writer
+        .prepare_operation(
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
+            COGNITIVE_SOURCE_TOPIC_V1,
+            &payload,
+        )
+        .await
+        .expect("prepare");
+    let binding = writer
+        .final_use_binding(&queued, COGNITIVE_SOURCE_DESTINATION_V1)
+        .await
+        .expect("binding");
+    let signed = signed_final_use(&issuer, binding.clone(), "active-effect-grant");
+    let task_dispatcher = dispatcher.clone();
+    let task_writer = writer.clone();
+    let task_signed = signed.clone();
+    let task_binding = binding.clone();
+    let dispatch = tokio::spawn(async move {
+        task_dispatcher
+            .dispatch(&task_writer, &task_signed, &task_binding, queued)
+            .await
+    });
+
+    entered.notified().await;
+    assert_eq!(
+        final_use.update_revocations(FinalUseRevocations {
+            authority_epoch: 111,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::from([signed.grant.grant_id.clone()]),
+        }),
+        Err(FinalUseError::DispatchInProgress)
+    );
+    assert_eq!(
+        dispatcher
+            .reconcile(&writer, /*limit*/ 8)
+            .await
+            .expect("reconcile"),
+        1
+    );
+    assert_eq!(
+        writer.status(operation_id).await.expect("status"),
+        LocalOutcomeState::Indeterminate,
+        "temporary destination absence must not terminalize an active effect"
+    );
+
+    release.notify_one();
+    let receipt = dispatch
+        .await
+        .expect("dispatch task")
+        .expect("dispatch result");
+    assert_eq!(receipt.state, LocalOutcomeState::Committed);
+    assert_eq!(
+        writer.status(operation_id).await.expect("terminal status"),
+        LocalOutcomeState::Committed
+    );
+    final_use
+        .update_revocations(FinalUseRevocations {
+            authority_epoch: 111,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::from([signed.grant.grant_id]),
+        })
+        .expect("revocation after effect completion");
 }
 
 #[path = "production_terminal_journal_tests.rs"]

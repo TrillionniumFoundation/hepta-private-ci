@@ -135,6 +135,9 @@ pub(crate) mod http_client;
 mod network_policy_audit;
 #[path = "client_recovery.rs"]
 mod recovery;
+#[cfg(all(test, not(windows)))]
+#[path = "client_stdio_initialization_phase_tests.rs"]
+pub(crate) mod stdio_initialization_phases;
 #[cfg(test)]
 pub(crate) use recovery::is_environment_offline_error;
 pub(crate) use recovery::is_retryable_recovery_error;
@@ -762,8 +765,12 @@ impl ExecServerClient {
             Ok(response)
         })
         .await
-        .map_err(|_| ExecServerError::InitializeTimedOut {
-            timeout: initialize_timeout,
+        .map_err(|_| {
+            #[cfg(all(test, not(windows)))]
+            rpc_client.observe_stdio_initialize_timeout();
+            ExecServerError::InitializeTimedOut {
+                timeout: initialize_timeout,
+            }
         })?
     }
 
@@ -1835,7 +1842,6 @@ mod tests {
     use super::LazyRemoteExecServerClient;
     use crate::EnvironmentObservedStatus;
     use crate::ProcessId;
-    #[cfg(not(windows))]
     use crate::client_api::DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT;
     use crate::client_api::ExecServerTransportParams;
     use crate::client_api::RemoteExecServerConnectArgs;
@@ -2009,6 +2015,37 @@ mod tests {
         assert_eq!(trace.tracestate, expected_trace.tracestate);
     }
 
+    fn record_deadline_phase(started: std::time::Instant, case: &'static str, phase: &'static str) {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case={case} phase={phase} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    }
+
+    async fn accept_deadline_observed_websocket(
+        listener: &TcpListener,
+        started: std::time::Instant,
+        case: &'static str,
+    ) -> WebSocketStream<TcpStream> {
+        record_deadline_phase(started, case, "accept-begin");
+        let (stream, _) = listener.accept().await.expect("listener should accept");
+        record_deadline_phase(started, case, "tcp-accepted");
+        let result = accept_async(stream).await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "websocket-ok"
+            } else {
+                "websocket-error"
+            },
+        );
+        result.expect("websocket handshake should succeed")
+    }
+
     async fn accept_websocket(listener: &TcpListener) -> WebSocketStream<TcpStream> {
         let (stream, _) = listener.accept().await.expect("listener should accept");
         accept_async(stream)
@@ -2102,16 +2139,69 @@ mod tests {
         }
     }
 
-    #[cfg(not(windows))]
     #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client() {
+    async fn connect_stdio_command_initializes_json_rpc_client() -> anyhow::Result<()> {
+        let started = std::time::Instant::now();
+        record_deadline_phase(started, "stdio", "connect-begin");
+        let connect = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
+            command: crate::client_stdio_fixture::command()?,
+            client_name: "stdio-test-client".to_string(),
+            initialize_timeout: if cfg!(windows) {
+                super::INITIALIZE_TIMEOUT
+            } else {
+                Duration::from_secs(1)
+            },
+            resume_session_id: None,
+        });
+        #[cfg(not(windows))]
+        let result = super::stdio_initialization_phases::observe(connect).await;
+        #[cfg(windows)]
+        let result = connect.await;
+        record_deadline_phase(
+            started,
+            "stdio",
+            if result.is_ok() {
+                "connect-ok"
+            } else {
+                "connect-error"
+            },
+        );
+        let client = result.expect("stdio client should connect");
+
+        assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn connect_for_transport_initializes_stdio_command() -> anyhow::Result<()> {
+        let client = ExecServerClient::connect_for_transport(
+            ExecServerTransportParams::StdioCommand {
+                command: crate::client_stdio_fixture::command()?,
+                initialize_timeout: DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT,
+            },
+            codex_http_client::HttpClientFactory::new(
+                codex_http_client::OutboundProxyPolicy::ReqwestDefault,
+            ),
+        )
+        .await
+        .expect("stdio transport should connect");
+
+        assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    #[tokio::test]
+    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() {
+        let program = std::env::current_exe()
+            .expect("current native test binary")
+            .into_os_string()
+            .into_string()
+            .expect("stdio fixture executable path must be UTF-8");
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
-                program: "sh".to_string(),
-                args: vec![
-                    "-c".to_string(),
-                    "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                ],
+                program,
+                args: vec![crate::client_stdio_fixture::ARGUMENT.to_string()],
                 env: HashMap::new(),
                 cwd: None,
             },
@@ -2123,72 +2213,6 @@ mod tests {
         .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-    }
-
-    #[cfg(not(windows))]
-    #[tokio::test]
-    async fn connect_for_transport_initializes_stdio_command() {
-        let client = ExecServerClient::connect_for_transport(
-            ExecServerTransportParams::StdioCommand {
-                command: StdioExecServerCommand {
-                    program: "sh".to_string(),
-                    args: vec![
-                        "-c".to_string(),
-                        "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                    ],
-                    env: HashMap::new(),
-                    cwd: None,
-                },
-                initialize_timeout: DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT,
-            },
-            codex_http_client::HttpClientFactory::new(
-                codex_http_client::OutboundProxyPolicy::ReqwestDefault,
-            ),
-        )
-        .await
-        .expect("stdio transport should connect");
-
-        assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-    }
-
-    #[cfg(windows)]
-    #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
-        let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
-            },
-            client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
-            initialize_timeout: super::INITIALIZE_TIMEOUT,
-            resume_session_id: None,
-        })
-        .await
-        .expect("stdio client should connect");
-
-        assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-        Ok(())
     }
 
     #[cfg(unix)]
@@ -2548,14 +2572,24 @@ mod tests {
     async fn environment_info_is_cached(
         initial_environment_info: Option<EnvironmentInfo>,
     ) -> anyhow::Result<()> {
+        let started = std::time::Instant::now();
+        let case = if initial_environment_info.is_some() {
+            "environment-from-initialize"
+        } else {
+            "environment-legacy"
+        };
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0").await?;
+        record_deadline_phase(started, case, "bound");
         let websocket_url = format!("ws://{}", listener.local_addr()?);
         let expected_info = initial_environment_info
             .clone()
             .unwrap_or_else(EnvironmentInfo::local);
         let server_info = expected_info.clone();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
+            record_deadline_phase(started, case, "initialize-begin");
             complete_websocket_initialize_with_environment_info(
                 &mut websocket,
                 "session-1",
@@ -2563,6 +2597,7 @@ mod tests {
                 initial_environment_info.clone(),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-done");
             if initial_environment_info.is_none() {
                 let JSONRPCMessage::Request(request) = read_jsonrpc_websocket(&mut websocket).await
                 else {
@@ -2580,7 +2615,8 @@ mod tests {
                 .await;
             }
         });
-        let client = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
             websocket_url,
             client_name: "metadata-test".to_string(),
             connect_timeout: Duration::from_secs(1),
@@ -2588,7 +2624,17 @@ mod tests {
             resume_session_id: None,
             http_client_factory: HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         })
-        .await?;
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "client-connect-ok"
+            } else {
+                "client-connect-error"
+            },
+        );
+        let client = result?;
 
         assert_eq!(client.environment_info().await?, expected_info);
         server.await?;
@@ -2770,6 +2816,9 @@ mod tests {
 
     #[tokio::test]
     async fn explicit_resume_drains_notifications_before_initialize_response() {
+        let started = std::time::Instant::now();
+        let case = "explicit-resume";
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
             .expect("listener should bind");
@@ -2780,8 +2829,10 @@ mod tests {
         let (initialized_tx, initialized_rx) = oneshot::channel();
         let (finish_tx, finish_rx) = oneshot::channel();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
             let initialize = read_jsonrpc_websocket(&mut websocket).await;
+            record_deadline_phase(started, case, "initialize-received");
             let request = match initialize {
                 JSONRPCMessage::Request(request) if request.method == INITIALIZE_METHOD => request,
                 other => panic!("expected initialize request, got {other:?}"),
@@ -2809,6 +2860,7 @@ mod tests {
                 )
                 .await;
             }
+            record_deadline_phase(started, case, "all-256-notifications-sent");
             write_jsonrpc_websocket(
                 &mut websocket,
                 JSONRPCMessage::Response(JSONRPCResponse {
@@ -2821,6 +2873,7 @@ mod tests {
                 }),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-response-sent");
 
             let initialized = read_jsonrpc_websocket(&mut websocket).await;
             match initialized {
@@ -2834,7 +2887,8 @@ mod tests {
             finish_rx.await.expect("test should finish");
         });
 
-        let client = timeout(
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = timeout(
             Duration::from_secs(1),
             ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
                 websocket_url,
@@ -2847,9 +2901,19 @@ mod tests {
                 ),
             }),
         )
-        .await
-        .expect("explicit resume should not time out")
-        .expect("explicit resume should connect");
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "outer-returned"
+            } else {
+                "outer-timeout"
+            },
+        );
+        let client = result
+            .expect("explicit resume should not time out")
+            .expect("explicit resume should connect");
         assert_eq!(client.session_id().as_deref(), Some("session-1"));
 
         timeout(Duration::from_secs(1), initialized_rx)
@@ -3113,6 +3177,214 @@ mod tests {
         drop(replacement);
         drop(client);
         server.await.expect("server task should finish");
+    }
+
+    #[tokio::test]
+    async fn discovery_waits_for_recovery_after_retryable_startup_failure() {
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("listener should bind");
+        let websocket_url = format!(
+            "ws://{}",
+            listener.local_addr().expect("listener should have address")
+        );
+        let (finish_server_tx, finish_server_rx) = oneshot::channel();
+        let server = tokio::spawn(async move {
+            let (mut failed_startup, _) = listener.accept().await.expect("startup should arrive");
+            failed_startup
+                .write_all(b"HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n")
+                .await
+                .expect("failed handshake response should write");
+
+            let mut replacement = accept_websocket(&listener).await;
+            complete_websocket_initialize(
+                &mut replacement,
+                "replacement-session",
+                /*expected_resume_session_id*/ None,
+            )
+            .await;
+            let JSONRPCMessage::Request(discovery) = read_jsonrpc_websocket(&mut replacement).await
+            else {
+                panic!("expected capability discovery on the replacement");
+            };
+            assert_eq!(
+                discovery.method,
+                crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+            );
+            assert_eq!(discovery.params, Some(serde_json::json!({"roots": []})));
+            write_jsonrpc_websocket(
+                &mut replacement,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: discovery.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+            finish_server_rx
+                .await
+                .expect("discovery should finish before the fixture closes");
+        });
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::WebSocketUrl {
+                websocket_url,
+                connect_timeout: Duration::from_secs(/*secs*/ 1),
+                initialize_timeout: Duration::from_secs(/*secs*/ 1),
+            },
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let discovery =
+            environment.discover_capability_roots(crate::protocol::CapabilityRootsDiscoverParams {
+                roots: Vec::new(),
+            });
+        tokio::pin!(discovery);
+
+        timeout(Duration::from_secs(/*secs*/ 3), async {
+            loop {
+                tokio::select! {
+                    biased;
+                    result = &mut discovery => {
+                        panic!("initial get failure must wait for executor recovery, got {result:?}");
+                    }
+                    _ = tokio::task::yield_now() => {}
+                }
+                if lazy.startup_finished() {
+                    break;
+                }
+            }
+        })
+        .await
+        .expect("the first real connection attempt should finish");
+        assert!(matches!(
+            lazy.readiness_result(),
+            Some(Err(super::ExecServerError::ConnectionAttempt(_)))
+        ));
+
+        let replacement = timeout(Duration::from_secs(/*secs*/ 3), lazy.get())
+            .await
+            .expect("a later caller should connect within the recovery window")
+            .expect("a later caller should obtain the replacement");
+        assert_eq!(
+            replacement.session_id().as_deref(),
+            Some("replacement-session")
+        );
+        let response = timeout(Duration::from_secs(/*secs*/ 3), discovery)
+            .await
+            .expect("discovery should resume when the replacement is ready")
+            .expect("discovery should replay after the initial get failure");
+        assert!(response.roots.is_empty());
+        finish_server_tx
+            .send(())
+            .expect("server should remain open until discovery completes");
+        server.await.expect("server task should finish");
+    }
+
+    #[tokio::test]
+    async fn discovery_replay_uses_the_replacement_connection() {
+        async fn endpoint(
+            session_id: &str,
+        ) -> (
+            ExecServerClient,
+            tokio::io::Lines<BufReader<tokio::io::DuplexStream>>,
+            tokio::io::DuplexStream,
+        ) {
+            let (client_writer, server_reader) = duplex(1 << 16);
+            let (mut server_writer, client_reader) = duplex(1 << 16);
+            let mut lines = BufReader::new(server_reader).lines();
+            let (client, ()) = tokio::join!(
+                ExecServerClient::connect(
+                    JsonRpcConnection::from_stdio(client_reader, client_writer, session_id.into()),
+                    ExecServerClientConnectOptions::default(),
+                ),
+                async {
+                    let JSONRPCMessage::Request(initialize) = read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialize request");
+                    };
+                    assert_eq!(initialize.method, INITIALIZE_METHOD);
+                    write_jsonrpc_line(
+                        &mut server_writer,
+                        JSONRPCMessage::Response(JSONRPCResponse {
+                            id: initialize.id,
+                            result: serde_json::to_value(InitializeResponse {
+                                session_id: session_id.to_owned(),
+                                environment_info: None,
+                            })
+                            .expect("initialize response should serialize"),
+                        }),
+                    )
+                    .await;
+                    let JSONRPCMessage::Notification(initialized) =
+                        read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialized notification");
+                    };
+                    assert_eq!(initialized.method, INITIALIZED_METHOD);
+                },
+            );
+            (
+                client.expect("fixture should connect"),
+                lines,
+                server_writer,
+            )
+        }
+
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::websocket_url(
+                "ws://127.0.0.1:0".to_owned(),
+                Duration::from_secs(/*secs*/ 1),
+            ),
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let (stale, mut stale_reader, stale_writer) = endpoint("stale").await;
+        let (replacement, mut current_reader, mut current_writer) = endpoint("replacement").await;
+        *lazy.current_client.lock().expect("fixture client lock") = Some(stale);
+        let discovery = tokio::spawn(async move {
+            environment
+                .discover_capability_roots(crate::protocol::CapabilityRootsDiscoverParams {
+                    roots: Vec::new(),
+                })
+                .await
+        });
+
+        let JSONRPCMessage::Request(first) = read_jsonrpc_line(&mut stale_reader).await else {
+            panic!("expected first discovery request");
+        };
+        assert_eq!(
+            first.method,
+            crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+        );
+        *lazy.current_client.lock().expect("fixture client lock") = Some(replacement);
+        drop(stale_writer);
+        drop(stale_reader);
+
+        let current = tokio::spawn(async move {
+            let JSONRPCMessage::Request(replay) = read_jsonrpc_line(&mut current_reader).await
+            else {
+                panic!("expected replay discovery request");
+            };
+            assert_eq!(replay.method, first.method);
+            assert_eq!(replay.params, first.params);
+            write_jsonrpc_line(
+                &mut current_writer,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: replay.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+        });
+
+        let result = timeout(Duration::from_secs(/*secs*/ 3), discovery)
+            .await
+            .expect("discovery should finish")
+            .expect("discovery task should not panic")
+            .expect("discovery should replay on the replacement");
+        assert!(result.roots.is_empty());
+        current.await.expect("replacement fixture should respond");
     }
 
     #[tokio::test]

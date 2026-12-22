@@ -1,0 +1,10 @@
+{
+  "purpose": "Retrospective mechanism test on archives already used to design R12-R14. This is a new analysis, not a blind release trial.",
+  "train": "T only. All inputs and targets frozen before any scoring on A, Y, W, X or Z. Each observed training clock-hour contributes its within-block centered rows. Ridge penalty = 0.5 times observed rows. No tuning.",
+  "timing": "Delete arbitrary level offsets within each panel clock-hour. For each target each clock-hour with at least two observed rows contributes average pair residual sum of squares divided by two. A positive difference of losses is a gain. Pool coincident clocks to a mean per UTC hour then average by UTC date. Also use a deterministic SHA-256-selected clock as sensitivity check.",
+  "targets": ["PRICE7 one-hot","first passage before or at 60s","first passage in 300s","reset-both by 300s","first direction with zero for no event","terminal sign with zero for center","3-delay quote complete","250ms gross clipped to [-4,4]","absolute clipped gross"],
+  "contrasts": ["full vs zero","full vs clock and liquidity","full vs no PRICE","full vs no level or lagged first-passage","full vs no level or lagged reset","full vs no level or lagged belief","full vs no differences"],
+  "inference": "Two-sided synchronized UTC-day sign-flips, all signs enumerated, self-normalized day sums and single-step max-T across 63 contrasts; repeat adjacent observed dates as 2-day blocks. Requires joint day sign symmetry under the null. No claim of independent calendar days. Report day-deletion extrema and hashes.",
+  "control": "Two exercise rights, four slots. Compare clipping-aware second decision on settled first reward to no settled credit, to myopic and to zero trading, with matched linear gradient steps. Costs and stresses use R13. No optimization on later labels.",
+  "deployment": "Always offline. Missing forward evidence disallows release regardless of score."
+}

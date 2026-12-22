@@ -46,10 +46,15 @@ pub(crate) fn finish_canonical_admission(
     policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,
 ) -> Result<CanonicalIntuitionAdmissionV2, AgentdError> {
     let Some(receipt) = policy_receipt else {
-        return admission.map(|outcome| CanonicalIntuitionAdmissionV2 {
-            outcome,
-            policy_receipt: None,
-            binding_digest: None,
+        return admission.and_then(|outcome| {
+            if let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, .. } = &outcome {
+                prepared.validate_integrity().map_err(|_| mismatch())?;
+            }
+            Ok(CanonicalIntuitionAdmissionV2 {
+                outcome,
+                policy_receipt: None,
+                binding_digest: None,
+            })
         });
     };
     let bound = admission.and_then(|outcome| {
@@ -62,7 +67,7 @@ pub(crate) fn finish_canonical_admission(
             binding_digest: Some(digest),
         }),
         Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-            receipt,
+            receipt: Box::new(receipt),
             source: Box::new(source),
         }
         .into()),
@@ -98,6 +103,7 @@ fn bind_admitted_outcome(
             },
             ProductionDispositionV1::Selected(selected),
         ) => {
+            prepared.validate_integrity().map_err(|_| mismatch())?;
             let AdvisoryDecisionV1::Selected {
                 candidate_id,
                 propensity,

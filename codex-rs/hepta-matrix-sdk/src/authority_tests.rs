@@ -96,7 +96,7 @@ fn binding_changes_for_attempt_destination_and_payload() {
     let mut forged = first.clone();
     forged.attempt += 1;
     assert_eq!(forged.validate(), Err(MatrixAuthorityError::InvalidBinding));
-    forged = first.clone();
+    forged = first;
     forged.schema_version = 1;
     assert_eq!(forged.validate(), Err(MatrixAuthorityError::InvalidBinding));
     let mut changed_body = record;

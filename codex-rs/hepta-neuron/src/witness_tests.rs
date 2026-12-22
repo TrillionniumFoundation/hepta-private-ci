@@ -9,6 +9,9 @@ use std::sync::atomic::Ordering;
 
 use pretty_assertions::assert_eq;
 
+#[cfg(target_os = "linux")]
+use crate::observe_original_file_anchor_v1;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
@@ -80,9 +83,9 @@ fn witness_history_survives_reopen_and_fences_stale_cas() {
             generation(),
             /*max_records*/ 8,
         ));
-        checked(store.compare_and_swap(None, anchor(1)));
-        checked(store.compare_and_swap(Some(anchor(1)), anchor(2)));
-        assert_eq!(checked(store.current()), Some(anchor(2)));
+        checked(store.compare_and_swap(/*expected*/ None, anchor(/*sequence*/ 1)));
+        checked(store.compare_and_swap(Some(anchor(/*sequence*/ 1)), anchor(/*sequence*/ 2)));
+        assert_eq!(checked(store.current()), Some(anchor(/*sequence*/ 2)));
     }
     let mut reopened = checked(FileAnchorWitnessStore::open(
         fixture.file(),
@@ -90,12 +93,12 @@ fn witness_history_survives_reopen_and_fences_stale_cas() {
         generation(),
         /*max_records*/ 8,
     ));
-    assert_eq!(checked(reopened.current()), Some(anchor(2)));
+    assert_eq!(checked(reopened.current()), Some(anchor(/*sequence*/ 2)));
     assert_eq!(
-        reopened.compare_and_swap(Some(anchor(1)), anchor(2)),
+        reopened.compare_and_swap(Some(anchor(/*sequence*/ 1)), anchor(/*sequence*/ 2)),
         Err(WitnessStoreError::Conflict)
     );
-    assert_eq!(checked(reopened.current()), Some(anchor(2)));
+    assert_eq!(checked(reopened.current()), Some(anchor(/*sequence*/ 2)));
 }
 
 #[test]
@@ -108,7 +111,7 @@ fn wrong_scope_generation_and_corruption_never_reinitialize_history() {
             generation(),
             /*max_records*/ 8,
         ));
-        checked(store.compare_and_swap(None, anchor(1)));
+        checked(store.compare_and_swap(/*expected*/ None, anchor(/*sequence*/ 1)));
     }
     let original = checked(fs::read(fixture.path()));
     let mut changed_scope = scope();
@@ -172,9 +175,95 @@ fn witness_capacity_and_independent_writer_are_bounded() {
         .err(),
         Some(WitnessStoreError::Busy)
     );
-    checked(store.compare_and_swap(None, anchor(1)));
+    checked(store.compare_and_swap(/*expected*/ None, anchor(/*sequence*/ 1)));
     assert_eq!(
-        store.compare_and_swap(Some(anchor(1)), anchor(2)),
+        store.compare_and_swap(Some(anchor(/*sequence*/ 1)), anchor(/*sequence*/ 2)),
         Err(WitnessStoreError::Capacity)
     );
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn original_readonly_witness_observer_does_not_take_the_live_writer_lock() {
+    let fixture = Fixture::new();
+    let mut writer = checked(FileAnchorWitnessStore::open(
+        fixture.file(),
+        scope(),
+        generation(),
+        /*max_records*/ 8,
+    ));
+    let readonly = checked(File::open(fixture.path()));
+    let original = checked(fs::read(fixture.path()));
+    assert!(matches!(
+        readonly.try_lock_shared(),
+        Err(TryLockError::WouldBlock)
+    ));
+    assert_eq!(
+        checked(observe_original_file_anchor_v1(
+            &readonly,
+            scope(),
+            generation(),
+            /*max_records*/ 8
+        )),
+        None,
+    );
+    assert_eq!(checked(fs::read(fixture.path())), original);
+    assert!(matches!(
+        readonly.try_lock_shared(),
+        Err(TryLockError::WouldBlock)
+    ));
+
+    checked(writer.compare_and_swap(/*expected*/ None, anchor(/*sequence*/ 1)));
+    let committed = checked(fs::read(fixture.path()));
+    assert_eq!(
+        checked(observe_original_file_anchor_v1(
+            &readonly,
+            scope(),
+            generation(),
+            /*max_records*/ 8
+        )),
+        Some(anchor(/*sequence*/ 1)),
+    );
+    assert_eq!(checked(fs::read(fixture.path())), committed);
+    assert!(matches!(
+        readonly.try_lock_shared(),
+        Err(TryLockError::WouldBlock)
+    ));
+    drop(writer);
+    checked(readonly.try_lock_shared());
+    checked(readonly.unlock());
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn original_readonly_witness_observer_rejects_empty_and_partial_without_repair() {
+    let fixture = Fixture::new();
+    let readonly = checked(File::open(fixture.path()));
+    assert_eq!(
+        observe_original_file_anchor_v1(&readonly, scope(), generation(), /*max_records*/ 8),
+        Err(WitnessStoreError::Corrupt),
+    );
+    assert!(checked(fs::read(fixture.path())).is_empty());
+    let writer = checked(FileAnchorWitnessStore::open(
+        fixture.file(),
+        scope(),
+        generation(),
+        /*max_records*/ 8,
+    ));
+    let mut partial = checked(fs::read(fixture.path()));
+    partial.push(/*value*/ 1);
+    checked(fs::write(fixture.path(), &partial));
+    assert_eq!(
+        observe_original_file_anchor_v1(&readonly, scope(), generation(), /*max_records*/ 8),
+        Err(WitnessStoreError::Corrupt),
+    );
+    assert_eq!(checked(fs::read(fixture.path())), partial);
+    assert!(matches!(
+        readonly.try_lock_shared(),
+        Err(TryLockError::WouldBlock)
+    ));
+    drop(writer);
+}
+
+#[path = "witness_physical_current_tests.rs"]
+mod physical_current;

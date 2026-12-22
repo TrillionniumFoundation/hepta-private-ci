@@ -19,8 +19,13 @@ const TURN_ID: &str = "turn-cognitive-1";
 async fn test_runtime(directive: &str) -> (TempDir, Arc<CognitiveStore>, ExactDirectiveWitness) {
     let temp = tempfile::tempdir().expect("tempdir");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_root).expect("fleet root");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000211").expect("agent id");
+    let fleet_root = fleet_root.canonicalize().expect("canonical fleet root");
     let layout = HeptaFleetRoot::parse(fleet_root)
         .expect("fleet")
         .layout()
@@ -570,8 +575,8 @@ async fn deferred_tools_are_visible_before_turn_input_and_fail_closed_without_ex
         THREAD_ID.to_string(),
         TURN_ID.to_string(),
         witnesses.clone(),
-        true,
-        None,
+        /*qualification_write_enabled*/ true,
+        /*production_mutation*/ None,
     );
     assert_eq!(tools.len(), 5);
 
@@ -683,8 +688,8 @@ async fn unavailable_deferred_runtime_keeps_only_read_tools_visible_without_a_wi
         THREAD_ID.to_string(),
         TURN_ID.to_string(),
         Arc::new(CognitiveTurnWitnesses::default()),
-        false,
-        None,
+        /*qualification_write_enabled*/ false,
+        /*production_mutation*/ None,
     );
     assert_eq!(tools.len(), 2);
     assert_eq!(
@@ -716,6 +721,14 @@ async fn unavailable_deferred_runtime_keeps_only_read_tools_visible_without_a_wi
     assert!(error.contains("hepta_cognitive_unavailable"));
     assert!(error.contains("storage_unavailable"));
     assert!(!error.contains('/') && !error.contains("sqlite"));
+    let typed: serde_json::Value = serde_json::from_str(&error)
+        .unwrap_or_else(|error| panic!("typed unavailable error: {error}"));
+    assert_eq!(typed["error"]["code"], "hepta_cognitive_unavailable");
+    assert!(
+        typed["error"]["message"]
+            .as_str()
+            .is_some_and(|message| message.contains("storage_unavailable"))
+    );
 }
 
 #[test]
@@ -789,8 +802,8 @@ fn bounded_explain_shape_never_exceeds_the_hard_output_limit() {
 
 #[test]
 fn bounded_utf8_never_splits_a_scalar() {
-    assert_eq!(bounded_text("abc🦀", 5), "abc");
-    assert_eq!(bounded_bytes("🦀abc".as_bytes(), 4), "🦀");
+    assert_eq!(bounded_text("abc🦀", /*max_bytes*/ 5), "abc");
+    assert_eq!(bounded_bytes("🦀abc".as_bytes(), /*max_bytes*/ 4), "🦀");
 }
 
 #[test]
@@ -802,4 +815,20 @@ fn secret_rejection_is_typed_and_stable() {
     };
     assert!(error.contains("hepta_cognitive_secret_like_content"));
     assert!(!error.contains("do-not-store"));
+}
+
+#[test]
+fn unsettled_transaction_requires_recovery_without_exposing_backend_details() {
+    let FunctionCallError::RespondToModel(error) = mutation_error(
+        ProductionCognitiveMutationError::TransactionSettlementUnknown {
+            operation: "commit",
+            source: CognitiveStoreError::Unavailable("private-backend-detail".to_string()),
+        },
+    ) else {
+        panic!("unsettled transaction must be model-visible");
+    };
+    assert!(error.contains("hepta_cognitive_transaction_settlement_unknown"));
+    assert!(error.contains("original owner recovery is required"));
+    assert!(!error.contains("private-backend-detail"));
+    assert!(!error.contains("commit"));
 }

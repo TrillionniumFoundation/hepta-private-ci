@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.cell-edge-comparison.metadata-preflight-readback.v1",
+  "source_files": {
+    "ORIGINAL_DRAFT.cjs": {
+      "bytes": 4078,
+      "sha256": "97652eb277e1337cc475203c0236b527dc3b0f5e2842e67ab300afc26770427c"
+    },
+    "PROTOCOL.json": {
+      "bytes": 6603,
+      "sha256": "bbb1bfd0d1f0a8828493a786e570051ffc38564ec8ec1be86d0738a736bb8fae"
+    },
+    "controls.cjs": {
+      "bytes": 3413,
+      "sha256": "63e88a9ac894c89951d98c18a9d347b74b7dfe309d0c53719b6aec73da71e59b"
+    },
+    "preflight.cjs": {
+      "bytes": 5006,
+      "sha256": "bfb9974052a14fb1492caf81cfcf5af6df03f72176324d1f4d6ba335a0540f96"
+    }
+  },
+  "original_draft": {
+    "argv": ["node", "controls.cjs", "./ORIGINAL_DRAFT.cjs"],
+    "exit_code": 1,
+    "stdout": {
+      "scope": "in-memory protocol metadata controls; no dataset/model/final execution",
+      "cases": [
+        {
+          "name": "published_protocol_stays_blocked",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_raw_1797",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_processed_3823",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_consumed_archive",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_raw_3823",
+          "status": "failed",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'blocked_pre_registration'\n- 'invalid_registration_metadata'\n"
+        },
+        {
+          "name": "digest_string_is_not_an_array",
+          "status": "failed",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'blocked_pre_registration'\n- 'invalid_registration_metadata'\n"
+        },
+        {
+          "name": "non_array_arms_return_invalid",
+          "status": "failed",
+          "error": "TypeError: protocol.comparison_arms?.map is not a function"
+        },
+        {
+          "name": "noncanonical_digest_returns_invalid",
+          "status": "failed",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'blocked_pre_registration'\n- 'invalid_registration_metadata'\n"
+        },
+        {
+          "name": "null_protocol_returns_invalid",
+          "status": "failed",
+          "error": "TypeError: Cannot read properties of null (reading 'schema')"
+        },
+        {
+          "name": "metadata_presence_never_admits_unknown_bindings",
+          "status": "passed"
+        }
+      ],
+      "passed": 5,
+      "failed": 5
+    }
+  },
+  "corrected": {
+    "argv": ["node", "controls.cjs"],
+    "exit_code": 0,
+    "stdout": {
+      "scope": "in-memory protocol metadata controls; no dataset/model/final execution",
+      "cases": [
+        {
+          "name": "published_protocol_stays_blocked",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_raw_1797",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_processed_3823",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_consumed_archive",
+          "status": "passed"
+        },
+        {
+          "name": "exclude_raw_3823",
+          "status": "passed"
+        },
+        {
+          "name": "digest_string_is_not_an_array",
+          "status": "passed"
+        },
+        {
+          "name": "non_array_arms_return_invalid",
+          "status": "passed"
+        },
+        {
+          "name": "noncanonical_digest_returns_invalid",
+          "status": "passed"
+        },
+        {
+          "name": "null_protocol_returns_invalid",
+          "status": "passed"
+        },
+        {
+          "name": "metadata_presence_never_admits_unknown_bindings",
+          "status": "passed"
+        }
+      ],
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "actual_protocol_cli": {
+    "argv": ["node", "preflight.cjs"],
+    "exit_code": 3,
+    "stdout": {
+      "schema": "hepta.cell-edge-comparison.metadata-preflight-result.v1",
+      "status": "blocked_pre_registration",
+      "subject": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "invalid": [],
+      "missing": [
+        "required_bindings.dataset_and_license",
+        "required_bindings.task_group_manifest",
+        "required_bindings.semantic_or_structured_encoder",
+        "required_bindings.actual_parent_and_upstream_artifacts",
+        "required_bindings.feature_matched_flat_native_controls",
+        "required_bindings.capacity_fair_ensemble_recipe",
+        "required_bindings.native_task_and_paired_cost_evaluator",
+        "required_bindings.primary_metric_thresholds_and_multiplicity",
+        "required_bindings.independent_new_final_owner",
+        "required_bindings.full_cost_and_failure_retention_runner",
+        "objective.lambda_and_price_schedule",
+        "objective.lambda_with_n_rule",
+        "objective.duplicate_and_cluster_weighting",
+        "objective.task_target_mapping_and_units",
+        "allocation.unit_of_analysis",
+        "allocation.parent_and_upstream_training",
+        "allocation.adaptation_training",
+        "allocation.candidate_selection",
+        "allocation.old_task_retention",
+        "allocation.one_time_final"
+      ],
+      "metadata_only": true,
+      "training_runs": 0,
+      "final_reads": 0,
+      "scientific_execution_permitted": false,
+      "authority": "DENY_ALL"
+    }
+  },
+  "scope": "Local real Node execution over metadata and authored in-memory controls only.",
+  "new_native_tests": 0,
+  "model_executions": 0,
+  "data_downloads": 0,
+  "final_reads": 0,
+  "scientific_execution_permitted": false,
+  "authority": "DENY_ALL",
+  "runtime": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "bytes": 126951512,
+    "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "version": "v24.22.3"
+  }
+}

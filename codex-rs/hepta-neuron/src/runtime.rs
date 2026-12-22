@@ -23,13 +23,21 @@ mod bound;
 mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
+#[path = "runtime_shadow.rs"]
+mod shadow;
+#[path = "runtime_transaction.rs"]
+mod transaction;
+
+pub use prepared::PreparedNeuronTickV1;
+pub use shadow::NeuronShadowRuntime;
+pub use shadow::NeuronShadowRuntimeV1;
 
 #[derive(Clone)]
-struct PendingWitness {
+struct PendingWitness<O = NeuronRuntimeOutputV1> {
     input_digest: Digest32,
     expected: Option<JournalAnchor>,
     next: JournalAnchor,
-    output: NeuronRuntimeOutputV1,
+    output: O,
 }
 
 pub struct NeuronRuntime<W: AnchorWitnessStore> {
@@ -397,11 +405,55 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         )
     }
 
+    /// Read bounded physical journal and witness bytes for qualification.
+    /// Both reads use the live owner's handles and retain their locks and cursors.
+    /// This does not reconcile pending publication or create a reusable reader.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<[Vec<u8>; 2], NeuronRuntimeError> {
+        let journal = self.journal.qualification_file_bytes(max_bytes)?;
+        let witness = self.witness.qualification_file_bytes(max_bytes)?;
+        Ok([journal, witness])
+    }
+
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {
         Ok(self.journal.current()?.map(|checkpoint| JournalAnchor {
             sequence: checkpoint.sequence(),
             checkpoint_digest: checkpoint.digest(),
         }))
+    }
+
+    /// Read a diagnostic from the persisted V2 model tuple and the current
+    /// owner-held journal state plus its independently retained witness.
+    /// Legacy V1 journals cannot be relabelled using a supplied runtime config.
+    /// This neither selects a route nor authorizes model execution or final use.
+    pub fn read_local_checkpoint_binding_v1(
+        &self,
+    ) -> Result<crate::NeuronLocalCheckpointBindingV1, NeuronRuntimeError> {
+        if self.pending.is_some() {
+            return Err(NeuronRuntimeError::PendingReconciliation);
+        }
+        let bound = self
+            .binding
+            .as_ref()
+            .ok_or(crate::NeuronRuntimeBindingErrorV2::Missing)?;
+        if bound.binding.config != self.config {
+            return Err(crate::NeuronRuntimeBindingErrorV2::Mismatch.into());
+        }
+        let anchor = self
+            .journal
+            .current_anchor()?
+            .ok_or(NeuronRuntimeError::CheckpointMismatch)?;
+        if self.witness.current()? != Some(anchor) {
+            return Err(NeuronRuntimeError::RecoveryWitnessMismatch);
+        }
+        Ok(crate::NeuronLocalCheckpointBindingV1::from_owner(
+            self.config.clone(),
+            self.journal.registered_scope(),
+            anchor,
+        ))
     }
 
     pub fn current_eligibility_sample(

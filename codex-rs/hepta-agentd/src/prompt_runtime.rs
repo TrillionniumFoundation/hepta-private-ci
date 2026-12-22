@@ -52,13 +52,25 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_settlement.rs"]
+mod settlement;
+
+#[path = "prompt_optimizer_product.rs"]
+mod product;
+
+pub use product::AgentdCanonicalPromptPreparedV2;
+pub use product::AgentdCanonicalPromptProductError;
+pub use product::AgentdCanonicalPromptProductRequestV2;
+pub use product::append_canonical_prompt_terminal_v2;
+pub use product::run_canonical_prompt_product_v2;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;
 const MAX_TERMINAL_RECORDS: usize = 1024;
 const MAX_DURABLE_STATE_BYTES: u64 = 8 * 1024 * 1024;
 const PROMPT_RUNTIME_CAPABILITY_ID: &str = "agentd.prompt-runtime";
-const PROMPT_RUNTIME_SCHEMA: u32 = 1;
+const PROMPT_RUNTIME_SCHEMA: u32 = 2;
 const STATE_FILE: &str = "prompt-runtime.json";
 const NEXT_FILE: &str = "prompt-runtime.next";
 const LOCK_FILE: &str = "prompt-runtime.lock";
@@ -79,6 +91,10 @@ pub enum AgentdPromptRuntimeError {
     UnsupportedPromptRole,
     PayloadNotUtf8,
     CapacityExceeded,
+    /// The attempt or turn has a retained compacted identity, but its full
+    /// records are outside the recent window. This is not an absent record,
+    /// a reconstructed receipt, or permission to resend the attempt.
+    HistoryCompacted,
     StageConflict,
     DispatchConflict,
     TerminalWithoutDispatch,
@@ -115,6 +131,7 @@ struct PromptRuntimeState {
     dispatch_order: VecDeque<String>,
     terminal_records: BTreeMap<String, PromptRuntimeTerminalRecordV1>,
     terminal_order: VecDeque<String>,
+    compacted: settlement::CompactedHistory,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -241,6 +258,9 @@ impl AgentdPromptRuntimeOwner {
             {
                 return Err(AgentdPromptRuntimeError::StageConflict);
             }
+            if state.compacted.contains_turn(&key) {
+                return Err(AgentdPromptRuntimeError::HistoryCompacted);
+            }
             if state.staged.len() >= MAX_STAGED_TURNS {
                 return Err(AgentdPromptRuntimeError::CapacityExceeded);
             }
@@ -270,42 +290,59 @@ impl AgentdPromptRuntimeOwner {
         })
     }
 
+    /// Read a complete terminal still present in the recent window.
+    /// HistoryCompacted means the attempt identity is retained but its full
+    /// record is unavailable. None also remains valid for a recent unresolved
+    /// dispatch that has no terminal; it never conceals a compacted identity.
     pub fn terminal_record(
         &self,
         attempt_id: &str,
     ) -> Result<Option<PromptRuntimeTerminalRecordV1>, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .terminal_records
-            .get(attempt_id)
-            .cloned())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        if let Some(record) = state.terminal_records.get(attempt_id) {
+            Ok(Some(record.clone()))
+        } else if state.compacted.contains_attempt(attempt_id) {
+            Err(AgentdPromptRuntimeError::HistoryCompacted)
+        } else {
+            Ok(None)
+        }
     }
 
+    /// Read a complete dispatch still present in the recent window.
+    /// HistoryCompacted is preserved across reopen and must not be interpreted
+    /// as absence or permission to resend. No historical receipt is rebuilt.
     pub fn dispatch_record(
         &self,
         attempt_id: &str,
     ) -> Result<Option<PromptRuntimeDispatchRecordV1>, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .dispatch_records
-            .get(attempt_id)
-            .cloned())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        if let Some(record) = state.dispatch_records.get(attempt_id) {
+            Ok(Some(record.clone()))
+        } else if state.compacted.contains_attempt(attempt_id) {
+            Err(AgentdPromptRuntimeError::HistoryCompacted)
+        } else {
+            Ok(None)
+        }
     }
 
     pub fn staged_count(&self) -> Result<usize, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .staged
-            .len())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        Ok(state.staged.len())
     }
 
     pub fn host(self: &Arc<Self>) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError> {
@@ -346,6 +383,9 @@ impl AgentdPromptRuntimeOwner {
             .state
             .lock()
             .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        // A previous writer may require reopen while this caller waits on the
+        // state lock. Recheck before cloning or publishing another mutation.
+        self.ensure_available()?;
         let mut next = current.clone();
         let result = mutation(&mut next)?;
         validate_state(&next)?;
@@ -382,11 +422,15 @@ impl AgentdPromptRuntimeOwner {
                 "Agentd prompt runtime state lock is poisoned",
             )
         })?;
+        self.ensure_available().map_err(host_error)?;
         if has_unresolved_dispatch(&state, &key) {
             return Err(PromptRuntimeHostError::new(
                 "agentd_prompt_runtime_indeterminate_pending",
                 "a provider attempt may have crossed the effect boundary and requires reconciliation",
             ));
+        }
+        if state.compacted.contains_turn(&key) {
+            return Err(host_error(AgentdPromptRuntimeError::HistoryCompacted));
         }
         Ok(state.staged.get(&key).cloned())
     }
@@ -406,6 +450,9 @@ impl AgentdPromptRuntimeOwner {
                     Err(AgentdPromptRuntimeError::DispatchConflict)
                 };
             }
+            if state.compacted.contains_attempt(&record.attempt_id) {
+                return Err(AgentdPromptRuntimeError::HistoryCompacted);
+            }
             let key = dispatch_key(&record);
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
@@ -417,7 +464,7 @@ impl AgentdPromptRuntimeOwner {
                 return Err(AgentdPromptRuntimeError::TerminalBindingMismatch);
             }
             if state.dispatch_records.len() >= MAX_DISPATCH_RECORDS {
-                return Err(AgentdPromptRuntimeError::CapacityExceeded);
+                settlement::compact_oldest_complete_turn(state)?;
             }
             state
                 .dispatch_records
@@ -434,7 +481,11 @@ impl AgentdPromptRuntimeOwner {
         })?;
         self.commit_state(|state| {
             let Some(dispatch) = state.dispatch_records.get(&record.attempt_id) else {
-                return Err(AgentdPromptRuntimeError::TerminalWithoutDispatch);
+                return Err(if state.compacted.contains_attempt(&record.attempt_id) {
+                    AgentdPromptRuntimeError::HistoryCompacted
+                } else {
+                    AgentdPromptRuntimeError::TerminalWithoutDispatch
+                });
             };
             if !terminal_matches_dispatch(&record, dispatch) {
                 return Err(AgentdPromptRuntimeError::TerminalBindingMismatch);
@@ -670,7 +721,10 @@ fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeE
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
-    for attachment in state.staged.values() {
+    for (key, attachment) in &state.staged {
+        if state.compacted.contains_turn(key) {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
         attachment
             .validate()
             .map_err(|_| AgentdPromptRuntimeError::CorruptState)?;
@@ -708,6 +762,11 @@ fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeE
         .collect::<BTreeSet<_>>();
     let mut unresolved_keys = BTreeSet::new();
     for dispatch in state.dispatch_records.values() {
+        if state.compacted.contains_attempt(&dispatch.attempt_id)
+            || state.compacted.contains_turn(&dispatch_key(dispatch))
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
         dispatch
             .validate()
             .map_err(|_| AgentdPromptRuntimeError::CorruptState)?;
@@ -766,6 +825,8 @@ struct StoredPromptRuntimeState {
     staged: Vec<StoredStage>,
     dispatches: Vec<StoredDispatch>,
     terminals: Vec<StoredTerminal>,
+    #[serde(default)]
+    compacted: Option<Vec<settlement::StoredCompactedAttempt>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -843,6 +904,14 @@ struct PromptRuntimeStore {
     secure_root: File,
     #[cfg(test)]
     fail_directory_sync_after_rename_once: AtomicBool,
+}
+
+impl Drop for PromptRuntimeStore {
+    fn drop(&mut self) {
+        // A concurrent fork may retain this file description until exec.
+        // The lock belongs to this owner, not to the inherited descriptor.
+        let _ = self._lock.unlock();
+    }
 }
 
 impl PromptRuntimeStore {
@@ -1000,20 +1069,30 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
             .filter_map(|attempt| state.terminal_records.get(attempt))
             .map(stored_terminal)
             .collect(),
+        compacted: Some(state.compacted.stored()),
     }
 }
 
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
-    if stored.schema != PROMPT_RUNTIME_SCHEMA
-        || stored.staged.len() > MAX_STAGED_TURNS
+    let compacted = match (stored.schema, stored.compacted) {
+        (1, None) => settlement::CompactedHistory::default(),
+        (PROMPT_RUNTIME_SCHEMA, Some(records)) => {
+            settlement::CompactedHistory::from_stored(records)?
+        }
+        _ => return Err(AgentdPromptRuntimeError::CorruptState),
+    };
+    if stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
         || stored.terminals.len() > MAX_TERMINAL_RECORDS
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
-    let mut state = PromptRuntimeState::default();
+    let mut state = PromptRuntimeState {
+        compacted,
+        ..PromptRuntimeState::default()
+    };
     for stored_stage in stored.staged {
         let key = PromptRuntimeKey {
             thread_id: stored_stage.thread_id,
@@ -1319,3 +1398,7 @@ fn host_error(error: AgentdPromptRuntimeError) -> PromptRuntimeHostError {
 #[cfg(test)]
 #[path = "prompt_runtime_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "prompt_runtime_settlement_tests.rs"]
+mod settlement_tests;

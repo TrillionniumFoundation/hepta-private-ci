@@ -1,187 +1,217 @@
-//! Private versioned journal DTOs. These bytes never represent permission.
+//! Private V1 journal wire types. Digests retain their canonical lowercase form.
 
-use super::Error;
-use super::NeuronFeatureJournalRecordV1;
-use crate::NeuronFeatureObservationV1;
-use crate::NeuronFeatureReceiptV1;
-use crate::NeuronFeatureRequestV1;
-use crate::NeuronFeatureTerminalStatusV1;
-use crate::NeuronModelRuntimeTupleV1;
-use crate::build_neuron_feature_receipt_v1;
+use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
-use std::str::FromStr;
 
-#[derive(Deserialize, Serialize)]
-#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
-pub(super) enum Event {
-    Begin {
-        frozen: Frozen,
-    },
-    Observation {
-        request_id: String,
-        observed: Observed,
-    },
-}
+use super::super::Error;
+use crate::NeuronFeatureReceiptV1;
+use crate::NeuronFeatureRequestV1;
+use crate::NeuronFeatureTerminalStatusV1;
+use crate::NeuronModelRuntimeTupleV1;
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-pub(super) struct Frozen {
+pub(super) struct RequestWire {
     request_id: String,
     generation: u64,
     model_id: String,
-    // Encoder, head, effective weights, semantic input.
-    request_digests: [String; 4],
+    // encoder, head, weights, input
+    digests: [String; 4],
     features_q24: Vec<i64>,
     output_width: usize,
-    // Manifest, effective weights, tokenizer, preprocessor, quantization,
-    // runtime, device. The runtime model id must equal the request model id.
-    runtime_digests: [String; 7],
 }
 
-#[derive(Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub(super) struct Observed {
-    encoder_digest: String,
-    head_digest: String,
-    drive_q24: Vec<i64>,
-    prediction_q24: Vec<i64>,
-    // Resident bytes, transient bytes, queue micros, model latency micros.
-    measurements: [u64; 4],
-    status: u8,
-    receipt_digest: String,
-}
-
-impl Event {
-    pub(super) fn begin(record: &NeuronFeatureJournalRecordV1) -> Self {
-        let r = &record.request;
-        let t = &record.runtime;
-        Self::Begin {
-            frozen: Frozen {
-                request_id: r.request_id.to_string(),
-                generation: r.generation.get(),
-                model_id: r.model_id.to_string(),
-                request_digests: [
-                    r.encoder_digest,
-                    r.head_digest,
-                    r.weights_digest,
-                    r.input_digest,
-                ]
-                .map(|d| d.to_string()),
-                features_q24: r.feature_vector_q24.clone(),
-                output_width: r.expected_output_width,
-                runtime_digests: [
-                    t.model_manifest_digest,
-                    t.weights_digest,
-                    t.tokenizer_digest,
-                    t.preprocessor_digest,
-                    t.quantization_digest,
-                    t.runtime_digest,
-                    t.device_digest,
-                ]
-                .map(|d| d.to_string()),
-            },
-        }
-    }
-
-    pub(super) fn observation(request_id: &str, receipt: &NeuronFeatureReceiptV1) -> Self {
-        Self::Observation {
-            request_id: request_id.to_string(),
-            observed: Observed {
-                encoder_digest: receipt.encoder_digest.to_string(),
-                head_digest: receipt.head_digest.to_string(),
-                drive_q24: receipt.drive_q24.clone(),
-                prediction_q24: receipt.prediction_q24.clone(),
-                measurements: [
-                    receipt.observed_memory_bytes,
-                    receipt.transient_allocation_bytes,
-                    receipt.queue_age_micros,
-                    receipt.latency_micros,
-                ],
-                status: match receipt.status {
-                    NeuronFeatureTerminalStatusV1::Succeeded => 0,
-                    NeuronFeatureTerminalStatusV1::Failed => 1,
-                    NeuronFeatureTerminalStatusV1::Cancelled => 2,
-                    NeuronFeatureTerminalStatusV1::Indeterminate => 3,
-                },
-                receipt_digest: receipt.receipt_digest.to_string(),
-            },
+impl From<&NeuronFeatureRequestV1> for RequestWire {
+    fn from(value: &NeuronFeatureRequestV1) -> Self {
+        Self {
+            request_id: value.request_id.as_str().to_string(),
+            generation: value.generation.get(),
+            model_id: value.model_id.as_str().to_string(),
+            digests: [
+                value.encoder_digest,
+                value.head_digest,
+                value.weights_digest,
+                value.input_digest,
+            ]
+            .map(|digest| digest.to_string()),
+            features_q24: value.feature_vector_q24.clone(),
+            output_width: value.expected_output_width,
         }
     }
 }
 
-impl Frozen {
-    pub(super) fn decode(self) -> Result<NeuronFeatureJournalRecordV1, Error> {
-        let request = NeuronFeatureRequestV1 {
-            request_id: StableId::new(self.request_id).map_err(|_| invalid())?,
+impl RequestWire {
+    pub(super) fn decode(self) -> Result<NeuronFeatureRequestV1, Error> {
+        let [encoder_digest, head_digest, weights_digest, input_digest] = digests(self.digests)?;
+        Ok(NeuronFeatureRequestV1 {
+            request_id: id(self.request_id)?,
             generation: Generation::new(self.generation).map_err(|_| invalid())?,
-            model_id: StableId::new(self.model_id).map_err(|_| invalid())?,
-            encoder_digest: digest(&self.request_digests[0])?,
-            head_digest: digest(&self.request_digests[1])?,
-            weights_digest: digest(&self.request_digests[2])?,
-            input_digest: digest(&self.request_digests[3])?,
+            model_id: id(self.model_id)?,
+            encoder_digest,
+            head_digest,
+            weights_digest,
+            input_digest,
             feature_vector_q24: self.features_q24,
             expected_output_width: self.output_width,
-        };
-        let runtime = NeuronModelRuntimeTupleV1 {
-            model_id: request.model_id.clone(),
-            model_manifest_digest: digest(&self.runtime_digests[0])?,
-            weights_digest: digest(&self.runtime_digests[1])?,
-            tokenizer_digest: digest(&self.runtime_digests[2])?,
-            preprocessor_digest: digest(&self.runtime_digests[3])?,
-            quantization_digest: digest(&self.runtime_digests[4])?,
-            runtime_digest: digest(&self.runtime_digests[5])?,
-            device_digest: digest(&self.runtime_digests[6])?,
-        };
-        Ok(NeuronFeatureJournalRecordV1 {
-            request,
-            runtime,
-            receipt: None,
         })
     }
 }
 
-impl Observed {
-    pub(super) fn decode(
-        self,
-        record: &NeuronFeatureJournalRecordV1,
-    ) -> Result<NeuronFeatureReceiptV1, Error> {
-        let status = match self.status {
-            0 => NeuronFeatureTerminalStatusV1::Succeeded,
-            1 => NeuronFeatureTerminalStatusV1::Failed,
-            2 => NeuronFeatureTerminalStatusV1::Cancelled,
-            _ => return Err(invalid()),
-        };
-        let receipt = build_neuron_feature_receipt_v1(
-            &record.request,
-            record.runtime.clone(),
-            NeuronFeatureObservationV1 {
-                encoder_digest: digest(&self.encoder_digest)?,
-                head_digest: digest(&self.head_digest)?,
-                drive_q24: self.drive_q24,
-                prediction_q24: self.prediction_q24,
-                observed_memory_bytes: self.measurements[0],
-                transient_allocation_bytes: self.measurements[1],
-                queue_age_micros: self.measurements[2],
-                latency_micros: self.measurements[3],
-                status,
-            },
-        )
-        .map_err(|_| invalid())?;
-        if receipt.receipt_digest != digest(&self.receipt_digest)? {
-            return Err(invalid());
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct RuntimeWire {
+    model_id: String,
+    // manifest, weights, tokenizer, preprocessor, quantization, runtime, device
+    digests: [String; 7],
+}
+
+impl From<&NeuronModelRuntimeTupleV1> for RuntimeWire {
+    fn from(value: &NeuronModelRuntimeTupleV1) -> Self {
+        Self {
+            model_id: value.model_id.as_str().to_string(),
+            digests: [
+                value.model_manifest_digest,
+                value.weights_digest,
+                value.tokenizer_digest,
+                value.preprocessor_digest,
+                value.quantization_digest,
+                value.runtime_digest,
+                value.device_digest,
+            ]
+            .map(|digest| digest.to_string()),
         }
-        Ok(receipt)
     }
 }
 
-fn digest(value: &str) -> Result<Digest32, Error> {
-    Digest32::from_str(value).map_err(|_| invalid())
+impl RuntimeWire {
+    pub(super) fn decode(self) -> Result<NeuronModelRuntimeTupleV1, Error> {
+        let [
+            model_manifest_digest,
+            weights_digest,
+            tokenizer_digest,
+            preprocessor_digest,
+            quantization_digest,
+            runtime_digest,
+            device_digest,
+        ] = digests(self.digests)?;
+        Ok(NeuronModelRuntimeTupleV1 {
+            model_id: id(self.model_id)?,
+            model_manifest_digest,
+            weights_digest,
+            tokenizer_digest,
+            preprocessor_digest,
+            quantization_digest,
+            runtime_digest,
+            device_digest,
+        })
+    }
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct ReceiptWire {
+    runtime: RuntimeWire,
+    // request, runtime tuple, encoder, head, output, receipt
+    digests: [String; 6],
+    drive_q24: Vec<i64>,
+    prediction_q24: Vec<i64>,
+    // resident bytes, transient bytes, queue micros, latency micros
+    costs: [u64; 4],
+    status: u8,
+    authority: u8,
+}
+
+impl From<&NeuronFeatureReceiptV1> for ReceiptWire {
+    fn from(value: &NeuronFeatureReceiptV1) -> Self {
+        Self {
+            runtime: RuntimeWire::from(&value.runtime_tuple),
+            digests: [
+                value.request_digest,
+                value.runtime_tuple_digest,
+                value.encoder_digest,
+                value.head_digest,
+                value.output_digest,
+                value.receipt_digest,
+            ]
+            .map(|digest| digest.to_string()),
+            drive_q24: value.drive_q24.clone(),
+            prediction_q24: value.prediction_q24.clone(),
+            costs: [
+                value.observed_memory_bytes,
+                value.transient_allocation_bytes,
+                value.queue_age_micros,
+                value.latency_micros,
+            ],
+            status: match value.status {
+                NeuronFeatureTerminalStatusV1::Succeeded => 0,
+                NeuronFeatureTerminalStatusV1::Failed => 1,
+                NeuronFeatureTerminalStatusV1::Cancelled => 2,
+                NeuronFeatureTerminalStatusV1::Indeterminate => 3,
+            },
+            authority: value.authority.flags().wire_mask(),
+        }
+    }
+}
+
+impl ReceiptWire {
+    pub(super) fn decode(self) -> Result<NeuronFeatureReceiptV1, Error> {
+        let [
+            request_digest,
+            runtime_tuple_digest,
+            encoder_digest,
+            head_digest,
+            output_digest,
+            receipt_digest,
+        ] = digests(self.digests)?;
+        let [
+            observed_memory_bytes,
+            transient_allocation_bytes,
+            queue_age_micros,
+            latency_micros,
+        ] = self.costs;
+        Ok(NeuronFeatureReceiptV1 {
+            request_digest,
+            runtime_tuple: self.runtime.decode()?,
+            runtime_tuple_digest,
+            encoder_digest,
+            head_digest,
+            output_digest,
+            drive_q24: self.drive_q24,
+            prediction_q24: self.prediction_q24,
+            observed_memory_bytes,
+            transient_allocation_bytes,
+            queue_age_micros,
+            latency_micros,
+            status: match self.status {
+                0 => NeuronFeatureTerminalStatusV1::Succeeded,
+                1 => NeuronFeatureTerminalStatusV1::Failed,
+                2 => NeuronFeatureTerminalStatusV1::Cancelled,
+                3 => NeuronFeatureTerminalStatusV1::Indeterminate,
+                _ => return Err(invalid()),
+            },
+            receipt_digest,
+            authority: AuthorityPosture::try_from_wire_bytes(&[self.authority])
+                .map_err(|_| invalid())?,
+        })
+    }
+}
+
+fn digests<const N: usize>(raw: [String; N]) -> Result<[Digest32; N], Error> {
+    let mut parsed = [Digest32::ZERO; N];
+    for (out, value) in parsed.iter_mut().zip(raw) {
+        *out = value.parse().map_err(|_| invalid())?;
+    }
+    Ok(parsed)
+}
+
+fn id(value: String) -> Result<StableId, Error> {
+    StableId::new(value).map_err(|_| invalid())
 }
 
 fn invalid() -> Error {
-    Error::CorruptJournal("neuron feature codec")
+    Error::CorruptJournal("neuron feature wire")
 }

@@ -36,6 +36,14 @@ use super::fixed;
 use super::round_ratio;
 use crate::push_id;
 
+#[path = "ope_paired_confidence.rs"]
+mod paired;
+
+pub use paired::PairedClusterIpsErrorV1;
+pub use paired::PairedClusterIpsEstimateV1;
+pub use paired::PairedClusterIpsPlanV1;
+pub use paired::estimate_paired_cluster_ips_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ClusterAssignment {
     pub decision_id: StableId,
@@ -147,7 +155,7 @@ pub fn estimate_cluster_intervals(
                 return Err(ClusterConfidenceError::WeightEnvelope);
             }
         }
-        let (weight, _, _, _) = estimate_row(ope_plan, row)?;
+        let weight = estimate_row(ope_plan, row)?.weight;
         weight_sum = weight_sum
             .checked_add(weight)
             .ok_or(ClusterConfidenceError::Arithmetic)?;
@@ -235,6 +243,40 @@ pub fn estimate_cluster_intervals(
 }
 
 impl ClusterOpeEstimate {
+    /// Read the existing seal for the private original execution encoding.
+    pub(crate) fn original_execution_seal(&self) -> Result<Digest32, ClusterConfidenceError> {
+        self.validate_integrity()?;
+        Ok(self.receipt_seal)
+    }
+
+    /// Restore bounded parts from an already authenticated original execution.
+    /// Retain and validate its supplied seal; this is not authentication or a
+    /// public estimator constructor.
+    pub(crate) fn from_original_execution_parts(
+        point: OpeEstimate,
+        cluster_count: usize,
+        largest_cluster_rows: usize,
+        intervals: [OpeInterval; 4],
+        evidence_digest: Digest32,
+        receipt_seal: Digest32,
+    ) -> Result<Self, ClusterConfidenceError> {
+        let [ips, snips, doubly_robust, weight_mean] = intervals;
+        let receipt = Self {
+            point,
+            cluster_count,
+            largest_cluster_rows,
+            ips,
+            snips,
+            doubly_robust,
+            weight_mean,
+            evidence_digest,
+            authority: AuthorityPosture::DENY_ALL,
+            receipt_seal,
+        };
+        receipt.validate_integrity()?;
+        Ok(receipt)
+    }
+
     pub(crate) fn validate_integrity(&self) -> Result<(), ClusterConfidenceError> {
         if self.receipt_seal != cluster_estimate_receipt_seal(self)? {
             return Err(ClusterConfidenceError::ReceiptIntegrity);
@@ -287,7 +329,7 @@ fn cluster_estimate_receipt_seal(
     Ok(Digest32::of_bytes(&bytes))
 }
 
-fn radius(
+pub(crate) fn radius(
     range: u128,
     log_upper: u128,
     sum_squares: u128,

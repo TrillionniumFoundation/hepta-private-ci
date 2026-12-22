@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
+from dataclasses import asdict
 from dataclasses import dataclass
 from pathlib import Path
 
 
 DEFAULT_MAX_BYTES = 500 * 1024
+MAX_STEP_SUMMARY_BYTES = 128 * 1024
 
 
 @dataclass(frozen=True)
@@ -95,6 +98,29 @@ def format_kib(size_bytes: int) -> str:
     return f"{size_bytes / 1024:.1f} KiB"
 
 
+def write_full_report(
+    report_path: Path | None,
+    base: str,
+    head: str,
+    max_bytes: int,
+    blobs: list[ChangedBlob],
+    violations: list[ChangedBlob],
+) -> None:
+    if report_path is None:
+        return
+    report = {
+        "schema_version": 1,
+        "base": base,
+        "head": head,
+        "max_bytes": max_bytes,
+        "changed_file_count": len(blobs),
+        "violation_count": len(violations),
+        "violations": [asdict(blob) for blob in violations],
+        "blobs": [asdict(blob) for blob in blobs],
+    }
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
 def write_step_summary(
     max_bytes: int,
     blobs: list[ChangedBlob],
@@ -104,33 +130,56 @@ def write_step_summary(
     if not summary_path:
         return
 
+    allowlisted = [blob for blob in blobs if blob.is_allowlisted]
+    exceptions = violations + [
+        blob for blob in allowlisted if blob.size_bytes > max_bytes
+    ]
     lines = [
         "## Blob Size Policy",
         "",
         f"Default max: `{max_bytes}` bytes ({format_kib(max_bytes)})",
         f"Changed files checked: `{len(blobs)}`",
         f"Violations: `{len(violations)}`",
+        f"Allowlisted changed files: `{len(allowlisted)}`",
+        "",
+        "The complete per-file inventory is in the blob-size-policy JSON artifact "
+        "and the command log.",
         "",
     ]
-
-    if blobs:
+    if not blobs:
+        lines.append("No changed files were detected.")
+    elif not exceptions:
+        lines.append("All changed files meet the configured size limit.")
+    else:
         lines.extend(
             [
                 "| Path | Kind | Size | Status |",
                 "| --- | --- | ---: | --- |",
             ]
         )
-        for blob in blobs:
-            status = "allowlisted" if blob.is_allowlisted else "ok"
-            if blob in violations:
-                status = "blocked"
+        used_bytes = len("\n".join(lines).encode("utf-8"))
+        omitted = 0
+        for blob in exceptions:
+            status = "allowlisted" if blob.is_allowlisted else "blocked"
             kind = "binary" if blob.is_binary else "non-binary"
-            lines.append(
-                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes ({format_kib(blob.size_bytes)}) | {status} |"
+            row = (
+                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes "
+                f"({format_kib(blob.size_bytes)}) | {status} |"
             )
-    else:
-        lines.append("No changed files were detected.")
-
+            row_bytes = len(row.encode("utf-8")) + 1
+            # Reserve room for the omission count and trailing newline.
+            if used_bytes + row_bytes > MAX_STEP_SUMMARY_BYTES - 1024:
+                omitted += 1
+                continue
+            lines.append(row)
+            used_bytes += row_bytes
+        if omitted:
+            lines.extend(
+                [
+                    "",
+                    f"{omitted} further exception rows are retained in the full artifact.",
+                ]
+            )
     lines.append("")
     Path(summary_path).write_text("\n".join(lines), encoding="utf-8")
 
@@ -155,6 +204,11 @@ def main() -> int:
         required=True,
         help="Path to the newline-delimited allowlist file.",
     )
+    parser.add_argument(
+        "--report",
+        type=Path,
+        help="Write the complete source-bound blob inventory as a JSON artifact.",
+    )
     args = parser.parse_args()
 
     allowlist = load_allowlist(args.allowlist)
@@ -165,6 +219,9 @@ def main() -> int:
         if blob.size_bytes > args.max_bytes and not blob.is_allowlisted
     ]
 
+    write_full_report(
+        args.report, args.base, args.head, args.max_bytes, blobs, violations
+    )
     write_step_summary(args.max_bytes, blobs, violations)
 
     if not blobs:

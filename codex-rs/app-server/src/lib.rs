@@ -22,8 +22,6 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::RwLock;
 use std::sync::atomic::AtomicBool;
-use std::sync::atomic::AtomicUsize;
-use std::sync::atomic::Ordering;
 
 use crate::analytics_utils::analytics_events_client_from_config;
 use crate::config_manager::ConfigManager;
@@ -31,14 +29,15 @@ use crate::connection_cleanup::ConnectionCleanupTasks;
 use crate::extensions::HeptaExtensionBindings;
 use crate::message_processor::MessageProcessor;
 use crate::message_processor::MessageProcessorArgs;
+use crate::outbound_router::OutboundControlEvent;
+use crate::outbound_router::run_outbound_router;
 use crate::outgoing_message::ConnectionId;
 use crate::outgoing_message::OutgoingEnvelope;
 use crate::outgoing_message::OutgoingMessageSender;
-use crate::outgoing_message::QueuedOutgoingMessage;
+use crate::runtime_lifecycle::OwnedTransportTasks;
 use crate::transport::CHANNEL_CAPACITY;
 use crate::transport::ConnectionOrigin;
 use crate::transport::ConnectionState;
-use crate::transport::OutboundConnectionState;
 use crate::transport::RemoteControlPolicy;
 use crate::transport::RemoteControlStartConfig;
 use crate::transport::TransportEvent;
@@ -46,8 +45,8 @@ use crate::transport::acquire_app_server_startup_lock;
 use crate::transport::app_server_startup_lock_path;
 use crate::transport::auth::policy_from_settings;
 use crate::transport::prepare_control_socket_path;
-use crate::transport::route_outgoing_envelope;
 use crate::transport::start_control_socket_acceptor;
+use crate::transport::start_inherited_control_socket_acceptor_with_connection_shutdown;
 use crate::transport::start_remote_control;
 use crate::transport::start_stdio_connection;
 use crate::transport::start_websocket_acceptor;
@@ -74,8 +73,8 @@ use codex_state::log_db;
 use std::collections::BTreeMap;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
-use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
+use tokio_util::task::AbortOnDropHandle;
 use tracing::error;
 use tracing::info;
 use tracing::warn;
@@ -122,15 +121,19 @@ mod hepta_evidence_processor;
 mod hepta_local_lifecycle;
 mod image_url;
 pub mod in_process;
+mod inherited_transport;
 mod mcp_refresh;
 mod message_processor;
 mod models;
 mod models_refresh_worker;
 mod otel_reloader;
+mod outbound_router;
 mod outgoing_message;
 mod request_processors;
 mod request_serialization;
+mod runtime_lifecycle;
 mod server_request_error;
+mod shutdown_signals;
 mod skills_watcher;
 mod thread_state;
 mod thread_status;
@@ -153,13 +156,18 @@ pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CAL
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_RUNTIME_REGISTERED;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwner;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwnerError;
+pub use crate::runtime_lifecycle::AppServerDrainHandle;
 pub use crate::transport::AppServerTransport;
+pub use crate::transport::InheritedControlSocket;
 pub use crate::transport::RemoteControlStartupMode;
 pub use crate::transport::app_server_control_socket_path;
 pub use crate::transport::auth::AppServerWebsocketAuthArgs;
 pub use crate::transport::auth::AppServerWebsocketAuthSettings;
 pub use crate::transport::auth::WebsocketAuthCliMode;
 pub use crate::transport::take_remote_control_disabled_env;
+#[cfg(target_os = "linux")]
+pub use inherited_transport::run_main_with_inherited_unix_listener;
+pub use inherited_transport::run_main_with_transport_options;
 
 const LOG_FORMAT_ENV_VAR: &str = "LOG_FORMAT";
 const OTEL_SERVICE_NAME: &str = "codex-app-server";
@@ -174,31 +182,6 @@ enum LogFormat {
 
 type StderrLogLayer = Box<dyn Layer<Registry> + Send + Sync + 'static>;
 
-/// Control-plane messages from the processor/transport side to the outbound router task.
-///
-/// `run_main_with_transport_options` uses two loops/tasks:
-/// - processor loop: handles incoming JSON-RPC and request dispatch
-/// - outbound loop: performs potentially slow writes to per-connection writers
-///
-/// `OutboundControlEvent` keeps those loops coordinated without sharing mutable
-/// connection state directly. In particular, the outbound loop needs to know
-/// when a connection opens/closes so it can route messages correctly.
-enum OutboundControlEvent {
-    /// Register a new writer for an opened connection.
-    Opened {
-        connection_id: ConnectionId,
-        writer: mpsc::Sender<QueuedOutgoingMessage>,
-        disconnect_sender: Option<CancellationToken>,
-        initialized: Arc<AtomicBool>,
-        experimental_api_enabled: Arc<AtomicBool>,
-        opted_out_notification_methods: Arc<RwLock<HashSet<String>>>,
-    },
-    /// Remove state for a closed/disconnected connection.
-    Closed { connection_id: ConnectionId },
-    /// Disconnect all connection-oriented clients during graceful restart.
-    DisconnectAll,
-}
-
 #[derive(Default)]
 struct ShutdownState {
     requested: bool,
@@ -211,94 +194,16 @@ enum ShutdownAction {
     Finish,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum ShutdownSignal {
     Forceable,
     GracefulOnly,
-}
-
-/// Embedding-owned graceful drain control.
-///
-/// The handle closes new RPC admission, exposes the exact running assistant-turn
-/// count already maintained by App Server, and becomes drained only after the
-/// graceful shutdown state machine has observed zero running turns.
-#[derive(Clone)]
-pub struct AppServerDrainHandle {
-    request: CancellationToken,
-    running_turns: Arc<AtomicUsize>,
-    drained: Arc<AtomicBool>,
-}
-
-impl AppServerDrainHandle {
-    pub fn new() -> Self {
-        Self {
-            request: CancellationToken::new(),
-            running_turns: Arc::new(AtomicUsize::new(0)),
-            drained: Arc::new(AtomicBool::new(false)),
-        }
-    }
-
-    pub fn request_drain(&self) {
-        // This handle is one-shot for one App Server lifetime. Repeated owner
-        // polls must not erase a completed drain that no worker can re-acknowledge.
-        self.request.cancel();
-    }
-
-    pub fn running_turns(&self) -> usize {
-        self.running_turns.load(Ordering::Acquire)
-    }
-
-    pub fn drained(&self) -> bool {
-        self.drained.load(Ordering::Acquire)
-    }
-
-    async fn wait_requested(&self) {
-        self.request.cancelled().await;
-    }
-
-    fn observe_running_turns(&self, running_turns: usize) {
-        self.running_turns.store(running_turns, Ordering::Release);
-    }
-
-    fn mark_drained(&self) {
-        self.running_turns.store(0, Ordering::Release);
-        self.drained.store(true, Ordering::Release);
-    }
-}
-
-impl Default for AppServerDrainHandle {
-    fn default() -> Self {
-        Self::new()
-    }
 }
 
 async fn wait_for_embedded_drain(handle: Option<AppServerDrainHandle>) {
     match handle {
         Some(handle) => handle.wait_requested().await,
         None => std::future::pending::<()>().await,
-    }
-}
-
-async fn shutdown_signal() -> IoResult<ShutdownSignal> {
-    #[cfg(unix)]
-    {
-        use tokio::signal::unix::SignalKind;
-        use tokio::signal::unix::signal;
-
-        let mut term = signal(SignalKind::terminate())?;
-        let mut hangup = signal(SignalKind::hangup())?;
-        tokio::select! {
-            ctrl_c_result = tokio::signal::ctrl_c() => ctrl_c_result.map(|_| ShutdownSignal::Forceable),
-            _ = term.recv() => Ok(ShutdownSignal::Forceable),
-            _ = hangup.recv() => Ok(ShutdownSignal::GracefulOnly),
-        }
-    }
-
-    #[cfg(not(unix))]
-    {
-        tokio::signal::ctrl_c()
-            .await
-            .map(|_| ShutdownSignal::Forceable)
     }
 }
 
@@ -516,6 +421,12 @@ pub enum PluginStartupTasks {
 
 #[derive(Clone)]
 pub struct AppServerRuntimeOptions {
+    /// Optional explicit configuration home owned by the embedding.
+    ///
+    /// Ordinary Codex resolves its existing process configuration. An embedding
+    /// can select its verified private home without mutating process-wide
+    /// environment. This does not override or relax required_sqlite_home.
+    pub codex_home: Option<AbsolutePathBuf>,
     pub code_mode_host_transport: CodeModeHostTransport,
     pub plugin_startup_tasks: PluginStartupTasks,
     pub remote_control_startup_mode: RemoteControlStartupMode,
@@ -586,6 +497,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
             .debug_struct("AppServerRuntimeOptions")
+            .field("codex_home", &self.codex_home)
             .field("code_mode_host_transport", &self.code_mode_host_transport)
             .field("plugin_startup_tasks", &self.plugin_startup_tasks)
             .field(
@@ -636,15 +548,13 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
 
 impl PartialEq for AppServerRuntimeOptions {
     fn eq(&self, other: &Self) -> bool {
-        self.code_mode_host_transport == other.code_mode_host_transport
+        self.codex_home == other.codex_home
+            && self.code_mode_host_transport == other.code_mode_host_transport
             && self.plugin_startup_tasks == other.plugin_startup_tasks
             && self.remote_control_startup_mode == other.remote_control_startup_mode
             && self.install_shutdown_signal_handler == other.install_shutdown_signal_handler
             && match (&self.graceful_drain, &other.graceful_drain) {
-                (Some(left), Some(right)) => {
-                    Arc::ptr_eq(&left.running_turns, &right.running_turns)
-                        && Arc::ptr_eq(&left.drained, &right.drained)
-                }
+                (Some(left), Some(right)) => left.shares_counters_with(right),
                 (None, None) => true,
                 _ => false,
             }
@@ -676,6 +586,7 @@ impl Eq for AppServerRuntimeOptions {}
 impl Default for AppServerRuntimeOptions {
     fn default() -> Self {
         Self {
+            codex_home: None,
             code_mode_host_transport: CodeModeHostTransport::Local,
             plugin_startup_tasks: PluginStartupTasks::Start,
             remote_control_startup_mode: RemoteControlStartupMode::ResolvePersisted,
@@ -698,7 +609,7 @@ impl Default for AppServerRuntimeOptions {
 }
 
 #[allow(clippy::too_many_arguments)]
-pub async fn run_main_with_transport_options(
+async fn run_main_with_transport_options_inner(
     arg0_paths: Arg0DispatchPaths,
     cli_config_overrides: CliConfigOverrides,
     loader_overrides: LoaderOverrides,
@@ -708,16 +619,33 @@ pub async fn run_main_with_transport_options(
     session_source: SessionSource,
     auth: AppServerWebsocketAuthSettings,
     runtime_options: AppServerRuntimeOptions,
+    mut inherited_socket: Option<InheritedControlSocket>,
 ) -> IoResult<()> {
     validate_hepta_local_lifecycle_runtime_options(&runtime_options)?;
+    // Opt-in diagnostics preserve the original startup awaits and readiness budget.
+    let startup_started = std::time::Instant::now();
+    let startup_observation =
+        std::env::var_os("HEPTA_WORKER_STARTUP_PHASES").is_some_and(|value| value == "1");
+    let startup_phase = |phase: &str| {
+        if startup_observation {
+            use std::io::Write as _;
+            let _ = writeln!(
+                std::io::stderr().lock(),
+                "WORKER_APP_SERVER_STARTUP phase={phase} pid={} elapsed_us={}",
+                std::process::id(),
+                startup_started.elapsed().as_micros()
+            );
+        }
+    };
+    startup_phase("entry");
     let loader_overrides = loader_overrides_with_test_user_config_file(
         loader_overrides,
         test_user_config_file_from_env(),
     )?;
     let (transport_event_tx, mut transport_event_rx) =
         mpsc::channel::<TransportEvent>(CHANNEL_CAPACITY);
-    let (outgoing_tx, mut outgoing_rx) = mpsc::channel::<OutgoingEnvelope>(CHANNEL_CAPACITY);
-    let (outbound_control_tx, mut outbound_control_rx) =
+    let (outgoing_tx, outgoing_rx) = mpsc::channel::<OutgoingEnvelope>(CHANNEL_CAPACITY);
+    let (outbound_control_tx, outbound_control_rx) =
         mpsc::channel::<OutboundControlEvent>(CHANNEL_CAPACITY);
 
     // Parse CLI overrides once and derive the base Config eagerly so later
@@ -728,7 +656,10 @@ pub async fn run_main_with_transport_options(
             format!("error parsing -c overrides: {e}"),
         )
     })?;
-    let codex_home = find_codex_home()?;
+    let codex_home = match &runtime_options.codex_home {
+        Some(home) => home.clone(),
+        None => find_codex_home()?,
+    };
     let local_runtime_paths = ExecServerRuntimePaths::from_optional_paths(
         arg0_paths.codex_self_exe.clone(),
         arg0_paths.codex_linux_sandbox_exe.clone(),
@@ -770,6 +701,7 @@ pub async fn run_main_with_transport_options(
             // startup continues without managed cloud config.
         }
     };
+    startup_phase("preload-complete");
     let mut config_warnings = Vec::new();
     let config = match config_manager
         .load_latest_config(/*fallback_cwd*/ None)
@@ -794,6 +726,7 @@ pub async fn run_main_with_transport_options(
             })?
         }
     };
+    startup_phase("config-ready");
     config.auth_config().validate()?;
     enforce_required_sqlite_home(
         runtime_options.required_sqlite_home.as_ref(),
@@ -847,6 +780,7 @@ pub async fn run_main_with_transport_options(
     }
     .map(Arc::new)
     .map_err(std::io::Error::other)?;
+    startup_phase("environment-ready");
 
     let otel = codex_core::otel_init::build_provider(
         &config,
@@ -863,14 +797,17 @@ pub async fn run_main_with_transport_options(
     codex_core::otel_init::record_process_start(otel.as_ref(), OTEL_SERVICE_NAME);
     codex_core::otel_init::install_sqlite_telemetry(otel.as_ref(), OTEL_SERVICE_NAME);
     let unix_socket_startup_lock = match &transport {
-        AppServerTransport::UnixSocket { socket_path } => {
+        AppServerTransport::UnixSocket { socket_path } if inherited_socket.is_none() => {
             let startup_lock_path = app_server_startup_lock_path(&codex_home)?;
+            startup_phase("startup-lock-begin");
             let startup_lock = acquire_app_server_startup_lock(startup_lock_path).await?;
+            startup_phase("startup-lock-acquired");
             prepare_control_socket_path(socket_path.as_path()).await?;
             Some(startup_lock)
         }
         _ => None,
     };
+    startup_phase("state-init-begin");
     let state_db_init = match init_sqlite_state_db_with_fresh_start_on_corruption(&config).await {
         Ok(state_db_init) => state_db_init,
         Err(err) => {
@@ -880,6 +817,7 @@ pub async fn run_main_with_transport_options(
             )));
         }
     };
+    startup_phase("state-init-ready");
     let state_db = state_db_init.state_db;
     if let Some(recovery_notice) = state_db_init.recovery_notice {
         config_warnings.push(ConfigWarningNotification {
@@ -977,13 +915,29 @@ pub async fn run_main_with_transport_options(
             "remote control is disabled by managed requirements",
         ));
     }
+    startup_phase("installation-id-begin");
     let installation_id = resolve_installation_id(&config.codex_home).await?;
+    startup_phase("installation-id-ready");
     let transport_shutdown_token = CancellationToken::new();
-    let mut transport_accept_handles = Vec::<JoinHandle<()>>::new();
+    // Cancellation and early startup errors cancel every opened transport.
+    // The inherited listener keeps its existing pathname cleanup ownership.
+    let _transport_shutdown_guard = transport_shutdown_token.clone().drop_guard();
+    // Graceful drain stops admission first. Retain established inherited
+    // connections until final replies drain, while early returns still close them.
+    let inherited_connection_shutdown_token = CancellationToken::new();
+    let _inherited_connection_shutdown_guard =
+        inherited_connection_shutdown_token.clone().drop_guard();
+    let mut transport_accept_handles = OwnedTransportTasks::default();
 
     let single_client_mode = matches!(&transport, AppServerTransport::Stdio);
     let graceful_signal_restart_enabled =
         runtime_options.install_shutdown_signal_handler && !single_client_mode;
+    // Register before opening any acceptor, and keep these receivers alive
+    // while other select branches process connection events. Dropping a recv
+    // future must not leave an interval with no Unix signal subscription.
+    let mut shutdown_signals = graceful_signal_restart_enabled
+        .then(shutdown_signals::ShutdownSignals::register)
+        .transpose()?;
     let mut app_server_client_name_rx = None;
 
     match &transport {
@@ -992,19 +946,32 @@ pub async fn run_main_with_transport_options(
             app_server_client_name_rx = Some(stdio_client_name_rx);
             start_stdio_connection(
                 transport_event_tx.clone(),
-                &mut transport_accept_handles,
+                &mut transport_accept_handles.0,
                 stdio_client_name_tx,
             )
             .await?;
         }
         AppServerTransport::UnixSocket { socket_path } => {
-            let accept_handle = start_control_socket_acceptor(
-                socket_path.clone(),
-                transport_event_tx.clone(),
-                transport_shutdown_token.clone(),
-            )
-            .await?;
-            transport_accept_handles.push(accept_handle);
+            let accept_handle = match inherited_socket.take() {
+                Some(socket) => start_inherited_control_socket_acceptor_with_connection_shutdown(
+                    socket,
+                    transport_event_tx.clone(),
+                    transport_shutdown_token.clone(),
+                    inherited_connection_shutdown_token.clone(),
+                ),
+                None => {
+                    startup_phase("listener-bind-begin");
+                    let handle = start_control_socket_acceptor(
+                        socket_path.clone(),
+                        transport_event_tx.clone(),
+                        transport_shutdown_token.clone(),
+                    )
+                    .await?;
+                    startup_phase("listener-bind-ready");
+                    handle
+                }
+            };
+            transport_accept_handles.0.push(accept_handle);
         }
         AppServerTransport::WebSocket { bind_address } => {
             let accept_handle = start_websocket_acceptor(
@@ -1014,7 +981,7 @@ pub async fn run_main_with_transport_options(
                 policy_from_settings(&auth)?,
             )
             .await?;
-            transport_accept_handles.push(accept_handle);
+            transport_accept_handles.0.push(accept_handle);
         }
         AppServerTransport::Off => {}
     }
@@ -1031,7 +998,7 @@ pub async fn run_main_with_transport_options(
     if remote_control_explicitly_requested && state_db.is_none() {
         error!("remote control disabled because sqlite state db is unavailable");
     }
-    let no_local_transport = transport_accept_handles.is_empty();
+    let no_local_transport = transport_accept_handles.0.is_empty();
     if no_local_transport
         && remote_control_startup_mode != RemoteControlStartupMode::ResolvePersisted
         && !remote_control_enabled
@@ -1062,6 +1029,7 @@ pub async fn run_main_with_transport_options(
         remote_control_startup_mode,
     )
     .await?;
+    let remote_control_accept_handle = AbortOnDropHandle::new(remote_control_accept_handle);
     if no_local_transport
         && remote_control_startup_mode == RemoteControlStartupMode::ResolvePersisted
     {
@@ -1088,73 +1056,26 @@ pub async fn run_main_with_transport_options(
             ));
         }
     }
-    transport_accept_handles.push(remote_control_accept_handle);
+    transport_accept_handles
+        .0
+        .push(remote_control_accept_handle.detach());
 
-    let otel_reloader_handle = otel_reloader::spawn(
+    let otel_reloader_handle = AbortOnDropHandle::new(otel_reloader::spawn(
         otel,
         otel_logger_reload_handle,
         config_manager.clone(),
         Arc::clone(&auth_manager),
         default_analytics_enabled,
         transport_shutdown_token.clone(),
-    );
+    ));
 
-    let outbound_handle = tokio::spawn(async move {
-        let mut outbound_connections = HashMap::<ConnectionId, OutboundConnectionState>::new();
-        loop {
-            tokio::select! {
-                    biased;
-                    event = outbound_control_rx.recv() => {
-                        let Some(event) = event else {
-                            break;
-                        };
-                        match event {
-                            OutboundControlEvent::Opened {
-                                connection_id,
-                                writer,
-                                disconnect_sender,
-                                initialized,
-                                experimental_api_enabled,
-                                opted_out_notification_methods,
-                            } => {
-                                outbound_connections.insert(
-                                    connection_id,
-                                    OutboundConnectionState::new(
-                                        writer,
-                                        initialized,
-                                        experimental_api_enabled,
-                                        opted_out_notification_methods,
-                                        disconnect_sender,
-                                    ),
-                                );
-                            }
-                            OutboundControlEvent::Closed { connection_id } => {
-                                outbound_connections.remove(&connection_id);
-                            }
-                            OutboundControlEvent::DisconnectAll => {
-                                info!(
-                                    "disconnecting {} outbound websocket connection(s) for graceful restart",
-                                    outbound_connections.len()
-                                );
-                                for connection_state in outbound_connections.values() {
-                                    connection_state.request_disconnect();
-                                }
-                                outbound_connections.clear();
-                            }
-                        }
-                    }
-                    envelope = outgoing_rx.recv() => {
-                    let Some(envelope) = envelope else {
-                        break;
-                    };
-                    route_outgoing_envelope(&mut outbound_connections, envelope).await;
-                }
-            }
-        }
-        info!("outbound router task exited (channel closed)");
-    });
+    let outbound_handle = AbortOnDropHandle::new(tokio::spawn(run_outbound_router(
+        outbound_control_rx,
+        outgoing_rx,
+    )));
 
-    let processor_handle = tokio::spawn({
+    let app_server_completion = runtime_options.graceful_drain.clone();
+    let processor_handle = AbortOnDropHandle::new(tokio::spawn({
         let auth_manager = Arc::clone(&auth_manager);
         let analytics_events_client =
             analytics_events_client_from_config(Arc::clone(&auth_manager), &config);
@@ -1221,9 +1142,11 @@ pub async fn run_main_with_transport_options(
                     ShutdownAction::Finish
                 ) {
                     transport_shutdown_token.cancel();
-                    let _ = outbound_control_tx
-                        .send(OutboundControlEvent::DisconnectAll)
-                        .await;
+                    if shutdown_state.forced() {
+                        let _ = outbound_control_tx
+                            .send(OutboundControlEvent::DisconnectAll)
+                            .await;
+                    }
                     if let Some(handle) = graceful_drain.as_ref() {
                         handle.mark_drained();
                     }
@@ -1253,7 +1176,12 @@ pub async fn run_main_with_transport_options(
                         }
                         transport_shutdown_token.cancel();
                     }
-                    shutdown_signal_result = shutdown_signal(), if graceful_signal_restart_enabled && !shutdown_state.forced() => {
+                    shutdown_signal_result = async {
+                        match shutdown_signals.as_mut() {
+                            Some(signals) => signals.recv().await,
+                            None => std::future::pending().await,
+                        }
+                    }, if graceful_signal_restart_enabled && !shutdown_state.forced() => {
                         let signal = match shutdown_signal_result {
                             Ok(signal) => signal,
                             Err(err) => {
@@ -1264,7 +1192,7 @@ pub async fn run_main_with_transport_options(
                         let running_turn_count = *running_turn_count_rx.borrow();
                         shutdown_state.on_signal(signal, connections.len(), running_turn_count);
                     }
-                    changed = running_turn_count_rx.changed(), if graceful_signal_restart_enabled && shutdown_state.requested() => {
+                    changed = running_turn_count_rx.changed(), if shutdown_state.requested() => {
                         if changed.is_err() {
                             warn!("running-turn watcher closed during graceful restart drain");
                         }
@@ -1493,18 +1421,31 @@ pub async fn run_main_with_transport_options(
                 shutdown_forced = shutdown_state.forced(),
                 "processor task exited"
             );
+            !shutdown_state.forced()
         }
-    });
+    }));
 
     drop(transport_event_tx);
 
-    let _ = processor_handle.await;
-    let _ = outbound_handle.await;
+    let clean_processor = processor_handle.await.is_ok_and(std::convert::identity);
+    let clean_outbound = outbound_handle.await.is_ok_and(std::convert::identity);
 
     transport_shutdown_token.cancel();
-    let _ = otel_reloader_handle.await;
-    for handle in transport_accept_handles {
-        let _ = handle.await;
+    inherited_connection_shutdown_token.cancel();
+    let clean_telemetry = otel_reloader_handle.await.is_ok();
+    let mut clean_transports = true;
+    while let Some(handle) = transport_accept_handles.0.pop() {
+        // Pop one at a time: dropping a Drain iterator would detach remaining
+        // raw handles before OwnedTransportTasks could abort them.
+        clean_transports &= AbortOnDropHandle::new(handle).await.is_ok();
+    }
+    if clean_processor
+        && clean_outbound
+        && clean_telemetry
+        && clean_transports
+        && let Some(handle) = app_server_completion
+    {
+        handle.mark_completed();
     }
 
     Ok(())
@@ -1905,3 +1846,7 @@ mod tests {
 #[cfg(test)]
 #[path = "drain_handle_tests.rs"]
 mod drain_handle_tests;
+
+mod configured_mcp_runtime;
+pub use configured_mcp_runtime::ConfiguredMcpRuntime;
+pub use configured_mcp_runtime::initialize_configured_mcp_server;

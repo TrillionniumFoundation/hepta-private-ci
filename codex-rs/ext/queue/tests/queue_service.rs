@@ -70,11 +70,13 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::start_streaming_sse_server;
 use core_test_support::test_codex::TestCodex;
+use core_test_support::test_codex::TestCodexBuilder;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
+use tokio::sync::Notify;
 use tokio::sync::oneshot;
 
 const TINY_PNG_BYTES: &[u8] = &[
@@ -87,6 +89,51 @@ const TINY_PNG_DATA_URL: &str = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 #[derive(Default)]
 struct RecordingEventSink {
     events: Mutex<Vec<Event>>,
+    changed: Notify,
+    nonempty_observed: Notify,
+}
+
+impl RecordingEventSink {
+    fn cursor(&self) -> usize {
+        self.events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .len()
+    }
+
+    async fn wait_for_queue_empty(
+        &self,
+        queue: &QueuedItemService,
+        thread_id: ThreadId,
+        after: usize,
+    ) -> anyhow::Result<()> {
+        loop {
+            let changed = self.changed.notified();
+            tokio::pin!(changed);
+            changed.as_mut().enable();
+            let matching_change = self
+                .events
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .iter()
+                .skip(after)
+                .any(|event| {
+                    matches!(
+                        &event.msg,
+                        EventMsg::ThreadQueueChanged(event) if event.thread_id == thread_id
+                    )
+                });
+            if matching_change {
+                // Watchers and enqueues also emit changes; only the actual
+                // queue state establishes that the owned DB ack has finished.
+                if queue.list(thread_id).await?.is_empty() {
+                    return Ok(());
+                }
+                self.nonempty_observed.notify_waiters();
+            }
+            changed.await;
+        }
+    }
 }
 
 impl ExtensionEventSink for RecordingEventSink {
@@ -95,6 +142,7 @@ impl ExtensionEventSink for RecordingEventSink {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .push(event);
+        self.changed.notify_waiters();
     }
 
     fn emit_warning(&self, _warning: ExtensionWarning) {}
@@ -158,16 +206,21 @@ fn install_registered_queue(
     Ok(service)
 }
 
+#[cfg(windows)]
+fn queue_python_executable() -> std::path::PathBuf {
+    std::env::var_os("CODEX_BAZEL_WINDOWS_PATH")
+        .into_iter()
+        .chain(std::env::var_os("PATH"))
+        .flat_map(|paths| std::env::split_paths(&paths).collect::<Vec<_>>())
+        .map(|directory| directory.join("python.exe"))
+        .find(|candidate| candidate.is_absolute() && candidate.is_file())
+        .unwrap_or_else(|| panic!("queue hook tests require a real python.exe on PATH"))
+}
+
 fn queue_python_hook_command(script_path: &Path) -> String {
     #[cfg(windows)]
     {
-        let python = std::env::var_os("CODEX_BAZEL_WINDOWS_PATH")
-            .into_iter()
-            .chain(std::env::var_os("PATH"))
-            .flat_map(|paths| std::env::split_paths(&paths).collect::<Vec<_>>())
-            .map(|directory| directory.join("python.exe"))
-            .find(|candidate| candidate.is_absolute() && candidate.is_file())
-            .unwrap_or_else(|| panic!("queue hook tests require a real python.exe on PATH"));
+        let python = queue_python_executable();
         // cmd.exe's runner supplies the outer /C quoting.
         format!("\"{}\" \"{}\"", python.display(), script_path.display())
     }
@@ -177,8 +230,66 @@ fn queue_python_hook_command(script_path: &Path) -> String {
 }
 
 #[cfg(windows)]
-fn powershell_path(path: &Path) -> String {
-    format!("'{}'", path.to_string_lossy().replace('\'', "''"))
+fn queue_python_default_shell_hook_command(script_path: &Path) -> String {
+    let python = queue_python_executable();
+    // Keep the resolved interpreter even when the session PATH differs.
+    // Core runs hooks through the environment shell, normally PowerShell
+    // on Windows; a quoted executable needs its call operator there.
+    if codex_core::shell::default_user_shell().name() == "powershell" {
+        format!(
+            "& '{}' '{}'",
+            python.to_string_lossy().replace('\'', "''"),
+            script_path.to_string_lossy().replace('\'', "''"),
+        )
+    } else {
+        // The command runner supplies cmd.exe's outer /C quoting.
+        format!("\"{}\" \"{}\"", python.display(), script_path.display())
+    }
+}
+
+#[cfg(windows)]
+#[test]
+fn python_hook_uses_resolved_interpreter_without_child_path() {
+    use std::os::windows::process::CommandExt;
+
+    let fixture = tempfile::tempdir().expect("create hook fixture");
+    let script_path = fixture.path().join("queue hook's spaces.py");
+    std::fs::write(&script_path, "print('queue-python-exact-path')\n")
+        .expect("write Python hook fixture");
+    let command = queue_python_default_shell_hook_command(&script_path);
+    let shell = codex_core::shell::default_user_shell();
+    let mut argv = shell.derive_exec_args("", /*use_login_shell*/ false);
+    let program = argv.remove(0);
+    let _ = argv.pop();
+    // Match Core's environment-shell selection and CommandHookRuntime's
+    // argument handling, rather than testing only cmd.exe's fallback path.
+    let mut child = std::process::Command::new(&program);
+    child.args(&argv);
+    if argv.iter().any(|arg| arg.eq_ignore_ascii_case("/c")) {
+        child.raw_arg(format!(r#""{command}""#));
+    } else {
+        child.arg(&command);
+    }
+    let output = child
+        .env("PATH", "")
+        .current_dir(fixture.path())
+        .output()
+        .expect("run Python hook without a child search path");
+    let diagnostics = format!(
+        "program={program:?}, argv={argv:?}, command={command:?}, PATHEXT={:?}, status={}, stdout={:?}, stderr={:?}",
+        std::env::var_os("PATHEXT"),
+        output.status,
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+    assert!(
+        output.status.success(),
+        "Python fixture hook exited unsuccessfully: {diagnostics}",
+    );
+    assert!(
+        String::from_utf8_lossy(&output.stdout).trim() == "queue-python-exact-path",
+        "Python fixture hook did not produce the exact marker: {diagnostics}",
+    );
 }
 
 fn write_queue_hook(home: &Path, command: String) {
@@ -195,23 +306,6 @@ fn write_queue_hook(home: &Path, command: String) {
 
 fn write_rejecting_prompt_hook(home: &Path) {
     let log_path = home.join("queue_prompt_hook.log");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let log = powershell_path(&log_path);
-        // Exercise the actual command hook even when the child PATH differs.
-        // Do not introduce a second interpreter beneath the Windows shell.
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-[IO.File]::AppendAllText({log}, [string]$payload.prompt + [char]10)
-if ($payload.prompt -ceq 'blocked') {{
-    @{{ decision = 'block'; reason = 'blocked by queue hook' }} | ConvertTo-Json -Compress
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -234,31 +328,6 @@ if payload["prompt"] == "blocked":
 fn write_blocking_prompt_hook(home: &Path) {
     let entered_path = home.join("queue_blocking_prompt_hook.entered");
     let release_path = home.join("queue_blocking_prompt_hook.release");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let entered = powershell_path(&entered_path);
-        let release = powershell_path(&release_path);
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-if (@('delay exact persistence', 'delay exact rejection') -ccontains $payload.prompt) {{
-    [IO.File]::WriteAllText({entered}, 'entered')
-    $clock = [Diagnostics.Stopwatch]::StartNew()
-    while (![IO.File]::Exists({release})) {{
-        if ($clock.Elapsed.TotalSeconds -ge 20) {{
-            throw 'timed out waiting to release queue persistence hook'
-        }}
-        [Threading.Thread]::Sleep(10)
-    }}
-    if ($payload.prompt -ceq 'delay exact rejection') {{
-        @{{ decision = 'block'; reason = 'delayed queue rejection' }} | ConvertTo-Json -Compress
-    }}
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_blocking_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -298,6 +367,11 @@ fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()
         .and_then(serde_json::Value::as_str)
         .context("generated UserPromptSubmit command should exist")?;
 
+    // Use the same test-support shell selection, including Core's cmd.exe
+    // fallback when the Windows test environment does not expose PATHEXT.
+    #[cfg(windows)]
+    let shell = codex_core::shell::get_shell_by_model_provided_path(&"cmd.exe".into());
+    #[cfg(not(windows))]
     let shell = codex_core::shell::default_user_shell();
     let mut argv = shell.derive_exec_args("", /*use_login_shell*/ false);
     let program = argv.remove(0);
@@ -360,8 +434,29 @@ async fn wait_for_path(path: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
+// These fresh CODEX/SQLite homes are storage owners, so create them with
+// the required private Unix permissions before any state or dispatch lock opens.
+fn private_queue_home() -> std::io::Result<TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir()
+    }
+    #[cfg(not(unix))]
+    {
+        tempfile::tempdir()
+    }
+}
+
+fn queue_test_codex() -> anyhow::Result<TestCodexBuilder> {
+    Ok(test_codex().with_home(Arc::new(private_queue_home()?)))
+}
+
 async fn test_queue() -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
-    let home = tempfile::tempdir()?;
+    let home = private_queue_home()?;
     let sqlite = SqliteConfig::new_for_testing(home.path().abs());
     let runtime = StateRuntime::init(sqlite.clone(), "test-provider".to_string()).await?;
     let queue: Arc<dyn QueueStore> = Arc::new(LocalQueueStore::new(runtime));
@@ -371,7 +466,7 @@ async fn test_queue() -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
 async fn test_queue_with_capacity(
     capacity: NonZeroUsize,
 ) -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
-    let home = tempfile::tempdir()?;
+    let home = private_queue_home()?;
     let sqlite = SqliteConfig::new_for_testing(home.path().abs());
     let runtime = StateRuntime::init(sqlite.clone(), "test-provider".to_string()).await?;
     let queue: Arc<dyn QueueStore> = Arc::new(LocalQueueStore::with_capacity(runtime, capacity));
@@ -832,7 +927,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
     let first = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             input.clone(),
             digest.clone(),
             QueueReconcileMode::AllowIfAbsent,
@@ -851,7 +946,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
     let second = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             input,
             digest,
             QueueReconcileMode::ReconcileOnly,
@@ -873,7 +968,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
 async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     let response = responses::mount_sse_once(&server, responses::sse_completed("one-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -921,8 +1016,12 @@ async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> 
         Arc::new(NoopExtensionEventSink),
     );
     let (first_result, second_result) = tokio::join!(
-        first.start(test.codex.as_ref(), Some(item.id.clone()), None),
-        second.start(test.codex.as_ref(), Some(item.id), None),
+        first.start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None
+        ),
+        second.start(test.codex.as_ref(), Some(item.id), /*trace*/ None),
     );
     let results = [first_result, second_result];
     assert!(results.iter().any(Result::is_ok));
@@ -950,17 +1049,31 @@ async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence()
 -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "caller_abort_after_core_started_keeps_exact_authority_until_persistence",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
+        .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
+    phase("competing.runtime.open");
     let competing_runtime = StateRuntime::init(
         primary_runtime.sqlite().clone(),
         "test-provider".to_string(),
@@ -981,11 +1094,13 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         Arc::downgrade(&test.thread_manager),
         Arc::new(NoopExtensionEventSink),
     );
+    phase("competing.runtime.ready");
     let input = structured_user_input("delay exact persistence");
     let TurnInput::UserInput { content, .. } = &input else {
         unreachable!("test input is user input");
     };
     let digest = user_input_payload_sha256(content)?;
+    phase("queue.reconcile.await");
     let admitted = owner
         .reconcile(
             thread_id,
@@ -999,13 +1114,14 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         anyhow::bail!("exact Matrix input was not queued");
     };
 
+    phase("queue.reconciled");
     let owner_start = tokio::spawn({
         let owner = Arc::clone(&owner);
         let codex = Arc::clone(&test.codex);
         let queued_item_id = item.id.clone();
         async move {
             owner
-                .start(codex.as_ref(), Some(queued_item_id), None)
+                .start(codex.as_ref(), Some(queued_item_id), /*trace*/ None)
                 .await
         }
     });
@@ -1015,16 +1131,25 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let release = test
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
+    phase("hook.enter.await");
     wait_for_path(&entered).await?;
+    phase("hook.entered");
+    phase("caller.abort");
     owner_start.abort();
     let aborted = owner_start
         .await
         .expect_err("caller task must be cancelled");
     assert!(aborted.is_cancelled());
+    phase("caller.aborted");
 
     tokio::time::sleep(Duration::from_millis(400)).await;
+    phase("competitor.start.await");
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite time alone must not bypass the owned process lock");
     assert!(matches!(
@@ -1032,12 +1157,19 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         QueueServiceError::DispatchInProgress { .. }
     ));
     assert_eq!(0, response.requests().len());
+    phase("competitor.rejected");
 
     fs::write(&release, b"release")?;
+    phase("hook.released");
+    phase("turn.complete.await");
     wait_for_event_match(test.codex.as_ref(), |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_)).then_some(())
     })
     .await;
+    phase("turn.complete.observed");
     tokio::time::timeout(Duration::from_secs(10), async {
         loop {
             if competitor
@@ -1051,27 +1183,43 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         }
     })
     .await?;
+    phase("queue.empty.observed");
     assert_eq!(1, response.requests().len());
     assert_eq!(
         1,
         persisted_client_message_count(test.codex.as_ref(), "stable-client-message").await?
     );
+    phase("assertions.verified");
     Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "core_error_after_started_never_releases_ambiguous_dispatch",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
+        .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
+    phase("competing.runtime.open");
     let competing_runtime = StateRuntime::init(
         primary_runtime.sqlite().clone(),
         "test-provider".to_string(),
@@ -1092,11 +1240,13 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         Arc::downgrade(&test.thread_manager),
         Arc::new(NoopExtensionEventSink),
     );
+    phase("competing.runtime.ready");
     let input = structured_user_input("delay exact rejection");
     let TurnInput::UserInput { content, .. } = &input else {
         unreachable!("test input is user input");
     };
     let digest = user_input_payload_sha256(content)?;
+    phase("queue.reconcile.await");
     let admitted = owner
         .reconcile(
             thread_id,
@@ -1110,13 +1260,14 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         anyhow::bail!("exact Matrix input was not queued");
     };
 
+    phase("queue.reconciled");
     let owner_start = tokio::spawn({
         let owner = Arc::clone(&owner);
         let codex = Arc::clone(&test.codex);
         let queued_item_id = item.id.clone();
         async move {
             owner
-                .start(codex.as_ref(), Some(queued_item_id), None)
+                .start(codex.as_ref(), Some(queued_item_id), /*trace*/ None)
                 .await
         }
     });
@@ -1126,10 +1277,16 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let release = test
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
+    phase("hook.enter.await");
     wait_for_path(&entered).await?;
+    phase("hook.entered");
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite lease must not bypass active Core ownership");
     assert!(matches!(
@@ -1138,9 +1295,12 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     ));
 
     fs::write(&release, b"release")?;
+    phase("hook.released");
+    phase("owner.start.result.await");
     let error = tokio::time::timeout(Duration::from_secs(10), owner_start)
         .await??
         .expect_err("the delayed hook must reject the started Core task");
+    phase("owner.start.returned");
     assert!(matches!(error, QueueServiceError::CoreSubmissionError(_)));
     assert_eq!(
         0,
@@ -1149,15 +1309,21 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     );
     assert_eq!(vec![item.clone()], owner.list(thread_id).await?);
     assert!(response.requests().is_empty());
+    phase("ambiguity.preserved");
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("an ambiguous Core error must retain the process fence beyond lease expiry");
     assert!(matches!(
         competing,
         QueueServiceError::DispatchInProgress { .. }
     ));
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -1166,7 +1332,7 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("panic-safe-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1212,7 +1378,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     };
 
     let error = owner
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("completion panic must be surfaced without dropping authority");
     assert!(
@@ -1232,7 +1402,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     .await?;
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("lease expiry must not bypass the panic guardian's process lock");
     assert!(matches!(
@@ -1278,7 +1452,7 @@ async fn reserved_to_persisted_legacy_row_deletion_emits_queue_changed() -> anyh
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("already-persisted")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1340,7 +1514,7 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("persisted-before-crash"))
             .await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1375,7 +1549,11 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
     };
 
     let error = crashing
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("fault must interrupt after Core persisted admission");
     assert!(
@@ -1399,7 +1577,7 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
         Arc::new(NoopExtensionEventSink),
     );
     let recovered = restarted
-        .start(test.codex.as_ref(), Some(item.id), None)
+        .start(test.codex.as_ref(), Some(item.id), /*trace*/ None)
         .await?;
     assert!(matches!(recovered, StartIfIdleSubmission::Started { .. }));
     assert!(restarted.list(thread_id).await?.is_empty());
@@ -1420,7 +1598,7 @@ async fn exact_reconcile_rejects_expected_digest_drift_without_a_row() -> anyhow
     let error = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             structured_user_input("Matrix event"),
             "0".repeat(64),
             QueueReconcileMode::AllowIfAbsent,
@@ -1462,7 +1640,12 @@ async fn raw_queue_store_enqueue_cannot_bypass_reconcile_reservation() -> anyhow
         .await
         .expect_err("raw trait enqueue must observe the reservation");
     assert!(matches!(error, ThreadStoreError::Conflict { .. }));
-    assert!(queue.list_page(thread_id, 0, 1).await?.is_empty());
+    assert!(
+        queue
+            .list_page(thread_id, /*offset*/ 0, /*limit*/ 1)
+            .await?
+            .is_empty()
+    );
     Ok(())
 }
 
@@ -1479,7 +1662,7 @@ async fn exact_reconcile_conflicting_payload_fails_before_second_admission() -> 
     service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             first,
             first_digest,
             QueueReconcileMode::AllowIfAbsent,
@@ -1494,7 +1677,7 @@ async fn exact_reconcile_conflicting_payload_fails_before_second_admission() -> 
     let error = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             conflicting,
             conflicting_digest,
             QueueReconcileMode::AllowIfAbsent,
@@ -1572,7 +1755,7 @@ async fn starting_a_selected_item_preserves_the_remaining_queue() -> anyhow::Res
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("selected-turn")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     let service = QueuedItemService::new(
@@ -1619,7 +1802,7 @@ async fn persisted_admission_reconciles_compressed_rollout() -> anyhow::Result<(
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1698,7 +1881,7 @@ async fn persisted_client_id_with_conflicting_payload_fails_closed_from_compress
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -1781,7 +1964,7 @@ async fn legacy_client_id_without_payload_digest_is_readable_but_cannot_join() -
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -1863,7 +2046,7 @@ async fn exact_and_legacy_bindings_for_the_same_turn_join_once() -> anyhow::Resu
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1956,7 +2139,7 @@ async fn same_client_id_bound_to_two_turns_is_ambiguous_and_fails_closed() -> an
         ],
     )
     .await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2022,7 +2205,7 @@ async fn same_client_id_bound_to_two_turns_is_ambiguous_and_fails_closed() -> an
 async fn corrupt_rollout_blocks_queue_replay_and_preserves_the_item() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     let response = responses::mount_sse_once(&server, responses::sse_completed("seed-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2077,7 +2260,7 @@ async fn duplicate_queued_client_ids_dispatch_to_core_once() -> anyhow::Result<(
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("single-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2129,7 +2312,7 @@ async fn conflicting_queued_client_ids_fail_closed_before_core_submission() -> a
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2188,7 +2371,7 @@ async fn starting_a_selected_item_while_active_leaves_it_queued() -> anyhow::Res
         },
     ]])
     .await;
-    let test = test_codex().build_with_streaming_server(&server).await?;
+    let test = queue_test_codex()?.build_with_streaming_server(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let service = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2244,7 +2427,7 @@ async fn interrupted_turns_pause_queued_messages_but_failed_turns_drain_them() -
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("failed-follow-up")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     let service = QueuedItemService::new(
@@ -2288,7 +2471,7 @@ async fn registered_queue_lifecycle_starts_messages_in_fifo_order() -> anyhow::R
     )
     .await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(extensions)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2353,7 +2536,7 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
     )
     .await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(extensions)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2477,17 +2660,30 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "rejected_queue_messages_remain_durable_and_block_followups",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
+        .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let staging = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2497,21 +2693,21 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let blocked = staging.enqueue(thread_id, user_input("blocked")).await?;
     let following = staging.enqueue(thread_id, user_input("C")).await?;
     let queue = install_registered_queue(&test, installed.as_ref())?;
+    phase("queue.installed");
 
-    tokio::time::timeout(Duration::from_secs(30), async {
-        // A and the queued attempt each run the real prompt hook. Wait for A
-        // to settle first, then give the rejected head its own event budget.
+    phase("queue.rejection.await");
+    tokio::time::timeout(Duration::from_secs(10), async {
         test.submit_text_turn("A").await?;
-        wait_for_event_with_timeout(
-            test.codex.as_ref(),
-            |event| matches!(event, EventMsg::TurnComplete(_)),
-            Duration::from_secs(20),
-        )
-        .await;
+        for _ in 0..2 {
+            wait_for_event_match(test.codex.as_ref(), |event| {
+                matches!(event, EventMsg::TurnComplete(_)).then_some(())
+            })
+            .await;
+        }
         anyhow::Ok(())
     })
-    .await
-    .context("the queued head must complete its rejection after turn A")??;
+    .await??;
+    phase("queue.rejection.completed");
 
     let prompts = responses
         .requests()
@@ -2531,20 +2727,34 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     assert!(hook_lines.len() >= 2);
     assert_eq!(vec![blocked, following], queue.list(thread_id).await?);
     assert_eq!(1, responses.requests().len());
+    phase("assertions.verified");
     Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "explicitly_started_rejected_queue_messages_remain_durable",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
+        .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let queue = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2553,6 +2763,8 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     );
 
     let rejected = queue.enqueue(thread_id, user_input("blocked")).await?;
+    phase("item.enqueued");
+    phase("queue.start.await");
     let error = tokio::time::timeout(
         Duration::from_secs(10),
         queue.start(
@@ -2563,6 +2775,7 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     )
     .await?
     .expect_err("hook rejection must not consume an unpersisted queue item");
+    phase("queue.start.returned");
     let QueueServiceError::CoreSubmissionError(error) = error else {
         anyhow::bail!("unexpected hook rejection error: {error:?}");
     };
@@ -2571,14 +2784,20 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
         CodexErrorDetails::InvalidRequest(message)
             if message == "user message was rejected by a hook"
     ));
+    phase("turn.complete.await");
     wait_for_event_match(test.codex.as_ref(), |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_)).then_some(())
     })
     .await;
+    phase("turn.complete.observed");
     assert_eq!(vec![rejected], queue.list(thread_id).await?);
     let hook_log = std::fs::read_to_string(test.codex_home_path().join("queue_prompt_hook.log"))?;
     assert_eq!(vec!["blocked"], hook_log.lines().collect::<Vec<_>>());
     assert!(responses.requests().is_empty());
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -2793,7 +3012,7 @@ async fn invalid_head_is_skipped_and_a_live_user_turn_is_accepted() -> anyhow::R
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("queued-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2839,7 +3058,7 @@ async fn invalid_head_is_skipped_and_a_live_user_turn_is_accepted() -> anyhow::R
 async fn resumed_idle_dispatches_input_without_a_loaded_manager() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     responses::mount_sse_once(&server, responses::sse_completed("resumed-turn")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     QueuedItemService::new(
@@ -2898,7 +3117,7 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         entered: Arc::clone(&entered),
         release: Arc::clone(&release),
     }));
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(Arc::new(extensions.build()))
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2913,16 +3132,16 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
     let queue = install_registered_queue(&test, installed.as_ref())?;
 
     tokio::time::timeout(Duration::from_secs(10), async {
-        let first_turn = test
+        // This fixture intentionally holds the finish owner at its idle gate.
+        // Submit through the same typed entry point, then observe completion
+        // separately; the normal helper also waits for that held owner.
+        let initial_submission = test
             .codex
-            .start_or_steer_turn(TurnInputRequest::new(user_input("A")))
+            .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "A".to_string(),
+                text_elements: Vec::new(),
+            }]))
             .await?;
-        let TurnInputSubmission::Started {
-            turn_id: first_turn_id,
-        } = first_turn
-        else {
-            anyhow::bail!("expected a new first turn, got {first_turn:?}");
-        };
         entered.notified().await;
 
         // Queue's callback must already have returned for the next contributor
@@ -2967,15 +3186,41 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         assert_eq!(vec![queued.clone()], queue.list(thread_id).await?);
         assert_eq!(1, responses.requests().len());
 
+        // Public TurnComplete delivery waits for its exact finish owner,
+        // including this idle callback. Capture the current fence while the
+        // gate holds it, then release the gate before awaiting that owner.
+        let initial_finish = test
+            .codex
+            .pending_admission_fence_completion()
+            .context("the held initial idle gate must retain its finish owner")?;
         release.notify_one();
-        let queued_turn = wait_for_event_match(test.codex.as_ref(), |event| match event {
-            EventMsg::TurnComplete(event) if event.turn_id != first_turn_id => Some(event.clone()),
+        initial_finish.await;
+
+        // Consume A's exact completion before observing the deferred B turn.
+        let initial_turn_id = loop {
+            let event = test.codex.next_event().await?;
+            if let EventMsg::TurnComplete(completed) = event.msg {
+                break completed.turn_id;
+            }
+        };
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
+                assert!(completed.error.is_none(), "queued turn did not succeed");
+                Some(completed.turn_id.clone())
+            }
             _ => None,
         })
         .await;
-        assert!(queued_turn.error.is_none(), "queued turn did not succeed");
-        // TurnComplete precedes queue reconciliation during terminal cleanup.
-        if let Some(completion) = test.codex.pending_admission_fence_completion() {
+        if let Some(completion) = test
+            .codex
+            .pending_normal_turn_finish_completion(&queued_turn_id)
+        {
             completion.await;
         }
         anyhow::Ok(())
@@ -3045,7 +3290,7 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         release: Arc::clone(&release),
     }));
     extensions.thread_lifecycle_contributor(installed.clone());
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(Arc::new(extensions.build()))
         .with_config(|config| config.include_environment_context = false)
         .build_with_streaming_server(&server)
@@ -3061,13 +3306,24 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         .await?;
     let queue = install_registered_queue(&test, installed.as_ref())?;
 
-    tokio::time::timeout(Duration::from_secs(/*secs*/ 10), async {
-        let first_turn = test
+    let mut phase = "submitting the initial turn";
+    let outcome = tokio::time::timeout(Duration::from_secs(/*secs*/ 10), async {
+        // Keep submission independent from the owner deliberately held below.
+        let initial_submission = test
             .codex
-            .start_or_steer_turn(TurnInputRequest::new(user_input("initial user A")))
+            .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "initial user A".to_string(),
+                text_elements: Vec::new(),
+            }]))
             .await?;
-        assert!(matches!(first_turn, TurnInputSubmission::Started { .. }));
+        phase = "waiting for the initial idle contributor";
         entered.notified().await;
+        // The public terminal event also waits for this finish owner. Observe
+        // its current fence without awaiting the event inside its idle gate.
+        let initial_finish = test
+            .codex
+            .pending_admission_fence_completion()
+            .context("the held initial idle gate must retain its finish owner")?;
         let completion = test
             .codex
             .pending_admission_fence_completion()
@@ -3092,6 +3348,22 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
             },
         )?;
         release.notify_one();
+        phase = "waiting for the initial finish owner after releasing its idle gate";
+        initial_finish.await;
+        phase = "observing the initial completion after releasing its idle gate";
+        let initial_turn_id = loop {
+            let event = test.codex.next_event().await?;
+            if let EventMsg::TurnComplete(completed) = event.msg {
+                break completed.turn_id;
+            }
+        };
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        phase = "waiting for deferred automatic admission after queued input";
 
         assert_eq!(
             automatic_rx.await??,
@@ -3099,16 +3371,151 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
                 reason: NotSubmittedReason::NotIdle,
             }
         );
+        phase = "checking the persisted queue";
         assert!(queue.list(thread_id).await?.is_empty());
+        phase = "waiting for the second actual model request";
         server.wait_for_request_count(/*count*/ 2).await;
+        assert_eq!(server.requests().await.len(), 2);
+        release_response
+            .send(())
+            .expect("queued response remains live");
+        phase = "waiting for the queued turn completion and its finish owner";
+        let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
+                Some(completed.turn_id.clone())
+            }
+            _ => None,
+        })
+        .await;
+        if let Some(completion) = test
+            .codex
+            .pending_normal_turn_finish_completion(&queued_turn_id)
+        {
+            completion.await;
+        }
         anyhow::Ok(())
     })
-    .await??;
-    assert_eq!(server.requests().await.len(), 2);
-    release_response
-        .send(())
-        .expect("queued response remains live");
+    .await;
+    outcome
+        .with_context(|| format!("original ten-second queue budget expired while {phase}"))??;
     test.codex.shutdown_and_wait().await?;
     server.shutdown().await;
+    Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "fixed test phases locate original remote fixture timeouts without logging payloads"
+)]
+fn trace_remote15_fixture_phase(
+    started: std::time::Instant,
+    case: &'static str,
+    phase: &'static str,
+) {
+    eprintln!(
+        "[remote15 fixture] case={case} phase={phase} elapsed={:.3}s",
+        started.elapsed().as_secs_f64()
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn queue_empty_observer_waits_for_owned_database_ack_after_turn_complete()
+-> anyhow::Result<()> {
+    let server = start_mock_server().await;
+    let response =
+        responses::mount_sse_once(&server, responses::sse_completed("turn-before-queue-ack")).await;
+    let test = queue_test_codex()?
+        .with_config(|config| config.include_environment_context = false)
+        .build_with_auto_env(&server)
+        .await?;
+    let thread_id = test.session_configured.thread_id;
+    let runtime = test.codex.state_db().context("state runtime unavailable")?;
+    let store = Arc::new(FailDeleteOnceQueueStore {
+        fail_next_delete: AtomicBool::new(false),
+        block_complete_after_panic: AtomicBool::new(true),
+        allow_blocked_complete: AtomicBool::new(false),
+        ..FailDeleteOnceQueueStore::new(LocalQueueStore::new(runtime))
+    });
+    let events = Arc::new(RecordingEventSink::default());
+    let staging = QueuedItemService::new(store.clone(), Weak::new(), events.clone());
+    let service = Arc::new(QueuedItemService::new(
+        store.clone(),
+        Arc::downgrade(&test.thread_manager),
+        events.clone(),
+    ));
+    let input = structured_user_input("wait for the actual queue ack");
+    let TurnInput::UserInput { content, .. } = &input else {
+        unreachable!("test input is user input");
+    };
+    let digest = user_input_payload_sha256(content)?;
+    let cursor = events.cursor();
+    let admitted = staging
+        .reconcile(
+            thread_id,
+            test.codex.rollout_path(),
+            input,
+            digest,
+            QueueReconcileMode::AllowIfAbsent,
+        )
+        .await?;
+    let QueueReconcileOutcome::Queued { item: queued, .. } = admitted.outcome else {
+        anyhow::bail!("the exact input was not queued");
+    };
+    assert!(
+        events.cursor() > cursor,
+        "reconciliation emits a change before DB ack"
+    );
+
+    tokio::time::timeout(Duration::from_secs(25), async {
+        let dispatch_service = Arc::clone(&service);
+        let dispatch_thread = Arc::clone(&test.codex);
+        let queued_id = queued.id.clone();
+        let dispatch = tokio::spawn(async move {
+            dispatch_service
+                .start(dispatch_thread.as_ref(), Some(queued_id), None)
+                .await
+        });
+        wait_for_event_with_timeout(
+            test.codex.as_ref(),
+            |event| matches!(event, EventMsg::TurnComplete(_)),
+            Duration::from_secs(25),
+        )
+        .await;
+        while store.complete_attempts.load(Ordering::SeqCst) == 0 {
+            tokio::task::yield_now().await;
+        }
+        assert_eq!(1, response.requests().len());
+        assert_eq!(vec![queued], service.list(thread_id).await?);
+        assert!(
+            !dispatch.is_finished(),
+            "the owned DB completion is still gated"
+        );
+
+        let nonempty = events.nonempty_observed.notified();
+        tokio::pin!(nonempty);
+        nonempty.as_mut().enable();
+        let waiting_events = Arc::clone(&events);
+        let waiting_service = Arc::clone(&service);
+        let waiting = tokio::spawn(async move {
+            waiting_events
+                .wait_for_queue_empty(waiting_service.as_ref(), thread_id, cursor)
+                .await
+        });
+        nonempty.await;
+        assert!(
+            !waiting.is_finished(),
+            "a reconciliation change and TurnComplete cannot stand in for the DB ack"
+        );
+        store.allow_blocked_complete.store(true, Ordering::SeqCst);
+        waiting.await??;
+        assert!(matches!(
+            dispatch.await??,
+            StartIfIdleSubmission::Started { .. }
+        ));
+        assert!(service.list(thread_id).await?.is_empty());
+        assert_eq!(1, response.requests().len());
+        Ok::<(), anyhow::Error>(())
+    })
+    .await??;
     Ok(())
 }

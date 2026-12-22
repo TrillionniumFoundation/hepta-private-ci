@@ -33,25 +33,30 @@ pub struct ImmutableFeatureSnapshotV1 {
 }
 
 impl ImmutableFeatureSnapshotV1 {
-    pub fn new(
+    /// Bind immutable features to the digest of the original source input.
+    ///
+    /// Distinct inputs can encode into identical features. Hashing feature
+    /// values as input identity would alias different requests in the cache.
+    /// The production Encoder owner must independently verify this provenance.
+    pub fn new_for_input(
         generation: Generation,
         encoder_digest: Digest32,
+        input_digest: Digest32,
         features: Vec<i64>,
     ) -> Result<Self, CellBatchError> {
         if encoder_digest.is_zero() {
             return Err(CellBatchError::ZeroDigest("encoder"));
         }
+        if input_digest.is_zero() {
+            return Err(CellBatchError::ZeroDigest("input"));
+        }
         if features.is_empty() || features.len() > MAX_FEATURE_WIDTH {
             return Err(CellBatchError::FeatureWidth);
-        }
-        let mut feature_bytes = Vec::with_capacity(features.len() * 8);
-        for feature in &features {
-            feature_bytes.extend_from_slice(&feature.to_be_bytes());
         }
         Ok(Self {
             generation,
             encoder_digest,
-            input_digest: Digest32::of_bytes(&feature_bytes),
+            input_digest,
             features: Arc::from(features),
         })
     }
@@ -88,20 +93,6 @@ impl ImmutableFeatureSnapshotV1 {
         )
     }
 
-    pub fn new_for_input(
-        generation: Generation,
-        encoder_digest: Digest32,
-        input_digest: Digest32,
-        features: Vec<i64>,
-    ) -> Result<Self, CellBatchError> {
-        if input_digest.is_zero() {
-            return Err(CellBatchError::ZeroDigest("input"));
-        }
-        let mut snapshot = Self::new(generation, encoder_digest, features)?;
-        snapshot.input_digest = input_digest;
-        Ok(snapshot)
-    }
-
     #[must_use]
     pub const fn generation(&self) -> Generation {
         self.generation
@@ -123,7 +114,7 @@ impl ImmutableFeatureSnapshotV1 {
     }
 }
 
-/// A same-generation batch of immutable feature snapshots.
+/// A same-generation, same-encoder batch of immutable feature snapshots.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct FeatureBatchV1 {
     generation: Generation,
@@ -144,6 +135,13 @@ impl FeatureBatchV1 {
             .any(|snapshot| snapshot.generation() != generation)
         {
             return Err(CellBatchError::GenerationMismatch);
+        }
+        let encoder_digest = first.encoder_digest();
+        if snapshots
+            .iter()
+            .any(|snapshot| snapshot.encoder_digest() != encoder_digest)
+        {
+            return Err(CellBatchError::EncoderMismatch);
         }
         Ok(Self {
             generation,
@@ -178,6 +176,7 @@ pub struct CellAdapterHeadV1 {
     pub cell_id: StableId,
     pub scope_id: StableId,
     pub generation: Generation,
+    encoder_digest: Digest32,
     weights: Arc<[i64]>,
     bias: i64,
 }
@@ -187,9 +186,13 @@ impl CellAdapterHeadV1 {
         cell_id: StableId,
         scope_id: StableId,
         generation: Generation,
+        encoder_digest: Digest32,
         weights: Vec<i64>,
         bias: i64,
     ) -> Result<Self, CellBatchError> {
+        if encoder_digest.is_zero() {
+            return Err(CellBatchError::ZeroDigest("encoder"));
+        }
         if weights.is_empty() || weights.len() > MAX_FEATURE_WIDTH {
             return Err(CellBatchError::FeatureWidth);
         }
@@ -197,13 +200,43 @@ impl CellAdapterHeadV1 {
             cell_id,
             scope_id,
             generation,
+            encoder_digest,
             weights: Arc::from(weights),
             bias,
         })
     }
 
-    /// Construct a successor head without mutating the active head.
+    /// The exact immutable Encoder artifact this head may consume.
+    #[must_use]
+    pub const fn encoder_digest(&self) -> Digest32 {
+        self.encoder_digest
+    }
+
+    /// Zero-delta parity keeps the currently selected generation immutable.
+    ///
+    /// A nonzero update must use `with_successor_delta` so that the changed
+    /// weights cannot be evaluated under the currently selected generation.
     pub fn with_delta(&self, delta: &[i64]) -> Result<Self, CellBatchError> {
+        if delta.len() != self.weights.len() {
+            return Err(CellBatchError::DeltaWidth);
+        }
+        if delta.iter().any(|update| *update != 0) {
+            return Err(CellBatchError::ParameterUpdateRequiresSuccessor);
+        }
+        Ok(self.clone())
+    }
+
+    /// Stage an updated candidate in the *next* generation. This creates a
+    /// value, not activation or promotion authority: Control still owns
+    /// selection, signed artifact admission and the route cutover.
+    pub fn with_successor_delta(
+        &self,
+        successor_generation: Generation,
+        delta: &[i64],
+    ) -> Result<Self, CellBatchError> {
+        if self.generation.next() != Ok(successor_generation) {
+            return Err(CellBatchError::GenerationNotSuccessor);
+        }
         if delta.len() != self.weights.len() {
             return Err(CellBatchError::DeltaWidth);
         }
@@ -220,7 +253,8 @@ impl CellAdapterHeadV1 {
         Self::new(
             self.cell_id.clone(),
             self.scope_id.clone(),
-            self.generation,
+            successor_generation,
+            self.encoder_digest,
             weights,
             self.bias,
         )
@@ -232,6 +266,9 @@ impl CellAdapterHeadV1 {
     ) -> Result<CellActivationV1, CellBatchError> {
         if self.generation != snapshot.generation() {
             return Err(CellBatchError::GenerationMismatch);
+        }
+        if self.encoder_digest != snapshot.encoder_digest() {
+            return Err(CellBatchError::EncoderMismatch);
         }
         if self.weights.len() != snapshot.features().len() {
             return Err(CellBatchError::FeatureWidth);
@@ -402,6 +439,8 @@ impl FairCellQueueV1 {
                 continue;
             };
             let Some(request) = queue.pop_front() else {
+                // Retire stale empty lanes without changing active scope order.
+                self.queues.remove(&scope);
                 continue;
             };
             if !accept(&request) {
@@ -443,9 +482,11 @@ pub enum CellBatchError {
     EmptyInput,
     FeatureWidth,
     DeltaWidth,
+    ParameterUpdateRequiresSuccessor,
     ZeroDigest(&'static str),
     GenerationNotSuccessor,
     GenerationMismatch,
+    EncoderMismatch,
     ZeroCapacity,
     QueueFull,
     DuplicateRequest,

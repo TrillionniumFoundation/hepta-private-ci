@@ -6,6 +6,20 @@ use sqlx::Transaction;
 use crate::CognitiveStore;
 use crate::LocalLeaseOutboxError;
 
+#[path = "operation_claim_entry.rs"]
+mod entry;
+pub(crate) use entry::require_entered_transaction;
+
+#[path = "operation_pre_boundary.rs"]
+mod pre_boundary;
+pub(crate) use pre_boundary::ReauthorizationBinding;
+pub(crate) use pre_boundary::RejectionStage;
+pub(crate) use pre_boundary::awaiting_reauthorization;
+pub(crate) use pre_boundary::claim_reauthorization;
+pub(crate) use pre_boundary::enter_reauthorization;
+pub(crate) use pre_boundary::has_rejection_proof;
+pub(crate) use pre_boundary::record_rejection;
+
 pub(crate) const MAX_DURABLE_DISPATCH_ATTEMPTS: u32 = 64;
 pub(crate) const MAX_DURABLE_CLAIM_LEASE_MS: u64 = 60_000;
 const MAX_RETRY_BACKOFF_MS: u64 = 5_000;
@@ -81,11 +95,7 @@ pub(crate) async fn claim(
         now_unix_ms,
         lease_duration_ms,
     )?;
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
     verify_operation_fence(
         &mut transaction,
         store,
@@ -193,11 +203,7 @@ pub(crate) async fn renew(
         now_unix_ms,
         lease_duration_ms,
     )?;
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
     verify_operation_fence(
         &mut transaction,
         store,
@@ -286,11 +292,7 @@ async fn transition_claim(
             "dispatch claim timestamp must be non-zero".to_string(),
         ));
     }
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
     verify_operation_fence(
         &mut transaction,
         store,
@@ -627,4 +629,129 @@ fn read_u64(row: &sqlx::sqlite::SqliteRow, column: &str) -> Result<u64, LocalLea
 fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
     i64::try_from(value)
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
+}
+
+#[path = "operation_claim_observation.rs"]
+mod observation;
+pub(crate) use observation::ObservedDispatchClaim;
+pub(crate) use observation::observe_claims;
+
+/// Close the original claim after independently observed terminality has
+/// already been committed through the durable occurrence reconciler. This
+/// also repairs a crash between the occurrence commit and claim settlement,
+/// including a successor owner observing an older entered claim.
+pub(crate) async fn settle_reconciled(
+    store: &CognitiveStore,
+    operation_id: &str,
+    owner_generation: u64,
+    fencing_token: &str,
+    now_unix_ms: u64,
+) -> Result<(), LocalLeaseOutboxError> {
+    if now_unix_ms == 0 {
+        return Err(LocalLeaseOutboxError::Invalid(
+            "claim settlement requires a timestamp".to_string(),
+        ));
+    }
+    // Retain the checked-out connection through every transaction result.
+    // SQLx Drop only enqueues rollback; an error must await it, and the same
+    // owned settlement task drains the actual worker before releasing its lease.
+    let mut connection = store
+        .pool
+        .acquire()
+        .await
+        .map_err(crate::cognitive_store::unavailable)?;
+    connection.close_on_drop();
+    let result: Result<(), LocalLeaseOutboxError> = async {
+        let mut transaction = sqlx::Connection::begin_with(&mut *connection, "BEGIN IMMEDIATE")
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        let body: Result<(), LocalLeaseOutboxError> = async {
+            verify_operation_fence(
+                &mut transaction,
+                store,
+                operation_id,
+                owner_generation,
+                fencing_token,
+            )
+            .await?;
+            let terminal: Option<String> = sqlx::query_scalar(
+                "SELECT e.event_kind FROM cognitive_local_events e
+         JOIN cognitive_operation_ledger o
+           ON o.operation_id = e.occurrence_key AND o.lease_id = e.lease_id
+         WHERE o.operation_id = ? AND e.owner_agent_id = ?
+         ORDER BY e.event_sequence DESC LIMIT 1",
+            )
+            .bind(operation_id)
+            .bind(store.owner_agent_id().as_str())
+            .fetch_optional(&mut *transaction)
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+            if !matches!(
+                terminal.as_deref(),
+                Some("reconcile_committed" | "reconcile_rejected")
+            ) {
+                return Err(LocalLeaseOutboxError::IllegalTransition(
+                    "observer claim settlement requires an original durable terminal outcome"
+                        .to_string(),
+                ));
+            }
+            if let Some(previous) = latest_claim(&mut transaction, operation_id).await? {
+                if previous.owner_generation > owner_generation {
+                    return Err(LocalLeaseOutboxError::StaleFence(
+                        "claim belongs to a successor".to_string(),
+                    ));
+                }
+                if previous.state != ClaimState::Settled {
+                    // Retain the original claim's owner and attempt. Observing a
+                    // terminal result never mints a new retry claim or generation.
+                    append_claim(
+                        &mut transaction,
+                        operation_id,
+                        Some(&previous),
+                        previous.attempt,
+                        previous.owner_generation,
+                        &previous.fencing_token,
+                        ClaimState::Settled,
+                        previous.lease_expires_at_unix_ms,
+                        previous.next_eligible_at_unix_ms,
+                        now_unix_ms,
+                    )
+                    .await?;
+                }
+            }
+            Ok(())
+        }
+        .await;
+        match body {
+            Ok(()) => transaction.commit().await.map_err(|error| {
+                drop(store.commit_gate.transition_attempt());
+                LocalLeaseOutboxError::from(crate::cognitive_store::unavailable(error))
+            }),
+            Err(original) => match transaction.rollback().await {
+                Ok(()) => Err(original),
+                Err(rollback) => {
+                    drop(store.commit_gate.transition_attempt());
+                    Err(LocalLeaseOutboxError::TransactionAborted(format!(
+                        "{original}; original claim rollback failed: {rollback}"
+                    )))
+                }
+            },
+        }
+    }
+    .await;
+    // Even a failed COMMIT/ROLLBACK may leave SQLx's queued Drop rollback.
+    // close() waits for this exact SQLite worker's Shutdown acknowledgement.
+    match (result, connection.close().await) {
+        (result, Ok(())) => result,
+        (Err(original), Err(close)) => {
+            drop(store.commit_gate.transition_attempt());
+            Err(LocalLeaseOutboxError::TransactionAborted(format!(
+                "{original}; original claim connection shutdown failed: {close}"
+            )))
+        }
+        (Ok(()), Err(close)) => {
+            drop(store.commit_gate.transition_attempt());
+            Err(crate::cognitive_store::unavailable(close).into())
+        }
+    }
 }

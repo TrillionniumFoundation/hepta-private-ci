@@ -122,12 +122,13 @@ fn write_intent_raw(
 }
 
 #[test]
-fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorError> {
+fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(), SupervisorError> {
     let fleet = fleet()?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.agent_id, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.agent_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let failed = fleet.registry.compare_and_transition(
         &fleet.agent_id,
         starting.generation,
@@ -145,9 +146,9 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
         H7H89ProductionTransition::Upgrade,
         "source-release",
         "target-release",
-        4,
+        /*expected_control_revision*/ 4,
         failed.generation,
-        9,
+        /*authority_epoch*/ 9,
         SignedIntentStatus::RecoveryRequired,
     )
     .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
@@ -162,13 +163,60 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
     assert!(first_report.faults.is_empty());
     assert!(quarantined.production_recovery_required(&fleet.agent_id)?);
     assert!(quarantined.any_production_recovery_required());
+    assert!(
+        !quarantined
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
     let unresolved = read_signed_intent(record.layout.run_root())
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?
         .expect("recovery-required intent");
     assert_eq!(unresolved.status, SignedIntentStatus::RecoveryRequired);
+    assert_eq!(unresolved, intent);
+    let unresolved_bytes = std::fs::read(
+        record
+            .layout
+            .run_root()
+            .join(codex_hepta_supervisor::SIGNED_INTENT_FILE),
+    )?;
+    drop(quarantined);
 
-    // Bind the operator's abort to the exact *current* unresolved intent.
-    let directive = SignedIntentRecoveryDirective::abort(unresolved.intent_sha256)
+    // Run the actual CLI before the manual legacy-file regression below.
+    // The exact digest does not authorize it to write either durable record.
+    let directive_path = record
+        .layout
+        .run_root()
+        .join(codex_hepta_supervisor::SIGNED_INTENT_RECOVERY_FILE);
+    assert!(!directive_path.try_exists()?);
+    let cli = codex_utils_cargo_bin::cargo_bin("hepta-supervisor-intent-recovery")
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let output = std::process::Command::new(cli)
+        .arg("abort")
+        .arg(record.layout.run_root())
+        .arg(unresolved.intent_sha256.as_str())
+        .env("RUST_BACKTRACE", "0")
+        .env("RUST_LIB_BACKTRACE", "0")
+        .output()?;
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stdout.is_empty());
+    assert_eq!(
+        output.stderr.as_slice(),
+        b"Error: digest-only abort cannot resolve a signed supervisor intent; an independently signed production recovery decision is required\n"
+    );
+    assert!(!directive_path.try_exists()?);
+    assert_eq!(
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
+        unresolved_bytes
+    );
+
+    // An exact digest-only legacy file cannot substitute for signed recovery.
+    let directive = SignedIntentRecoveryDirective::abort(unresolved.intent_sha256.clone())
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     write_signed_intent_recovery_directive(record.layout.run_root(), &directive)
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
@@ -180,25 +228,56 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
         Instant::now(),
     )?;
     assert!(report.faults.is_empty());
-    assert!(!recovered.production_recovery_required(&fleet.agent_id)?);
-    assert!(!recovered.any_production_recovery_required());
-    let terminal = read_signed_intent(record.layout.run_root())
+    assert!(recovered.production_recovery_required(&fleet.agent_id)?);
+    assert!(recovered.any_production_recovery_required());
+    assert!(
+        !recovered
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
+    let persisted = read_signed_intent(record.layout.run_root())
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-        .expect("terminal intent");
-    assert_eq!(terminal.status, SignedIntentStatus::Aborted);
-    assert_eq!(terminal.target_release, "target-release");
+        .expect("still unresolved intent");
+    assert_eq!(persisted, unresolved);
+    assert_eq!(persisted.target_release, "target-release");
+    assert_eq!(
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
+        unresolved_bytes
+    );
+    drop(recovered);
 
-    // The abort is a durable terminal rejection; restart must not resurrect it.
+    // Restart preserves quarantine and cannot respawn an unresolved Agent.
     let (restarted, report) =
         Supervisor::recover(fleet.registry, NoProcessDriver, config(), Instant::now())?;
     assert!(report.faults.is_empty());
-    assert!(!restarted.any_production_recovery_required());
+    assert!(restarted.production_recovery_required(&fleet.agent_id)?);
+    assert!(restarted.any_production_recovery_required());
+    assert!(
+        !restarted
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
     assert_eq!(
         read_signed_intent(record.layout.run_root())
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-            .expect("terminal intent after second recovery")
-            .status,
-        SignedIntentStatus::Aborted
+            .expect("unresolved intent after second recovery"),
+        unresolved
+    );
+    assert_eq!(
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
+        unresolved_bytes
     );
     Ok(())
 }
@@ -206,10 +285,11 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
 #[test]
 fn stale_abort_directive_cannot_terminalize_another_intent() -> Result<(), SupervisorError> {
     let fleet = fleet()?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.agent_id, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.agent_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let failed = fleet.registry.compare_and_transition(
         &fleet.agent_id,
         starting.generation,
@@ -227,9 +307,9 @@ fn stale_abort_directive_cannot_terminalize_another_intent() -> Result<(), Super
         H7H89ProductionTransition::Upgrade,
         "source-release",
         "target-release",
-        4,
+        /*expected_control_revision*/ 4,
         failed.generation,
-        9,
+        /*authority_epoch*/ 9,
         SignedIntentStatus::RecoveryRequired,
     )
     .map_err(|error| SupervisorError::Invalid(error.to_string()))?;

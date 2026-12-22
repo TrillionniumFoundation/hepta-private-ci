@@ -30,7 +30,6 @@ use codex_state::StateRuntime;
 use codex_utils_absolute_path::test_support::PathExt;
 use pretty_assertions::assert_eq;
 use std::path::Path;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -38,7 +37,7 @@ const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs
 #[tokio::test]
 async fn thread_delete_rejects_store_without_durable_hard_delete_fencing() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = uuid::Uuid::new_v4();
     MockResponsesConfig::new(&server.uri())
         .with_root_config(&format!(
@@ -73,7 +72,7 @@ async fn thread_delete_rejects_store_without_durable_hard_delete_fencing() -> Re
 #[tokio::test]
 async fn thread_delete_rejects_paginated_writer_owned_by_another_process() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let thread_id = create_fake_paginated_rollout(
         codex_home.path(),
@@ -129,7 +128,7 @@ async fn thread_delete_rejects_paginated_writer_owned_by_another_process() -> Re
 
 #[tokio::test]
 async fn thread_delete_refuses_active_exact_dispatch_before_removing_rollout() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let thread_id_string = create_delete_test_rollout(
         codex_home.path(),
         /*minute*/ 0,
@@ -233,7 +232,7 @@ async fn thread_delete_refuses_active_exact_dispatch_before_removing_rollout() -
 
 #[tokio::test]
 async fn thread_delete_deletes_spawned_descendants() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
 
     let parent_id = create_delete_test_rollout(codex_home.path(), /*minute*/ 0, "parent")?;
     let child_id = create_delete_test_rollout(codex_home.path(), /*minute*/ 1, "child")?;
@@ -315,7 +314,7 @@ async fn thread_delete_deletes_spawned_descendants() -> Result<()> {
 
 #[tokio::test]
 async fn thread_delete_fresh_process_retries_from_durable_completed_operation() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let parent_id =
         create_delete_test_rollout(codex_home.path(), /*minute*/ 0, "parent retry")?;
     let child_id = create_delete_test_rollout(codex_home.path(), /*minute*/ 1, "child retry")?;
@@ -396,7 +395,7 @@ async fn thread_delete_fresh_process_retries_from_durable_completed_operation() 
 
 #[tokio::test]
 async fn thread_delete_preflights_external_fork_references_for_spawned_subtrees() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
 
     let parent_id = create_delete_test_rollout(codex_home.path(), /*minute*/ 0, "parent")?;
     let child_id = create_delete_test_rollout(codex_home.path(), /*minute*/ 1, "child")?;
@@ -560,7 +559,7 @@ fn create_delete_test_rollout(codex_home: &Path, minute: u8, preview: &str) -> R
 
 #[tokio::test]
 async fn thread_delete_handles_live_threads_before_rollout_exists() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
 
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())

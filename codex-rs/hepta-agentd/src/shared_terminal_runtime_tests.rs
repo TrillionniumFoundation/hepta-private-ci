@@ -357,14 +357,14 @@ async fn native_config_rejects_a_different_writer_with_identical_trust() {
     .expect("replay");
     let (bootstrap, _) = SharedTerminalRuntimeBootstrapV1::new(
         fixture.identity.agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
         replay,
         other,
         artifact_owner(
             &fixture.root.path().join("another-artifacts"),
             fixture.signing.now,
         ),
-        1,
+        /*capacity*/ 1,
     )
     .expect("separately valid owner");
     let error = fixture
@@ -380,6 +380,9 @@ mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
+
+#[path = "shared_terminal_runtime_credit_history_tests.rs"]
+mod credit_history;
 
 #[path = "native_terminal_capture_tests.rs"]
 mod capture;

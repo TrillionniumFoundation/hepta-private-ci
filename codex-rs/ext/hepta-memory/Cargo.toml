@@ -28,6 +28,7 @@ sha2 = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-utils-time = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
@@ -35,3 +36,6 @@ codex-utils-output-truncation = { workspace = true }
 codex-utils-path-uri = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util", "time"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

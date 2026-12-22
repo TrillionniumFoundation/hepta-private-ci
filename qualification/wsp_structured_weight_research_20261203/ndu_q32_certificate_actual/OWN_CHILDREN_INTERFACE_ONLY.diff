@@ -1,0 +1,16 @@
+--- reviewed230ee/qualify_once.py
++++ explicit-main-task-interface/qualify_once.py
+@@ -169,8 +169,12 @@
+ 
+ def own_children():
+     """Only this process's task children, never host-wide process enumeration."""
++    main_children = Path('/proc/self/task') / str(os.getpid()) / 'children'
++    need(main_children.is_file(), 'observable current main-thread children interface required')
++    paths = list(Path('/proc/self/task').glob('*/children'))
++    need(main_children in paths, 'nonempty task catalogue must cover current main thread')
+     found = set()
+-    for path in Path('/proc/self/task').glob('*/children'):
++    for path in paths:
+         found.update(int(value) for value in path.read_text().split())
+     return sorted(found)
+ 

@@ -1,0 +1,83 @@
+{
+  "schema": "root-actual-dense-teacher-relation-audit-v1",
+  "main_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "review_type": "actual-source read and next integration constraints; no implementation or native gate claimed for a dense teacher relation",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "blob": "3ba1e4ceaf696293b124931baeb001e7accae34e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "blob": "50621d381ddb58eb795039694fb776761f164855",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/shared_terminal_cell.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "blob": "ddb47127755547b6f964e838f5a37ce503bf690a",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/native_terminal_capture.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+      "blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay.rs",
+      "blob": "32dc0fa79b03d891b1a00e8e345f294eef48503b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-agentd/src/objective_input_replay.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blob": "4c37a81ef2c1598d509de053cb4a95dfaea14464",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-infer-worker-host/src/native_app_server.rs"
+    }
+  ],
+  "existing_actual_controls": {
+    "source_relation": "DecisionReplayBindingV1 binds the exact authenticated Decision/dataset and current source owner/policy/support plus consumer/workspace/Replay scope/artifact consumer. Its exact original Generator is checked against already activated trust.",
+    "training": "train_bound freezes/fits the existing bounded terminal table profile. It does not train the newly ported dense head or turn an external visible action into the old Decision action.",
+    "native_outcome": "prepare_native_terminal requires an original acknowledged Decision and actual live Agentd run. Commit rereads Memory, verifies the same original Observer for Outcome and relation, preserves durable acknowledgements across later source loss.",
+    "source_save": "ObjectiveInputReplay saves the complete typed Objective input document, with a private live observation retained. It does not cover the newly captured full TurnStart/final teacher item.",
+    "numerical_boundary": "CellActionHeadTrainingSpecV1/context digests and CellHeadUpdateDatasetV1 bind numeric assertions but explicitly do not authenticate teacher truth or source authority. The complete 316-test qualification does not change this boundary."
+  },
+  "plain_profile_specific_gap": "intelligence=None and context_query=None does not guarantee an original production Decision. Reusing the old Decision-dependent TrainBound/native Outcome path would require a real independently admitted Decision; fabricating one or replacing its action with the teacher's answer is invalid.",
+  "required_new_relation": [
+    "Exact current saved Memory/source policy/revision/content and consumer/workspace/parameter/artifact scope, read from the existing source owner.",
+    "Actual visible TurnStart, private final-item projection, teacher profile and ordered action set, transport request and terminal correlation; hidden provider context remains outside this profile.",
+    "Actual frozen encoder/feature recipe and parent artifact, Cell scope/frontier/operation, generation and the owner-produced SharedFeatureBatch. A raw request digest and a feature input digest are different domains and need an explicit deterministic or authenticated relation.",
+    "Actual before-target source/order evidence. Timestamps or caller-supplied hashes alone do not prove that labels were excluded from feature construction.",
+    "An explicit action-only one-hot target recipe; no fabricated value/uncertainty label and no substitution of the old student's selected action.",
+    "Current activated producer/Observer trust under the actual owning training path; no self-issued production policy, signatures or cold-JSON capability restoration.",
+    "A durable row/dataset/attempt owner that preserves exact signed evidence and recovers the original attempt after uncertainty. Existing ledger dataset receipts cannot silently be relabeled as new dense teacher datasets.",
+    "Current source/authority/parent revalidation around asynchronous admission, fit, publication, load and use, with truthful known acknowledgements preserved."
+  ],
+  "dependency_constraint": "worker-host depends on Agentd; Agentd cannot depend back on private worker-host capture types. Any shared wire claim must remain unauthenticated until validated by the real existing owner. A new wire or digest wrapper alone does not close the relation.",
+  "native_plain_candidate": {
+    "prefmt_manifest": "0fba79537633cadada412bf6bd6f5abcb30aebe67e9d1e89f26f3353834f3a5c",
+    "prefmt_patch": "e685e0a09a59afc76a2059e4f67a6f27793fa322bd490c97fdb7517271da8516",
+    "root_read": "Complete production 14130 bytes, all eight-path delta and real transport fixture read. API uses actual live branch marker, complete bounded document and exact current source checks. V2 improvements requested before formatter.",
+    "not_a_confirmed_security_bug": "The current Memory policy ID already commits consumer/workspace/purpose/scope; adding explicit context to the new binding improves clarity and future reuse rather than fixing a demonstrated permission hole.",
+    "requested_v2_controls": [
+      "Same-clock repeated actual save must exercise acknowledged SourceRevisionId followed by Memory AlreadyExists failure, without another teacher call.",
+      "16KiB quoted prompt plus raw-byte-sum <=64KiB must isolate full serialized-document expansion refusal."
+    ]
+  },
+  "not_closed": [
+    "pre-target text/Cell encoder integration",
+    "authenticated dense teacher row",
+    "durable training attempt ownership",
+    "real multi-teacher model quality",
+    "PoUW reward/adoption"
+  ]
+}

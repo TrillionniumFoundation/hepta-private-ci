@@ -29,7 +29,7 @@ pub(crate) fn request() -> LearningIterationRequestV1 {
         evaluation_profile: digest("evaluation-profile"),
         selected_bundle: CellCompatibilityBundleV1 {
             artifact_id: id("artifact:base"),
-            generation: Generation::new(1).fixture("generation"),
+            generation: Generation::new(/*value*/ 1).fixture("generation"),
             components: CellBundleComponentsV1 {
                 base: digest("base"),
                 organ_adapter: None,

@@ -1,0 +1,98 @@
+{
+  "profile": "cell-edge-heldout-new-recovery-v2-source-test-v3-review",
+  "base_commit": "7b43fe820cd4c4498faf31cbe0d0b3a69c7d37d4",
+  "base_tree": "8055cd69ec177f91fd59db3125b43a9e3996e8ca",
+  "recovery_provenance": "New implementation from fixed original APIs and surviving review notes; exact old source was lost.",
+  "old_manifest_not_inherited": "eacdf9f4e1b902863ca9ddaacca7c1e11e625f0d606ae618055020d14bf83fd7",
+  "native_tests": "not_run",
+  "format_and_clippy": "not_run; coordinated root gate pending",
+  "independent_review": "pending; old review not inherited",
+  "cargo_or_bazel_dependency_changes": false,
+  "lib_integration": "Logical merge only; never overwrite the later 61361 stack lib with this older base.",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_heldout.rs",
+      "bytes": 13556,
+      "sha256": "61139ead8229d8bed0545b6f6266e913a6abbe27b9ab261ede09496c9827d69e",
+      "desktop_backup": "/home/qian-qi/hepta-circuit-heldout-recovery-5362-v2/05-cell_edge_heldout.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_heldout_types.rs",
+      "bytes": 4607,
+      "sha256": "8bd78ac52006341242f3eb20f6154dbc6a240a0ae7ea3f36fc19f2613589d209",
+      "desktop_backup": "/home/qian-qi/hepta-circuit-heldout-recovery-5362-v2/01-cell_edge_heldout_types.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_heldout_tests.rs",
+      "bytes": 17369,
+      "sha256": "2f5cba1b7d1f7915e9fc921356afbe1d8fe289d2b0a16f33106d134432f8a30b",
+      "desktop_backup": "/home/qian-qi/hepta-circuit-heldout-recovery-5362-v2/12-cell_edge_heldout_tests-source-test-v3.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 21992,
+      "sha256": "c4f71ffe8e0484e6e9ffe80283a8fac7aeb1f276673ab05b8a21721295fe7907",
+      "desktop_backup": "/home/qian-qi/hepta-circuit-heldout-recovery-5362-v2/04-lib.rs"
+    }
+  ],
+  "base_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "git_blob": "ff646c64c1e47f8a5e059362ff72b9bbdab10384"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge.rs",
+      "git_blob": "e8cc82afc4142b38f06950fafd3ebecec43bfa28"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_selection.rs",
+      "git_blob": "6027ddc502353001af7c0ca68c521fd930275818"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "262a6c05683efccb30f416cda614493c39a5bec8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+      "git_blob": "20ee8d2cf3f5a5d62204f896baded66183c4aee7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "git_blob": "cf02e265626b5677796f86f569d16b6558987222"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "48e22145d3b851e8cbdd882dceb34bcca2cd7e91"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "598a42a83df65c920d05923ab717a0b7337661b8"
+    },
+    {
+      "path": "defs.bzl",
+      "git_blob": "537624203c89e3064ca9d233e4d628863b4e95e5"
+    }
+  ],
+  "tests": [
+    "cell_edge_heldout::tests::cold_three_path_execution_matches_independent_ridge_predictions_and_costs",
+    "cell_edge_heldout::tests::complete_preflight_rejects_late_invalid_rows_overlap_and_frozen_identity_before_factory",
+    "cell_edge_heldout::tests::late_real_backend_failures_keep_every_path_row_and_failed_cost_without_partial_metrics",
+    "cell_edge_heldout::tests::replaced_upstream_and_failed_factory_keep_other_real_attempts_and_not_run_slots",
+    "cell_edge_heldout::tests::same_declared_encoder_with_actual_base_prefix_drift_cannot_form_a_comparison",
+    "cell_edge_heldout::tests::actual_abstentions_retain_full_outputs_but_never_complete_metrics",
+    "cell_edge_heldout::tests::complete_scope_order_targets_sources_and_exclusions_change_input_binding",
+    "cell_edge_heldout::tests::actual_driver_request_ids_bind_path_row_and_scope_without_changing_predictions"
+  ],
+  "readme": {
+    "path": "qualification/circuit_heldout_recovery_v2_20261204_5362/README.zh-CN.md",
+    "sha256": "709c4132cf317b5bc593137d5654f746be88c33cc21b355763dca3b513ccf64b",
+    "bytes": 8635,
+    "desktop_backup": "/home/qian-qi/hepta-circuit-heldout-recovery-5362-v2/13-README-source-test-v3.zh-CN.md"
+  },
+  "previous_manifest_sha256": "9fa841fcdbcafcbae7e696afd4470e8a49cb587f7f537fdcc79282135e27a86f",
+  "source_test_v3_delta": "Only test 7 adds full-metrics assertions for nonzero value and nonwinning action SSE; all 3 production sources unchanged; still 8 test entries."
+}

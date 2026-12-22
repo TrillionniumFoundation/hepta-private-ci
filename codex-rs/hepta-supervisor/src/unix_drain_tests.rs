@@ -1,23 +1,32 @@
 use std::io::BufRead;
 use std::io::BufReader;
+use std::io::Read;
 use std::io::Write;
+use std::net::Shutdown;
+use std::os::unix::net::UnixDatagram;
 use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
+use std::time::Instant;
 
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
 use codex_hepta_agent_protocol::AgentdPayload;
 use codex_hepta_agent_protocol::AgentdResponse;
 use codex_hepta_agent_protocol::DrainSnapshot;
+use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use pretty_assertions::assert_eq;
 
 use super::AgentHealthProbeIdentity;
 use super::DrainIoError;
+use super::HEALTH_PROBE_IO_TIMEOUT;
+use super::MAX_CONTROL_FRAME_BYTES;
+use super::control_io;
 use super::drain_io_error;
+use super::finish_control_request;
 use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
-use super::read_agent_drain_response;
+use super::read_agent_drain_frame;
 use crate::ProcessDriverError;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
@@ -45,7 +54,8 @@ fn exchange(
         BufReader::new(&mut stream).read_line(&mut request)?;
         stream.write_all(&bytes)
     });
-    let observed = query_agent_drain_once(identity, 17);
+    let observed =
+        query_agent_drain_once(identity, /*reference*/ None, /*request_id*/ 17);
     let completion = server
         .join()
         .map_err(|_| std::io::Error::other("test server panic"))?;
@@ -81,9 +91,13 @@ fn frame(response: &AgentdResponse) -> TestResult<Vec<u8>> {
 fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(!query_agent_drain_once(&identity, 17)?);
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 17
+    )?);
     assert!(!exchange(&identity, Vec::new())??);
-    assert!(!query_agent_drain_once(&identity, 18)?);
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 18
+    )?);
     Ok(())
 }
 
@@ -91,14 +105,31 @@ fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResul
 fn malformed_or_wrong_generation_drain_frames_still_reject() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(parse_agent_drain_response(&identity, 17, b"not-json\n").is_err());
-    assert!(parse_agent_drain_response(&identity, 17, b"{}").is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, b"not-json\n").is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, b"{}").is_err());
     let mut response = acknowledgement(&identity);
     response.current_generation = 8;
-    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, &frame(&response)?).is_err());
     response.current_generation = 9;
     response.request_id = 16;
-    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, &frame(&response)?).is_err());
+    response.request_id = 17;
+    response.payload = AgentdPayload::Health(HealthSnapshot {
+        promotion_ready: true,
+        ready: false,
+        fenced: false,
+        lifecycle: AgentLifecycle::Draining,
+        process_id: identity.process_id,
+        workspace: identity.workspace.clone(),
+        home_root: identity.home_root.clone(),
+        run_root: identity.run_root.clone(),
+    });
+    assert!(matches!(
+        exchange(&identity, frame(&response)?)?,
+        Err(error)
+            if error.to_string()
+                == "Agentd drain request did not return a drain acknowledgement"
+    ));
     Ok(())
 }
 
@@ -121,17 +152,84 @@ fn only_exact_closed_admission_with_no_running_turns_is_drained() -> TestResult 
     Ok(())
 }
 
-// Consume a complete response already written by a normally closed peer.
-// This uses no timing, retry or half-close.
+#[test]
+fn disconnected_peer_never_becomes_a_drain_acknowledgement() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let (stream, peer) = UnixStream::pair()?;
+    stream.set_read_timeout(Some(super::HEALTH_PROBE_IO_TIMEOUT))?;
+    drop(peer);
+    let shutdown = stream.shutdown(Shutdown::Write);
+    #[cfg(target_os = "macos")]
+    assert_eq!(
+        shutdown
+            .as_ref()
+            .err()
+            .map(|error| (error.kind(), error.raw_os_error())),
+        Some((std::io::ErrorKind::NotConnected, Some(libc::ENOTCONN)))
+    );
+    finish_control_request(shutdown)?;
+    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
+    let mut response_bytes = Vec::new();
+    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    assert_eq!(count, 0);
+    let observed = parse_agent_drain_response(&identity, /*request_id*/ 17, &response_bytes);
+    assert!(
+        matches!(observed, Ok(false)),
+        "a disconnected peer cannot acknowledge drain: {observed:?}"
+    );
+
+    #[cfg(target_os = "linux")]
+    {
+        // Linux permits shutdown after this peer closes. Obtain a real ENOTCONN
+        // from getpeername on an unconnected socket to exercise the same shutdown
+        // continuation; this does not reproduce the macOS shutdown race.
+        let socket = UnixDatagram::unbound()?;
+        let error = socket
+            .peer_addr()
+            .expect_err("an unconnected datagram must not have a peer");
+        assert_eq!(error.kind(), std::io::ErrorKind::NotConnected);
+        assert_eq!(error.raw_os_error(), Some(libc::ENOTCONN));
+        finish_control_request(Err(error))?;
+        let observed = parse_agent_drain_response(&identity, /*request_id*/ 18, &[]);
+        assert!(
+            matches!(observed, Ok(false)),
+            "a disconnected transport cannot acknowledge drain: {observed:?}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn wrong_socket_protocol_remains_a_driver_fault() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let _wrong_protocol = UnixDatagram::bind(&identity.control_socket)?;
+    let error = UnixStream::connect(&identity.control_socket)
+        .expect_err("a stream must not connect to a datagram control socket");
+    assert_eq!(error.raw_os_error(), Some(libc::EPROTOTYPE));
+    let fault = query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 17)
+        .expect_err("a wrong socket protocol must remain a driver fault");
+    assert_eq!(fault.to_string(), format!("Agentd drain connect: {error}"));
+    Ok(())
+}
+
+// Consume a complete response after its peer closes, using the production
+// reader with the same bounded frame and absolute deadline behavior.
 #[test]
 fn completed_reply_survives_peer_close_before_response_read() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
     let expected = frame(&acknowledgement(&identity))?;
-    let (client, mut peer) = UnixStream::pair()?;
+    let (mut client, mut peer) = UnixStream::pair()?;
+    client.set_nonblocking(/*nonblocking*/ true)?;
     peer.write_all(&expected)?;
     drop(peer);
-    let observed = read_agent_drain_response(client)?;
+    let observed = control_io::read_response(
+        &mut client,
+        usize::try_from(MAX_CONTROL_FRAME_BYTES + 1)?,
+        Instant::now() + HEALTH_PROBE_IO_TIMEOUT,
+    )?;
     assert_eq!(observed, expected);
     assert!(parse_agent_drain_response(
         &identity, /*request_id*/ 17, &observed
@@ -158,5 +256,26 @@ fn transport_context_retains_error_kind_and_original_errno() -> TestResult {
             .ok_or_else(|| std::io::Error::other("missing original drain error"))?;
         assert_eq!(source.source.raw_os_error(), Some(code));
     }
+    Ok(())
+}
+
+#[test]
+fn missing_drain_socket_retains_connect_context_without_acknowledging() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let error = read_agent_drain_frame(&identity, /*reference*/ None, b"drain\n")
+        .expect_err("missing control socket must reject the exchange");
+    assert_eq!(error.kind(), std::io::ErrorKind::NotFound);
+    let source = error
+        .get_ref()
+        .and_then(|value| value.downcast_ref::<DrainIoError>())
+        .ok_or_else(|| std::io::Error::other("missing original drain error"))?;
+    assert_eq!(
+        (source.stage, source.source.raw_os_error()),
+        ("connect", Some(libc::ENOENT))
+    );
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 17
+    )?);
     Ok(())
 }

@@ -34,9 +34,13 @@ pub struct UtilityContribution {
     pub objective_digest: Digest32,
     pub generation: Generation,
     pub feasibility: FeasibilityPosture,
+    /// Signed Q32 consequences in the registered utility-axis units.
     pub utility: Vec<AxisValue>,
+    /// Nonnegative Q32 risk observations, checked before cross-organ aggregation.
     pub risk: Vec<AxisValue>,
+    /// Nonnegative Q32 resource consumption in the registered axis units.
     pub resource: Vec<AxisValue>,
+    /// Nonnegative Q32 uncertainty for the registered utility axes.
     pub uncertainty: Vec<AxisValue>,
     pub support_digest: Digest32,
 }

@@ -1,0 +1,76 @@
+name: Native24 agentd full crate research validation
+
+on:
+  push:
+    branches: [research/native24-owner-adapter-20261210-local]
+    paths:
+      - codex-rs/hepta-agentd/**
+      - codex-rs/hepta-neuron/src/lib.rs
+      - codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs
+      - codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs
+      - codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs
+      - qualification/pft-native24-agentd-ci-20261210/**
+      - .github/workflows/pft-native24-agentd.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pft-native24-agentd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actual-agentd-crate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Check out exact reviewed source with the complete workspace
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 32
+          persist-credentials: false
+
+      - name: Run original formatter, full changed crate tests, and Clippy fix
+        id: execute
+        timeout-minutes: 120
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: >-
+          python3 qualification/pft-native24-agentd-ci-20261210/run_agentd_ci.py
+          --checkout "$GITHUB_WORKSPACE"
+          --work-dir "$RUNNER_TEMP/native24-agentd-build"
+          --out "$RUNNER_TEMP/native24-agentd-evidence"
+
+      - name: Preserve platform observations and available partial logs
+        if: always()
+        timeout-minutes: 5
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "native24-agentd-evidence"
+          out.mkdir(exist_ok=True)
+          record = {key: os.environ.get(key) for key in
+                    ("GITHUB_SHA", "GITHUB_REF", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REPOSITORY")}
+          record["steps"] = json.loads(os.environ["STEPS_JSON"])
+          record["partial_files_are_not_atomic_global_snapshot"] = True
+          (out / "PLATFORM_STEP_STATUS.json").write_text(json.dumps(record, indent=2) + "\n")
+          files = [{"path": str(p.relative_to(out)), "bytes": p.stat().st_size,
+                    "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                   for p in sorted(out.rglob("*")) if p.is_file() and p.name != "OUTPUT_SHA256.json"]
+          (out / "OUTPUT_SHA256.json").write_text(json.dumps(files, indent=2) + "\n")
+          PY
+
+      - name: Retain success, failure, source freezes, and JUnit
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native24-agentd-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native24-agentd-evidence
+          if-no-files-found: error
+          retention-days: 7

@@ -25,7 +25,6 @@ use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use std::collections::VecDeque;
 use std::path::Path;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 
@@ -64,7 +63,7 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
     ])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_models_cache(codex_home.path())?;
     create_chatgpt_websocket_config(
         codex_home.path(),
@@ -90,6 +89,7 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
                 version: "0.1.0".to_string(),
             },
             Some(InitializeCapabilities {
+                process_indeterminate: false,
                 experimental_api: true,
                 request_attestation: true,
                 opt_out_notification_methods: None,
@@ -141,7 +141,7 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
     .await??;
     timeout(
         DEFAULT_READ_TIMEOUT,
-        websocket_server.wait_for_request(0, 0),
+        websocket_server.wait_for_request(/*connection_index*/ 0, /*request_index*/ 0),
     )
     .await?;
 

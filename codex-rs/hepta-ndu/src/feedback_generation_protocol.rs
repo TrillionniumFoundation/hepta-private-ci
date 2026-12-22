@@ -8,6 +8,8 @@ use std::str::FromStr;
 
 use crate::FeedbackActionV1;
 use crate::FeedbackActionValueV1;
+use crate::FeedbackCompletionError;
+use crate::FeedbackCompletionV1;
 use crate::FeedbackGenerationConfigV1;
 use crate::FeedbackGenerationError;
 use crate::FeedbackGenerationSessionV1;
@@ -67,7 +69,9 @@ fn command(
         ("CHOOSE", 9 | 12) => {
             let state = snapshot(fields)?;
             let actions = fields[6..]
-                .chunks_exact(3)
+                .as_chunks::<3>()
+                .0
+                .iter()
                 .map(|entry| {
                     Ok(FeedbackActionValueV1 {
                         action: match entry[0] {
@@ -128,11 +132,55 @@ fn command(
     }
 }
 
+fn completion_command(
+    current: &mut Option<FeedbackGenerationSessionV1>,
+    fields: &[&str],
+) -> Result<String, FeedbackCompletionError> {
+    if !matches!(fields.len(), 10 | 13) {
+        return Err(FeedbackGenerationError::InvalidProtocol.into());
+    }
+    let completion = match fields[6] {
+        "incomplete" => FeedbackCompletionV1::Incomplete,
+        "emittable" => FeedbackCompletionV1::Emittable,
+        _ => return Err(FeedbackGenerationError::InvalidProtocol.into()),
+    };
+    let state = snapshot(fields)?;
+    let actions = fields[7..]
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .map(|entry| {
+            Ok(FeedbackActionValueV1 {
+                action: match entry[0] {
+                    "emit" => FeedbackActionV1::Emit,
+                    "refine" => FeedbackActionV1::Refine,
+                    _ => return Err(FeedbackGenerationError::InvalidProtocol),
+                },
+                value: parse(entry[1])?,
+                cost_macs: parse(entry[2])?,
+            })
+        })
+        .collect::<Result<Vec<_>, FeedbackGenerationError>>()?;
+    let owner = current
+        .as_mut()
+        .ok_or(FeedbackGenerationError::InvalidProtocol)?;
+    let decision = owner.choose_with_completion(state, completion, &actions)?;
+    let name = match decision.action {
+        FeedbackActionV1::Emit => "emit",
+        FeedbackActionV1::Refine => "refine",
+    };
+    Ok(format!(
+        "OK\tCHOOSE_COMPLETION\t{}\t{}\t{}\t{}\t{name}\t{:.17e}",
+        state.session_id, decision.version, decision.remaining_macs, decision.depth, decision.value
+    ))
+}
+
 /// Run a persistent, one-session-at-a-time local control protocol.
 ///
 /// Each line is at most 4096 bytes and consists of tab-separated fields. INIT
-/// opens a session; subsequent commands are CHOOSE, REFINED and EMITTED. Every
-/// request yields one OK or ERR line. EOF with an unfinished session fails.
+/// opens a session; subsequent commands are CHOOSE, CHOOSE_COMPLETION, REFINED
+/// and EMITTED. Every request yields one OK or ERR line. EOF with an unfinished
+/// session fails. CHOOSE_COMPLETION carries a caller-observed completion state.
 /// No command performs a model dispatch or an external operation.
 pub fn run_feedback_generation_protocol(
     mut input: impl BufRead,
@@ -157,9 +205,17 @@ pub fn run_feedback_generation_protocol(
             .trim_end_matches(['\r', '\n'])
             .split('\t')
             .collect::<Vec<_>>();
-        let response = match command(&mut current, &fields) {
-            Ok(response) => response,
-            Err(error) => format!("ERR\t{error}"),
+        let response = if fields[0] == "CHOOSE_COMPLETION" {
+            match completion_command(&mut current, &fields) {
+                Ok(response) => response,
+                Err(FeedbackCompletionError::Owner(error)) => format!("ERR\t{error}"),
+                Err(error) => format!("ERR\t{error}"),
+            }
+        } else {
+            match command(&mut current, &fields) {
+                Ok(response) => response,
+                Err(error) => format!("ERR\t{error}"),
+            }
         };
         writeln!(output, "{response}")?;
         output.flush()?;

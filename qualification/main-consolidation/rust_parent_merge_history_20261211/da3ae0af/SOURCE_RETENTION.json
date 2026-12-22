@@ -1,0 +1,4023 @@
+{
+  "schema": "hepta-da3ae-single-node-history-source-retention/v2",
+  "status": "SOURCE_AND_POLICY_REVIEW_COMPLETE_BOUND_TO_PUBLISHED_185",
+  "donor": "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+  "donor_parents": [
+    "2faf51d0565117589605db7a40c231047b49f255",
+    "dc28e90b782590d296f862d4e485a53b7c22ee68"
+  ],
+  "reviewed_source_commit": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+  "reviewed_source_tree": "6d50e48e3fc8f920195b55543394c2f18d00f31f",
+  "reviewed_source_codex_tree": "b6ead491b436d92ba1a714af67b8dc9552cb1917",
+  "ancestry_base": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+  "complete_compare": {
+    "status": "diverged",
+    "ahead_by": 1,
+    "total_commits": 1,
+    "merge_base": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+    "commits": [
+      {
+        "sha": "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+        "parents": [
+          "2faf51d0565117589605db7a40c231047b49f255",
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "message": "merge: reconcile Windows durability and shared build boundaries"
+      }
+    ]
+  },
+  "parent_reachability": {
+    "original_parents": [
+      {
+        "sha": "2faf51d0565117589605db7a40c231047b49f255",
+        "ahead_by": 0,
+        "total_commits": 0,
+        "merge_base": "2faf51d0565117589605db7a40c231047b49f255"
+      },
+      {
+        "sha": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+        "ahead_by": 0,
+        "total_commits": 0,
+        "merge_base": "dc28e90b782590d296f862d4e485a53b7c22ee68"
+      }
+    ],
+    "both_original_parents_already_in_published_base": true
+  },
+  "protected": {
+    "file": "frozen-protected-union-v5.json",
+    "bytes": 86389,
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+    "sorted_unique_count": 2009,
+    "complete_novel_nodes": [
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3"
+    ],
+    "intersection": [],
+    "scope": "Full complete novel closure, not only donor-head membership. Frozen protected file bytes and sorted set reverified locally."
+  },
+  "current_direct_branches_at_donor": [],
+  "direct_branch_retirement_count": 0,
+  "known_descendant_frontier": {
+    "commit": "f3aadb5401265074428545c5ccf5e6e1b27941d4",
+    "ref": "integration/agentd-control-peer-auth-v8-20261020",
+    "pull_request": 2941,
+    "disposition": "Not approved or closed by this candidate. Later original nodes remain separately under review."
+  },
+  "path_counts": {
+    "complete_first_parent_changed_paths": 96,
+    "exact_parent_inherited": 85,
+    "unique_merge_resolutions": 11,
+    "ordinary_rust": 31
+  },
+  "ordinary_disposition_notes": {
+    "codex-rs/exec-server/src/server/file_system_handler.rs": "Current authorized-read availability guard remains before path resolution or generic I/O. Unsupported platforms retain their explicit unsupported result; no fallback file access is added.",
+    "codex-rs/exec-server/tests/authorized_read_rpc.rs": "The original nine-line unsupported branch was restored and separately qualified with the retained supported-path controls. Current 424 argument comments preserve all existing assertions.",
+    "codex-rs/ext/hepta-memory/src/cognitive/federation.rs": "Keep current V4 attachment, peer and final-use memory validity logic. Canonical fleet root, PathUri round trip, absolute workspace and grant identity remain; the removed unused digest helper stays absent.",
+    "codex-rs/ext/hepta-memory/src/cognitive/mod.rs": "Original cfg(test) on the private convenience constructor is restored. All production bodies remain, and the later 424 comment insertion only names the existing None/false arguments. Production still uses new_with_mutation.",
+    "codex-rs/git-utils/src/git_process_tests.rs": "Keep the native same-test-binary wrapper and child fixture for both WaitForChild and ExitBeforeTimeout. Inherited pipes, readiness/PID publication, timeout, no-output result and survival assertion remain. Original shell and PowerShell encoding machinery is intentionally superseded. On readiness failure the armed Unix group guard is dropped; a present Windows JobObject retains kill-on-close. Existing Windows fallback without a JobObject is unchanged; no new Windows runtime guarantee is claimed.",
+    "codex-rs/hepta-agent-protocol/src/lib.rs": "Original heap storage of the signed grant, size control, strict-field control and wire-compatible constructor remain in the previously qualified Box restoration. Keep additive current Memory, frozen-credit and native-record exports and current unsupported-chain control. The exact current 185 version, byte-identical to the reviewed cb3 version, is the reviewed 424-comment successor of the qualified fc46c1a3 source.",
+    "codex-rs/hepta-agentd/src/automation_effect_host.rs": "Retain the separately qualified minimal receipt Box restoration: both Agentd callers pass the existing Box once. All current identity, fence, generation, claim, absence and provider checks remain. The historical grouped input API is not re-exported.",
+    "codex-rs/hepta-automation/src/authorized_effect.rs": "Retain one Box at settlement and six owned unbox returns, with the same dispatch return types. All 25 current argument values and validation ordering remain; no old grouped public API is mechanically restored.",
+    "codex-rs/hepta-automation/src/lib.rs": "Retain the current public API after the earlier explicit policy review. The old input grouping declarations were data-only refactoring; the 25 dispatch and seven topology call mappings retain values and validation contracts. Those old declarations remain in true history, not current exports.",
+    "codex-rs/hepta-automation/src/neural_circuit.rs": "Retain the current positional API, all seven mapped topology calls, canonical sort/digest, limits and refusal contracts. Later argument comments name the same values without changing expressions.",
+    "codex-rs/hepta-automation/tests/authorized_effect.rs": "All original authorization/binding/fence assertions remain under the current public API and receipt representation; current additional controls remain. Earlier scoped qualification is recorded separately and does not certify this whole new commit.",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs": "The complete donor/current diff contains only argument comments and formatting. Ordered source expressions and every original assertion remain.",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs": "Current fixtures duplicate the already opened read handle and restore the shared offset around locked_bytes reads, instead of reopening a path under a mandatory lock. Original snapshot, no-advance and byte equality assertions remain; the duplicate reader is dropped before the later reopen.",
+    "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs": "Production source remains. The full donor/current diff only names test arguments and reformats expressions; no original assertion is removed.",
+    "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs": "Current CorrectionTarget retains stable memory identity and expected revision together in both CAS callers. Keep caller-owned atomic transactions and all current authority checks.",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs": "Keep original Unix recovery controls and current non-Unix shared helpers/Indeterminate control. Do not restore old cfg restrictions that would hide helpers used by the existing non-Unix control.",
+    "codex-rs/hepta-memory/src/local_lease_outbox.rs": "Current OutcomeTransition retains kind, allowed states, resulting state and exact-replay policy in both mapped transaction callers. Existing authority and transaction ownership stay unchanged.",
+    "codex-rs/hepta-memory/src/production_writer.rs": "The original test-helper fail-fast intent remains through Result-returning FixtureResult helpers and propagated errors at every original caller. Keep bound operation/nonces/grants and current readback, fairness, memory-cell, marker and cursor logic.",
+    "codex-rs/hepta-supervisor/src/restart_budget.rs": "Keep the current availability function and Unix preflight caller without reapplying the old compilation-only cfg restriction. Current typed exhaustion and durable budget implementation remain. No extra Windows qualification is claimed.",
+    "codex-rs/hepta-supervisor/src/restart_journal.rs": "The four previously absent original controls were restored and actually qualified in the earlier six-control run. The old 18,337-byte current production/test prefix stayed exact; later reviewed literal comments and 424 comments preserve expressions. Current descriptor-bound reads, bounded parsing, durable publication and unchanged-record synchronization remain.",
+    "codex-rs/hepta-supervisor/src/restart_state.rs": "Keep current canonical persistence and release-bound Matrix projection. Original deleted reset/restore helpers have no external current caller in the complete reference scan; their absence is not a missing runtime effect.",
+    "codex-rs/hepta-supervisor/src/runtime.rs": "Keep fields used by the current clean-cut signed Abort contract, including clearing restart_retry_at and restart_after_exit. Do not reapply six old field deletions that conflict with that reviewed contract.",
+    "codex-rs/hepta-supervisor/src/supervisor.rs": "Keep exact-once revision/overflow checks, later slot-scoped revision helpers and current signed Abort state cleanup. Original Unix cfg additions only restricted compilation and are deliberately not restored.",
+    "codex-rs/hepta-supervisor/src/supervisor_tests.rs": "The old seven-line deletion concerned an unused fixture constructor, not an original test body. Keep all current tests and source surface; later reviewed argument comments preserve their expressions.",
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": "Keep canonical executable resolution, drain transition and current fixture cleanup. Original restart/product assertions remain with later robust process-fixture lifecycle changes; no old platform shell behavior is restored.",
+    "codex-rs/hepta-supervisor/tests/restart_budget.rs": "Restore the exact original 678-byte two-assertion block: exactly one AutomaticRestartQueued per expected attempt and cumulative RestartQueued count index+1. Every current byte remains, including the stricter complete typed exhaustion error equality. Exact c90d009b postimage passed fmt/check, current-policy Clippy and the original one selected test with zero skips/retries.",
+    "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs": "Original one fault, exact agent identity, inactive state, durable attempts=3 and spawn_count=4 assertions remain. Keep current exact typed exhaustion string equality and subsequent retry refusal.",
+    "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs": "Keep current documented clean-cut rejection-only unsigned digest Abort and subsequent same-grant replay refusal. This is explicit contract supersession, not equivalent restoration of the older blanket abort assertion. The successful signed recovery function remains byte-exact.",
+    "codex-rs/utils/pty/src/unix_io.rs": "Current AsyncFd owns the File around the duplicated descriptor and preserves nonblocking, readiness and cancellation behavior. The original I/O ownership effect remains; explanatory wording differs.",
+    "codex-rs/utils/pty/src/win/conpty.rs": "Current raw_handle().cast() retains the original explicit opaque handle boundary and existing Windows behavior.",
+    "codex-rs/utils/pty/src/win/procthreadattr.rs": "Current winapi::ctypes::c_void retains the original FFI type boundary. Keep the later job-list attachment and its current behavior."
+  },
+  "original_31_rust_blobs_all_equal_previously_reviewed_final_frontier": true,
+  "separate_unique_dispositions": {
+    "AGENTS.md": {
+      "status": "KEEP_CURRENT_GOVERNANCE_ROOT_APPROVED",
+      "original_effect": "Adds the Hepta repository-scope clarification and narrows the inherited Codex documentation restriction to upstream Codex product docs. It also says normal owner-authorized work keeps normal review/checks and does not imply runtime activation, independent evaluation or release.",
+      "full_patch_bytes": 2217,
+      "full_patch_sha256": "53ef0737dc2cbd0b93e21695c96cf787c27a8bbf9075ff16f5866b66b9b1f936",
+      "decision": "Keep current root AGENTS bytes, current canonical documentation policy and session authorization. Preserve this historical clarification through the exact original parent and ledger. Do not claim the old AGENTS text is now active.",
+      "original_patch": "diff --git a/AGENTS.md b/AGENTS.md\nindex faa57cc0db..a22ff3bee7 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,3 +1,17 @@\n+# Hepta repository scope\n+\n+`docs/DEVELOPMENT.md` is the global Hepta development plan. Update its existing\n+architecture, module, delivery and implementation documents in place. Keep live\n+branch, PR and CI observations in exact-candidate reports outside the canonical\n+document set. The upstream Codex guidance below applies to the inherited Codex\n+implementation; its documentation restriction does not prohibit maintaining the\n+registered Hepta documents.\n+\n+Ordinary owner-authorized implementation and integration use normal PR review\n+and applicable checks. Runtime activation, independent evaluation and release\n+retain their existing boundaries. Preserve reviewed branch ancestry when merging;\n+do not import obsolete global plans or infer product readiness from a branch name.\n+\n # Rust/codex-rs\n \n In the codex-rs folder where the rust code lives:\n@@ -29,7 +43,7 @@ In the codex-rs folder where the rust code lives:\n - When writing tests, prefer comparing the equality of entire objects over fields one by one.\n - Do not add tests for values that are statically defined.\n - Do not add negative tests for logic that was removed.\n-- Do not add general product or user-facing documentation to the `docs/` folder. The official Codex documentation lives elsewhere. The exception is app-server API documentation, which is covered by the app-server guidance below.\n+- For upstream Codex product documentation, use the official documentation site rather than `docs/`, except for app-server API documentation. Maintain the registered Hepta development documents under `docs/` in place as described above.\n - Prefer private modules and explicitly exported public crate API.\n - If you change `ConfigToml` or nested config types, run `just write-config-schema` to update `codex-rs/core/config.schema.json`.\n - When working with MCP tool calls, prefer using `codex-rs/codex-mcp/src/mcp_connection_manager.rs` to handle mutation of tools and tool calls. Aim to minimize the footprint of changes and leverage existing abstractions rather than plumbing code through multiple levels of function calls.\n"
+    },
+    "codex-rs/Cargo.lock": {
+      "status": "KEEP_CURRENT_RESOLVED_DEPENDENCY_GRAPH",
+      "original_effect": "Selects the old vendored keyring 3.6.3 sync path, drops the old async secret-service/zbus 4 supporting graph and moves tempfile to getrandom 0.4.3.",
+      "original_full_first_parent_patch_sha256": "73f08b5c33233d21c2a6c9fdc58f8adeafbd1f360c7c2c0b08d40020651e96b2",
+      "decision": "Keep actual current keyring 4.2.0, keyring-core 1.0.0, secret-service 6.0.0, zbus-secret-service-keyring-store 1.0.1 and Matrix 0.19.1 graph. Do not reactivate removed old vendor packages or replace the current lockfile."
+    },
+    "codex-rs/keyring-store/Cargo.toml": {
+      "status": "OLD_VERSION_FEATURE_SUPERSEDED_BY_CURRENT_V1_ADAPTER",
+      "original_effect": "Changes the keyring workspace feature from crypto-rust to crypto-rust-sync for old 3.6.3.",
+      "current_contract": "Current workspace selects keyring 4.2 with default-features=false and v1. The current adapter initializes the default store if needed and uses synchronous keyring-core Entry get/set/delete methods with unchanged NoEntry handling. Keep current source and manifest."
+    },
+    "codex-rs/rmcp-client/Cargo.toml": {
+      "status": "OLD_VERSION_FEATURE_SUPERSEDED_BY_CURRENT_SHARED_ADAPTER",
+      "original_effect": "Changes the old direct keyring feature to crypto-rust-sync.",
+      "current_contract": "Current RMCP uses the shared codex-keyring-store and keyring-core integration. Keep that current interface, current platform backing stores and current dependencies instead of restoring the old direct dependency feature."
+    }
+  },
+  "current_keyring_primary_source": {
+    "archive_checksum_from_actual_current_lock": "2270074a3d26bcac93c1dc5d2845eb4c089e8d761ccf6e0ea266a16004640627",
+    "actual_cached_archive_hash_matches": true,
+    "checked_members": [
+      {
+        "path": "keyring-4.2.0/Cargo.toml",
+        "bytes": 3727,
+        "sha256": "ed63d2751679846da50fc3f1873df2f8ac3e2c0f7b975566fc2113789952633a"
+      },
+      {
+        "path": "keyring-4.2.0/src/lib.rs",
+        "bytes": 2219,
+        "sha256": "f598a45b79a40b272feabea01e354f8243e21d01be391e9b8a2021c6a0755b8a"
+      },
+      {
+        "path": "keyring-4.2.0/src/v1.rs",
+        "bytes": 6449,
+        "sha256": "284cc6673bddd3dce31aedda9994d8f3470696eadf50661032a55107e9baac97"
+      }
+    ],
+    "extracted_files_equal_checksum_verified_archive_members": true,
+    "selected_v1_backends": {
+      "macos": "apple-native-keyring-store/keychain",
+      "windows": "windows-native-keyring-store",
+      "other_supported_unix": "zbus-secret-service-keyring-store"
+    },
+    "feature_exclusion": "The current v1 implementation explicitly excludes iOS and Android. This audit does not expand the current supported platform set.",
+    "execution_scope": "Static current source and checksum verification only; no credential store or operating-system operation executed."
+  },
+  "matrix_inventory": {
+    "schema": "hepta-matrix-four-merge-unique-source-inventory/v1",
+    "original_merge": "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+    "parents": [
+      "2faf51d0565117589605db7a40c231047b49f255",
+      "dc28e90b782590d296f862d4e485a53b7c22ee68"
+    ],
+    "current_dependency_version": "0.19.1",
+    "current_crate_archive": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/matrix-sdk-crypto-0.19.1.crate",
+    "checksum_matches_actual_current_Cargo_lock": "6851a6f102574c52430bd3617f86fb0def62f912fd2aed5356dcb8ff06a9fbc3",
+    "rows": [
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/ciphers.rs",
+        "original_merge": {
+          "bytes": 11299,
+          "git_blob": "377793f191fc531a1ccbc0fbde5fdaecb7067fed",
+          "sha256": "355cc80e717add167ce418d913e7595bd7f85ffe5c2ab3519a249abdd493387f"
+        },
+        "current_registry_path": "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/matrix-sdk-crypto-0.19.1/src/ciphers.rs",
+        "current_0_19_1": {
+          "bytes": 11055,
+          "git_blob": "7afa9af670fe8651058ed27d797b902ac061af13",
+          "sha256": "9543dd7123489a724a2334ebcd02174ecbcea5d0332dfa267d689938cdc14e77"
+        },
+        "current_matches_checksum_verified_crate": true,
+        "parent_diffs": [
+          {
+            "parent": "2faf51d0565117589605db7a40c231047b49f255",
+            "before": {
+              "bytes": 11075,
+              "git_blob": "c97aa4322b49c0bd97defbe48294ed14218bfd13",
+              "sha256": "97796ab46a2e39ab830bf677e9023385d164098b59f58836693183e4cdae9923"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/2faf51d0-src_ciphers.rs.patch",
+            "bytes": 2494,
+            "git_blob": "2d2ff16730d7788989954e3fe536083dfed9afb3",
+            "sha256": "e949ca15424ad20ae99bb244b652de38d92687789fd3bd0b285ee7c508a0871b"
+          },
+          {
+            "parent": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+            "before": {
+              "bytes": 11140,
+              "git_blob": "dde331d09fdcffa9b44daed0d9cada0993586b65",
+              "sha256": "cdeaf402909dd52b46cc669e421222e4a6e5518de7324c239fb89485c2db8de9"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/dc28e90b-src_ciphers.rs.patch",
+            "bytes": 1854,
+            "git_blob": "9e5431c59e33af4220c5fa58915f1f3bf22d0386",
+            "sha256": "dc3daf7935717ab06712f1e0a0e9cca9d466d5ee86443a3f85849eeb2c120018"
+          }
+        ],
+        "current_diff": {
+          "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/current-src_ciphers.rs.patch",
+          "bytes": 4673,
+          "git_blob": "d93a8e11acdd6b3fac2a5f29e711c6a0a6a344e3",
+          "sha256": "5fc01988b203e76c03fca0466a162da6bbeb4142201e4fb39c7b70b9f5571d2a"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/attachments.rs",
+        "original_merge": {
+          "bytes": 11828,
+          "git_blob": "29bcc503cb965fe03170c5128008b33318d32795",
+          "sha256": "8ece9663112221eb311e400f28e868ed01a9b0fff7fb0267baf118fda868f538"
+        },
+        "current_registry_path": "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/matrix-sdk-crypto-0.19.1/src/file_encryption/attachments.rs",
+        "current_0_19_1": {
+          "bytes": 11519,
+          "git_blob": "fd7f26ddbeee90d9e6eb05eb782184d27c5dcb38",
+          "sha256": "4f7dcf9d9241e196eaba949fe6073d66dbdb25fb591dd254842f51a961102a43"
+        },
+        "current_matches_checksum_verified_crate": true,
+        "parent_diffs": [
+          {
+            "parent": "2faf51d0565117589605db7a40c231047b49f255",
+            "before": {
+              "bytes": 11519,
+              "git_blob": "fd7f26ddbeee90d9e6eb05eb782184d27c5dcb38",
+              "sha256": "4f7dcf9d9241e196eaba949fe6073d66dbdb25fb591dd254842f51a961102a43"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/2faf51d0-src_file_encryption_attachments.rs.patch",
+            "bytes": 3190,
+            "git_blob": "6d5986051e6b0e6e00abf4d8e108366a9172d6ec",
+            "sha256": "6c376ac92630a28d0e5da2acb3ed74bcc132447e94c8854b434c210eced0917b"
+          },
+          {
+            "parent": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+            "before": {
+              "bytes": 11543,
+              "git_blob": "e84d847c63310e750f279ff59c0ffb837ad906a3",
+              "sha256": "0c70c8f3208cd75dae8b98aa3f1bfd11bedee6f1aee0868874a0a54ae01f925f"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/dc28e90b-src_file_encryption_attachments.rs.patch",
+            "bytes": 2859,
+            "git_blob": "1b503e93d3be6331d7d4cbbef801d894cbd9c190",
+            "sha256": "11158f67391af93aeece93ed37c2ef9f5800ecee7d96642af38d6835686234d9"
+          }
+        ],
+        "current_diff": {
+          "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/current-src_file_encryption_attachments.rs.patch",
+          "bytes": 3137,
+          "git_blob": "0dc30b6ef72ba4c0dd1d7220ee7dfd5d8f3021c1",
+          "sha256": "ab540b815394a0bf0ee051f0617fbe0875aa58aaa4c0116a9699e230a4349617"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/key_export.rs",
+        "original_merge": {
+          "bytes": 13592,
+          "git_blob": "74d670ec65b0989f37eca948706cc3f50da567d8",
+          "sha256": "a3b2c43607f5567945ea67ff8b442d0919d55bda395e66fd6503e2e45bfe657c"
+        },
+        "current_registry_path": "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/matrix-sdk-crypto-0.19.1/src/file_encryption/key_export.rs",
+        "current_0_19_1": {
+          "bytes": 12808,
+          "git_blob": "7b5d47c291d12287f4ee927d6ee507de9187b0e0",
+          "sha256": "98283decacd5a67fdfb23d32b917327a81ed3f4c4c51c69b8e8c20940437e8c8"
+        },
+        "current_matches_checksum_verified_crate": true,
+        "parent_diffs": [
+          {
+            "parent": "2faf51d0565117589605db7a40c231047b49f255",
+            "before": {
+              "bytes": 12808,
+              "git_blob": "7b5d47c291d12287f4ee927d6ee507de9187b0e0",
+              "sha256": "98283decacd5a67fdfb23d32b917327a81ed3f4c4c51c69b8e8c20940437e8c8"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/2faf51d0-src_file_encryption_key_export.rs.patch",
+            "bytes": 6960,
+            "git_blob": "122dce0f19c729700fb286d7fd95113c4a2e8c4f",
+            "sha256": "5c2f1943f5d36748f32597361f4f2935ed75db9521fbe8b107c2df5d091d3939"
+          },
+          {
+            "parent": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+            "before": {
+              "bytes": 12844,
+              "git_blob": "f53197f4b008a9b44372a60a03a1449f632de67f",
+              "sha256": "d46cfd1ca18204a684cd6a53f23a9032a21c1ec447190f3ed178214f73b183a9"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/dc28e90b-src_file_encryption_key_export.rs.patch",
+            "bytes": 6360,
+            "git_blob": "878ab2adc5289dc610940dc3cdb745db08fb9d46",
+            "sha256": "90bf41eced26972ed438c7e8cc0c081098d38bb39cf71cfe58f2292deba58834"
+          }
+        ],
+        "current_diff": {
+          "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/current-src_file_encryption_key_export.rs.patch",
+          "bytes": 6907,
+          "git_blob": "807a839b63300f841893cf2569073646e3357cc6",
+          "sha256": "5b1989e2195192a144ffaa0f48fe4bf32c6efde2cb8fdc448845d526b8ea57f0"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/secret_storage.rs",
+        "original_merge": {
+          "bytes": 37454,
+          "git_blob": "88c5f2e123f6f772d323e446d27de7dc099a8ee2",
+          "sha256": "e03fd2356721e9461e0cd11aa5e9f84fa8c0051bb24d7de99e49df3e27531004"
+        },
+        "current_registry_path": "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/matrix-sdk-crypto-0.19.1/src/secret_storage.rs",
+        "current_0_19_1": {
+          "bytes": 36573,
+          "git_blob": "b091b9896959cea8304b9d734ce99f58a647405d",
+          "sha256": "49138c67c5010ef72c05117fa871fb60173cbe76f54bdf02c11caf40016f613d"
+        },
+        "current_matches_checksum_verified_crate": true,
+        "parent_diffs": [
+          {
+            "parent": "2faf51d0565117589605db7a40c231047b49f255",
+            "before": {
+              "bytes": 36573,
+              "git_blob": "b091b9896959cea8304b9d734ce99f58a647405d",
+              "sha256": "49138c67c5010ef72c05117fa871fb60173cbe76f54bdf02c11caf40016f613d"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/2faf51d0-src_secret_storage.rs.patch",
+            "bytes": 9660,
+            "git_blob": "3fd971d0999c20d0a7def81b023e1cab1c24645a",
+            "sha256": "c9e0b12b58fb49cc89e6751d212def06d95774603939baeaaed54a92af0782b0"
+          },
+          {
+            "parent": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+            "before": {
+              "bytes": 36585,
+              "git_blob": "4bcdb20064597c0437fc5d50256aa1fc0cff7a91",
+              "sha256": "f6842d55ed20b4069d3bd86a28a3b06066da02cae3da0b9ce2faaadf21348221"
+            },
+            "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/dc28e90b-src_secret_storage.rs.patch",
+            "bytes": 9294,
+            "git_blob": "1a1cd37ec141fb3244bbdd7c10f258e11e234971",
+            "sha256": "046122efdefda07f8052839e9ed292530e9a36de9dcab154ca206e267fe68130"
+          }
+        ],
+        "current_diff": {
+          "path": "/home/qian-qi/hepta-private-ci-cohort2941-remaining12-7e588/matrix-unique-review/diffs/current-src_secret_storage.rs.patch",
+          "bytes": 9607,
+          "git_blob": "18cf31c282db3f68fd5f573391aac78709b3558b",
+          "sha256": "6ac9cd39974afe5c80bc88495132df5ed76be7649f75fc15e957217c2866b5fb"
+        }
+      }
+    ],
+    "source_retention_approval_pending": false,
+    "native_execution": false,
+    "remote_refs_changed": false
+  },
+  "matrix_dispositions": {
+    "production": "The unique old 0.18 merge edits split imports, format code and replace zero byte-array initializers with Default. Existing RNG filling, complete read/copy, initialized lengths, IV clamping and authentication order remain. Current 0.19.1 retains these effects; its attachments, key-export and secret-storage files exactly equal the old first-parent source blobs before the formatting/default-style edits.",
+    "ciphers_current_api": "Current ciphers additionally uses current RustCrypto Array/cast and KeyInit APIs. The reviewed AES-CTR, PBKDF2/HKDF key split, zeroization and MAC-before-decrypt behavior remains; do not restore the old dependency API.",
+    "explicit_non_equivalence": "The old ciphers encryption_roundtrip changes a zero salt test input to an RNG-filled salt. That exact test-input variation is retained in original history, not falsely claimed to be active or byte-equivalent in the current upstream unit test.",
+    "current_normal_control_source": "Current checksum-verified key_export.rs encrypt_helper fills its salt with RNG, then derives/encrypts/authenticates; test_encrypt_decrypt exercises that normal helper/decrypt_helper round trip with an exact plaintext equality assertion. These test bodies were read, not executed by this audit.",
+    "decision": "Root explicitly approved keeping current 0.19.1 dependency and tests. Preserve the exact original four source blobs and old random-salt unit-input variation through the real original parent and ledger. This does not assert equivalent active test inputs or newly executed upstream tests."
+  },
+  "required_composition_checks": [
+    "Use the exact published 185 base, or independently verify any later base retains all reviewed current states.",
+    "Add only the original da3 commit as a true parent and the exact final SOURCE_RETENTION ledger. Both original donor parents already reach published 185.",
+    "Keep the codex-rs and active .github/workflows trees unchanged by this history integration.",
+    "Run the original workflow-reference and Codespell guards on the exact final ledger; their receipts are separate to avoid self-referential hashes.",
+    "Do not add 4c0 or any further original descendant before its separate complete review and approval."
+  ],
+  "source_runtime_activation_changed": false,
+  "negative_path_or_link_tests_executed": false,
+  "remote_git_refs_mutated": false,
+  "root_independent_policy_approval": {
+    "reviewer": "/root",
+    "binding_base": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+    "agents": {
+      "full_patch_read": true,
+      "bytes": 2217,
+      "sha256": "53ef0737dc2cbd0b93e21695c96cf787c27a8bbf9075ff16f5866b66b9b1f936",
+      "decision": "Keep exact current 185 AGENTS governance bytes; do not activate old Hepta documentation permission wording. Preserve original wording in true history and this ledger."
+    },
+    "matrix": {
+      "current_key_export_bytes": 12808,
+      "current_key_export_sha256": "98283decacd5a67fdfb23d32b917327a81ed3f4c4c51c69b8e8c20940437e8c8",
+      "original_ciphers_first_parent_diff_bytes": 2494,
+      "current_ciphers_diff_bytes": 4673,
+      "decision": "Root independently read all three complete sources/diffs and approved explicit historical-only retention of the old random-salt test-input variation. Current encrypt_helper fills salt with RNG, current ordinary round-trip asserts exact plaintext equality, and MAC verification precedes decryption.",
+      "additional_execution": false
+    }
+  },
+  "qualified_increment_already_in_published_base": {
+    "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+    "before": {
+      "bytes": 9141,
+      "git_blob": "a27100074e9155972ed9b0b931a1426cf92f9ca6",
+      "sha256": "b5f08827cd5039711ccf2e9bcbd14c45f0a48c5921be0c8b86358900c5d58905"
+    },
+    "after": {
+      "bytes": 9819,
+      "git_blob": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b",
+      "sha256": "acf32eb05d3d922803e06a2c059dc323310c7105ffab701dabb821f4ca972ff8"
+    },
+    "original_additive_block": {
+      "bytes": 678,
+      "git_blob": "c901babf859eb13b20e16818ff47bc5c23eef39b",
+      "sha256": "b6196c73fa515604a5d5e3258778bca52f4efdee94955697a1ed00c3904d1112"
+    },
+    "qualified_tree": "b313f84919d40329f962f5b46fbaf2e348aea4e9",
+    "qualified_codex_tree": "5263b4ab0920058cd0250a9058dc19f9f1e772cb",
+    "job": "1a265d9e09e-10ced-9ad3",
+    "selected_control": "unexpected_agent_crashes_back_off_and_stop_after_three_restarts",
+    "stages": {
+      "fmt": 0,
+      "fmt_check": 0,
+      "current_policy_clippy": 0,
+      "original_selected_control": 0
+    },
+    "junit": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "retries": 0,
+      "uuid": "136d445f-2f8c-4dac-bbbd-db05ba4da5f9",
+      "sha256": "684acb7cc37f999e471063baf0353e2f52bbee44a190de14ba05c642e333a7f0"
+    },
+    "source_and_lock_unchanged_during_tools": true,
+    "receipt_sha256": "21bc9f28e4393472f1368d5cfd7228ddb6a5deb2c79354c96a6a1fccf3978aae",
+    "local_bundle": "branch-audit/cohort2941-restart-cardinality-native-evidence",
+    "remote_bundle": "rog:/home/qian-qi/hepta-private-ci-cohort2941-restart-cardinality-7e588/evidence",
+    "scope": "Exactly the original normal restart-event control on the recorded whole source tree. No blanket qualification of this later composition or all history is claimed.",
+    "actual_185_blob": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b"
+  },
+  "current_source_rebinding": {
+    "all_paths_rebound": 96,
+    "unchanged_from_reviewed_cb3": 94,
+    "differences": [
+      {
+        "path": "MODULE.bazel",
+        "before": "aab842670b1dc9df274b85b56c32f5e1eccd2bbb",
+        "after": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+        "disposition": "The independently reviewed single-main930 Rama annotation resolution is already in published 185; keep it.",
+        "review": "branch-audit/rama-main930-substitution-independent-review.json",
+        "review_sha256": "8043639c51e7f2f27abcd57598863c5832027ff67a719a8ec97d513b6a2fff8b"
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "before": "a27100074e9155972ed9b0b931a1426cf92f9ca6",
+        "after": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b",
+        "disposition": "Exactly the separately qualified two-assertion postimage is already in published 185; add no source change."
+      }
+    ],
+    "inventory_sha256": "5c5ec41546494dfca2cfe6ab64da9256177e50e85f7e8c90df24735f669e2a49",
+    "current_dependency_lock_and_governance_bytes_unchanged": true
+  },
+  "source_mutations": 0,
+  "workflow_activations": 0,
+  "remaining_scope": "This one-node source retention decision does not close later original descendants, unrelated native or full-lint gates, the separately tracked Windows shared-endpoint baseline finding, or the current explicit maintenance exceptions.",
+  "complete_path_state_inventory": {
+    "schema": "hepta-da3ae-complete-current185-source-binding/v1",
+    "base": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+    "base_tree": "6d50e48e3fc8f920195b55543394c2f18d00f31f",
+    "base_codex_tree": "b6ead491b436d92ba1a714af67b8dc9552cb1917",
+    "donor": "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+    "donor_tree": "e12c6c49e072d601a5c3ea2a8b533424b59549af",
+    "donor_parents": [
+      "2faf51d0565117589605db7a40c231047b49f255",
+      "dc28e90b782590d296f862d4e485a53b7c22ee68"
+    ],
+    "row_count": 96,
+    "inherited_count": 85,
+    "unique_count": 11,
+    "ordinary_rust_count": 31,
+    "unchanged_since_cb3_count": 94,
+    "rows": [
+      {
+        "path": ".github/actions/run-argument-comment-lint/action.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "632eb77df47f76a989ff05e43a76e807bcbc748c"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7779fe62df4074af728da61740a6d576a1b29fb7"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "632eb77df47f76a989ff05e43a76e807bcbc748c"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7779fe62df4074af728da61740a6d576a1b29fb7",
+          "bytes": 1632,
+          "sha256": "2f444e269a04273b046aeed13e416be4e81d8e1a905bba82f0de9c9e94489442"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7779fe62df4074af728da61740a6d576a1b29fb7"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ed2e703bd9be9780a9ed05b3ffa19a8c51702027"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "950849763e6cc2c3a0459af3fd746f68bce9e086"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ed2e703bd9be9780a9ed05b3ffa19a8c51702027"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "324664c635e57f6b270fb856c956205d77750ea6",
+          "bytes": 10194,
+          "sha256": "eb5aa9d005db0dbc4ac4a23795085b9a93211cdd6e9c42d3aa89ef636d0c5ca8"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "324664c635e57f6b270fb856c956205d77750ea6"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "fb2491dea531af8f2750d08c9010069065bc35fc"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "df330bc1b23af7fbdd9b92de7e1565f2a260393a"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fb2491dea531af8f2750d08c9010069065bc35fc"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820",
+          "bytes": 21384,
+          "sha256": "72aef39f0e7b800eb6505410162e36028eea5f059edc8fa2992691a4271e2c92"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-consolidated-source.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "c812debd2c3d2909696e25fa0f84a85f48be6922"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c812debd2c3d2909696e25fa0f84a85f48be6922"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+          "bytes": 33612,
+          "sha256": "769b27482d6466d2bbf2a8a82b8f2945df9576f0098a8a8324d416906c598593"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-exec-authorized-read-compat.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "10da90ce250a96dd343daab0b59ad38ae68f3784"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "10da90ce250a96dd343daab0b59ad38ae68f3784"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-keyring-sync-advisory.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "430f36f8dbfc01d569e80b18e3d49ebee192cbd2"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "430f36f8dbfc01d569e80b18e3d49ebee192cbd2"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "0ff0899ba4440034a994072e853a1c42d4841ad7"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "08147efcdd975e662e6268add84af966c5c6ae1d"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0ff0899ba4440034a994072e853a1c42d4841ad7"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "08147efcdd975e662e6268add84af966c5c6ae1d",
+          "bytes": 6684,
+          "sha256": "e928ec8825ab0b7fac3a8f7642ea324d8316a7a58e000df3e5e7594940aa4edd"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "08147efcdd975e662e6268add84af966c5c6ae1d"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-objective-product-composition.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "755f775987c992aa4a6e7ef212d6fd7de7bfb75b"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cb8ccf4b403aef6aef4825930e4a4a1c5d67cc1c"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "755f775987c992aa4a6e7ef212d6fd7de7bfb75b"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cb8ccf4b403aef6aef4825930e4a4a1c5d67cc1c",
+          "bytes": 4712,
+          "sha256": "37871e409d7a53a59a9a53fdc49945f3ed1fd7b21102a1df69f08cab8386dd89"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cb8ccf4b403aef6aef4825930e4a4a1c5d67cc1c"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-supervisor-p0-crossplatform.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "fdeb340099f9f720a353aa8b69372e75a335387e"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fdeb340099f9f720a353aa8b69372e75a335387e"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-vnext-qualification.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "948b9094ad7619317c02471ac57392bac0a46ad5"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ddf97e16833fa93c22dedb877accccc2724c2ace"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "948b9094ad7619317c02471ac57392bac0a46ad5"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "784746df974ab333bef219a769e426eb27724c4c",
+          "bytes": 6853,
+          "sha256": "f9a5ae30080a5d6409bc640c59d9310b9f0747367b34c41726a67ff9416714dc"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "784746df974ab333bef219a769e426eb27724c4c"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-windows-federation-revoke.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "392a4cbc6fc5ddd73d67edfa328648170e2f9bd6"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "392a4cbc6fc5ddd73d67edfa328648170e2f9bd6"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+        "original_merge": null,
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5c088a5d0c162f59a34a2d3b495f8b3642edde1a"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": null
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": true,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/rust-ci-full-nextest-platform.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "0ea9d5dcd5ffd622c2d25f3d808ab5738142a851"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3d78747cbe8cf8c52e360462f501c1bab4049a3e"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0ea9d5dcd5ffd622c2d25f3d808ab5738142a851"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f2078653cec847d8ce4aaeb1f948cb92dbe8b260",
+          "bytes": 19039,
+          "sha256": "dea95acd27a8fde9c17d33f89acee30c45315b3a4a1cc468223c897b16898c91"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f2078653cec847d8ce4aaeb1f948cb92dbe8b260"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/rust-ci-full.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e02bd495a9aace4d789cd9a579c9c3b6ae4f5b40"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a388ab40723d2d2cab332a05e39fa96668c95aa4"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e02bd495a9aace4d789cd9a579c9c3b6ae4f5b40"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "51c110f3638971b4105666b2f537c12bf079d35c",
+          "bytes": 22164,
+          "sha256": "ec59bb56c8190b0126ec5ea8c3e556767b44dfd254d764df14ce9e39aa3c27b9"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "51c110f3638971b4105666b2f537c12bf079d35c"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/rust-release.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "4f4eb28f9be4d399b89087c42f02d1be5693c176"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1082826f7a19fcda44545c79d8620fe51e326d99"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4f4eb28f9be4d399b89087c42f02d1be5693c176"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "3896b366205f769799dc44712d8b7fbd2c5d140c",
+          "bytes": 64085,
+          "sha256": "0365bd374dbf21c12d98aadd3ceaed43ac4aa37865e1aa6c628d055bb65033c2"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "3896b366205f769799dc44712d8b7fbd2c5d140c"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": ".github/workflows/sdk.yml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8af39601ed7cf800e1449ca12141ac1fdb33937f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "520d5905b1f3b38c8483490df6d2caf1fdd4e9bb"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8af39601ed7cf800e1449ca12141ac1fdb33937f"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "115d4e4c213b330cc13cfcc4919dbc822b089546",
+          "bytes": 7005,
+          "sha256": "169a43c001b46ff7741fe3ddbb1fe765ade5a41a548ae04823853dcbfa7ed69b"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "115d4e4c213b330cc13cfcc4919dbc822b089546"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a22ff3bee70261f6061d598c31f0016e785a7a3c"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+          "bytes": 22519,
+          "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "KEEP_CURRENT_GOVERNANCE_ROOT_APPROVED",
+          "original_effect": "Adds the Hepta repository-scope clarification and narrows the inherited Codex documentation restriction to upstream Codex product docs. It also says normal owner-authorized work keeps normal review/checks and does not imply runtime activation, independent evaluation or release.",
+          "full_patch_bytes": 2217,
+          "full_patch_sha256": "53ef0737dc2cbd0b93e21695c96cf787c27a8bbf9075ff16f5866b66b9b1f936",
+          "decision": "Keep current root AGENTS bytes, current canonical documentation policy and session authorization. Preserve this historical clarification through the exact original parent and ledger. Do not claim the old AGENTS text is now active.",
+          "original_patch": "diff --git a/AGENTS.md b/AGENTS.md\nindex faa57cc0db..a22ff3bee7 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,3 +1,17 @@\n+# Hepta repository scope\n+\n+`docs/DEVELOPMENT.md` is the global Hepta development plan. Update its existing\n+architecture, module, delivery and implementation documents in place. Keep live\n+branch, PR and CI observations in exact-candidate reports outside the canonical\n+document set. The upstream Codex guidance below applies to the inherited Codex\n+implementation; its documentation restriction does not prohibit maintaining the\n+registered Hepta documents.\n+\n+Ordinary owner-authorized implementation and integration use normal PR review\n+and applicable checks. Runtime activation, independent evaluation and release\n+retain their existing boundaries. Preserve reviewed branch ancestry when merging;\n+do not import obsolete global plans or infer product readiness from a branch name.\n+\n # Rust/codex-rs\n \n In the codex-rs folder where the rust code lives:\n@@ -29,7 +43,7 @@ In the codex-rs folder where the rust code lives:\n - When writing tests, prefer comparing the equality of entire objects over fields one by one.\n - Do not add tests for values that are statically defined.\n - Do not add negative tests for logic that was removed.\n-- Do not add general product or user-facing documentation to the `docs/` folder. The official Codex documentation lives elsewhere. The exception is app-server API documentation, which is covered by the app-server guidance below.\n+- For upstream Codex product documentation, use the official documentation site rather than `docs/`, except for app-server API documentation. Maintain the registered Hepta development documents under `docs/` in place as described above.\n - Prefer private modules and explicitly exported public crate API.\n - If you change `ConfigToml` or nested config types, run `just write-config-schema` to update `codex-rs/core/config.schema.json`.\n - When working with MCP tool calls, prefer using `codex-rs/codex-mcp/src/mcp_connection_manager.rs` to handle mutation of tools and tool calls. Aim to minimize the footprint of changes and leverage existing abstractions rather than plumbing code through multiple levels of function calls.\n"
+        }
+      },
+      {
+        "path": "MODULE.bazel",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8835793a6914f6825fcb9559a84616f5eceec4eb"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cd0c632632ea266376af0b0691e1ae48101afa11"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8835793a6914f6825fcb9559a84616f5eceec4eb"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+          "bytes": 25355,
+          "sha256": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "aab842670b1dc9df274b85b56c32f5e1eccd2bbb"
+        },
+        "unchanged_since_cb3": false,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "MODULE.bazel.lock",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "d6593dfc2e66207ed51a3cc9217bc8c2bca5c160"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0e1c87577210e6c5f17a1a66898a8b789cd877c"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d6593dfc2e66207ed51a3cc9217bc8c2bca5c160"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+          "bytes": 1750757,
+          "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "bazel/rules/BUILD.bazel",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4a69b69467ae1293b360e2bd518a1cd9c0dba54"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "218872c73c381ad4246a8e4650d5055a24439e0c"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a4a69b69467ae1293b360e2bd518a1cd9c0dba54"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4a69b69467ae1293b360e2bd518a1cd9c0dba54",
+          "bytes": 241,
+          "sha256": "f94f76003218d09a9db878366284f85076e3498618940c6a021e12f38c6106bb"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4a69b69467ae1293b360e2bd518a1cd9c0dba54"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": true,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "bazel/rules/crate_aliases.bzl",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "99f9d8619aab81de027daf4c139eff95294bfbcd"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "99f9d8619aab81de027daf4c139eff95294bfbcd"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "99f9d8619aab81de027daf4c139eff95294bfbcd",
+          "bytes": 3835,
+          "sha256": "3cce18ff93a248d35f0eacea7689645ae5e28cbcb9835dda334ed200618f5e6d"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "99f9d8619aab81de027daf4c139eff95294bfbcd"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": true,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "bazel/rules/crate_aliases_test.bzl",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "643dc80b8fd3a1b534fd83cb6d3433fa05dda4e5"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "643dc80b8fd3a1b534fd83cb6d3433fa05dda4e5"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "643dc80b8fd3a1b534fd83cb6d3433fa05dda4e5",
+          "bytes": 11959,
+          "sha256": "05a42a5b02f6a7e5e34281e9f7eff464ab97498e89ca5d5eb1a95f0948add739"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "643dc80b8fd3a1b534fd83cb6d3433fa05dda4e5"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": true,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/.config/nextest.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "868f75986ea9719e116b8fa8a0aa53bd269bc830"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f0430497b34b5335929e24b9e19745f467362641"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "868f75986ea9719e116b8fa8a0aa53bd269bc830"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+          "bytes": 5681,
+          "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "89a239c71655cafb81207525d0f022c380b14d4f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d04cb8dfad3298c997ff2172dc1566be22843466"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "060f34944d27a492fd84aac7b0b60ca4eede0752"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e",
+          "bytes": 419891,
+          "sha256": "8ba2ae259fd6208f43337f74e58ebf8edca7ad3892ca1ff50bc8b22f705f734e"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "KEEP_CURRENT_RESOLVED_DEPENDENCY_GRAPH",
+          "original_effect": "Selects the old vendored keyring 3.6.3 sync path, drops the old async secret-service/zbus 4 supporting graph and moves tempfile to getrandom 0.4.3.",
+          "original_full_first_parent_patch_sha256": "73f08b5c33233d21c2a6c9fdc58f8adeafbd1f360c7c2c0b08d40020651e96b2",
+          "decision": "Keep actual current keyring 4.2.0, keyring-core 1.0.0, secret-service 6.0.0, zbus-secret-service-keyring-store 1.0.1 and Matrix 0.19.1 graph. Do not reactivate removed old vendor packages or replace the current lockfile."
+        }
+      },
+      {
+        "path": "codex-rs/Cargo.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e0f645a648514d870d6198993a52c230ad110001"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b9ecae8417df69b27626f0336365b710afa92b2d"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e0f645a648514d870d6198993a52c230ad110001"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+          "bytes": 23519,
+          "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/exec-server/src/server/file_system_handler.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "30bb796a06eb7c9b5ebb68f5ace501ce8a15aedf"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "02397c140f8c88c1fc11610259f724cac0d93f08"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "30bb796a06eb7c9b5ebb68f5ace501ce8a15aedf"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4b7d79c46590d83d8e14c35b5658cf48b71b928",
+          "bytes": 17601,
+          "sha256": "09e3706e1ecee8073dbea67a2cfc4a0546372e63dbb3dd202fc5e69490aba8af"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4b7d79c46590d83d8e14c35b5658cf48b71b928"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current authorized-read availability guard remains before path resolution or generic I/O. Unsupported platforms retain their explicit unsupported result; no fallback file access is added."
+      },
+      {
+        "path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "5ca50810629fa6debd6531e06866a197caf96a36"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bd7ed59e9a58f0a940ad9ed45f93d4546f3d06be"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5ca50810629fa6debd6531e06866a197caf96a36"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "94fefd00775785318e48c2743a903d2a838b2fec",
+          "bytes": 5531,
+          "sha256": "3c5ed8309912e7eccb442df7c872c604f9daea8c3b85aee7f8a853749ecc6e16"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "94fefd00775785318e48c2743a903d2a838b2fec"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "The original nine-line unsupported branch was restored and separately qualified with the retained supported-path controls. Current 424 argument comments preserve all existing assertions."
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "96e5482c38c73116a3bc4d3eb09c69a04b065a20"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "14d59c4c206d0a57f8616eaf6431bf061ced8517"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "96e5482c38c73116a3bc4d3eb09c69a04b065a20"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8e367d7752976eb1e735fd48c8b2300d3321f9fe",
+          "bytes": 61324,
+          "sha256": "3394d46a1ad1ffd83debf91b75589a12e1ce8873e4ebdf7843fa02751f1a689c"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8e367d7752976eb1e735fd48c8b2300d3321f9fe"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep current V4 attachment, peer and final-use memory validity logic. Canonical fleet root, PathUri round trip, absolute workspace and grant identity remain; the removed unused digest helper stays absent."
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "db3dba13defba49f73a5006c8dafdd4e714b4c7f"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "af3a41741455c9c4e271e96e75cd1ee4290460e0",
+          "bytes": 34165,
+          "sha256": "2185f2d2e100ac5fc3f2642a08ed63432dd999ed435049aaa383f9634346b060"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "af3a41741455c9c4e271e96e75cd1ee4290460e0"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Original cfg(test) on the private convenience constructor is restored. All production bodies remain, and the later 424 comment insertion only names the existing None/false arguments. Production still uses new_with_mutation."
+      },
+      {
+        "path": "codex-rs/git-utils/src/git_process_tests.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ad0a743f44591ced7f39cb03105f222126982e44"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f52320809b3b55eb38f36444a001f1ced8a1e681"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c26fe5d7597f5ba91ce6d929e7c3e93ddcfdea08"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "845293509d5fe580355064ec0aa1c11f7b70258b",
+          "bytes": 6204,
+          "sha256": "46ff0578385f0496f2445e96613ad76f40fe8e10dfe3bee0b2015839e635faeb"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "845293509d5fe580355064ec0aa1c11f7b70258b"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep the native same-test-binary wrapper and child fixture for both WaitForChild and ExitBeforeTimeout. Inherited pipes, readiness/PID publication, timeout, no-output result and survival assertion remain. Original shell and PowerShell encoding machinery is intentionally superseded. On readiness failure the armed Unix group guard is dropped; a present Windows JobObject retains kill-on-close. Existing Windows fallback without a JobObject is unchanged; no new Windows runtime guarantee is claimed."
+      },
+      {
+        "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ad4e3ac3600ba3d8cbda9f3128eacca65c72a040"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2379d7a33ac80ccb60fa381373537b5dcfac6b54"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5f82ad6479c387d348700f94d40d9fedbb5e02e0"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1ab50c4e12d49bd623b700094af9709e9715255d",
+          "bytes": 50542,
+          "sha256": "253864a4a0b5ff4f22d4ebd05d795ffe405a46fa12b046c12cd0620b09ba1751"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1ab50c4e12d49bd623b700094af9709e9715255d"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Original heap storage of the signed grant, size control, strict-field control and wire-compatible constructor remain in the previously qualified Box restoration. Keep additive current Memory, frozen-credit and native-record exports and current unsupported-chain control. The exact current 185 version, byte-identical to the reviewed cb3 version, is the reviewed 424-comment successor of the qualified fc46c1a3 source."
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "9308e8f5f9aaeaab82fe964a0ff558999629f981"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "664c0c4babb4ab09f0e496b2c88dca0785859e87"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9308e8f5f9aaeaab82fe964a0ff558999629f981"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "84ca4c8ecc6593e0e8f50d97fc21b8a47f610b2f",
+          "bytes": 56150,
+          "sha256": "9685cd9802c7cd309d26763c7c5e020d3a8cbcb980882e474aa00ce54d4b83e1"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "84ca4c8ecc6593e0e8f50d97fc21b8a47f610b2f"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Retain the separately qualified minimal receipt Box restoration: both Agentd callers pass the existing Box once. All current identity, fence, generation, claim, absence and provider checks remain. The historical grouped input API is not re-exported."
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6ed2ff3a7afb0fe36821ad1eb596c6d1258c8739"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6ed2ff3a7afb0fe36821ad1eb596c6d1258c8739"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "861b782d99778fcf5be4b8b6dd12e04ff08439b4",
+          "bytes": 67245,
+          "sha256": "17af66f2a33dd377f2c7f53bfe51705fc812eff854c559346dc681a939c927e7"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "861b782d99778fcf5be4b8b6dd12e04ff08439b4"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Retain one Box at settlement and six owned unbox returns, with the same dispatch return types. All 25 current argument values and validation ordering remain; no old grouped public API is mechanically restored."
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/lib.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a9447d51eba4d6e266f6870c27ef91c99ad0f835"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "027dfb1fed122fd8d58a4a179939787a84c659ed"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a9447d51eba4d6e266f6870c27ef91c99ad0f835"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "0024054b803ca734dc0120f3b676b833a1a894f5",
+          "bytes": 8642,
+          "sha256": "9944c2670c07ac505ea4e725d9d5880fcd967ba313c1391f1e550587d9f6c4af"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "0024054b803ca734dc0120f3b676b833a1a894f5"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Retain the current public API after the earlier explicit policy review. The old input grouping declarations were data-only refactoring; the 25 dispatch and seven topology call mappings retain values and validation contracts. Those old declarations remain in true history, not current exports."
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "b0bdf16680c614c91780e3a275f865bd68c9f46c"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dc6e7c4f9c0f3b9c99a545cace3ec77bfb5dc8af"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0bdf16680c614c91780e3a275f865bd68c9f46c"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "bdcee78ec66f043cc21f33448dc757ea7752ac73",
+          "bytes": 22314,
+          "sha256": "0a7b1a216212d714e950ec9ea41850c018c87cecd768f5736e4d1a20024bf9de"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "bdcee78ec66f043cc21f33448dc757ea7752ac73"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Retain the current positional API, all seven mapped topology calls, canonical sort/digest, limits and refusal contracts. Later argument comments name the same values without changing expressions."
+      },
+      {
+        "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ac2819310bde3216d4c7f8c7689cddba903a950e"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "15b84f5f00d149efbab5ab6ac68c29e116ce1a9d"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ac2819310bde3216d4c7f8c7689cddba903a950e"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6e0540e533c1d7dfad7e8de474248b5ed752d235",
+          "bytes": 42973,
+          "sha256": "ec5e6bbe1056ce9eca3ea6a7fe38718972b2db066677ecbc57ca7060fe070b5b"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6e0540e533c1d7dfad7e8de474248b5ed752d235"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "All original authorization/binding/fence assertions remain under the current public API and receipt representation; current additional controls remain. Earlier scoped qualification is recorded separately and does not certify this whole new commit."
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "d5bb2fcd262feead81536add997f5dd66917b90a"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9de2be23178bf344eacf09eaff464b672351c860"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d5bb2fcd262feead81536add997f5dd66917b90a"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "5a502336bf9a7b6e32ad82b85e6cfdeec4366492",
+          "bytes": 5828,
+          "sha256": "2b9f55a582b166f671b8072fd5de70696210652299092cb69e53a1e54335a945"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "5a502336bf9a7b6e32ad82b85e6cfdeec4366492"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "The complete donor/current diff contains only argument comments and formatting. Ordered source expressions and every original assertion remain."
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "097971f9e560d50b3800cabb778d5294b213b029"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "80996b19831da4b6a88b1282157ca82ec526e8d8"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "097971f9e560d50b3800cabb778d5294b213b029"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456",
+          "bytes": 18266,
+          "sha256": "70bdcdef1746173c88d0ddfb2f95f9dc353ce1503c971017a250591123c000aa"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current fixtures duplicate the already opened read handle and restore the shared offset around locked_bytes reads, instead of reopening a path under a mandatory lock. Original snapshot, no-advance and byte equality assertions remain; the duplicate reader is dropped before the later reopen."
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2d8e226a87cf0346bbfbb0ddb6b00cb4e973d742"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "049ffa3eda42208084ef83da1a7b89d9e07aebff",
+          "bytes": 24731,
+          "sha256": "928d7c7517977b899358fbe81a187b046a5b594eeb397f99396fe00f1688fe2c"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "049ffa3eda42208084ef83da1a7b89d9e07aebff"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Production source remains. The full donor/current diff only names test arguments and reformats expressions; no original assertion is removed."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "4dbc47d995e04d1d660b5726f275ee3df0647a10"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0e92e867745eca2315d08b34b5ff319e19c76d93"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4dbc47d995e04d1d660b5726f275ee3df0647a10"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "446ae90247160bae6f0179be5d01d6070b5724e7",
+          "bytes": 32087,
+          "sha256": "510501eee3b1d7914d0259930a43c23c96930c294c6f8d815b4e4058cf421a9e"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "446ae90247160bae6f0179be5d01d6070b5724e7"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current CorrectionTarget retains stable memory identity and expected revision together in both CAS callers. Keep caller-owned atomic transactions and all current authority checks."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "b7a9683a0091475353a4cd079957d851fdb73fb3"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "72eaa499826321a2564614706a38d91dff149b72"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b7a9683a0091475353a4cd079957d851fdb73fb3"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "366207033dde91a824539c81aefb2d7bda7c24cd",
+          "bytes": 21011,
+          "sha256": "7ca4e04cef038f5f8a26f7300d6b67b06b2e31b04877d1d30dd92521d81f7f0f"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "366207033dde91a824539c81aefb2d7bda7c24cd"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep original Unix recovery controls and current non-Unix shared helpers/Indeterminate control. Do not restore old cfg restrictions that would hide helpers used by the existing non-Unix control."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "fa7233cee4b249616a678e589e66ebb562e215b6"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1c07918ae14e7d7a8c635d1574178424ba3407b4"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fa7233cee4b249616a678e589e66ebb562e215b6"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "df466b8c0e721b7f04bbd32aa57ca1b587ccdb38",
+          "bytes": 207330,
+          "sha256": "13ad25e6f8dd57f30471d689d74d8656d82b4c53f76c2f05683799ff23961bec"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "df466b8c0e721b7f04bbd32aa57ca1b587ccdb38"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current OutcomeTransition retains kind, allowed states, resulting state and exact-replay policy in both mapped transaction callers. Existing authority and transaction ownership stay unchanged."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_writer.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "4e213ed2d534b610e168188b600ed834bf42e26f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "90fe5b7dd422e02587a5a812ea7a8ac5736dda02"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4e213ed2d534b610e168188b600ed834bf42e26f"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f7100168b6f722e173858a10082d9a4e0dc090e7",
+          "bytes": 159443,
+          "sha256": "f4656b0c2f1fd33e1cd63db1469cef9a17436765c064962c737762e632d58981"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f7100168b6f722e173858a10082d9a4e0dc090e7"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "The original test-helper fail-fast intent remains through Result-returning FixtureResult helpers and propagated errors at every original caller. Keep bound operation/nonces/grants and current readback, fairness, memory-cell, marker and cursor logic."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "d79c916a1085a72115ad7eae1cf5dfbe7899143b"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "35dcd4c52989089631237b9498d7a36ce48fb109"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d79c916a1085a72115ad7eae1cf5dfbe7899143b"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "4592b8c51e0b6e63a219e30cc013f369df82b463",
+          "bytes": 7939,
+          "sha256": "7e5a1041e645828a712ea8ced2b409721357b92b4f9a657eb8e8f44d57673720"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "4592b8c51e0b6e63a219e30cc013f369df82b463"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep the current availability function and Unix preflight caller without reapplying the old compilation-only cfg restriction. Current typed exhaustion and durable budget implementation remain. No extra Windows qualification is claimed."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "26bf8bd004340620b423f3ec8ead3f118ca30ac9"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d0d721e3843067fdb129f2100126b06237ce0a27"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "26bf8bd004340620b423f3ec8ead3f118ca30ac9"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1d7694dc3f534d08416edb4271f900c59c2da09d",
+          "bytes": 26045,
+          "sha256": "21e0ddb58e9795cac9705344bbeb376822389109ef0a148ae42051ef3bbff3f5"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1d7694dc3f534d08416edb4271f900c59c2da09d"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "The four previously absent original controls were restored and actually qualified in the earlier six-control run. The old 18,337-byte current production/test prefix stayed exact; later reviewed literal comments and 424 comments preserve expressions. Current descriptor-bound reads, bounded parsing, durable publication and unchanged-record synchronization remain."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/restart_state.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "3108b35e733228fd0b40767c1315d89c35bd335d"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3108b35e733228fd0b40767c1315d89c35bd335d"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106",
+          "bytes": 6100,
+          "sha256": "48c02b212a57bc63bc87ece59b7a0e08d38c767267356a7805cbb8555a93898f"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep current canonical persistence and release-bound Matrix projection. Original deleted reset/restore helpers have no external current caller in the complete reference scan; their absence is not a missing runtime effect."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/runtime.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e91df78b54bac3e79068480a37004edeea483621"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cd9d5abc4e40bd1a734fca2222bc4ca441b9f322"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e91df78b54bac3e79068480a37004edeea483621"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cd9d5abc4e40bd1a734fca2222bc4ca441b9f322",
+          "bytes": 6942,
+          "sha256": "a901b5802d9c9fad0c0b50406c2489e23a1cca75a2fd86c7106de62cde8da926"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "cd9d5abc4e40bd1a734fca2222bc4ca441b9f322"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep fields used by the current clean-cut signed Abort contract, including clearing restart_retry_at and restart_after_exit. Do not reapply six old field deletions that conflict with that reviewed contract."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "015a17ecbea689271b12853eeb46d6f33b4f45ad"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f854f1a0c40024a5fe01ea42b5139d8c77bfc778"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "015a17ecbea689271b12853eeb46d6f33b4f45ad"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+          "bytes": 54940,
+          "sha256": "31a8cd31050e4db2386fc0a12b61ad2b5e009bf52824bacac01cb3af1183ac2d"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "15e5832a642b71c7758bf0916da249b384f06e61"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep exact-once revision/overflow checks, later slot-scoped revision helpers and current signed Abort state cleanup. Original Unix cfg additions only restricted compilation and are deliberately not restored."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "57e02419ce65511277113df3379982429d1b6a1d"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3da1a5c8d227c9fe615d5d0847a3e787b34597f8"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "57e02419ce65511277113df3379982429d1b6a1d"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7d8d01ee205e5fc3d38f714f24ec43af5bb7d395",
+          "bytes": 82183,
+          "sha256": "7b3dac70c806a278c8b43fa9bdaf75f08dc52ef2f0f69ffee381b97aa4d9fabb"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7d8d01ee205e5fc3d38f714f24ec43af5bb7d395"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "The old seven-line deletion concerned an unused fixture constructor, not an original test body. Keep all current tests and source surface; later reviewed argument comments preserve their expressions."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e5b669cfb8fffa50d13ad307c2b3e2c33be855a8"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "520a02e30b25d5a2b20694e5d2e18039b1efb148"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e5b669cfb8fffa50d13ad307c2b3e2c33be855a8"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "538881886eb46aa5e5a6a2346329eba7fc698f14",
+          "bytes": 28486,
+          "sha256": "8f46ce9c37f64872afc67c96a505a897b4449b6276b8823d17dc73d74c2f6fb8"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "538881886eb46aa5e5a6a2346329eba7fc698f14"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep canonical executable resolution, drain transition and current fixture cleanup. Original restart/product assertions remain with later robust process-fixture lifecycle changes; no old platform shell behavior is restored."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "85ea69cc7a459570d525804c2c9a3c09a170aa9f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c276badcd88359672d2b5ef86fc68ee525b8dd45"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8cc2c85f6f8f81ae8ef97c63cd867eefc8941296"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b",
+          "bytes": 9819,
+          "sha256": "acf32eb05d3d922803e06a2c059dc323310c7105ffab701dabb821f4ca972ff8"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a27100074e9155972ed9b0b931a1426cf92f9ca6"
+        },
+        "unchanged_since_cb3": false,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Restore the exact original 678-byte two-assertion block: exactly one AutomaticRestartQueued per expected attempt and cumulative RestartQueued count index+1. Every current byte remains, including the stricter complete typed exhaustion error equality. Exact c90d009b postimage passed fmt/check, current-policy Clippy and the original one selected test with zero skips/retries."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "2354d4ced699c872c3143ff7d45235fa1518ad17"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1707de670c0baa17ee68138f7fdd5029234e0aa9"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2354d4ced699c872c3143ff7d45235fa1518ad17"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e8e468b6198fb575abaea1519d0b9c9c38eb058b",
+          "bytes": 12930,
+          "sha256": "1cbd855f690fb985bb17d6f34ea36ab9e42e3ff2a3402b673ab45c1e68e23169"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Original one fault, exact agent identity, inactive state, durable attempts=3 and spawn_count=4 assertions remain. Keep current exact typed exhaustion string equality and subsequent retry refusal."
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7f6ca06c0823b50e2ef6c8dc7290145cef265cf9"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fe819a589a0e575849186de8b839793670dd1c99"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7f6ca06c0823b50e2ef6c8dc7290145cef265cf9"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ad2074e83cc8761787749684a3e1c3d9fed81ff1",
+          "bytes": 9229,
+          "sha256": "58f8511c983378f26a60abcf89cdf714fd6def4105bc32bec5ad19bd9e71057b"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ad2074e83cc8761787749684a3e1c3d9fed81ff1"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Keep current documented clean-cut rejection-only unsigned digest Abort and subsequent same-grant replay refusal. This is explicit contract supersession, not equivalent restoration of the older blanket abort assertion. The successful signed recovery function remains byte-exact."
+      },
+      {
+        "path": "codex-rs/keyring-store/Cargo.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7c233d08b6a955956feaa5b5d88920813f69bfe1"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46956bd2079130aacd2720a5c26965767cb396e6"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a6bb8b7547fa6b9e6f2921fb2013bd2e2afbb476"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a6bcd7cd92e64d5bc87b53a4c7d2a6f8cf8f3a65",
+          "bytes": 290,
+          "sha256": "ca9de7565b566f719d4061e21ff92dbd47b4deab0ac96fbc4bef9d8a106ed10d"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a6bcd7cd92e64d5bc87b53a4c7d2a6f8cf8f3a65"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "OLD_VERSION_FEATURE_SUPERSEDED_BY_CURRENT_V1_ADAPTER",
+          "original_effect": "Changes the keyring workspace feature from crypto-rust to crypto-rust-sync for old 3.6.3.",
+          "current_contract": "Current workspace selects keyring 4.2 with default-features=false and v1. The current adapter initializes the default store if needed and uses synchronous keyring-core Entry get/set/delete methods with unchanged NoEntry handling. Keep current source and manifest."
+        }
+      },
+      {
+        "path": "codex-rs/rmcp-client/Cargo.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "23e2d47c049224e2f4c2c92952193cab47a59403"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "551fdcfe17d0f0e93022024ad037eb9ae860cc49"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e8bc7d4544681eb770b73df5e10d7553219f9946"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6772ebe10fb650cb35e5706b59360aeba92aba58",
+          "bytes": 2509,
+          "sha256": "d98ada5c3fed80ca62fbc76b0ae3fb646b4725f57f6deeb8fd4a6cf026dd9501"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6772ebe10fb650cb35e5706b59360aeba92aba58"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "OLD_VERSION_FEATURE_SUPERSEDED_BY_CURRENT_SHARED_ADAPTER",
+          "original_effect": "Changes the old direct keyring feature to crypto-rust-sync.",
+          "current_contract": "Current RMCP uses the shared codex-keyring-store and keyring-core integration. Keep that current interface, current platform backing stores and current dependencies instead of restoring the old direct dependency feature."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/.gitignore",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "52b4f7497e278783fe609aa1552ef91d6fc8ad5d"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "52b4f7497e278783fe609aa1552ef91d6fc8ad5d"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/CHANGELOG.md",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "53da45ede8d15ca5eedebe9f939a7e3e976ed8d6"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "53da45ede8d15ca5eedebe9f939a7e3e976ed8d6"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/Cargo.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ec944af3c8131d63933922d45ebff49d36abff38"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ec944af3c8131d63933922d45ebff49d36abff38"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/Cargo.toml.orig",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "92176b91d6ea60e95e0f3090ebfe82435eb41dfe"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "92176b91d6ea60e95e0f3090ebfe82435eb41dfe"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/HEPTA_PATCH.md",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e5e84db45653cca5225e48aec51035402207535c"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e5e84db45653cca5225e48aec51035402207535c"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/LICENSE-APACHE",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "47f6e38f542232e602b77a4c61d86621b3ba8684"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "47f6e38f542232e602b77a4c61d86621b3ba8684"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/LICENSE-MIT",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "c32f440ba5ca5030d7893c150d4b8206b729995d"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c32f440ba5ca5030d7893c150d4b8206b729995d"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/README.md",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "dd755c72472f01103975dfa9c161525711bdec44"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dd755c72472f01103975dfa9c161525711bdec44"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/examples/cli.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f0b39a4fa029fd218b0c91ac6eb66f4450942569"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f0b39a4fa029fd218b0c91ac6eb66f4450942569"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/examples/ios.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "43e0b3dc5f7e8df8f096ff7d6746fa63871ff8d8"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "43e0b3dc5f7e8df8f096ff7d6746fa63871ff8d8"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/release.toml",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "6f9249719bb176f241b9c6c0c3317c5b133f7dd9"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6f9249719bb176f241b9c6c0c3317c5b133f7dd9"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/credential.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1b7ccad986ae1eb8b2fab219949f728197814d44"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1b7ccad986ae1eb8b2fab219949f728197814d44"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/error.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7417792dd37f7e924c7fb866d39af08d70c5fe9e"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7417792dd37f7e924c7fb866d39af08d70c5fe9e"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/ios.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "d6528baa124540f410f61e839feb9823ab5dabb7"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d6528baa124540f410f61e839feb9823ab5dabb7"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/keyutils.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8e7b06620ab433523fe9fd9b8ff0054802400d98"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8e7b06620ab433523fe9fd9b8ff0054802400d98"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/keyutils_persistent.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "25e5510c2c604b5e33858d8f700b17abf360eae4"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "25e5510c2c604b5e33858d8f700b17abf360eae4"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/lib.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "9243311fd23903e57f8b8a2e90bd694feeb0a488"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9243311fd23903e57f8b8a2e90bd694feeb0a488"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/macos.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "93bf1c49ab526bbe2e6c066342fc18a771b31881"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "93bf1c49ab526bbe2e6c066342fc18a771b31881"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/mock.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f9a32e0ecde5596d87d350ad0a0723e2b3553630"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f9a32e0ecde5596d87d350ad0a0723e2b3553630"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/secret_service.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "f8cffdf9b3c97a934a84c298649af18d8be2f4ae"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f8cffdf9b3c97a934a84c298649af18d8be2f4ae"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/src/windows.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "a4dcf0038ee8e46c020cf72d294e56b03cf6b45f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a4dcf0038ee8e46c020cf72d294e56b03cf6b45f"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/tests/basic.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ca3ab197cc53f989d6b53cce27fd801f83a993c8"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ca3ab197cc53f989d6b53cce27fd801f83a993c8"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/tests/common/mod.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "57c4b7079ff68e196377756dda74a102fb72ce5d"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "57c4b7079ff68e196377756dda74a102fb72ce5d"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/keyring-3.6.3/tests/threading.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "ada7ff026dbce3c61f1a39fb1c944f9194b319fd"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ada7ff026dbce3c61f1a39fb1c944f9194b319fd"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/ciphers.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "377793f191fc531a1ccbc0fbde5fdaecb7067fed"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c97aa4322b49c0bd97defbe48294ed14218bfd13"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dde331d09fdcffa9b44daed0d9cada0993586b65"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/attachments.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "29bcc503cb965fe03170c5128008b33318d32795"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd7f26ddbeee90d9e6eb05eb782184d27c5dcb38"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e84d847c63310e750f279ff59c0ffb837ad906a3"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/key_export.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "74d670ec65b0989f37eca948706cc3f50da567d8"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7b5d47c291d12287f4ee927d6ee507de9187b0e0"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f53197f4b008a9b44372a60a03a1449f632de67f"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false
+      },
+      {
+        "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/secret_storage.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "88c5f2e123f6f772d323e446d27de7dc099a8ee2"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b091b9896959cea8304b9d734ce99f58a647405d"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4bcdb20064597c0437fc5d50256aa1fc0cff7a91"
+          }
+        },
+        "exact_original_parent_matches": [],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false
+      },
+      {
+        "path": "codex-rs/utils/pty/src/unix_io.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "9cb344021e40e43c7b3a6c3d76189d6b69508e37"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "315c2b656afd7f999d917ba3139f874b69c9a67c"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9cb344021e40e43c7b3a6c3d76189d6b69508e37"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7ed6db30ee12b8d580b378c7e9bc3f4c83f8119f",
+          "bytes": 4679,
+          "sha256": "38b308115bd016edbf2bfa84826cee66db922408cc546ed977c25018a1ed622e"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7ed6db30ee12b8d580b378c7e9bc3f4c83f8119f"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current AsyncFd owns the File around the duplicated descriptor and preserves nonblocking, readiness and cancellation behavior. The original I/O ownership effect remains; explanatory wording differs."
+      },
+      {
+        "path": "codex-rs/utils/pty/src/win/conpty.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1ca8356ba1cc27e8003e33bdbdb663194ca0e2ad"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c147b6d106bdced44dec62aed147b8ddd127a433"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1ca8356ba1cc27e8003e33bdbdb663194ca0e2ad"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "122daf1bbf19b9c2a115bcda5842cf68a8ad7231",
+          "bytes": 6112,
+          "sha256": "66842e4f146a085d90e562573d6b69ee703c9ee6f8138df72c3b1a13d108eca4"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "122daf1bbf19b9c2a115bcda5842cf68a8ad7231"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current raw_handle().cast() retains the original explicit opaque handle boundary and existing Windows behavior."
+      },
+      {
+        "path": "codex-rs/utils/pty/src/win/procthreadattr.rs",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "60e230a5ea7bb1fe3903c36c4d2ee2b42ae79116"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6b4726afccc327d037c7260715f29a5b68c9f7c9"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "60e230a5ea7bb1fe3903c36c4d2ee2b42ae79116"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "602c417a5d95d6751dbef9314eacb226c702ceaa",
+          "bytes": 5070,
+          "sha256": "2b6ebe74b9ab378e6eeba778b6a8d298d15b64024eb6dc31dab05e573464a103"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "602c417a5d95d6751dbef9314eacb226c702ceaa"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": true,
+        "source_disposition": "Current winapi::ctypes::c_void retains the original FFI type boundary. Keep the later job-list attachment and its current behavior."
+      },
+      {
+        "path": "codex-rs/v8-poc/BUILD.bazel",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "075774aaa59c1d0caa264880256fc63648d06492"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2eb9c48d5a7fcf8a44e2740d71378ed6e2d494d0"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "075774aaa59c1d0caa264880256fc63648d06492"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e7d9c59c5feab97aa004c4e04c5a109834826791",
+          "bytes": 465,
+          "sha256": "1838193f9f7df057e1a99c6ef935ed76f25c43fea953ec85e82f1750336bd696"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "e7d9c59c5feab97aa004c4e04c5a109834826791"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "defs.bzl",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "882acd5e4a285df54cf24d4a66080c709f9d1e0a"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "443b19d0688ec916051624626d10a69d4fb92b19"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "882acd5e4a285df54cf24d4a66080c709f9d1e0a"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+          "bytes": 35262,
+          "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "patches/zstd-sys_windows_msvc_include_dirs.patch",
+        "original_merge": null,
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9655ff3cea74d63e88c874669d421f0d212fa7c0"
+          },
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": null
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "319665243a105502e68a3d43659f41d4007c9ec3",
+          "bytes": 632,
+          "sha256": "020b7dec9a45a471f77f3d3c996e0f5426b9cfd5a8c313510253ba46540b9e46"
+        },
+        "previous_cb3": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "319665243a105502e68a3d43659f41d4007c9ec3"
+        },
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/BUILD.bazel",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "5cec9a758cb3c4a35355025d15fdeef09af4738e"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5cec9a758cb3c4a35355025d15fdeef09af4738e"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/README.md",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7559be9312deca95ebe6a3dae89073ffbf377c9b"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7559be9312deca95ebe6a3dae89073ffbf377c9b"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/close_range.patch",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "7fab01bc7b8a2a5e328f9cd7b747a208a9971a37"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7fab01bc7b8a2a5e328f9cd7b747a208a9971a37"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/config.h",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "fccdc03c58ad0f8fb719908cf667b0c3f021c336"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fccdc03c58ad0f8fb719908cf667b0c3f021c336"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/dbus-arch-deps.h",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "8a404776942fbfecaca9899c02be23bb3eefa03f"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8a404776942fbfecaca9899c02be23bb3eefa03f"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/dbus.BUILD.bazel",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "591a07f97cb3cae834bc2a944e94096e71b41267"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "591a07f97cb3cae834bc2a944e94096e71b41267"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      },
+      {
+        "path": "third_party/dbus/native_identity_test.c",
+        "original_merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "1103194b976962bb8efed080a673e2b2d278e14b"
+        },
+        "original_parent_states": {
+          "2faf51d0565117589605db7a40c231047b49f255": null,
+          "dc28e90b782590d296f862d4e485a53b7c22ee68": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1103194b976962bb8efed080a673e2b2d278e14b"
+          }
+        },
+        "exact_original_parent_matches": [
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ],
+        "current_185": null,
+        "previous_cb3": null,
+        "unchanged_since_cb3": true,
+        "current_exact_original": false,
+        "ordinary_rust": false,
+        "source_disposition": {
+          "status": "EXACT_INHERITED_PARENT_STATE",
+          "retained_parent_states": [
+            "dc28e90b782590d296f862d4e485a53b7c22ee68"
+          ],
+          "decision": "Preserve current separately reviewed source, dependencies, policy and build files. This original merge introduces no unique state at this path; the exact original state remains in true parent history. No obsolete workflow is activated or old vendor dependency reintroduced."
+        }
+      }
+    ],
+    "ordinary_source_rebinding_diffs": [
+      {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "diff_path": "/home/qq/hepta-private-ci-cohort-audit-da3-4c0-7e588/185-rebinding-diffs/codex-rs/hepta-supervisor/tests/restart_budget.rs.patch",
+        "bytes": 1387,
+        "sha256": "119106b2e163fccc38e842ebd86160e6660fac0f350f59941dc5d91dc8abc385",
+        "text": "diff --git a/codex-rs/hepta-supervisor/tests/restart_budget.rs b/codex-rs/hepta-supervisor/tests/restart_budget.rs\nindex a27100074e..c90d009b7b 100644\n--- a/codex-rs/hepta-supervisor/tests/restart_budget.rs\n+++ b/codex-rs/hepta-supervisor/tests/restart_budget.rs\n@@ -246,8 +246,29 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(\n                     SupervisorEventKind::AutomaticRestartQueued { attempt }\n                         if *attempt == expected_attempt\n                 ))\n         );\n+        let snapshot = supervisor.snapshot(&agent_id).expect(\"snapshot\");\n+        assert_eq!(\n+            snapshot\n+                .events\n+                .iter()\n+                .filter(|event| matches!(\n+                    &event.kind,\n+                    SupervisorEventKind::AutomaticRestartQueued { attempt }\n+                        if *attempt == expected_attempt\n+                ))\n+                .count(),\n+            1\n+        );\n+        assert_eq!(\n+            snapshot\n+                .events\n+                .iter()\n+                .filter(|event| matches!(event.kind, SupervisorEventKind::RestartQueued))\n+                .count(),\n+            index + 1\n+        );\n         assert_eq!(control.spawn_count(&agent_id), index + 1);\n \n         assert_eq!(\n             supervisor.tick(now + delay - Duration::from_millis(1)),\n"
+      }
+    ],
+    "complete_novel_closure_from_fresh_GitHub_compare": [
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3"
+    ],
+    "protected": {
+      "bytes": 86389,
+      "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+      "count": 2009,
+      "intersection": []
+    },
+    "no_lazy_fetch": true,
+    "remote_git_ref_mutations": false
+  }
+}

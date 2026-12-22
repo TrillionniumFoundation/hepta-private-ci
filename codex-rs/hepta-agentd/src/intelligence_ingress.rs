@@ -6,8 +6,10 @@
 //! those inputs from the already-durable RunStart record and the current owner
 //! generation.
 
+use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CanonicalPolicyProfileV1;
 use codex_hepta_intuition::ScoringCommitmentV2;
@@ -18,6 +20,10 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
+use crate::AgentdPublishedRunStartV1;
+
+#[path = "intelligence_ingress_authoritative.rs"]
+mod authoritative;
 
 /// Host-owned authenticated product material for the intuition stage.
 ///
@@ -32,6 +38,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 
@@ -60,21 +69,8 @@ impl AgentdIntelligenceInvocationV1 {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<(), AgentdError> {
+        validate_request_identity(&self.request, identity, record)?;
         let snapshot = &record.snapshot;
-        if self.request.run_id != snapshot.run_id
-            || self.request.snapshot.objective_digest() != snapshot.objective_digest
-            || self.request.snapshot.authority_epoch() != snapshot.authority_epoch
-            || self.request.snapshot.body_generation().get() != snapshot.generation
-            || self.request.legal_candidates.state_digest != snapshot.objective_digest
-            || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
-            || snapshot.fence_digest.to_string()
-                != crate::state::objective_run_fence(identity, snapshot.generation)
-        {
-            return Err(AgentdError::Invalid(
-                "canonical intelligence invocation does not match the durable RunStart identity"
-                    .to_string(),
-            ));
-        }
 
         if let Some(product) = &self.intuition_product {
             let request = &self.inputs.intuition_request;
@@ -119,16 +115,73 @@ impl AgentdIntelligenceInvocationV1 {
     }
 }
 
+fn validate_request_identity(
+    request: &CanonicalIntelligenceRunRequestV1,
+    identity: &AgentdIdentity,
+    record: &RunStartRecordV1,
+) -> Result<(), AgentdError> {
+    let snapshot = &record.snapshot;
+    if request.run_id != snapshot.run_id
+        || request.snapshot.objective_digest() != snapshot.objective_digest
+        || request.snapshot.authority_epoch() != snapshot.authority_epoch
+        || request.snapshot.body_generation().get() != snapshot.generation
+        || request.legal_candidates.state_digest != snapshot.objective_digest
+        || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
+        || snapshot.fence_digest.to_string()
+            != crate::state::objective_run_fence(identity, snapshot.generation)
+    {
+        return Err(AgentdError::Invalid(
+            "canonical intelligence invocation does not match the durable RunStart identity"
+                .to_string(),
+        ));
+    }
+    Ok(())
+}
+
 /// Composition seam for the seven canonical intelligence owners.
 ///
 /// Implementations are host-owned and must derive current stage inputs from
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// Providers receive the host's exact record and original publication receipt.
+/// External adapters must accept this borrowed view; it supplies no authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+}
+
+#[cfg(test)]
+#[path = "intelligence_ingress_tests.rs"]
+mod tests;
+
+/// Commit to the exact owner request without granting admission or effect authority.
+/// Candidate order is canonicalized by the existing bounded legal-set validator.
+pub(crate) fn canonical_intelligence_request_digest_v1(
+    request: &CanonicalIntelligenceRunRequestV1,
+) -> Result<Digest32, CanonicalIntelligenceError> {
+    let legal = build_legal_candidates(request.legal_candidates.clone())?;
+    let run_id = request.run_id.as_str().as_bytes();
+    let run_id_len =
+        u32::try_from(run_id.len()).map_err(|_| CanonicalIntelligenceError::Arithmetic)?;
+    let mut bytes = b"hepta.agentd.canonical-intelligence-request.v1\0".to_vec();
+    bytes.extend_from_slice(&run_id_len.to_be_bytes());
+    bytes.extend_from_slice(run_id);
+    bytes.extend_from_slice(request.snapshot.digest().as_array());
+    bytes.extend_from_slice(legal.candidate_set_digest.as_array());
+    for value in [
+        request.budget.total_micros,
+        request.budget.objective_micros,
+        request.budget.utility_micros,
+        request.budget.neural_micros,
+        request.budget.prompt_micros,
+        request.budget.intuition_micros,
+        request.budget.context_micros,
+        request.budget.evaluation_micros,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    Ok(Digest32::of_bytes(&bytes))
 }

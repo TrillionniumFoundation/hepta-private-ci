@@ -735,6 +735,8 @@ impl RuntimeModuleSupervisorV1 {
         Ok(snapshot)
     }
 
+    /// Restore only stateless, effect-free content. The verified regression
+    /// token does not replace a current domain-owner migration/handoff witness.
     pub fn rollback_verified(
         &mut self,
         module_id: &StableId,
@@ -778,6 +780,14 @@ impl RuntimeModuleSupervisorV1 {
             return Err(RuntimeModuleRegistryError::InvalidLifecycleTransition.into());
         }
         witness.validate_for(&record.abi)?;
+        // Do not record readiness before the incumbent's obligations are met.
+        if let Some(predecessor) = record.abi.predecessor_generation {
+            let previous = self
+                .registry
+                .record(module_id, predecessor)
+                .ok_or(RuntimeModuleRegistryError::UnknownPredecessor)?;
+            witness.validate_for(&previous.abi)?;
+        }
         let candidate_digest = record.abi.candidate_artifact_digest;
         let pending_topology = self
             .pending_topologies
@@ -996,13 +1006,18 @@ mod tests {
         let temp = tempfile::tempdir().expect("temp");
         let mut supervisor = RuntimeModuleSupervisorV1::new();
         supervisor
-            .register_bootstrap(abi(1, "v1", None))
+            .register_bootstrap(abi(
+                /*generation_value*/ 1, "v1", /*predecessor*/ None,
+            ))
             .expect("bootstrap");
         supervisor
-            .register_shadow_for_test(abi(2, "v2", Some((1, "v1"))), digest("selection"))
+            .register_shadow_for_test(
+                abi(/*generation_value*/ 2, "v2", Some((1, "v1"))),
+                digest("selection"),
+            )
             .expect("shadow");
         supervisor
-            .enter_canary(&id("memory.retrieval"), generation(2))
+            .enter_canary(&id("memory.retrieval"), generation(/*value*/ 2))
             .expect("canary");
 
         let file = std::fs::OpenOptions::new()
@@ -1016,8 +1031,8 @@ mod tests {
             domain_id: id("memory-ledger"),
             source_writer: id("memory.retrieval"),
             target_writer: id("memory.retrieval"),
-            old_generation: generation(1),
-            new_generation: generation(2),
+            old_generation: generation(/*value*/ 1),
+            new_generation: generation(/*value*/ 2),
             authority_epoch: 7,
             migration_plan_digest: digest("migration"),
             schema_digest: digest("schema"),
@@ -1046,15 +1061,19 @@ mod tests {
         let snapshot = supervisor
             .promote_after_writer_handoff(
                 &id("memory.retrieval"),
-                generation(2),
+                generation(/*value*/ 2),
                 digest("canary"),
                 journal.checkpoint(),
             )
             .expect("promote");
-        assert_eq!(snapshot.active[0].generation, generation(2));
+        assert_eq!(snapshot.active[0].generation, generation(/*value*/ 2));
     }
 }
 
 #[cfg(test)]
 #[path = "module_runtime_safety_tests.rs"]
 mod safety_tests;
+
+#[cfg(test)]
+#[path = "module_runtime_predecessor_tests.rs"]
+mod predecessor_tests;

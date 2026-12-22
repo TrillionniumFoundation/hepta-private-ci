@@ -24,13 +24,16 @@ env:
 
 jobs:
   qualification:
-    name: Architecture convergence (${{ matrix.lane }})
+    name: Architecture convergence (${{ matrix.lane }}, ${{ matrix.suite }})
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+        # Keep the original time limit for each complete suite.
+        # Required waits for both suites and both exact-candidate lanes.
+        suite: [boundaries, process-lifecycle]
     steps:
       - name: Check out exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -38,17 +41,6 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
-      - name: Fetch exact qualification history
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          args=(--full-history --commit "$SOURCE_SHA")
-          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
-            args+=(--commit "$BASE_SHA")
-          fi
-          python3 scripts/hepta_ci_history.py "${args[@]}"
       - name: Verify GitHub prospective merge ref matches this exact candidate
         if: matrix.lane == 'base-merge'
         env:
@@ -87,18 +79,38 @@ jobs:
             exit 1
           fi
           actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
+          printf 'merge_identity_snapshot=true\n' >> "$identity_log"
+          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
+          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
+      - name: Fetch exact qualification history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--full-history --commit "$SOURCE_SHA")
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            args+=(--commit "$BASE_SHA")
+          fi
+          python3 scripts/hepta_ci_history.py "${args[@]}"
+      - name: Verify captured prospective merge tree
+        if: matrix.lane == 'base-merge'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GITHUB_PROSPECTIVE_MERGE_SHA"
+          test -n "$GITHUB_PROSPECTIVE_MERGE_TREE"
+          identity_log="$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.txt"
           if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
             echo "::error title=Architecture merge tree computation failed::Cannot construct the frozen source/base merge; keep this gate failed"
             exit 1
           fi
-          printf 'actual_tree=%s\nexpected_tree=%s\n' "$actual_tree" "$expected_tree" >> "$identity_log"
-          if ! test "$actual_tree" = "$expected_tree"; then
+          printf 'actual_tree=%s\nexpected_tree=%s\n' "$GITHUB_PROSPECTIVE_MERGE_TREE" "$expected_tree" >> "$identity_log"
+          if ! test "$GITHUB_PROSPECTIVE_MERGE_TREE" = "$expected_tree"; then
             echo "::error title=Architecture merge tree mismatch::GitHub merge tree is not the deterministic frozen source/base merge; keep this gate failed"
             exit 1
           fi
           printf 'exact_merge_identity_match=true\n' >> "$identity_log"
-          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
-          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
       - name: Construct the canonical prospective merge
         id: synthetic
         if: matrix.lane == 'base-merge'
@@ -153,7 +165,14 @@ jobs:
       - name: Repository-control rejection regressions
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_prospective_merge_identity
+      - name: Original CellSplit measurement and observation regressions
+        if: matrix.suite == 'boundaries'
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-matrix-capture.json" --minimum-tests 8 -- python3 -m unittest discover -v -s .github/scripts -p test_hepta_cell_split_matrix_capture.py
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-performance.json" --minimum-tests 12 -- python3 -m unittest discover -v -s .github/scripts -p test_hepta_cell_split_perf_gate.py
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-evidence-observer.json" --minimum-tests 15 -- python3 -m unittest discover -v -s .github/scripts -p test_hepta_cell_split_evidence_observer.py
       - name: Prepare native prerequisites
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         run: |
@@ -204,19 +223,20 @@ jobs:
           fi
           exit "$locked_status"
       - name: Inference owner regressions and streaming digest
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-types
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-scale.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve -- --ignored --nocapture --test-threads=1
       - name: Durable operation and external-effect recovery
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/operations.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operations
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/automation-owner.json" --minimum-tests 43 -- just test --locked -p codex-hepta-automation --lib --status-level pass
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/retirement.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-automation --test retirement_recovery
       - name: Module lifecycle generations and migration rollback
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/stateless-lifecycle.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane repeated_read_only_add_replace_retire_preserves_dispatch_and_generation_fences
@@ -227,23 +247,63 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/runtime-module-abi.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane module_runtime
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/runtime-module-supervisor.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor module_runtime
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/writer-handoff-generations.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor writer_handoff
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor -- --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-prod-feature-build.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --features cell-split-supervisor-port --lib
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-original-control-non-test-deny.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --test cell_split_finalizer_non_test_gate -- --nocapture --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-original-one-shot-no-replay.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --features cell-split-supervisor-port --lib real_journal_port_finalizes_authenticated_fourth_step_and_reopens -- --nocapture --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-intent-recovery.json" --minimum-tests 2 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --test signed_intent_recovery
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/topology-contract.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-types topology
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/topology-proposal.json" --minimum-tests 1 -- just test --locked -p codex-hepta-plasticity --lib
       - name: Objective and prompt policy convergence
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.objective == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.objective == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/objective-contract.json" --minimum-tests 1 -- python3 -m unittest -v scripts.test_hepta_objective_contracts
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/objective.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-objective
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/prompt.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-prompt-optimizer
       - name: Converged authority and browser semantics
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/final-use.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-contracts --test final_use_linearization
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/browser.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd browser_servo
+      - name: Fail-closed CellSplit physical CNS Control transaction regression
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-runtime -- --check
+          # Verify production cfg independently of the test-only CNS library.
+          # Compile-only evidence never authorizes a physical split.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-prod-feature-compile.json" --minimum-tests 0 -- cargo check --locked --all-targets --manifest-path codex-rs/Cargo.toml -p codex-hepta-runtime --features cell-split-cns-port
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-runtime-default.json" --minimum-tests 39 -- just test --locked -p codex-hepta-runtime --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-atomic-control-gate.json" --minimum-tests 65 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --retries 0 --test-threads 1 --status-level pass --success-output immediate
+      - name: Original Control NDU publication and abrupt-exit recovery
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        run: |
+          set -euo pipefail
+          # Preserve every original owner case, including process-exit and SIGKILL.
+          # Run the complete group serially through the repository test recipe.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/control-ndu-atomic-owner.json" --minimum-tests 30 -- just test --locked -p codex-hepta-control-plane --lib ndu_publication --retries 0 --test-threads 1 --status-level pass --success-output immediate
+      - name: Original CellSplit execution owner continuity regressions
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.lifecycle == 'true' || steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        run: |
+          set -euo pipefail
+          # Run all 67 current Unix owner cases, retaining the original 60/58
+          # identities, and independently require all four named regressions.
+          # Keep these guards on lifecycle-only changes and both candidate lanes.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-owner.json" --minimum-tests 67 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(cell_split_execution_owner::tests::)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-posteffect-invalid-ack.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::original_effect_with_invalid_ack_is_ambiguous_until_signed_cold_reconcile)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-negative-double-collect.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::verified_incomplete_status_double_checks_original_after_live_prefix_readback)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-final-negative-local-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::final_negative_rpc_cannot_return_healthy_incomplete_after_local_frame_mutation)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-final-selector-local-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::final_admission_callback_cannot_mutate_frozen_or_committed_state_before_prepare)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+      - name: Original CellSplit post-effect readback ambiguity
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.lifecycle == 'true' || steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        run: |
+          set -euo pipefail
+          # This original local regression does not authorize a physical split.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-posteffect-confirmation-ambiguous.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operator-acceptance --lib post_effect_live_readback_failure_is_ambiguous_until_reconciled -- --nocapture --test-threads=1
       - name: Selected-artifact adoption and explicit rollback
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.learning == 'true'
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.learning == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/selected-ranker.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_restores_it
@@ -252,14 +312,14 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/selector-role.json" --minimum-tests 1 -- just test --locked -p codex-hepta-intelligence-eval -E 'test(selector_and_rollback_are_opaque_independent_admissions)'
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/ledger.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-learning-ledger
       - name: Compiled service lifecycle and actual process restart
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
+        if: matrix.suite == 'process-lifecycle' && steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/runtime-tasks.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(runtime_tasks::tests)'
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/operation-timer-fence.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-automation --test operation_timer_fence
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/optional-process-restart.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd --test optional_module_restart forty_first_service -- --nocapture
       - name: Derived-view drift
-        if: steps.scope.outputs.derived == 'true'
+        if: matrix.suite == 'boundaries' && steps.scope.outputs.derived == 'true'
         run: |
           set -euo pipefail
           # Independent owner lanes remain in force; do not repeat their gates.
@@ -304,21 +364,21 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}-${{ matrix.suite }}
           path: ${{ runner.temp }}/hepta-command-records/*
           if-no-files-found: error
           retention-days: 30
 
   required:
     name: Architecture required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: qualification
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require both exact-candidate lanes
+      - name: Require every exact-candidate lane and suite
         env:
           RESULT: ${{ needs.qualification.result }}
         run: |
           test "$RESULT" = success
-          echo "All applicable exact-candidate lanes succeeded; identical-tree reuse includes source-head success."
+          echo "All applicable exact-candidate lanes and suites succeeded; identical-tree reuse includes source-head success."

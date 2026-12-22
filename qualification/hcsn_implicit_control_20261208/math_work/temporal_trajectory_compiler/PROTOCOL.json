@@ -1,0 +1,20 @@
+{
+  "schema": "hcsn.temporal-all-parameter-conditional-compilation.v1",
+  "purpose": "Construct the current 166-parameter QVI temporal network from supplied realizable boundary trajectories and output logits. No task labels, teacher parameters, or teacher observations are supplied to the compiler.",
+  "seed": 20261208883,
+  "training_context": {"sequences": 24, "steps": 32, "input_features": 5},
+  "holdout_contexts": [{"sequences": 12, "steps": 16}, {"sequences": 12, "steps": 64}],
+  "synthetic_inputs": "Independent Gaussian innovations plus independent per-sequence offsets and ramps, in five generic control features; these are not PenDigits samples or physical timestamps.",
+  "teacher": "One seeded finite parameter set in the current parameter shapes; softplus raw gains are below 20. The teacher is used solely to generate trajectories/logits and for independent qualification comparisons, never as a compiler input or prior.",
+  "target_fields_supplied": ["inputs", "boundaries", "target_logits"],
+  "reconstruction": "Recompute initial cubic reset deposition and every full active/age/escape law from the boundary kinematics, using the pinned dense NumPy oracle; recompute local Call/Risk fields at each current boundary.",
+  "solver": "Unregularized full-column-rank SVD: four lower 9-column rows, four upper 8-column rows, one 9-column multi-output readout. Strictly positive effective gains and strict finite sigmoid inverses; no clipping or ridge.",
+  "parameter_accounting": {"controllers": 68, "initial_boundaries": 8, "readout_and_offsets": 90, "total": 166},
+  "rank_relative_tolerance": 1e-12,
+  "row_residual_tolerance": "1e-10 + 1e-10 * maximum absolute target drive/logit",
+  "qualification_gates": {"maximum_parameter_recovery_error": 0.0001, "forced_reconstruction_vs_teacher_law": 1e-10, "forced_reconstruction_vs_teacher_observations": 1e-10, "holdout_boundary_error": 1e-8, "holdout_full_law_error": 1e-8, "holdout_logit_error": 1e-7, "mass_error": 1e-10},
+  "negative_controls": ["nonfinite input", "invalid boundary shape", "boundary outside open box", "incompatible initial boundary across samples", "inverse target outside box despite interior boundary states", "rank-deficient lower controller from zero input", "rank-deficient readout from repeated contexts", "inconsistent output logits with large residual", "valid kinematics generated with an inadmissible negative effective Call gain"],
+  "timing": "Separately report teacher target generation, target-law reconstruction, linear solve/decoding, autonomous validation and holdout generation/replay; report complete elapsed qualification time.",
+  "failure_policy": "Preserve failed qualification and rejection evidence; no adjustment of a gate to conceal failure.",
+  "claim_limit": "Conditional trajectory programming and identification of a known realizable teacher. Hidden paths/logit targets still have to be obtained. This is not raw-label learning, a general BP replacement, a continuum-gradient theorem, a multimodal-scale benchmark, or a training-speed advantage."
+}

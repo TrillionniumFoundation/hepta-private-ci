@@ -1,9 +1,16 @@
 import os
+import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
 
 from scripts.hepta_ci_scope import GROUPS, changed_paths, select
 
@@ -15,6 +22,11 @@ class ScopeTests(unittest.TestCase):
             "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
             "codex-rs/hepta-control-plane/src/lib.rs",
             "codex-rs/hepta-control-plane/Cargo.toml",
+            "codex-rs/hepta-cell-roles/src/control_wal.rs",
+            "codex-rs/hepta-cell-roles/src/control_wal_windows_identity_tests.rs",
+            "codex-rs/hepta-cell-roles/src/control_owner.rs",
+            "codex-rs/hepta-cell-roles/src/lib.rs",
+            "codex-rs/hepta-cell-roles/Cargo.toml",
         ):
             with self.subTest(path=path):
                 scope = select([path])
@@ -27,6 +39,10 @@ class ScopeTests(unittest.TestCase):
         for path in (
             "codex-rs/Cargo.lock",
             ".github/workflows/hepta-windows-scope-lane-wal.yml",
+            "codex-rs/utils/windows-private-state/src/lib.rs",
+            "codex-rs/utils/windows-private-state/tests/native_volume.rs",
+            ".github/scripts/run_windows_private_state.py",
+            ".github/scripts/test_windows_private_state_gate.py",
             "codex-rs/Cargo.toml",
         ):
             with self.subTest(path=path):
@@ -112,6 +128,29 @@ class ScopeTests(unittest.TestCase):
         self.assertFalse(scope["learning"])
         self.assertFalse(scope["objective"])
         self.assertFalse(scope["full_repo"])
+
+    def test_locked_rustix_v1_resolution_is_unified(self):
+        # Keep this workspace's rustix 1.x package and qualified dependency
+        # edges unified as a repository policy.
+        lock = tomllib.loads(
+            (Path(__file__).resolve().parents[2] / "codex-rs/Cargo.lock").read_text()
+        )
+        packages = lock["package"]
+        versions = {
+            package["version"]
+            for package in packages
+            if package["name"] == "rustix" and package["version"].startswith("1.")
+        }
+        self.assertEqual(len(versions), 1, f"split rustix v1 lock entries: {versions}")
+        (resolved_version,) = versions
+        for package in packages:
+            for dependency in package.get("dependencies", []):
+                if dependency.startswith("rustix 1."):
+                    self.assertEqual(
+                        dependency,
+                        f"rustix {resolved_version}",
+                        f"{package['name']} carries a stale rustix v1 edge",
+                    )
 
     def test_shared_types_and_agentd_keep_cross_domain_coverage(self):
         for path in [
@@ -293,6 +332,133 @@ class ScopeTests(unittest.TestCase):
             self.assertIn("codex-rs/hepta-infer-core/src/old.rs", paths)
             self.assertIn("docs/new name.md", paths)
             self.assertTrue(select(paths)["inference"])
+
+    def test_original_control_ndu_publication_suite_remains_serial_and_nonempty(self):
+        gate = (
+            Path(__file__).resolve().parents[2]
+            / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text(encoding="utf-8")
+        owner_key = "control-ndu-atomic-owner.json"
+        self.assertIn(owner_key, gate)
+        owner_line = next(line for line in gate.splitlines() if owner_key in line)
+        self.assertIn("--minimum-tests 30", owner_line)
+        self.assertIn("just test --locked -p codex-hepta-control-plane", owner_line)
+        self.assertIn("--lib ndu_publication --retries 0 --test-threads 1", owner_line)
+
+
+class ArchitectureJobSplitTests(unittest.TestCase):
+    suites = ("boundaries", "process-lifecycle")
+    native_steps = {
+        "Inference owner regressions and streaming digest": ("boundaries", "inference"),
+        "Durable operation and external-effect recovery": ("boundaries", "effects"),
+        "Module lifecycle generations and migration rollback": (
+            "boundaries",
+            "lifecycle",
+        ),
+        "Objective and prompt policy convergence": ("boundaries", "objective"),
+        "Converged authority and browser semantics": ("boundaries", "effects"),
+        "Fail-closed CellSplit physical CNS Control transaction regression": (
+            "boundaries",
+            "native",
+        ),
+        "Original Control NDU publication and abrupt-exit recovery": (
+            "boundaries",
+            "native",
+        ),
+        "Selected-artifact adoption and explicit rollback": ("boundaries", "learning"),
+        "Compiled service lifecycle and actual process restart": (
+            "process-lifecycle",
+            "lifecycle",
+        ),
+    }
+
+    def workflow(self):
+        return (
+            Path(__file__).resolve().parents[2]
+            / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text(encoding="utf-8")
+
+    def blocks(self):
+        blocks = {}
+        for block in self.workflow().split("\n      - ")[1:]:
+            first, _, body = block.partition("\n")
+            if first.startswith("name: "):
+                blocks[first.removeprefix("name: ")] = body
+        return blocks
+
+    def test_every_native_boundary_runs_in_exactly_one_suite_with_its_original_scope(
+        self,
+    ):
+        blocks = self.blocks()
+        outputs = set()
+        for name, (expected_suite, expected_scope) in self.native_steps.items():
+            with self.subTest(step=name):
+                block = blocks[name]
+                condition = next(
+                    line.strip().removeprefix("if: ")
+                    for line in block.splitlines()
+                    if line.strip().startswith("if: ")
+                )
+                match = re.fullmatch(
+                    r"matrix\.suite == '([^']+)' && "
+                    r"steps\.execution\.outputs\.run_native == 'true' && "
+                    r"steps\.scope\.outputs\.(\w+) == 'true'",
+                    condition,
+                )
+                self.assertIsNotNone(match, condition)
+                assert match is not None
+                suite, scope = match.groups()
+                self.assertEqual((suite, scope), (expected_suite, expected_scope))
+                for run_native in (False, True):
+                    for affected in (False, True):
+                        executions = sum(
+                            lane == suite and run_native and affected
+                            for lane in self.suites
+                        )
+                        self.assertEqual(executions, int(run_native and affected))
+                records = re.findall(
+                    r'--output "\$RUNNER_TEMP/hepta-command-records/([^"/]+)"',
+                    block,
+                )
+                self.assertTrue(records, name)
+                for record in records:
+                    self.assertNotIn(record, outputs, record)
+                    outputs.add(record)
+
+    def test_process_suite_keeps_all_three_original_nonempty_execution_commands(self):
+        block = self.blocks()["Compiled service lifecycle and actual process restart"]
+        commands = [
+            line.strip() for line in block.splitlines() if "hepta_ci_exec.py" in line
+        ]
+        self.assertEqual(len(commands), 3)
+        for command in commands:
+            self.assertIn("--minimum-tests 1", command)
+            self.assertNotIn("--no-run", command)
+        self.assertIn(
+            "just test --locked -p codex-hepta-agentd --lib -E 'test(runtime_tasks::tests)'",
+            commands[0],
+        )
+        self.assertIn(
+            "-p codex-hepta-automation --test operation_timer_fence", commands[1]
+        )
+        self.assertIn(
+            "-p codex-hepta-agentd --test optional_module_restart forty_first_service -- --nocapture",
+            commands[2],
+        )
+
+    def test_all_candidate_suites_remain_required_with_distinct_evidence(self):
+        workflow = self.workflow()
+        self.assertIn("suite: [boundaries, process-lifecycle]", workflow)
+        self.assertIn("fail-fast: false", workflow)
+        self.assertIn("timeout-minutes: 60", workflow)
+        self.assertIn("needs: qualification", workflow)
+        self.assertIn("RESULT: ${{ needs.qualification.result }}", workflow)
+        self.assertIn('test "$RESULT" = success', workflow)
+        self.assertNotIn("continue-on-error", workflow)
+        self.assertIn(
+            "name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}-${{ matrix.suite }}",
+            workflow,
+        )
 
 
 if __name__ == "__main__":

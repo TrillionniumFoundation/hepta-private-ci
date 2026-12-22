@@ -15,6 +15,11 @@ use super::cell_parameter_bundle::CellParameterBundlePublishRequestV1;
 use super::cell_parameter_bundle::CellParameterBundleReceiptV1;
 use super::cell_parameter_bundle::CellParameterBundleV1;
 use super::cell_parameter_bundle::digest_head;
+use super::cell_parameter_bundle_wire::CellParameterBundleOwnerSnapshotWireV1;
+use super::cell_parameter_bundle_wire::CellParameterBundleWireErrorV1;
+use super::cell_parameter_bundle_wire::MAX_WIRE_BYTES;
+use super::cell_parameter_bundle_wire::decode_cell_parameter_bundle_owner_snapshot_v1;
+use super::cell_parameter_bundle_wire::encode_cell_parameter_bundle_owner_snapshot_v1;
 
 const MAX_BUNDLES: usize = 4_096;
 
@@ -56,6 +61,77 @@ impl CellParameterBundleOwnerV1 {
     #[must_use]
     pub fn records(&self) -> &[CellParameterBundleV1] {
         &self.records
+    }
+
+    /// Return the immutable receipts in sequence order for durable snapshots.
+    #[must_use]
+    pub fn receipts(&self) -> Vec<CellParameterBundleReceiptV1> {
+        let mut receipts: Vec<_> = self.receipts.values().cloned().collect();
+        receipts.sort_by_key(|receipt| receipt.sequence);
+        receipts
+    }
+
+    /// Encode the complete owner journal state. The bytes are a transport DTO;
+    /// decoding still rebuilds the CAS chain and replays every receipt.
+    pub fn snapshot_wire(&self) -> Result<Vec<u8>, CellParameterBundleWireErrorV1> {
+        encode_cell_parameter_bundle_owner_snapshot_v1(self)
+    }
+
+    /// Rebuild the complete record and receipt chain in canonical sequence
+    /// order. This checks internal consistency; it does not authenticate the
+    /// snapshot's origin or grant publication authority.
+    pub fn reopen_wire(bytes: &[u8]) -> Result<Self, CellParameterBundleWireErrorV1> {
+        let snapshot = decode_cell_parameter_bundle_owner_snapshot_v1(bytes)?;
+        Self::from_snapshot(snapshot)
+    }
+
+    /// Rebuild from the exact snapshot bytes independently retained by the
+    /// caller's trusted owner. This binding preserves operation identities;
+    /// a digest supplied by the snapshot itself is not sufficient.
+    pub fn reopen_wire_retained(
+        bytes: &[u8],
+        expected_snapshot_digest: Digest32,
+    ) -> Result<Self, CellParameterBundleWireErrorV1> {
+        if bytes.len() > MAX_WIRE_BYTES {
+            return Err(CellParameterBundleWireErrorV1::TooLarge);
+        }
+        if Digest32::of_bytes(bytes) != expected_snapshot_digest {
+            return Err(CellParameterBundleWireErrorV1::SnapshotDigestMismatch);
+        }
+        Self::reopen_wire(bytes)
+    }
+
+    pub(crate) fn from_snapshot(
+        snapshot: CellParameterBundleOwnerSnapshotWireV1,
+    ) -> Result<Self, CellParameterBundleWireErrorV1> {
+        let (scope_digest, head_digest, mut records, mut receipts) = snapshot.try_into_parts()?;
+        let mut owner = Self::new(scope_digest).map_err(CellParameterBundleWireErrorV1::Bundle)?;
+        if records.len() != receipts.len() {
+            return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+        }
+        records.sort_by_key(|record| record.identity.generation);
+        receipts.sort_by_key(|receipt| receipt.sequence);
+        for receipt in receipts {
+            let bundle = records
+                .iter()
+                .find(|bundle| bundle.bundle_id == receipt.bundle_id)
+                .ok_or(CellParameterBundleWireErrorV1::ReceiptMismatch)?
+                .clone();
+            let replayed = owner
+                .publish(CellParameterBundlePublishRequestV1 {
+                    operation_id: receipt.operation_id.clone(),
+                    expected_head_digest: receipt.predecessor_head_digest,
+                    bundle,
+                })
+                .map_err(CellParameterBundleWireErrorV1::Bundle)?;
+            if replayed != receipt {
+                return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+            }
+        }
+        if owner.head_digest != head_digest || owner.records != records {
+            return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+        }
+        Ok(owner)
     }
 
     #[must_use]

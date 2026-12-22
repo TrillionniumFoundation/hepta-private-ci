@@ -1070,6 +1070,19 @@ fn validate_snapshot_for_planning(
     {
         return Err(PlannerError::IncompleteSnapshot);
     }
+    // A summary can age out after collection while its explicit expiry remains
+    // in the future. Recheck freshness at every planning and grant boundary.
+    for summary in &snapshot.owner_summaries {
+        let age =
+            now_micros
+                .checked_sub(summary.observed_at_micros)
+                .ok_or(PlannerError::InvalidTime(
+                    "clock precedes owner observation",
+                ))?;
+        if age > snapshot.maximum_owner_age_micros {
+            return Err(PlannerError::SnapshotExpired);
+        }
+    }
     Ok(())
 }
 

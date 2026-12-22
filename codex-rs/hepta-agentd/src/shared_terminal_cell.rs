@@ -40,6 +40,10 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+// Keep the original tensor owner inside this replay owner without widening
+// the current private source, consumer or purpose fields.
+#[path = "shared_memory_training.rs"]
+pub(crate) mod shared_memory_training;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
@@ -84,7 +88,7 @@ impl SharedTerminalCellError {
 
 /// Immutable candidate with the exact source use and dataset retained for later
 /// revalidation. Exposing the artifact does not authorize adoption or an effect.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedTerminalCandidateV1 {
     artifact: TabularOperatorArtifactV1,
     dataset: DatasetSnapshotReceiptV3,
@@ -92,11 +96,28 @@ pub struct SharedTerminalCandidateV1 {
     source_relation: SharedTerminalSourceRelationV1,
     payload_digest: Digest32,
     payload_bytes: u64,
+    training_samples: usize,
 }
 
 impl SharedTerminalCandidateV1 {
     pub fn artifact(&self) -> &TabularOperatorArtifactV1 {
         &self.artifact
+    }
+
+    pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 {
+        &self.dataset
+    }
+
+    pub fn payload_digest(&self) -> Digest32 {
+        self.payload_digest
+    }
+
+    pub fn payload_bytes(&self) -> u64 {
+        self.payload_bytes
+    }
+
+    pub fn training_samples(&self) -> usize {
+        self.training_samples
     }
 
     /// Immutable original freeze receipt, including producer and projection cuts.
@@ -161,6 +182,39 @@ pub struct AgentdSharedReplayHostV1 {
 }
 
 impl AgentdSharedReplayHostV1 {
+    pub(crate) fn ridge_memory_owner(&self) -> &Arc<CognitiveStore> {
+        &self.source
+    }
+
+    pub(crate) fn ridge_host_with_scope(
+        &self,
+        parameter_scope: String,
+    ) -> Result<Self, SharedTerminalCellError> {
+        Self::new(
+            Arc::clone(&self.source),
+            self.consumer.clone(),
+            parameter_scope,
+            self.consumer.agent_id().clone(),
+        )
+    }
+
+    /// Require the exact purpose fixed by owner bootstrap. Scope strings have
+    /// no implicit family inheritance and a manifest cannot expand this grant.
+    pub(crate) fn require_parameter_scope(
+        &self,
+        expected: &str,
+    ) -> Result<(), SharedTerminalCellError> {
+        match &self.purpose {
+            SharedExperiencePurposeV1::Replay {
+                parameter_scope,
+                artifact_consumer,
+            } if parameter_scope == expected && artifact_consumer == self.consumer.agent_id() => {
+                Ok(())
+            }
+            _ => Err(SharedTerminalCellError::Binding("Replay parameter scope")),
+        }
+    }
+
     pub(crate) fn require_native_consumer(
         &self,
         agent_id: &AgentId,
@@ -200,6 +254,10 @@ impl AgentdSharedReplayHostV1 {
         })
     }
 
+    pub fn consumer_agent_id(&self) -> &AgentId {
+        self.consumer.agent_id()
+    }
+
     pub async fn train(
         &self,
         policy_id: &Sha256Digest,
@@ -212,6 +270,13 @@ impl AgentdSharedReplayHostV1 {
         let candidate = Self::fit_from_source(source, ledger, dataset, profile, now)?;
         self.revalidate(&candidate, ledger, now).await?;
         Ok(candidate)
+    }
+
+    pub(crate) async fn training_source(
+        &self,
+        policy_id: &Sha256Digest,
+    ) -> Result<SharedExperienceUseV1, SharedTerminalCellError> {
+        self.read_source(policy_id).await
     }
 
     pub(crate) async fn read_source(
@@ -249,12 +314,14 @@ impl AgentdSharedReplayHostV1 {
         }) {
             return Err(SharedTerminalCellError::Binding("decision source support"));
         }
+        let training_samples = frozen.sample_count();
         let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
         SharedTerminalCandidateV1::from_artifact(
             artifact,
             dataset,
             source,
             SharedTerminalSourceRelationV1::LegacyDirect,
+            training_samples,
         )
     }
 
@@ -304,7 +371,11 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner, clock.now()?)?;
+        let published = prepared.publish(owner, clock.now()?, &mut || {
+            clock.now().map_err(|_| {
+                codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError::ClockUnavailable
+            })
+        })?;
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
@@ -505,6 +576,24 @@ impl AgentdSharedReplayHostV1 {
             ));
         }
         Ok(())
+    }
+
+    pub(crate) async fn revalidate_training_source(
+        &self,
+        source: &SharedExperienceUseV1,
+    ) -> Result<(), SharedTerminalCellError> {
+        let current = self.training_source(source.policy_id()).await?;
+        if &current != source {
+            return Err(SharedTerminalCellError::Binding("source use changed"));
+        }
+        Ok(())
+    }
+
+    pub(crate) async fn revalidate_source(
+        &self,
+        candidate: &SharedTerminalCandidateV1,
+    ) -> Result<(), SharedTerminalCellError> {
+        self.revalidate_training_source(&candidate.source).await
     }
 
     async fn revalidate(

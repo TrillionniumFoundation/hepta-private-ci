@@ -1,0 +1,28 @@
+{
+  "schema": "hcsn.feedback-wellposedness-proof.v1",
+  "status": "Derived theorem with independent mathematical review; explicit hypotheses apply",
+  "proved": [
+    "Finite grid semidiscrete ODE: unique global Caratheodory solution, boundary box and full probability simplex invariant",
+    "Fully discrete current positive update: CFL/age/boundary conditions preserve nonnegative active+age+escape mass",
+    "Continuous half-line law: unique global regenerative marginal laws and deterministic boundary vector for finite feedback parameters and legal finite-first-moment initial laws",
+    "Continuous finite corridor: same global conclusion under overlapping-corridor and uniformly interior reset conditions, with a separate typed-exit CDF argument",
+    "Strict-delay continuum: no pathwise event accumulation and no positive-time event atoms",
+    "With positive-gap original active initialization: firing density locally bounded, while initial-age release measures may contain atoms"
+  ],
+  "not_proved": [
+    "Convergence of the joint centered-FV, age queue, spline reset and time-step discretization to either continuum law",
+    "Removal of the finite physical cap or a complete feedback truncation-error theorem",
+    "Convergence of discrete adjoints to continuum sensitivities",
+    "Uniform-in-time gradient bounds or contraction of arbitrary whole temporal networks",
+    "A global coupled QVI optimum or task/compute superiority"
+  ],
+  "certificate_kind": "Analytic coefficient calculation; no PDE simulation and no trained weights",
+  "numerical_api_review": "Initial rate-only grid certificate retained under history; current helper additionally checks physical grid divisibility and full spline support",
+  "primary_source": {
+    "url": "https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp115.pdf",
+    "version": "January 2004 UTS Research Paper 115",
+    "theorems": "Theorem 1; Lemma 1 tangent-line density comparison",
+    "journal_doi": "10.1239/jap/1110381372"
+  },
+  "review_note": "Independent agent checked the main theorem, weakly singular cohort estimates, initial-law distinction, semidiscrete theorem, and finite-corridor typed-exit argument; separate review record is maintained by repository_audit."
+}

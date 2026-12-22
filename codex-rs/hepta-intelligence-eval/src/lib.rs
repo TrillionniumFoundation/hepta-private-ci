@@ -1,6 +1,19 @@
 //! Independent deterministic candidate evaluation. Eligibility is not promotion.
 #![forbid(unsafe_code)]
 
+mod calibration_cycle_scope;
+mod calibration_preflight;
+pub use calibration_preflight::CalibrationPreflightDispositionV1;
+pub use calibration_preflight::CalibrationPreflightError;
+pub use calibration_preflight::SignedCalibrationPreflightDecisionV1;
+pub use calibration_preflight::SignedCalibrationPreflightRequestV1;
+pub use calibration_preflight::calibration_cycle_preflight_signing_payload_v2;
+pub use calibration_preflight::calibration_preflight_signing_payload_v1;
+pub use calibration_preflight::decide_with_signed_calibration_cycle_v2;
+pub use calibration_preflight::decide_with_signed_calibration_preflight_v1;
+#[cfg(test)]
+mod calibration_cycle_tests;
+
 #[cfg(any(test, feature = "trusted-inprocess-eval"))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
@@ -11,12 +24,59 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 mod artifact_product_runner;
+mod cell_role_qualification_replay;
+mod cell_split_automation;
+mod cell_split_evaluation;
+mod cell_split_lifecycle;
+mod cell_split_planner;
+mod cell_split_resources;
+
+#[cfg(test)]
+#[path = "cell_split_lifecycle_tests.rs"]
+mod cell_split_lifecycle_tests;
+
+#[cfg(test)]
+#[path = "cell_split_ledger_owner_tests.rs"]
+mod cell_split_ledger_owner_tests;
 mod closure;
 mod durable_holdout;
 mod fenced_holdout;
 mod fenced_holdout_file;
+mod holdout_envelope;
 mod holdout_file_lock;
 mod holdout_journal;
+mod paired_data;
+mod paired_plan;
+mod paired_runner;
+pub use paired_data::PairedArmV1;
+pub use paired_data::PairedBoundedIntervalV1;
+pub use paired_data::PairedDataV1;
+pub use paired_data::PairedManifestV1;
+pub use paired_data::PairedObservationV1;
+pub use paired_data::PairedSourceCaseV1;
+pub use paired_data::PairedStatisticsV1;
+pub use paired_data::PairedVersionV1;
+pub use paired_runner::PairedEvaluationError;
+pub use paired_runner::PairedEvaluationEvidenceSinkV1;
+pub use paired_runner::PairedEvaluationReceiptV1;
+pub use paired_runner::PairedFinalHoldoutProviderV1;
+pub use paired_runner::PublishedPairedEvaluationV1;
+pub use paired_runner::SignedPairedEvaluationV1;
+pub use paired_runner::evaluate_paired_full_information_v1;
+pub use paired_runner::paired_evaluation_signing_payload_v1;
+pub use paired_runner::paired_observation_signing_payload_v1;
+pub use paired_runner::paired_plan_signing_payload_v1;
+#[cfg(test)]
+mod paired_owner_tests;
+pub use holdout_envelope::HoldoutJournalRecordV2;
+pub use holdout_envelope::HoldoutJournalSnapshotV2;
+pub use holdout_envelope::HoldoutPlanEnvelopeV2;
+pub use holdout_envelope::HoldoutUseEnvelopeV2;
+pub use holdout_envelope::PairedHoldoutJournalReceiptV1;
+pub use paired_plan::FrozenPairedPlanV1;
+pub use paired_plan::PairedPlanSpecV1;
+pub use paired_plan::PairedProfileError;
+pub use paired_plan::freeze_paired_plan_v1;
 mod ndu_convergence;
 mod ndu_well_posedness;
 pub use durable_holdout::DurableFinalHoldoutJournalV1;
@@ -34,8 +94,18 @@ pub use fenced_holdout::HoldoutWriterFenceV1;
 pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
 mod ope;
+mod paired_policy_projection;
 mod product_cohort;
+mod product_evidence_file;
+mod product_execution_file;
+mod product_execution_store;
+mod product_publication;
+mod product_qualification_use;
+mod product_registration;
 mod product_runner;
+mod qualification_evidence_file;
+#[cfg(any(test, feature = "qualification-file-observation"))]
+mod qualification_file_observation;
 mod risk_budget;
 pub use risk_budget::BudgetedFinalHoldoutCasStoreV1;
 pub use risk_budget::FinalHoldoutRiskAnchorV1;
@@ -53,6 +123,53 @@ pub use artifact_product_runner::ProductArtifactIdentityV1;
 pub use artifact_product_runner::ProductArtifactPairV1;
 pub use artifact_product_runner::ProductArtifactPayloadV1;
 pub use artifact_product_runner::freeze_product_artifact_evaluation_plan_v1;
+pub use cell_role_qualification_replay::CELL_ROLE_QUALIFICATION_REPLAY_SCHEMA_V1;
+pub use cell_role_qualification_replay::CellRoleQualificationReplayV1;
+pub use cell_split_automation::CELL_SPLIT_TASKFLOW_ID_V1;
+pub use cell_split_automation::CellSplitAutomationErrorV1;
+pub use cell_split_automation::CellSplitAutomationExecutorV1;
+pub use cell_split_automation::CellSplitAutomationJournalOwnerV1;
+pub use cell_split_automation::CellSplitAutomationOutcomeV1;
+pub use cell_split_automation::CellSplitEffectObservationV1;
+pub use cell_split_automation::CellSplitEffectPhaseV1;
+pub use cell_split_automation::CellSplitEffectRequestV1;
+pub use cell_split_automation::CellSplitInMemoryJournalOwnerV1;
+pub use cell_split_automation::CellSplitLearningLedgerJournalOwnerV1;
+pub use cell_split_automation::CellSplitObservationStateV1;
+pub use cell_split_automation::CellSplitOwnerCompletionV1;
+pub use cell_split_automation::CellSplitProposalReceiptV1;
+pub use cell_split_automation::CellSplitProposalSignalInputsV1;
+pub use cell_split_automation::CellSplitProposalSignalV1;
+pub use cell_split_automation::CellSplitProposalSourceV1;
+pub use cell_split_automation::CellSplitProposalTriggerV1;
+pub use cell_split_automation::CellSplitRetirementReceiptV1;
+pub use cell_split_automation::CellSplitTaskFlowJournalOwnerV1;
+pub use cell_split_automation::run_cell_split_automation_v1;
+pub use cell_split_evaluation::CellSplitEvaluationErrorV1;
+pub use cell_split_evaluation::CellSplitEvaluationProfileV1;
+pub use cell_split_evaluation::CellSplitEvaluationRequestV1;
+pub use cell_split_evaluation::CellSplitLongHorizonEvaluationReceiptV1;
+pub use cell_split_evaluation::cell_split_bound_estimand_digest_v1;
+pub use cell_split_evaluation::cell_split_resource_observation_signing_payload_v2;
+pub use cell_split_evaluation::evaluate_cell_split_long_horizon_v1;
+pub use cell_split_lifecycle::CellSplitCanaryReceiptInputsV1;
+pub use cell_split_lifecycle::CellSplitCanaryReceiptV1;
+pub use cell_split_lifecycle::CellSplitEvaluationDispositionV1;
+pub use cell_split_lifecycle::CellSplitLifecycleErrorV1;
+pub use cell_split_lifecycle::CellSplitLifecycleEventV1;
+pub use cell_split_lifecycle::CellSplitLifecycleJournalV1;
+pub use cell_split_lifecycle::CellSplitLifecycleStateV1;
+pub use cell_split_planner::CellSplitGovernedPlannerV1;
+pub use cell_split_planner::CellSplitPlannerContextV1;
+pub use cell_split_planner::CellSplitPlannerErrorV1;
+pub use cell_split_planner::CellSplitProposalPolicyInputsV1;
+pub use cell_split_planner::CellSplitProposalPolicyV1;
+pub use cell_split_planner::CellSplitTelemetryObservationV1;
+pub use cell_split_planner::CellSplitTelemetrySourceV1;
+pub use cell_split_planner::cell_split_signal_from_telemetry_v1;
+pub use cell_split_planner::collect_cell_split_signal_v1;
+pub use cell_split_resources::CellSplitResourceEvidenceOriginV1;
+pub use cell_split_resources::CellSplitResourceReceiptV1;
 pub use closure::CrossFoldPartitionV1;
 pub use closure::CrossFoldPlanReceiptV1;
 pub use closure::CrossFoldPlanV1;
@@ -146,10 +263,53 @@ pub use ope::OpeEstimate;
 pub use ope::OpeInterval;
 pub use ope::OpePlan;
 pub use ope::OpeRow;
+pub use ope::PairedClusterIpsErrorV1;
+pub use ope::PairedClusterIpsEstimateV1;
+pub use ope::PairedClusterIpsPlanV1;
 pub use ope::estimate_cluster_intervals;
 pub use ope::estimate_ope;
+pub use ope::estimate_paired_cluster_ips_v1;
+pub use paired_policy_projection::PairedPolicyProjectionErrorV1;
+pub use paired_policy_projection::project_paired_policy_v1;
+pub use product_evidence_file::LockedFileProductEvidenceSinkV1 as LockedFileOriginalProductEvidenceSinkV1;
+pub use product_evidence_file::ProductPublicationRecoveryV1;
+pub use product_execution_file::LockedFileProductEvaluationExecutionErrorV1;
+pub use product_execution_file::LockedFileProductEvaluationExecutionStoreV1;
+pub use product_execution_file::ProductEvaluationExecutionAnchorV1;
+pub use product_execution_file::ReadOnlyProductEvaluationExecutionStoreV1;
+pub use product_execution_file::decode_original_product_evaluation_execution_image_v1;
+pub use product_execution_file::decode_original_product_evaluation_execution_records_v1;
+pub use product_execution_store::MAX_PRODUCT_EVALUATION_EXECUTION_BYTES_V1;
+pub use product_execution_store::ProductEvaluationExecutionClaimV1;
+pub use product_execution_store::ProductEvaluationExecutionKeyV1;
+pub use product_execution_store::ProductEvaluationExecutionStateV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreErrorV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreV1;
+pub use product_publication::LockedFileProductEvidenceSinkV1;
+pub use product_publication::ProductPublicationCheckpointV1;
+pub use product_publication::ProductPublicationLookupV1;
+pub use product_publication::ProductPublicationObservationV1;
+pub use product_publication::ProductPublicationStoreErrorV1;
+pub use product_qualification_use::revalidate_product_qualification_v1;
+pub use product_registration::AuthenticatedProductRegistrationV1;
+pub use product_registration::ProductRegistrationBindingV1;
+pub use product_registration::product_registration_signing_payload_v1;
 pub use product_runner::FinalHoldoutProviderV1;
+pub use product_runner::OnPolicyArmBindingV1;
+pub use product_runner::OnPolicyArmProvenanceV1;
+pub use product_runner::OnPolicyEvaluationArmInputsV1;
+pub use product_runner::OnPolicyPairContractV1;
+pub use product_runner::OnPolicyPairingContractV1;
+pub use product_runner::OnPolicyTemporalComparisonInputsV1;
+pub use product_runner::OriginalFinalHoldoutConsumptionV1;
+pub use product_runner::OriginalProductQualificationCommitmentsV1;
+pub use product_runner::ProductComparisonModeV1;
 pub use product_runner::ProductEvaluationError;
+pub use product_runner::ProductEvaluationPolicyBindingsV2;
+pub use product_runner::ProductEvaluationPolicyCommitmentsV2;
+pub use product_runner::ProductEvaluationPolicyContextV2;
+pub use product_runner::ProductEvaluationPolicyInputV2;
+pub use product_runner::ProductEvaluationPolicyV2;
 pub use product_runner::ProductEvaluationRunnerV1;
 pub use product_runner::ProductEvidenceSinkErrorV1;
 pub use product_runner::ProductFrozenEvaluationPlanV1;
@@ -162,8 +322,19 @@ pub use product_runner::ProductQualificationReceiptV1;
 pub use product_runner::ProductTemporalEvaluationReceiptV1;
 pub use product_runner::ProductTimingEvidenceV1;
 pub use product_runner::TemporalComparisonInputsV1;
+pub use product_runner::execution::OriginalProductEvaluationExecutionEvidenceV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestationRequestV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestorV1;
+pub use product_runner::execution::ProductEvaluationExecutionErrorV1;
+pub use product_runner::execution::ProductEvaluationExecutionRequestV1;
+pub use product_runner::execution::product_evaluation_execution_key_v1;
+pub use product_runner::freeze_paired_on_policy_product_evaluation_plan_v1;
 pub use product_runner::freeze_product_evaluation_plan_v1;
+pub use qualification_evidence_file::FileProductQualificationEvidenceSinkV1;
+pub use qualification_evidence_file::ProductQualificationEvidenceRecordV1;
+pub use qualification_evidence_file::read_product_qualification_evidence_v1;
 pub use self_evolution_selection::PreparedSelfEvolutionSelectionV1;
+pub use self_evolution_selection::ProductSelfEvolutionSelectionBindingV1;
 pub use self_evolution_selection::SelfEvolutionSelectionError;
 pub use self_evolution_selection::SelfEvolutionSelectionPolicyV1;
 pub use self_evolution_selection::SelfEvolutionSelectionReceiptV1;
@@ -172,7 +343,9 @@ pub use self_evolution_selection::VerifiedSelfEvolutionRollbackV1;
 pub use self_evolution_selection::VerifiedSelfEvolutionSelectionV1;
 pub use self_evolution_selection::admit_self_evolution_rollback_v1;
 pub use self_evolution_selection::admit_self_evolution_selection_v1;
+pub use self_evolution_selection::prepare_self_evolution_product_selection_v1;
 pub use self_evolution_selection::prepare_self_evolution_selection_v1;
+pub use self_evolution_selection::product_candidate_binding_payload_v1;
 pub use self_evolution_selection::rollback_signing_payload_v1;
 pub use self_evolution_selection::selection_signing_payload_v1;
 pub use sequential::DepthSupport;
@@ -312,10 +485,11 @@ fn evaluate(mut request: EvaluationRequest) -> Result<EvaluationReceipt, Error> 
         }
     }
 
-    let disposition = if !failed_metrics.is_empty() {
-        Disposition::Ineligible
-    } else if insufficient {
+    // A partial comparison retains known failures but is not a complete negative.
+    let disposition = if insufficient {
         Disposition::InsufficientEvidence
+    } else if !failed_metrics.is_empty() {
+        Disposition::Ineligible
     } else {
         Disposition::EligibleForFurtherReview
     };
@@ -419,3 +593,243 @@ pub use memory_citation_gate::MemorySnapshotCensusV1;
 pub use memory_citation_gate::VerifiedMemoryCitationGateV1;
 pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
+
+mod structural_comparison;
+pub use structural_comparison::FrozenStructuralComparisonV1;
+pub use structural_comparison::SignedStructuralComparisonDecisionV1;
+pub use structural_comparison::SignedStructuralComparisonV1;
+pub use structural_comparison::StructuralComparisonDispositionV1;
+pub use structural_comparison::StructuralComparisonErrorV1;
+pub use structural_comparison::StructuralComparisonObservationV1;
+pub use structural_comparison::StructuralMutationKindV1;
+pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
+pub use structural_comparison::structural_comparison_signing_payload_v1;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_calibration_cycle_evaluator;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_calibration_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_host::initialize_fixed_evaluator_key;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_host::run_fixed_calibration_evaluator;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_calibration_cycle_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_host_custody;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_cycle_host::HistoricalCalibrationRejectionV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_cycle_host::inspect_completed_calibration_rejection;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_cycle_host::resume_fixed_calibration_evaluation;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_calibration_cycle_host::run_fixed_calibration_cycle;
+
+mod task_execution_lineage;
+mod task_lineage;
+mod task_lineage_plan;
+pub use task_execution_lineage::TaskExecutionRegistrationV1;
+pub use task_execution_lineage::TaskExecutionWindowV1;
+pub use task_execution_lineage::TaskObservedOutcomeV1;
+pub use task_execution_lineage::TaskPredictionEventV1;
+pub use task_execution_lineage::TaskPredictionLineageV1;
+pub use task_lineage::FrozenTaskSourceLineageV1;
+pub use task_lineage::TaskCrossFoldInputsV1;
+pub use task_lineage::TaskLineageError;
+pub use task_lineage::TaskSourceRecordV1;
+pub use task_lineage::TaskSourceScopeV1;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_product_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_product_source;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_product_host::inspect_fixed_product_evaluation;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_generator_custody;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_public_development_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod paired_development_transport;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_public_development_host::run_fixed_public_development_measurement;
+#[cfg(all(test, target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_host_test_support;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod operational_registered_program_v3;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use operational_registered_program_v3::verify_registered_operational_program_v3;
+
+mod paired_supervised_estimate;
+mod paired_supervised_facade;
+mod paired_supervised_host_clock;
+mod paired_supervised_plan;
+mod paired_supervised_qualification;
+mod paired_supervised_registration;
+mod paired_supervised_runner;
+mod paired_supervised_scope;
+mod paired_supervised_values;
+pub use paired_supervised_estimate::PairedClassObservationV1;
+pub use paired_supervised_estimate::PairedNativeObservationV1;
+pub use paired_supervised_estimate::PairedObservationCutV1;
+pub use paired_supervised_estimate::PairedObservedMetricV1;
+pub use paired_supervised_estimate::PairedSupervisedEstimateV1;
+pub use paired_supervised_estimate::PairedTaskObservationV1;
+pub use paired_supervised_estimate::paired_observation_cut_signing_payload_v1;
+pub use paired_supervised_facade::RegisteredPairedEvaluationRunnerV1;
+pub use paired_supervised_plan::PairedBenchmarkPolicyV1;
+pub use paired_supervised_plan::PairedEvidenceMetricsV1;
+pub use paired_supervised_plan::PairedMetricContractV1;
+pub use paired_supervised_plan::PairedMetricKindV1;
+pub use paired_supervised_plan::PairedRuntimeBindingV1;
+pub use paired_supervised_plan::PairedSupervisedErrorV1;
+pub use paired_supervised_plan::PairedSupervisedPlanInputsV1;
+pub use paired_supervised_plan::PairedSupervisedPlanV1;
+pub use paired_supervised_plan::PairedTaskBindingV1;
+pub use paired_supervised_plan::freeze_paired_supervised_plan_v1;
+pub use paired_supervised_qualification::ProductPairedQualificationReceiptV1;
+pub use paired_supervised_registration::AuthenticatedPairedRegistrationV1;
+pub use paired_supervised_registration::paired_registration_signing_payload_v1;
+pub use paired_supervised_runner::ProductPairedEvaluationReceiptV1;
+pub use paired_supervised_runner::SignedPairedObservationCutV1;
+
+/// Protocol-specific entries for the registered supervised paired profile.
+/// The existing paired full-information profile keeps its crate-root entries.
+pub mod paired_supervised {
+    pub use super::paired_supervised_qualification::paired_evaluation_signing_payload_v1;
+    pub use super::paired_supervised_runner::PairedFinalHoldoutProviderV1;
+}
+
+#[cfg(test)]
+mod paired_supervised_boundary_tests;
+#[cfg(test)]
+mod paired_supervised_current_trust_tests;
+#[cfg(test)]
+mod paired_supervised_test_support;
+#[cfg(test)]
+mod paired_supervised_tests;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_paired_generator_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod paired_review_plan;
+mod qualification_archive_codec;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_paired_generator_host::run_fixed_paired_generator;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use paired_review_plan::PairedReviewSourcePlanV1;
+
+mod signed_admission;
+pub use signed_admission::SignedEligibilityAdmissionError;
+pub use signed_admission::SignedEligibilityAdmissionReceiptV1;
+pub use signed_admission::admit_signed_eligibility_v2;
+
+mod evaluation_transport_models;
+mod paired_review_plan_models;
+mod plasticity_untrusted_material_codec;
+mod self_iteration_evaluation_transport;
+mod self_iteration_frozen_consumer;
+mod self_iteration_preparation;
+pub use plasticity_untrusted_material_codec::decode_untrusted_plasticity_evaluation_v1;
+pub use plasticity_untrusted_material_codec::decode_untrusted_plasticity_learning_evidence_v1;
+pub use plasticity_untrusted_material_codec::encode_untrusted_plasticity_evaluation_v1;
+pub use plasticity_untrusted_material_codec::encode_untrusted_plasticity_learning_evidence_v1;
+pub use self_iteration_evaluation_transport::MAX_SELF_ITERATION_EVALUATION_TRANSPORT_BYTES;
+pub use self_iteration_evaluation_transport::VerifiedSelfIterationEvaluationTransportV1;
+pub use self_iteration_evaluation_transport::decode_self_iteration_evaluation_transport_v1;
+pub use self_iteration_evaluation_transport::encode_self_iteration_evaluation_transport_v1;
+pub use self_iteration_evaluation_transport::self_iteration_evaluation_use_payload_v1;
+pub use self_iteration_frozen_consumer::MAX_SELF_ITERATION_FROZEN_CANDIDATE_BYTES;
+pub use self_iteration_frozen_consumer::MAX_SELF_ITERATION_FROZEN_CONSUMER_BYTES;
+pub use self_iteration_frozen_consumer::UntrustedSelfIterationCandidateV1;
+pub use self_iteration_frozen_consumer::VerifiedSelfIterationFrozenConsumerV1;
+pub use self_iteration_frozen_consumer::decode_self_iteration_frozen_consumer_v1;
+pub use self_iteration_frozen_consumer::encode_self_iteration_frozen_consumer_v1;
+pub use self_iteration_frozen_consumer::inspect_signed_self_iteration_frozen_consumer_v1;
+pub use self_iteration_frozen_consumer::inspect_unsigned_self_iteration_candidate_v1;
+pub use self_iteration_preparation::MAX_SELF_ITERATION_PREPARATION_FACTS_BYTES_V1;
+pub use self_iteration_preparation::MAX_SELF_ITERATION_PREPARATION_TERMINAL_BYTES_V1;
+pub use self_iteration_preparation::SelfIterationPreparationDispositionV1;
+pub use self_iteration_preparation::SelfIterationPreparationFactsV1;
+pub use self_iteration_preparation::decode_self_iteration_preparation_facts_v1;
+pub use self_iteration_preparation::decode_self_iteration_preparation_terminal_v1;
+pub use self_iteration_preparation::encode_self_iteration_preparation_terminal_v1;
+pub use self_iteration_preparation::self_iteration_preparation_terminal_signing_payload_v1;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_holdout_custody;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod paired_observer_transport;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod protected_paired_provider;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_holdout_custody::admit_fixed_paired_custody;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_holdout_custody::inspect_fixed_source_holdout;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_holdout_custody::prepare_fixed_source_holdout;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use paired_observer_transport::encode_signed_paired_observation_transport_v1;
+
+#[cfg(all(test, target_os = "linux", feature = "fixed-calibration-host"))]
+mod test_tempfile;
+#[cfg(all(test, target_os = "linux", feature = "fixed-calibration-host"))]
+pub(crate) use test_tempfile::NamedTempFile;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_paired_finish_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_paired_review_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_paired_source;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_parameter_inputs;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_parameter_no_change;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_parameter_no_change_host;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_parameter_preparation_review;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod fixed_parameter_review;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod paired_review_transport;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+mod self_iteration_role_input;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_paired_finish_host::finish_fixed_paired_custody;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_paired_review_host::run_fixed_paired_review_evaluator;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_paired_review_host::run_fixed_parameter_review_evaluator_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_inputs::ParameterEvaluationRoundBindingV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_inputs::encode_fixed_parameter_evaluator_config_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_inputs::encode_fixed_parameter_preparation_inputs_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_inputs::encode_fixed_parameter_role_inputs_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_no_change::FixedParameterNoChangeOutputV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_no_change::decode_fixed_parameter_no_change_output_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_no_change_host::FixedParameterEvaluatorConfigV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_no_change_host::run_fixed_parameter_no_change_evaluator_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_no_change_host::run_fixed_parameter_preparation_evaluator_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_preparation_review::FixedParameterCompletedReviewSourceV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use fixed_parameter_preparation_review::FixedParameterEvaluationSourceV1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use paired_review_transport::encode_paired_review_publication_v1;
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+pub use self_iteration_role_input::read_self_iteration_role_input_v1;

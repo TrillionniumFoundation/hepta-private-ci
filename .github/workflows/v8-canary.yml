@@ -77,7 +77,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -89,6 +89,9 @@ jobs:
     environment:
       name: bazel
       deployment: false
+    env:
+      # Both the build and staging rebuild use the same artifact configuration.
+      BAZEL_CONFIG: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && format('{0}-native', matrix.bazel_config) || matrix.bazel_config }}
     strategy:
       fail-fast: false
       matrix:
@@ -193,21 +196,21 @@ jobs:
           python-version: "3.12"
 
       - name: Set up Rust toolchain for Cargo smoke
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
-          toolchain: "1.96.0"
+          toolchain: "1.99.0"
 
       - name: Pin installed Cargo binary
         shell: bash
         run: |
           set -euo pipefail
           rustup_home="${RUSTUP_HOME:-${HOME}/.rustup}"
-          cargo_bin="$(find "${rustup_home}/toolchains" -path '*/1.96.0-*/bin/cargo' -type f -print -quit)"
+          cargo_bin="$(find "${rustup_home}/toolchains" -path '*/1.99.0-*/bin/cargo' -type f -print -quit)"
           if [[ -z "${cargo_bin}" || ! -x "${cargo_bin}" ]]; then
-            echo "Rust 1.96.0 Cargo binary is not installed under ${rustup_home}." >&2
+            echo "Rust 1.99.0 Cargo binary is not installed under ${rustup_home}." >&2
             exit 1
           fi
-          echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
+          echo "CARGO_WORKSPACE_TOOLCHAIN=${cargo_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
         env:
@@ -243,7 +246,7 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${BAZEL_CONFIG}"
           }
 
           set +e
@@ -253,7 +256,8 @@ jobs:
           if [[ ${bazel_status} -eq 0 ]]; then
             exit 0
           fi
-          if [[ ${bazel_status} -ne 37 || "${RUNNER_OS}" != "macOS" || "${TARGET}" != "aarch64-apple-darwin" ]]; then
+          # Native failures stay terminal; keep the existing macOS ARM RBE retry.
+          if [[ ${bazel_status} -ne 37 || "${RUNNER_OS}" != "macOS" || "${TARGET}" != "aarch64-apple-darwin" || "${BAZEL_CONFIG}" == *-native ]]; then
             exit "${bazel_status}"
           fi
 
@@ -265,7 +269,6 @@ jobs:
 
       - name: Stage release pair
         env:
-          BAZEL_CONFIG: ${{ matrix.bazel_config }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -315,7 +318,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -323,12 +326,16 @@ jobs:
           (
             cd codex-rs
             # Use the workspace compiler even inside a registry crate's source tree.
-            workspace_toolchain="$(rustup show active-toolchain)"
+            workspace_toolchain="$(env -u RUSTUP_TOOLCHAIN rustup show active-toolchain)"
+            # Isolate compiler artifacts and clear only this disposable smoke target.
+            smoke_target_dir="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}-rustc-${workspace_toolchain%% *}"
+            rm -rf -- "${smoke_target_dir}"
+            mkdir -p -- "${smoke_target_dir}"
             RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" \
-            CARGO_TARGET_DIR="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}" \
+            CARGO_TARGET_DIR="${smoke_target_dir}" \
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
             RUSTY_V8_SRC_BINDING_PATH="${GITHUB_WORKSPACE}/${binding}" \
-            "${CARGO_1_95}" "${cargo_args[@]}"
+            "${CARGO_WORKSPACE_TOOLCHAIN}" "${cargo_args[@]}"
           )
 
       - name: Upload staged artifacts
@@ -342,7 +349,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -359,6 +366,12 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
@@ -386,9 +399,9 @@ jobs:
           architecture: x64
 
       - name: Set up Codex Rust toolchain for Cargo smoke
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
-          toolchain: "1.96.0"
+          toolchain: "1.99.0"
           targets: ${{ matrix.target }}
 
       - name: Install rusty_v8 Rust toolchain
@@ -406,6 +419,7 @@ jobs:
         run: git submodule status --recursive > git_submodule_status.txt
 
       - name: Restore upstream source-build cache
+        id: source_cache
         uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5
         with:
           path: |
@@ -416,6 +430,7 @@ jobs:
             rusty-v8-source-${{ matrix.target }}-${{ matrix.runner }}-sandbox-
 
       - name: Install and start sccache
+        id: source_sccache
         shell: pwsh
         env:
           SCCACHE_CACHE_SIZE: 256M
@@ -438,14 +453,44 @@ jobs:
         working-directory: upstream-rusty-v8
         run: python3 tools/clang/scripts/update.py
 
+      - name: Record upstream source-build inputs and initial cache statistics
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          SOURCE_CACHE_HIT: ${{ steps.source_cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          sccache --show-stats > "${RUNNER_TEMP}/v8-source-cache-before.txt"
+          python3 .github/scripts/v8_source_build_receipt.py \
+            --target "${TARGET}" --target-dir "${CARGO_TARGET_DIR}" \
+            --cache-hit "${SOURCE_CACHE_HIT}" --phase before \
+            --upstream-sha "$(git -C upstream-rusty-v8 rev-parse HEAD)" \
+            --stats "${RUNNER_TEMP}/v8-source-cache-before.txt"
+
       - name: Build upstream rusty_v8 sandbox release pair
         env:
           SCCACHE_IDLE_TIMEOUT: 0
           TARGET: ${{ matrix.target }}
           V8_FROM_SOURCE: "1"
+          PRINT_GN_ARGS: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build -vv --locked --release --target "${TARGET}" --features v8_enable_sandbox
+
+      - name: Record final upstream source-build cache statistics
+        if: always() && !cancelled() && steps.source_sccache.outcome == 'success'
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          SOURCE_CACHE_HIT: ${{ steps.source_cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          sccache --show-stats > "${RUNNER_TEMP}/v8-source-cache-after.txt"
+          python3 .github/scripts/v8_source_build_receipt.py \
+            --target "${TARGET}" --target-dir "${CARGO_TARGET_DIR}" \
+            --cache-hit "${SOURCE_CACHE_HIT}" --phase after \
+            --upstream-sha "$(git -C upstream-rusty-v8 rev-parse HEAD)" \
+            --stats "${RUNNER_TEMP}/v8-source-cache-after.txt"
 
       - name: Stage upstream sandbox release pair
         env:
@@ -477,7 +522,7 @@ jobs:
             cd codex-rs
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
             RUSTY_V8_SRC_BINDING_PATH="${GITHUB_WORKSPACE}/${binding}" \
-            cargo +1.96.0 test -p codex-v8-poc --target "${TARGET}" --features sandbox --no-run
+            cargo +1.99.0 test -p codex-v8-poc --target "${TARGET}" --features sandbox --no-run
           )
 
       - name: Upload staged artifacts

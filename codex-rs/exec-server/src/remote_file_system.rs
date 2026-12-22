@@ -27,6 +27,7 @@ use crate::WalkOutcome;
 use crate::WriteFileOptions;
 use crate::authorized_read_error::AuthorizedReadRpcError;
 use crate::client::LazyRemoteExecServerClient;
+use crate::fs_helper::FILE_SYSTEM_UNSUPPORTED_CODE;
 use crate::protocol::FsCanonicalizeParams;
 use crate::protocol::FsCopyParams;
 use crate::protocol::FsCreateDirectoryParams;
@@ -486,6 +487,9 @@ fn map_remote_error(error: ExecServerError) -> io::Error {
         ExecServerError::Server { code, message } if code == INVALID_REQUEST_ERROR_CODE => {
             io::Error::new(io::ErrorKind::InvalidInput, message)
         }
+        ExecServerError::Server { code, message } if code == FILE_SYSTEM_UNSUPPORTED_CODE => {
+            io::Error::new(io::ErrorKind::Unsupported, message)
+        }
         ExecServerError::Server { message, .. } => io::Error::other(message),
         ExecServerError::Closed | ExecServerError::Disconnected(_) => {
             io::Error::new(io::ErrorKind::BrokenPipe, "exec-server transport closed")
@@ -518,6 +522,14 @@ fn map_classified_authorized_read_remote_error(error: AuthorizedReadRpcError) ->
 
 fn map_authorized_read_remote_error(error: ExecServerError) -> io::Error {
     match error {
+        ExecServerError::Server {
+            code: -32603,
+            message,
+        } if message == "authorized file read exceeds bound" => {
+            // Preserve the server's bounded-read failure without forwarding
+            // arbitrary server messages or returning a truncated prefix.
+            invalid_authorized_read_data(READ_EXCEEDED)
+        }
         ExecServerError::Server { code, .. } if code == METHOD_NOT_FOUND_ERROR_CODE => {
             unsupported_authorized_read()
         }
@@ -557,6 +569,20 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
+
+    #[test]
+    fn remote_filesystem_preserves_typed_unavailable_execution() {
+        let unsupported = crate::fs_helper::map_fs_error(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "filesystem execution is unavailable",
+        ));
+        let error = map_remote_error(ExecServerError::Server {
+            code: unsupported.code,
+            message: unsupported.message,
+        });
+        assert_eq!(error.kind(), io::ErrorKind::Unsupported);
+        assert_eq!(error.to_string(), "filesystem execution is unavailable");
+    }
 
     #[test]
     fn remote_sandbox_context_drops_unused_cwd() {
@@ -713,6 +739,32 @@ mod tests {
             let error = map_authorized_read_remote_error(error);
             assert_eq!(error.kind(), io::ErrorKind::BrokenPipe);
             assert_eq!(error.to_string(), "exec-server transport closed");
+        }
+    }
+
+    #[test]
+    fn authorized_read_oversize_error_preserves_kind_without_server_details() {
+        let error = map_authorized_read_remote_error(ExecServerError::Server {
+            code: -32603,
+            message: "authorized file read exceeds bound".to_string(),
+        });
+        assert_eq!(error.kind(), io::ErrorKind::InvalidData);
+        assert_eq!(error.to_string(), READ_EXCEEDED);
+
+        for (code, message) in [
+            (
+                -32603,
+                "authorized file read exceeds bound: /private/secret",
+            ),
+            (-1, "authorized file read exceeds bound"),
+            (-32603, "/private/secret internal failure"),
+        ] {
+            let error = map_authorized_read_remote_error(ExecServerError::Server {
+                code,
+                message: message.to_string(),
+            });
+            assert_eq!(error.kind(), io::ErrorKind::Other);
+            assert_eq!(error.to_string(), "remote authorized file read failed");
         }
     }
 

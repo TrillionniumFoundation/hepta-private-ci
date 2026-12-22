@@ -1102,10 +1102,11 @@ async fn file_system_sandboxed_read_rejects_symlink_parent_dotdot_escape(
 }
 
 fn remote_bounded_reads_are_unsupported(implementation: FileSystemImplementation) -> bool {
-    // Only the Darwin server can advertise the probed stable-handle capability.
+    // Darwin and Linux servers can advertise the probed stable-handle capability.
     // Other remote endpoints must decline this request instead of substituting
     // an ordinary path-based read.
-    !cfg!(target_os = "macos") && matches!(implementation, FileSystemImplementation::Remote)
+    !cfg!(any(target_os = "macos", target_os = "linux"))
+        && matches!(implementation, FileSystemImplementation::Remote)
 }
 
 fn assert_unsupported_remote_bounded_read(error: &std::io::Error) {
@@ -1135,14 +1136,18 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
     let sandbox = read_only_sandbox(root);
 
     let exact = file_system
-        .read_file_bounded_authorized(&PathUri::from_host_native_path(&exact_path)?, &sandbox, 8)
+        .read_file_bounded_authorized(
+            &PathUri::from_host_native_path(&exact_path)?,
+            &sandbox,
+            /*max_bytes*/ 8,
+        )
         .await;
 
     let error = file_system
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&oversized_path)?,
             &sandbox,
-            8,
+            /*max_bytes*/ 8,
         )
         .await
         .expect_err("a file larger than the bound must fail closed");
@@ -1186,7 +1191,7 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&symlink_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a symlink escaping the readable root must fail closed");
@@ -1209,13 +1214,15 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&parent_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a parent traversal escaping the readable root must fail closed");
     if remote_bounded_reads_are_unsupported(implementation) {
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
+        #[cfg(target_os = "linux")]
+        assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
         match error.kind() {
             std::io::ErrorKind::PermissionDenied => {
                 assert_eq!(error.to_string(), "Permission denied");

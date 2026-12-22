@@ -1,0 +1,44 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "23ed2de3a9c7605d509f64a9189333fc86189672",
+  "source_ref": "ci/hepta-pon-chain318-optimized-test-pair-20261016",
+  "original_parent": "eadf41df098807eb36fda850a908334416c9cb08",
+  "unique_history": [
+    "23ed2de3a9c7605d509f64a9189333fc86189672"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "23ed2de3a9c7605d509f64a9189333fc86189672",
+      "parents": [
+        "eadf41df098807eb36fda850a908334416c9cb08"
+      ],
+      "message": "ci: pair Chain #318 exact optimized-head and actual merge without weakening four-lane controls",
+      "raw_sha256": "d1bcd4ce4d740caa46b2572d88b3f3fdaa80c2dd8d48621dac616046e1b8c433",
+      "patch_sha256": "b8d0149aedf7bc9371938c05c080ee9b90e50f4994f66a322537713d10b4ff14"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "d80d236af642cad69f52a8309f6a248b3dff7a18",
+      "original_bytes": 34778,
+      "original_sha256": "631c45c86213a0bc39e35c2f2f999c02dbe56cdd49e4708ed6062f4b50edaaad",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/23ed2de3a9c7605d509f64a9189333fc86189672/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The original unique commits change only the historical paired native workflow. Exact Chain source/base/merge pins and any added bounded test selectors are preserved in the original bytes.",
+      "The paired workflow is absent from the current active workflow directory. Retaining its full source history and bytes does not execute the old pinned Chain tuple or replace current required gates."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

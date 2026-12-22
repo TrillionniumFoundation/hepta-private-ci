@@ -1,0 +1,910 @@
+--- measured/codex-rs/hepta-neuron/examples/digits_head_krylov.rs
++++ final/codex-rs/hepta-neuron/examples/digits_head_krylov.rs
+@@ -8,7 +8,8 @@
+ 
+ use codex_hepta_neuron::*;
+ use codex_hepta_types::Digest32;
+-use serde_json::{Value, json};
++use serde_json::Value;
++use serde_json::json;
+ 
+ #[path = "digits_krylov/fixture.rs"]
+ mod fixture;
+@@ -18,7 +19,9 @@
+ mod solver;
+ 
+ use fixture::*;
+-use search::{dev_eligible, fit_krylov, require_delta};
++use search::dev_eligible;
++use search::fit_krylov;
++use search::require_delta;
+ use solver::Preconditioner;
+ 
+ const DATA_SHA256: &str = "6a8a3d1b174f9e9a771e4c4b8ef80402aa40285352f0a5f0bc38cff50eb435b8";
+@@ -29,7 +32,9 @@
+         return Err("usage: digits_head_krylov MODE DATA_JSON PARENT_OR_CANDIDATE_JSON OUTPUT_DIRECTORY fit|all".into());
+     }
+     let mode = args[1].as_str();
+-    if !["ridge", "cg", "pcg", "eval"].contains(&mode) || !["fit", "all"].contains(&args[5].as_str()) {
++    if !["ridge", "cg", "pcg", "eval"].contains(&mode)
++        || !["fit", "all"].contains(&args[5].as_str())
++    {
+         return Err("unknown frozen supplement mode or phase".into());
+     }
+     let out = Path::new(&args[4]);
+@@ -37,10 +42,20 @@
+     let reading = Instant::now();
+     let raw = fs::read(&args[2])?;
+     let source = Digest32::of_bytes(&raw);
+-    if source.to_string() != DATA_SHA256 { return Err("frozen data bytes changed".into()); }
++    if source.to_string() != DATA_SHA256 {
++        return Err("frozen data bytes changed".into());
++    }
+     let data: BTreeMap<String, Vec<Row>> = serde_json::from_slice(&raw)?;
+-    for (name, count) in [("parent", 125), ("adapt", 250), ("dev", 100), ("heldout", 250), ("retention", 200)] {
+-        if data.get(name).is_none_or(|rows| rows.len() != count) { return Err("frozen split changed".into()); }
++    for (name, count) in [
++        ("parent", 125),
++        ("adapt", 250),
++        ("dev", 100),
++        ("heldout", 250),
++        ("retention", 200),
++    ] {
++        if data.get(name).is_none_or(|rows| rows.len() != count) {
++            return Err("frozen split changed".into());
++        }
+     }
+     let parent_raw = fs::read(&args[3])?;
+     let parent_file_digest = Digest32::of_bytes(&parent_raw);
+@@ -48,15 +63,20 @@
+         return Err("frozen parent bytes changed".into());
+     }
+     let parent = CellHeadArtifactV1::from_bytes(&parent_raw)?.into_head();
+-    if parent.input_width() != D || parent.action_width() != 10 || (mode != "eval" && parent.generation().get() != 2) {
++    if parent.input_width() != D
++        || parent.action_width() != 10
++        || (mode != "eval" && parent.generation().get() != 2)
++    {
+         return Err("frozen parent shape or generation changed".into());
+     }
+     add(times, "read_inputs_and_parent_cold_load", reading);
+     if mode == "eval" {
+-        return Ok(json!({"mode":mode,"qualified":true,"head_digest":parent.head_digest().to_string(),
++        return Ok(
++            json!({"mode":mode,"qualified":true,"head_digest":parent.head_digest().to_string(),
+             "artifact_digest":parent_file_digest.to_string(),"source_digest":source.to_string(),
+             "heldout":evaluate("heldout", &parent, &data["heldout"], source, times)?,
+-            "retention":evaluate("retention", &parent, &data["retention"], source, times)?}));
++            "retention":evaluate("retention", &parent, &data["retention"], source, times)?}),
++        );
+     }
+     let encoding = Instant::now();
+     let train = samples(&data["adapt"], &parent, source)?;
+@@ -80,7 +100,9 @@
+     let (artifact, algorithm) = fit_result?;
+     require_delta(&parent, artifact.head())?;
+     let loaded = cold(&artifact, &out.join("artifact.json"), times)?;
+-    if loaded.generation().get() != 3 { return Err("candidate generation must be three".into()); }
++    if loaded.generation().get() != 3 {
++        return Err("candidate generation must be three".into());
++    }
+ 
+     // Identical extra diagnostic work for all arms. Never supplied to a solver.
+     let diagnostic = Instant::now();
+@@ -91,8 +113,11 @@
+     add(times, "common_decoded_q24_residual", diagnostic);
+     let train_score = evaluate("train", &loaded, &data["adapt"], source, times)?;
+     let dev = evaluate("dev", &loaded, &data["dev"], source, times)?;
+-    let delta_squared: f64 = coefficients(&loaded).iter().zip(coefficients(&parent))
+-        .map(|(a, b)| (a - b).powi(2)).sum();
++    let delta_squared: f64 = coefficients(&loaded)
++        .iter()
++        .zip(coefficients(&parent))
++        .map(|(a, b)| (a - b).powi(2))
++        .sum();
+     let qualified = q24.is_finite() && q24 <= 1e-7 && dev_eligible(&dev)?;
+     let mut result = json!({"mode":mode,"qualified":qualified,"supplemental_not_blind":true,
+         "source_digest":source.to_string(),"parent_digest":parent.head_digest().to_string(),
+@@ -115,17 +140,30 @@
+     let mut times = Times::new();
+     let mut result = match run(&args, &mut times) {
+         Ok(result) => result,
+-        Err(error) => json!({"qualified":false,"error":error.to_string(),"mode":args.get(1),"supplemental_not_blind":true}),
++        Err(error) => {
++            json!({"qualified":false,"error":error.to_string(),"mode":args.get(1),"supplemental_not_blind":true})
++        }
+     };
+     result["stage_nanos"] = json!(times);
+     result["total_inner_nanos"] = json!(started.elapsed().as_nanos());
+     if args.len() == 6 {
+-        let write_result = serde_json::to_vec_pretty(&result).map_err(|error| error.to_string()).and_then(|bytes| {
+-            fs::write(Path::new(&args[4]).join("result.json"), bytes).map_err(|error| error.to_string())
+-        });
+-        if let Err(error) = write_result { eprintln!("result persistence: {error}"); std::process::exit(2); }
++        let write_result = serde_json::to_vec_pretty(&result)
++            .map_err(|error| error.to_string())
++            .and_then(|bytes| {
++                fs::write(Path::new(&args[4]).join("result.json"), bytes)
++                    .map_err(|error| error.to_string())
++            });
++        if let Err(error) = write_result {
++            eprintln!("result persistence: {error}");
++            std::process::exit(2);
++        }
+     }
+-    println!("{}", json!({"mode":result["mode"],"qualified":result["qualified"],"error":result["error"],
+-        "head_digest":result["head_digest"],"total_inner_nanos":result["total_inner_nanos"]}));
+-    if result["qualified"] != true { std::process::exit(2); }
++    println!(
++        "{}",
++        json!({"mode":result["mode"],"qualified":result["qualified"],"error":result["error"],
++        "head_digest":result["head_digest"],"total_inner_nanos":result["total_inner_nanos"]})
++    );
++    if result["qualified"] != true {
++        std::process::exit(2);
++    }
+ }
+--- measured/codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs
++++ final/codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs
+@@ -10,9 +10,11 @@
+ use std::time::Instant;
+ 
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, StableId};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
+ use serde::Deserialize;
+-use serde_json::{Value, json};
++use serde_json::Value;
++use serde_json::json;
+ 
+ pub(crate) type Result<T> = std::result::Result<T, Box<dyn Error>>;
+ pub(crate) type Times = BTreeMap<String, u128>;
+@@ -22,13 +24,21 @@
+ pub(crate) const K: usize = 11;
+ 
+ #[derive(Clone, Deserialize)]
+-pub(crate) struct Row { index: usize, label: usize, pixels: Vec<i64> }
++pub(crate) struct Row {
++    index: usize,
++    label: usize,
++    pixels: Vec<i64>,
++}
+ 
+ struct IdentityPixels;
+ impl SharedEncoderDriver for IdentityPixels {
+-    fn encode(&mut self, request: &SharedEncoderRequestV1) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
+         Ok(SharedEncoderOutputV1 {
+-            encoder_digest: request.encoder_digest, input_digest: request.input_digest,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
+             feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
+             feature_vector_q24: request.input_features_q24.clone(),
+         })
+@@ -39,33 +49,56 @@
+     *times.entry(name.to_owned()).or_default() += started.elapsed().as_nanos();
+ }
+ 
+-pub(crate) fn samples(rows: &[Row], head: &CellHeadV1, source: Digest32) -> Result<Vec<CellHeadFitSampleV1>> {
+-    let mut owner = SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), IdentityPixels)?;
+-    rows.iter().map(|row| {
+-        if row.pixels.len() != D || row.label >= 10 || row.pixels.iter().any(|v| !(0..=16).contains(v)) {
+-            return Err("invalid frozen public row".into());
+-        }
+-        let pixels: Vec<i64> = row.pixels.iter().map(|pixel| pixel * (Q / 16)).collect();
+-        let request = SharedEncoderRequestV1 {
+-            request_id: StableId::new(format!("digits-row-{}", row.index))?,
+-            generation: head.generation(), encoder_digest: head.encoder_digest(),
+-            input_digest: canonical_shared_encoder_input_digest_v1(&pixels), input_features_q24: pixels,
+-        };
+-        let features = owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id()))?;
+-        let mut targets_q24 = vec![0; K];
+-        targets_q24[row.label] = Q;
+-        Ok(CellHeadFitSampleV1 {
+-            row_id: Digest32::of_parts(&[source.as_array(), &(row.index as u64).to_be_bytes()]),
+-            source_digest: source, features, targets_q24,
++pub(crate) fn samples(
++    rows: &[Row],
++    head: &CellHeadV1,
++    source: Digest32,
++) -> Result<Vec<CellHeadFitSampleV1>> {
++    let mut owner =
++        SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), IdentityPixels)?;
++    rows.iter()
++        .map(|row| {
++            if row.pixels.len() != D
++                || row.label >= 10
++                || row.pixels.iter().any(|v| !(0..=16).contains(v))
++            {
++                return Err("invalid frozen public row".into());
++            }
++            let pixels: Vec<i64> = row.pixels.iter().map(|pixel| pixel * (Q / 16)).collect();
++            let request = SharedEncoderRequestV1 {
++                request_id: StableId::new(format!("digits-row-{}", row.index))?,
++                generation: head.generation(),
++                encoder_digest: head.encoder_digest(),
++                input_digest: canonical_shared_encoder_input_digest_v1(&pixels),
++                input_features_q24: pixels,
++            };
++            let features =
++                owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id()))?;
++            let mut targets_q24 = vec![0; K];
++            targets_q24[row.label] = Q;
++            Ok(CellHeadFitSampleV1 {
++                row_id: Digest32::of_parts(&[source.as_array(), &(row.index as u64).to_be_bytes()]),
++                source_digest: source,
++                features,
++                targets_q24,
++            })
+         })
+-    }).collect()
++        .collect()
+ }
+ 
+ pub(crate) fn coefficients(head: &CellHeadV1) -> Vec<f64> {
+-    (0..K).flat_map(|row| (0..P).map(move |column| {
+-        let q = if column == D { head.bias_q24()[row] } else { head.weights_q24()[row * D + column] };
+-        q as f64 / Q as f64
+-    })).collect()
++    (0..K)
++        .flat_map(|row| {
++            (0..P).map(move |column| {
++                let q = if column == D {
++                    head.bias_q24()[row]
++                } else {
++                    head.weights_q24()[row * D + column]
++                };
++                q as f64 / Q as f64
++            })
++        })
++        .collect()
+ }
+ 
+ pub(crate) fn frozen(parent: &CellHeadV1, theta: &[f64]) -> Result<CellHeadArtifactV1> {
+@@ -77,23 +110,52 @@
+             if !value.is_finite() || value.abs() > MAX_CELL_HEAD_Q24_V1 as f64 {
+                 return Err("candidate parameter outside native head bounds".into());
+             }
+-            if column == D { bias[row] = value as i64; } else { weights[row * D + column] = value as i64; }
++            if column == D {
++                bias[row] = value as i64;
++            } else {
++                weights[row * D + column] = value as i64;
++            }
+         }
+     }
+     let generation = parent.generation().next()?;
+-    let digest = canonical_cell_head_digest_v1(parent.cell_id(), generation, parent.encoder_digest(), D,
+-        /*action_width*/ 10, &weights, &bias, parent.abstain_threshold_q24());
+-    let head = CellHeadV1::new(parent.cell_id().clone(), generation, parent.encoder_digest(), digest, D,
+-        /*action_width*/ 10, weights, bias, parent.abstain_threshold_q24())?;
++    let digest = canonical_cell_head_digest_v1(
++        parent.cell_id(),
++        generation,
++        parent.encoder_digest(),
++        D,
++        /*action_width*/ 10,
++        &weights,
++        &bias,
++        parent.abstain_threshold_q24(),
++    );
++    let head = CellHeadV1::new(
++        parent.cell_id().clone(),
++        generation,
++        parent.encoder_digest(),
++        digest,
++        D,
++        /*action_width*/ 10,
++        weights,
++        bias,
++        parent.abstain_threshold_q24(),
++    )?;
+     Ok(CellHeadArtifactV1::from_head(head))
+ }
+ 
+ pub(crate) fn plan() -> CellHeadRidgePlanV1 {
+-    CellHeadRidgePlanV1 { ridge: 1.0, maximum_parameter_delta_q24: 16 * Q,
+-        maximum_solver_payload_bytes: 1_048_576, maximum_solver_multiply_adds: 100_000_000 }
+-}
+-
+-pub(crate) fn cold(artifact: &CellHeadArtifactV1, path: &Path, times: &mut Times) -> Result<CellHeadV1> {
++    CellHeadRidgePlanV1 {
++        ridge: 1.0,
++        maximum_parameter_delta_q24: 16 * Q,
++        maximum_solver_payload_bytes: 1_048_576,
++        maximum_solver_multiply_adds: 100_000_000,
++    }
++}
++
++pub(crate) fn cold(
++    artifact: &CellHeadArtifactV1,
++    path: &Path,
++    times: &mut Times,
++) -> Result<CellHeadV1> {
+     let started = Instant::now();
+     let bytes = artifact.to_bytes()?;
+     add(times, "serialize", started);
+@@ -104,12 +166,20 @@
+     add(times, "write_and_sync_artifact", started);
+     let started = Instant::now();
+     let loaded = CellHeadArtifactV1::from_bytes(&fs::read(path)?)?.into_head();
+-    if loaded.head_digest() != artifact.head().head_digest() { return Err("cold artifact identity mismatch".into()); }
++    if loaded.head_digest() != artifact.head().head_digest() {
++        return Err("cold artifact identity mismatch".into());
++    }
+     add(times, "read_and_cold_load", started);
+     Ok(loaded)
+ }
+ 
+-pub(crate) fn evaluate(name: &str, head: &CellHeadV1, rows: &[Row], source: Digest32, times: &mut Times) -> Result<Value> {
++pub(crate) fn evaluate(
++    name: &str,
++    head: &CellHeadV1,
++    rows: &[Row],
++    source: Digest32,
++    times: &mut Times,
++) -> Result<Value> {
+     let started = Instant::now();
+     let encoded = samples(rows, head, source)?;
+     add(times, &format!("{name}_fresh_owner_features"), started);
+@@ -119,50 +189,86 @@
+     let mut predictions = Vec::new();
+     for (sample, row) in encoded.iter().zip(rows) {
+         let output = head.evaluate(&sample.features)?;
+-        if output.uncertainty_q24 != 0 || output.abstain { return Err("frozen uncertainty behavior changed".into()); }
++        if output.uncertainty_q24 != 0 || output.abstain {
++            return Err("frozen uncertainty behavior changed".into());
++        }
+         let mut selected = 0;
+         for action in 1..10 {
+-            if output.action_logits_q24[action] > output.action_logits_q24[selected] { selected = action; }
++            if output.action_logits_q24[action] > output.action_logits_q24[selected] {
++                selected = action;
++            }
+         }
+         correct += usize::from(selected == row.label);
+-        for (value, target) in output.action_logits_q24.iter().chain(std::iter::once(&output.value_q24)).zip(&sample.targets_q24) {
++        for (value, target) in output
++            .action_logits_q24
++            .iter()
++            .chain(std::iter::once(&output.value_q24))
++            .zip(&sample.targets_q24)
++        {
+             let error = (i128::from(*value) - i128::from(*target)).unsigned_abs();
+             squared += error * error;
+         }
+         predictions.push(json!({"index":row.index,"actual":row.label,"predicted":selected}));
+     }
+     add(times, &format!("{name}_native_evaluate"), started);
+-    Ok(json!({"rows":rows.len(),"correct":correct,"accuracy":correct as f64 / rows.len() as f64,
+-        "squared_error_q48":squared.to_string(),"mse":squared as f64 / (rows.len() * K) as f64 / (Q as f64).powi(2),"predictions":predictions}))
++    Ok(
++        json!({"rows":rows.len(),"correct":correct,"accuracy":correct as f64 / rows.len() as f64,
++        "squared_error_q48":squared.to_string(),"mse":squared as f64 / (rows.len() * K) as f64 / (Q as f64).powi(2),"predictions":predictions}),
++    )
+ }
+ 
+ pub(crate) fn gram(parent: &CellHeadV1, train: &[CellHeadFitSampleV1]) -> (Vec<f64>, Vec<f64>) {
+     let mut h = vec![0.0; P * P];
+     let mut b = vec![0.0; K * P];
+     for sample in train {
+-        let mut z: Vec<f64> = sample.features.feature_vector_q24().iter().map(|value| *value as f64 / Q as f64).collect();
++        let mut z: Vec<f64> = sample
++            .features
++            .feature_vector_q24()
++            .iter()
++            .map(|value| *value as f64 / Q as f64)
++            .collect();
+         z.push(1.0);
+-        for i in 0..P { for j in 0..P { h[i * P + j] += z[i] * z[j]; } }
+-        for row in 0..K { for j in 0..P { b[row * P + j] += z[j] * (sample.targets_q24[row] as f64 / Q as f64); } }
+-    }
+-    for j in 0..P { h[j * P + j] += 1.0; }
+-    for (value, prior) in b.iter_mut().zip(coefficients(parent)) { *value += prior; }
++        for i in 0..P {
++            for j in 0..P {
++                h[i * P + j] += z[i] * z[j];
++            }
++        }
++        for row in 0..K {
++            for j in 0..P {
++                b[row * P + j] += z[j] * (sample.targets_q24[row] as f64 / Q as f64);
++            }
++        }
++    }
++    for j in 0..P {
++        h[j * P + j] += 1.0;
++    }
++    for (value, prior) in b.iter_mut().zip(coefficients(parent)) {
++        *value += prior;
++    }
+     (h, b)
+ }
+ 
+ pub(crate) fn multiply(h: &[f64], theta: &[f64]) -> Vec<f64> {
+     let mut result = vec![0.0; K * P];
+-    for row in 0..K { for i in 0..P {
+-        result[row * P + i] = (0..P).map(|j| h[i * P + j] * theta[row * P + j]).sum();
+-    } }
++    for row in 0..K {
++        for i in 0..P {
++            result[row * P + i] = (0..P).map(|j| h[i * P + j] * theta[row * P + j]).sum();
++        }
++    }
+     result
+ }
+ 
+ pub(crate) fn residual(h: &[f64], b: &[f64], theta: &[f64]) -> f64 {
+-    let error = multiply(h, theta).iter().zip(b).map(|(value, expected)| (value - expected).abs()).fold(0.0, f64::max);
+-    let norm = h.chunks_exact(P).map(|row| row.iter().map(|value| value.abs()).sum::<f64>()).fold(0.0, f64::max);
++    let error = multiply(h, theta)
++        .iter()
++        .zip(b)
++        .map(|(value, expected)| (value - expected).abs())
++        .fold(0.0, f64::max);
++    let norm = h
++        .chunks_exact(P)
++        .map(|row| row.iter().map(|value| value.abs()).sum::<f64>())
++        .fold(0.0, f64::max);
+     let largest = theta.iter().map(|value| value.abs()).fold(0.0, f64::max);
+     let target = b.iter().map(|value| value.abs()).fold(0.0, f64::max);
+     error / (norm * largest + target).max(1.0)
+ }
+-
+--- measured/codex-rs/hepta-neuron/examples/digits_krylov/search.rs
++++ final/codex-rs/hepta-neuron/examples/digits_krylov/search.rs
+@@ -6,15 +6,22 @@
+ 
+ use codex_hepta_neuron::*;
+ use codex_hepta_types::Digest32;
+-use serde_json::{Value, json};
++use serde_json::Value;
++use serde_json::json;
+ 
+ use super::fixture::*;
+-use super::solver::{KrylovState, Preconditioner};
++use super::solver::KrylovState;
++use super::solver::Preconditioner;
+ 
+ pub(crate) fn require_delta(parent: &CellHeadV1, candidate: &CellHeadV1) -> Result<()> {
+-    let maximum = parent.weights_q24().iter().zip(candidate.weights_q24())
++    let maximum = parent
++        .weights_q24()
++        .iter()
++        .zip(candidate.weights_q24())
+         .chain(parent.bias_q24().iter().zip(candidate.bias_q24()))
+-        .map(|(a, b)| (i128::from(*a) - i128::from(*b)).abs()).max().unwrap_or(0);
++        .map(|(a, b)| (i128::from(*a) - i128::from(*b)).abs())
++        .max()
++        .unwrap_or(0);
+     if maximum > i128::from(16 * Q) {
+         return Err("candidate exceeds the common parent-delta limit".into());
+     }
+@@ -51,7 +58,10 @@
+         if let Err(error) = advanced {
+             attempts.push(json!({"checkpoint":checkpoint,"status":"numerical_failure",
+                 "error":error.to_string(),"rhs_iterations":state.rhs_steps(),"cumulative_stage_nanos":times}));
+-            fs::write(directory.join("attempts.json"), serde_json::to_vec_pretty(&attempts)?)?;
++            fs::write(
++                directory.join("attempts.json"),
++                serde_json::to_vec_pretty(&attempts)?,
++            )?;
+             return Err(error);
+         }
+         let started = Instant::now();
+@@ -59,7 +69,10 @@
+             // This uses a fresh H*theta, not the recursively updated r.
+             let normalized = residual(&h, &b, state.theta());
+             let true_product = multiply(&h, state.theta());
+-            let recurrence_gap = state.recursive_residual().iter().zip(b.iter().zip(&true_product))
++            let recurrence_gap = state
++                .recursive_residual()
++                .iter()
++                .zip(b.iter().zip(&true_product))
+                 .map(|(recursive, (target, predicted))| (recursive - (target - predicted)).abs())
+                 .fold(0.0, f64::max);
+             if !normalized.is_finite() || !recurrence_gap.is_finite() {
+@@ -68,12 +81,17 @@
+             let artifact = frozen(parent, state.theta())?;
+             require_delta(parent, artifact.head())?;
+             add(times, "checkpoint_true_residual_and_freeze", started);
+-            let loaded = cold(&artifact, &directory.join(format!("checkpoint-{checkpoint}.json")), times)?;
++            let loaded = cold(
++                &artifact,
++                &directory.join(format!("checkpoint-{checkpoint}.json")),
++                times,
++            )?;
+             let checking = Instant::now();
+             let q24 = residual(&h, &b, &coefficients(&loaded));
+             add(times, "checkpoint_decoded_q24_residual", checking);
+             let score = evaluate("checkpoint_dev", &loaded, dev, source, times)?;
+-            let eligible = normalized <= 1e-7 && q24.is_finite() && q24 <= 1e-7 && dev_eligible(&score)?;
++            let eligible =
++                normalized <= 1e-7 && q24.is_finite() && q24 <= 1e-7 && dev_eligible(&score)?;
+             let attempt = json!({"checkpoint":checkpoint,"status":"evaluated","eligible":eligible,
+                 "true_pre_freeze_normalized_residual":normalized,"decoded_q24_normalized_residual":q24,
+                 "recursive_residual_gap_max_abs":recurrence_gap,"rhs_iterations":state.rhs_steps(),
+@@ -87,18 +105,27 @@
+                 let eligible = attempt["eligible"] == true;
+                 attempts.push(attempt);
+                 let journaling = Instant::now();
+-                fs::write(directory.join("attempts.json"), serde_json::to_vec_pretty(&attempts)?)?;
++                fs::write(
++                    directory.join("attempts.json"),
++                    serde_json::to_vec_pretty(&attempts)?,
++                )?;
+                 add(times, "checkpoint_attempt_journaling", journaling);
+                 if eligible {
+-                    return Ok((artifact, json!({"selected_checkpoint":checkpoint,
++                    return Ok((
++                        artifact,
++                        json!({"selected_checkpoint":checkpoint,
+                         "independent_rhs":K,"recurrence":"standard CG/diagonal-PCG; no restart",
+-                        "attempts":attempts,"rhs_iterations":state.rhs_steps()})));
++                        "attempts":attempts,"rhs_iterations":state.rhs_steps()}),
++                    ));
+                 }
+             }
+             Err(error) => {
+                 attempts.push(json!({"checkpoint":checkpoint,"status":"checkpoint_failure",
+                     "error":error.to_string(),"rhs_iterations":state.rhs_steps(),"cumulative_stage_nanos":times}));
+-                fs::write(directory.join("attempts.json"), serde_json::to_vec_pretty(&attempts)?)?;
++                fs::write(
++                    directory.join("attempts.json"),
++                    serde_json::to_vec_pretty(&attempts)?,
++                )?;
+                 return Err(error);
+             }
+         }
+--- measured/codex-rs/hepta-neuron/examples/digits_krylov/solver.rs
++++ final/codex-rs/hepta-neuron/examples/digits_krylov/solver.rs
+@@ -31,10 +31,17 @@
+         width: usize,
+         preconditioner: Preconditioner,
+     ) -> Result<Self> {
+-        if !(1..=65).contains(&width) || matrix.len() != width * width
+-            || rhs.is_empty() || rhs.len() % width != 0 || rhs.len() / width > 11
++        if !(1..=65).contains(&width)
++            || matrix.len() != width * width
++            || rhs.is_empty()
++            || !rhs.len().is_multiple_of(width)
++            || rhs.len() / width > 11
+             || theta.len() != rhs.len()
+-            || matrix.iter().chain(rhs).chain(&theta).any(|value| !value.is_finite())
++            || matrix
++                .iter()
++                .chain(rhs)
++                .chain(&theta)
++                .any(|value| !value.is_finite())
+         {
+             return Err("invalid bounded Krylov system".into());
+         }
+@@ -47,27 +54,43 @@
+         }
+         // The experiment constructs H = Z^T Z + I. These inexpensive checks
+         // do not purport to certify positive definiteness for arbitrary inputs.
+-        let diagonal = (0..width).map(|i| match preconditioner {
+-            Preconditioner::Identity => 1.0,
+-            Preconditioner::Diagonal => matrix[i * width + i],
+-        }).collect::<Vec<_>>();
++        let diagonal = (0..width)
++            .map(|i| match preconditioner {
++                Preconditioner::Identity => 1.0,
++                Preconditioner::Diagonal => matrix[i * width + i],
++            })
++            .collect::<Vec<_>>();
+         let rows = rhs.len() / width;
+         let mut residual = vec![0.0; rhs.len()];
+         let mut direction = vec![0.0; rhs.len()];
+         let mut rho = vec![0.0; rows];
+         let mut product = vec![0.0; width];
+-        for row in 0..rows {
++        for (row, row_rho) in rho.iter_mut().enumerate() {
+             let offset = row * width;
+             multiply_into(matrix, &theta[offset..offset + width], &mut product);
+             for i in 0..width {
+                 residual[offset + i] = rhs[offset + i] - product[i];
+                 direction[offset + i] = residual[offset + i] / diagonal[i];
+             }
+-            rho[row] = dot(&residual[offset..offset + width], &direction[offset..offset + width]);
+-            require_rho(rho[row], &residual[offset..offset + width])?;
++            *row_rho = dot(
++                &residual[offset..offset + width],
++                &direction[offset..offset + width],
++            );
++            require_rho(*row_rho, &residual[offset..offset + width])?;
+         }
+-        Ok(Self { matrix, width, diagonal, theta, residual, direction, rho,
+-            product, preconditioned: vec![0.0; width], rhs_steps: vec![0; rows], rounds: 0 })
++        Ok(Self {
++            matrix,
++            width,
++            diagonal,
++            theta,
++            residual,
++            direction,
++            rho,
++            product,
++            preconditioned: vec![0.0; width],
++            rhs_steps: vec![0; rows],
++            rounds: 0,
++        })
+     }
+ 
+     pub(crate) fn advance_to(&mut self, target: usize) -> Result<()> {
+@@ -78,10 +101,16 @@
+             for row in 0..self.rho.len() {
+                 // Exactly solved rows, including the zero value RHS, never 0/0.
+                 // True recomputed residuals still decide checkpoint eligibility.
+-                if self.rho[row] == 0.0 { continue; }
++                if self.rho[row] == 0.0 {
++                    continue;
++                }
+                 let offset = row * self.width;
+                 let range = offset..offset + self.width;
+-                multiply_into(self.matrix, &self.direction[range.clone()], &mut self.product);
++                multiply_into(
++                    self.matrix,
++                    &self.direction[range.clone()],
++                    &mut self.product,
++                );
+                 let curvature = dot(&self.direction[range.clone()], &self.product);
+                 if !curvature.is_finite() || curvature <= 0.0 {
+                     return Err("Krylov nonpositive or nonfinite curvature".into());
+@@ -102,9 +131,14 @@
+                     return Err("Krylov invalid recurrence coefficient".into());
+                 }
+                 for i in 0..self.width {
+-                    self.direction[offset + i] = self.preconditioned[i] + beta * self.direction[offset + i];
++                    self.direction[offset + i] =
++                        self.preconditioned[i] + beta * self.direction[offset + i];
+                 }
+-                if self.theta[range.clone()].iter().chain(&self.direction[range]).any(|value| !value.is_finite()) {
++                if self.theta[range.clone()]
++                    .iter()
++                    .chain(&self.direction[range])
++                    .any(|value| !value.is_finite())
++                {
+                     return Err("Krylov nonfinite parameters or direction".into());
+                 }
+                 self.rho[row] = next_rho;
+@@ -115,13 +149,21 @@
+         Ok(())
+     }
+ 
+-    pub(crate) fn theta(&self) -> &[f64] { &self.theta }
+-    pub(crate) fn recursive_residual(&self) -> &[f64] { &self.residual }
+-    pub(crate) fn rhs_steps(&self) -> &[usize] { &self.rhs_steps }
++    pub(crate) fn theta(&self) -> &[f64] {
++        &self.theta
++    }
++    pub(crate) fn recursive_residual(&self) -> &[f64] {
++        &self.residual
++    }
++    pub(crate) fn rhs_steps(&self) -> &[usize] {
++        &self.rhs_steps
++    }
+ }
+ 
+ fn require_rho(rho: f64, residual: &[f64]) -> Result<()> {
+-    if !rho.is_finite() || rho < 0.0 || residual.iter().any(|value| !value.is_finite())
++    if !rho.is_finite()
++        || rho < 0.0
++        || residual.iter().any(|value| !value.is_finite())
+         || (rho == 0.0 && residual.iter().any(|value| *value != 0.0))
+     {
+         return Err("Krylov nonpositive/nonfinite rho or nonzero residual underflow".into());
+--- measured/codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs
++++ final/codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs
+@@ -6,7 +6,8 @@
+     let matrix = [4.0, 1.0, 1.0, 3.0];
+     let rhs = [1.0, 2.0, 0.0, 0.0];
+     for method in [Preconditioner::Identity, Preconditioner::Diagonal] {
+-        let mut state = KrylovState::new(&matrix, &rhs, vec![0.25, -0.5, 0.0, 0.0], 2, method).unwrap();
++        let mut state =
++            KrylovState::new(&matrix, &rhs, vec![0.25, -0.5, 0.0, 0.0], 2, method).unwrap();
+         state.advance_to(2).unwrap();
+         for (actual, expected) in state.theta().iter().zip([1.0 / 11.0, 7.0 / 11.0, 0.0, 0.0]) {
+             assert!((actual - expected).abs() < 1e-12);
+@@ -18,7 +19,14 @@
+ #[test]
+ fn diagonal_preconditioner_solves_diagonal_system_in_one_active_step() {
+     let matrix = [2.0, 0.0, 0.0, 8.0];
+-    let mut state = KrylovState::new(&matrix, &[4.0, -8.0], vec![1.0, 1.0], 2, Preconditioner::Diagonal).unwrap();
++    let mut state = KrylovState::new(
++        &matrix,
++        &[4.0, -8.0],
++        vec![1.0, 1.0],
++        2,
++        Preconditioner::Diagonal,
++    )
++    .unwrap();
+     state.advance_to(16).unwrap();
+     assert_eq!(state.theta(), &[2.0, -1.0]);
+     assert_eq!(state.rhs_steps(), &[1]);
+@@ -28,7 +36,14 @@
+ #[test]
+ fn numerical_breakdown_is_not_replaced_by_an_oracle_solution() {
+     let indefinite = [1.0, 2.0, 2.0, 1.0];
+-    let mut state = KrylovState::new(&indefinite, &[1.0, -1.0], vec![0.0; 2], 2, Preconditioner::Identity).unwrap();
++    let mut state = KrylovState::new(
++        &indefinite,
++        &[1.0, -1.0],
++        vec![0.0; 2],
++        2,
++        Preconditioner::Identity,
++    )
++    .unwrap();
+     assert!(state.advance_to(1).is_err());
+     assert_eq!(state.theta(), &[0.0, 0.0]);
+     assert!(require_rho(0.0, &[f64::MIN_POSITIVE]).is_err());
+--- measured/qualification/public-digits-krylov-supplement-20261130/README.md
++++ final/qualification/public-digits-krylov-supplement-20261130/README.md
+@@ -1,13 +1,56 @@
+ # Supplemental Digits comparison: native ridge, CG and diagonal PCG
+ 
+-## Status of this delivery
+-
+-This is a source and protocol preparation, not an experiment result. No new
+-Rust build, unit test, training, prediction, qualification run or performance
+-measurement has been executed. The Python files have only been parsed with
+-`ast.parse`; they have not been imported or run. Independent static review
+-covered the numerical recurrence, stopping rules, native evaluation, cost
+-accounting and record binding. Runtime qualification remains necessary.
++## Results and qualification
++
++The frozen supplemental experiment has now run. All 28 actual children
++completed successfully: three qualification fits, one parent evaluation, three
++candidate evaluations and 21 measurements in the seven predeclared groups.
++All own and pair quality gates passed, with no retry, extra checkpoint,
++threshold change or success-only filtering. All seven measured artifacts per
++arm exactly reproduced that arm's qualification candidate.
++
++| Method | Development | Heldout | Retention | Complete-child median CPU | Median paired CPU ratio to ridge |
++| --- | --- | --- | --- | --- | --- |
++| Native ridge | 91/100 | 232/250 | 184/200 | 12.561 ms | 1.000000 |
++| Independent CG | 91/100 | 232/250 | 184/200 | 14.567 ms | 1.286978 |
++| Diagonal PCG | 91/100 | 232/250 | 184/200 | 13.861 ms | 1.260360 |
++
++Paired ratios are computed within each group and then take the median; they
++are not the quotient of the separate arm medians. The corresponding median
++paired wall ratios were 1.265928 and 1.243657. CPU ranges were 10.139–19.727 ms
++for ridge, 12.785–23.128 ms for CG, and 12.691–21.501 ms for PCG. CG used more
++CPU than ridge in six of seven groups; PCG did so in five of seven. These
++seven millisecond-scale local groups establish an observed small-problem
++comparison, not a population-level speed guarantee.
++
++Both iterative arms first qualified at cumulative checkpoint 65. Their
++checkpoint-16 and checkpoint-32 residual failures, including serialization,
++cold decode and development evaluation, remain charged. The decoded Q24
++residuals were approximately 1.278745e-8 for ridge and CG, and 1.154335e-8 for
++PCG. Retention was exactly 5 percentage points below the parent's 194/200;
++this meets the inclusive bound but does not establish absence of forgetting.
++
++The stronger baselines therefore narrow the observed ridge advantage to about
++1.26–1.29 times complete-child CPU in this experiment. The old approximately
++24-fold comparison against 4096-step steepest descent must not be described as
++the advantage against standard CG/PCG. Old and new ELF timings are not pooled.
++The public heldout was already seen before this supplement.
++
++The original project test command was
++`just test --locked --offline -p codex-hepta-neuron --lib --example digits_head_krylov --retries 0`.
++It ran **159 tests: 156 original library tests plus three new example tests;
++all passed, none were skipped**. This is the exact historical source scope
++described below. It does not claim the later integrated 227-test Neuron tree,
++current main, or any Agentd production boundary was executed here.
++
++The measured ELF is 4,159,272 bytes with SHA-256
++`dd41f7d21f93d389c22074f9254aa9593fccaeb61b1491034a59e887c6797602`.
++It was built once with the original release/locked/offline profile, no profile
++or rustflags overrides, using rustc 1.96.0. The complete measured first-party
++source/config/protocol snapshot contains 107 files and 1,440,477 bytes.
++`RESULTS.json` retains the exact result summary; raw child receipts, predictions,
++artifacts, build logs and measured source are preserved in the qualification
++bundle described by `QUALIFICATION.json`.
+ 
+ The independent worktree is based on
+ `168f2c9aa87749614cc785654cc31369d0aa02f0`. Its five native numerical source
+@@ -21,8 +64,22 @@
+ `PROTOCOL.json` was frozen before any supplemental compilation or numerical
+ execution. Its SHA-256 is
+ `69e12d8f9024f834512c14fe47110a0e7543364d2141ccb96426f772db97dcb4`.
+-`SOURCE_PREPARATION.json` identifies the exact prepared files and the checks
+-actually performed. It does not certify compiled behavior.
++`SOURCE_PREPARATION.json` is the preserved historical preparation inventory.
++It identifies the initial bytes before execution, not the final formatted
++source. `QUALIFICATION.json` and the measured/final source maps identify the
++actual executed bytes and the later formatting changes.
++
++After all tests and measurements, the original scoped `just fix` ran with the
++new example selected, followed by `just fmt` and its check. One automatic
++change replaced a remainder divisibility test with `is_multiple_of`; the
++existing leftmost width guard still excludes zero. One manual lint correction
++uses `rho.iter_mut().enumerate()` for initialization with the same row and
++floating-operation order. The five example Rust files were then formatted.
++Independent static review checked both equivalences. No tests or benchmark
++were rerun after fix/format, and the measured ELF was not rebuilt. Final source
++qualification must not be described as exact-byte execution of that final
++formatting. The original five numerical kernels, Cargo manifest and lockfile
++remain byte-identical throughout.
+ 
+ ## Scientific comparison
+ 
+@@ -85,8 +142,8 @@
+ | `digits_krylov/fixture.rs` | Ten mechanically extracted original helper bodies, with example-local visibility changes. |
+ | `digits_krylov/solver.rs` | Bounded independent CG/PCG recurrence and explicit breakdown handling. |
+ | `digits_krylov/search.rs` | Cumulative checkpoint selection, cold native candidate evaluation and retained unsuccessful attempts. |
+-| `digits_krylov/solver_tests.rs` | Unexecuted known-solution, zero-RHS, diagonal-PCG and breakdown tests. |
+-| `HELPER_ORIGIN.json` | Exact original fragments and extracted-file identity at preparation. |
++| `digits_krylov/solver_tests.rs` | Executed known-solution, zero-RHS, diagonal-PCG and breakdown tests; final formatting is mapped separately. |
++| `HELPER_ORIGIN.json` | Exact original fragments and extracted-file identity at preparation; later formatting is preserved in the source map. |
+ | `build_supplement.py` | One explicit original release/locked/offline build with actual logs, compiler versions, source-before/after and ELF receipt. |
+ | `run_supplement.py` | One qualification phase and one fixed measurement phase; never builds or schedules work. |
+ | `report_supplement.py` | Exact quality gates, raw-byte/ledger consistency checks, every retained cost and conditional pair comparisons. |
+@@ -96,40 +153,39 @@
+ estimate and inverse-residual diagnostics; the iterative examples do not claim
+ to reproduce its entire admission contract.
+ 
+-## Execution sequence after an assigned resource window
+-
+-The sparse worktree must first be hydrated with the exact original Cargo
+-workspace metadata and required path sources. Do not reduce the workspace,
+-create placeholder packages or change the lockfile to get a build through.
+-Use the repository's original `just test` path, scoped to
+-`codex-hepta-neuron` and the example targets, then its scoped `just fix` and
+-`just fmt`/format check. Preserve failures, ignored tests and exact tested and
+-final source identities. If formatting changes the extracted helper file,
+-retain the current extraction record and add an explicit transformation map;
+-do not describe the newly formatted bytes as the old literal extraction.
+-
+-After that qualification sequence, the following commands are the intended
+-one-shot experiment interface. They are documented here and have **not** been
+-run. Paths are explicit to avoid accidentally writing into the original study.
+-The toolchain and Cargo home must be the coordinated native environment, with
+-no profile, rustflags, incremental or cross-target override variables.
++## Recorded execution sequence
++
++The sparse worktree was hydrated with 1,030 missing original Git blobs for
++workspace metadata and target entrypoints, totaling 8,730,925 bytes. No
++placeholder package, reduced manifest or lockfile change was used. The three
++actual compiled first-party package sources were already fully materialized.
++The original library plus new example tests ran first, then the original
++release build, then all qualification/measurement/reporting. Only after these
++completed did the scoped fix and format sequence run.
++
++The following commands record the experiment interface actually used. Output
++directories are retained and the scripts refuse to overwrite or resume them.
++They used the coordinated native toolchain and Cargo home with no profile,
++rustflags, incremental or cross-target override variables. Build/test artifacts
++were in a separate physical-disk target, and artifact cold decode still used
++actual files in the experiment's tmpfs result directory.
+ 
+ ```sh
+ python3 qualification/public-digits-krylov-supplement-20261130/build_supplement.py \
+   --original /tmp/hepta-digits-benchmark-6b5e \
+-  --target /tmp/hepta-digits-krylov-target-6b5e \
+-  --out /tmp/hepta-digits-krylov-build-6b5e
++  --target /workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e \
++  --out /tmp/hepta-digits-krylov-native-evidence-6b5e/release-build
+ 
+ python3 qualification/public-digits-krylov-supplement-20261130/run_supplement.py qualification \
+   --original /tmp/hepta-digits-benchmark-6b5e \
+-  --binary /tmp/hepta-digits-krylov-target-6b5e/release/examples/digits_head_krylov \
+-  --build-receipt /tmp/hepta-digits-krylov-build-6b5e/BUILD_RECEIPT.json \
++  --binary /workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e/release/examples/digits_head_krylov \
++  --build-receipt /tmp/hepta-digits-krylov-native-evidence-6b5e/release-build/BUILD_RECEIPT.json \
+   --out /tmp/hepta-digits-krylov-results-6b5e
+ 
+ python3 qualification/public-digits-krylov-supplement-20261130/run_supplement.py measurement \
+   --original /tmp/hepta-digits-benchmark-6b5e \
+-  --binary /tmp/hepta-digits-krylov-target-6b5e/release/examples/digits_head_krylov \
+-  --build-receipt /tmp/hepta-digits-krylov-build-6b5e/BUILD_RECEIPT.json \
++  --binary /workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e/release/examples/digits_head_krylov \
++  --build-receipt /tmp/hepta-digits-krylov-native-evidence-6b5e/release-build/BUILD_RECEIPT.json \
+   --out /tmp/hepta-digits-krylov-results-6b5e
+ 
+ python3 qualification/public-digits-krylov-supplement-20261130/report_supplement.py \

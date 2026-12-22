@@ -10,10 +10,18 @@ use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control::pending;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
-use crate::restart_budget::RestartBudgetError;
+use crate::process_exit_recovery::fault as exit_witness_fault;
+use crate::process_exit_witness::ExitCleanup;
+use crate::process_exit_witness::ProcessExitObservationKind;
+use crate::process_exit_witness::ProcessExitWitnessPhase;
+use crate::process_exit_witness::{self};
+use crate::restart_lineage;
+use crate::restart_lineage_runtime::lineage_error;
+use crate::restart_lineage_runtime::process_witness;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
 use crate::runtime::RuntimePhase;
@@ -22,20 +30,48 @@ use crate::runtime::driver_error;
 
 enum RuntimeTickOutcome {
     Keep,
+    ResumeRestart,
     Exited {
         restart_fault: Option<SupervisorError>,
     },
 }
 
 impl<D: ProcessDriver> Supervisor<D> {
+    #[cfg(test)]
     pub(crate) fn tick_slot(
         &mut self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        let mut post_exit_fault = None;
+        #[cfg(unix)]
+        let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
+        self.tick_slot_with_launch_fleet(
+            agent_id,
+            slot,
+            now,
+            #[cfg(unix)]
+            &launch_fleet,
+        )
+    }
+
+    pub(crate) fn tick_slot_with_launch_fleet(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+        #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
+    ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
+        self.finish_owned_restart_completion(agent_id, slot)?;
         if let Some(mut runtime) = slot.runtime.take() {
+            runtime.healthy = false;
+            #[cfg(unix)]
+            if let Err(error) = self.acknowledge_runtime_launch(agent_id, &mut runtime) {
+                slot.runtime = Some(runtime);
+                return Err(error);
+            }
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
                 Err(error) => {
@@ -45,9 +81,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             };
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
+                RuntimeTickOutcome::ResumeRestart => {
+                    // The exact owner was polled before this resumed signal.
+                    // Its live predecessor cannot satisfy its replacement.
+                    slot.runtime = Some(runtime);
+                    self.drain_slot(agent_id, slot, now)?;
+                }
                 RuntimeTickOutcome::Exited { restart_fault } => {
+                    // Keep the fault owned until it is actually reported, including
+                    // when a later release or companion operation fails.
+                    slot.observed_exit_restart_fault = restart_fault;
                     let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
-                    post_exit_fault = restart_fault;
                 }
             }
         }
@@ -65,76 +109,114 @@ impl<D: ProcessDriver> Supervisor<D> {
             });
             let release =
                 release.ok_or_else(|| SupervisorError::NoPreviousCommand(agent_id.clone()))?;
+            // Capture this durable claim before the invocation. An acquired
+            // child must stay tied to this attempt even if later ACK I/O fails.
+            let record = self.record(agent_id)?;
+            let budget = crate::restart_budget::recover_restart_budget(
+                record.layout.run_root(),
+                self.config.restart_max_attempts,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+            .ok_or_else(|| {
+                SupervisorError::Invalid("pending restart has no canonical claim".to_owned())
+            })?;
+            let claim = budget.pending.ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "pending restart differs from its canonical claim".to_owned(),
+                )
+            })?;
+            if claim.attempt != slot.restart_attempt {
+                return Err(SupervisorError::Invalid(
+                    "pending restart differs from its canonical claim".to_owned(),
+                ));
+            }
+            if !matches!(
+                self.reconcile_restart_lineage(agent_id, &claim, /*runtime*/ None)?,
+                restart_lineage::RestartRecoveryRole::ReplacementPending
+            ) {
+                return Err(SupervisorError::Invalid(
+                    "pending restart is not awaiting an unowned replacement".to_string(),
+                ));
+            }
             if let Err(error) = self.start_release_slot(agent_id, slot, release, now) {
+                if let Some(runtime) = slot.runtime.as_ref() {
+                    // The slot was empty immediately before this synchronous
+                    // invocation, so this is its returned strong owner.
+                    slot.owned_restart_completion = Some(crate::runtime::OwnedRestartCompletion {
+                        lease: ProcessLease {
+                            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+                            agent_id: agent_id.clone(),
+                            spawn_generation: runtime.spawn_generation,
+                            release_id: runtime.release_id.clone(),
+                            identity: runtime.identity.clone(),
+                        },
+                        attempt: claim.attempt,
+                        window_started_unix_ms: claim.window_started_unix_ms,
+                    });
+                    self.finish_owned_restart_completion(agent_id, slot)?;
+                    return Err(error);
+                }
                 let record = self.record(agent_id)?;
+                #[cfg(unix)]
+                if !crate::process_launch_witness::failed_restart_has_no_child_proof(
+                    record.layout.run_root(),
+                    &record.lifecycle,
+                    slot.restart_attempt,
+                )? {
+                    return Err(error);
+                }
+                restart_lineage::cancel(record.layout.run_root(), agent_id)
+                    .map_err(lineage_error)?;
                 crate::restart_budget::complete_restart(record.layout.run_root())
                     .map_err(|persist| SupervisorError::Invalid(persist.to_string()))?;
                 slot.restart_pending = false;
                 slot.restart_not_before = None;
                 return Err(error);
             }
+            let runtime = slot.runtime.as_ref().ok_or_else(|| {
+                SupervisorError::Invalid("restart launch did not retain its child".to_string())
+            })?;
+            let replacement = process_witness(runtime)?;
+            if let Err(error) = restart_lineage::bind_replacement(
+                record.layout.run_root(),
+                agent_id,
+                claim.window_started_unix_ms,
+                claim.attempt,
+                replacement,
+            )
+            .map_err(lineage_error)
+            {
+                slot.owned_restart_completion = Some(crate::runtime::OwnedRestartCompletion {
+                    lease: ProcessLease {
+                        schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+                        agent_id: agent_id.clone(),
+                        spawn_generation: runtime.spawn_generation,
+                        release_id: runtime.release_id.clone(),
+                        identity: runtime.identity.clone(),
+                    },
+                    attempt: claim.attempt,
+                    window_started_unix_ms: claim.window_started_unix_ms,
+                });
+                self.contain_restart_lineage_fault(agent_id, slot, now, &error);
+                // The returned owner consumed this attempt even if the new
+                // sidecar cannot acknowledge it. Keep current canonical ACKs.
+                if let Err(completion) = self.finish_owned_restart_completion(agent_id, slot) {
+                    slot.event(
+                        record.lifecycle.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            completion.to_string(),
+                        )),
+                    );
+                }
+                return Err(error);
+            }
             slot.restart_pending = false;
         }
         self.tick_matrix_companion(agent_id, slot, now)?;
-        if let Some(error) = post_exit_fault {
+        if let Some(error) = slot.observed_exit_restart_fault.take() {
             return Err(error);
         }
         Ok(())
-    }
-
-    fn queue_automatic_restart_before_exit(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-        now: Instant,
-    ) -> Option<SupervisorError> {
-        let record = match self.record(agent_id) {
-            Ok(record) => record,
-            Err(error) => return Some(error),
-        };
-        match crate::restart_budget::claim_restart(
-            record.layout.run_root(),
-            self.config.restart_max_attempts,
-            self.config.restart_window,
-            self.config.restart_backoff_base,
-        ) {
-            Ok(claim) => {
-                slot.restart_attempt = claim.attempt;
-                slot.restart_not_before = match deadline(now, claim.backoff) {
-                    Ok(value) => Some(value),
-                    Err(error) => return Some(error),
-                };
-                slot.restart_pending = true;
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::RestartQueued,
-                );
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::AutomaticRestartQueued {
-                        attempt: claim.attempt,
-                    },
-                );
-                None
-            }
-            Err(RestartBudgetError::Exhausted) => {
-                slot.restart_pending = false;
-                slot.restart_not_before = None;
-                slot.restart_attempt = self.config.restart_max_attempts;
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::AutomaticRestartBudgetExhausted {
-                        attempts: self.config.restart_max_attempts,
-                    },
-                );
-                Some(SupervisorError::RestartBudgetExhausted(agent_id.clone()))
-            }
-            Err(error) => {
-                slot.restart_pending = false;
-                slot.restart_not_before = None;
-                Some(SupervisorError::Invalid(error.to_string()))
-            }
-        }
     }
 
     fn tick_runtime(
@@ -149,20 +231,26 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Some(exit) = slot.observed_exit {
             // The retained owner already proved this exact terminal outcome.
             // Retry only durable cleanup, never a signal or another driver poll.
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            self.finalize_exit(agent_id, slot, runtime, exit, now)?;
+            slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
-        let registry_generation = self.record(agent_id)?.lifecycle.generation;
-        if registry_generation != runtime.generation && !runtime.fenced {
-            self.kill_matrix_now(agent_id, slot)?;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
+        let observed_record = self.record(agent_id)?;
+        let registry_generation = observed_record.lifecycle.generation;
+        let needs_companion_fence = registry_generation != runtime.generation;
+        if needs_companion_fence && !runtime.fenced {
+            // Generation revocation is immediate; a failed signal cannot
+            // restore serving or discard the exact owned Kill request.
             runtime.fenced = true;
-            runtime.phase = RuntimePhase::Killing;
+            slot.pending_control = if matches!(runtime.phase, RuntimePhase::Killing) {
+                None
+            } else {
+                Some(pending::PendingControl::Kill {
+                    spawn_generation: runtime.spawn_generation,
+                })
+            };
             slot.event(
                 runtime.generation,
                 SupervisorEventKind::GenerationFenced {
@@ -171,13 +259,47 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
-        let observation = runtime
-            .process
-            .poll(self.config.driver_poll_batch)
-            .map_err(|error| driver_error(agent_id, error))?;
+        // Keep independent companion containment, but never let its failure
+        // suppress polling/finalization of an already exited exact main owner.
+        let companion_fault = if needs_companion_fence {
+            self.kill_matrix_now(agent_id, slot).err()
+        } else {
+            None
+        };
+        if let Some(error) = &companion_fault {
+            slot.event(
+                runtime.generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(error.to_string())),
+            );
+        }
+        let retrying_control = slot
+            .pending_control
+            .is_some_and(|pending| pending.applies_to(runtime));
+        // Keep the current exact-exit ordering: a successful terminal poll
+        // reaches durable cleanup without sending another control signal.
+        let observation = match runtime.process.poll(self.config.driver_poll_batch) {
+            Ok(observation) => observation,
+            Err(error) => {
+                // A failed probe is not evidence of exit and cannot suppress
+                // an already-owned pending signal, including emergency Kill.
+                if let Ok(Some(event)) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                ) {
+                    slot.events.push(event);
+                }
+                return Err(driver_error(agent_id, error));
+            }
+        };
         self.push_logs(slot, observation.logs);
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
             runtime.healthy = false;
+            if let Some(error) = companion_fault {
+                return Err(error);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         if let ProcessState::Exited(exit) = observation.state {
@@ -189,24 +311,74 @@ impl<D: ProcessDriver> Supervisor<D> {
                 && matches!(runtime.phase, RuntimePhase::Running)
                 && slot.release_change.is_none()
                 && !slot.restart_pending
+                && !retrying_control
             {
-                self.queue_automatic_restart_before_exit(agent_id, slot, now)
+                self.queue_automatic_restart_before_exit(agent_id, slot, runtime, now)
             } else {
                 None
             };
+            #[cfg(unix)]
+            {
+                runtime.pending_exit = Some(crate::process_exit_settlement::PendingExit {
+                    expected: observed_record.lifecycle,
+                    exit,
+                    awaiting_health: matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }),
+                    already_fenced: runtime.fenced,
+                });
+            }
             slot.observed_exit = Some(exit);
-            slot.observed_exit_restart_fault = restart_fault;
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            slot.observed_exit_restart_fault = restart_fault.or(companion_fault);
+            self.finalize_exit(agent_id, slot, runtime, exit, now)?;
+            slot.pending_control = None;
             return Ok(RuntimeTickOutcome::Exited {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
         if runtime.fenced {
+            // Keep an already-owned emergency Kill across failures. Weaker
+            // requests cannot apply to a fenced owner. Exact exits above still
+            // finish cleanup before another signal is attempted.
+            if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
+                slot.pending_control = Some(pending::PendingControl::Kill {
+                    spawn_generation: runtime.spawn_generation,
+                });
+            }
+            if let Some(event) = pending::apply(
+                agent_id,
+                runtime,
+                &mut slot.pending_control,
+                now,
+                self.config.stop_grace,
+            )? {
+                slot.events.push(event);
+            }
+            if let Some(error) = companion_fault {
+                return Err(error);
+            }
+            return Ok(RuntimeTickOutcome::Keep);
+        }
+        if let Some(event) = pending::apply(
+            agent_id,
+            runtime,
+            &mut slot.pending_control,
+            now,
+            self.config.stop_grace,
+        )? {
+            slot.events.push(event);
+        }
+        if retrying_control {
+            // Retry/acknowledge termination before interpreting fresh health.
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
             unreachable!("exited state returned above")
         };
+        if slot.restart_pending
+            && slot.deferred_agent_action.is_none()
+            && matches!(runtime.phase, RuntimePhase::Running)
+        {
+            return Ok(RuntimeTickOutcome::ResumeRestart);
+        }
         runtime.healthy = healthy;
         match runtime.phase {
             RuntimePhase::AwaitingHealth { .. } if healthy => {
@@ -223,40 +395,57 @@ impl<D: ProcessDriver> Supervisor<D> {
                 );
                 slot.event(next.generation, SupervisorEventKind::Healthy);
                 self.release_became_healthy(agent_id, slot, next.generation)?;
-                let record = self.record(agent_id)?;
-                crate::restart_budget::complete_restart(record.layout.run_root())
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-                slot.restart_not_before = None;
+                // A queued replacement may still be waiting for its companion
+                // to stop. Health from this original owner cannot complete the
+                // replacement's durable claim or erase its eligibility bound.
+                if !slot.restart_pending {
+                    if let Err(error) = self.complete_exact_restart_replacement(agent_id, runtime) {
+                        runtime.healthy = false;
+                        return Err(error);
+                    }
+                    slot.restart_not_before = None;
+                }
             }
             RuntimePhase::AwaitingHealth { deadline: limit } if now >= limit => {
+                let stop_deadline = deadline(now, self.config.stop_grace)?;
                 let next = self.registry.compare_and_transition(
                     agent_id,
                     runtime.generation,
                     AgentLifecycle::Failed,
                 )?;
                 runtime.generation = next.generation;
-                runtime.phase = RuntimePhase::Stopping {
-                    deadline: deadline(now, self.config.stop_grace)?,
-                };
-                runtime
-                    .process
-                    .request_stop()
-                    .map_err(|error| driver_error(agent_id, error))?;
                 slot.event(
                     next.generation,
                     SupervisorEventKind::Lifecycle(AgentLifecycle::Failed),
                 );
-                slot.event(next.generation, SupervisorEventKind::StopRequested);
+                slot.pending_control = Some(pending::PendingControl::Stop {
+                    spawn_generation: runtime.spawn_generation,
+                    deadline: stop_deadline,
+                });
+                if let Some(event) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                )? {
+                    slot.events.push(event);
+                }
             }
             RuntimePhase::Draining { deadline: limit } if drained || now >= limit => {
-                runtime.phase = RuntimePhase::Stopping {
+                slot.pending_control = Some(pending::PendingControl::Stop {
+                    spawn_generation: runtime.spawn_generation,
                     deadline: deadline(now, self.config.stop_grace)?,
-                };
-                runtime
-                    .process
-                    .request_stop()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                slot.event(runtime.generation, SupervisorEventKind::StopRequested);
+                });
+                if let Some(event) = pending::apply(
+                    agent_id,
+                    runtime,
+                    &mut slot.pending_control,
+                    now,
+                    self.config.stop_grace,
+                )? {
+                    slot.events.push(event);
+                }
             }
             RuntimePhase::Stopping { deadline: limit } if now >= limit => {
                 runtime
@@ -282,10 +471,13 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // fresh exact health observation closes that crash cut.
                 self.release_became_healthy(agent_id, slot, runtime.generation)?;
             }
-            RuntimePhase::Running if healthy && slot.restart_not_before.is_some() => {
-                let record = self.record(agent_id)?;
-                crate::restart_budget::complete_restart(record.layout.run_root())
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            RuntimePhase::Running
+                if healthy && !slot.restart_pending && slot.restart_not_before.is_some() =>
+            {
+                if let Err(error) = self.complete_exact_restart_replacement(agent_id, runtime) {
+                    runtime.healthy = false;
+                    return Err(error);
+                }
                 slot.restart_not_before = None;
             }
             RuntimePhase::AwaitingHealth { .. }
@@ -301,8 +493,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         &mut self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
-        runtime: &AgentRuntime<D::Process>,
+        runtime: &mut AgentRuntime<D::Process>,
         exit: crate::ProcessExit,
+        now: Instant,
     ) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
         let fenced = runtime.fenced || record.lifecycle.generation != runtime.generation;
@@ -313,42 +506,196 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: runtime.release_id.clone(),
             identity: runtime.identity.clone(),
         };
-        slot.exit_lease_removal
-            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
-            .finish(record.layout.run_root(), &lease)?;
-        let mut generation = runtime.generation;
-        if !fenced {
-            let target = match record.lifecycle.lifecycle {
-                AgentLifecycle::Starting
-                    if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+        let unpublished_launch = slot
+            .exit_lease_removal
+            .as_ref()
+            .is_some_and(ProcessLeaseRemoval::is_unpublished_launch);
+        let removal = slot
+            .exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease));
+        let current_witness =
+            process_exit_witness::read(record.layout.run_root()).map_err(exit_witness_fault)?;
+        let witness = match current_witness {
+            Some(witness)
+                if witness.matches_lease(&lease)
+                    && matches!(
+                        witness.phase,
+                        ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
+                    ) =>
+            {
+                if witness.exit() != Some(exit)
+                    || witness.observation_kind != Some(ProcessExitObservationKind::PolledExit)
+                {
+                    return Err(SupervisorError::CorruptLease(
+                        "exact durable exit changed during cleanup replay".to_string(),
+                    ));
+                }
+                process_exit_witness::observe(
+                    record.layout.run_root(),
+                    &lease,
+                    ProcessExitObservationKind::PolledExit,
+                    exit,
+                    witness.cleanup.ok_or_else(|| {
+                        SupervisorError::Invalid(
+                            "exit witness has no cleanup observation".to_string(),
+                        )
+                    })?,
+                )
+                .map_err(exit_witness_fault)?
+            }
+            _ => {
+                let publication = match crate::lease::read_lease(record.layout.run_root())? {
+                    Some(actual) if actual == lease => {
+                        process_exit_witness::LeasePublication::Published
+                    }
+                    Some(_) => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease identity changed".to_string(),
+                        ));
+                    }
+                    None if removal.absence_is_owned() => {
+                        process_exit_witness::LeasePublication::BoundOnly
+                    }
+                    None => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease is missing".to_string(),
+                        ));
+                    }
+                };
+                #[cfg(unix)]
+                let published = matches!(
+                    publication,
+                    process_exit_witness::LeasePublication::Published
+                );
+                process_exit_witness::ensure_bound_owner(
+                    record.layout.run_root(),
+                    &lease,
+                    publication,
+                )
+                .map_err(exit_witness_fault)?;
+                let lifecycle = if unpublished_launch
+                    && record.lifecycle.generation == runtime.generation
+                    && record.lifecycle.lifecycle == AgentLifecycle::Starting
                 {
                     Some(AgentLifecycle::Failed)
+                } else if fenced {
+                    None
+                } else {
+                    match record.lifecycle.lifecycle {
+                        AgentLifecycle::Starting
+                            if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+                        {
+                            Some(AgentLifecycle::Failed)
+                        }
+                        AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
+                        AgentLifecycle::Running => Some(AgentLifecycle::Failed),
+                        AgentLifecycle::Draining | AgentLifecycle::Failed => {
+                            Some(AgentLifecycle::Stopped)
+                        }
+                        AgentLifecycle::Stopped => None,
+                    }
+                };
+                #[cfg(unix)]
+                {
+                    if !unpublished_launch && published {
+                        let observation = self.prepare_owned_exit(agent_id, runtime)?;
+                        let cleanup = ExitCleanup {
+                            generation: observation.expected.generation,
+                            lifecycle: (observation.expected != observation.settled)
+                                .then_some(observation.settled.lifecycle),
+                        };
+                        process_exit_witness::observe_bridged(
+                            record.layout.run_root(),
+                            &lease,
+                            ProcessExitObservationKind::PolledExit,
+                            exit,
+                            cleanup,
+                            observation.bridge(),
+                        )
+                        .map_err(exit_witness_fault)?
+                    } else {
+                        process_exit_witness::observe(
+                            record.layout.run_root(),
+                            &lease,
+                            ProcessExitObservationKind::PolledExit,
+                            exit,
+                            ExitCleanup {
+                                generation: record.lifecycle.generation,
+                                lifecycle,
+                            },
+                        )
+                        .map_err(exit_witness_fault)?
+                    }
                 }
-                AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Running => Some(AgentLifecycle::Failed),
-                AgentLifecycle::Draining | AgentLifecycle::Failed => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Stopped => None,
-            };
-            if let Some(target) = target {
-                let next =
-                    self.registry
-                        .compare_and_transition(agent_id, runtime.generation, target)?;
-                generation = next.generation;
-                slot.event(next.generation, SupervisorEventKind::Lifecycle(target));
+                #[cfg(not(unix))]
+                {
+                    process_exit_witness::observe(
+                        record.layout.run_root(),
+                        &lease,
+                        ProcessExitObservationKind::PolledExit,
+                        exit,
+                        ExitCleanup {
+                            generation: record.lifecycle.generation,
+                            lifecycle,
+                        },
+                    )
+                    .map_err(exit_witness_fault)?
+                }
             }
+        };
+        #[cfg(unix)]
+        let proof = self.acknowledge_exit_bridge(agent_id, &witness)?;
+        #[cfg(unix)]
+        if let Some(proof) = proof.as_ref() {
+            crate::observed_exit_witness::remove_observed_lease(proof)?;
         }
-        if !runtime.fenced && fenced {
+        removal.remember_durable_exit();
+        removal.finish(record.layout.run_root(), &lease)?;
+        let generation = self.apply_exit_cleanup(agent_id, slot, &witness)?;
+        #[cfg(unix)]
+        if let Some(proof) = proof.as_ref() {
+            self.complete_exit_bridge(agent_id, proof)?;
+        }
+        process_exit_witness::complete(record.layout.run_root(), &lease)
+            .map_err(exit_witness_fault)?;
+        #[cfg(unix)]
+        self.retire_completed_exit_launch(agent_id)?;
+        self.finish_exact_restart_exit(agent_id, slot, runtime, now)?;
+        // Use the original complete pre-state after a publication retry, not
+        // the successor just committed by this same cleanup operation.
+        let observed_generation = witness
+            .observed_exit_bridge
+            .as_ref()
+            .map_or(record.lifecycle.generation, |bridge| {
+                bridge.expected.generation
+            });
+        let observed_fenced = witness
+            .observed_exit_bridge
+            .as_ref()
+            .map_or(fenced, |bridge| {
+                bridge.already_fenced || bridge.expected.generation != bridge.runtime_generation
+            });
+        if !runtime.fenced && observed_fenced {
             slot.event(
                 runtime.generation,
                 SupervisorEventKind::GenerationFenced {
                     runtime: runtime.generation,
-                    registry: record.lifecycle.generation,
+                    registry: observed_generation,
                 },
             );
         }
-        slot.event(generation, SupervisorEventKind::Exited(exit));
+        let exit_generation = if witness.observed_exit_bridge.is_some() && observed_fenced {
+            runtime.generation
+        } else {
+            generation
+        };
+        slot.event(exit_generation, SupervisorEventKind::Exited(exit));
         slot.observed_exit = None;
         slot.exit_lease_removal = None;
+        #[cfg(unix)]
+        {
+            runtime.pending_exit = None;
+        }
         Ok(())
     }
 

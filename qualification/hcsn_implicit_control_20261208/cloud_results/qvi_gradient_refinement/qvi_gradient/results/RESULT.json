@@ -1,0 +1,405 @@
+{
+  "success": true,
+  "gates": {
+    "gpu_logit": true,
+    "gpu_parameter": true,
+    "gpu_input": true,
+    "gpu_mass": true,
+    "gpu_positive": true,
+    "reference_mass": true,
+    "reference_positive": true,
+    "finite": true
+  },
+  "protocol": {
+    "schema": "hcsn.qvi-adjoint-refinement.v1",
+    "seed": 96317,
+    "grids": [
+      {
+        "spacing": 0.05,
+        "ages": 8,
+        "input_repeat": 1
+      },
+      {
+        "spacing": 0.025,
+        "ages": 32,
+        "input_repeat": 4
+      },
+      {
+        "spacing": 0.0125,
+        "ages": 128,
+        "input_repeat": 16
+      },
+      {
+        "spacing": 0.00625,
+        "ages": 512,
+        "input_repeat": 64
+      }
+    ],
+    "physical_horizon": 1.0,
+    "input_blocks": 8,
+    "base_ticks_per_block": 10,
+    "batch": 2,
+    "synthetic_only": true,
+    "task_training": false,
+    "convergence_claim": "Observed finite-grid derivative differences only; no asserted theorem or order gate",
+    "gpu_gates": {
+      "logit_absolute": 2e-06,
+      "parameter_scaled": 2e-05,
+      "input_scaled": 2e-06,
+      "mass": 0.0001,
+      "minimum": -1e-07
+    },
+    "neuron_sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+    "qualifier_sha256": "7794e9a65e7ff8d62f3b7f6daca856e8fcc664929e86d65c1fe45c881be47103"
+  },
+  "refinement": [
+    {
+      "spacing": 0.05,
+      "dt": 0.0125,
+      "steps": 80,
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "objective": -0.06853464822165758,
+      "elapsed_seconds": 0.44494663099999343,
+      "maximum_mass_error": 4.440892098500626e-16,
+      "minimum_probability": 0.0,
+      "maximum_escape": 3.715918234732208e-16,
+      "gradient_norm_by_group": {
+        "input": 0.04178931545083372,
+        "bias": 0.4412937878928223,
+        "raw_gains": 0.06590975266477556,
+        "links": 0.1167777242187813,
+        "initial_boundary": 0.2206301126570785,
+        "readout": 1.3354339743301753,
+        "offset": 4.035034583888062
+      },
+      "input_gradient_norm": 0.046868585776206666,
+      "all_gradients_finite": true
+    },
+    {
+      "spacing": 0.025,
+      "dt": 0.003125,
+      "steps": 320,
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "objective": -0.0674805755435264,
+      "elapsed_seconds": 1.08404163900002,
+      "maximum_mass_error": 7.771561172376096e-16,
+      "minimum_probability": 0.0,
+      "maximum_escape": 8.574955592714592e-16,
+      "gradient_norm_by_group": {
+        "input": 0.041773986826910726,
+        "bias": 0.4396827005430915,
+        "raw_gains": 0.06562666639071844,
+        "links": 0.11642819550709549,
+        "initial_boundary": 0.2215990261466488,
+        "readout": 1.327936053526203,
+        "offset": 4.035034583888062
+      },
+      "input_gradient_norm": 0.046763493421055354,
+      "all_gradients_finite": true,
+      "change_from_coarser_by_field": {
+        "logits": {
+          "maximum_absolute": 0.0009465640607360538,
+          "euclidean": 0.0016908970405546612
+        },
+        "boundary": {
+          "maximum_absolute": 0.00030155577575860515,
+          "euclidean": 0.0007391262694282425
+        },
+        "input_gradient": {
+          "maximum_absolute": 0.00024334974150111996,
+          "euclidean": 0.0003746122497651142
+        },
+        "gradient_input": {
+          "maximum_absolute": 0.00013433280627345016,
+          "euclidean": 0.00032950067716697195
+        },
+        "gradient_bias": {
+          "maximum_absolute": 0.001381247494592397,
+          "euclidean": 0.001680667846268379
+        },
+        "gradient_raw_gains": {
+          "maximum_absolute": 0.00024345092428559173,
+          "euclidean": 0.00030793041835398735
+        },
+        "gradient_links": {
+          "maximum_absolute": 0.0003113788771566227,
+          "euclidean": 0.0006682893190633886
+        },
+        "gradient_initial_boundary": {
+          "maximum_absolute": 0.0007789969004189934,
+          "euclidean": 0.0012787827151167438
+        },
+        "gradient_readout": {
+          "maximum_absolute": 0.006080207630680554,
+          "euclidean": 0.015324065911671564
+        },
+        "gradient_offset": {
+          "maximum_absolute": 0.0,
+          "euclidean": 0.0
+        }
+      }
+    },
+    {
+      "spacing": 0.0125,
+      "dt": 0.00078125,
+      "steps": 1280,
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "objective": -0.0672197505781163,
+      "elapsed_seconds": 4.856417340000007,
+      "maximum_mass_error": 8.881784197001252e-16,
+      "minimum_probability": 0.0,
+      "maximum_escape": 1.0290975066108662e-15,
+      "gradient_norm_by_group": {
+        "input": 0.041770595836069575,
+        "bias": 0.43928109113892605,
+        "raw_gains": 0.06555604535277704,
+        "links": 0.11634210292125322,
+        "initial_boundary": 0.22184016241957746,
+        "readout": 1.3260914509370807,
+        "offset": 4.035034583888062
+      },
+      "input_gradient_norm": 0.04673803392606749,
+      "all_gradients_finite": true,
+      "change_from_coarser_by_field": {
+        "logits": {
+          "maximum_absolute": 0.000235627472328288,
+          "euclidean": 0.00042092182861063377
+        },
+        "boundary": {
+          "maximum_absolute": 7.452556336806637e-05,
+          "euclidean": 0.00018299711921422035
+        },
+        "input_gradient": {
+          "maximum_absolute": 5.9642397007576495e-05,
+          "euclidean": 9.193874882585775e-05
+        },
+        "gradient_input": {
+          "maximum_absolute": 3.298817420051693e-05,
+          "euclidean": 8.08962922284237e-05
+        },
+        "gradient_bias": {
+          "maximum_absolute": 0.00034431592035039094,
+          "euclidean": 0.0004190231170499049
+        },
+        "gradient_raw_gains": {
+          "maximum_absolute": 6.0794235395303375e-05,
+          "euclidean": 7.685847092555813e-05
+        },
+        "gradient_links": {
+          "maximum_absolute": 7.61853858325251e-05,
+          "euclidean": 0.00016481403858061822
+        },
+        "gradient_initial_boundary": {
+          "maximum_absolute": 0.00019369868301111204,
+          "euclidean": 0.0003175687983554798
+        },
+        "gradient_readout": {
+          "maximum_absolute": 0.0015161280673208558,
+          "euclidean": 0.0038165183590564305
+        },
+        "gradient_offset": {
+          "maximum_absolute": 0.0,
+          "euclidean": 0.0
+        }
+      }
+    },
+    {
+      "spacing": 0.00625,
+      "dt": 0.0001953125,
+      "steps": 5120,
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "objective": -0.06715470303402127,
+      "elapsed_seconds": 25.004498837,
+      "maximum_mass_error": 9.992007221626409e-16,
+      "minimum_probability": 0.0,
+      "maximum_escape": 1.0755010809550398e-15,
+      "gradient_norm_by_group": {
+        "input": 0.04176977338897694,
+        "bias": 0.43918075353161895,
+        "raw_gains": 0.06553839683911498,
+        "links": 0.11632065629489448,
+        "initial_boundary": 0.22190038070226925,
+        "readout": 1.3256320908728187,
+        "offset": 4.035034583888062
+      },
+      "input_gradient_norm": 0.04673171696846813,
+      "all_gradients_finite": true,
+      "change_from_coarser_by_field": {
+        "logits": {
+          "maximum_absolute": 5.884724397309249e-05,
+          "euclidean": 0.00010512479733194769
+        },
+        "boundary": {
+          "maximum_absolute": 1.858044606592446e-05,
+          "euclidean": 4.564447408146614e-05
+        },
+        "input_gradient": {
+          "maximum_absolute": 1.483633711233832e-05,
+          "euclidean": 2.2879340687441575e-05
+        },
+        "gradient_input": {
+          "maximum_absolute": 8.211288287654321e-06,
+          "euclidean": 2.0133032240743145e-05
+        },
+        "gradient_bias": {
+          "maximum_absolute": 8.602156947506989e-05,
+          "euclidean": 0.00010469120728326422
+        },
+        "gradient_raw_gains": {
+          "maximum_absolute": 1.5195974337002538e-05,
+          "euclidean": 1.921058928580097e-05
+        },
+        "gradient_links": {
+          "maximum_absolute": 1.8944436158470357e-05,
+          "euclidean": 4.106721734323767e-05
+        },
+        "gradient_initial_boundary": {
+          "maximum_absolute": 4.836089276560873e-05,
+          "euclidean": 7.926291109714308e-05
+        },
+        "gradient_readout": {
+          "maximum_absolute": 0.00037878760194690747,
+          "euclidean": 0.0009532750926592374
+        },
+        "gradient_offset": {
+          "maximum_absolute": 0.0,
+          "euclidean": 0.0
+        }
+      }
+    }
+  ],
+  "native_gpu": {
+    "spacing": 0.05,
+    "dt": 0.0125,
+    "steps": 80,
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "objective": -0.06853477656841278,
+    "elapsed_seconds": 1.322400808999987,
+    "maximum_mass_error": 2.384185791015625e-07,
+    "minimum_probability": 0.0,
+    "maximum_escape": 3.715907069825014e-16,
+    "gradient_norm_by_group": {
+      "input": 0.041789328808826263,
+      "bias": 0.4412939706687288,
+      "raw_gains": 0.06590978823632253,
+      "links": 0.11677783231968361,
+      "initial_boundary": 0.22063036474084005,
+      "readout": 1.3354342263680743,
+      "offset": 4.035034640461466
+    },
+    "input_gradient_norm": 0.04686860250910313,
+    "all_gradients_finite": true
+  },
+  "gpu_vs_cpu_fp64": {
+    "logits": {
+      "maximum_absolute": 8.106173728789079e-08,
+      "maximum_scaled": 8.106173728789079e-08
+    },
+    "boundary": {
+      "maximum_absolute": 7.081721614676795e-08,
+      "maximum_scaled": 7.081721614676795e-08
+    },
+    "input_gradient": {
+      "maximum_absolute": 1.145236078192724e-08,
+      "maximum_scaled": 1.145236078192724e-08
+    },
+    "gradient_input": {
+      "maximum_absolute": 1.5322542172568898e-08,
+      "maximum_scaled": 1.5322542172568898e-08
+    },
+    "gradient_bias": {
+      "maximum_absolute": 1.4348903526473222e-07,
+      "maximum_scaled": 1.4348903526473222e-07
+    },
+    "gradient_raw_gains": {
+      "maximum_absolute": 4.2939240586792327e-08,
+      "maximum_scaled": 4.2939240586792327e-08
+    },
+    "gradient_links": {
+      "maximum_absolute": 1.248771337794552e-07,
+      "maximum_scaled": 1.248771337794552e-07
+    },
+    "gradient_initial_boundary": {
+      "maximum_absolute": 2.7174475333846537e-07,
+      "maximum_scaled": 2.7174475333846537e-07
+    },
+    "gradient_readout": {
+      "maximum_absolute": 5.482039244913972e-07,
+      "maximum_scaled": 5.482039244913972e-07
+    },
+    "gradient_offset": {
+      "maximum_absolute": 1.0305403197463647e-07,
+      "maximum_scaled": 4.8189277901400374e-08
+    }
+  },
+  "benchmarks": [
+    {
+      "arm": "qvi",
+      "batch": 256,
+      "steps": 80,
+      "parameters": 166,
+      "warmup_iterations": 1,
+      "measured_iterations": [
+        {
+          "seconds": 0.4594409930000154,
+          "peak_allocated_bytes": 265590784,
+          "loss": 2.304018497467041
+        },
+        {
+          "seconds": 0.465490127999999,
+          "peak_allocated_bytes": 265590784,
+          "loss": 2.304018497467041
+        },
+        {
+          "seconds": 0.48207711300000256,
+          "peak_allocated_bytes": 265590784,
+          "loss": 2.304018497467041
+        }
+      ],
+      "median_seconds": 0.465490127999999,
+      "scope": "One forward/backward with no optimizer, kernel compilation, or training-quality comparison"
+    },
+    {
+      "arm": "memory",
+      "batch": 256,
+      "steps": 80,
+      "parameters": 166,
+      "warmup_iterations": 1,
+      "measured_iterations": [
+        {
+          "seconds": 0.1323457150000138,
+          "peak_allocated_bytes": 70238720,
+          "loss": 2.303950786590576
+        },
+        {
+          "seconds": 0.20943713200000502,
+          "peak_allocated_bytes": 70238720,
+          "loss": 2.303950786590576
+        },
+        {
+          "seconds": 0.19842971500000317,
+          "peak_allocated_bytes": 70238720,
+          "loss": 2.303950786590576
+        }
+      ],
+      "median_seconds": 0.19842971500000317,
+      "scope": "One forward/backward with no optimizer, kernel compilation, or training-quality comparison"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "device": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ]
+  },
+  "elapsed_seconds": 42.75591220999999
+}

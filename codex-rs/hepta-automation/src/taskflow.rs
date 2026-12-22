@@ -33,6 +33,11 @@ use sqlx::Transaction;
 
 use crate::AutomationStore;
 
+#[path = "taskflow_diagnostics.rs"]
+pub(crate) mod diagnostics;
+
+use self::diagnostics::storage_unavailable;
+
 #[path = "taskflow_history.rs"]
 mod history;
 pub use history::TaskFlowEvent;
@@ -600,6 +605,11 @@ pub enum TaskFlowTransition {
     Cancel {
         reason: String,
     },
+    /// Owner-normalized cancellation with an unfinished provider-contact
+    /// barrier. Retains cancellation intent until provider evidence settles.
+    CancelPendingEffect {
+        reason: String,
+    },
     Succeed {
         output_digest: Sha256Digest,
     },
@@ -692,7 +702,7 @@ impl AutomationStore {
         self.taskflow_pool()
             .begin_with("BEGIN IMMEDIATE")
             .await
-            .map_err(|_| TaskFlowError::Unavailable)
+            .map_err(|error| storage_unavailable("transaction.write.begin", error))
     }
 
     /// Registers an immutable versioned definition.  A same-version exact
@@ -959,13 +969,13 @@ impl AutomationStore {
             .taskflow_pool()
             .begin()
             .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+            .map_err(|error| storage_unavailable("run.read.begin", error))?;
         let run =
             load_taskflow_run_tx(&mut transaction, self.taskflow_owner_agent_id(), run_id).await?;
         transaction
             .commit()
             .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+            .map_err(|error| storage_unavailable("run.read.commit", error))?;
         Ok(run)
     }
 
@@ -1120,13 +1130,17 @@ impl AutomationStore {
             &command.transition,
             TaskFlowTransition::RequeueProvenAbsent { .. }
                 | TaskFlowTransition::CancelProvenAbsent { .. }
+                | TaskFlowTransition::CancelPendingEffect { .. }
         ) {
             return Err(invalid(
-                "provider-absence transitions are restricted to automation recovery",
+                "provider-evidence transitions are restricted to the automation owner",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_requeue_proven_absent(
@@ -1141,8 +1155,11 @@ impl AutomationStore {
                 "internal requeue requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_cancel_proven_absent(
@@ -1157,8 +1174,11 @@ impl AutomationStore {
                 "internal cancellation requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_effect_observation_quarantine(
@@ -1173,8 +1193,11 @@ impl AutomationStore {
                 "effect observation quarantine requires indeterminate transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, true)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ true,
+        )
+        .await
     }
 
     async fn apply_taskflow_command_inner(
@@ -1186,7 +1209,8 @@ impl AutomationStore {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
-        let command_digest = command.digest()?;
+        let mut command = command.clone();
+        let mut command_digest = command.digest()?;
         let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
@@ -1194,7 +1218,7 @@ impl AutomationStore {
                 .bind(&command.run_id)
                 .fetch_optional(&mut *tx)
                 .await
-                .map_err(|_| TaskFlowError::Unavailable)?
+                .map_err(|error| storage_unavailable("run.command.read", error))?
                 .ok_or_else(|| {
                     TaskFlowError::Conflict("TaskFlow run does not exist".to_string())
                 })?;
@@ -1217,7 +1241,7 @@ impl AutomationStore {
             ));
         }
         if let Some(previous) = sqlx::query(
-            "SELECT command_digest, revision, event_seq FROM taskflow_events
+            "SELECT command_digest, revision, event_seq, payload_json FROM taskflow_events
              WHERE owner_agent_id = ? AND run_id = ? AND command_id = ?",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
@@ -1225,8 +1249,25 @@ impl AutomationStore {
         .bind(&command.command_id)
         .fetch_optional(&mut *tx)
         .await
-        .map_err(|_| TaskFlowError::Unavailable)?
+        .map_err(|error| storage_unavailable("run.command.previous_event", error))?
         {
+            // Replay the original normalization even after provider recovery
+            // has completed; the caller's unchanged Cancel stays idempotent.
+            if let TaskFlowTransition::Cancel { reason } = &command.transition {
+                let payload: String = previous
+                    .try_get("payload_json")
+                    .map_err(|_| corrupt("command payload column"))?;
+                if let Ok(TaskFlowTransition::CancelPendingEffect {
+                    reason: stored_reason,
+                }) = serde_json::from_str::<TaskFlowTransition>(&payload)
+                    && *reason == stored_reason
+                {
+                    command.transition = TaskFlowTransition::CancelPendingEffect {
+                        reason: stored_reason,
+                    };
+                    command_digest = command.digest()?;
+                }
+            }
             let digest: String = previous
                 .try_get("command_digest")
                 .map_err(|_| TaskFlowError::Corrupt("command digest column".to_string()))?;
@@ -1245,7 +1286,9 @@ impl AutomationStore {
                     .try_get("event_seq")
                     .map_err(|_| TaskFlowError::Corrupt("event sequence column".to_string()))?,
             )?;
-            tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
+            tx.commit()
+                .await
+                .map_err(|error| storage_unavailable("run.command.duplicate.commit", error))?;
             return Ok(TaskFlowCommandResult {
                 status: TaskFlowCommandStatus::AlreadyApplied,
                 revision,
@@ -1253,6 +1296,20 @@ impl AutomationStore {
                 state: run.state,
                 state_digest: run.state_digest,
             });
+        }
+        if let TaskFlowTransition::Cancel { reason } = &command.transition
+            && self
+                .has_pending_effect_projection_tx(
+                    &mut tx,
+                    &command.run_id,
+                    /*except_step_attempt*/ None,
+                )
+                .await?
+        {
+            command.transition = TaskFlowTransition::CancelPendingEffect {
+                reason: reason.clone(),
+            };
+            command_digest = command.digest()?;
         }
         let explicit_reconcile = run.state == TaskFlowRunState::Indeterminate
             && matches!(&command.transition, TaskFlowTransition::Reconcile { .. });
@@ -1312,7 +1369,9 @@ impl AutomationStore {
             &previous,
         )
         .await?;
-        tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
+        tx.commit()
+            .await
+            .map_err(|error| storage_unavailable("run.command.commit", error))?;
         Ok(TaskFlowCommandResult {
             status: TaskFlowCommandStatus::Applied,
             revision: run.revision,
@@ -1540,6 +1599,19 @@ fn apply_transition(
             run.terminal_reason = Some(reason.clone());
             clear_lease(run);
         }
+        TaskFlowTransition::CancelPendingEffect { reason } => {
+            if run.state.terminal() {
+                return Err(invalid_transition(
+                    "terminal run cannot accept pending cancellation",
+                ));
+            }
+            validate_text(reason, "cancel reason", MAX_ID_BYTES)?;
+            run.cancel_requested = true;
+            run.state = TaskFlowRunState::Indeterminate;
+            run.terminal_reason = Some(reason.clone());
+            run.wait_token = None;
+            run.retry_at_ms = None;
+        }
         TaskFlowTransition::Succeed { output_digest } => {
             if !matches!(
                 run.state,
@@ -1623,6 +1695,7 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",
         TaskFlowTransition::CancelProvenAbsent { .. } => "cancelled_proven_absent",
         TaskFlowTransition::Cancel { .. } => "cancelled",
+        TaskFlowTransition::CancelPendingEffect { .. } => "cancel_pending_effect",
         TaskFlowTransition::Succeed { .. } => "succeeded",
         TaskFlowTransition::Fail { .. } => "failed",
         TaskFlowTransition::Indeterminate { .. } => "indeterminate",
@@ -1671,7 +1744,7 @@ async fn update_taskflow_run(
         .bind(&fence.fencing_token)
         .execute(&mut **tx)
         .await
-        .map_err(|_| TaskFlowError::Unavailable)?
+        .map_err(|error| storage_unavailable("run.update.fenced", error))?
     } else {
         sqlx::query(
             "UPDATE taskflow_runs SET state = ?, revision = ?, current_node = ?, state_digest = ?,
@@ -1697,7 +1770,7 @@ async fn update_taskflow_run(
         .bind(&run.run_id)
         .execute(&mut **tx)
         .await
-        .map_err(|_| TaskFlowError::Unavailable)?
+        .map_err(|error| storage_unavailable("run.update.unfenced", error))?
     };
     if result.rows_affected() != 1 {
         return Err(TaskFlowError::StaleFence);
@@ -1717,7 +1790,7 @@ async fn previous_event_digest(
     .bind(&run.run_id)
     .fetch_optional(&mut **tx)
     .await
-    .map_err(|_| TaskFlowError::Unavailable)
+    .map_err(|error| storage_unavailable("run.event.previous_digest", error))
     .map(|value| value.unwrap_or_else(|| ZERO_DIGEST.to_string()))
 }
 
@@ -1737,7 +1810,7 @@ async fn append_taskflow_event(
     .bind(&run.run_id)
     .fetch_one(&mut **tx)
     .await
-    .map_err(|_| TaskFlowError::Unavailable)?;
+    .map_err(|error| storage_unavailable("run.event.previous_sequence", error))?;
     let event_seq = to_u64(previous_seq.unwrap_or(0))?
         .checked_add(1)
         .ok_or_else(|| corrupt("event sequence overflow"))?;
@@ -1781,7 +1854,7 @@ async fn append_taskflow_event(
         if is_constraint(&error) {
             TaskFlowError::Conflict("duplicate TaskFlow event".to_string())
         } else {
-            TaskFlowError::Unavailable
+            storage_unavailable("run.event.insert", error)
         }
     })?;
     Ok(event_seq)
@@ -1959,7 +2032,7 @@ pub(crate) async fn load_taskflow_definition_tx(
     .bind(i64::from(version))
     .fetch_optional(&mut **tx)
     .await
-    .map_err(|_| TaskFlowError::Unavailable)?;
+    .map_err(|error| storage_unavailable("run.definition.read", error))?;
     let Some(row) = row else { return Ok(None) };
     let json: String = row
         .try_get("definition_json")
@@ -1988,7 +2061,7 @@ pub(crate) async fn load_taskflow_run_tx(
         .bind(run_id)
         .fetch_optional(&mut **tx)
         .await
-        .map_err(|_| TaskFlowError::Unavailable)?;
+        .map_err(|error| storage_unavailable("run.history.read", error))?;
     let Some(row) = row else { return Ok(None) };
     let run = taskflow_run_from_row(&row, owner)?;
     verify_taskflow_event_chain_tx(tx, &run).await?;
@@ -2024,7 +2097,7 @@ pub(crate) async fn verify_taskflow_event_chain_tx(
             .bind((TASKFLOW_VERIFY_PAGE_ROWS + 1) as i64)
             .fetch_all(&mut **tx)
             .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+            .map_err(|error| storage_unavailable("run.events.read", error))?;
         if rows.is_empty() {
             return Err(corrupt("TaskFlow run has no event history"));
         }

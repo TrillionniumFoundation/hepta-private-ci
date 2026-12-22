@@ -508,10 +508,21 @@ mod tests {
     #[test]
     fn hard_filters_run_before_deterministic_tie_break() {
         let first = input(vec![
-            candidate("zeta", 8_000, 3_000, true),
-            candidate("alpha", 8_000, 3_000, true),
-            candidate("unsafe", 9_900, 9_000, true),
-            candidate("missing-evidence", 9_800, 1_000, false),
+            candidate(
+                "zeta", /*score*/ 8_000, /*risk*/ 3_000, /*evidence*/ true,
+            ),
+            candidate(
+                "alpha", /*score*/ 8_000, /*risk*/ 3_000, /*evidence*/ true,
+            ),
+            candidate(
+                "unsafe", /*score*/ 9_900, /*risk*/ 9_000, /*evidence*/ true,
+            ),
+            candidate(
+                "missing-evidence",
+                /*score*/ 9_800,
+                /*risk*/ 1_000,
+                /*evidence*/ false,
+            ),
         ]);
         let mut second = first.clone();
         second.candidates.reverse();
@@ -532,7 +543,9 @@ mod tests {
     fn no_eligible_candidate_is_an_explicit_abstain() {
         let input = IntuitionShadowInput {
             mode: IntuitionMode::PrepareOnly,
-            ..input(vec![candidate("suggest", 9_000, 1_000, true)])
+            ..input(vec![candidate(
+                "suggest", /*score*/ 9_000, /*risk*/ 1_000, /*evidence*/ true,
+            )])
         };
         let receipt = shadow_intuition_decide(&input).expect("decision");
         assert!(matches!(
@@ -545,7 +558,9 @@ mod tests {
 
     #[test]
     fn low_confidence_abstains_after_filtering() {
-        let mut input = input(vec![candidate("weak", 4_999, 1_000, true)]);
+        let mut input = input(vec![candidate(
+            "weak", /*score*/ 4_999, /*risk*/ 1_000, /*evidence*/ true,
+        )]);
         input.min_confidence_bps = 5_000;
         let receipt = shadow_intuition_decide(&input).expect("decision");
         assert!(matches!(
@@ -558,7 +573,9 @@ mod tests {
 
     #[test]
     fn snapshot_policy_and_schema_bindings_reject_tampering() {
-        let input = input(vec![candidate("alpha", 8_000, 1_000, true)]);
+        let input = input(vec![candidate(
+            "alpha", /*score*/ 8_000, /*risk*/ 1_000, /*evidence*/ true,
+        )]);
         let mut receipt = shadow_intuition_decide(&input).expect("decision");
         receipt.policy_digest = Sha256Digest::for_bytes(b"other-policy");
         assert!(matches!(
@@ -575,7 +592,9 @@ mod tests {
 
     #[test]
     fn recomputation_rejects_a_self_consistent_but_wrong_decision() {
-        let input = input(vec![candidate("alpha", 8_000, 1_000, true)]);
+        let input = input(vec![candidate(
+            "alpha", /*score*/ 8_000, /*risk*/ 1_000, /*evidence*/ true,
+        )]);
         let mut receipt = shadow_intuition_decide(&input).expect("decision");
         receipt.decision = IntuitionDecision::Suggested {
             candidate_id: "not-a-candidate".to_string(),
@@ -590,7 +609,9 @@ mod tests {
 
     #[test]
     fn receipt_negative_authority_flags_are_fail_closed() {
-        let input = input(vec![candidate("alpha", 8_000, 1_000, true)]);
+        let input = input(vec![candidate(
+            "alpha", /*score*/ 8_000, /*risk*/ 1_000, /*evidence*/ true,
+        )]);
         let mut receipt = shadow_intuition_decide(&input).expect("decision");
         receipt.execute_allowed = true;
         assert_eq!(
@@ -602,8 +623,12 @@ mod tests {
     #[test]
     fn duplicate_candidate_ids_are_rejected() {
         let input = input(vec![
-            candidate("same", 8_000, 1_000, true),
-            candidate("same", 7_000, 1_000, true),
+            candidate(
+                "same", /*score*/ 8_000, /*risk*/ 1_000, /*evidence*/ true,
+            ),
+            candidate(
+                "same", /*score*/ 7_000, /*risk*/ 1_000, /*evidence*/ true,
+            ),
         ]);
         assert!(matches!(
             shadow_intuition_decide(&input),

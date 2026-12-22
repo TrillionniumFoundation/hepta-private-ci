@@ -274,8 +274,8 @@ fn assert_failed_with_reason(
     );
 }
 
-async fn indexed_store(home: &Path) -> LocalThreadStore {
-    let config = test_config(home);
+async fn indexed_store(home: &Path) -> std::io::Result<LocalThreadStore> {
+    let config = test_config(home)?;
     let rollout_config = RolloutConfig {
         codex_home: config.codex_home.clone(),
         sqlite: config.sqlite.clone(),
@@ -286,7 +286,7 @@ async fn indexed_store(home: &Path) -> LocalThreadStore {
     let state_db = codex_rollout::state_db::try_init(&rollout_config)
         .await
         .expect("backfill legacy thread metadata");
-    LocalThreadStore::new(config, Some(state_db))
+    Ok(LocalThreadStore::new(config, Some(state_db)))
 }
 
 async fn list_active_summary_turns(store: &LocalThreadStore, thread_id: ThreadId) -> TurnPage {
@@ -316,7 +316,9 @@ async fn migration_publishes_canonical_projected_history_and_is_idempotent() {
             agent_message("first answer"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -388,7 +390,9 @@ async fn migration_projects_explicit_and_implicit_legacy_completed_items() {
             raw_reasoning,
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -460,7 +464,9 @@ async fn migration_preserves_image_generation_failure_metadata() {
             completed("image-turn"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -498,7 +504,9 @@ async fn migration_keeps_late_completions_in_their_original_turn() {
             completed("current"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -554,7 +562,9 @@ async fn migration_hoists_delayed_session_meta_before_paginated_history() {
         ),
     )
     .expect("write pre-header rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -617,7 +627,9 @@ async fn migration_preserves_valid_final_record_without_newline() {
                 .as_bytes(),
         )
         .expect("append final record");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -661,7 +673,9 @@ async fn migration_applies_historical_rollbacks_before_sqlite_projection() {
             completed("replacement"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -746,7 +760,9 @@ async fn migration_rolls_back_response_and_inter_agent_user_boundaries() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -796,7 +812,9 @@ async fn migration_drops_trailing_context_when_rollback_arrives_before_next_turn
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -832,7 +850,9 @@ async fn migration_coalesces_response_first_user_message_rollback_boundary() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -863,7 +883,9 @@ async fn migration_does_not_coalesce_distinct_adjacent_user_records() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -914,7 +936,9 @@ async fn migration_keeps_late_completions_for_surviving_turns_across_rollback() 
             .map(|line| line.item)
             .collect::<Vec<_>>(),
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1022,7 +1046,9 @@ async fn migration_rolls_back_inter_agent_metadata_with_its_delivery() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1087,7 +1113,9 @@ async fn migration_rolls_back_pre_compaction_turns_from_sqlite_history() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1134,7 +1162,9 @@ async fn migration_preserves_reverse_replay_anchor_after_pre_compaction_rollback
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1175,7 +1205,9 @@ async fn migration_keeps_empty_replay_anchor_from_rolled_back_turn() {
             completed("replacement"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1237,7 +1269,9 @@ async fn migration_uses_turn_context_to_select_reverse_replay_anchor() {
             completed("replacement"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1289,7 +1323,9 @@ async fn migration_applies_cumulative_and_overflowing_rollbacks() {
             user_message("replacement question"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1353,7 +1389,9 @@ async fn migration_drops_copied_user_fork_metadata_without_creating_a_history_ba
             _ => None,
         })
         .collect::<Vec<_>>();
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -1466,7 +1504,9 @@ async fn migration_compacts_subagent_prefix_and_does_not_project_it() {
         "{{not valid rollout json"
     )
     .expect("append malformed record");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1517,7 +1557,9 @@ async fn migration_keeps_small_uncompacted_subagent_replay_as_prefix() {
             agent_message("child answer"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1554,7 +1596,9 @@ async fn migration_projects_memory_consolidation_as_ordinary_history() {
             agent_message("memory answer"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(apply_options())
@@ -1630,7 +1674,10 @@ async fn dry_run_reports_migration_order() {
         ),
     );
     let original = fs::read(&root).expect("read original root rollout");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let mut progress = Vec::new();
     let report = store
@@ -1698,7 +1745,9 @@ async fn migration_preserves_compressed_rollouts_during_publish_and_recovery() {
         ],
     );
     let compressed_path = compress_rollout(&path);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -1756,7 +1805,9 @@ async fn migration_migrates_archived_rollouts_without_unarchiving_them() {
         ],
     );
     let archived_path = move_to_archived(home.path(), active_path.clone());
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -1803,7 +1854,9 @@ async fn migration_preserves_legacy_displayed_thread_names() {
         SessionSource::Cli,
         vec![user_message("index question")],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     store
         .update_thread_metadata(UpdateThreadMetadataParams {
             thread_id: title_thread_id,
@@ -1870,7 +1923,9 @@ async fn migration_repairs_a_missing_paginated_name_when_rerun() {
         SessionSource::Cli,
         vec![user_message("question")],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     store
         .update_thread_metadata(UpdateThreadMetadataParams {
             thread_id,
@@ -1954,7 +2009,10 @@ async fn migration_skips_threads_with_an_active_writer() {
         SessionSource::Cli,
         vec![user_message("active question")],
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let _writer = store
         .writer_lock_coordinator
         .acquire(thread_id)
@@ -1987,7 +2045,10 @@ async fn migration_apply_conflicts_with_rollout_maintenance() {
     let _maintenance_guard = codex_rollout::try_acquire_rollout_maintenance_lock(home.path())
         .expect("acquire rollout maintenance lock")
         .expect("claim rollout maintenance lock");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let error = store
         .migrate_rollouts(apply_options())
@@ -2011,7 +2072,9 @@ async fn migration_recovers_a_published_rollout_with_missing_projection() {
             agent_message("recover answer"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     store
         .migrate_rollouts(apply_options())
         .await
@@ -2077,7 +2140,9 @@ async fn migration_recovers_pending_rollouts_before_new_work() {
         newer_directory.join(new_path.file_name().expect("rollout filename")),
     )
     .expect("move newer rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts(RolloutMigrationOptions {
@@ -2127,7 +2192,9 @@ async fn migration_recovers_a_compressed_published_rollout() {
             agent_message("recover compressed answer"),
         ],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     store
         .migrate_rollouts(apply_options())
         .await
@@ -2212,7 +2279,9 @@ async fn migration_skips_oversized_jsonl_records() {
     )
     .expect("write oversized rollout record");
     drop(file);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -2239,7 +2308,9 @@ async fn migration_skips_empty_rollout_files() {
     fs::create_dir_all(&directory).expect("create rollout directory");
     let path = directory.join(format!("rollout-2025-01-03T12-00-00-{thread_id}.jsonl"));
     fs::File::create(&path).expect("create empty rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -2273,7 +2344,9 @@ async fn migration_reports_missing_sqlite_metadata() {
         SessionSource::Cli,
         vec![user_message("question")],
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     store
         .state_db
         .as_ref()
@@ -2301,7 +2374,9 @@ async fn migration_reports_invalid_session_metadata() {
     fs::create_dir_all(&directory).expect("create rollout directory");
     let path = directory.join(format!("rollout-2025-01-03T12-00-00-{thread_id}.jsonl"));
     fs::write(path, "not a rollout record\n").expect("write malformed rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())
@@ -2343,7 +2418,9 @@ async fn migration_skips_malformed_lines_and_trailing_partial_tail() {
     file.write_all(br#"{"timestamp":"unterminated""#)
         .expect("append partial tail");
     drop(file);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     let report = store
         .migrate_rollouts(apply_options())

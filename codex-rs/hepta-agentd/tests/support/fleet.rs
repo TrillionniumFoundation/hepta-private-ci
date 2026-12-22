@@ -36,6 +36,19 @@ pub(crate) struct AgentFixture {
     pub(crate) agent_id: AgentId,
     pub(crate) layout: HeptaAgentLayout,
     pub(crate) workspace: PathBuf,
+    recovery_frontier_file: PathBuf,
+    recovery_frontier_trust_file: PathBuf,
+}
+
+impl AgentFixture {
+    pub(crate) fn recovery_args(&self) -> Vec<std::ffi::OsString> {
+        vec![
+            "--evidence-recovery-frontier-file".into(),
+            self.recovery_frontier_file.as_os_str().to_owned(),
+            "--evidence-recovery-frontier-trust-file".into(),
+            self.recovery_frontier_trust_file.as_os_str().to_owned(),
+        ]
+    }
 }
 
 pub(crate) struct FleetHarness {
@@ -47,6 +60,7 @@ pub(crate) struct FleetHarness {
     supervisor_config: SupervisorConfig,
     agent_ids: Vec<AgentId>,
     started: bool,
+    failed_control_operation: Option<(AgentId, &'static str)>,
 }
 
 impl FleetHarness {
@@ -63,7 +77,7 @@ impl FleetHarness {
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) =
             Supervisor::recover(registry.clone(), driver, config.clone(), Instant::now())?;
         ensure!(
@@ -80,6 +94,7 @@ impl FleetHarness {
             supervisor_config: config,
             agent_ids: Vec::new(),
             started: false,
+            failed_control_operation: None,
         })
     }
 
@@ -110,7 +125,7 @@ impl FleetHarness {
         let manifest = AgentManifest::new(agent_id.clone(), binding, resources)?;
         let record = self.registry.register(manifest)?;
         self.agent_ids.push(agent_id.clone());
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) = Supervisor::recover(
             self.registry.clone(),
             driver,
@@ -123,17 +138,74 @@ impl FleetHarness {
             recovery.faults
         );
         self.supervisor = supervisor;
+        let (recovery_frontier_file, recovery_frontier_trust_file) =
+            super::recovery::stage_initial(
+                &self.root,
+                &self.root.join("fleet"),
+                &agent_id,
+                record.lifecycle.generation,
+            )?;
         Ok(AgentFixture {
             agent_id,
             layout: record.layout,
             workspace,
+            recovery_frontier_file,
+            recovery_frontier_trust_file,
         })
+    }
+
+    /// Explicit test preparation after legitimate business advancement. Holding
+    /// this mutable harness keeps its supervisor from admitting another spawn.
+    #[allow(dead_code)]
+    pub(crate) fn checkpoint_stopped(&mut self, agent: &AgentFixture) -> Result<()> {
+        let record = self.registry.load_agent(&agent.agent_id)?;
+        ensure!(
+            self.agent_ids.contains(&agent.agent_id)
+                && record.layout == agent.layout
+                && record.lifecycle.lifecycle == AgentLifecycle::Stopped
+                && self
+                    .supervisor
+                    .snapshot(&agent.agent_id)
+                    .is_some_and(|snapshot| !snapshot.active && !snapshot.release_change_pending),
+            "checkpoint requires this harness's stopped, inactive owner"
+        );
+        ensure!(
+            super::recovery::existing_files(&self.root, &agent.agent_id)
+                == (
+                    agent.recovery_frontier_file.clone(),
+                    agent.recovery_frontier_trust_file.clone()
+                ),
+            "checkpoint paths do not belong to this registered fixture"
+        );
+        super::recovery::checkpoint_stopped(
+            &self.root,
+            &self.root.join("fleet"),
+            &agent.agent_id,
+            record.lifecycle.generation,
+        )?;
+        ensure!(
+            self.registry.load_agent(&agent.agent_id)? == record
+                && self
+                    .supervisor
+                    .snapshot(&agent.agent_id)
+                    .is_some_and(|snapshot| !snapshot.active && !snapshot.release_change_pending),
+            "owner changed during the stopped fixture checkpoint"
+        );
+        Ok(())
     }
 
     #[allow(dead_code)]
     pub(crate) fn start(&mut self, agent: &AgentFixture) -> Result<()> {
         let binary = agentd_binary()?;
-        let command = AgentCommand::new(binary, Vec::new())?;
+        let command = AgentCommand::new(binary, agent.recovery_args())?;
+        self.start_command(agent, command)
+    }
+
+    pub(crate) fn start_command(
+        &mut self,
+        agent: &AgentFixture,
+        command: AgentCommand,
+    ) -> Result<()> {
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
         self.started = true;
@@ -149,12 +221,16 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--authbus-trust-file".into(),
-                trust_file.as_os_str().to_owned(),
-                "--authbus-checkpoint-file".into(),
-                checkpoint_file.as_os_str().to_owned(),
-            ],
+            [
+                vec![
+                    "--authbus-trust-file".into(),
+                    trust_file.as_os_str().to_owned(),
+                    "--authbus-checkpoint-file".into(),
+                    checkpoint_file.as_os_str().to_owned(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
@@ -170,10 +246,14 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--evidence-trust-file".into(),
-                trust_file.as_os_str().to_owned(),
-            ],
+            [
+                vec![
+                    "--evidence-trust-file".into(),
+                    trust_file.as_os_str().to_owned(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
@@ -215,12 +295,16 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--plasticity-bootstrap-descriptor".into(),
-                descriptor.as_os_str().to_owned(),
-                "--plasticity-bootstrap-descriptor-digest".into(),
-                descriptor_digest.into(),
-            ],
+            [
+                vec![
+                    "--plasticity-bootstrap-descriptor".into(),
+                    descriptor.as_os_str().to_owned(),
+                    "--plasticity-bootstrap-descriptor-digest".into(),
+                    descriptor_digest.into(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
@@ -251,6 +335,16 @@ impl FleetHarness {
             generation,
         )
         .map_err(Into::into)
+    }
+
+    /// Emit already buffered diagnostics only after the ordinary cleanup path.
+    #[allow(dead_code)]
+    pub(crate) fn record_failed_control_operation(
+        &mut self,
+        agent_id: &AgentId,
+        operation: &'static str,
+    ) {
+        self.failed_control_operation = Some((agent_id.clone(), operation));
     }
 
     pub(crate) async fn wait_ready(
@@ -361,7 +455,10 @@ impl FleetHarness {
     }
 }
 
-fn readiness_diagnostics(snapshot: Option<&AgentSupervisorSnapshot>, last_health: &str) -> String {
+pub(crate) fn readiness_diagnostics(
+    snapshot: Option<&AgentSupervisorSnapshot>,
+    last_health: &str,
+) -> String {
     let Some(snapshot) = snapshot else {
         return format!("supervisor snapshot missing; last_health={last_health}");
     };
@@ -423,6 +520,17 @@ impl Drop for FleetHarness {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
+        }
+        if let Some((agent_id, operation)) = self.failed_control_operation.as_ref() {
+            let snapshot = self.supervisor.snapshot(agent_id);
+            let diagnostics = readiness_diagnostics(
+                snapshot.as_ref(),
+                /*last_health*/ "not resampled during failed-control cleanup",
+            );
+            eprintln!(
+                "failed control operation {operation} for {agent_id}; \
+                 available diagnostics after ordinary cleanup: {diagnostics}"
+            );
         }
     }
 }

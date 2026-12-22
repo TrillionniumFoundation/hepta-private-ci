@@ -40,6 +40,10 @@ use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
 
+#[path = "plasticity_host_replay.rs"]
+mod replay;
+pub use replay::replay_agentd_plasticity_v1;
+
 const ANCHOR_MAGIC: [u8; 8] = *b"HPTAANC2";
 
 #[derive(Debug)]
@@ -567,7 +571,7 @@ pub fn resolve_agentd_plasticity_owner_evidence_set_v1(
                 input,
                 kind,
                 evidence_digest,
-                None,
+                /*signal*/ None,
                 artifact_registry_head_digest,
                 qualification_evidence_head_digest,
                 now,
@@ -719,20 +723,41 @@ pub fn resolve_agentd_plasticity_admission_v1(
     })
 }
 
+/// Borrowed owners used to resolve the current plasticity admission frontier.
+pub struct AgentdPlasticityOwnersV1<'a> {
+    pub artifacts: &'a ArtifactRegistry,
+    pub ledger: &'a DurableLedger,
+    pub owner_evidence_resolver: &'a dyn PlasticityOwnerEvidenceResolverV1,
+    pub owner_evidence_policy: &'a PlasticityOwnerEvidencePolicyV1,
+}
+
 /// Actual Agentd host callsite. It recomputes owner-store frontiers immediately
 /// before the product adapter runs, so a stale Observer signature cannot be
 /// transplanted across artifact/ledger changes.
 pub fn propose_agentd_plasticity_v1(
     mut request: ParameterPlasticityProductRequestV1,
-    artifacts: &ArtifactRegistry,
-    ledger: &DurableLedger,
-    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
-    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
+    owners: AgentdPlasticityOwnersV1<'_>,
     verifier: &LearningEvidenceVerifierV1,
     writer: &mut AnchoredPlasticityWriterV1,
     anchor_store: &mut AgentdPlasticityAnchorStoreV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    request.admission = resolve_current_parameter_admission(&request, owners, now)?;
+    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
+        .map_err(Into::into)
+}
+
+fn resolve_current_parameter_admission(
+    request: &ParameterPlasticityProductRequestV1,
+    owners: AgentdPlasticityOwnersV1<'_>,
+    now: u64,
+) -> Result<PlasticityAdmissionEvidenceV1, AgentdPlasticityHostErrorV1> {
+    let AgentdPlasticityOwnersV1 {
+        artifacts,
+        ledger,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+    } = owners;
     let resolved = resolve_agentd_plasticity_admission_v1(
         &AgentdPlasticityAdmissionInputV1 {
             baseline_id: request.admission.baseline_id.clone(),
@@ -757,9 +782,7 @@ pub fn propose_agentd_plasticity_v1(
     if resolved != request.admission {
         return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
     }
-    request.admission = resolved;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    Ok(resolved)
 }
 
 pub fn bootstrap_agentd_plasticity_writer_v1(
@@ -923,7 +946,7 @@ mod tests {
                 window_digest: digest(b"window"),
             },
             dataset_digest: digest(b"dataset"),
-            baseline_generation: Generation::new(7).expect("generation"),
+            baseline_generation: Generation::new(/*value*/ 7).expect("generation"),
             layer_id: None,
             parameter_id: None,
             signal_eligibility: None,
@@ -1015,8 +1038,8 @@ mod tests {
             objective_digest: digest(b"objective"),
             generator_profile: profile,
             generated,
-            baseline_generation: Generation::new(7).expect("generation"),
-            candidate_generation: Generation::new(8).expect("generation"),
+            baseline_generation: Generation::new(/*value*/ 7).expect("generation"),
+            candidate_generation: Generation::new(/*value*/ 8).expect("generation"),
             dataset_digest: digest(b"dataset"),
             update_rule_digest: digest(b"update-rule"),
             modulator_digest: digest(b"modulator"),
@@ -1032,7 +1055,7 @@ mod tests {
             &owner_policy(),
             digest(b"artifact-head"),
             digest(b"ledger-head"),
-            50,
+            /*now*/ 50,
         )
         .expect("owner evidence set");
         assert!(!set_digest.is_zero());
@@ -1088,11 +1111,11 @@ mod tests {
         query.evidence_digest = digest(b"parameter-signal");
         query.layer_id = Some(StableId::new("layer:signal").expect("id"));
         query.parameter_id = Some(StableId::new("parameter:signal").expect("id"));
-        query.signal_eligibility = Some(FixedQ32::from_raw(11));
-        query.signal_modulator = Some(FixedQ32::from_raw(12));
-        query.signal_learning_rate = Some(FixedQ32::from_raw(13));
-        query.signal_lower_bound = Some(FixedQ32::from_raw(-100));
-        query.signal_upper_bound = Some(FixedQ32::from_raw(100));
+        query.signal_eligibility = Some(FixedQ32::from_raw(/*raw*/ 11));
+        query.signal_modulator = Some(FixedQ32::from_raw(/*raw*/ 12));
+        query.signal_learning_rate = Some(FixedQ32::from_raw(/*raw*/ 13));
+        query.signal_lower_bound = Some(FixedQ32::from_raw(/*raw*/ -100));
+        query.signal_upper_bound = Some(FixedQ32::from_raw(/*raw*/ 100));
 
         assert_eq!(
             verify_agentd_plasticity_owner_evidence_v1(
@@ -1127,8 +1150,8 @@ mod tests {
                 window_id: StableId::new("window:rollback-domain").expect("id"),
                 window_digest: digest(b"rollback-window"),
             },
-            baseline_generation: Generation::new(1).expect("generation"),
-            candidate_generation: Generation::new(2).expect("generation"),
+            baseline_generation: Generation::new(/*value*/ 1).expect("generation"),
+            candidate_generation: Generation::new(/*value*/ 2).expect("generation"),
             dataset_digest: digest(b"rollback-dataset"),
             update_rule_digest: digest(b"rollback-update-rule"),
             modulator_digest: digest(b"rollback-modulator"),
@@ -1167,7 +1190,7 @@ mod tests {
             registry_file.try_clone().expect("registry clone"),
             scope,
             fence,
-            8,
+            /*maximum_records*/ 8,
         )
         .expect("bootstrap registry");
 
@@ -1205,7 +1228,12 @@ mod tests {
         rollback.sync_all().expect("sync rollback");
         drop(rollback);
 
-        let result = reopen_agentd_plasticity_writer_v1(registry_file, anchor_file, scope, 8);
+        let result = reopen_agentd_plasticity_writer_v1(
+            registry_file,
+            anchor_file,
+            scope,
+            /*maximum_records*/ 8,
+        );
         assert!(matches!(
             result,
             Err(AgentdPlasticityHostErrorV1::Writer(
@@ -1225,7 +1253,7 @@ mod tests {
             registry_file.try_clone().expect("registry clone"),
             anchor_file.try_clone().expect("anchor clone"),
             scope,
-            8,
+            /*maximum_records*/ 8,
         )
         .expect("bootstrap");
         drop(writer);
@@ -1236,10 +1264,15 @@ mod tests {
             sequence: 1,
             frame_digest: digest(b"acknowledged-frame"),
         };
-        assert!(anchor_store.persist_anchor(scope, 1, acknowledged));
+        assert!(anchor_store.persist_anchor(scope, /*writer_fence*/ 1, acknowledged));
         drop(anchor_store);
 
-        let result = reopen_agentd_plasticity_writer_v1(registry_file, anchor_file, scope, 8);
+        let result = reopen_agentd_plasticity_writer_v1(
+            registry_file,
+            anchor_file,
+            scope,
+            /*maximum_records*/ 8,
+        );
         assert!(matches!(
             result,
             Err(AgentdPlasticityHostErrorV1::Writer(
@@ -1262,7 +1295,7 @@ mod tests {
             sequence: 1,
             frame_digest: digest(b"frame"),
         };
-        assert!(store.persist_anchor(scope, 1, expected));
+        assert!(store.persist_anchor(scope, /*writer_fence*/ 1, expected));
         drop(store);
 
         let reopened = AgentdPlasticityAnchorStoreV1::open(anchor_file, scope).expect("reopen");

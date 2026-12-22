@@ -318,7 +318,11 @@ async fn approvals_selection_popup_snapshot_windows_degraded_sandbox() {
     );
     assert!(
         popup.contains("non-admin sandbox"),
-        "expected degraded sandbox note in approvals popup: {popup}"
+        "expected configured sandbox note in approvals popup: {popup}"
+    );
+    assert!(
+        popup.contains("unavailable"),
+        "expected the unavailable backend to be explicit: {popup}"
     );
 }
 
@@ -425,8 +429,8 @@ async fn windows_auto_mode_prompt_requests_enabling_sandbox_feature() {
         "expected auto mode prompt to mention Administrator permissions, popup: {popup}"
     );
     assert!(
-        popup.contains("Use non-admin sandbox"),
-        "expected auto mode prompt to include non-admin fallback option, popup: {popup}"
+        popup.contains("Non-admin sandbox (unavailable)"),
+        "expected auto mode prompt to identify the unavailable backend, popup: {popup}"
     );
 }
 
@@ -450,8 +454,8 @@ async fn startup_prompts_for_windows_sandbox_when_agent_requested() {
         "expected startup prompt to offer default sandbox setup: {popup}"
     );
     assert!(
-        popup.contains("Use non-admin sandbox"),
-        "expected startup prompt to offer non-admin fallback: {popup}"
+        popup.contains("Non-admin sandbox (unavailable)"),
+        "expected startup prompt to identify the unavailable backend: {popup}"
     );
     assert!(
         popup.contains("Quit"),
@@ -477,8 +481,8 @@ async fn startup_windows_sandbox_prompt_blocks_disallowed_unelevated_fallback() 
         "expected required sandbox prompt copy: {popup}"
     );
     assert!(
-        !popup.contains("Use non-admin sandbox"),
-        "expected required sandbox prompt to hide non-admin fallback: {popup}"
+        !popup.contains("Non-admin sandbox (unavailable)"),
+        "expected required sandbox prompt to hide the disallowed backend: {popup}"
     );
 }
 
@@ -1221,4 +1225,57 @@ async fn permissions_full_access_history_cell_emitted_only_after_confirmation() 
         rendered.contains("Permissions updated to Full Access"),
         "expected full access update history message, got: {rendered}"
     );
+}
+
+#[tokio::test]
+async fn windows_sandbox_prompts_skip_unavailable_legacy_without_auto_elevation()
+-> anyhow::Result<()> {
+    for fallback in [false, true] {
+        let (mut chat, mut rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
+        let preset = builtin_approval_presets()
+            .into_iter()
+            .find(|preset| preset.id == "auto")
+            .ok_or_else(|| anyhow::anyhow!("auto preset is required"))?;
+
+        if fallback {
+            chat.open_windows_sandbox_fallback_prompt(preset, /*profile_selection*/ None);
+        } else {
+            chat.open_windows_sandbox_enable_prompt(preset, /*profile_selection*/ None);
+        }
+
+        let popup = render_bottom_popup(&chat, /*width*/ 120);
+        assert!(popup.contains("Non-admin sandbox (unavailable)"));
+        let unavailable_row = popup
+            .lines()
+            .skip_while(|line| !line.contains("Non-admin sandbox (unavailable)"))
+            .take_while(|line| !line.contains("2. Quit"))
+            .flat_map(str::split_whitespace)
+            .collect::<Vec<_>>()
+            .join(" ");
+        insta::assert_snapshot!(
+            unavailable_row,
+            @"Non-admin sandbox (unavailable) (disabled) This backend cannot enforce filesystem isolation. (disabled: Unavailable; choose another option.)"
+        );
+        let mut events: Vec<_> = std::iter::from_fn(|| rx.try_recv().ok()).collect();
+        chat.handle_key_event(KeyEvent::from(KeyCode::Down));
+        chat.handle_key_event(KeyEvent::from(KeyCode::Enter));
+        events.extend(std::iter::from_fn(|| rx.try_recv().ok()));
+
+        assert!(
+            events
+                .iter()
+                .any(|event| matches!(event, AppEvent::Exit(_))),
+            "navigation must skip the disabled backend and reach Quit"
+        );
+        assert!(
+            !events.iter().any(|event| matches!(
+                event,
+                AppEvent::BeginWindowsSandboxLegacySetup { .. }
+                    | AppEvent::BeginWindowsSandboxElevatedSetup { .. }
+                    | AppEvent::EnableWindowsSandboxForAgentMode { .. }
+            )),
+            "showing or skipping an unavailable backend must not start or enable another sandbox"
+        );
+    }
+    Ok(())
 }

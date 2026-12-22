@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.dev-owner-rpc.terminal-evidence.v1",
+  "source": "b1785f328b5a99da77b50b1e8ffd09023b7959e2",
+  "source_tree": "466b10d3161a619d7152947c425486241b42472c",
+  "product_source": "334edfbecaeb394de846bf1a535a85ba4c63f0d4",
+  "run": 46694673041,
+  "ubuntu": {
+    "job": 142811263170,
+    "artifact": 15512979872,
+    "path": "ubuntu/ORIGINAL.zip",
+    "archive": {
+      "bytes": 1099694,
+      "git_blob": "553b31a4a4e8ed2fad13efb2397cb6727697b0d8",
+      "sha256": "bd849777990b4ca903c546aeb80ae513ba969cdf30c8f8e366b1e82ce3debe48"
+    },
+    "members": 212,
+    "manifest_files": 210,
+    "selected_sources": 159,
+    "active_passed": 282,
+    "failed": 0,
+    "original_or_privileged_ignored": 8,
+    "required_actual_passes": 9,
+    "explicit_parent_passed": 1,
+    "checked_child_invocations": 4,
+    "commands_completed": 9,
+    "fix_and_final_format_passed": true,
+    "source_unchanged": true,
+    "cleanup": true,
+    "rollback_case_seconds": "0.265",
+    "reader": "fd73cd206d105565974db10f1d9ed5dcf2728922",
+    "readback": "c3745414855d14df0f7dbe96679841d9cf73eca6",
+    "reader_job": "1a232b3dc62-50d7-5cc",
+    "reader_exit": 0
+  },
+  "intel": {
+    "job": 142811264027,
+    "artifact": 15515603889,
+    "path": "intel/ORIGINAL.zip",
+    "archive": {
+      "bytes": 1066399,
+      "git_blob": "67a9c7734bf10338de2c24899fc3b649288b82fd",
+      "sha256": "99fef3f65ae6c35110c22b3319ffaa6570b697a3516fa5b5c39c95dcb95c9682"
+    },
+    "members": 194,
+    "manifest_files": 192,
+    "selected_sources": 159,
+    "active_passed": 275,
+    "failed": 7,
+    "original_or_privileged_ignored": 8,
+    "exact_guard_messages": 6,
+    "initialization_assertion_only": 1,
+    "explicit_parent_executed": false,
+    "fix_executed": false,
+    "final_format_executed": false,
+    "commands_completed": 5,
+    "last_command_exit": 100,
+    "source_unchanged": true,
+    "cleanup": true,
+    "rollback_case_seconds": "0.706",
+    "original_reader": "1fd020f4db94927d13f3ef309d3b3b8a5e37b7ea",
+    "portable_reader": "5bde1f1737cf47c90beaa49ab7252d1fe93c5d71",
+    "readback": "5a96fea8d4eaa05b8cdc0febbf821b8c35054e9f",
+    "download_reader_job": "1a232b26da9-50d7-5c4",
+    "portable_reader_job": "1a232c2764b-50d7-615",
+    "both_reader_exits": 0
+  },
+  "arm": {
+    "job": 142811263945,
+    "conclusion": "cancelled",
+    "runner_id": 0,
+    "steps": 0,
+    "native_execution": 0,
+    "cause": "UNKNOWN",
+    "automatic_retry_by_us": false
+  },
+  "source_custody": {
+    "retained_each": 159,
+    "separately_recovered_files": [
+      {
+        "path": "codex-rs/rustfmt.toml",
+        "mode": "100644",
+        "bytes": 164,
+        "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+        "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "bytes": 7999,
+        "sha256": "54c4d9cdc972f7b6e2401178bd294c7329798acf01fd3226c9da5e575a907460",
+        "git_blob": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd"
+      }
+    ],
+    "recovery_from_same_exact_git_tree": true,
+    "original_archives_modified": false,
+    "whole_dependency_closure": false,
+    "binary_payloads_archived": false
+  },
+  "later_fixture_source": {
+    "commit": "9c90fd56b58995a96be8ba1594b7a7cbd975178c",
+    "D_product": "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64",
+    "standalone_rustfmt_passed": true,
+    "native_repair_result": "NOT_RUN",
+    "production_code_changed": false,
+    "freeze_scope": "At that fixture source’s preparation freeze, native repair tests were NOT_RUN; subsequent qualification epochs are tracked separately."
+  },
+  "scope": {
+    "memory_mutation": false,
+    "training": false,
+    "teacher_truth": false,
+    "reward": false,
+    "archived_code_execution": false,
+    "waited_child_cpu_is_total_cost": false
+  },
+  "readback_scope": "The portable readers execute only their own standard-library verification code. Original archive source, binaries, tests and models are never executed.",
+  "portable_bundle_reproduction": {
+    "job": "1a232ce90ed-50d7-64a",
+    "exit_code": 0,
+    "commands": 3,
+    "commands_all_zero": true,
+    "readers_unchanged": true,
+    "original_readback_bytes_reproduced": true,
+    "native_or_model_executions": 0,
+    "first_packaging_failure": {
+      "job": "1a232c72a41-50d7-62d",
+      "reason": "command receipt ubuntu.json collided with UBUNTU.json on case-insensitive filesystem",
+      "ubuntu_reader_exit": 0,
+      "intel_reader_executed": false
+    },
+    "driver_correction": "Only command receipt basename changed to COMMAND_<name>.json"
+  },
+  "supplemental_lossless_containers": [
+    {
+      "path": "BUNDLE_PROCESS.json.gz",
+      "gzip": {
+        "bytes": 5737,
+        "git_blob": "4c2a20325ffba97df1fe17605d6dbcd6d7f1e55a",
+        "sha256": "c1fccfaa37e66fd40ad0d0d598453efe853ea58e7589735a6aa7560d66a65653"
+      },
+      "raw": {
+        "bytes": 33592,
+        "git_blob": "2537d24dcddeb8c56e112e2e549ddb2ab70cdb81",
+        "sha256": "42896f9b59a6fd45c9a6d6890cae8b51d71d05eb3bb94c5a6f2fe8b9603e1df7"
+      }
+    },
+    {
+      "path": "BUNDLE_READBACK.json.gz",
+      "gzip": {
+        "bytes": 719,
+        "git_blob": "ecc68686014976f56f771476672efaa8ac718dc6",
+        "sha256": "d0fc77b3fa6ebe25bead0f26eddc9dfb965ead0438ac51bf5071d46704d2bd1a"
+      },
+      "raw": {
+        "bytes": 2882,
+        "git_blob": "be912f86fe0bb2a7a29ab35dca52af186cf62698",
+        "sha256": "5264397fd7cb1a7739af89c7be691904e8e14fda97ef1c3bb4766d97642dd3aa"
+      }
+    }
+  ],
+  "formatting_receipt": "PROJECT_FORMAT.json.gz"
+}

@@ -1,0 +1,88 @@
+{
+  "data": {
+    "new_labels": 0,
+    "previously_consumed_historical_rows": 10,
+    "prospective_rows": 0,
+    "row_binding_sha256": "1766307c05eee8bffb985df17dc14c87d2ac410ee82a235e9e085a7f9b75d62b",
+    "rows": 42,
+    "source_manifest_sha256": "2771f6a4c5a0dae9309b3e35b7c39dcd0193f81ad7d8e8ff80354e82690c223f",
+    "train_rows": 32
+  },
+  "fixed_representations": [
+    {
+      "confidence4": "raw",
+      "name": "RAW_ORIGINAL",
+      "pooled": "raw",
+      "scale": "1",
+      "status": "replay_control"
+    },
+    {
+      "confidence4": "compact",
+      "name": "COMPACT_ORIGINAL",
+      "pooled": "compact",
+      "scale": "1",
+      "status": "replay_control_with_distinct_representation"
+    },
+    {
+      "confidence4": "raw",
+      "name": "COMPACT_POOLED_RAW_CONFIDENCE",
+      "pooled": "compact",
+      "scale": "1",
+      "status": "new_hybrid"
+    },
+    {
+      "confidence4": "raw",
+      "name": "RAW_TRAIN_RMS_POWER2",
+      "pooled": "raw",
+      "scale": "2^-k_raw",
+      "status": "new_hybrid"
+    },
+    {
+      "confidence4": "raw",
+      "name": "COMPACT_TRAIN_RMS_POWER2_RAW_CONFIDENCE",
+      "pooled": "compact",
+      "scale": "2^-k_compact",
+      "status": "new_hybrid"
+    }
+  ],
+  "frozen_parameters": "original current incumbent ACT two-layer weights and rank-one adapter; no new weights or optimizer",
+  "metrics_to_freeze_before_execution": [
+    "per-row logits, argmax, hidden and first-layer input scales",
+    "all 84 baseline replay residuals with exact backend/profile pins",
+    "same RAW correctness target for each cross-representation diagnostic, clearly distinguished from native COMPACT-answer correctness",
+    "ACT coverage, wrong acceptance, correct acceptance, prediction-cost mean and distribution",
+    "always-ACT and always-ESCALATE controls",
+    "all costs including source checks, loading, common input construction, failed controls and final output"
+  ],
+  "not_claimed": [
+    "A correct canonical normalization for the original pretrained task",
+    "A legal P64/rank-one weight edit under the old resident profile",
+    "fresh generalization, financial return or NDU improvement",
+    "Any scientific numerical result for the proposed three new representations"
+  ],
+  "purpose": "Diagnose whether a fixed representation-scale intervention changes the saturated ACT behavior, using old cached input words; not a deployed correction or original-profile weight edit.",
+  "scale_rule": {
+    "M": "exact arithmetic sum of squares of the 32*768 stored F32 pooled coordinates divided by 32*768",
+    "fitting_rows": "first 32 original TRAIN only",
+    "k": "minimum integer k>=0 such that M * 2^(-2*k) <= 1; M=0 implies k=0",
+    "label_access": false,
+    "no_grid_search": true,
+    "no_result_driven_extension": true
+  },
+  "schema": "hepta.laya.cached-pooled-representation.draft.v1",
+  "scientific_executions_started": 0,
+  "selection": "No winner selected; report all five variants and all old rows. A later decision requires separate predefined criteria and fresh data.",
+  "status": "METHOD_DRAFT_FOR_PARENT_REVIEW_NOT_AUTHORIZED_TO_EXECUTE",
+  "unresolved_before_scientific_execution": [
+    "Freeze a precise actual backend, numeric profile and non-adaptive replay acceptance threshold against original cache; cannot infer equality across CPU families.",
+    "Choose exactly one original target authority: frozen-parent RAW correctness or current-incumbent RAW correctness; existing study per-row costs supply the latter but not necessarily the former.",
+    "Complete source and reviewed owner/CPU/wall protocol; root owns any normal HeptaRuntime cloud submission."
+  ],
+  "work_bounds": {
+    "ACT_forward_rows": 210,
+    "new_NN_backprop": 0,
+    "new_backbone_rows": 0,
+    "new_optimizer_steps": 0,
+    "new_private_cloud_submit_by_this_agent": 0
+  }
+}

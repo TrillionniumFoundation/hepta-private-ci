@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: openai/fence@6782d29c6b53c857e5a19ac0cc890169c4513bdf # pin@v0.15.0
+      - uses: openai/fence@64ad96a236390c25e7d2c37b512a7a0bbeb4a3a0 # pin@v0.16.0
         with:
           mode: audit
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -50,7 +50,46 @@ jobs:
             --base "$BASE_SHA" \
             --head "$HEAD_SHA" \
             --max-bytes 512000 \
-            --allowlist .github/blob-size-allowlist.txt
+            --allowlist .github/blob-size-allowlist.txt \
+            --report "$RUNNER_TEMP/blob-size-policy.json"
+
+      - name: Test aggregate artifact accounting
+        run: python3 -B -m unittest discover -s scripts -p test_artifact_budget.py
+
+      - name: Test retained evidence reconstruction
+        run: python3 -B -m unittest discover -s scripts -p test_retained_artifact.py
+
+      - name: Test retained whole-file evidence restoration
+        run: python3 -B -m unittest discover -s scripts -p test_restore_retained_file.py
+
+      - name: Test retained inventory input restoration
+        run: python3 -B -m unittest discover -s scripts -p test_restore_retained_inventory.py
+
+      - name: Test retained Chain CI evidence reconstruction
+        run: python3 -B -m unittest discover -s scripts -p test_retained_chain_ci.py
+
+      - name: Test complete retained snapshot restoration
+        run: python3 -B -m unittest discover -s scripts -p test_restore_retained_tree.py
+
+      - name: Check aggregate archive and chunk budget
+        env:
+          BASE_SHA: ${{ steps.range.outputs.base }}
+          HEAD_SHA: ${{ steps.range.outputs.head }}
+        run: |
+          python3 -B scripts/check_artifact_budget.py \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --max-bytes 512000 \
+            --exceptions .github/artifact-size-exceptions.json
+
+      - name: Upload complete blob inventory
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blob-size-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/blob-size-policy.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

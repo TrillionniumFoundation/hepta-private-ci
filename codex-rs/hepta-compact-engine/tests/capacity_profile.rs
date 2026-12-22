@@ -75,21 +75,7 @@ fn production_ceiling_capacity_profile() {
     let source_snapshot = snapshot_key();
     // Cover the full history-input budget without exceeding the current
     // source snapshot's independent bound on distinct heads.
-    let mut inputs = Vec::with_capacity(SOURCE_RECORDS);
-    for index in 0..SOURCE_HEADS {
-        let mut predecessor = None;
-        for revision_number in 1..=REVISIONS_PER_HEAD {
-            let row = input(
-                index,
-                revision_number,
-                predecessor,
-                &tokenizer,
-                &tokenizer_key,
-            );
-            predecessor = Some(row.record.record_digest());
-            inputs.push(row);
-        }
-    }
+    let inputs = history_inputs(SOURCE_HEADS, REVISIONS_PER_HEAD, &tokenizer, &tokenizer_key);
     let source_memory_snapshot = memory_snapshot(&inputs);
     let policy = CompactionPolicyV2 {
         policy_id: id("policy:capacity"),
@@ -170,7 +156,7 @@ fn production_ceiling_capacity_profile() {
     let candidate = build_qualified_candidate(QualifiedCandidateBuildRequestV1 {
         source_snapshot,
         source_memory_snapshot: &source_memory_snapshot,
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         predecessor_checkpoint_digest: None,
         policy: &policy,
         semantic_payload: &semantic_payload,
@@ -212,6 +198,36 @@ fn production_ceiling_capacity_profile() {
     );
 }
 
+// The input ceiling counts revision rows; the source snapshot separately
+// bounds distinct heads. Share the same linked histories with the small test.
+fn history_inputs(
+    heads: usize,
+    revisions: u64,
+    tokenizer: &TrustedTokenizerV1,
+    tokenizer_key: &SigningKey,
+) -> Vec<CompactionInputRecordV2> {
+    let mut inputs = Vec::with_capacity(
+        heads
+            * usize::try_from(revisions)
+                .unwrap_or_else(|error| panic!("bounded revision count: {error:?}")),
+    );
+    for index in 0..heads {
+        let mut predecessor = None;
+        for revision_number in 1..=revisions {
+            let row = input(
+                index,
+                revision_number,
+                predecessor,
+                tokenizer,
+                tokenizer_key,
+            );
+            predecessor = Some(row.record.record_digest());
+            inputs.push(row);
+        }
+    }
+    inputs
+}
+
 fn input(
     index: usize,
     revision_number: u64,
@@ -232,8 +248,8 @@ fn input(
     CompactionInputRecordV2 {
         tokenization_receipt: token_receipt(
             record.record_digest(),
-            64,
-            8,
+            /*encoded_bytes*/ 64,
+            /*token_count*/ 8,
             tokenizer,
             tokenizer_key,
         ),
@@ -251,7 +267,7 @@ fn memory_snapshot(inputs: &[CompactionInputRecordV2]) -> CognitiveSnapshot {
     for input in inputs {
         heads.insert(input.record.record_id.clone(), input.record.clone());
     }
-    build_snapshot(generation(21), heads.into_values().collect())
+    build_snapshot(generation(/*value*/ 21), heads.into_values().collect())
         .unwrap_or_else(|error| panic!("capacity source snapshot: {error:?}"))
 }
 
@@ -263,9 +279,9 @@ fn snapshot_key() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 65_536,
         tombstone_frontier: 0,
         source_ledger_frontier: 65_536,
-        knowledge_graph_generation: generation(3),
-        compact_checkpoint_generation: generation(1),
-        prompt_registry_revision: revision(4),
+        knowledge_graph_generation: generation(/*value*/ 3),
+        compact_checkpoint_generation: generation(/*value*/ 1),
+        prompt_registry_revision: revision(/*value*/ 4),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
         authority_epoch: 8,
@@ -355,3 +371,6 @@ fn generation(value: u64) -> Generation {
 fn revision(value: u64) -> Revision {
     Revision::new(value).unwrap_or_else(|error| panic!("valid revision: {error:?}"))
 }
+
+#[path = "capacity_profile/history_tests.rs"]
+mod history_tests;

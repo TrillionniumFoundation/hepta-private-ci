@@ -22,8 +22,11 @@ pub(super) struct NativeCliOptions {
     pub request_id: String,
     pub maximum_in_flight: usize,
     pub context_query: Option<String>,
+    pub capture_record_path: Option<PathBuf>,
+    pub remember_dev_owner: bool,
     pub final_use_authority_config: PathBuf,
     pub intelligence: Option<IntelligenceCliOptions>,
+    pub output_generation: Option<OutputGenerationCliOptions>,
     pub timeout_ms: u64,
 }
 
@@ -35,6 +38,12 @@ pub(super) struct IntelligenceCliOptions {
     pub envelope_digest: String,
 }
 
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct OutputGenerationCliOptions {
+    pub profile: PathBuf,
+    pub session_id: u64,
+}
+
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
     let mut socket = None;
     let mut agent_id = None;
@@ -44,17 +53,28 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut request_id = None;
     let mut maximum_in_flight = None;
     let mut context_query = None;
+    let mut capture_record_path = None;
+    let mut remember_dev_owner = false;
     let mut final_use_authority_config = None;
     let mut intelligence_run_id = None;
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
     let mut intelligence_envelope_digest = None;
+    let mut output_generation_profile = None;
+    let mut output_generation_session_id = None;
     let mut native_profile_selected = false;
     let mut timeout_ms = 120_000_u64;
     let mut args = arguments.into_iter();
     while let Some(flag) = args.next() {
         if flag == "--help" {
             return Ok(Invocation::Help);
+        }
+        if flag == "--remember-native-turn-with-dev-owner" {
+            if remember_dev_owner {
+                return Err("dev-owner persistence must be selected only once".into());
+            }
+            remember_dev_owner = true;
+            continue;
         }
         let value = args.next().ok_or("missing argument value")?;
         match flag.as_str() {
@@ -68,6 +88,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--request-id" => request_id = Some(value),
             "--maximum-in-flight" => maximum_in_flight = Some(value.parse()?),
             "--context-query" => context_query = Some(value),
+            "--capture-native-turn-record" => {
+                if capture_record_path.replace(PathBuf::from(value)).is_some() {
+                    return Err("capture record destination must be supplied only once".into());
+                }
+            }
             "--final-use-authority-config" => {
                 final_use_authority_config = Some(PathBuf::from(value));
             }
@@ -75,12 +100,36 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
             "--intelligence-envelope-digest" => intelligence_envelope_digest = Some(value),
+            "--output-generation-profile" => {
+                if output_generation_profile.is_some() {
+                    return Err("duplicate --output-generation-profile".into());
+                }
+                output_generation_profile = Some(PathBuf::from(value));
+            }
+            "--output-generation-session-id" => {
+                if output_generation_session_id.is_some() {
+                    return Err("duplicate --output-generation-session-id".into());
+                }
+                output_generation_session_id = Some(value.parse::<u64>()?);
+            }
             "--timeout-ms" => timeout_ms = value.parse()?,
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
     }
     if !native_profile_selected {
         return Err("--profile native-app-server must be selected explicitly".into());
+    }
+    if (capture_record_path.is_some() || remember_dev_owner)
+        && (context_query.is_some()
+            || intelligence_run_id.is_some()
+            || intelligence_revision.is_some()
+            || intelligence_context_digest.is_some()
+            || intelligence_envelope_digest.is_some())
+    {
+        return Err(
+            "native record export or persistence cannot inherit context or intelligence permission"
+                .into(),
+        );
     }
     let intelligence = match (
         intelligence_run_id,
@@ -105,6 +154,37 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 .into(),
         );
     }
+    let output_generation = match (output_generation_profile, output_generation_session_id) {
+        (None, None) => None,
+        (Some(profile), Some(session_id)) if profile.is_absolute() && session_id != 0 => {
+            if intelligence.is_some() || context_query.is_some() {
+                return Err(
+                    "output generation requires separate per-step intelligence/context bindings"
+                        .into(),
+                );
+            }
+            if capture_record_path.is_some() || remember_dev_owner {
+                return Err(
+                    "output generation requires separate per-step native capture ownership".into(),
+                );
+            }
+            Some(OutputGenerationCliOptions {
+                profile,
+                session_id,
+            })
+        }
+        (Some(_), Some(_)) => {
+            return Err(
+                "output generation requires an absolute profile path and nonzero session ID".into(),
+            );
+        }
+        _ => {
+            return Err(
+                "both --output-generation-profile and --output-generation-session-id are required"
+                    .into(),
+            );
+        }
+    };
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -118,9 +198,12 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         request_id: request_id.ok_or("--request-id is required")?,
         maximum_in_flight: maximum_in_flight.ok_or("--maximum-in-flight is required")?,
         context_query,
+        capture_record_path,
+        remember_dev_owner,
         final_use_authority_config: final_use_authority_config
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
+        output_generation,
         timeout_ms,
     })))
 }

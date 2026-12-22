@@ -11,7 +11,9 @@ use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentRecord;
 use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_fleet::FleetRegistryError;
 use codex_hepta_learning_ledger::DurableRunStartJournal;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_types::Digest32;
@@ -27,16 +29,70 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "notes_objective_state.rs"]
+mod notes_objective;
+pub use notes_objective::AgentdNotesObjectiveConfig;
+
+#[path = "desktop_objective_state.rs"]
+mod desktop_objective;
+pub use desktop_objective::AgentdDesktopObjectiveConfig;
+
+#[path = "notes_organ_state.rs"]
+mod notes_organ;
+
+#[path = "state_circuit_task.rs"]
+mod circuit_task;
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_current_objective.rs"]
+mod current_objective;
+#[path = "state_generation_read.rs"]
+mod generation_read;
+#[path = "state_intelligence_observability.rs"]
+mod intelligence_observability;
+pub(crate) use current_objective::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
+    #[cfg(target_os = "linux")]
+    original_q24_outcome_control:
+        std::sync::OnceLock<Arc<crate::OriginalCellQ24TaskLedgerProducerV1>>,
+    #[cfg(target_os = "linux")]
+    original_q24_completed_history: std::sync::OnceLock<
+        Arc<crate::root_completed_learning_history::OriginalCompletedLearningHistoryV1>,
+    >,
+    #[cfg(target_os = "linux")]
+    original_q24_terminal_acceptance: std::sync::OnceLock<
+        crate::root_completed_learning_history::OriginalCompletedLearningAcknowledgementV1,
+    >,
+    circuit_learning_source:
+        std::sync::OnceLock<crate::circuit_task_learning::RegisteredCircuitLearningSourcesV1>,
+    pub(crate) episodic_snapshot_import:
+        std::sync::OnceLock<Arc<crate::episodic_import::EpisodicImportIngress>>,
+    episodic_imports: Arc<std::sync::atomic::AtomicUsize>,
+    episodic_import_unresolved: Arc<std::sync::atomic::AtomicBool>,
+    neuron_generation: Mutex<Option<Arc<neuron_generation::NeuronGenerationProjection>>>,
+    #[cfg(target_os = "linux")]
+    pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
+    pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
+    pub(crate) desktop_objective: std::sync::OnceLock<AgentdDesktopObjectiveConfig>,
+    pub(crate) native_memory_factory: std::sync::OnceLock<
+        Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
+    >,
+    pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
+    #[cfg(unix)]
+    pub(crate) dev_native_record_host:
+        std::sync::OnceLock<Arc<crate::dev_native_record_host::DevNativeRecordHostV1>>,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
+    pub(crate) circuit_task: std::sync::OnceLock<crate::CircuitTaskHandleV1>,
+    pub(crate) circuit_task_invocation:
+        std::sync::OnceLock<Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
+    circuit_task_admissions: Arc<std::sync::atomic::AtomicUsize>,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
         std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
+    pub(crate) cognitive_retrieval_mode: std::sync::OnceLock<crate::CognitiveRetrievalMode>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     pub(crate) cognitive_retrieval_learning:
@@ -56,23 +112,34 @@ pub(crate) struct AgentdState {
     >,
     identity: AgentdIdentity,
     registry: FleetRegistry,
+    generation_reads: Arc<tokio::sync::Semaphore>,
     runtime: Mutex<RuntimeState>,
     events: Mutex<EventBuffer>,
     automation: Mutex<Option<AutomationStore>>,
     cognitive: Mutex<Option<Arc<CognitiveStore>>>,
     runs: Mutex<AgentRunCoordinator>,
     app_server_drain: AppServerDrainHandle,
+    #[cfg(target_os = "linux")]
+    app_server_ready_notify: tokio::sync::Notify,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+enum GenerationObservationOutcome {
+    Applied,
+    Superseded,
 }
 
 struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
+    notes_organ_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
     required_ports_ready: bool,
     admission_open: bool,
+    drain_requested: bool,
     fenced: bool,
 }
 
@@ -191,8 +258,33 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            #[cfg(target_os = "linux")]
+            notes_organ_root: std::sync::OnceLock::new(),
+            notes_objective: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            original_q24_outcome_control: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            original_q24_completed_history: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            original_q24_terminal_acceptance: std::sync::OnceLock::new(),
+            circuit_learning_source: std::sync::OnceLock::new(),
+            episodic_snapshot_import: std::sync::OnceLock::new(),
+            episodic_imports: Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0)),
+            episodic_import_unresolved: Arc::new(std::sync::atomic::AtomicBool::new(
+                /*v*/ false,
+            )),
+            neuron_generation: Mutex::new(None),
+
+            desktop_objective: std::sync::OnceLock::new(),
+            native_memory_factory: std::sync::OnceLock::new(),
+            native_memory_cell: std::sync::OnceLock::new(),
+            #[cfg(unix)]
+            dev_native_record_host: std::sync::OnceLock::new(),
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
+            circuit_task: std::sync::OnceLock::new(),
+            circuit_task_invocation: std::sync::OnceLock::new(),
+            circuit_task_admissions: Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0)),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
@@ -201,6 +293,7 @@ impl AgentdState {
             objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
+            cognitive_retrieval_mode: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
@@ -210,19 +303,24 @@ impl AgentdState {
                 current_generation: identity.spawn_generation,
                 lifecycle: AgentLifecycle::Starting,
                 app_server_ready: false,
+                notes_organ_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
                 required_ports_ready: false,
                 admission_open: false,
+                drain_requested: false,
                 fenced: false,
             }),
             identity,
             registry,
+            generation_reads: Arc::new(tokio::sync::Semaphore::new(generation_read::CAPACITY)),
             events: Mutex::new(events),
             automation: Mutex::new(None),
             cognitive: Mutex::new(None),
             runs: Mutex::new(run_coordinator),
             app_server_drain: AppServerDrainHandle::new(),
+            #[cfg(target_os = "linux")]
+            app_server_ready_notify: tokio::sync::Notify::new(),
             prompt_pipeline,
         })
     }
@@ -238,6 +336,44 @@ impl AgentdState {
                 ),
             )
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
+    }
+
+    /// Qualification-only Agentd-owned self-iteration entry. The owner revalidates
+    /// current authority and withholds success until the terminal journal sync.
+    /// A missing journal rejects before product invocation; this does not enable
+    /// an automatic learning scheduler or supply a journal through a descriptor.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter_v1(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    /// Qualification-only topology entry on the same bounded runtime owner.
+    /// Product-attempt and response-loss errors retain their uncertain outcome.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology_v1(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_topology(submission, now, cancellation)
+            .await
     }
 
     /// Named Agentd-owned producer boundary for governed parameter plasticity.
@@ -376,18 +512,81 @@ impl AgentdState {
     }
 
     pub(crate) fn refresh_generation(&self) -> Result<(), AgentdError> {
+        // Retained imports may outlive the response future. Publish their
+        // unresolved owner state through the ordinary readiness/read fence,
+        // even when no caller remains to observe the task's JoinError.
+        if self
+            .episodic_import_unresolved
+            .load(std::sync::atomic::Ordering::Acquire)
+        {
+            self.mark_fenced();
+        }
         // Registration/startup retains fleet-wide validation. Serving an
         // already admitted generation must not scan or depend on peer stores.
-        let record = self
-            .registry
-            .load_agent(&self.identity.agent_id)
-            .map_err(|_| {
+        loop {
+            let generation_before_read = self
+                .runtime
+                .lock()
+                .map_err(poisoned_state)?
+                .current_generation;
+            match self.apply_generation_observation(
+                generation_before_read,
+                self.registry.load_agent(&self.identity.agent_id),
+            )? {
+                GenerationObservationOutcome::Applied => return Ok(()),
+                GenerationObservationOutcome::Superseded => {}
+            }
+        }
+    }
+
+    pub(crate) async fn refresh_generation_async(&self) -> Result<(), AgentdError> {
+        loop {
+            let generation_before_read = self
+                .runtime
+                .lock()
+                .map_err(poisoned_state)?
+                .current_generation;
+            let registry = self.registry.clone();
+            let agent_id = self.identity.agent_id.clone();
+            // The worker owns only a read-only registry observation and its capacity
+            // permit. It cannot mutate State after this awaiting request is dropped.
+            let record = generation_read::observe(Arc::clone(&self.generation_reads), move || {
+                registry.load_agent(&agent_id)
+            })
+            .await
+            .map_err(|_error| {
                 self.mark_fenced();
-                AgentdError::GenerationFenced(format!(
-                    "agent {} control record is unavailable or invalid",
-                    self.identity.agent_id
-                ))
+                AgentdError::GenerationFenced(
+                    "agent control observation worker is unavailable".to_string(),
+                )
             })?;
+            match self.apply_generation_observation(generation_before_read, record)? {
+                GenerationObservationOutcome::Applied => return Ok(()),
+                GenerationObservationOutcome::Superseded => {}
+            }
+        }
+    }
+
+    fn apply_generation_observation(
+        &self,
+        generation_before_read: u64,
+        record: Result<AgentRecord, FleetRegistryError>,
+    ) -> Result<GenerationObservationOutcome, AgentdError> {
+        let record = record.map_err(|error| {
+            self.mark_fenced();
+            let _ = std::io::Write::write_fmt(
+                &mut std::io::stderr().lock(),
+                format_args!(
+                    "ORIGINAL_A_DIAGNOSTIC phase=state.refresh_generation.load_agent_error agent={} agent_root={} error={error:?}\n",
+                    self.identity.agent_id,
+                    self.identity.layout.agent_root().display(),
+                ),
+            );
+            AgentdError::GenerationFenced(format!(
+                "agent {} control record is unavailable or invalid",
+                self.identity.agent_id
+            ))
+        })?;
         if record.layout.home_root() != self.identity.home_root
             || record.layout.run_root() != self.identity.run_root
             || record.layout.cognitive_root() != self.identity.layout.cognitive_root()
@@ -421,6 +620,22 @@ impl AgentdState {
         }
 
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        // An older record may belong to an overlapping refresh, or to a real
+        // durable regression after this read began. Require a fresh owner read
+        // before returning success; neither case may overwrite the newer state.
+        // Each supersession advances the read's starting generation. This spawn
+        // accepts only Starting, Running, and Draining, so at most two such
+        // advances (three reads) are possible. No deadline or capacity is reset.
+        if record.lifecycle.generation < runtime.current_generation {
+            if generation_before_read < runtime.current_generation
+                && record.lifecycle.generation >= generation_before_read
+            {
+                return Ok(GenerationObservationOutcome::Superseded);
+            }
+            return Err(AgentdError::GenerationFenced(
+                "agent lifecycle observation predates the applied generation".to_string(),
+            ));
+        }
         if runtime.current_generation != record.lifecycle.generation
             || runtime.lifecycle != record.lifecycle.lifecycle
         {
@@ -434,10 +649,13 @@ impl AgentdState {
                 AgentLifecycle::Draining | AgentLifecycle::Stopped | AgentLifecycle::Failed
             ) {
                 runtime.app_server_ready = false;
+                runtime.notes_organ_ready = false;
                 runtime.required_ports_ready = false;
+                runtime.drain_requested = true;
             }
             if runtime.lifecycle == AgentLifecycle::Running
-                && runtime.app_server_ready
+                && (runtime.app_server_ready || runtime.notes_organ_ready)
+                && !runtime.drain_requested
                 && runtime.critical_stores_ready
                 && runtime.revocation_ready
                 && runtime.required_ports_ready
@@ -453,14 +671,24 @@ impl AgentdState {
                     generation: record.lifecycle.generation,
                 });
             if runtime.lifecycle == AgentLifecycle::Draining {
-                self.runs
-                    .lock()
-                    .map_err(poisoned_state)?
-                    .begin_drain(unix_now_ms()?, "supervisor_draining")
-                    .map_err(run_error)?;
+                if let Some(factory) = self.native_memory_factory.get() {
+                    factory.begin_drain();
+                }
+                if let Some(cell) = self.native_memory_cell.get() {
+                    cell.lifecycle.begin_drain();
+                }
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let drained = runs.begin_drain(unix_now_ms()?, "supervisor_draining");
+                self.observe_intelligence_runs(&runs);
+                drained.map_err(run_error)?;
             }
         }
-        Ok(())
+        let draining = runtime.lifecycle == AgentLifecycle::Draining;
+        drop(runtime);
+        if draining {
+            self.close_neuron_generation_admission()?;
+        }
+        Ok(GenerationObservationOutcome::Applied)
     }
 
     /// Return the current fleet lifecycle generation after refreshing the
@@ -501,8 +729,13 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if runtime.drain_requested {
+            return Ok(());
+        }
         if !runtime.app_server_ready {
             runtime.app_server_ready = true;
+            #[cfg(target_os = "linux")]
+            self.app_server_ready_notify.notify_waiters();
             runtime.required_ports_ready = true;
             if runtime.lifecycle == AgentLifecycle::Running
                 && runtime.critical_stores_ready
@@ -519,9 +752,38 @@ impl AgentdState {
         Ok(())
     }
 
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn wait_original_app_server_ready(&self) -> Result<(), AgentdError> {
+        loop {
+            let notified = self.app_server_ready_notify.notified();
+            tokio::pin!(notified);
+            notified.as_mut().enable();
+            {
+                let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                if runtime.fenced {
+                    return Err(AgentdError::GenerationFenced(
+                        "original App Server was fenced".into(),
+                    ));
+                }
+                if runtime.app_server_ready {
+                    return Ok(());
+                }
+            }
+            notified.await;
+        }
+    }
+
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_drain();
+        }
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.lifecycle.begin_drain();
+        }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        runtime.drain_requested = true;
         runtime.app_server_ready = false;
+        runtime.notes_organ_ready = false;
         runtime.required_ports_ready = false;
         runtime.admission_open = false;
         self.app_server_drain.request_drain();
@@ -530,11 +792,11 @@ impl AgentdState {
             .map_err(poisoned_state)?
             .push(AgentdEventKind::Draining);
         drop(runtime);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .begin_drain(unix_now_ms()?, "agentd_shutdown")
-            .map_err(run_error)?;
+        self.close_neuron_generation_admission()?;
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let drained = runs.begin_drain(unix_now_ms()?, "agentd_shutdown");
+        self.observe_intelligence_runs(&runs);
+        drained.map_err(run_error)?;
         Ok(())
     }
 
@@ -561,6 +823,9 @@ impl AgentdState {
             Some(store) => store.drain_blockers().await?,
             None => 1,
         };
+        let automation_blockers = automation_blockers
+            .checked_add(self.circuit_task_drain_blockers().await?)
+            .ok_or_else(|| AgentdError::Protocol("drain blocker count overflow".into()))?;
         self.drain_snapshot(automation_blockers)
     }
 
@@ -569,6 +834,7 @@ impl AgentdState {
         automation_blockers: u32,
     ) -> Result<DrainSnapshot, AgentdError> {
         self.refresh_generation()?;
+        let generation_blockers = self.neuron_generation_drain_blockers()?;
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         let running_turns = u32::try_from(self.app_server_drain.running_turns()).map_err(|_| {
             AgentdError::Protocol("running assistant turn count exceeds u32".to_string())
@@ -582,15 +848,35 @@ impl AgentdState {
                 && !runtime.fenced
                 && self.app_server_drain.drained()
                 && running_turns == 0
-                && automation_blockers == 0,
+                && automation_blockers == 0
+                && self.circuit_task_pending_count() == 0
+                && self.episodic_import_drain_clear()
+                && generation_blockers == 0
+                && self
+                    .native_memory_factory
+                    .get()
+                    .is_none_or(|factory| factory.is_drained())
+                && self
+                    .native_memory_cell
+                    .get()
+                    .is_none_or(|cell| cell.lifecycle.is_drained()),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
     }
 
+    #[track_caller]
     pub(crate) fn mark_fenced(&self) {
+        eprintln!("ORIGINAL_A_DIAGNOSTIC phase=state.mark_fenced caller={}", std::panic::Location::caller());
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_shutdown();
+        }
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.cancellation.cancel();
+        }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
+            runtime.notes_organ_ready = false;
             runtime.required_ports_ready = false;
             runtime.admission_open = false;
             runtime.fenced = true;
@@ -604,6 +890,7 @@ impl AgentdState {
                 let _ = runs.begin_drain(now_ms, "generation_fenced");
             }
             let _ = runs.mark_unresolved_indeterminate("generation_fenced");
+            self.observe_intelligence_runs(&runs);
         }
     }
 
@@ -635,7 +922,9 @@ impl AgentdState {
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
-        self.intelligence_product.get().is_some() && self.intelligence_invocation.get().is_some()
+        self.intelligence_product.get().is_some()
+            && self.intelligence_invocation.get().is_some()
+            && self.require_intuition_host_configuration().is_ok()
     }
 
     pub(crate) fn require_intuition_host_configuration(&self) -> Result<(), AgentdError> {
@@ -653,12 +942,18 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        let record = published.record();
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
+        if published.identity() != self.identity() {
+            return Err(AgentdError::Invalid(
+                "published RunStart belongs to another Agentd host".to_string(),
+            ));
+        }
         let (Some(runner), Some(provider)) = (
             self.intelligence_product.get(),
             self.intelligence_invocation.get(),
@@ -674,10 +969,21 @@ impl AgentdState {
             return Ok(None);
         };
 
+        runner
+            .telemetry()
+            .set_provider_configured(/*configured*/ true);
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
-        self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        self.require_current_run_start(record)
+            .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
+        let invocation = runner
+            .build_host_invocation(
+                std::sync::Arc::clone(provider),
+                published.owned_for_worker(),
+            )
+            .await?;
+        self.require_current_run_start(record)
+            .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
@@ -685,7 +991,13 @@ impl AgentdState {
             intuition_product,
         } = invocation;
         let episode_id = request.run_id.clone();
-        let run_snapshot_digest = request.snapshot.digest();
+        let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
+            record,
+            request.snapshot.digest(),
+        )
+        .map_err(|error| {
+            AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
+        })?;
         let intuition_request = inputs.intuition_request.clone();
 
         // Carry the current, authenticated durable generation and fence into both
@@ -699,7 +1011,12 @@ impl AgentdState {
                 ))
             })?;
 
-        let policy_now = self.require_current_run_start(record)?;
+        if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+            prepared.require_run_start(record).map_err(|error| {
+                AgentdError::Protocol(format!("canonical original RunStart provenance: {error}"))
+            })?;
+        }
+
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -708,7 +1025,15 @@ impl AgentdState {
                 episode_id,
                 run_snapshot_digest,
                 &outcome,
-                policy_now,
+                || {
+                    let now = self.require_current_policy_run_start(record)?;
+                    if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+                        prepared.require_run_start_budget().map_err(|error| {
+                            AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                        })?;
+                    }
+                    Ok(now)
+                },
             )?;
 
         // All fallible operations after policy commit stay inside this result.
@@ -716,47 +1041,28 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
+                // Authentication may have consumed the narrower canonical budget.
+                prepared.require_run_start_budget().map_err(|error| {
+                    AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                })?;
+                let first_now = self.require_current_policy_run_start(record)?;
+                let second_now = self.require_current_policy_run_start(record)?;
                 let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
+                // Do not acquire State/Fleet/AuthBus locks while holding runs.
+                // Recheck both retained time boundaries after this final lock wait.
+                let run_receipt = prepared
+                    .admit_revalidated_run_start(&mut runs, record, now_ms)
+                    .map_err(|error| match error {
+                        crate::AgentdIntelligenceProductError::TimedOut => {
+                            run_error(AgentRunError::InvalidDeadline)
+                        }
+                        crate::AgentdIntelligenceProductError::Run(source) => run_error(source),
+                        source => {
+                            AgentdError::Protocol(format!("original RunStart admission: {source}"))
+                        }
+                    })?;
+                self.track_intelligence_receipt(&run_receipt);
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -805,16 +1111,41 @@ impl AgentdState {
         // first validation must not survive into runtime admission.
         let final_now_ms = self.require_current_run_start(record)?;
         let now_ms = now_ms.max(final_now_ms);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let receipt = runs
             .start_revalidated_run_start(now_ms, record)
-            .map_err(run_error)
+            .map_err(run_error)?;
+        self.track_intelligence_receipt(&receipt);
+        Ok(receipt)
     }
 
-    fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
-        crate::authbus_ingress::require_ready(self)?;
-        let now_ms = crate::authbus_ingress::now_ms()?;
+    fn require_current_policy_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
+        let now_ms = self.require_current_run_start(record)?;
+        // The runtime representation still rounds to milliseconds, but current
+        // policy admission must never gain validity from that representation.
+        let now_micros = crate::intelligence_run_start::require_original_run_start_time(record)
+            .map_err(|error| match error {
+                crate::AgentdIntelligenceProductError::TimedOut => {
+                    run_error(AgentRunError::InvalidDeadline)
+                }
+                source => AgentdError::Protocol(format!("original RunStart deadline: {source}")),
+            })?;
+        if now_micros / 1_000 < now_ms {
+            return Err(AgentdError::Protocol(
+                "original RunStart clock moved backwards".to_string(),
+            ));
+        }
+        Ok(now_micros / 1_000)
+    }
+
+    pub(crate) fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
+        crate::authbus_ingress::require_objective_ready(self)?;
         let current_generation = self
             .runtime
             .lock()
@@ -847,11 +1178,13 @@ impl AgentdState {
                 sequence: authentication.sequence,
                 expires_at_ms: authentication.expires_at_ms,
             },
-            signature: authentication.signature,
+            signature: authentication.signature.into(),
         };
+        let issuer = trust.issuer()?;
+        let now_ms = crate::authbus_ingress::now_ms()?;
         message
             .authenticate(
-                &trust.issuer()?,
+                &issuer,
                 objective_run_scope(&self.identity),
                 authentication.signed_body_digest,
                 now_ms,
@@ -865,11 +1198,24 @@ impl AgentdState {
     }
 
     pub(crate) fn expire_run_deadlines(&self) -> Result<usize, AgentdError> {
-        self.runs
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let expired = runs.expire_deadlines(unix_now_ms()?);
+        self.observe_intelligence_runs(&runs);
+        expired.map_err(run_error)
+    }
+
+    // Tests inspect the actual coordinator record without opening a
+    // production protocol or exposing the sealed admission envelope.
+    #[cfg(all(test, unix))]
+    pub(crate) fn run_observation_for_tests(
+        &self,
+        run_id: &str,
+    ) -> Result<Option<(crate::RunSnapshot, u64, crate::RunReceipt)>, AgentdError> {
+        Ok(self
+            .runs
             .lock()
             .map_err(poisoned_state)?
-            .expire_deadlines(unix_now_ms()?)
-            .map_err(run_error)
+            .run_observation(run_id))
     }
 
     pub(crate) fn active_run_count(&self) -> Result<usize, AgentdError> {
@@ -888,11 +1234,10 @@ impl AgentdState {
         &self,
         reason: &str,
     ) -> Result<usize, AgentdError> {
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .mark_unresolved_indeterminate(reason)
-            .map_err(run_error)
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let changed = runs.mark_unresolved_indeterminate(reason);
+        self.observe_intelligence_runs(&runs);
+        changed.map_err(run_error)
     }
 }
 
@@ -929,4 +1274,33 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
-mod isolation_tests;
+pub(crate) mod isolation_tests;
+
+#[cfg(test)]
+#[path = "state_native_memory_drain_tests.rs"]
+mod native_memory_drain_tests;
+
+#[cfg(all(test, unix))]
+#[path = "objective_runtime_current_tests.rs"]
+pub(crate) mod objective_current_tests;
+
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::ClockCase as TestObjectiveClockCase;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::CurrentFixture as TestCurrentObjectiveFixture;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
+
+#[path = "state_episodic.rs"]
+mod episodic;
+#[path = "state_neuron_generation.rs"]
+pub(crate) mod neuron_generation;
+#[cfg(target_os = "linux")]
+#[path = "state_q24_completed_history.rs"]
+mod q24_completed_history;
+#[cfg(target_os = "linux")]
+#[path = "state_q24_outcome.rs"]
+mod q24_outcome;
+#[cfg(target_os = "linux")]
+#[path = "state_retained_learning_source.rs"]
+mod retained_learning_source;

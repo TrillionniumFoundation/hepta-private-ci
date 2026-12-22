@@ -81,6 +81,13 @@ impl HeptaEvidenceStore {
             pool.close().await;
             return Err(error);
         }
+        // Validate every retained migration before installing any missing one.
+        // A recognized version with a different historical meaning must not
+        // gain earlier migrations before SQLx reaches its checksum mismatch.
+        if let Err(error) = verify_applied_migration_ledger(&pool).await {
+            pool.close().await;
+            return Err(error);
+        }
         if let Err(error) = MIGRATOR.run(&pool).await {
             pool.close().await;
             return Err(classify_migrate_error(error));
@@ -345,11 +352,64 @@ async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
     verify_current_migration_ledger(pool).await?;
     verify_schema_manifest(pool).await?;
     verify_provider_effect_ack_source_schema(pool).await?;
+    crate::provider_effect_observation_schema::verify_schema(pool).await?;
     verify_provider_host_bindings(pool).await?;
     verify_provider_ephemeral_input_projection(pool).await?;
     verify_provider_effect_rows(pool).await?;
     verify_qualification_evidence_rows(pool).await?;
     verify_foreign_keys(pool).await
+}
+
+#[cfg(test)]
+#[path = "provider_effect_observation_migration_tests.rs"]
+mod provider_effect_observation_migration_tests;
+
+#[cfg(test)]
+#[path = "provider_effect_observation_legacy_compat_tests.rs"]
+mod provider_effect_observation_legacy_compat_tests;
+
+/// Validate retained entries while permitting a genuine older or sparse
+/// catalog to receive only its missing original migrations. This is read-only:
+/// unknown versions, changed checksums/descriptions and failed entries are
+/// rejected before the migrator can alter the ledger.
+async fn verify_applied_migration_ledger(pool: &SqlitePool) -> Result<(), EvidenceError> {
+    let ledger_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema
+         WHERE type = 'table' AND name = '_sqlx_migrations'",
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(classify_sqlx_error)?;
+    if ledger_count == 0 {
+        return Ok(());
+    }
+    let rows = sqlx::query(
+        "SELECT version, description, success, checksum
+         FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(classify_sqlx_error)?;
+    let mut previous_version = None;
+    for row in rows {
+        let version: i64 = row.try_get("version").map_err(classify_sqlx_error)?;
+        let description: String = row.try_get("description").map_err(classify_sqlx_error)?;
+        let success: bool = row.try_get("success").map_err(classify_sqlx_error)?;
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(classify_sqlx_error)?;
+        let matches_original = MIGRATOR.migrations.iter().any(|migration| {
+            version == migration.version
+                && description == migration.description.as_ref()
+                && success
+                && checksum.as_slice() == migration.checksum.as_ref()
+        });
+        if !matches_original || previous_version.is_some_and(|previous| version <= previous) {
+            return Err(EvidenceError::Corrupt(format!(
+                "evidence retained migration entry {version} does not match the current lineage"
+            )));
+        }
+        previous_version = Some(version);
+    }
+    Ok(())
 }
 
 async fn verify_current_migration_ledger(pool: &SqlitePool) -> Result<(), EvidenceError> {

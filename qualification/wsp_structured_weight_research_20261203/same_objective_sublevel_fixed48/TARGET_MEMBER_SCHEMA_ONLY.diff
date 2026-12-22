@@ -1,0 +1,13 @@
+--- original_review65e2/verify.py
++++ verify.py
+@@ -149,7 +149,9 @@
+         need(all(math.isfinite(v) for row in scores for v in row),'finite fixed terminal scores')
+         target_spec=p['target_files'][label];need(manifest['target_files'][label]==target_spec,'fixed target file')
+         targets=json.loads(gzip.decompress(read(target_spec)))
+-        need(targets['world']==label and targets['original_archive']==s and targets['members']==members and
++        target_members={name:rawpin(parts[name]) for name in ('GRAPH.json','ORIGINAL_H.f64le',
++            'ORIGINAL_KEEP_scores.f64le','ORIGINAL_KEEP_actions.i64le')}
++        need(targets['world']==label and targets['original_archive']==s and targets['members']==target_members and
+              len(targets['all_states'])==n and [x['state'] for x in targets['all_states']]==list(range(n)),'full fixed target source binding')
+         yy={t:[] for t in TEACHERS}
+         for state,row in enumerate(targets['all_states']):

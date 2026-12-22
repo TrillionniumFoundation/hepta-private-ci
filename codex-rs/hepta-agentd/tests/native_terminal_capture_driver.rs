@@ -53,8 +53,13 @@ async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply()
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first_mock = mount_response(&server, "capture-first").await;
-    let mut host = DriverHost::start(&server.uri()).await?;
-    let mut control = DurableInferenceControl::open(host.root.path().join("native.journal"), 8)?;
+    let mut host = DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("capture fixture startup: {error}"))?;
+    let mut control = DurableInferenceControl::open(
+        host.root.path().join("native.journal"),
+        /*capacity*/ 8,
+    )?;
     let observer = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
     let learning = host.learning(Arc::clone(&observer), Duration::from_secs(5))?;
     let owner_client = AgentdClient::new(
@@ -114,7 +119,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first physical capture: {error}"))?;
     assert!(result.output.succeeded());
     assert!(
         result
@@ -156,7 +162,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable record")
+            .ok_or("durable record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -167,10 +173,11 @@ async fn run_fixture() -> TestResult<()> {
         .run_intelligence_with_learning(
             &mut control,
             host.request(),
-            None,
+            /*learning*/ None,
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay without learning: {error}"))?;
     assert_eq!(absent.output, result.output);
     assert!(matches!(
         absent.capture,
@@ -187,7 +194,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&bounded),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay with bounded observer: {error}"))?;
     assert_eq!(bounded_result.output, result.output);
     assert!(matches!(
         bounded_result.capture,
@@ -215,8 +223,9 @@ async fn run_fixture() -> TestResult<()> {
         Ok::<(), tokio::time::error::Elapsed>(())
     };
     let (cancelled_result, cancel) = tokio::join!(run, cancel);
-    cancel?;
-    let cancelled_result = cancelled_result?;
+    cancel.map_err(|error| format!("cancel observer entry wait: {error}"))?;
+    let cancelled_result =
+        cancelled_result.map_err(|error| format!("cancelled capture replay: {error}"))?;
     assert_eq!(cancelled_result.output, result.output);
     assert!(matches!(
         cancelled_result.capture,
@@ -253,7 +262,8 @@ async fn run_fixture() -> TestResult<()> {
             }
             polled
         })
-        .await?
+        .await
+        .map_err(|error| format!("second physical capture and cancellation: {error}"))?
     };
     assert!(result.output.succeeded());
     let intent = match result.capture {
@@ -275,7 +285,11 @@ async fn run_fixture() -> TestResult<()> {
         _ => return Err("admitted capture lost its known-or-unknown signed intent".into()),
     };
     assert_eq!(
-        observed.intent.lock().expect("fixture intent").as_ref(),
+        observed
+            .intent
+            .lock()
+            .map_err(|_| "fixture intent mutex is poisoned")?
+            .as_ref(),
         Some(&intent)
     );
     let SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt)) = tokio::time::timeout(
@@ -287,7 +301,8 @@ async fn run_fixture() -> TestResult<()> {
                 evidence: Box::new(intent.evidence),
             }),
     )
-    .await??
+    .await
+    .map_err(|error| format!("exact historical capture acknowledgement wait: {error}"))??
     else {
         return Err("exact historical capture ACK missing".into());
     };
@@ -298,7 +313,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable physical record")
+            .ok_or("durable physical record")?
             .observation
             .as_ref(),
         Some(&result.output)

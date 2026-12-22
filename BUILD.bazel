@@ -99,3 +99,8 @@ exports_files([
     "workspace_root_test_launcher.bat.tpl",
     "workspace_root_test_launcher.sh.tpl",
 ])
+
+exports_files(
+    ["tools/hepta_encode_paired_plan_inputs.py"],
+    visibility = ["//codex-rs/hepta-intelligence-eval:__pkg__"],
+)

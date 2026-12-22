@@ -1,0 +1,154 @@
+{
+  "Cargo_dependency_count": 0,
+  "automatic_retry": false,
+  "budgets": {
+    "AS_bytes": 4294967296,
+    "cargo_wait_seconds": 22,
+    "cleanup_seconds": 2,
+    "combined_CPU_seconds": 10,
+    "entry_wall_seconds": 30,
+    "guarded_phase_wall_seconds": 27,
+    "outer_memory_max_bytes": 1073741824,
+    "outer_timeout_seconds": 35
+  },
+  "cost_gate": "RESULT observed test status is insufficient; COMPLETE_COST and final post-persistence stdout must be complete/within10CPU30wall and authoritative outer exit0. Setup/archive/final-output failure is retained as failure.",
+  "draft_budget_history": [
+    {
+      "AS_bytes": 402653184,
+      "executed": false,
+      "stage": "source-only suggestion"
+    },
+    {
+      "AS_bytes": 4294967296,
+      "executed": false,
+      "reason": "Prior successfully qualified Rust/NDU owner used4GiB child AS; Python proof384MiB is not a proven compiler bound.10CPU30wall and test extent unchanged.",
+      "stage": "pre-execution owner design"
+    }
+  ],
+  "execution_approved": true,
+  "fixed_operation": "one absolute pinned Cargo1.95 test --locked --offline --lib -- --test-threads=1;24 synthetic metadata tests,0 NDU/model/DP/training",
+  "freeze_allowed_fields": [
+    "status",
+    "execution_approved",
+    "root_owner_approval",
+    "independent_owner_review"
+  ],
+  "independent_owner_review": {
+    "message": "Pinned absoluteCargo/RUSTC,newtarget/privateCARGO_HOME,offline/locked,initialemptychildren thensubreaper,ownedcleanup/normalresidualfail,all24 names andsummary,source/toolbeforeafter pins,27s guard+postarchive10CPU30wall+outer35,trueCPUdelta pass. Not library semantic or actual qualification.",
+    "reviewer": "/root/wsp_literature",
+    "scope": "Full15880B ownerd46cc9a7 and6589B protocolef7f60ba read,0execution",
+    "status": "STATIC_OWNER_PASS"
+  },
+  "metadata_pass_is_quality_or_policy_acceptance": false,
+  "network_and_installation": false,
+  "new_remote_rewards_or_forecasts_read": false,
+  "owner": {
+    "bytes": 15880,
+    "sha256": "d46cc9a76e5c5191817f86dd5fa30c4bd6b613b930948e5a9d8df72b5051752a"
+  },
+  "preparation_history": [
+    {
+      "correction": "Read actual preserved toolchain schema and use its original complete pins",
+      "failure": "KeyError tools while reading earlier NDU protocol; actual key toolchain",
+      "phase": "local metadata assembly before any execution",
+      "science_or_compiler_started": false
+    }
+  ],
+  "prior_qualified_tool_reference": {
+    "actual_job": "1a23b1ea199-e37d-38b1",
+    "actual_status": "COMPLETE within its separate60CPU100wall budget; not rerun here",
+    "protocol": {
+      "bytes": 11802,
+      "sha256": "aadf50279cb1f12d0a3038ba5b111d6d0cb51787d222577ebcd860183a7dff27"
+    }
+  },
+  "process_cost_semantics": "real Linux initial empty-children check then subreaper; cleanup only after isolation and owned Popen; normal residual descendants permanently fail; full RUSAGE_SELF plus waited-children delta, no absolute inherited-child-zero assumption",
+  "remote_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-financial-eval-binding-v1",
+  "resource_choice": "Proposed AI395 small offline fallback; existing Kaggle UNKNOWN/403 and Colab foreign-owner UNKNOWN records do not prove a current outage. No foreign resource is accessed/reissued. Final root owner/resource approval required.",
+  "root_owner_approval": {
+    "authority": "/root explicit delegated approval",
+    "message": "Owner peer PASS permits allowed-field freeze, successful persistence and a single24metadata qualification without another root approval. Source original lib/tests root PASS. Substantive issues require patch review; all failures retained, no automatic retry."
+  },
+  "schema": "hepta.financial-eval-binding.metadata-qualification.v1",
+  "source_files": {
+    "Cargo.lock": {
+      "bytes": 238,
+      "sha256": "9bd5e73744682978276d4e7452dc258e825b4a220370548155e3bc0f2b6a8563"
+    },
+    "Cargo.toml": {
+      "bytes": 140,
+      "sha256": "c898568d57a059f6338168845bbbc4ee739e7c5423451126f425074e66ae7bad"
+    },
+    "src/lib.rs": {
+      "bytes": 26822,
+      "sha256": "6749ee3cfc3d2227e874ae814f81ea4516e6299b1292bf96638e4eab0800499b"
+    },
+    "src/tests.rs": {
+      "bytes": 15339,
+      "sha256": "fbc51e478b95e92d0cf5c1dbeb82cc10e1c61dddb14f8417758bdb32b1d9580e"
+    }
+  },
+  "source_review": {
+    "bytes": 1141,
+    "sha256": "83b22ba9a2600ab917c6a9cc624c0747f422015b7486f9d4517dcb50e6df6c19"
+  },
+  "status": "FROZEN_APPROVED_METADATA_TESTS",
+  "storage": {
+    "evidence": "complete logs/source/protocol/toolpins/result archive readback and outer exit; failed prefixes retained",
+    "minimum_free_bytes": 268435456,
+    "receipt_reserve_bytes": 1048576,
+    "reserve": "fixed SHAKE bytes, write/fsync and st_blocks*512>=1MiB checked",
+    "source_immutable": true,
+    "target_and_CARGO_HOME": "new isolated directories; no shared target or registry write"
+  },
+  "test_names": [
+    "tests::complete_claims_remain_unverified",
+    "tests::sha_parser_rejects_ambiguous_encodings",
+    "tests::reward_only_receipt_is_wrong_quality_evidence",
+    "tests::absent_outer_objects_report_precise_fields",
+    "tests::btc_rewards_do_not_expand_original_eur_profile",
+    "tests::currency_quantity_and_scale_are_not_interchangeable",
+    "tests::objective_metric_direction_and_cost_scope_are_explicit",
+    "tests::source_profile_and_head_family_are_not_inferred_from_names",
+    "tests::candidate_and_baseline_share_bound_feature_arithmetic_and_base",
+    "tests::identical_candidate_and_baseline_are_not_falsely_called_improvement",
+    "tests::missing_input_behavior_and_episode_identities_are_reported",
+    "tests::missing_event_times_are_not_replaced_by_snapshot_time",
+    "tests::impossible_time_order_and_window_fail",
+    "tests::candidate_seal_after_evaluation_inputs_fails_prospective_scope",
+    "tests::training_and_selection_episodes_cannot_be_called_heldout",
+    "tests::duplicate_episode_reward_and_row_are_all_rejected",
+    "tests::mixed_behavior_requires_a_separate_profile",
+    "tests::predictions_bind_candidate_and_ordered_input_row_ids",
+    "tests::predictions_require_full_arrays_and_independent_replay_reference",
+    "tests::supplied_replay_and_label_receipt_hashes_do_not_upgrade_authority",
+    "tests::policy_intent_requires_a_distinct_law_and_decision_contract",
+    "tests::a_claimed_law_never_establishes_policy_effect",
+    "tests::capacity_gate_precedes_metadata_traversal",
+    "tests::empty_artifacts_and_invalid_opaque_ids_do_not_count_as_binding"
+  ],
+  "tools": {
+    "cargo": {
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "pin": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    "python": {
+      "path": "/usr/bin/python3.14",
+      "pin": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    "rustc": {
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "pin": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    }
+  },
+  "watchdog_scope": "27s normal setup/command/verification guarded phase. On failure disable alarm, at most2s owned-child cleanup then retention. Complete30wall gate remains after archive and final cost, outer35s required."
+}

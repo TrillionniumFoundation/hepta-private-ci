@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/root30796_ndu_research_bundle_v1/verify_bundle.py", line 242, in <module>
+    main()
+  File "/tmp/root30796_ndu_research_bundle_v1/verify_bundle.py", line 230, in main
+    source=source_identity();responses,native=native_cases(source,args.deep)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/root30796_ndu_research_bundle_v1/verify_bundle.py", line 74, in native_cases
+    need(execution['status'] == 'COMPLETE' and execution['new_optimizer_calls'] == 0 and
+  File "/tmp/root30796_ndu_research_bundle_v1/verify_bundle.py", line 26, in need
+    raise ValueError(message)
+ValueError: original native execution

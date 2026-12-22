@@ -1,30 +1,82 @@
 load("@crates//:defs.bzl", "all_crate_deps")
-load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-learning-ledger",
     crate_name = "codex_hepta_learning_ledger",
+    opt_in_binary_features = {
+        "review-host": [
+            "hepta-custody-evaluator",
+            "hepta-evolution-review",
+            "hepta-native-generator",
+        ],
+    },
     unit_test_deps_extra = select({
         "@platforms//os:windows": [
             "//codex-rs/utils/path-utils:path-utils",
             "@crates//:same-file-1.0.6",
         ],
-        "//conditions:default": ["@crates//:rustix-1.1.6"],
+        "//conditions:default": [],
     }),
     unit_test_features = ["qualification-ack-only-recovery"],
 )
 
-# Cargo enables this only through the shadow harness's dev-dependency.
-# Keep legacy fixture writes out of every product dependency in Bazel too.
+# Cargo enables these capabilities only through dev-dependencies.
+# Keep legacy fixture writes and physical observations out of product dependencies.
 rust_library(
     name = "hepta-learning-ledger-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    crate_features = ["qualification-legacy-write"],
+    crate_features = [
+        "qualification-legacy-write",
+        "qualification-state-observation",
+    ],
     crate_name = "codex_hepta_learning_ledger",
     crate_root = "src/lib.rs",
     edition = "2024",
     visibility = ["//codex-rs:__subpackages__"],
     deps = all_crate_deps(),
+)
+
+# The macro owns the private opt-in library and manual binaries. Export that
+# same library instance to Linux consumers without enabling the default graph.
+alias(
+    name = "hepta-learning-ledger-review-host",
+    actual = ":hepta-learning-ledger-review-host-lib",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//codex-rs:__subpackages__"],
+)
+
+rust_library(
+    name = "hepta-learning-ledger-review-host-qualification-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = [
+        "qualification-legacy-write",
+        "qualification-state-observation",
+        "review-host",
+    ],
+    crate_name = "codex_hepta_learning_ledger",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//codex-rs:__subpackages__"],
+    deps = all_crate_deps(),
+)
+
+# Existing unit fixtures, including the original host tests. The three original
+# actual-root cases keep their ignore attributes and require separate receipts.
+rust_test(
+    name = "hepta-learning-ledger-review-host-unit-tests",
+    crate = ":hepta-learning-ledger-review-host-lib",
+    crate_features = ["review-host"],
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )

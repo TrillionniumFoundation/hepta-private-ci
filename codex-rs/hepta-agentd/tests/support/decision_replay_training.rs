@@ -34,9 +34,14 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
         .chain_digest;
     let appended = experiment
         .owner
-        .append_decision(predecessor, request, &evidence, 50)
+        .append_decision(predecessor, request, &evidence, /*now*/ 50)
         .unwrap();
-    let mut result = outcome("third.result", "third.outcome", None, 0);
+    let mut result = outcome(
+        "third.result",
+        "third.outcome",
+        /*predecessor*/ None,
+        /*value*/ 0,
+    );
     result.episode_id = id("third.episode");
     let evidence = sign(
         experiment.owner.verifier(),
@@ -46,10 +51,13 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     );
     experiment
         .owner
-        .append_outcome(appended.chain_digest, result, &evidence, 50)
+        .append_outcome(appended.chain_digest, result, &evidence, /*now*/ 50)
         .unwrap();
     let dataset = freeze(&experiment.owner, "bound.training.dataset");
-    let records = experiment.owner.read_dataset_records(&dataset, 50).unwrap();
+    let records = experiment
+        .owner
+        .read_dataset_records(&dataset, /*now*/ 50)
+        .unwrap();
     let mut bindings = Vec::new();
     for record in records {
         if !matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)) {
@@ -76,7 +84,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     let profile = TerminalCellProfileV1 {
         artifact_id: id("bound-terminal-artifact"),
         producer_id: id("bound-terminal-producer"),
-        generation: Generation::new(1).unwrap(),
+        generation: Generation::new(/*value*/ 1).unwrap(),
         sensor_id: id("qualified-state"),
         objective_digest: digest("objective"),
         run_snapshot_digest: digest("run-snapshot"),
@@ -97,7 +105,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
             &experiment.owner,
             &dataset,
             profile.clone(),
-            50
+            /*now*/ 50
         )
         .await,
         Err(SharedTerminalCellError::Binding("decision source support"))
@@ -109,7 +117,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
             &dataset,
             profile.clone(),
             bindings.clone(),
-            50,
+            /*now*/ 50,
         )
         .await
         .unwrap();
@@ -127,7 +135,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
             &dataset,
             profile,
             alternate,
-            50,
+            /*now*/ 50,
         )
         .await
         .unwrap();
@@ -170,7 +178,14 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     let acknowledged = published.receipt().clone();
     let (snapshot, bytes) = fixture.files(&owner, candidate.artifact());
     let mut model = host
-        .load_published(published, &experiment.owner, snapshot, bytes, &owner, 50)
+        .load_published(
+            published,
+            &experiment.owner,
+            snapshot,
+            bytes,
+            &owner,
+            /*now*/ 50,
+        )
         .await
         .unwrap();
     host.predict_published(
@@ -179,15 +194,15 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
         &owner,
         &id("qualified-state"),
         &id("read"),
-        50,
+        /*now*/ 50,
     )
     .await
     .unwrap();
     experiment
         .owner
-        .revalidate_dataset_snapshot(&dataset, 65)
+        .revalidate_dataset_snapshot(&dataset, /*now*/ 65)
         .unwrap();
-    owner.current_registry_view(65).unwrap();
+    owner.current_registry_view(/*now*/ 65).unwrap();
     assert!(matches!(
         host.predict_published(
             &mut model,
@@ -195,7 +210,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
             &owner,
             &id("qualified-state"),
             &id("read"),
-            65
+            /*now*/ 65
         )
         .await,
         Err(SharedTerminalCellError::SourceRelation(_))
@@ -207,7 +222,7 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
             &owner,
             &id("qualified-state"),
             &id("read"),
-            50
+            /*now*/ 50
         )
         .await
         .is_err(),
@@ -215,8 +230,15 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     );
     let (snapshot, bytes) = fixture.files(&owner, candidate.artifact());
     assert!(matches!(
-        host.load_published(late_load, &experiment.owner, snapshot, bytes, &owner, 65)
-            .await,
+        host.load_published(
+            late_load,
+            &experiment.owner,
+            snapshot,
+            bytes,
+            &owner,
+            /*now*/ 65
+        )
+        .await,
         Err(SharedTerminalCellError::SourceRelation(_))
     ));
     let mut retry = request.clone();

@@ -1,0 +1,147 @@
+{
+  "torch": "2.14.1+cu130",
+  "lib": "5.24.1",
+  "ref": "2fc06364715b967f1860aea9cf38778875588b17",
+  "matrices": [
+    {
+      "key": "model.language_model.layers.15.mlp.down_proj.weight",
+      "source": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+      "edited": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+      "restored": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+      "changed": 65260
+    },
+    {
+      "key": "model.language_model.layers.19.mlp.down_proj.weight",
+      "source": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e",
+      "edited": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2",
+      "restored": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e",
+      "changed": 64928
+    }
+  ],
+  "data": [
+    "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+  ],
+  "device": "Tesla T4",
+  "results": {
+    "base": {
+      "answer_nll": 1.7542797532127012,
+      "tokens": 2519,
+      "micro_nll": 1.7825921094618107,
+      "first_nll": 4.582368607157376,
+      "correct_tokens": 1498,
+      "first_hits": 131,
+      "all_argmax": 35,
+      "gained": 0,
+      "lost": 0,
+      "paired": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "seconds": 13.017900804999982
+    },
+    "edit": {
+      "answer_nll": 1.762423653808991,
+      "tokens": 2519,
+      "micro_nll": 1.7925623978823482,
+      "first_nll": 4.618307904908667,
+      "correct_tokens": 1496,
+      "first_hits": 132,
+      "all_argmax": 33,
+      "gained": 0,
+      "lost": 2,
+      "paired": 0.008143900596289815,
+      "ci95": [
+        0.004238356572232144,
+        0.012064509726982376
+      ],
+      "seconds": 10.660991286000012
+    },
+    "only15": {
+      "answer_nll": 1.7551869033300773,
+      "tokens": 2519,
+      "micro_nll": 1.78499871638351,
+      "first_nll": 4.589104761381633,
+      "correct_tokens": 1496,
+      "first_hits": 132,
+      "all_argmax": 34,
+      "gained": 0,
+      "lost": 1,
+      "paired": 0.0009071501173760253,
+      "ci95": [
+        -0.0017844344833468876,
+        0.0036047952341279966
+      ],
+      "seconds": 10.81023442999998
+    },
+    "only19": {
+      "answer_nll": 1.7615275030643707,
+      "tokens": 2519,
+      "micro_nll": 1.7899608150710185,
+      "first_nll": 4.608480101862224,
+      "correct_tokens": 1500,
+      "first_hits": 133,
+      "all_argmax": 35,
+      "gained": 1,
+      "lost": 1,
+      "paired": 0.007247749851669164,
+      "ci95": [
+        0.004077440285965048,
+        0.01051406360040854
+      ],
+      "seconds": 10.982565783999974
+    },
+    "reverse": {
+      "answer_nll": 1.7496739942400945,
+      "tokens": 2519,
+      "micro_nll": 1.7753887162641808,
+      "first_nll": 4.536976236980409,
+      "correct_tokens": 1497,
+      "first_hits": 128,
+      "all_argmax": 33,
+      "gained": 0,
+      "lost": 2,
+      "paired": -0.004605758972606962,
+      "ci95": [
+        -0.008809912414836859,
+        -0.0004489442345935641
+      ],
+      "seconds": 11.165952861999983
+    },
+    "roll": {
+      "answer_nll": 1.7649558705848047,
+      "tokens": 2519,
+      "micro_nll": 1.7919950955497481,
+      "first_nll": 4.616413950322661,
+      "correct_tokens": 1490,
+      "first_hits": 130,
+      "all_argmax": 36,
+      "gained": 2,
+      "lost": 1,
+      "paired": 0.010676117372103366,
+      "ci95": [
+        0.00699876570418334,
+        0.014452123377808594
+      ],
+      "seconds": 11.344945539000037
+    },
+    "restore": {
+      "answer_nll": 1.7542797532127012,
+      "tokens": 2519,
+      "micro_nll": 1.7825921094618107,
+      "first_nll": 4.582368607157376,
+      "correct_tokens": 1498,
+      "first_hits": 131,
+      "all_argmax": 35,
+      "gained": 0,
+      "lost": 0,
+      "paired": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "seconds": 11.570259960000044
+    }
+  }
+}

@@ -37,6 +37,8 @@ pub static CODEX_ALIASES_TEMP_DIR: Option<TestBinaryDispatchGuard> = {
 mod abort_tasks;
 mod additional_context;
 mod agent_execution;
+#[path = "agent_lifecycle_public_tests.rs"]
+mod agent_lifecycle_public;
 mod agent_websocket;
 mod agents_md;
 mod apply_patch_cli;
@@ -67,6 +69,7 @@ mod exec_policy;
 #[cfg(not(target_os = "windows"))]
 mod extension_sandbox;
 mod external_auth;
+mod first_party_transport;
 mod fork_thread;
 mod git_enrichment;
 mod guardian_mcp_elicitation;
@@ -99,6 +102,7 @@ mod memory_provider_policy;
 mod model_overrides;
 mod model_provider_policy;
 mod model_provider_policy_compaction;
+mod model_provider_policy_http_developer;
 mod model_provider_policy_http_ephemeral;
 mod model_provider_policy_http_ephemeral_retry;
 mod model_runtime_selectors;
@@ -121,6 +125,7 @@ mod plugins;
 mod prompt_cache_key;
 mod prompt_caching;
 mod prompt_debug_tests;
+mod proxy_fixture;
 mod quota_exceeded;
 mod realtime_conversation;
 mod realtime_initial_items;
@@ -157,6 +162,10 @@ mod sqlite_state;
 mod stream_error_allows_next_turn;
 mod stream_no_completed;
 mod subagent_notifications;
+mod terminal_event_cleanup;
+#[path = "terminal_persistence_recovery_tests.rs"]
+mod terminal_persistence_recovery;
+mod terminalization_submission;
 mod token_budget;
 mod tool_harness;
 mod tool_lifecycle;

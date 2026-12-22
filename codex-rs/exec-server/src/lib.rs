@@ -4,6 +4,10 @@ mod capability_discovery;
 mod capability_discovery_cache;
 mod client;
 mod client_api;
+#[cfg(test)]
+mod client_stdio_fixture;
+#[cfg(test)]
+mod client_stdio_tests;
 mod client_transport;
 mod connection;
 mod environment;
@@ -17,6 +21,8 @@ mod forward;
 mod fs_helper;
 mod fs_helper_main;
 mod fs_sandbox;
+#[cfg(target_os = "linux")]
+mod linux_authorized_read;
 mod local_file_system;
 mod local_process;
 mod network_policy_decisions;

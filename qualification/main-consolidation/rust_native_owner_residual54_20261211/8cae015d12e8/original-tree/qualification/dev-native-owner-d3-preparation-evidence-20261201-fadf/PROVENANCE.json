@@ -1,0 +1,96 @@
+{
+  "schema": "hepta-d3-preparation-evidence-v1",
+  "fixed_publication": {
+    "schema": "hepta-d3-qualification-publication-recovered-v1",
+    "recovery_note": "Recovered from fixed reviewed proposal, confirmed published commit identities and preserved local originals after ephemeral functions cache loss. No branch/publication/native mutation repeated.",
+    "product": {
+      "commit": "d124eb77381dca419a0ceba49167fe251171da82",
+      "tree": "295b013620e37ea27e572bd52fcf12bc57fa121e"
+    },
+    "helper": {
+      "pull_request": 7907,
+      "commit": "62fab7439f53d23c4b0129485a9a947f740bf75f",
+      "tree": "4d335ef70f11e9270dd09cf4c13b30b4d865ef7d",
+      "parent": "d124eb77381dca419a0ceba49167fe251171da82",
+      "branch": "qualify/dev-native-owner-worker-report-e3-20261201-fadf"
+    },
+    "qualifier": {
+      "pull_request": 7908,
+      "commit": "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+      "tree": "6c36332858d88deb790ae09925be02170a3c613b",
+      "parent": "62fab7439f53d23c4b0129485a9a947f740bf75f",
+      "branch": "qualify/dev-native-owner-worker-native-e3-20261201-fadf"
+    },
+    "original_run": {
+      "id": 46738735141,
+      "attempt": 1,
+      "job_id": 142969669362,
+      "head": "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+      "observed_at": "2026-12-01T20:49:59Z",
+      "status": "in_progress",
+      "scope": "This preparation capsule is not a native result receipt."
+    },
+    "proposal_git_blob": "b95796661339d35b5727d6de937d72da6dcb5acd",
+    "prior_publication_readback": "Both full tree deltas, actual parent commits and final refs were independently checked before their respective pull requests were opened. This file records those already completed observations; it does not claim a new API read."
+  },
+  "source_preparation_archive": {
+    "bytes": 218197,
+    "sha256": "4faaae091de4aaf83480ffa5a2e63cb08ee65440e184900604c18fccccfe20cb",
+    "git_blob": "488e148edb49b003c143bd91b619e99c7b69fafe"
+  },
+  "source_preparation_original_validation": {
+    "members": 78,
+    "manifest_files": 77,
+    "source_files": 10,
+    "successful_commands_in_retained_source_format_stage": 13,
+    "scope": "Original source stage only. Root separately observed an earlier rustfmt --version exit 127 caused by a missing librustc_driver; that earlier probe is not present in this archive. Its later environment correction and these 13 commands do not erase that earlier preparation failure.",
+    "current_packaging": "Original archive copied byte-for-byte; its previously completed full manifest verification was not repeated."
+  },
+  "qualifier_preparation_archive": {
+    "schema": "hepta-d3-qualifier-preparation-capsule-v1",
+    "archive": {
+      "bytes": 79439,
+      "sha256": "921f638682a3c3f3753f838490e9380526a3cf787b705d45b9f0310017355aad",
+      "git_blob": "d4cf6618017dfc802dfb191c5fd8ba78b2b667e9"
+    },
+    "members": 51,
+    "manifest_files": 50,
+    "new_container_full_member_validation": true,
+    "source_files": 8,
+    "fixed_proposal_git_blob": "b95796661339d35b5727d6de937d72da6dcb5acd",
+    "project_formatter_git_blob": "3c30c414c798d2a4f40798068143e0e7a4cb97a6",
+    "pins_prettier_git_blob": "9816887638c5fed3094d2d6290b78c6dc0439547",
+    "execution_scope": "Packaging and reading a newly created archive only; no archived source, original formatter, native test, model or owner mutation was executed."
+  },
+  "project_format": {
+    "commands": 11,
+    "all_exit_zero": true,
+    "candidate_paths": 8,
+    "formatter_groups": [],
+    "candidate_bytes_unchanged": true,
+    "scope": "Original project just fmt, just fmt --check and diff check on an isolated baseline of eight newly added qualifier paths; no full product or repository formatting claim."
+  },
+  "prettier": {
+    "version": "3.5.3",
+    "authored_paths": [
+      "README.md",
+      "INPUTS.json",
+      ".github/workflows/hepta-dev-native-owner-worker-native-e3.yml"
+    ],
+    "authored_write_and_check_exit": 0,
+    "pins_separate_original_receipt_git_blob": "9816887638c5fed3094d2d6290b78c6dc0439547",
+    "pins_write_and_check_exit": 0,
+    "scope": "SOURCE_PINS write/check is a separate original receipt, not part of the three-path section of PROJECT_FORMAT.json."
+  },
+  "native_scope": "Preparation-only evidence. The later original run 46738735141 is tracked separately; this capsule contains no native result and makes no Memory commit, cross-platform or online learning claim.",
+  "artifact_policy": {
+    "default_limit_bytes": 512000,
+    "allowlist_changed": false
+  },
+  "later_native_outcome": {
+    "scope": "Not part of this preparation archive. The actual later D3 qualification failed and is separately preserved.",
+    "run": 46738735141,
+    "evidence_commit": "56848b41d37f9195a9b1b0f267b460d89dbac55b",
+    "evidence_pull_request": 7912
+  }
+}

@@ -1,4 +1,5 @@
 use assert_matches::assert_matches;
+use codex_app_server_protocol::ThreadHistoryBuilder;
 use codex_core::StartThreadOptions;
 use codex_core::SuspendTurnOutcome;
 use codex_core::TurnInputRequest;
@@ -137,7 +138,7 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
     wait_for_event(&codex, |event| matches!(event, EventMsg::TurnStarted(_))).await;
     timeout(
         Duration::from_secs(5),
-        streaming_server.wait_for_request_count(1),
+        streaming_server.wait_for_request_count(/*count*/ 1),
     )
     .await
     .expect("root turn must reach physical sampling before suspension");
@@ -164,6 +165,8 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
         )),
         "the original replay binding must be durable before Ready"
     );
+
+    let original_environments = codex.environment_selections().await;
 
     assert_eq!(
         codex
@@ -210,6 +213,15 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
         item,
         RolloutItem::EventMsg(EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_))
     )));
+    let mut history_builder = ThreadHistoryBuilder::new();
+    for item in &items {
+        history_builder.handle_rollout_item(item);
+    }
+    assert_eq!(
+        history_builder.recovery_candidate_turn_id(),
+        Some(turn_id.as_str()),
+        "the closed rollout must retain the original bound recovery candidate"
+    );
     test.thread_manager
         .remove_thread(&test.session_configured.thread_id)
         .await
@@ -228,6 +240,10 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
         .resume_in_same_environment(&server, &test)
         .await
         .expect("resume the suspended root on a replacement runtime");
+    assert_eq!(
+        resumed.codex.environment_selections().await,
+        original_environments
+    );
     let expected_epoch = resumed
         .codex
         .recovery_epoch_if_idle(&turn_id)

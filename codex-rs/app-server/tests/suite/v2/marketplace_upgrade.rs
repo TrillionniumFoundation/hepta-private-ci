@@ -139,7 +139,7 @@ async fn send_marketplace_upgrade(
 
 #[tokio::test]
 async fn marketplace_upgrade_all_configured_git_marketplaces() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let debug_source = TempDir::new()?;
     let tools_source = TempDir::new()?;
     init_marketplace_repo(debug_source.path(), "debug", "debug old")?;
@@ -207,7 +207,7 @@ async fn marketplace_upgrade_all_configured_git_marketplaces() -> Result<()> {
 #[tokio::test]
 async fn automatic_upgrade_isolates_git_while_explicit_install_preserves_configuration()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source = TempDir::new()?;
     let plugin_source = TempDir::new()?;
     init_marketplace_repo(source.path(), "trusted", "old")?;
@@ -340,7 +340,7 @@ async fn automatic_upgrade_isolates_git_while_explicit_install_preserves_configu
 
 #[tokio::test]
 async fn marketplace_upgrade_named_marketplace_only() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let debug_source = TempDir::new()?;
     let tools_source = TempDir::new()?;
     init_marketplace_repo(debug_source.path(), "debug", "debug old")?;
@@ -398,7 +398,7 @@ async fn marketplace_upgrade_named_marketplace_only() -> Result<()> {
 
 #[tokio::test]
 async fn marketplace_upgrade_returns_empty_roots_when_already_up_to_date() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source = TempDir::new()?;
     init_marketplace_repo(source.path(), "debug", "debug old")?;
     commit_marketplace_marker(source.path(), "debug new")?;
@@ -433,7 +433,7 @@ async fn marketplace_upgrade_returns_empty_roots_when_already_up_to_date() -> Re
 
 #[tokio::test]
 async fn marketplace_upgrade_rejects_unknown_or_non_git_marketplace() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let local_source = TempDir::new()?;
     record_user_marketplace(
         codex_home.path(),

@@ -86,7 +86,10 @@ fn ledger_rejection_preserves_snapshot_and_does_not_consume_evidence() {
         .append_candidate(draft)
         .fixture("draft may lack predecessor");
     let before = ledger.snapshot();
-    let proof = receipt(IterationEvidenceKindV1::StaticValidation, 1);
+    let proof = receipt(
+        IterationEvidenceKindV1::StaticValidation,
+        /*sequence*/ 1,
+    );
     assert!(matches!(
         ledger.transition(
             &id("candidate"),
@@ -120,7 +123,10 @@ fn recovered_history_cannot_promote_a_candidate_without_rollback() {
         .transition(
             &id("candidate"),
             IterationCandidateStateV1::StaticallyValidated,
-            receipt(IterationEvidenceKindV1::StaticValidation, 1),
+            receipt(
+                IterationEvidenceKindV1::StaticValidation,
+                /*sequence*/ 1,
+            ),
         )
         .fixture("valid transition");
     let mut snapshot = ledger.snapshot();

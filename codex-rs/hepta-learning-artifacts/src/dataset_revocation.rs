@@ -20,8 +20,9 @@ use crate::limits::MAX_DURABLE_ARTIFACT_RECORDS;
 const MAX_DIRECT_TARGETS: usize = 256;
 
 /// A host-authenticated notice delivered to the artifact owner. The host must
-/// establish that dataset_digest is the EXACT manifest support_digest, not an
-/// inferred relationship, and verify source notice, scope and evaluator identity.
+/// verify source notice, scope and evaluator identity. The compatibility
+/// preparation requires dataset_digest to equal the manifest support_digest.
+/// The explicit complete-provenance owner instead resolves full V2 membership.
 /// Operation identity is scoped by dataset; these fields are not credentials.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DatasetRevocationRequest {
@@ -120,6 +121,110 @@ pub fn prepare_dataset_revocation(
         return Err(DatasetRevocationError::NoMatchingArtifacts);
     }
     if targets.len() > MAX_DIRECT_TARGETS {
+        return Err(DatasetRevocationError::Capacity);
+    }
+    let mut request_bytes = b"hepta.dataset-revocation.request.v1".to_vec();
+    push_id(&mut request_bytes, &request.operation_id);
+    request_bytes.extend_from_slice(request.dataset_digest.as_array());
+    request_bytes.extend_from_slice(request.source_revocation_digest.as_array());
+    push_id(&mut request_bytes, &request.evaluator_id);
+    let request_digest = Digest32::of_bytes(&request_bytes);
+    let existing: BTreeSet<_> = registry
+        .records()
+        .iter()
+        .map(|record| record.event.event_id().clone())
+        .collect();
+    let mut staged = registry.clone();
+    let mut appended = 0;
+    let mut replayed = 0;
+    let mut already_revoked = 0;
+    for artifact in &targets {
+        let manifest = registry
+            .manifest(artifact)
+            .ok_or(DatasetRevocationError::Registry(
+                ArtifactRegistryError::InternalInvariant,
+            ))?;
+        if manifest.producer_id == request.evaluator_id {
+            return Err(DatasetRevocationError::Registry(
+                ArtifactRegistryError::ProducerSelfEvaluates(artifact.to_string()),
+            ));
+        }
+        // Keep event identity stable across changed notice/evaluator values so
+        // conflicting retries reach the existing registry's identity-conflict check.
+        let mut key = b"hepta.dataset-revocation.event.v1".to_vec();
+        key.extend_from_slice(request.dataset_digest.as_array());
+        push_id(&mut key, &request.operation_id);
+        push_id(&mut key, artifact);
+        let event_id =
+            StableId::new(format!("ds-revoke:{}", Digest32::of_bytes(&key))).map_err(|_| {
+                DatasetRevocationError::Registry(ArtifactRegistryError::InternalInvariant)
+            })?;
+        if !existing.contains(&event_id) {
+            if registry.state(artifact) == Some(ArtifactState::Revoked) {
+                already_revoked += 1;
+                continue;
+            }
+            if staged.records().len() >= MAX_DURABLE_ARTIFACT_RECORDS {
+                return Err(DatasetRevocationError::Capacity);
+            }
+        }
+        let receipt = staged
+            .append(ArtifactEvent::Revoke(StateChange {
+                event_id,
+                artifact_id: artifact.clone(),
+                evaluator_id: request.evaluator_id.clone(),
+                reason_digest: request_digest,
+            }))
+            .map_err(DatasetRevocationError::Registry)?;
+        match receipt.disposition {
+            RegistryAppendDisposition::Appended => appended += 1,
+            RegistryAppendDisposition::IdempotentReplay => replayed += 1,
+        }
+    }
+    let after_head = staged
+        .records()
+        .last()
+        .map_or(Digest32::ZERO, |r| r.chain_digest);
+    Ok(PreparedDatasetRevocation {
+        registry: staged,
+        summary: DatasetRevocationSummary {
+            before_head,
+            after_head,
+            request_digest,
+            direct_artifacts: targets,
+            appended,
+            replayed,
+            already_revoked,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+    })
+}
+
+/// The named owner resolves these identities through its complete V2 CURRENT
+/// provenance. The compatibility helper above retains its exact V1 semantics.
+pub(crate) fn prepare_targets(
+    registry: &ArtifactRegistry,
+    expected_head: Digest32,
+    request: &DatasetRevocationRequest,
+    mut targets: Vec<StableId>,
+    maximum_targets: usize,
+) -> Result<PreparedDatasetRevocation, DatasetRevocationError> {
+    if request.dataset_digest.is_zero() || request.source_revocation_digest.is_zero() {
+        return Err(DatasetRevocationError::EmptyDigest);
+    }
+    if registry.records().len() > MAX_DURABLE_ARTIFACT_RECORDS {
+        return Err(DatasetRevocationError::Capacity);
+    }
+    let before_head = registry.head_digest();
+    if before_head != expected_head {
+        return Err(DatasetRevocationError::StaleSnapshot);
+    }
+    targets.sort();
+    targets.dedup();
+    if targets.is_empty() {
+        return Err(DatasetRevocationError::NoMatchingArtifacts);
+    }
+    if targets.len() > maximum_targets {
         return Err(DatasetRevocationError::Capacity);
     }
     let mut request_bytes = b"hepta.dataset-revocation.request.v1".to_vec();

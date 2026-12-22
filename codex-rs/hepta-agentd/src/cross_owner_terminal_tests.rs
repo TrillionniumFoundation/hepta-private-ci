@@ -22,6 +22,10 @@ use fixture::now_ms;
 use owners::digest;
 use owners::id;
 
+#[cfg(unix)]
+#[path = "cross_owner_terminal_use_tests.rs"]
+mod final_use;
+
 fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
     let payload =
         cross_owner_terminal_reuse_payload_v1(&request.relation.binding).expect("payload");
@@ -449,9 +453,11 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
                 &request,
                 &recipient,
                 &f.policy,
-                a,
-                b,
-                &f.owner,
+                validation::ValidationOwners {
+                    ledger: a,
+                    evaluation_ledger: b,
+                    owner: &f.owner,
+                },
                 start_ms,
                 start_us,
                 || {

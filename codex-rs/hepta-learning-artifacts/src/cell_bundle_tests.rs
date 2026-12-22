@@ -21,7 +21,7 @@ fn partition() -> CellStatePartitionV1 {
 fn bundle() -> CellCompatibilityBundleV1 {
     CellCompatibilityBundleV1 {
         artifact_id: id("artifact:base"),
-        generation: Generation::new(1).fixture("generation"),
+        generation: Generation::new(/*value*/ 1).fixture("generation"),
         components: CellBundleComponentsV1 {
             base: digest("base"),
             organ_adapter: None,
@@ -181,7 +181,7 @@ fn readback_rejects_other_partition_owner_operation_version_or_checkpoint() {
         |r| r.operation_id = id("wrong:operation"),
         |r| r.observed_bundle = digest("wrong"),
         |r| r.observed_checkpoint = digest("old-state"),
-        |r| r.observed_generation = Generation::new(1).fixture("generation"),
+        |r| r.observed_generation = Generation::new(/*value*/ 1).fixture("generation"),
     ];
     for change in changes {
         let mut altered = receipt.clone();
@@ -227,7 +227,7 @@ fn rollback_is_a_new_generation_bound_to_the_actual_current_bundle() {
     .fixture("rollback");
     assert_eq!(
         plan.successor_generation(),
-        Generation::new(3).fixture("generation")
+        Generation::new(/*value*/ 3).fixture("generation")
     );
     rollback.rollback_predecessor = Some(source.digest().fixture("base"));
     assert_eq!(rollback.digest(), Err(CellBundleError::WrongPredecessor));

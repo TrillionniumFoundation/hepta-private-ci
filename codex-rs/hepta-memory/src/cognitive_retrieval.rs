@@ -668,8 +668,14 @@ impl CognitiveStore {
         fts_query: &str,
         now: i64,
     ) -> Result<ChannelOutput<EntitySeed>, CognitiveStoreError> {
-        self.entity_fts_channel_scoped_tx(transaction, access, fts_query, now, None)
-            .await
+        self.entity_fts_channel_scoped_tx(
+            transaction,
+            access,
+            fts_query,
+            now,
+            /*exact_scope*/ None,
+        )
+        .await
     }
 
     async fn entity_fts_channel_scoped_tx(
@@ -785,7 +791,7 @@ impl CognitiveStore {
         generations: &mut RetrievalGenerations,
         now: i64,
     ) -> Result<ChannelOutput<MemoryKey>, CognitiveStoreError> {
-        self.relation_channel_tx(transaction, seeds, generations, now, None)
+        self.relation_channel_tx(transaction, seeds, generations, now, /*semantic*/ None)
             .await
     }
 

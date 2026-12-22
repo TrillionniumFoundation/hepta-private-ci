@@ -1,0 +1,55 @@
+{
+  "authorized_execution_scope": "Root delegated one fixed bounded readonly observation after this static review. Freeze only review_status and approval metadata; scientific method/source/owner/budget remain fixed. The peer did not launch the observation.",
+  "blocking_findings": [],
+  "checks": {
+    "budget": "8/9 child CPU; 25 seconds setup/wait timer; final success requires full owner plus waited child CPU <=10 and post-persistence elapsed <=30, with raw output hashing included before final authoritative stdout/exit. Startup before ENTRY and final tiny stdout serialization are not a measured wall interval.",
+    "completion": "COMPLETE_READONLY_OBSERVATION means complete observation only; internal consistency and independent-version stability may separately be false. On cleanup/reap failure no PASS; incomplete child cost must remain partial, not a zero-total claim.",
+    "counts": "All current records are retained, eligible subset checked; historical 460 remains a reported counter and is never an independent SQL COUNT or independent on-policy sample count.",
+    "file_identity": "Each read binds lstat/open nofollow/fstat/read/fstat/lstat with owner, single-link regular file, size and aggregate caps; short/changed prefixes preserved; final per-file versions reported independently.",
+    "money": "Stored finite quantity/price/commission values reinterpreted as exact rationals; positive quantity/price, side/position/ordered IDs and canonical reward/episode identities checked; fees included only when explicitly USD; no missing fee imputation.",
+    "paths": "Exactly status/rewards-status/period plus at most sixteen 64-lowercase-hex reward IDs under the frozen reward directory; no DB, OMS or request prefix open/import.",
+    "process": "One audited child, no child process creation by reader; cleanup only the PGID of the successfully returned Popen child, bounded 3 seconds. No kill of arbitrary preexisting children.",
+    "provenance": "Producer emits USD for its EUR.USD/BTC.USD scope. Reader retains instrument/currency claims; it does not independently certify pricing units, original OMS settlement, fee conflicts or causal attribution. No monetary conversion is inferred."
+  },
+  "execution_counts": {
+    "DP": 0,
+    "QR": 0,
+    "episode_reads": 0,
+    "model_calls": 0,
+    "reader_runs": 0
+  },
+  "inputs": {
+    "PROTOCOL_FOR_REVIEW.json": {
+      "bytes": 8526,
+      "sha256": "d1e51cea624fee38ad9eb8fb4cebcdea96013ebf7f694fba31637a400337cc73"
+    },
+    "SOURCE_AND_TYPED_BINDING_ZH.md": {
+      "bytes": 7199,
+      "sha256": "d9bc80222ec56b228e876b912bfff101d8184e87ce80df7100d7b02ddd5fd444"
+    },
+    "input_references/resident_rewards.py": {
+      "bytes": 10887,
+      "sha256": "711dbc8ab1b89edd3c7d141da769e876b6bcec591692a272c7e8f428143e8365"
+    },
+    "read_rewards.py": {
+      "bytes": 14752,
+      "sha256": "e66903b3b2411cfcabe8abd67525133001bc2c143e372446e476abbb32636325"
+    },
+    "run_once.py": {
+      "bytes": 9196,
+      "sha256": "33452f48270b1895c7b1001775736b27ecc5926ac70d51bd887864617202ffd9"
+    }
+  },
+  "not_certified": [
+    "Atomic cross-file snapshot",
+    "Full producer or live process provenance",
+    "Original OMS/settlement/effect authority",
+    "Currency semantics beyond retained claims and explicitly USD commissions",
+    "ACT40 joined identity or causal reward credit",
+    "Unknown descendant family absence"
+  ],
+  "reviewer": "runtime_wsp",
+  "schema": "hepta.runtime-peer.reward-readonly.v1",
+  "scope": "Complete reader, complete owner, complete protocol and method; targeted original producer financial_episodes and instrument-admission blocks. No episode files read and no reader/owner execution.",
+  "status": "PASS_STATIC_REVIEW_FIXED_READONLY_METHOD"
+}

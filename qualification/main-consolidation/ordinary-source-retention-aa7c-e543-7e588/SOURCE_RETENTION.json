@@ -1,0 +1,280 @@
+{
+  "schema": "ordinary-conpty-sibling-history-retention/v1",
+  "kind": "Inert static source retention index; no executable entry point.",
+  "review_base": {
+    "commit": "0a4c95999b0b8b3791c3d08db4bc5866a35433ca",
+    "tree": "fbffbe543728ba060226b7e9ad527c85dca16b30",
+    "pending_tree": "2fc921ce05c350c2011edb52854393d142db9110"
+  },
+  "original_commits": [
+    {
+      "commit": "aa7c3d82626bf2b76f4030334d9d061b9b0f07e6",
+      "parents": [
+        "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a"
+      ],
+      "tree": "805824e0078402a9c3aa30689f7f6bbb7c8cb1f7",
+      "raw_commit_sha256": "10a5bb4b5f5152bba0116184dc4ee87cdbe26659fea7474ac2ffd01f0554e937"
+    },
+    {
+      "commit": "e5431e09ef9b350c3726561ca9adc855ac428342",
+      "parents": [
+        "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a"
+      ],
+      "tree": "b566ec8cc01d938c3f42f5d0626892f2fccce1d9",
+      "raw_commit_sha256": "95ad7e3de3a6b11db14d196aee7c14161f020cf3d4122b5c878f5de3d0d6b570"
+    }
+  ],
+  "shared_parent": "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+  "source_dispositions": [
+    {
+      "path": "codex-rs/core-plugins/src/startup_sync_tests.rs",
+      "versions": [
+        {
+          "label": "parent",
+          "blob": "432f063febc8f75ff540bce0652d914140de5e6b",
+          "bytes": 48839,
+          "sha256": "ecd6a632436eb757a17c28f6aa924791d9f1af660860ece99997c351098506bb"
+        },
+        {
+          "label": "aa7c",
+          "blob": "045ccad6e38f772f9074695d64d7c5f4141f4644",
+          "bytes": 48899,
+          "sha256": "bbbfbecf9bfc38590fd0000e002b92b595e9b75701db0368b673c58a992fbe47"
+        },
+        {
+          "label": "e543",
+          "blob": "045ccad6e38f772f9074695d64d7c5f4141f4644",
+          "bytes": 48899,
+          "sha256": "bbbfbecf9bfc38590fd0000e002b92b595e9b75701db0368b673c58a992fbe47"
+        },
+        {
+          "label": "current0a4",
+          "blob": "f5b462ef4fc9762c271ede3ea1ec5a3bec433e66",
+          "bytes": 54620,
+          "sha256": "37bce12d605120e2919f212df21d889049a3e5cee6b5368f5628b5ee9a4e6ad8"
+        }
+      ],
+      "disposition": "Retain current 32 registered tests. All 25 original names remain; 24 function bodies are exact. The permission fixture uses current ZIP raw-attribute/sanitized-mode semantics. The backup archive helper explicitly selects Stored and the zipball helper explicitly selects Deflated; the original callsites use SimpleFileOptions::default() without an explicit codec. This is not byte-equivalent whole-suite evidence."
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/conpty.rs",
+      "versions": [
+        {
+          "label": "parent",
+          "blob": "c147b6d106bdced44dec62aed147b8ddd127a433",
+          "bytes": 5482,
+          "sha256": "0dc2739c7df7f84dafe65658db3802d917dd719afa1dfa40663e5ae9609aa8d0"
+        },
+        {
+          "label": "aa7c",
+          "blob": "1ca8356ba1cc27e8003e33bdbdb663194ca0e2ad",
+          "bytes": 5489,
+          "sha256": "42ad368b406d3864a7bfd69945cc621455b45f9ec20f0a1108cfb1f4454564c0"
+        },
+        {
+          "label": "e543",
+          "blob": "1ca8356ba1cc27e8003e33bdbdb663194ca0e2ad",
+          "bytes": 5489,
+          "sha256": "42ad368b406d3864a7bfd69945cc621455b45f9ec20f0a1108cfb1f4454564c0"
+        },
+        {
+          "label": "current0a4",
+          "blob": "122daf1bbf19b9c2a115bcda5842cf68a8ad7231",
+          "bytes": 6112,
+          "sha256": "66842e4f146a085d90e562573d6b69ee703c9ee6f8138df72c3b1a13d108eca4"
+        }
+      ],
+      "disposition": "Retain current exact aa7c opaque-pointer cast plus explanatory comments and cfg(test) type check."
+    },
+    {
+      "path": "codex-rs/utils/pty/src/win/procthreadattr.rs",
+      "versions": [
+        {
+          "label": "parent",
+          "blob": "6b4726afccc327d037c7260715f29a5b68c9f7c9",
+          "bytes": 4525,
+          "sha256": "f143dff9ff9ce080e617e6bae2e1864e7f59b6f83569eae18fd7f02e997a1956"
+        },
+        {
+          "label": "aa7c",
+          "blob": "60e230a5ea7bb1fe3903c36c4d2ee2b42ae79116",
+          "bytes": 4531,
+          "sha256": "23c851de36312183259a5447605cc597bb8ba51b58697918fb78a6200d6fb7b8"
+        },
+        {
+          "label": "e543",
+          "blob": "0f9fb1aa3bcdf89b885d1d8c07a22a417eca539a",
+          "bytes": 4539,
+          "sha256": "eb10a81b56ab11343506d200d782850f1d53053ca0d9f7611dfc2194af4580d4"
+        },
+        {
+          "label": "current0a4",
+          "blob": "602c417a5d95d6751dbef9314eacb226c702ceaa",
+          "bytes": 5070,
+          "sha256": "2b6ebe74b9ab378e6eeba778b6a8d298d15b64024eb6dc31dab05e573464a103"
+        }
+      ],
+      "disposition": "Retain current exact aa7c winapi::c_void strategy plus cfg(test) check. e543's alternate cast strategy remains genuine history; do not mix two strategies merely because Git merges cleanly."
+    }
+  ],
+  "decision": [
+    "Keep all current source, tests, manifests, locks, gates and workflow state. Proposed active code delta is zero; both original siblings remain exact genuine Git history.",
+    "Current ConPTY production is the aa7c pointer-type implementation plus comments/type tests. e543 is an alternative boundary-cast spelling retained in history, not combined into current production.",
+    "Two original startup test edits are layout only. Current retains all 25 names, 24 exact function bodies; its permission fixture and two archive helpers have explicit API/codec adaptations. No claim of whole-file or whole-suite equivalence.",
+    "Current ZIP getter clears special bits; raw external attributes and final extracted permission assertions remain explicit in the current fixture. Seven additional current tests are retained.",
+    "Keep current Bazel 9.0.0/current locks and no obsolete one-off workflows. Original versions, hosted-job text and all controls are historical evidence only."
+  ],
+  "native_boundary": {
+    "same_original_parent": true,
+    "each_full_ancestor_count": 33877,
+    "each_new_vs_shared_parent": 1,
+    "union_new_vs_review_base": 6,
+    "normal_current_aa7c": {
+      "exit": 1,
+      "conflicts": 13,
+      "changed_paths": 20
+    },
+    "normal_current_e543": {
+      "exit": 1,
+      "conflicts": 13,
+      "changed_paths": 21
+    },
+    "sequential_second": {
+      "exit": 1,
+      "conflicts": 2,
+      "changed_paths": 3
+    },
+    "all_explicit_resolutions": "Retain each exact current mode/blob or absence, using the complete disposition table; resolved fixed tree equals review_base.tree.",
+    "private_preview_is_canonical": false
+  },
+  "protection": {
+    "input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "exact_array_fields": [
+      "actual",
+      "pending",
+      "preserved",
+      "conservative"
+    ],
+    "counts": [
+      784,
+      101,
+      1213,
+      1825
+    ],
+    "both_complete_original_ancestries_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref_policy": "No protected identity or ref changes; frozen inputs are not a fresh census."
+  },
+  "evidence": {
+    "complete_static_review": {
+      "bytes": 54131,
+      "sha256": "0717bfd518320a6f70a4f122cc5ec9d3e566e8a368a725694b7c60e222ae7c06"
+    },
+    "path_and_normal_dispositions": {
+      "bytes": 45122,
+      "sha256": "d287979f6e2ea0aa6d9ba8956fd7d71bafdcab6ee01bfde5d000953aaf86f281"
+    },
+    "native_preflight": {
+      "bytes": 166390,
+      "sha256": "7eb733b89c876adaafeb3b5c15a8808a0e5a87fe2eb30aba3242c18bc5fc9d21"
+    },
+    "exact_control_inverse": {
+      "bytes": 23141,
+      "sha256": "b33137954309f39e220efa64ec2291c79e53cd01cc191892b4b9d48870b278c3"
+    },
+    "source_inventory": {
+      "bytes": 48949,
+      "sha256": "38f99dc22e8fd1e53f9de12dbb06d10251d760ea60d995c66c2a2771da7ddf85"
+    },
+    "source_context": {
+      "bytes": 46138,
+      "sha256": "4e2b8ddf89b64ef324df4939d8372a99dcef01afabd746f27b1ffc86304db94b"
+    },
+    "normal_history_pack": {
+      "bytes": 33746,
+      "sha256": "5d2c8292f8af88b4a61c3631cecd2a35e0a7d997c75a909e67823b3902c5d3f0",
+      "exact_objects": 20,
+      "prerequisite": "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a"
+    },
+    "fallback_history_pack": {
+      "bytes": 488732,
+      "sha256": "dd598f4b614f52b77f4bc2fb331c65fc33f1604af9c30e4549aca3885107574c",
+      "exact_objects": 45,
+      "prerequisite": "0a4c95999b0b8b3791c3d08db4bc5866a35433ca"
+    }
+  },
+  "reconstruction": {
+    "commit": "git cat-file commit <original_commits.commit>",
+    "original_source": "git show <original_commits.commit>:<source_dispositions.path>",
+    "original_delta": "git diff <shared_parent> <original_commits.commit> -- <source_dispositions.path>",
+    "note": "These are data-reading commands, not instructions to execute historical programs."
+  },
+  "limits": [
+    "No tests, compilers, Windows operations, scripts, models or historical negative fixtures were run.",
+    "Historical hosted-job claims are unverified here; no Windows runtime PASS or old scientific/security qualification is transferred.",
+    "The complete source disposition remains separate from this compact index; all raw parents/versions remain Git-addressable.",
+    "Final integration must rebind these pins to its actual current head and retain newer reviewed source/doc changes. This frozen tree must not replace a newer candidate."
+  ],
+  "failures_preserved": [
+    "Initial inventory audit-driver syntax failure retained; corrected v2 succeeded.",
+    "Initial native preflight was runtime-cancelled after an overly broad original-sibling comparison; bounded v2 succeeded."
+  ],
+  "qualification_status": "Not executed; static retention only.",
+  "review_corrections": [
+    {
+      "topic": "Archive helper codec choices",
+      "correction": "The original complete-static-review prose incorrectly describes both current helpers as Deflated and the old helpers as Stored. The actual reviewed diffs show explicit Stored for curated_repo_backup_archive_zip_bytes and explicit Deflated for curated_repo_zipball_bytes; the old callsites have no explicit compression_method. These exact per-helper facts supersede that prose. No source or test body is changed.",
+      "backup_helper_patch_sha256": "5f4ac9c1e860edc166988704b243909210239e75c2faa25ac7bd94b7875b0b6c",
+      "zipball_helper_patch_sha256": "58c736a3264fd2152c85cb0ddaa2ad14137ee0b1de0e38b46550c99ba067b6ea"
+    }
+  ],
+  "composition_base": {
+    "commit": "0b47ea2590554f970cb40d81a427c4e829abd8fd",
+    "tree": "2d0a99710c62352f1aba4b0e7a8b62ad3a543adc",
+    "native_review_sha256": "8f45f9ce17d4889ff0d7f5b3ace874bbfed6a8cc7a54b636a05655216ba04ea2",
+    "source_contexts": 18,
+    "unchanged_contexts": 17,
+    "known_context_delta": "Root Cargo.toml adds only the already reviewed hepta-native-journal workspace member; ZIP dependency/patch declarations are unchanged.",
+    "context_patch_sha256": "ff7350a4d48abdf261ba8e45339217233262e1d17490508024f3441bcb295f9d",
+    "normal_merges": [
+      {
+        "tip": "aa7c3d82626bf2b76f4030334d9d061b9b0f07e6",
+        "exit": 1,
+        "changed_paths": [
+          "codex-rs/core-plugins/src/startup_sync_tests.rs",
+          "codex-rs/utils/pty/src/win/conpty.rs"
+        ],
+        "resolution": "Retain the current reviewed mode and blob for each original ConPTY/startup-test path."
+      },
+      {
+        "tip": "e5431e09ef9b350c3726561ca9adc855ac428342",
+        "exit": 1,
+        "changed_paths": [
+          "codex-rs/core-plugins/src/startup_sync_tests.rs",
+          "codex-rs/utils/pty/src/win/conpty.rs",
+          "codex-rs/utils/pty/src/win/procthreadattr.rs"
+        ],
+        "resolution": "Retain the current reviewed mode and blob for each original ConPTY/startup-test path."
+      }
+    ],
+    "current_generated_cargo_lock": "e3a200e8ecabcf765aba1d91ad0efa12c8fd82a7",
+    "current_final_use_document": "215f30095350f89eeede8c64ca6d748438638777",
+    "new_original_nodes": [
+      "aa7c3d82626bf2b76f4030334d9d061b9b0f07e6",
+      "e5431e09ef9b350c3726561ca9adc855ac428342"
+    ],
+    "new_guard_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "parent_nodes": 59074,
+    "reachable_objects": 642656,
+    "runtime_qualification_transferred": false
+  }
+}

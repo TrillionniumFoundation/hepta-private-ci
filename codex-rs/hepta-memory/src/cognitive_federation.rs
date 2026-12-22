@@ -32,6 +32,8 @@ pub const MAX_FEDERATION_CAPABILITIES_PER_STORE: u64 = 128;
 pub const MAX_FEDERATION_CAPABILITY_REVISIONS: u64 = 1024;
 pub const MAX_FEDERATION_GRANT_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 pub const MAX_FEDERATION_SOURCES_PER_AGENT: usize = 16;
+// Reserve one successor only for terminating the last ordinary grant.
+const MAX_FEDERATION_TERMINAL_REVISION: u64 = MAX_FEDERATION_CAPABILITY_REVISIONS + 1;
 const MAX_FEDERATION_OWNER_LAYOUTS_PER_AGENT: usize = 128;
 const FEDERATION_REFRESH_TIMEOUT: Duration = Duration::from_secs(2);
 
@@ -303,7 +305,7 @@ impl CognitiveStore {
             &request.consumer_agent_id,
             &request.scope,
         );
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let previous = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
              FROM memory_federation_heads h JOIN memory_federation_events e
@@ -434,12 +436,12 @@ impl CognitiveStore {
         let next_revision = capability.revision.checked_add(1).ok_or_else(|| {
             CognitiveStoreError::Conflict("memory federation revision overflow".to_string())
         })?;
-        if next_revision > MAX_FEDERATION_CAPABILITY_REVISIONS {
+        if next_revision > MAX_FEDERATION_TERMINAL_REVISION {
             return Err(CognitiveStoreError::Conflict(
                 "memory federation capability exhausted its revision bound".to_string(),
             ));
         }
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let current = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
              FROM memory_federation_heads h JOIN memory_federation_events e
@@ -561,6 +563,7 @@ impl CognitiveStore {
 pub struct FederatedMemoryReader {
     owner: Arc<CognitiveStore>,
     capability: FederationCapability,
+    peer: Option<Arc<crate::cognitive_federation_pool::FederationPeer>>,
 }
 
 impl FederatedMemoryReader {
@@ -607,6 +610,7 @@ impl FederatedMemoryReader {
                 readers.push(Self {
                     owner: Arc::clone(&owner),
                     capability: event.capability,
+                    peer: None,
                 });
             }
         }
@@ -617,6 +621,72 @@ impl FederatedMemoryReader {
             ));
         }
         Ok(readers)
+    }
+
+    pub(crate) async fn discover_cached(
+        pools: &crate::cognitive_federation_pool::FederationPeerPools,
+        owner_layout: &HeptaAgentLayout,
+        consumer_agent_id: &AgentId,
+        now_unix_seconds: i64,
+    ) -> Result<Vec<Self>, CognitiveStoreError> {
+        if owner_layout.agent_id() == consumer_agent_id {
+            return Ok(Vec::new());
+        }
+        let peer = pools.get(owner_layout).await?;
+        let owner = Arc::clone(&peer.owner);
+        let rows = sqlx::query(
+            "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
+             FROM memory_federation_heads h JOIN memory_federation_events e
+               ON e.capability_id = h.capability_id AND e.revision = h.revision
+             WHERE e.consumer_agent_id = ? ORDER BY e.capability_id",
+        )
+        .bind(consumer_agent_id.as_str())
+        .fetch_all(&owner.pool)
+        .await
+        .map_err(unavailable)?;
+        peer.validate().await?;
+        let mut readers = Vec::new();
+        for row in rows {
+            let event = decode_event(row)?;
+            if event.capability.owner_agent_id != *owner_layout.agent_id()
+                || event.capability.consumer_agent_id != *consumer_agent_id
+            {
+                return Err(CognitiveStoreError::Corrupt(
+                    "memory federation event identity does not match its store query".to_string(),
+                ));
+            }
+            if event.action == FederationAction::Grant
+                && event.capability.effective_at_unix_seconds <= now_unix_seconds
+                && now_unix_seconds < event.capability.expires_at_unix_seconds
+            {
+                readers.push(Self {
+                    owner: Arc::clone(&owner),
+                    capability: event.capability,
+                    peer: Some(Arc::clone(&peer)),
+                });
+            }
+        }
+        if readers.len() > MAX_FEDERATION_SOURCES_PER_AGENT {
+            return Err(CognitiveStoreError::Corrupt(
+                "consumer has more active memory federation sources than the product bound"
+                    .to_string(),
+            ));
+        }
+        Ok(readers)
+    }
+
+    /// Reuse verified Unix connections while preserving the current fresh-pool
+    /// reader on platforms without the source adapter's stable file identity.
+    pub(crate) async fn discover_with_pools(
+        pools: &crate::cognitive_federation_pool::FederationPeerPools,
+        owner_layout: &HeptaAgentLayout,
+        consumer_agent_id: &AgentId,
+        now_unix_seconds: i64,
+    ) -> Result<Vec<Self>, CognitiveStoreError> {
+        if cfg!(not(unix)) {
+            return Self::discover(owner_layout, consumer_agent_id, now_unix_seconds).await;
+        }
+        Self::discover_cached(pools, owner_layout, consumer_agent_id, now_unix_seconds).await
     }
 
     pub fn capability(&self) -> &FederationCapability {
@@ -764,6 +834,9 @@ impl FederatedMemoryReader {
         access: &FederationConsumerAccess,
         now_unix_seconds: i64,
     ) -> Result<Option<FederationRevalidationDrift>, CognitiveStoreError> {
+        if let Some(peer) = &self.peer {
+            peer.validate().await?;
+        }
         if access.agent_id != self.capability.consumer_agent_id {
             return Ok(Some(FederationRevalidationDrift::Consumer));
         }
@@ -808,6 +881,9 @@ impl FederatedMemoryReader {
         }
         if now_unix_seconds >= current.capability.expires_at_unix_seconds {
             return Ok(Some(FederationRevalidationDrift::Expired));
+        }
+        if let Some(peer) = &self.peer {
+            peer.validate().await?;
         }
         Ok(None)
     }
@@ -1038,6 +1114,7 @@ fn decode_event(
             .map_err(unavailable)?,
     )
     .map_err(CognitiveStoreError::Corrupt)?;
+    let action = FederationAction::parse(row.try_get("action").map_err(unavailable)?)?;
     let revision = from_i64(row.try_get("revision").map_err(unavailable)?, "revision")?;
     let generation = from_i64(
         row.try_get("generation").map_err(unavailable)?,
@@ -1064,17 +1141,16 @@ fn decode_event(
     );
     if capability.id != expected_id
         || capability.revision == 0
-        || capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS
+        || capability.revision > MAX_FEDERATION_TERMINAL_REVISION
+        || (capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS
+            && action != FederationAction::Revoke)
         || capability.generation == 0
     {
         return Err(CognitiveStoreError::Corrupt(
             "memory federation capability binding is inconsistent".to_string(),
         ));
     }
-    Ok(StoredCapabilityEvent {
-        capability,
-        action: FederationAction::parse(row.try_get("action").map_err(unavailable)?)?,
-    })
+    Ok(StoredCapabilityEvent { capability, action })
 }
 
 fn decode_status(
@@ -1134,7 +1210,7 @@ fn require_authorized(
     }
 }
 
-async fn open_read_only_pool(path: &Path) -> Result<SqlitePool, CognitiveStoreError> {
+pub(crate) async fn open_read_only_pool(path: &Path) -> Result<SqlitePool, CognitiveStoreError> {
     let metadata = std::fs::metadata(path).map_err(unavailable)?;
     if !metadata.is_file()
         || canonical_path_without_redirection(path)

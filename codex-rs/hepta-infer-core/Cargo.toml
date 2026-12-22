@@ -10,10 +10,22 @@ name = "codex_hepta_infer_core"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+qualification-owned-file-read = []
+
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
+ed25519-dalek = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

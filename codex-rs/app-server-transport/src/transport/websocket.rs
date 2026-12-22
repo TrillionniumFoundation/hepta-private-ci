@@ -39,6 +39,7 @@ use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 use tokio_tungstenite::tungstenite::Message as TungsteniteWebSocketMessage;
 use tokio_util::sync::CancellationToken;
+use tokio_util::task::AbortOnDropHandle;
 use tracing::error;
 use tracing::info;
 use tracing::warn;
@@ -178,11 +179,30 @@ pub(crate) async fn run_websocket_connection<M, SinkError, StreamError>(
     SinkError: Send + 'static,
     StreamError: std::fmt::Display + Send + 'static,
 {
+    run_websocket_connection_with_shutdown(
+        websocket_writer,
+        websocket_reader,
+        transport_event_tx,
+        CancellationToken::new(),
+    )
+    .await;
+}
+
+pub(crate) async fn run_websocket_connection_with_shutdown<M, SinkError, StreamError>(
+    websocket_writer: impl futures::sink::Sink<M, Error = SinkError> + Send + 'static,
+    websocket_reader: impl futures::stream::Stream<Item = Result<M, StreamError>> + Send + 'static,
+    transport_event_tx: mpsc::Sender<TransportEvent>,
+    disconnect_token: CancellationToken,
+) where
+    M: AppServerWebSocketMessage + Send + 'static,
+    SinkError: Send + 'static,
+    StreamError: std::fmt::Display + Send + 'static,
+{
     let connection_id = next_connection_id();
     let (writer_tx, writer_rx) =
         mpsc::channel::<QueuedOutgoingMessage>(WEBSOCKET_OUTBOUND_CHANNEL_CAPACITY);
     let writer_tx_for_reader = writer_tx.clone();
-    let disconnect_token = CancellationToken::new();
+    let _disconnect_on_drop = disconnect_token.clone().drop_guard();
     if transport_event_tx
         .send(TransportEvent::ConnectionOpened {
             connection_id,
@@ -197,20 +217,20 @@ pub(crate) async fn run_websocket_connection<M, SinkError, StreamError>(
     }
 
     let (writer_control_tx, writer_control_rx) = mpsc::channel::<M>(CHANNEL_CAPACITY);
-    let mut outbound_task = tokio::spawn(run_websocket_outbound_loop(
+    let mut outbound_task = AbortOnDropHandle::new(tokio::spawn(run_websocket_outbound_loop(
         websocket_writer,
         writer_rx,
         writer_control_rx,
         disconnect_token.clone(),
-    ));
-    let mut inbound_task = tokio::spawn(run_websocket_inbound_loop(
+    )));
+    let mut inbound_task = AbortOnDropHandle::new(tokio::spawn(run_websocket_inbound_loop(
         websocket_reader,
         transport_event_tx.clone(),
         writer_tx_for_reader,
         writer_control_tx,
         connection_id,
         disconnect_token.clone(),
-    ));
+    )));
 
     tokio::select! {
         _ = &mut outbound_task => {

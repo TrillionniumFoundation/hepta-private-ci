@@ -5,7 +5,17 @@ name: Bazel
 
 on:
   workflow_call:
+    inputs:
+      qualify_native_windows:
+        description: Run the existing native Windows suite for explicit toolchain qualification
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      qualify_native_windows:
+        description: Run the existing native Windows suite for explicit toolchain qualification
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,9 +36,9 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    # Linux and xcode exhausted the old job budget while building cold toolchains.
-    # Keep every test deadline and target; Intel retains its existing limit.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Private macOS and Linux cold builds need the full six-hour job window.
+    # Keep the original budgets for other repositories.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || matrix.os == 'macos-15-intel' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -71,12 +81,18 @@ jobs:
           target: ${{ matrix.target }}
           cache-scope: bazel-${{ github.job }}
 
+      - name: Install pinned uv for repository CI script dependencies
+        if: matrix.os == 'ubuntu-24.04' && matrix.target == 'x86_64-unknown-linux-gnu'
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+        with:
+          version: 0.11.3
+
       - name: Check rusty_v8 MODULE.bazel checksums
         if: matrix.os == 'ubuntu-24.04' && matrix.target == 'x86_64-unknown-linux-gnu'
         shell: bash
         run: |
           python3 .github/scripts/rusty_v8_bazel.py check-module-bazel
-          just test-github-scripts
+          uv run --frozen --project scripts --group ci just test-github-scripts
 
       - name: Check MODULE.bazel.lock is up to date
         if: matrix.os == 'ubuntu-24.04' && matrix.target == 'x86_64-unknown-linux-gnu'
@@ -129,8 +145,18 @@ jobs:
             test
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
           )
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            # Bazel can replace /tmp, and runner homes need not have protected
+            # ancestry. Keep the short private fixture below system /var/tmp.
+            linux_socket_tmpdir="$(mktemp -d /var/tmp/cbz.XXXXXX)"
+            trap 'rmdir -- "$linux_socket_tmpdir"' EXIT
+            bazel_test_args+=(
+              "--test_env=CODEX_BAZEL_LINUX_SOCKET_TMPDIR=${linux_socket_tmpdir}"
+              "--sandbox_writable_path=${linux_socket_tmpdir}"
+            )
+          fi
           if [[ "${RUNNER_OS}" == "macOS" ]]; then
             # Darwin has a short Unix socket address limit. Use an owned,
             # canonical temporary directory rather than the long runner alias.
@@ -168,7 +194,7 @@ jobs:
             --strategy=TestRunner=sandboxed \
             --test_tag_filters=-argument-comment-lint \
             --nocache_test_results \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=native-openssh-test \
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
@@ -189,7 +215,7 @@ jobs:
             --test_tag_filters=-argument-comment-lint \
             --test_verbose_timeout_warnings \
             --nocache_test_results \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=native-core-integration-test \
             -- \
             //codex-rs/core:core-all-test \
@@ -219,6 +245,14 @@ jobs:
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
 
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
+
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.
       - name: Save bazel repository cache
@@ -237,9 +271,8 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Only shards 3 and 4 exhausted their budgets while compiling test binaries.
-    # Shards 1 and 2 keep 60 minutes; their actual test/evidence failures stay failures.
-    timeout-minutes: ${{ (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    # Preserve private cache-fallback headroom and main's shard 3/4 allowance.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -255,6 +288,12 @@ jobs:
       deployment: false
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -320,8 +359,8 @@ jobs:
             --skip_incompatible_explicit_targets
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
-            --build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
+            "--build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}"
           )
 
           ./.github/scripts/run-bazel-ci.sh \
@@ -386,10 +425,9 @@ jobs:
           fi
 
   test-windows-native-main:
-    # Native Windows Bazel tests are slower and frequently approach the
-    # 30-minute PR budget. Run this only for post-merge commits to main and give
-    # it a larger timeout.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Native Windows Bazel tests retain the complete existing target set.
+    # Run for post-merge commits to main or explicit toolchain qualification.
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.qualify_native_windows
     # The observed native main run was still compiling at its former 40-minute cap.
     # Preserve the complete target set and each test's original timeout.
     timeout-minutes: 90
@@ -400,6 +438,12 @@ jobs:
       deployment: false
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -431,7 +475,7 @@ jobs:
             --platforms=//:windows_x86_64_msvc
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_windows_native_main=true
           )
 
@@ -480,9 +524,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    # The observed platforms were still compiling their full cold lint graphs.
-    # Use smaller Windows headroom without removing any lint flag or target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    # Allow private macOS and Linux cold builds six hours; keep the complete lint graph.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -497,13 +540,19 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.runs_on || matrix.os }}
+    runs-on: ${{ matrix.os }}
     name: Bazel clippy on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
       deployment: false
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -523,7 +572,7 @@ jobs:
         run: |
           bazel_clippy_args=(
             --config=clippy
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_job=clippy
           )
           bazel_wrapper_args=()
@@ -571,6 +620,14 @@ jobs:
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
 
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
+
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.
       - name: Save bazel repository cache
@@ -586,9 +643,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    # Cold release-configuration checks need toolchain build headroom.
-    # Keep debug-assertion flags, native ABI selection, and every release target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    # Allow private macOS and Linux cold builds six hours; keep every release target.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -599,13 +655,19 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.runs_on || matrix.os }}
+    runs-on: ${{ matrix.os }}
     name: Verify release build on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
       deployment: false
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -616,6 +678,23 @@ jobs:
         with:
           target: ${{ matrix.target }}
           cache-scope: bazel-${{ github.job }}
+
+      - name: Record hosted macOS disk capacity before release build
+        if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && runner.os == 'macOS' && runner.environment == 'github-hosted'
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          # Observe the selected toolchain; no Xcode, SDK, or build input is removed.
+          xcode-select -p
+          xcrun --sdk macosx --show-sdk-path
+          df -Pk "${GITHUB_WORKSPACE}" "${RUNNER_TEMP}" "${CI_BUILD_ROOT}"
+          for path in "${BAZEL_OUTPUT_BASE}" "${BAZEL_REPOSITORY_CACHE}" \
+            "${BAZEL_REPO_CONTENTS_CACHE}" "${CI_BUILD_ROOT}/bazel-native-action-cache"; do
+            if [[ -d "${path}" ]]; then
+              du -sk "${path}"
+            fi
+          done
 
       - name: bazel build verify-release-build targets
         id: bazel_execution
@@ -634,7 +713,7 @@ jobs:
             --compilation_mode=fastbuild
             --@rules_rust//rust/settings:extra_rustc_flag=-Cdebug-assertions=no
             --@rules_rust//rust/settings:extra_exec_rustc_flag=-Cdebug-assertions=no
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_job=verify-release-build
             --build_metadata=TAG_rust_debug_assertions=off
           )
@@ -659,6 +738,20 @@ jobs:
             -- \
             "${bazel_targets[@]}"
 
+      - name: Record hosted macOS disk capacity after release build
+        if: always() && !cancelled() && github.repository == 'TrillionniumFoundation/hepta-private-ci' && runner.os == 'macOS' && runner.environment == 'github-hosted'
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          df -Pk "${GITHUB_WORKSPACE}" "${RUNNER_TEMP}" "${CI_BUILD_ROOT}"
+          for path in "${BAZEL_OUTPUT_BASE}" "${BAZEL_REPOSITORY_CACHE}" \
+            "${BAZEL_REPO_CONTENTS_CACHE}" "${CI_BUILD_ROOT}/bazel-native-action-cache"; do
+            if [[ -d "${path}" ]]; then
+              du -sk "${path}"
+            fi
+          done
+
       - name: Verify Bazel builds bwrap
         if: runner.os == 'Linux'
         env:
@@ -670,7 +763,7 @@ jobs:
             --print-failed-action-summary \
             -- \
             build \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=verify-bwrap \
             -- \
             //codex-rs/bwrap:bwrap
@@ -695,6 +788,14 @@ jobs:
           name: bazel-execution-logs-verify-release-build-${{ matrix.target }}
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
+
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
 
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.

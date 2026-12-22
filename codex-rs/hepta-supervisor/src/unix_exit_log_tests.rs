@@ -8,6 +8,7 @@ use pretty_assertions::assert_eq;
 use super::UnixManagedProcess;
 use super::UnixProcessDriver;
 use super::UnixProcessHandle;
+use super::process_ref::ProcessRef;
 use crate::AgentCommand;
 use crate::ManagedProcess;
 use crate::ProcessDriver;
@@ -40,10 +41,22 @@ fn exited_child_with_delayed_capture(
         .spawn(&spec)
         .expect("spawn real child")
         .process;
-    let UnixProcessHandle::Child(child) = &mut process.handle else {
-        panic!("the fixture must own a real child");
+    let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
+    let status = loop {
+        let status = match &mut process.handle {
+            UnixProcessHandle::Child(child) => child.try_wait(),
+            #[cfg(target_os = "macos")]
+            UnixProcessHandle::OwnedChild(child) => child.try_wait(),
+            UnixProcessHandle::Adopted(_) => panic!("the fixture must own a real child"),
+        }
+        .expect("reap fixture child");
+        if let Some(status) = status {
+            break status;
+        }
+        assert!(Instant::now() < deadline, "fixture child must exit");
+        std::thread::yield_now();
     };
-    assert_eq!(child.wait().expect("reap fixture child").code(), Some(17));
+    assert_eq!(status.code(), Some(17));
 
     // Keep the exact production queue open while the already-exited child's
     // capture worker is unscheduled. No timing assumption or sleep is needed.
@@ -168,11 +181,27 @@ fn a_reaped_identity_is_never_signalled_or_observed_again() {
         ),
         "the owned process must remain only for final capture"
     );
-    // This PID cannot fit pid_t. Any attempt to signal or observe it fails
-    // before a syscall; the test never targets a real unrelated process.
-    process.handle = UnixProcessHandle::Adopted {
-        process_id: u32::MAX,
-    };
+    // An already-ended retained lifetime rejects every signal. If the cached
+    // exit is ignored, the call fails or the original exit code is replaced.
+    struct OwnedChild(std::process::Child);
+    impl Drop for OwnedChild {
+        fn drop(&mut self) {
+            let _ = self.0.kill();
+            let _ = self.0.wait();
+        }
+    }
+    let mut retired = OwnedChild(
+        std::process::Command::new("/bin/sleep")
+            .arg("30")
+            .spawn()
+            .expect("spawn owned lifetime fixture"),
+    );
+    let reference = ProcessRef::open(retired.0.id())
+        .expect("open retained lifetime")
+        .expect("owned fixture is live");
+    retired.0.kill().expect("terminate owned fixture");
+    retired.0.wait().expect("reap owned fixture");
+    process.handle = UnixProcessHandle::Adopted(reference);
     process.kill().expect("already-reaped kill is a no-op");
     process
         .request_stop()

@@ -1584,7 +1584,7 @@ async fn stale_runtime_start_transition_drop_retains_witness_for_shutdown_drain(
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -1686,7 +1686,7 @@ async fn queued_start_transition_cleanup_not_polled_before_runtime_shutdown_reta
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -1832,7 +1832,7 @@ async fn cancelled_start_transition_terminalizer_retains_failed_closed_witness()
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -2580,9 +2580,11 @@ async fn managed_network_proxy_decider_survives_full_access_start() -> anyhow::R
         .expect("HTTP proxy URL")
         .parse::<std::net::SocketAddr>()?;
     let mut stream = tokio::net::TcpStream::connect(proxy_addr).await?;
+    // A public literal exercises the same policy decision without relying on
+    // external DNS. The decider denies the request before any upstream dial.
     stream
         .write_all(
-            b"GET http://example.com/ HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n",
+            b"GET http://93.184.216.34/ HTTP/1.1\r\nHost: 93.184.216.34\r\nConnection: close\r\n\r\n",
         )
         .await?;
     let mut buffer = [0_u8; 4096];
@@ -6857,6 +6859,7 @@ pub(crate) async fn make_session_and_context() -> (Session, TurnContext) {
         thread_id,
         installation_id: "11111111-1111-4111-8111-111111111111".to_string(),
         tx_event,
+        terminal_publications: Default::default(),
         agent_status: agent_status_tx,
         state: Mutex::new(state),
         managed_network_proxy_refresh_lock: Semaphore::new(/*permits*/ 1),
@@ -7894,6 +7897,8 @@ async fn submit_with_trace_captures_current_span_trace_context() {
     let (tx_sub, rx_sub) = async_channel::bounded(1);
     let (_tx_event, rx_event) = async_channel::unbounded();
     let io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub,
         rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8641,6 +8646,8 @@ async fn shutdown_and_wait_allows_multiple_waiters() {
         tokio::time::sleep(StdDuration::from_millis(50)).await;
     });
     let io = Arc::new(SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub,
         rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8677,6 +8684,8 @@ async fn shutdown_and_wait_waits_when_shutdown_is_already_in_progress() {
         let _ = shutdown_complete_rx.await;
     });
     let io = Arc::new(SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub,
         rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8713,6 +8722,8 @@ async fn shutdown_and_wait_shuts_down_cached_guardian_subagent() {
         submission_loop(parent_session_for_loop, parent_config, parent_rx_sub).await;
     });
     let parent_io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub: parent_tx_sub,
         rx_event: parent_rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8735,6 +8746,8 @@ async fn shutdown_and_wait_shuts_down_cached_guardian_subagent() {
     });
     let child_session = Arc::new(child_session);
     let child_io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub: child_tx_sub,
         rx_event: child_rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8767,6 +8780,8 @@ async fn cached_guardian_subagent_exposes_its_rollout_path() {
     let child_session_loop_handle = tokio::spawn(async {});
     let child_session = Arc::new(child_session);
     let child_io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub: child_tx_sub,
         rx_event: child_rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8798,6 +8813,8 @@ async fn shutdown_and_wait_shuts_down_tracked_ephemeral_guardian_review() {
         submission_loop(parent_session_for_loop, parent_config, parent_rx_sub).await;
     });
     let parent_io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub: parent_tx_sub,
         rx_event: parent_rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -8820,6 +8837,8 @@ async fn shutdown_and_wait_shuts_down_tracked_ephemeral_guardian_review() {
     });
     let child_session = Arc::new(child_session);
     let child_io = SessionIo {
+        terminal_publications: Default::default(),
+        event_delivery: Default::default(),
         tx_sub: child_tx_sub,
         rx_event: child_rx_event,
         agent_status: watch::channel(AgentStatus::PendingInit).1,
@@ -9080,6 +9099,7 @@ where
         thread_id,
         installation_id: "11111111-1111-4111-8111-111111111111".to_string(),
         tx_event,
+        terminal_publications: Default::default(),
         agent_status: agent_status_tx,
         state: Mutex::new(state),
         managed_network_proxy_refresh_lock: Semaphore::new(/*permits*/ 1),
@@ -12235,7 +12255,8 @@ async fn panicking_finish_terminalizer_retains_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(None),
+            session
+                .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),
@@ -12669,7 +12690,8 @@ async fn stale_runtime_abort_after_claim_take_retains_fail_closed_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(None),
+            session
+                .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),
@@ -12892,7 +12914,7 @@ async fn shutdown_adopts_queued_finish_handoff_before_first_poll() {
 
     session.begin_shutdown();
     session
-        .drain_task_terminalizations_for_shutdown_except(None)
+        .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None)
         .await;
 
     let event = recv_terminal_event(&rx, TerminalEventKind::TurnComplete).await;
@@ -13887,6 +13909,7 @@ async fn normal_completion_observer_excludes_start_abort_and_suspend_owners() {
                 None,
                 None,
                 "observed-normal-turn".to_string(),
+                None,
             ));
     }
     assert!(session.pending_admission_fence_completion().is_some());

@@ -266,17 +266,22 @@ pub struct CreditAllocationReceiptV1 {
 }
 
 pub fn finalize_credit_batch(
-    mut batch: CreditAllocationBatchV1,
+    batch: CreditAllocationBatchV1,
     now: u64,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     batch.allocator.validate(now)?;
-    require_digest(batch.support_digest, "credit support")?;
-    if !batch.finalized {
-        return Err(CausalV2Error::CreditNotFinalized);
-    }
-    if batch.allocations.is_empty() || batch.allocations.len() > MAX_CREDIT_ALLOCATIONS {
-        return Err(CausalV2Error::CreditLimit);
-    }
+    canonical_credit_batch_receipt(batch)
+}
+
+/// Canonical structure and conserved values only; never current authority.
+///
+/// The write API checks the allocator's actual current time before this helper.
+/// Historical readback uses the same bytes without inventing a historical clock,
+/// and must still match the complete already-admitted event and signed evidence.
+pub(crate) fn canonical_credit_batch_receipt(
+    mut batch: CreditAllocationBatchV1,
+) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
+    validate_credit_batch_shape(&batch)?;
     batch
         .allocations
         .sort_by_key(|allocation| allocation.target_id.clone());
@@ -328,6 +333,21 @@ pub fn finalize_credit_batch(
         batch_digest: Digest32::of_bytes(&bytes),
         authority: AuthorityPosture::DENY_ALL,
     })
+}
+
+// Shared borrowed checks let history reject an oversized request before copying
+// it. Their order remains the original support/finalized/allocation-limit order.
+pub(crate) fn validate_credit_batch_shape(
+    batch: &CreditAllocationBatchV1,
+) -> Result<(), CausalV2Error> {
+    require_digest(batch.support_digest, "credit support")?;
+    if !batch.finalized {
+        return Err(CausalV2Error::CreditNotFinalized);
+    }
+    if batch.allocations.is_empty() || batch.allocations.len() > MAX_CREDIT_ALLOCATIONS {
+        return Err(CausalV2Error::CreditLimit);
+    }
+    Ok(())
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

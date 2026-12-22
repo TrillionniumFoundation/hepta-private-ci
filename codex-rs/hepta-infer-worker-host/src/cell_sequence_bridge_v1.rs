@@ -98,7 +98,7 @@ impl SequenceReaderHostV2 {
             .map_err(CellSequenceBridgeErrorV1::Control)?;
         if previous.is_some()
             || control
-                .neuron_feature_record(&request)
+                .neuron_feature_request_record(&request)
                 .map_err(NeuronFeatureControlErrorV2::Control)
                 .map_err(CellSequenceBridgeErrorV1::Control)?
                 .is_some()

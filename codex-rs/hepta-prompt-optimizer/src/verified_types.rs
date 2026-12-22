@@ -135,6 +135,7 @@ pub struct VerifiedPricedPromptCandidatesV2 {
     scope_digest: Digest32,
     trust_digest: Digest32,
     authority_epoch: u64,
+    issued_at_unix_ms: u64,
     valid_until_unix_ms: u64,
     evidence_lineage_digest: Digest32,
     generator_controller_id: StableId,
@@ -142,6 +143,12 @@ pub struct VerifiedPricedPromptCandidatesV2 {
 }
 
 impl VerifiedPricedPromptCandidatesV2 {
+    /// Earliest issuance among the authenticated generator and pricing evidence.
+    #[must_use]
+    pub const fn issued_at_unix_ms(&self) -> u64 {
+        self.issued_at_unix_ms
+    }
+
     #[must_use]
     pub fn canonical(&self) -> &PricedPromptCandidatesV1 {
         &self.value

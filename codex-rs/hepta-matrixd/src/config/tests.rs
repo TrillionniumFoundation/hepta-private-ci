@@ -33,10 +33,18 @@ fn configured_fleet() -> (TempDir, PathBuf, AgentId) {
         )
         .expect("register");
     registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("starting");
     registry
-        .compare_and_transition(&agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     (temp, fleet_root, agent_id)
 }
@@ -71,12 +79,12 @@ fn config_binds_one_running_spawn_generation_without_exposing_secrets() {
     let config = MatrixdConfig::load(
         fleet_root,
         agent_id,
-        1,
+        /*spawn_generation*/ 1,
         binding.clone(),
         process_identity(&binding),
         MatrixdCredentials::new("super-private-value", Some("store-secret".to_string()))
             .expect("credentials"),
-        64,
+        /*sync_timeline_limit*/ 64,
         Duration::from_secs(30),
         "Hepta test agent".to_string(),
     )
@@ -96,11 +104,11 @@ fn config_rejects_a_generation_that_does_not_own_the_running_agentd() {
     let error = MatrixdConfig::load(
         fleet_root,
         agent_id,
-        2,
+        /*spawn_generation*/ 2,
         binding.clone(),
         process_identity(&binding),
-        MatrixdCredentials::new("password", None).expect("credentials"),
-        64,
+        MatrixdCredentials::new("password", /*store_passphrase*/ None).expect("credentials"),
+        /*sync_timeline_limit*/ 64,
         Duration::from_secs(30),
         "Hepta test agent".to_string(),
     )

@@ -1,5 +1,9 @@
 #[path = "authbus_recovery_schema.rs"]
 mod authbus_recovery_schema;
+#[path = "schema_manifest.rs"]
+mod schema_manifest;
+
+pub(crate) use schema_manifest::verify_schema_manifest;
 
 use sqlx::Row;
 use sqlx::SqlitePool;
@@ -38,7 +42,9 @@ const REQUIRED_SCHEMA_OBJECTS: &[SchemaObjectSpec] = &[
             "length(key_epoch) = 8",
             "length(sequence) = 8",
             "length(expires_at_ms) = 8",
-            "length(signature) = 64",
+            "auth_version in (1, 2)",
+            "auth_version = 1 and length(signature) = 64",
+            "auth_version = 2 and length(signature) = 3309",
             "length(payload) <= 16384",
             "'queued', 'leased', 'acked', 'expired', 'quarantined'",
             "attempts between 0 and 16",
@@ -760,55 +766,6 @@ pub(crate) async fn verify_provider_ephemeral_input_projection(
             "{invalid} provider intent rows have invalid ephemeral input projections"
         )))
     }
-}
-
-pub(crate) async fn verify_schema_manifest(pool: &SqlitePool) -> Result<(), EvidenceError> {
-    for spec in REQUIRED_SCHEMA_OBJECTS
-        .iter()
-        .chain(authbus_recovery_schema::REQUIRED_SCHEMA_OBJECTS)
-    {
-        let row = sqlx::query(
-            "SELECT type AS object_type, tbl_name, sql
-             FROM sqlite_schema WHERE name = ?",
-        )
-        .bind(spec.name)
-        .fetch_optional(pool)
-        .await
-        .map_err(classify_sqlx_error)?
-        .ok_or_else(|| {
-            EvidenceError::Corrupt(format!(
-                "required SQLite schema object {} is missing",
-                spec.name
-            ))
-        })?;
-        let object_type: String = row.get("object_type");
-        let table_name: String = row.get("tbl_name");
-        let sql: Option<String> = row.get("sql");
-        let Some(sql) = sql else {
-            return Err(EvidenceError::Corrupt(format!(
-                "required SQLite schema object {} has no definition",
-                spec.name
-            )));
-        };
-        let normalized_sql = sql
-            .split_ascii_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ")
-            .to_ascii_lowercase();
-        if object_type != spec.object_type
-            || table_name != spec.table_name
-            || spec
-                .required_sql_fragments
-                .iter()
-                .any(|fragment| !normalized_sql.contains(fragment))
-        {
-            return Err(EvidenceError::Corrupt(format!(
-                "required SQLite schema object {} has an invalid definition",
-                spec.name
-            )));
-        }
-    }
-    Ok(())
 }
 
 /// Migration 0008 adds `source` with `ALTER TABLE`; SQLite keeps the original

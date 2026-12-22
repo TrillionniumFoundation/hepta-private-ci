@@ -15,7 +15,7 @@ use crate::Error;
 use crate::OptimizationRequest;
 use crate::PromptPortfolioReceipt;
 use crate::canonical_factor_pair;
-use crate::optimize_with_factor_graph_constraints;
+use crate::optimize_with_factor_graph_constraints_profile;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GraphBoundPromptPortfolioReceipt {
@@ -69,6 +69,18 @@ pub fn optimize_with_factor_graph(
     request: OptimizationRequest,
     factor_graph: &PromptFactorProjectionV1,
 ) -> Result<GraphBoundPromptPortfolioReceipt, Error> {
+    optimize_with_factor_graph_profile(
+        request,
+        factor_graph,
+        crate::DEFAULT_PORTFOLIO_RECEIPT_DOMAIN,
+    )
+}
+
+pub(super) fn optimize_with_factor_graph_profile(
+    request: OptimizationRequest,
+    factor_graph: &PromptFactorProjectionV1,
+    receipt_domain: &'static [u8],
+) -> Result<GraphBoundPromptPortfolioReceipt, Error> {
     factor_graph
         .validate()
         .map_err(|error| Error::FactorGraph(format!("invalid factor graph: {error}")))?;
@@ -116,7 +128,7 @@ pub fn optimize_with_factor_graph(
             valid_at_unix_seconds: None,
             maximum_edges,
         },
-        None,
+        /*maximum_support_work*/ None,
     )
     .map_err(|error| Error::FactorGraph(format!("factor relation query failed: {error}")))?;
     if relation_result.omitted_count != 0 {
@@ -161,7 +173,12 @@ pub fn optimize_with_factor_graph(
         }
     }
 
-    let portfolio = optimize_with_factor_graph_constraints(request, &conflicts, &substitutes)?;
+    let portfolio = optimize_with_factor_graph_constraints_profile(
+        request,
+        &conflicts,
+        &substitutes,
+        receipt_domain,
+    )?;
     let mut result = GraphBoundPromptPortfolioReceipt {
         portfolio,
         factor_graph_generation_digest: factor_graph.generation().generation_digest,
@@ -178,3 +195,7 @@ pub fn optimize_with_factor_graph(
     result.validate()?;
     Ok(result)
 }
+
+#[cfg(test)]
+#[path = "graph_tests.rs"]
+mod tests;

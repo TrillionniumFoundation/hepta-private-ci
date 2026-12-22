@@ -41,7 +41,7 @@ use super::connection_handling_websocket::spawn_websocket_server;
 #[tokio::test]
 async fn command_exec_without_streams_can_be_terminated() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -91,7 +91,7 @@ async fn command_exec_without_streams_can_be_terminated() -> Result<()> {
 #[tokio::test]
 async fn command_exec_without_process_id_keeps_buffered_compatibility() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -103,7 +103,7 @@ async fn command_exec_without_process_id_keeps_buffered_compatibility() -> Resul
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf 'legacy-out'; printf 'legacy-err' >&2".to_string(),
             ],
             process_id: None,
@@ -139,7 +139,7 @@ async fn command_exec_without_process_id_keeps_buffered_compatibility() -> Resul
 async fn command_exec_env_overrides_merge_with_server_environment_and_support_unset() -> Result<()>
 {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -152,7 +152,7 @@ async fn command_exec_env_overrides_merge_with_server_environment_and_support_un
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "/bin/sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf '%s|%s|%s|%s|%s|%s' \"$COMMAND_EXEC_BASELINE\" \"$COMMAND_EXEC_EXTRA\" \"${RUST_LOG-unset}\" \"$CODEX_HOME\" \"$OPENAI_FEDERATION_RULE_ID\" \"$openai_identity_token_file\"".to_string(),
             ],
             process_id: None,
@@ -227,7 +227,7 @@ async fn assert_command_exec_apply_patch_rollout(
     expected_contents: &[u8],
 ) -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
 
     let feature_enabled = matches!(rollout, CommandExecApplyPatchRollout::Enabled);
@@ -286,7 +286,7 @@ async fn assert_command_exec_apply_patch_rollout(
 #[tokio::test]
 async fn command_exec_accepts_permission_profile() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -298,7 +298,7 @@ async fn command_exec_accepts_permission_profile() -> Result<()> {
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf 'profile'".to_string(),
             ],
             process_id: None,
@@ -334,7 +334,7 @@ async fn command_exec_accepts_permission_profile() -> Result<()> {
 #[tokio::test]
 async fn command_exec_enforces_managed_deny_read_requirements() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let denied_root = codex_home.path().join("private");
     let nested_root = denied_root.join("nested");
@@ -446,7 +446,7 @@ async fn command_exec_enforces_managed_deny_read_requirements() -> Result<()> {
 #[tokio::test]
 async fn command_exec_permission_profile_starts_selected_network_proxy() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     insert_networked_permission_profile_config(
         codex_home.path(),
@@ -462,7 +462,7 @@ async fn command_exec_permission_profile_starts_selected_network_proxy() -> Resu
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf '%s' \"${CODEX_NETWORK_PROXY_ACTIVE-unset}\"".to_string(),
             ],
             process_id: None,
@@ -497,7 +497,7 @@ async fn command_exec_permission_profile_starts_selected_network_proxy() -> Resu
 #[tokio::test]
 async fn command_exec_permission_profile_does_not_reuse_default_network_proxy() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     insert_networked_permission_profile_config(codex_home.path(), Some("networked"))?;
     let mut mcp = TestAppServer::builder()
@@ -510,7 +510,7 @@ async fn command_exec_permission_profile_does_not_reuse_default_network_proxy() 
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf '%s' \"${CODEX_NETWORK_PROXY_ACTIVE-unset}\"".to_string(),
             ],
             process_id: None,
@@ -546,7 +546,7 @@ async fn command_exec_permission_profile_does_not_reuse_default_network_proxy() 
 #[tokio::test]
 async fn command_exec_permission_profile_project_roots_use_command_cwd() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let command_dir = codex_home.path().join("command-cwd");
     std::fs::create_dir(&command_dir)?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
@@ -607,7 +607,7 @@ async fn command_exec_permission_profile_project_roots_use_command_cwd() -> Resu
 #[tokio::test]
 async fn command_exec_returns_error_when_local_environment_is_disabled() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -646,7 +646,7 @@ async fn command_exec_returns_error_when_local_environment_is_disabled() -> Resu
 #[tokio::test]
 async fn command_exec_rejects_sandbox_policy_with_permission_profile() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -687,7 +687,7 @@ async fn command_exec_rejects_sandbox_policy_with_permission_profile() -> Result
 #[tokio::test]
 async fn command_exec_rejects_disable_timeout_with_timeout_ms() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -728,7 +728,7 @@ async fn command_exec_rejects_disable_timeout_with_timeout_ms() -> Result<()> {
 #[tokio::test]
 async fn command_exec_rejects_disable_output_cap_with_output_bytes_cap() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -769,7 +769,7 @@ async fn command_exec_rejects_disable_output_cap_with_output_bytes_cap() -> Resu
 #[tokio::test]
 async fn command_exec_rejects_negative_timeout_ms() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -810,7 +810,7 @@ async fn command_exec_rejects_negative_timeout_ms() -> Result<()> {
 #[tokio::test]
 async fn command_exec_without_process_id_rejects_streaming() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -851,7 +851,7 @@ async fn command_exec_without_process_id_rejects_streaming() -> Result<()> {
 #[tokio::test]
 async fn command_exec_non_streaming_respects_output_cap() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -863,7 +863,7 @@ async fn command_exec_non_streaming_respects_output_cap() -> Result<()> {
         .send_command_exec_request(CommandExecParams {
             command: vec![
                 "sh".to_string(),
-                "-lc".to_string(),
+                "-c".to_string(),
                 "printf 'abcdef'; printf 'uvwxyz' >&2".to_string(),
             ],
             process_id: Some("cap-1".to_string()),
@@ -898,7 +898,7 @@ async fn command_exec_non_streaming_respects_output_cap() -> Result<()> {
 #[tokio::test]
 async fn command_exec_streaming_does_not_buffer_output() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -962,7 +962,7 @@ async fn command_exec_streaming_does_not_buffer_output() -> Result<()> {
 #[tokio::test]
 async fn command_exec_pipe_streams_output_and_accepts_write() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -1038,7 +1038,7 @@ async fn command_exec_pipe_streams_output_and_accepts_write() -> Result<()> {
 #[tokio::test]
 async fn command_exec_tty_implies_streaming_and_reports_pty_output() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -1109,7 +1109,7 @@ async fn command_exec_tty_implies_streaming_and_reports_pty_output() -> Result<(
 #[tokio::test]
 async fn command_exec_tty_supports_initial_size_and_resize() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -1198,7 +1198,7 @@ async fn command_exec_tty_supports_initial_size_and_resize() -> Result<()> {
 async fn command_exec_process_ids_are_connection_scoped_and_disconnect_terminates_process()
 -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let marker = format!(
         "codex-command-exec-marker-{}",

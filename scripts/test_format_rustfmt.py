@@ -28,6 +28,14 @@ class RealRustfmtTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="formatter space' ")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
+        # The isolated repository exercises the same immutable fixture admission
+        # as the real checkout. Preserve the original bytes and all hash checks.
+        for relative in (
+            FMT.verified_verbatim_fixture_paths() | FMT.verified_frozen_snapshot_paths()
+        ):
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)

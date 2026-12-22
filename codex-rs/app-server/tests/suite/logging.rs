@@ -30,7 +30,6 @@ use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 use wiremock::Mock;
@@ -74,7 +73,7 @@ async fn credentials_stay_out_of_persisted_and_feedback_logs() -> Result<()> {
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server_uri = server.uri();
     MockResponsesConfig::new(&server_uri)
         .with_root_config(&format!("chatgpt_base_url = \"{server_uri}/backend-api\""))
@@ -243,7 +242,7 @@ supports_websockets = false
 
 #[test]
 fn standalone_app_server_emits_json_info_events() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let event = app_server_json_shutdown_event("codex-app-server", &[], codex_home.path())?;
 
     assert_eq!(
@@ -272,7 +271,7 @@ async fn app_server_emits_structured_tool_call_timing_event() -> Result<()> {
         create_final_assistant_message_sse_response("done")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::UnifiedExec)
         .with_root_config("compact_prompt = \"compact\"\nmodel_auto_compact_token_limit = 100000")

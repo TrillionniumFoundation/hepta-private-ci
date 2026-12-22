@@ -87,7 +87,7 @@ impl NeuronMicrobatchWorkerV1 {
         } = dispatch;
         validate_owner_binding(control, plan)?;
         if control
-            .neuron_feature_record(&plan.request)
+            .neuron_feature_request_record(&plan.request)
             .map_err(NeuronFeatureControlErrorV2::Control)?
             .is_some()
         {
@@ -141,7 +141,7 @@ pub fn recover_neuron_feature_v2(
         return Err(NeuronFeatureControlErrorV2::BindingMismatch);
     }
     let Some(record) = control
-        .neuron_feature_record(&plan.request)
+        .neuron_feature_request_record(&plan.request)
         .map_err(NeuronFeatureControlErrorV2::Control)?
     else {
         return Ok(None);
@@ -221,7 +221,7 @@ impl<B: NeuronFeatureBackendV2> NeuronMicrobatchBackendV1 for FeatureBridge<'_, 
         _heads: &[NeuronBatchHeadV1],
     ) -> Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1> {
         let now = system_unix_ms()?;
-        if let Err(error) = self.control.begin_neuron_feature(
+        if let Err(error) = self.control.begin_neuron_feature_request(
             now,
             self.plan.request.clone(),
             self.plan.runtime.clone(),

@@ -1,0 +1,24 @@
+{
+  "status": "OBSERVED_EXECUTION_FAILED_ENOSPC_NO_COMPLETE_SCIENTIFIC_RECEIPT",
+  "observed_exec_chunk_id": "7a8fb2",
+  "exit_code": 1,
+  "tool_wait_wall_seconds": 0.17797158,
+  "observed_stderr": "Traceback (most recent call last):\n  File \"/tmp/wsp-20a6-literature-recovery/act_margin_mechanism_v1/run_once.py\", line 36, in write\n    stream.flush()\nOSError: [Errno 28] No space left on device\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/wsp-20a6-literature-recovery/act_margin_mechanism_v1/run_once.py\", line 175, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/wsp-20a6-literature-recovery/act_margin_mechanism_v1/run_once.py\", line 168, in main\n    write(out/'EXTERNAL_COST.json', receipt)\n  File \"/tmp/wsp-20a6-literature-recovery/act_margin_mechanism_v1/run_once.py\", line 34, in write\n    with path.open('xb') as stream:\n         ^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n",
+  "observed_files": {
+    "actual_v1": {
+      "ALL210_MARGIN_ROWS_PRIVATE.json": 0,
+      "CHILD_COMPLETE_COST.json": 0,
+      "FAILURE.json": 0
+    },
+    "owner_actual_v1": {
+      "EXTERNAL_COST.json": 0,
+      "SCIENTIFIC_OUTPUTS.json": 0,
+      "STDERR.raw": 0,
+      "STDOUT.raw": 0
+    }
+  },
+  "new_runs_after_failure": 0,
+  "full_CPU_cost_unavailable": true,
+  "tool_wait_wall_is_not_whole_execution_cost": true,
+  "record_kind": "Transcription of the original visible tool return and subsequent read-only file observations; not a recovered whole owner receipt."
+}

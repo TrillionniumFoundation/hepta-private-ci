@@ -4,6 +4,7 @@ use anyhow::Context;
 use anyhow::Result;
 use std::io;
 use std::os::windows::ffi::OsStrExt;
+use std::path::Path;
 use windows_sys::Win32::Foundation::FreeLibrary;
 use windows_sys::Win32::System::LibraryLoader::FindResourceW;
 use windows_sys::Win32::System::LibraryLoader::LOAD_LIBRARY_AS_DATAFILE;
@@ -15,13 +16,31 @@ use windows_sys::Win32::System::LibraryLoader::SizeofResource;
 use windows_sys::Win32::UI::WindowsAndMessaging::CREATEPROCESS_MANIFEST_RESOURCE_ID;
 use windows_sys::Win32::UI::WindowsAndMessaging::RT_MANIFEST;
 
+const MAX_RUNFILES_MANIFEST_BYTES: u64 = 32 * 1024 * 1024;
+
 /// The setup executable must expose an asInvoker manifest through the Windows resource API.
 #[test]
 fn setup_helper_embeds_as_invoker_manifest() -> Result<()> {
+    if codex_utils_cargo_bin::runfiles_available() {
+        let runfiles_manifest = std::env::var_os("RUNFILES_MANIFEST_FILE")
+            .context("relative Bazel helper requires RUNFILES_MANIFEST_FILE")?;
+        let manifest_path = Path::new(&runfiles_manifest);
+        let metadata = std::fs::metadata(manifest_path)
+            .with_context(|| format!("read Bazel runfiles manifest {}", manifest_path.display()))?;
+        anyhow::ensure!(
+            metadata.is_file() && metadata.len() <= MAX_RUNFILES_MANIFEST_BYTES,
+            "runfiles manifest is missing, nonregular or exceeds its bound"
+        );
+    }
     let setup_executable = codex_utils_cargo_bin::cargo_bin("codex-windows-sandbox-setup")
         .context("locate the Windows sandbox setup executable")?;
-    std::fs::metadata(&setup_executable)
+    let setup_metadata = std::fs::metadata(&setup_executable)
         .with_context(|| format!("find setup helper {}", setup_executable.display()))?;
+    anyhow::ensure!(
+        setup_executable.is_absolute() && setup_metadata.is_file(),
+        "declared helper runfile is not an existing absolute regular file: {}",
+        setup_executable.display()
+    );
     let setup_path = setup_executable
         .as_os_str()
         .encode_wide()

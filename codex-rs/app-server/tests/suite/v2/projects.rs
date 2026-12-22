@@ -44,13 +44,12 @@ use codex_app_server_protocol::UserInput;
 use codex_features::Feature;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use uuid::Uuid;
 
 #[tokio::test]
 async fn projects_persist_and_assign_threads() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -471,7 +470,7 @@ async fn projects_persist_and_assign_threads() -> Result<()> {
 #[tokio::test]
 async fn deleted_project_is_dropped_before_first_durable_thread_persistence() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -560,7 +559,7 @@ async fn deleted_project_is_dropped_before_first_durable_thread_persistence() ->
 #[tokio::test]
 async fn project_import_is_atomic_and_notifies_after_commit_in_order() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -706,7 +705,7 @@ async fn project_import_is_atomic_and_notifies_after_commit_in_order() -> Result
 #[tokio::test]
 async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -777,7 +776,7 @@ async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Resul
         .await?;
     assert_eq!(unchanged.thread.git_info, None);
 
-    let unsupported_projects_home = TempDir::new()?;
+    let unsupported_projects_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri()).write(unsupported_projects_home.path())?;
     let store_id = Uuid::now_v7();
     std::fs::write(
@@ -833,7 +832,7 @@ async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Resul
 #[tokio::test]
 async fn assigned_forks_inherit_projects_for_persistent_and_ephemeral_children() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;

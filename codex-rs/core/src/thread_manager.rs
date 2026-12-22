@@ -1,5 +1,14 @@
+mod runtime_identity;
+
+#[cfg(test)]
+#[path = "thread_manager_test_support.rs"]
+mod test_support;
+#[cfg(test)]
+pub(crate) use test_support::ThreadStartupTestHook;
+
 use crate::CodexAppsToolsCache;
 use crate::agent::AgentControl;
+use crate::agent::control::AgentTransitionLease;
 use crate::attestation::AttestationProvider;
 use crate::codex_thread::CodexThread;
 use crate::config::Config;
@@ -264,6 +273,7 @@ struct ThreadSpawnRequest {
     options: StartThreadOptions,
     auth_manager: Arc<AuthManager>,
     agent_control: AgentControl,
+    agent_transition: Option<AgentTransitionLease>,
     parent_thread_id: Option<ThreadId>,
     forked_from_thread_id: Option<ThreadId>,
     fork_persistence: ForkPersistence,
@@ -415,51 +425,6 @@ impl Drop for StartingThreadSpawnGuard {
     }
 }
 
-#[cfg(test)]
-#[derive(Default)]
-pub(crate) struct ThreadStartupTestHook {
-    entered: AtomicBool,
-    entered_notify: Notify,
-    released: AtomicBool,
-    released_notify: Notify,
-}
-
-#[cfg(test)]
-impl ThreadStartupTestHook {
-    async fn pause(&self) {
-        self.entered.store(true, Ordering::Release);
-        self.entered_notify.notify_waiters();
-        loop {
-            if self.released.load(Ordering::Acquire) {
-                return;
-            }
-            let released = self.released_notify.notified();
-            if self.released.load(Ordering::Acquire) {
-                return;
-            }
-            released.await;
-        }
-    }
-
-    pub(crate) async fn wait_until_entered(&self) {
-        loop {
-            if self.entered.load(Ordering::Acquire) {
-                return;
-            }
-            let entered = self.entered_notify.notified();
-            if self.entered.load(Ordering::Acquire) {
-                return;
-            }
-            entered.await;
-        }
-    }
-
-    pub(crate) fn release(&self) {
-        self.released.store(true, Ordering::Release);
-        self.released_notify.notify_waiters();
-    }
-}
-
 struct ThreadHardDeleteBeginAuthorityInner {
     removed_thread: Option<Arc<CodexThread>>,
     starting_spawns: Vec<Arc<StartingThreadSpawn>>,
@@ -516,6 +481,7 @@ impl ThreadSpawnRequest {
             options,
             auth_manager,
             agent_control,
+            agent_transition: None,
             parent_thread_id: None,
             forked_from_thread_id: None,
             fork_persistence: ForkPersistence::Copied,
@@ -560,6 +526,7 @@ pub(crate) struct ResumeThreadWithHistoryOptions {
     pub(crate) config: Config,
     pub(crate) initial_history: InitialHistory,
     pub(crate) agent_control: AgentControl,
+    pub(crate) agent_transition: AgentTransitionLease,
     pub(crate) session_source: SessionSource,
     pub(crate) parent_thread_id: Option<ThreadId>,
     pub(crate) environment_selections: Option<Vec<TurnEnvironmentSelection>>,
@@ -1744,77 +1711,10 @@ impl ThreadManager {
             .unwrap_or_default()
     }
 
-    #[cfg(test)]
-    pub(crate) fn pause_next_startup_before_finalize(&self) -> Arc<ThreadStartupTestHook> {
-        let hook = Arc::new(ThreadStartupTestHook::default());
-        *self
-            .state
-            .startup_before_finalize_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Arc::clone(&hook));
-        hook
-    }
 
-    #[cfg(test)]
-    pub(crate) fn pause_next_startup_before_delivery(&self) -> Arc<ThreadStartupTestHook> {
-        let hook = Arc::new(ThreadStartupTestHook::default());
-        *self
-            .state
-            .startup_before_delivery_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Arc::clone(&hook));
-        hook
-    }
-
-    #[cfg(test)]
-    pub(crate) fn pause_next_startup_cleanup_after_fence(&self) -> Arc<ThreadStartupTestHook> {
-        let hook = Arc::new(ThreadStartupTestHook::default());
-        *self
-            .state
-            .startup_cleanup_after_fence_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Arc::clone(&hook));
-        hook
-    }
 }
 
 impl ThreadManagerState {
-    #[cfg(test)]
-    async fn pause_startup_before_finalize_for_tests(&self) {
-        let hook = self
-            .startup_before_finalize_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .take();
-        if let Some(hook) = hook {
-            hook.pause().await;
-        }
-    }
-
-    #[cfg(test)]
-    async fn pause_startup_before_delivery_for_tests(&self) {
-        let hook = self
-            .startup_before_delivery_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .take();
-        if let Some(hook) = hook {
-            hook.pause().await;
-        }
-    }
-
-    #[cfg(test)]
-    async fn pause_startup_cleanup_after_fence_for_tests(&self) {
-        let hook = self
-            .startup_cleanup_after_fence_hook
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .take();
-        if let Some(hook) = hook {
-            hook.pause().await;
-        }
-    }
-
     pub(crate) fn agent_graph_store(&self) -> Option<Arc<dyn AgentGraphStore>> {
         self.agent_graph_store.clone()
     }
@@ -1919,32 +1819,6 @@ impl ThreadManagerState {
                     "failed to load model context for thread {thread_id}: {err}"
                 )),
             })
-    }
-
-    /// Send an operation to a thread by ID.
-    pub(crate) async fn send_op(
-        &self,
-        thread_id: ThreadId,
-        op: Op,
-        parent_turn_id: Option<String>,
-        root_turn_id: Option<String>,
-    ) -> CodexResult<String> {
-        let thread = self.get_thread(thread_id).await?;
-        if let Some(ops_log) = &self.ops_log
-            && let Ok(mut log) = ops_log.lock()
-            && let Some(captured_op) = capture_test_op(&op)
-        {
-            log.push((thread_id, captured_op));
-        }
-        thread
-            .io
-            .submit_with_trace(op, /*trace*/ None, parent_turn_id, root_turn_id)
-            .await
-    }
-
-    /// Remove a thread from the manager by ID, returning it when present.
-    pub(crate) async fn remove_thread(&self, thread_id: &ThreadId) -> Option<Arc<CodexThread>> {
-        self.thread_registry.write().await.threads.remove(thread_id)
     }
 
     async fn claim_published_thread(&self, cleanup: &UnclaimedThreadCleanup) {
@@ -2300,6 +2174,7 @@ impl ThreadManagerState {
             config,
             initial_history,
             agent_control,
+            agent_transition,
             session_source,
             parent_thread_id,
             environment_selections,
@@ -2327,6 +2202,7 @@ impl ThreadManagerState {
         };
         let mut request =
             ThreadSpawnRequest::new(options, Arc::clone(&self.auth_manager), agent_control);
+        request.agent_transition = Some(agent_transition);
         request.parent_thread_id = parent_thread_id;
         request.inherited_environments = inherited_environments;
         request.inherited_exec_policy = inherited_exec_policy;
@@ -2385,9 +2261,21 @@ impl ThreadManagerState {
     /// Keep startup ownership independent of the requesting future. Dropping a caller while
     /// Session::spawn is materializing history must not release its hard-delete admission before
     /// the owner has either registered the runtime or completed rejected-startup cleanup.
-    async fn spawn_thread(self: &Arc<Self>, request: ThreadSpawnRequest) -> CodexResult<NewThread> {
+    async fn spawn_thread(
+        self: &Arc<Self>,
+        mut request: ThreadSpawnRequest,
+    ) -> CodexResult<NewThread> {
         let (result_tx, result_rx) = tokio::sync::oneshot::channel();
         let state = Arc::clone(self);
+        let agent_transition = request.agent_transition.take();
+        #[cfg(test)]
+        let startup_parent_thread_id = request.parent_thread_id;
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "spawn-request",
+            request.parent_thread_id,
+            request.options.reserved_thread_id,
+        );
         // Tokio tasks do not inherit the caller's tracing span. Preserve it explicitly so the
         // cancellation-safe owner remains part of the request's startup trace after detaching.
         tokio::spawn(
@@ -2396,6 +2284,15 @@ impl ThreadManagerState {
                 let owned_result = state
                     .spawn_thread_owned(request, Arc::clone(&admission))
                     .await;
+                #[cfg(test)]
+                state.record_startup_before_delivery_for_tests(
+                    "delivery",
+                    startup_parent_thread_id,
+                    owned_result
+                        .as_ref()
+                        .ok()
+                        .map(|owned| owned.new_thread.thread_id),
+                );
                 #[cfg(test)]
                 state.pause_startup_before_delivery_for_tests().await;
                 let (result, cleanup) = match owned_result {
@@ -2418,6 +2315,9 @@ impl ThreadManagerState {
                     .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .take();
+                // Keep a canceled agent reload fenced even before admission,
+                // and through delivery acknowledgement or unclaimed cleanup.
+                drop(agent_transition);
             }
             .in_current_span(),
         );
@@ -2438,6 +2338,7 @@ impl ThreadManagerState {
             options,
             auth_manager,
             agent_control,
+            agent_transition: _,
             parent_thread_id,
             forked_from_thread_id,
             fork_persistence,
@@ -2486,6 +2387,12 @@ impl ThreadManagerState {
             }
         };
         let session_reserved_thread_id = (!is_resumed_thread).then_some(thread_id);
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "owner-identity",
+            immediate_parent_thread_id,
+            Some(thread_id),
+        );
         if let Some(parent_thread_id) = immediate_parent_thread_id {
             self.ensure_thread_not_hard_delete_fenced(parent_thread_id)
                 .await?;
@@ -2566,6 +2473,12 @@ impl ThreadManagerState {
             starting.retain(|runtime| runtime.strong_count() != 0);
             starting.push(Arc::downgrade(&source_changed_during_startup));
         }
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "session-spawn",
+            immediate_parent_thread_id,
+            Some(thread_id),
+        );
         let session_spawn = Session::spawn(SessionSpawnArgs {
             config,
             allow_provider_model_fallback,
@@ -2609,6 +2522,12 @@ impl ThreadManagerState {
                 codex_sandboxing::WindowsSandboxProxySettingsMode::Reconcile,
         })
         .await;
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "session-returned",
+            immediate_parent_thread_id,
+            Some(thread_id),
+        );
         let (session, io) = match session_spawn {
             Ok(spawned) => spawned,
             Err(error) => {
@@ -2632,6 +2551,12 @@ impl ThreadManagerState {
         {
             session.services.mcp_runtime.enable_full_access_form_input();
         }
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "finalize",
+            immediate_parent_thread_id,
+            Some(thread_id),
+        );
         let finalized = match self
             .finalize_thread_spawn(
                 session,
@@ -2651,6 +2576,12 @@ impl ThreadManagerState {
             }
         };
         let new_thread = finalized.new_thread;
+        #[cfg(test)]
+        self.record_startup_before_delivery_for_tests(
+            "registered",
+            immediate_parent_thread_id,
+            Some(new_thread.thread_id),
+        );
         if source_changed_during_startup.load(Ordering::Acquire) {
             new_thread.thread.session.request_mcp_runtime_refresh();
         }

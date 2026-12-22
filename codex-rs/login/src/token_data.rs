@@ -131,7 +131,7 @@ pub fn parse_jwt_expiration(
     let claims: StandardJwtClaims = decode_jwt_payload(jwt)?;
     Ok(claims
         .exp
-        .and_then(|exp| codex_utils_time::Timestamp::from_timestamp(exp, 0)))
+        .and_then(|exp| codex_utils_time::Timestamp::from_timestamp(exp, /*nanoseconds*/ 0)))
 }
 
 pub fn parse_chatgpt_jwt_claims(jwt: &str) -> Result<IdTokenInfo, IdTokenInfoError> {

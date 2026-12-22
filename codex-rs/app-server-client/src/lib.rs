@@ -219,6 +219,7 @@ impl InProcessClientStartArgs {
     /// Builds initialize params from caller-provided metadata.
     pub fn initialize_params(&self) -> InitializeParams {
         let capabilities = InitializeCapabilities {
+            process_indeterminate: true,
             experimental_api: self.experimental_api,
             request_attestation: false,
             extensions: None,
@@ -785,6 +786,8 @@ mod tests {
     use futures::StreamExt;
     use pretty_assertions::assert_eq;
     use std::ops::Deref;
+    #[cfg(unix)]
+    use std::os::unix::fs::PermissionsExt;
     use std::path::Path;
     use tempfile::TempDir;
     use tokio::net::TcpListener;
@@ -845,7 +848,13 @@ mod tests {
         session_source: SessionSource,
         channel_capacity: usize,
     ) -> TestClient {
-        let codex_home = TempDir::new().expect("temp dir");
+        #[cfg(unix)]
+        let codex_home = tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir();
+        #[cfg(not(unix))]
+        let codex_home = TempDir::new();
+        let codex_home = codex_home.expect("create private test Codex home");
         let config = Arc::new(build_test_config_for_codex_home(codex_home.path()).await);
         let state_db = init_state_db(config.as_ref())
             .await
@@ -1571,6 +1580,298 @@ mod tests {
         client.shutdown().await.expect("shutdown should complete");
     }
 
+    const MALFORMED_LIFECYCLE_METHODS: [&str; 4] = [
+        "turn/started",
+        "item/started",
+        "item/completed",
+        "turn/completed",
+    ];
+    const LIFECYCLE_PAYLOAD_SENTINEL: &str = "private-lifecycle-test-payload";
+
+    fn malformed_lifecycle_notification(method: &str) -> JSONRPCMessage {
+        JSONRPCMessage::Notification(codex_app_server_protocol::JSONRPCNotification {
+            method: method.to_string(),
+            params: Some(serde_json::json!({
+                "untrustedPayload": LIFECYCLE_PAYLOAD_SENTINEL,
+            })),
+        })
+    }
+
+    fn unknown_lifecycle_extension() -> JSONRPCMessage {
+        JSONRPCMessage::Notification(codex_app_server_protocol::JSONRPCNotification {
+            method: "future/extension".to_string(),
+            params: Some(serde_json::json!({
+                "untrustedPayload": LIFECYCLE_PAYLOAD_SENTINEL,
+            })),
+        })
+    }
+
+    fn lifecycle_test_initialize_response(id: RequestId) -> JSONRPCMessage {
+        JSONRPCMessage::Response(JSONRPCResponse {
+            id,
+            result: serde_json::json!({
+                "userAgent": "codex_cli_rs/9.8.7-test (Test OS; x86_64) rust",
+                "codexHome": "/server/.codex",
+            }),
+        })
+    }
+
+    async fn write_websocket_batch<S>(
+        websocket: &mut tokio_tungstenite::WebSocketStream<S>,
+        messages: Vec<JSONRPCMessage>,
+    ) where
+        S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
+    {
+        // Queue the small ordered batch before the explicit flush.
+        for message in messages {
+            websocket
+                .feed(Message::Text(
+                    serde_json::to_string(&message)
+                        .expect("message should serialize")
+                        .into(),
+                ))
+                .await
+                .expect("message should queue");
+        }
+        websocket.flush().await.expect("batch should flush");
+    }
+
+    async fn expect_remote_lifecycle_transport_closed<S>(
+        websocket: &mut tokio_tungstenite::WebSocketStream<S>,
+    ) where
+        S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
+    {
+        let frame = timeout(Duration::from_secs(/* secs */ 2), websocket.next())
+            .await
+            .expect("rejected connection should close before timeout");
+        assert!(
+            matches!(frame, None | Some(Err(_)) | Some(Ok(Message::Close(_)))),
+            "rejected connection must not send a later application message"
+        );
+    }
+
+    #[tokio::test]
+    async fn remote_initialize_rejects_malformed_lifecycle_and_preserves_extensions() {
+        for method in MALFORMED_LIFECYCLE_METHODS {
+            let (peer_done_tx, peer_done_rx) = tokio::sync::oneshot::channel();
+            let websocket_url = start_test_remote_server(move |mut websocket| async move {
+                let JSONRPCMessage::Request(request) = read_websocket_message(&mut websocket).await
+                else {
+                    panic!("expected initialize request");
+                };
+                assert_eq!(request.method, "initialize");
+                write_websocket_batch(
+                    &mut websocket,
+                    vec![
+                        unknown_lifecycle_extension(),
+                        malformed_lifecycle_notification(method),
+                        lifecycle_test_initialize_response(request.id),
+                    ],
+                )
+                .await;
+                expect_remote_lifecycle_transport_closed(&mut websocket).await;
+                peer_done_tx.send(()).expect("peer should report closure");
+            })
+            .await;
+
+            let error =
+                match RemoteAppServerClient::connect(test_remote_connect_args(websocket_url)).await
+                {
+                    Ok(client) => {
+                        client
+                            .shutdown()
+                            .await
+                            .expect("unexpected client should close");
+                        panic!("malformed lifecycle must reject initialization");
+                    }
+                    Err(error) => error,
+                };
+            assert_eq!(error.kind(), ErrorKind::InvalidData);
+            assert_eq!(
+                error.to_string(),
+                format!("malformed critical App Server lifecycle notification: {method}")
+            );
+            assert!(!error.to_string().contains(LIFECYCLE_PAYLOAD_SENTINEL));
+            timeout(Duration::from_secs(/* secs */ 2), peer_done_rx)
+                .await
+                .expect("peer should finish before timeout")
+                .expect("peer task should complete its assertions");
+        }
+
+        let (peer_done_tx, peer_done_rx) = tokio::sync::oneshot::channel();
+        let websocket_url = start_test_remote_server(move |mut websocket| async move {
+            let JSONRPCMessage::Request(request) = read_websocket_message(&mut websocket).await
+            else {
+                panic!("expected initialize request");
+            };
+            assert_eq!(request.method, "initialize");
+            let valid_notification = serde_json::from_value(
+                serde_json::to_value(item_completed_notification("valid pending lifecycle"))
+                    .expect("notification should serialize"),
+            )
+            .expect("notification should convert to JSON-RPC");
+            write_websocket_batch(
+                &mut websocket,
+                vec![
+                    unknown_lifecycle_extension(),
+                    JSONRPCMessage::Notification(valid_notification),
+                    lifecycle_test_initialize_response(request.id),
+                ],
+            )
+            .await;
+            let JSONRPCMessage::Notification(notification) =
+                read_websocket_message(&mut websocket).await
+            else {
+                panic!("expected initialized notification");
+            };
+            assert_eq!(notification.method, "initialized");
+            expect_remote_lifecycle_transport_closed(&mut websocket).await;
+            peer_done_tx.send(()).expect("peer should report closure");
+        })
+        .await;
+        let mut client = RemoteAppServerClient::connect(test_remote_connect_args(websocket_url))
+            .await
+            .expect("unknown extension must preserve a valid initialize handshake");
+        let event = timeout(Duration::from_secs(/* secs */ 2), client.next_event())
+            .await
+            .expect("valid pending lifecycle should arrive before timeout")
+            .expect("valid pending lifecycle should be retained");
+        assert!(matches!(
+            event,
+            AppServerEvent::ServerNotification(notification)
+                if matches!(
+                    notification.as_ref(),
+                    ServerNotification::ItemCompleted(notification)
+                        if matches!(
+                            &notification.item,
+                            codex_app_server_protocol::ThreadItem::AgentMessage { text, .. }
+                                if text == "valid pending lifecycle"
+                        )
+                )
+        ));
+        client.shutdown().await.expect("valid client should close");
+        timeout(Duration::from_secs(/* secs */ 2), peer_done_rx)
+            .await
+            .expect("peer should finish before timeout")
+            .expect("peer task should complete its assertions");
+    }
+
+    #[tokio::test]
+    async fn remote_malformed_lifecycle_fails_pending_requests_and_stops_later_terminals() {
+        for bounded in [false, true] {
+            for method in MALFORMED_LIFECYCLE_METHODS {
+                let (peer_done_tx, peer_done_rx) = tokio::sync::oneshot::channel();
+                let websocket_url = start_test_remote_server(move |mut websocket| async move {
+                    expect_remote_initialize(&mut websocket).await;
+                    let JSONRPCMessage::Request(request) =
+                        read_websocket_message(&mut websocket).await
+                    else {
+                        panic!("expected account/read request");
+                    };
+                    assert_eq!(request.method, "account/read");
+                    let before_gap = serde_json::from_value(
+                        serde_json::to_value(agent_message_delta_notification("before-gap"))
+                            .expect("notification should serialize"),
+                    )
+                    .expect("notification should convert to JSON-RPC");
+                    let later_terminal = serde_json::from_value(
+                        serde_json::to_value(turn_completed_notification())
+                            .expect("notification should serialize"),
+                    )
+                    .expect("notification should convert to JSON-RPC");
+                    write_websocket_batch(
+                        &mut websocket,
+                        vec![
+                            unknown_lifecycle_extension(),
+                            JSONRPCMessage::Notification(before_gap),
+                            malformed_lifecycle_notification(method),
+                            JSONRPCMessage::Notification(later_terminal),
+                            JSONRPCMessage::Response(JSONRPCResponse {
+                                id: request.id,
+                                result: serde_json::to_value(GetAccountResponse {
+                                    account: None,
+                                    requires_openai_auth: false,
+                                })
+                                .expect("response should serialize"),
+                            }),
+                        ],
+                    )
+                    .await;
+                    expect_remote_lifecycle_transport_closed(&mut websocket).await;
+                    peer_done_tx.send(()).expect("peer should report closure");
+                })
+                .await;
+                let args = test_remote_connect_args(websocket_url);
+                let mut client = if bounded {
+                    RemoteAppServerClient::connect_with_bounded_events(
+                        args, /* event_channel_capacity */ 1,
+                    )
+                    .await
+                } else {
+                    RemoteAppServerClient::connect(args).await
+                }
+                .expect("remote client should connect");
+
+                // Do not drain events until the registered request fails. The
+                // valid prefix therefore occupies the bounded capacity-one queue.
+                let error = timeout(
+                    Duration::from_secs(/* secs */ 2),
+                    client.request(ClientRequest::GetAccount {
+                        request_id: RequestId::String("pending-lifecycle".to_string()),
+                        params: codex_app_server_protocol::GetAccountParams {
+                            refresh_token: false,
+                        },
+                    }),
+                )
+                .await
+                .expect("pending request should finish before timeout")
+                .expect_err("malformed lifecycle must fail the pending request");
+                assert_eq!(error.kind(), ErrorKind::InvalidData);
+                let expected_message =
+                    format!("malformed critical App Server lifecycle notification: {method}");
+                assert_eq!(error.to_string(), expected_message);
+                assert!(!error.to_string().contains(LIFECYCLE_PAYLOAD_SENTINEL));
+
+                let before_gap = timeout(Duration::from_secs(/* secs */ 2), client.next_event())
+                    .await
+                    .expect("queued prefix should arrive before timeout")
+                    .expect("queued prefix should be retained");
+                assert!(matches!(
+                    before_gap,
+                    AppServerEvent::ServerNotification(notification)
+                        if matches!(
+                            notification.as_ref(),
+                            ServerNotification::AgentMessageDelta(notification)
+                                if notification.delta == "before-gap"
+                        )
+                ));
+                let terminal = timeout(Duration::from_secs(/* secs */ 2), client.next_event())
+                    .await
+                    .expect("disconnect should arrive before timeout")
+                    .expect("disconnect must precede event-stream closure");
+                assert!(matches!(
+                    terminal,
+                    AppServerEvent::Disconnected { message } if message == expected_message
+                ));
+                assert!(
+                    timeout(Duration::from_secs(/* secs */ 2), client.next_event())
+                        .await
+                        .expect("event stream should close before timeout")
+                        .is_none(),
+                    "no later valid terminal may cross the malformed lifecycle gap"
+                );
+                client
+                    .shutdown()
+                    .await
+                    .expect("disconnected client should close");
+                timeout(Duration::from_secs(/* secs */ 2), peer_done_rx)
+                    .await
+                    .expect("peer should finish before timeout")
+                    .expect("peer task should complete its assertions");
+            }
+        }
+    }
+
     #[tokio::test]
     async fn remote_notifications_arrive_over_websocket() {
         let websocket_url = start_test_remote_server(|mut websocket| async move {
@@ -1734,7 +2035,7 @@ mod tests {
         .await;
         let mut client = RemoteAppServerClient::connect_with_bounded_events(
             test_remote_connect_args(websocket_url),
-            1,
+            /*event_channel_capacity*/ 1,
         )
         .await
         .expect("bounded remote client should connect");

@@ -21,12 +21,25 @@ jobs:
           persist-credentials: false
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
+      - name: Verify frozen source and fixture identities
+        run: |
+          sha256sum --check --strict <<'SHA256'
+          cfcf1683ec971411a7918f85ad582ac4d8444ad05ec9b892d2989b0462c61798  codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
+          493e9d9098b207bac6eb13bb52db49d5453b7b3f44305f4814cc6ba6a5bdafa4  research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py
+          bf9e4a718085ec09d37aacc912b22f1ec4fb66188743d3c56f30929a6940aa06  research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py
+          0850ee825ba511547a18b5fc847b619f676bbbe9dc92f65fd082176b03d8ac75  research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py
+          9a19b93dda8e784dfc8e326a1d29b67b14e170280ac0327171fc68fd2b76d1c9  research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py
+          5bade4f62b92ce0159fa2cf34fcd2054e57b7412eb7513e026e1d6d3ce945949  research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json
+          0d4996bc0f4d6e69797a812e5399c9e0e9146e8cc1fd09ebfb3a8c776f5e3693  research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001
+          31b868b56e85d2962aad161495be0ad77c9892fbb292c2281f46d3cfbc128278  research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003
+          97c6eef55df9f48a002f696b78f7ebc3743450aaf92ffab7541005c232957630  research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001
+          SHA256
       - name: Codespell
         uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
         with:
           ignore_words_file: .codespellignore
-          # These three exact V6 objects are compressed bytes or hash-bound payloads, not prose.
-          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+          # Frozen multilingual source and encoded payloads retain their exact bytes.
+          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json,./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py,./research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py,./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py,./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py,./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json,./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001,./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003,./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

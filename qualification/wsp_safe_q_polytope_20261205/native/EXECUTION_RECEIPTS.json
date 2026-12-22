@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.retained-original-tool-receipts.v1",
+  "saved_utc": "2026-12-05T00:46:40.736Z",
+  "receipts": {
+    "safe_native_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import sys,pathlib,base64,hashlib,tarfile,io,os,runpy\\nos.umask(0o077)\\nb=base64.b64decode(sys.stdin.read(),validate=True)\\nassert len(b)==32647 and hashlib.sha256(b).hexdigest()=='f175e4b3ff67d2914142d397e8c98c023eec149f8eb1bc43c110c1f7be67dabc'\\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-safe-action-native-20261204-v1');r.mkdir(mode=0o700,exist_ok=False)\\nallowed=set([\\\"native_once.py\\\",\\\"independent_graph.py\\\",\\\"owned_cleanup.py\\\",\\\"PLAN.md\\\",\\\"prepare_native.py\\\",\\\"PLAN.json\\\"])\\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:gz') as t:\\n members=t.getmembers();assert len(members)==len(allowed) and {m.name for m in members}==allowed\\n for m in members:\\n  assert m.isfile()\\n  with (r/m.name).open('xb') as f:f.write(t.extractfile(m).read())\\nassert hashlib.sha256((r/'PLAN.json').read_bytes()).hexdigest()=='4dda4dd57879d90b7f381525bfb6508fb513b2b88a52cce144ca5ca531179c67'\\nsys.path.insert(0,str(r));sys.argv=[str(r/'native_once.py')];runpy.run_path(sys.argv[0],run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796430117643,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243943b0b-e37d-c584\",\n    \"idempotency_key\": \"wsp-train64-safe-action-native-20261204-v1-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243943b0b-e37d-c584\",\n    \"request_digest\": \"83b708bd0a988908e450a5c05b58e1cc6f13220b5b4187d3aff9814f03c4a81a\",\n    \"request_fingerprint\": 9491064347726219528,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243943b0b-e37d-c584\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243943b0b-e37d-c584\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "safe_native_read_0": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243943b0b-e37d-c584\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c657465645f776f726c6473223a20322c20226e61746976655f63616c6c73223a20317d0a7b22636f6d706c657465645f776f726c6473223a20342c20226e61746976655f63616c6c73223a20327d0a7b22636f6d706c657465645f776f726c6473223a20362c20226e61746976655f63616c6c73223a20337d0a7b22636f6d706c657465645f776f726c6473223a20382c20226e61746976655f63616c6c73223a20347d0a7b22636f6d706c657465645f776f726c6473223a2031302c20226e61746976655f63616c6c73223a20357d0a7b22636f6d706c657465645f776f726c6473223a2031322c20226e61746976655f63616c6c73223a20367d0a7b22636f6d706c657465645f776f726c6473223a2031342c20226e61746976655f63616c6c73223a20377d0a7b22636f6d706c657465645f776f726c6473223a2031362c20226e61746976655f63616c6c73223a20387d0a7b22636f6d706c657465645f776f726c6473223a2031382c20226e61746976655f63616c6c73223a20397d0a7b22636f6d706c657465645f776f726c6473223a2032302c20226e61746976655f63616c6c73223a2031307d0a7b22636f6d706c657465645f776f726c6473223a2032322c20226e61746976655f63616c6c73223a2031317d0a7b22636f6d706c657465645f776f726c6473223a2032342c20226e61746976655f63616c6c73223a2031327d0a7b22636f6d706c657465645f776f726c6473223a2032362c20226e61746976655f63616c6c73223a2031337d0a7b22636f6d706c657465645f776f726c6473223a2032382c20226e61746976655f63616c6c73223a2031347d0a7b22636f6d706c657465645f776f726c6473223a2033302c20226e61746976655f63616c6c73223a2031357d0a7b22636f6d706c657465645f776f726c6473223a2033322c20226e61746976655f63616c6c73223a2031367d0a7b22636f6d706c657465645f776f726c6473223a2033342c20226e61746976655f63616c6c73223a2031377d0a7b22636f6d706c657465645f776f726c6473223a2033362c20226e61746976655f63616c6c73223a2031387d0a7b22636f6d706c657465645f776f726c6473223a2033382c20226e61746976655f63616c6c73223a2031397d0a7b22636f6d706c657465645f776f726c6473223a2034302c20226e61746976655f63616c6c73223a2032307d0a7b22636f6d706c657465645f776f726c6473223a2034322c20226e61746976655f63616c6c73223a2032317d0a7b22636f6d706c657465645f776f726c6473223a2034342c20226e61746976655f63616c6c73223a2032327d0a7b22636f6d706c657465645f776f726c6473223a2034362c20226e61746976655f63616c6c73223a2032337d0a7b22636f6d706c657465645f776f726c6473223a2034382c20226e61746976655f63616c6c73223a2032347d0a7b22636f6d706c657465645f776f726c6473223a2035302c20226e61746976655f63616c6c73223a2032357d0a7b22636f6d706c657465645f776f726c6473223a2035322c20226e61746976655f63616c6c73223a2032367d0a7b22636f6d706c657465645f776f726c6473223a2035342c20226e61746976655f63616c6c73223a2032377d0a7b22636f6d706c657465645f776f726c6473223a2035362c20226e61746976655f63616c6c73223a2032387d0a7b22636f6d706c657465645f776f726c6473223a2035382c20226e61746976655f63616c6c73223a2032397d0a7b22636f6d706c657465645f776f726c6473223a2036302c20226e61746976655f63616c6c73223a2033307d0a7b22636f6d706c657465645f776f726c6473223a2036322c20226e61746976655f63616c6c73223a2033317d0a7b22636f6d706c657465645f776f726c6473223a2036342c20226e61746976655f63616c6c73223a2033327d0a7b22737461747573223a2022434f4d50415249534f4e5f434f4d504c45544544222c20226e61746976655f7175616c6974795f7175616c6966696564223a20747275652c202272656365697074223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d747261696e36342d736166652d616374696f6e2d6e61746976652d32303236313230342d76312f6f75747075742f524553554c542e6a736f6e222c20226279746573223a203238363736342c2022736861323536223a202230653964343531386237333763323763376237633338666363366631373630643532623835616130653830333962643163623465343765326365373332323930227d2c20226e61746976655f63616c6c73223a2033322c202277616c6c5f7365636f6e6473223a2031372e36373134313532323630313031342c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1774,\n    \"offset\": 0,\n    \"size\": 1774,\n    \"text\": \"{\\\"completed_worlds\\\": 2, \\\"native_calls\\\": 1}\\n{\\\"completed_worlds\\\": 4, \\\"native_calls\\\": 2}\\n{\\\"completed_worlds\\\": 6, \\\"native_calls\\\": 3}\\n{\\\"completed_worlds\\\": 8, \\\"native_calls\\\": 4}\\n{\\\"completed_worlds\\\": 10, \\\"native_calls\\\": 5}\\n{\\\"completed_worlds\\\": 12, \\\"native_calls\\\": 6}\\n{\\\"completed_worlds\\\": 14, \\\"native_calls\\\": 7}\\n{\\\"completed_worlds\\\": 16, \\\"native_calls\\\": 8}\\n{\\\"completed_worlds\\\": 18, \\\"native_calls\\\": 9}\\n{\\\"completed_worlds\\\": 20, \\\"native_calls\\\": 10}\\n{\\\"completed_worlds\\\": 22, \\\"native_calls\\\": 11}\\n{\\\"completed_worlds\\\": 24, \\\"native_calls\\\": 12}\\n{\\\"completed_worlds\\\": 26, \\\"native_calls\\\": 13}\\n{\\\"completed_worlds\\\": 28, \\\"native_calls\\\": 14}\\n{\\\"completed_worlds\\\": 30, \\\"native_calls\\\": 15}\\n{\\\"completed_worlds\\\": 32, \\\"native_calls\\\": 16}\\n{\\\"completed_worlds\\\": 34, \\\"native_calls\\\": 17}\\n{\\\"completed_worlds\\\": 36, \\\"native_calls\\\": 18}\\n{\\\"completed_worlds\\\": 38, \\\"native_calls\\\": 19}\\n{\\\"completed_worlds\\\": 40, \\\"native_calls\\\": 20}\\n{\\\"completed_worlds\\\": 42, \\\"native_calls\\\": 21}\\n{\\\"completed_worlds\\\": 44, \\\"native_calls\\\": 22}\\n{\\\"completed_worlds\\\": 46, \\\"native_calls\\\": 23}\\n{\\\"completed_worlds\\\": 48, \\\"native_calls\\\": 24}\\n{\\\"completed_worlds\\\": 50, \\\"native_calls\\\": 25}\\n{\\\"completed_worlds\\\": 52, \\\"native_calls\\\": 26}\\n{\\\"completed_worlds\\\": 54, \\\"native_calls\\\": 27}\\n{\\\"completed_worlds\\\": 56, \\\"native_calls\\\": 28}\\n{\\\"completed_worlds\\\": 58, \\\"native_calls\\\": 29}\\n{\\\"completed_worlds\\\": 60, \\\"native_calls\\\": 30}\\n{\\\"completed_worlds\\\": 62, \\\"native_calls\\\": 31}\\n{\\\"completed_worlds\\\": 64, \\\"native_calls\\\": 32}\\n{\\\"status\\\": \\\"COMPARISON_COMPLETED\\\", \\\"native_quality_qualified\\\": true, \\\"receipt\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-train64-safe-action-native-20261204-v1/output/RESULT.json\\\", \\\"bytes\\\": 286764, \\\"sha256\\\": \\\"0e9d4518b737c27c7b7c38fcc6f1760d52b85aa0e8039bd1cb4e47e2ce732290\\\"}, \\\"native_calls\\\": 32, \\\"wall_seconds\\\": 17.67141522601014, \\\"error\\\": null}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "safe_native_final_0": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1796430136511,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243943b0b-e37d-c584\",\n  \"launch_nonce\": \"32b1b585124032902cf3b9393ac4ee98\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1774,\n      \"stored\": 1774\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "safe_native_final_1": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/state/wsp-train64-safe-action-native-20261204-v1/output/RESULT.json\",\"sha256\":\"0e9d4518b737c27c7b7c38fcc6f1760d52b85aa0e8039bd1cb4e47e2ce732290\",\"size\":286764,\"version\":\"66306:27179981:286764:1796430136438014479:1796430136438014479\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "safe_native_result_chunk_3_initial_failure": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  },
+  "missing_store_keys": []
+}

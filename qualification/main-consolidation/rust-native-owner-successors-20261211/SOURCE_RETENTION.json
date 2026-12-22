@@ -1,0 +1,2577 @@
+{
+  "schema": "hepta.rust-native-owner-successors.retention.v1",
+  "status": "reviewed_publication_candidate_required_checks_pending",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "expected_pr": 8402,
+  "first_parent": "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+  "main_preflight": "492c8b654d929e0ff88c8991659edf93e3b4ee92",
+  "source_tree_before_evidence": "15eafc3bd787c140c39e076123c99a3550436288",
+  "source_codex_rs_tree": "d91c5a97df2575cb9c013652e58b0ceda06b5f6c",
+  "history": {
+    "parents": [
+      "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+      "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+      "ab5d15b93dc148e6afac88d36c9c52d0d5dca3db",
+      "ea5b4be1c1c5dcae1f455fd9f5757f68fb304097",
+      "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+      "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "8378004dc472a8c556829104a23696b08856920d",
+      "a98882bd3a37ced70405b61ab76a17142fa8b16e",
+      "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "ea49074f28b4e8daaaba6b980d2eba2621738205",
+      "a44195e1607861c9b406a06915d5387dca975fdc",
+      "2fbc38730796ce8638d5cde13a5670732eda03b1"
+    ],
+    "original_new_nodes": [
+      "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+      "2fbc38730796ce8638d5cde13a5670732eda03b1",
+      "3cdc34cf38b7b0c3e3ac4ddacf238675b7975880",
+      "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "667c4f0f7e91c7357901d6abe7963979b98809c0",
+      "6d8c722489c7fd3ba2464c7dbe097f7a9434fa75",
+      "8378004dc472a8c556829104a23696b08856920d",
+      "8399a2f23eee0bd7c2e84e236394e31c98af799a",
+      "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+      "904e9608d4c950d512d8b38f11b49cc1380a9150",
+      "9234c03625702b6ceeca17c3a70687216c6b1393",
+      "94c59d48010ba5908381ac1d28f1951f16ff0b04",
+      "97a16bf6f02345f886e5715d9cf3207a3cd6e931",
+      "a44195e1607861c9b406a06915d5387dca975fdc",
+      "a98882bd3a37ced70405b61ab76a17142fa8b16e",
+      "ab5d15b93dc148e6afac88d36c9c52d0d5dca3db",
+      "d4a9f50da88b5ca86adf09aaa82d1b04f59b88bd",
+      "e96dbb25241f8de5587f12f02d76e01bb55fee8f",
+      "ea49074f28b4e8daaaba6b980d2eba2621738205",
+      "ea5b4be1c1c5dcae1f455fd9f5757f68fb304097",
+      "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "f0686548475a3c74252551522c5fe5aaab1f840c",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+      "f76f4d715a0d797602915277d2d2cf2a399b80d6",
+      "fe6fbf67f21696d14b7c2a92de3faa41854f2f06"
+    ],
+    "original_new_node_count": 26,
+    "full_added_parent_closure": [
+      "002ffead5afa110419d3e429c565112c8ceb5ab8",
+      "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "03fdb651248ce9db2eee091c736b89c678bd888c",
+      "04811258b703cc6a865d82ca9b9dfcac4ece7e2c",
+      "08131400f9d37a9788cb040a459c7f1959a2569e",
+      "08c11e9306b9d31375f5e7915fd09aba858b1182",
+      "0bcb7f6da842d7a1e7f38c9214b7bba14e93b13a",
+      "0d54222431bc9474ac063df3f18eb8a83a4ef2fe",
+      "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+      "16d4d2cc868b6f5315d41410a7e17abd9b113286",
+      "19a6368b4a9b671cda7cb40f815a94ae512a4934",
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "1cdfe7188d9a66f47a89c5d8261e02575fd569d0",
+      "1edd4fc328e35103539b7ec57a6055a278fc1397",
+      "1f53dbb7b34b622ea68947f21635201d868cb665",
+      "1f89fb0e918298a60e4e619244a67627a226a16d",
+      "21df11d336afc1ca441b0b84357bb96d08884639",
+      "2262579d572c37f80385ed5ec290e6c81a18a058",
+      "22b55227b758b90ba0078afc915f9fc7272ba5cd",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "2847a085e9e3a99cb9542ef6083d0365d366d95f",
+      "290e36f680bf0d90245f1a8f77af051a8106bd34",
+      "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "2cefb058eef10e9caa745dbf490180b0afdaeb51",
+      "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "2fbc38730796ce8638d5cde13a5670732eda03b1",
+      "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+      "32788ab5acbdd33e6f067caef62b4d08d66b8a6e",
+      "32b0695a0b5b41562eac4a2c3033d7758104d896",
+      "334edfbecaeb394de846bf1a535a85ba4c63f0d4",
+      "3418be5804b372c073be4b4f9e2c622d5d6ffca1",
+      "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+      "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9",
+      "3690b694da78f1512f64b0730aa15d147d622986",
+      "38fdaae86f96694426e83d61187a93a6c4c5de21",
+      "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+      "3a001eaa79bdfc149d42afbd3120a327c80a1939",
+      "3a1e2ef4e80d942210d4d4e47b813b16cef9514b",
+      "3ada278dcb36b0074af469842b4e1f9b1aa97523",
+      "3bef7d0b3cc10c5479e523692a6cfd9a0ac411e9",
+      "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+      "3c5f3cccf670c3e34ccd343ea5405313c936b0dc",
+      "3c75761010907cf9121e4e43bf93febed83882fc",
+      "3cdc34cf38b7b0c3e3ac4ddacf238675b7975880",
+      "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+      "3d5ef0b536ddd5cc4c963bcd3c05faa42530b8e4",
+      "3f17dccd9838952a4266493ccfd9cad511ae8fe8",
+      "403a2a9a4cead41c6f2abd36bfbae05ad9b4761e",
+      "4083befe3a7e70989b8210a4e11542416196252e",
+      "415b8d838b53e5aa3a4c3ac1e34d00d9f1227e6f",
+      "41e931d0a5265f8e0765c2b335246b650c80827e",
+      "420964983ada737347baa8312e62578db2232abf",
+      "429c7022fe57ead70ba69874abf22ffe26614116",
+      "435cf028c49135adfd768c0a41f9d0529fe408fa",
+      "4415504f4af669f63c360f38674cd23ffe6ed9b8",
+      "44588acf564a92f706946fc872e27fdb52862be4",
+      "452ccf48ab12bf95e0eba846677e72c95eb52a33",
+      "46311378ca1001e2e37085c66b56c6458999c975",
+      "48acaf2ada2496818e63a5d43ecb9c03c1de532d",
+      "49ec042918609bdf261e65867170c595272e2ea4",
+      "4a2416162d1b892876590b15aaccb158a405bacb",
+      "4a6b1a5ca991ced1357065aae7d7f825df39a42a",
+      "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "4bf22998bec10ab1b1fcb122f81dc0fbb7eb3a0a",
+      "4cbce1aca3299ae252c515e7841d4c98e690ebbd",
+      "4e022705bb6e1870305b8384311ed0330f943eba",
+      "4f353d9d302b610d67b583f51f14a0971937a899",
+      "4f4242a22947e7d3a7b344e0cf5600a0f93b50cf",
+      "4f74f4222e9433f1e25f8a04e2ab3b70ac0b1a10",
+      "4fbd0c7df98d5ad355d89fd9907a705db296947f",
+      "505a21d6f1751b88b30ee94d139f9e06b916537f",
+      "511f0aecda214f6b5cd24060c869e52db4f5606a",
+      "514b657f3cdf0e02632952c194e184a075678982",
+      "51ab8b4f334bddadbb85ab465f8875b994aa737b",
+      "550cb85113c714a260adf2f38fef804ef17fba0c",
+      "55557102871e08cec84b19178858a210acae42de",
+      "55f4e05cdad7a34f1e2d5767954d1d01afb8cef9",
+      "56d7842ccacc2bd5a65ff26d33565f804acc051e",
+      "584a3e2b974103aa7c0f987f8951162836a88869",
+      "5886ba59e4729ef986b2b52a9d3c1c746d85c6d6",
+      "589d39e6e39a7017beb5e14091cdd7cb4752ea04",
+      "59cce2cf303869610d0470b62e5479313387612d",
+      "5b5e8f97a15eba2f9eab85af5b8d91da98eea240",
+      "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64",
+      "5d414c73ba9f4065d0e1aa2622def539148001d8",
+      "5f649aeadd5985feb288a340eb8bdce96f35ae61",
+      "60c85435a05ecc830970f7b5f4e99d495c0245fc",
+      "615dc2e0adea4d961c658c7f9908e8bd1034bad9",
+      "62fab7439f53d23c4b0129485a9a947f740bf75f",
+      "63c397ce9a20c882adaec2d9937f1e3e95603f74",
+      "65275f1c1c3c6452c216c529541cb834ebca40e8",
+      "6595a353e047aeaf3e97b4b462c5616afc1ba351",
+      "66393810f1fdb3d45730a2b151a5f7577ae625f1",
+      "667c4f0f7e91c7357901d6abe7963979b98809c0",
+      "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+      "674d37b241e814ec241f95dc234a355da1db7fe8",
+      "6bd7fa074846b7f322da618dd7a85d4495e54c72",
+      "6be73ea2ea440de16bab758b4f9a8bcb8880b2ed",
+      "6c1fe194ad5b99ffaf098321e40cc1439dc6c69e",
+      "6c268010bb34198b89723f32738c968ea856de3e",
+      "6d8c722489c7fd3ba2464c7dbe097f7a9434fa75",
+      "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+      "6f7fa3e5ff27a125420ae3c39970a15803e88aa9",
+      "6ffc2841466a86d0c9d51e931d6be075aaba37b0",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "7346ceeb13913770f5bc725cb5a645b3ba2dae30",
+      "734e74fd6ccf510ecfd82bbd47c28ff941e755a1",
+      "73766e6778ccd1f1e5d6fd1570b908b2f6f8b7e2",
+      "740c139c6699baece53ba69641efaa6894cb0bd6",
+      "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+      "74acb7ea4160a3d13d2a85880b61de6385626048",
+      "75177d20611f920675eae15faf3df85dac351961",
+      "77127afa1ba300932893112ca21c13e3fca7378c",
+      "78f1658e2fbf2dc9b54958e7dfc9814504cfb9b0",
+      "7901b5f3c4913e997e291884639cf5c025878949",
+      "797c0e2147eebe2c18e6b4c2914591c254044da3",
+      "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+      "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+      "83694d373385773c48e4ad600cc4cbea3ac430a3",
+      "8378004dc472a8c556829104a23696b08856920d",
+      "83884a2ece451ec8ada0f2bae952a1b91dfd7467",
+      "8399a2f23eee0bd7c2e84e236394e31c98af799a",
+      "83e2ca7f46e86c57df20b75ac8ed5021e0e296b1",
+      "8983da0c68a3296a737c851f2dc369ccf48fff60",
+      "8a044805a18153baa739cd669d4ad964d24f3025",
+      "8ba976be04d60d1d5c2b88fd5f350d4f0667cb10",
+      "8c2aff140e7d5bdffe1aaa4f497669e5ad263d69",
+      "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+      "8d689d861e0c3ffda7193276d23931c9858fa23b",
+      "8e58ace3d2ee57be12afee80e8b497da65fb0f48",
+      "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac",
+      "8ee8ff5d8e76cf89c1e37991ff62b9ec94087c60",
+      "8f44275b0081f9ada2f980ef454ce8404069baeb",
+      "90195fcd4284b2b887a41466cc192a8d0b748ab2",
+      "904e9608d4c950d512d8b38f11b49cc1380a9150",
+      "9234c03625702b6ceeca17c3a70687216c6b1393",
+      "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+      "94c59d48010ba5908381ac1d28f1951f16ff0b04",
+      "96617993352d9c8643f92049375df9df6bf727af",
+      "97a16bf6f02345f886e5715d9cf3207a3cd6e931",
+      "97b111fb99570a0beacf8af9677d5db491fb956c",
+      "97b68309df91b8292d400ecd232594a3bce1bee9",
+      "99bfa1ee300df15581df4f4f872be66e5d46b25c",
+      "99f1cfed26c5e262972c47c7c07144a54f5232e9",
+      "9a80492efa038559d6817d8f428cb0039046f550",
+      "9c90fd56b58995a96be8ba1594b7a7cbd975178c",
+      "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
+      "9d9859a6218ac9e7203378d2d458b358e79cd203",
+      "9e0ccd802e425e369934ac583b84117850eb8002",
+      "9e9f5422e1aeb7ab6c4f0fd822f365505dc5edc6",
+      "9eb83e6a9f5bb1fabc139ffbcf226a5a0bb18148",
+      "9fecc1e6185534c283fba5dc2e1bdc097132eb38",
+      "a0e1f4d7ab1837b8793ba42acc9871baad877bac",
+      "a44195e1607861c9b406a06915d5387dca975fdc",
+      "a468dec1a7b91e39c82b82f989c292853ce87294",
+      "a498a71556dc2176474ff2c1324438678ee5e8c6",
+      "a5047146488d9ea69fe08189c75d1f9e3c77e53b",
+      "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+      "a755056c3b8d4def860c56834bc3a72398099c8e",
+      "a76d1be5fde7d98fad884cbf3ac6ed08fa16e34d",
+      "a8569b1d7d1998e899ee8e80338277440c8e2164",
+      "a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9",
+      "a98882bd3a37ced70405b61ab76a17142fa8b16e",
+      "a9a4154f176700158909febac6c13483f78b71c6",
+      "a9b0064bfdb1bcf9778840c17b2c8cc437a39167",
+      "ab5d15b93dc148e6afac88d36c9c52d0d5dca3db",
+      "ab9a6b55167339b5184cebb6e2ca161da1deb3c2",
+      "ad515518143d4dcedca34450e00fcca294576958",
+      "aedf1534746862aa995b00f30dafd36a71a23d13",
+      "af2afe53bacd10f80943ab71601650f34d7fac38",
+      "af4784cdbdc057e9664c48dc3033f961f758d154",
+      "b13deaa10403b0b913be81a99b9385bd9f1b8450",
+      "b30f0f05d2f8cd8f2d3c9a2744da2cd76400e649",
+      "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+      "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+      "b6f2510b3e9989f55aeb417c3b090d4cabe1599e",
+      "b7f21b4183434807a9fb1315e8b9e85f3d2e86e1",
+      "b836a94c455296ce56f88bb289479613de96e15b",
+      "b8714618e3b5a193cc4095b1ef4a5f035f5c065a",
+      "ba4b7be2148e44dd5ce3df89819c857c2d042d4c",
+      "ba99e5596ce89f9ea7103aefa09dd4769c3b4cb9",
+      "be017ce1b95c2aeb6b1484baaa04298ded6552c5",
+      "c000e97dfd2a96623072749e6d1114f58047fd63",
+      "c1881346317d95864bde4869376b528f5546a77a",
+      "c261139d9471e83b98e603beb24fa555bf188c4d",
+      "c405650b4e45fee90ad2198a35421283e91b792a",
+      "c5a1f395ace340a11a2769257c696faecedb470f",
+      "c6fa7ce6e5f079e66bd1901a726589352317b6cc",
+      "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "ca093f8bed7a991a9f2fdfe41e37c8ca54db432f",
+      "cc7a8f08ef292b4031000e1f310174eb738bc249",
+      "cdaed3a9c907afbc53f2338e9d51efab885fff62",
+      "d003dfe5f61f0063e1e5bf4296fdb9f9efae6df8",
+      "d0a811c7c09b59416dbce3b4cff7b0818df1646f",
+      "d0ad498a28a1407fc3eba5553f11a58f32b0ff9e",
+      "d1244c96945877f1439a66f1fe48d3414295ac96",
+      "d124eb77381dca419a0ceba49167fe251171da82",
+      "d1ac2f1695c37626be28dc6aed92ac5ada2393d9",
+      "d1e96a606ee7c58df5f41b1c71925b04049b2da8",
+      "d2070d4207e70af354c455eb4559da7bcad8302b",
+      "d2db3752578119c8cf75adb03cfc618d7e5bd25d",
+      "d4a9f50da88b5ca86adf09aaa82d1b04f59b88bd",
+      "d6e3cb62bee061e9faf66040ed8172da7427b9c3",
+      "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+      "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "da19c845d7ed8b90647ad7604aa2e7e1924c2a95",
+      "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "dcaaca2a2c63c1e254112eae625c6191775d19e7",
+      "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "df91f237b1d65785b6d106bb0ce19cc1d137bd13",
+      "e54a90ed9dfecfd70a7116a6d3268dff96cc32be",
+      "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "e8f1a6a20ed0254abdbcc935f460c4b92dc27455",
+      "e959d3ae71f4443531784177347c71d1b2a5120d",
+      "e96dbb25241f8de5587f12f02d76e01bb55fee8f",
+      "e978f1f51a70073cf0c6a3fce5f545b6014031bd",
+      "ea49074f28b4e8daaaba6b980d2eba2621738205",
+      "ea5b4be1c1c5dcae1f455fd9f5757f68fb304097",
+      "ea6d60f4e5a9c53a3edf9bf98d9e0eba9fb67ddf",
+      "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "ecdfcf7f39ef29b3ccda666ca91c141bd42669d4",
+      "efb8a3a80181220351141cae2caec328cbb78b3c",
+      "f0686548475a3c74252551522c5fe5aaab1f840c",
+      "f169a8a479f63bf09fcfcfff86e49ffd9d6366dc",
+      "f195a43c973c0a314c9df14d8caebfc5242b462d",
+      "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+      "f39bcfd64708068e8a4e728d611d7885e2f16b16",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+      "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "f753d557f2d4aa5fb8a654d7d349d75b45eff67d",
+      "f76f4d715a0d797602915277d2d2cf2a399b80d6",
+      "f9d48a34f061b4c524fccd2bc826797c47eb7c9d",
+      "fa7aec810d880a2cbc5ffee5ecf969f1e4f3e91d",
+      "fc5c57c01ba1f4f4e1519ce073798e847b311b5c",
+      "fe6fbf67f21696d14b7c2a92de3faa41854f2f06"
+    ],
+    "full_added_parent_count": 238,
+    "new_groups": {
+      "native_sidecar": 18,
+      "provider_snapshot": 1,
+      "cargo_origin": 7
+    },
+    "main": "492c8b654d929e0ff88c8991659edf93e3b4ee92"
+  },
+  "native_successors": {
+    "schema": "hepta.combined7931-7927-cargo2941.qualified-publication-plan.v1",
+    "source_base_tree": "9ee37aa8f0db9e42e89eba979ff9955203081a93",
+    "qualified_source_tree": "e05e2532991ccffdf5e328c28c3514dcfd803dcc",
+    "codex_rs_tree": "f6cd1864921a697f16e9c41a353767d46289dd37",
+    "source_delta_count": 6,
+    "source_delta": [
+      {
+        "path": "codex-rs/hepta-evidence/src/lib.rs",
+        "mode": "100644",
+        "bytes": 5124,
+        "sha256": "d5f6cbbe7d78f7f854eaedc91cd0230896224e6b658a51208246eb3d0a7d9467",
+        "git_blob": "e7080c8ebaf5b377d9f8d97404667da54d271b1b",
+        "required_old_blob": "f35706fbded103e2c401110baeab06ae304f9510"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_store.rs",
+        "mode": "100644",
+        "bytes": 16434,
+        "sha256": "5b19985b74ce8fa72ee22243861a83318f4de6276411243ad631f809dafa87d6",
+        "git_blob": "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+        "required_old_blob": "e2edb4a6036d9387433b799e29377846e480b1da"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_turn_tests.rs",
+        "mode": "100644",
+        "bytes": 14508,
+        "sha256": "f836450127d61cea676443b017effc4cb9f777fdd3f1c7f58b54bfec3d0bce49",
+        "git_blob": "8dbc79fae6c6fbf29e949f7053e61ad11a497760",
+        "required_old_blob": null
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "sha256": "18e920c75e67fa7862293fd9c00afce3864b5ac0a602bcf8b07d51cb64f6c300",
+        "bytes": 8343,
+        "required_old_blob": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030",
+        "bytes": 11420,
+        "required_old_blob": null
+      },
+      {
+        "path": "scripts/test_hepta_native_feedback.py",
+        "mode": "100644",
+        "git_blob": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+        "sha256": "47b24db8df7e64d82961d62a2d16d9dd97e5d9e1f43f10e7735fc5b0d2d284ee",
+        "bytes": 26767,
+        "required_old_blob": "50116cd25f356494df8e7238eaed4d5b9b0d4b16"
+      }
+    ],
+    "original_source_postimages": 83,
+    "normal_passed": 1474,
+    "explicit_parent_passed": 4,
+    "default_ignored": 21,
+    "default_ignored_not_separately_exercised": 17,
+    "qualification_limit": "Linux x86_64 local native qualification; not hosted all-platform gates or all repository tests. Four selected original ignored parents executed separately; remaining ignored profiles and helpers are not counted as independent passes. Extra global-Dwarnings probe failed and is retained separately from successful current-policy tests-mode Clippy.",
+    "files": [
+      {
+        "path": "codex-rs/hepta-evidence/src/lib.rs",
+        "mode": "100644",
+        "bytes": 5124,
+        "sha256": "d5f6cbbe7d78f7f854eaedc91cd0230896224e6b658a51208246eb3d0a7d9467",
+        "git_blob": "e7080c8ebaf5b377d9f8d97404667da54d271b1b",
+        "required_old_blob": "f35706fbded103e2c401110baeab06ae304f9510",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/codex-rs/hepta-evidence/src/lib.rs"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_store.rs",
+        "mode": "100644",
+        "bytes": 16434,
+        "sha256": "5b19985b74ce8fa72ee22243861a83318f4de6276411243ad631f809dafa87d6",
+        "git_blob": "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+        "required_old_blob": "e2edb4a6036d9387433b799e29377846e480b1da",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/codex-rs/hepta-evidence/src/provider_store.rs"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_turn_tests.rs",
+        "mode": "100644",
+        "bytes": 14508,
+        "sha256": "f836450127d61cea676443b017effc4cb9f777fdd3f1c7f58b54bfec3d0bce49",
+        "git_blob": "8dbc79fae6c6fbf29e949f7053e61ad11a497760",
+        "required_old_blob": null,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/codex-rs/hepta-evidence/src/provider_turn_tests.rs"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "sha256": "18e920c75e67fa7862293fd9c00afce3864b5ac0a602bcf8b07d51cb64f6c300",
+        "bytes": 8343,
+        "required_old_blob": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/codex-rs/utils/cargo-bin/src/lib.rs"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030",
+        "bytes": 11420,
+        "required_old_blob": null,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/codex-rs/utils/cargo-bin/tests/cargo_bin.rs"
+      },
+      {
+        "path": "scripts/test_hepta_native_feedback.py",
+        "mode": "100644",
+        "git_blob": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+        "sha256": "47b24db8df7e64d82961d62a2d16d9dd97e5d9e1f43f10e7735fc5b0d2d284ee",
+        "bytes": 26767,
+        "required_old_blob": "50116cd25f356494df8e7238eaed4d5b9b0d4b16",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/postimages/scripts/test_hepta_native_feedback.py"
+      }
+    ],
+    "original_history_parents_to_preserve": [
+      "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+    ],
+    "existing_7931_parent": "797c0e2147eebe2c18e6b4c2914591c254044da3",
+    "source_base_publication_commit": "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+    "source_base_publication_note": "Qualified e05 derives from 9ee plus exactly these six paths. Published8402 has the same77 Rust postimages and revised qualification asset layout; retain that published layout and verify each preimage at the actual publication base. This receipt does not authorize overwriting current metadata or protected refs.",
+    "qualification": {
+      "normal": {
+        "source_tree": "e05e2532991ccffdf5e328c28c3514dcfd803dcc",
+        "inventory_total": 1495,
+        "binary_suites": 48,
+        "required": 1474,
+        "junit_cases": 1474,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "ignored": [
+          {
+            "binary_id": "codex-hepta-agentd::cognitive_product_e2e",
+            "test": "real_agentd_external_gpt53_spark_read_only_smoke",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::cognitive_product_e2e",
+            "test": "real_agentd_loopback_provider_read_only_smoke",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::cognitive_product_e2e",
+            "test": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::cognitive_product_e2e",
+            "test": "two_real_agentd_app_servers_never_cross_recall",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::dev_memory_owner_rpc",
+            "test": "dev_owner_rpc_client_fixture",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::dev_memory_owner_rpc",
+            "test": "dev_owner_rpc_cross_uid_state_and_revocation",
+            "explicit_parent_passed": true
+          },
+          {
+            "binary_id": "codex-hepta-agentd::dev_native_memory_owner",
+            "test": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+            "explicit_parent_passed": true
+          },
+          {
+            "binary_id": "codex-hepta-agentd::dev_native_memory_owner",
+            "test": "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+            "explicit_parent_passed": true
+          },
+          {
+            "binary_id": "codex-hepta-agentd::native_worker_dev_owner",
+            "test": "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+            "explicit_parent_passed": true
+          },
+          {
+            "binary_id": "codex-hepta-agentd::optional_module_restart",
+            "test": "optional_module_process_entrypoint",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-agentd::terminal_cell_owner",
+            "test": "durable_owner_history_and_concurrent_training_profile",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-evidence",
+            "test": "authbus_outbox_tests::crash_delivery_child",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-infer-core",
+            "test": "durable_control::history_tests::bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "cognitive_kg_benchmark_tests::history::qualification_kg_history_reopen_no_resurrection",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "cognitive_kg_benchmark_tests::qualification_knowledge_graph_capacity_receipt",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "cognitive_retrieval::observation::tests::target_host_owner_retrieval_reports_latency_percentiles",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "cognitive_store_tests::kg_projection_crash_child",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "cognitive_store_tests::qualification_kg_projection_crash_windows_restore_exact_predecessor",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "local_compact_executor_tests::host_restart_reopen_replay_process_soak",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress",
+            "explicit_parent_passed": false
+          },
+          {
+            "binary_id": "codex-hepta-memory",
+            "test": "local_lease_outbox_tests::qualification_durable_writer_crash_reopen_probe",
+            "explicit_parent_passed": false
+          }
+        ],
+        "explicit_parents_passed": 4,
+        "all_required_cases_passed": true,
+        "package_counts": {
+          "codex-hepta-agent-protocol": 15,
+          "codex-hepta-agentd": 347,
+          "codex-hepta-evidence": 133,
+          "codex-hepta-infer-core": 84,
+          "codex-hepta-infer-worker-host": 162,
+          "codex-hepta-memory": 310,
+          "codex-hepta-neuron": 423
+        },
+        "source_unchanged": true,
+        "execution_images_unchanged_after_listing": true,
+        "inventory_command": {
+          "command": [
+            "/home/qq/.cargo/bin/cargo",
+            "nextest",
+            "list",
+            "--locked",
+            "-p",
+            "codex-hepta-agent-protocol",
+            "-p",
+            "codex-hepta-agentd",
+            "-p",
+            "codex-hepta-memory",
+            "-p",
+            "codex-hepta-neuron",
+            "-p",
+            "codex-hepta-infer-core",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "-p",
+            "codex-hepta-evidence",
+            "--message-format=json"
+          ],
+          "exit": 0,
+          "seconds": 19.097,
+          "inventory_sha256": "1979d1114e84632796ff1da475ddb5e91820e5f6e5311cf55203a88b030e56b1",
+          "stderr_sha256": "75c083f06ae626093f5d9a87c2ec0bd4ae7bbe8a84db1ba98e3b3b87c033f051"
+        }
+      },
+      "privileged_controls": "evidence/privileged-parent-controls.json",
+      "junit_sha256": "5e7aa51deda2e3afc8ffca4e3e71a4e43fc00de8371f2c2b62c93bf01e6e4efa",
+      "extra_global_Dwarnings_probe": {
+        "command": [
+          "/home/qq/.cargo/bin/cargo",
+          "clippy",
+          "--locked",
+          "--tests",
+          "-p",
+          "codex-utils-cargo-bin",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-evidence",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 101,
+        "seconds": 105.163,
+        "log": "/home/qq/hepta-private-ci-combined7931-7927-2941-7e588/evidence/clippy-enforced-combined.log",
+        "log_sha256": "5e2f3acc7cc3f85e3619003323eba42ea84eb4b76be69ce5b31ab7580ddd4a16"
+      },
+      "current_policy_tests_mode_clippy": {
+        "command": [
+          "/home/qq/.cargo/bin/cargo",
+          "clippy",
+          "--locked",
+          "--tests",
+          "-p",
+          "codex-utils-cargo-bin",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-evidence",
+          "--",
+          "-D",
+          "clippy::correctness"
+        ],
+        "exit": 0,
+        "seconds": 117.517,
+        "log": "/home/qq/hepta-private-ci-combined7931-7927-2941-7e588/evidence/clippy-current-policy-combined.log",
+        "log_sha256": "6c4138d7be63093aac45c3d96d5f4fed7f6e98ed3fedf540188b6ceb880caf79"
+      },
+      "policy_trace": "evidence/clippy-policy-qualification-scope.json",
+      "exact_workflow_trace": "evidence/clippy-exact-workflow-source.json"
+    },
+    "archive": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native-source.tar.gz",
+    "archive_sha256": "a5d285514a0f417faab20f0ac6d7bf7832cb15e643a6a976765232c2bd3dfd59",
+    "artifact_directory": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native",
+    "full_postimage_manifest": "/workspace/scratch/7e58851b46c3/repo-audit/cohort2941-combined-qualified-native/evidence/native-source-manifest.json",
+    "original_hia_and_remote_ref_preflight": "Root responsibility at publication; no remote refs changed by this qualification."
+  },
+  "cargo_original_history": {
+    "schema": 1,
+    "kind": "seven_original_history_nodes_and_three_source_restorations",
+    "base": "492c8b654d929e0ff88c8991659edf93e3b4ee92",
+    "ordinary_donor_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+    "complete_novel_nodes": [
+      "3cdc34cf38b7b0c3e3ac4ddacf238675b7975880",
+      "8399a2f23eee0bd7c2e84e236394e31c98af799a",
+      "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+      "9234c03625702b6ceeca17c3a70687216c6b1393",
+      "94c59d48010ba5908381ac1d28f1951f16ff0b04",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+      "f76f4d715a0d797602915277d2d2cf2a399b80d6"
+    ],
+    "external_parents_already_main": {
+      "5254edc006da9f4bd42af517a7648ed402925612": true
+    },
+    "preimages": {
+      "codex-rs/utils/cargo-bin/src/lib.rs": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd",
+      "codex-rs/utils/cargo-bin/tests/cargo_bin.rs": null,
+      "scripts/test_hepta_native_feedback.py": "50116cd25f356494df8e7238eaed4d5b9b0d4b16"
+    },
+    "entries": [
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "bytes": 8343,
+        "sha256": "18e920c75e67fa7862293fd9c00afce3864b5ac0a602bcf8b07d51cb64f6c300",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/src/lib.rs"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "bytes": 11420,
+        "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/tests/cargo_bin.rs"
+      },
+      {
+        "path": "scripts/test_hepta_native_feedback.py",
+        "mode": "100644",
+        "git_blob": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+        "bytes": 26767,
+        "sha256": "47b24db8df7e64d82961d62a2d16d9dd97e5d9e1f43f10e7735fc5b0d2d284ee",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-origin-proposed/scripts/test_hepta_native_feedback.py",
+        "preservation": "Original method body added to unchanged current module; all old and new AST verified."
+      }
+    ],
+    "tree_elements": [
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "492c812b2ba3fe701f28dff760532dd8b42680c0"
+      },
+      {
+        "path": "scripts/test_hepta_native_feedback.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "837f0965fb4d106a8260bf0f39ebf900c6709333"
+      }
+    ],
+    "live_refs": [
+      {
+        "name": "fix/2924-win-zip-symlink-fixture-20261020",
+        "sha": "8d1c0f8603f988dfcef77e808183931f18c4aab8"
+      }
+    ],
+    "protected_commit_overlap": [],
+    "protected_ref_overlap": [],
+    "source_review_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-origin-source-retention-review.json",
+    "source_review_sha256": "25654f4cc658fa951b89e3eb6867b1dd99e806318a1c9aae635ce97ce770dfbd",
+    "original_43_node_cohort_complete": false,
+    "retirement_authorized_by_this_plan": false,
+    "adjacent_source_retention_report": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-two-adjacent-test-retention-review.json",
+    "adjacent_source_retention_report_sha256": "ef58b5c401f883db4c5c96e5d9d217a65b2929a050e9029af01276ed3b90d6c2",
+    "same_three_source_entries_as_five_node_plan": true
+  },
+  "native_root_review": {
+    "schema": "hepta.combined137.root-review.v1",
+    "source_tree": "15eafc3bd787c140c39e076123c99a3550436288",
+    "codex_rs_tree": "d91c5a97df2575cb9c013652e58b0ceda06b5f6c",
+    "native_qualified_source_tree": "e05e2532991ccffdf5e328c28c3514dcfd803dcc",
+    "native_qualified_codex_rs_tree": "f6cd1864921a697f16e9c41a353767d46289dd37",
+    "archive_sha256": "a5d285514a0f417faab20f0ac6d7bf7832cb15e643a6a976765232c2bd3dfd59",
+    "archive_bytes": 474256,
+    "archive_members_verified": 118,
+    "source_postimages_verified": 83,
+    "annotation_postimages_verified": 54,
+    "all_137_final_tree_entries_verified": true,
+    "junit_cases": 1474,
+    "inventory_binary_count": 48,
+    "inventory_total": 1495,
+    "default_ignored": 21,
+    "explicit_original_parent_controls": 4,
+    "default_ignored_not_independently_run": 17,
+    "execution_images_unchanged": 9,
+    "extra_global_Dwarnings_exit": 101,
+    "current_policy_tests_mode_clippy_exit": 0,
+    "annotation_delta": {
+      "named_comments": 149,
+      "optional_trailing_call_commas": 11,
+      "other_lexemes_unchanged": true
+    },
+    "qualification_boundary": "Native 83-source tests preceded the disjoint 54-file reviewed annotation/format delta. Full restored-source argument lint and exact new-head hosted required checks are separate gates; no whole-platform pass is claimed."
+  },
+  "annotation_review": {
+    "checked_at_utc": "2026-12-11T09:34:47.763749+00:00",
+    "expected_pr": 8402,
+    "expected_pr_head": "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+    "formatted_source_tree": "0a34d1524ab33c34ae6d140d6585a0359122828c",
+    "trees": {
+      "formatted_only_source": {
+        "base_tree": "9ee37aa8f0db9e42e89eba979ff9955203081a93",
+        "tree": "0a34d1524ab33c34ae6d140d6585a0359122828c",
+        "codex_rs_tree": "479822bbd5d262b0038e79062e677bcfe5fcccac",
+        "changed_paths": 54,
+        "preimages_verified": true
+      },
+      "formatted_only_published": {
+        "base_tree": "d25b205cbf6ca43efdcb1a59ebd72a3e400da06c",
+        "tree": "42cf8c8bf8d59202008ddf349374999a7b3fa882",
+        "codex_rs_tree": "479822bbd5d262b0038e79062e677bcfe5fcccac",
+        "changed_paths": 54,
+        "preimages_verified": true
+      },
+      "full_lint_source": {
+        "base_tree": "9ee37aa8f0db9e42e89eba979ff9955203081a93",
+        "tree": "8c4c9a60bfe68775f9694285ffd18636135413ab",
+        "codex_rs_tree": "d91c5a97df2575cb9c013652e58b0ceda06b5f6c",
+        "changed_paths": 60,
+        "preimages_verified": true
+      },
+      "full_lint_published_sidecars": {
+        "base_tree": "0a44bf3f7fa6ca7b6b79e9969807548557af69da",
+        "tree": "15eafc3bd787c140c39e076123c99a3550436288",
+        "codex_rs_tree": "d91c5a97df2575cb9c013652e58b0ceda06b5f6c",
+        "changed_paths": 60,
+        "preimages_verified": true
+      }
+    },
+    "comments": 149,
+    "formatting_changed_paths": 14,
+    "optional_trailing_call_commas": 11,
+    "review": "All54 path preimages and final blobs independently verified. Exactly149 named comments added; existing comments and all remaining Rust lexemes unchanged except11 explicitly reviewed optional trailing call commas inserted by rustfmt. No literals, expressions, assertions, lint policy, or CI files changed by54-file fix.",
+    "format_stages": [
+      {
+        "command": [
+          "/home/qq/hepta-private-ci-build-7e588/tools/bin/just",
+          "fmt"
+        ],
+        "exit": 0,
+        "seconds": 0.657,
+        "log": "/home/qq/hepta-private-ci-argument-comments-7e588/evidence/just-fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/home/qq/hepta-private-ci-build-7e588/tools/bin/just",
+          "fmt",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.491,
+        "log": "/home/qq/hepta-private-ci-argument-comments-7e588/evidence/just-fmt-scoped-check.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "native_lint_success_claimed": false,
+    "actual_lint_scope_pending": "Full original Bazel target selection on restored source77 plus exact6 successors and54 annotation files, followed by normal current-head three-platform CI.",
+    "tree_elements": [
+      {
+        "path": "codex-rs/utils/path-utils/src/private_state_windows.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ac57abba39e957c545f3003991a2deb6145a3bc"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/canonical_digest.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/identity.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dd1c69efc956909c17662932ce08daf973c178c"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/registry.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54e86afe44e7844bf3e7399a01759c7f494f0774"
+      },
+      {
+        "path": "codex-rs/hepta-objective/src/compiler.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "24c56904504effc64cc7964149a3a845ec83217c"
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d64a08a7b44548f120eaef607c5d99e1b7862e2f"
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/stream.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b"
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/version.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea1acffb0ea2fc43ceed3db01e0105e8de83f12c"
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "760922b6a6f259bc71c454ac42f98d0668efcc76"
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_registry.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42f04f13ad8fa5bca19e5ad3d025ac1081923719"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/journal.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37222cef754551cd0434effbeb86feaba460e708"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/metrics.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/qualification.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c2933b9979599796e7ba2b4ca68b372cc00661a"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/runtime.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2495a6f7ade8534c8a144e592d83171d78194311"
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5a313016f08297d7af6af4dcfd2a597180a5a7a"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ac951b07772b06a32031e4bcb07cb56d8627917"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "76105ab52658a62ff70d1243e1f447dda730efcd"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa4c5ddf61967715220d08d29389043e2f9de7e8"
+      },
+      {
+        "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6ac390de3ac3093e2f068e114101fa4e4e13616"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b"
+      },
+      {
+        "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "afbb4ec7961849d9baaf40a9759584aaccfee334"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "700385c52fd6a31bd98b6d7e148eba56879a3082"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52d16861093cf7bd55e5afb7a681d194cc54e858"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "850b31715a08f8221c5aab91686a5e44e5e17cd8"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f58f0b2bb557e15dcbb1eb692822933c159b4411"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/group.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5557036931785474c250d74253cac1226d8104fe"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b6d10c1645f6d66546bfe89e3530a5bdb4132471"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b4c7de1148fae9d86d5f109e1a81bb218de283cd"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054"
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5897971b93e1769c56cad9a6c6226465c159ec6d"
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "556313af114ccfcc3e1215f4da8cd20529f9ae24"
+      },
+      {
+        "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0790a39596629b0d042cd1a343688f9f1cb43400"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/holdout_codec.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "68a2bb6eb0e93020bc74df36a3cef0ffbd084d56"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65d71a566c92610b2c8dfd655d66a66d3400d4b7"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/citation_audit.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e7c1e679d93cb46af2e6bcbe63b31aa2e09348d"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78e07d7096c91ce87e5723e35d34a119d0b3d622"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c2e0bf3fc684024fd70c66622a989d035b16558"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7853f8e950895a841324e5851f8e46d7e2da726d"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2da4810be1df83c072664b45aeb44bafd6efe3c4"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa6e2d89ad605ed53259bda6e934c96181db01ec"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5097319a95a770c8a9e1dd4b945e0017bef54d1"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a9460dc158b135ff689fecb3e9056b22d44eaa9"
+      },
+      {
+        "path": "codex-rs/hepta-runtime/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f94bee6d273caf8819ebd4ffcbdb994845db27a2"
+      }
+    ],
+    "files": [
+      {
+        "path": "codex-rs/utils/path-utils/src/private_state_windows.rs",
+        "mode": "100644",
+        "required_old_blob": "d9a936d224c0a0dff2f76119ea5dce604a2ffd14",
+        "git_blob": "2ac57abba39e957c545f3003991a2deb6145a3bc",
+        "sha256": "c3f1878c04d128d1e8bff492168dae088c408145dedf44f2183e88062e1ae86c",
+        "bytes": 29300,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/utils/path-utils/src/private_state_windows.rs",
+        "rust_lexemes_before": 5075,
+        "lexeme_sha256_before": "31c64838db5eafcd4027b49477dafa47e892956656f6bdfe81fee50a98a4c642",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/canonical_digest.rs",
+        "mode": "100644",
+        "required_old_blob": "331d16b144b559d170c5e2919b6c042b45289f61",
+        "git_blob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a",
+        "sha256": "d3e38771d1b4c8153690d77f9d5cbac3e46b1a03e28078091b8b987c2e41a153",
+        "bytes": 15418,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/canonical_digest.rs",
+        "rust_lexemes_before": 3134,
+        "lexeme_sha256_before": "5e14e9a7adb156444c0046ce67f4ae4fe5178d088550e7cf5edc305df2c2d7b5",
+        "added_exact_parameter_comments": 19,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/identity.rs",
+        "mode": "100644",
+        "required_old_blob": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f",
+        "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+        "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+        "bytes": 13353,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/identity.rs",
+        "rust_lexemes_before": 2401,
+        "lexeme_sha256_before": "021b0f3706cd1da877743868a7026708b5a305c5f7567a8ab40cad5b47880c6a",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+        "mode": "100644",
+        "required_old_blob": "03f4df15838b6c71fc0017fdb75cb179fb1b70a7",
+        "git_blob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+        "sha256": "5a1b77d29c9505a63549c7bf0cfe9e675a080003ddd8fe5036c067059a7c94cf",
+        "bytes": 9561,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/numeric_conversion.rs",
+        "rust_lexemes_before": 1455,
+        "lexeme_sha256_before": "339e1c3ac6b221fa05e6eb47178e43de8988bf56d9eb27b1ce0fe948a833e6af",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+        "mode": "100644",
+        "required_old_blob": "383ef3eb7a62873b74faa50f097f7aa11130b18a",
+        "git_blob": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+        "sha256": "982c119e70fff515326f9ce2e321a4cacb250c72c928f11183a456fa228ca2ca",
+        "bytes": 9382,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/numeric_profile.rs",
+        "rust_lexemes_before": 1359,
+        "lexeme_sha256_before": "9110e9f1a703fe874231e877fc51ce3a20d20b22ac23a67388634c1915d41065",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/registry.rs",
+        "mode": "100644",
+        "required_old_blob": "4cf710096f435626b2ab72dd2a750a4ba815a549",
+        "git_blob": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+        "sha256": "772d38bc06fe0aeae2b5a4ad6c62a6418ca97cf5395e7e3c51c8cb1da33df7c3",
+        "bytes": 10254,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/registry.rs",
+        "rust_lexemes_before": 1680,
+        "lexeme_sha256_before": "941cfbf36ecad0fa598d3ca5716c368d29a0e03a1518c8b5f82c367cab70423e",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-objective/src/compiler.rs",
+        "mode": "100644",
+        "required_old_blob": "097fdfa4646ad8ea77cc177d76da88824a11fe4b",
+        "git_blob": "24c56904504effc64cc7964149a3a845ec83217c",
+        "sha256": "833a43c5c4100a0c6fa356aa7dfccfeb28424f078844581c85b429729ed3f42c",
+        "bytes": 15739,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-objective/src/compiler.rs",
+        "rust_lexemes_before": 2783,
+        "lexeme_sha256_before": "0d7a1111dc346f943ae75b110a76e6d50247fc16cbe80af43258e37a3c14f776",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "mode": "100644",
+        "required_old_blob": "0195d24fca437fd458fb880e80176e4d566baced",
+        "git_blob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+        "sha256": "e46dd7deff3367506e9e6ff8c1ec021fbc3eb12a2cc5a97748abc4283011cabb",
+        "bytes": 8867,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-wire/src/envelope_v2.rs",
+        "rust_lexemes_before": 1700,
+        "lexeme_sha256_before": "4f776c7a62b0431a1be2395217fd29ecea62c81f24fd077a858c25f827936639",
+        "added_exact_parameter_comments": 4,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/stream.rs",
+        "mode": "100644",
+        "required_old_blob": "f0e9a8586b5d185b75cf6a39743d74bc83ec70d0",
+        "git_blob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b",
+        "sha256": "d02c4ffec3e9d6e2be1322c5f8f5726d3305275130f2deb93bc947391c1b5984",
+        "bytes": 9862,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-wire/src/stream.rs",
+        "rust_lexemes_before": 1644,
+        "lexeme_sha256_before": "7463cc47becd629e6b78f7808c07e2946186eca9a2041d909b39ddbd9045a02c",
+        "added_exact_parameter_comments": 4,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-wire/src/version.rs",
+        "mode": "100644",
+        "required_old_blob": "4287abda99c5dd634f7fa707546ab893e10bf202",
+        "git_blob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+        "sha256": "99f97e7d19d251d33a2be43f48b39bf7f0a7fb49d943d9a1277c2c11f5fba4ea",
+        "bytes": 11426,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-wire/src/version.rs",
+        "rust_lexemes_before": 1864,
+        "lexeme_sha256_before": "e366bc12adc3dbb80050ce4396b89551e2986ff8715b6a48b3ddbd270afaa241",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+        "mode": "100644",
+        "required_old_blob": "4400bc87f29c93dde97951b16a44a3fc5312d0ee",
+        "git_blob": "ea1acffb0ea2fc43ceed3db01e0105e8de83f12c",
+        "sha256": "59a5428d6e5536073986f796396cf6af4ac2aa88e2d1b5164073268063d12a1a",
+        "bytes": 4293,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+        "rust_lexemes_before": 780,
+        "lexeme_sha256_before": "10aa13a318c0a0f28471cddd8d8cc3e701a88560532d1606c6e8b6e6582e91c9",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+        "mode": "100644",
+        "required_old_blob": "a02fff5d9b220d79d51e9e8749b759cf3c300835",
+        "git_blob": "17dc8627ce127fddd6ee56ef948b23b66855c96e",
+        "sha256": "8e581c7a12b771f5abab589eebaffe7714b3881d13297de60ea91858d9cacf9a",
+        "bytes": 18671,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-plasticity/src/cell_split.rs",
+        "rust_lexemes_before": 2747,
+        "lexeme_sha256_before": "bd75eeb9e5a75fc2006d1706e6de8610af1952cd36e197a760c9ed38323263ce",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+        "mode": "100644",
+        "required_old_blob": "67293895c1de5d3edac98afcd1b8835317e3f656",
+        "git_blob": "760922b6a6f259bc71c454ac42f98d0668efcc76",
+        "sha256": "fc18bec0a68d4f579d35e66f061af8b144a0499bcdc0d0a9a42cec9a22027deb",
+        "bytes": 12858,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-plasticity/src/topology_governance.rs",
+        "rust_lexemes_before": 2010,
+        "lexeme_sha256_before": "d02e6edffa5717dacdbe2a0ec3ab9ad45ac4e85b12058955cb8d8aa34e8eb246",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_registry.rs",
+        "mode": "100644",
+        "required_old_blob": "b108ad1c24514bf395733570493e6527cf71dfd4",
+        "git_blob": "42f04f13ad8fa5bca19e5ad3d025ac1081923719",
+        "sha256": "e05b9abd5d5aa4299cc0191b1bc1aee3961f11d19ef024f53c783ad726dbfdf7",
+        "bytes": 40964,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-plasticity/src/topology_registry.rs",
+        "rust_lexemes_before": 7324,
+        "lexeme_sha256_before": "ba1d21f0c39a6d6e16d4101ada25ab1542514503f8bd313f5bd68a0f8b96fcbf",
+        "added_exact_parameter_comments": 6,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/journal.rs",
+        "mode": "100644",
+        "required_old_blob": "fa75d62606c535b2408eeb875a51d435a3c7bcf9",
+        "git_blob": "37222cef754551cd0434effbeb86feaba460e708",
+        "sha256": "439b74ceef55a58645667923a3361f3337263c296740beeb0e0e779c80f99a6a",
+        "bytes": 29166,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-neuron/src/journal.rs",
+        "rust_lexemes_before": 4804,
+        "lexeme_sha256_before": "f56e6c4fdd26e3088e0ac1829f2b77d56d164c50e3df7ed7d8be6fb70a89b8f6",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "recover_frames",
+            "before_token_index": 1256,
+            "after_token_index": 1256
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/metrics.rs",
+        "mode": "100644",
+        "required_old_blob": "5201bc68fe1224413c66d1dcce799118ca9a8d27",
+        "git_blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+        "sha256": "b53c70f3c36a29ff9d1dd208d680251423dea121e67f59439015ca76d43f7131",
+        "bytes": 16379,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-neuron/src/metrics.rs",
+        "rust_lexemes_before": 2781,
+        "lexeme_sha256_before": "04d05df3a199840764017c2a1c44c142fd2c9402ee911adb9c1abf2ae3ac245e",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/qualification.rs",
+        "mode": "100644",
+        "required_old_blob": "95e5db16f8d9b4264cb5108b7249912b1926ef10",
+        "git_blob": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+        "sha256": "328406fc84bba043d26dcb45a192d8ff4097463cb7b36466f4c3834c49b5a09d",
+        "bytes": 8684,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-neuron/src/qualification.rs",
+        "rust_lexemes_before": 1420,
+        "lexeme_sha256_before": "c5f5ce0e098fe0eb830212b535268b89d3c044bd7e3947618eb512fb24df3b73",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+        "mode": "100644",
+        "required_old_blob": "267f90b8a3198bfe376b497e107b18fd7cecb700",
+        "git_blob": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+        "sha256": "7484fbc07eefc214a4d8276cc1951a8ad952b5f35f6766b326ee3c0d2f1b84b7",
+        "bytes": 5943,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-neuron/src/runtime_bound.rs",
+        "rust_lexemes_before": 748,
+        "lexeme_sha256_before": "8eda16271571d5464e58fd594f0fd9826669ecb346ff1da04e1e84d19827dfcd",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/runtime.rs",
+        "mode": "100644",
+        "required_old_blob": "0c94f12fa2316380117c7f6dd5225701da2804cc",
+        "git_blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+        "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+        "bytes": 15566,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-neuron/src/runtime.rs",
+        "rust_lexemes_before": 2131,
+        "lexeme_sha256_before": "78f1b90afe7ab488731d1a4d796f03900166cfc8f67c50ea7d598010239836c5",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "mode": "100644",
+        "required_old_blob": "cd73b3d54b5ef86e2ef9a91e119b5c5c667a7abc",
+        "git_blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+        "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+        "bytes": 27678,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "rust_lexemes_before": 4736,
+        "lexeme_sha256_before": "f0f42597cc593bc4690908165bb490c7e9b61042be687823a155bdb2a5cdd077",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "validate_text",
+            "before_token_index": 3719,
+            "after_token_index": 3719
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+        "mode": "100644",
+        "required_old_blob": "e9a91217d07806c1dab903fc636a87fa408a912e",
+        "git_blob": "c5a313016f08297d7af6af4dcfd2a597180a5a7a",
+        "sha256": "ca611b3daa43792035709f2a806fb4736afa630951e4029073a83656528be0d0",
+        "bytes": 6383,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+        "rust_lexemes_before": 1088,
+        "lexeme_sha256_before": "5dff7fcf80a6faecb6e7265b0623295c03cd9e59ee6cf65f2c99c5abf61caa3f",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "mode": "100644",
+        "required_old_blob": "c7adbbc5c68f9a0724ecf995d2a025bc649ab397",
+        "git_blob": "0ac951b07772b06a32031e4bcb07cb56d8627917",
+        "sha256": "358179a0cb548bc2f4751e36931c032e16023e14f61e74633a13092f98a43bc1",
+        "bytes": 85754,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "rust_lexemes_before": 13136,
+        "lexeme_sha256_before": "dd152324e31d36e99a5d87bc79563ddf03f6288197ce1022da883601045d2a5a",
+        "added_exact_parameter_comments": 5,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "verify_signed_head",
+            "before_token_index": 1493,
+            "after_token_index": 1493
+          },
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "verify_signed_head",
+            "before_token_index": 4092,
+            "after_token_index": 4093
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "mode": "100644",
+        "required_old_blob": "1bb13d1bcf9a5f2a0483d8fd218e2d44f1f142ca",
+        "git_blob": "76105ab52658a62ff70d1243e1f447dda730efcd",
+        "sha256": "a33ef8c6a14485be63b46ef21af25db859f9a0269a22581b7ee9501897e1f97c",
+        "bytes": 33429,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "rust_lexemes_before": 4312,
+        "lexeme_sha256_before": "03db610535a1509d7da8bc91b874c3a0d89b038a80ac72fbab0e0022eb0ac917",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+        "mode": "100644",
+        "required_old_blob": "eef46b0ab4d27214cad511ac2b0152a5b05a24b3",
+        "git_blob": "aa4c5ddf61967715220d08d29389043e2f9de7e8",
+        "sha256": "d782f099c8871386243f6dc4023acdd42d4cdd6532fdadd988b63d5a8ff72434",
+        "bytes": 31904,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-artifacts/src/publication.rs",
+        "rust_lexemes_before": 4652,
+        "lexeme_sha256_before": "fb26ab2c5bb9cbd1949a17eb39da855aae2f3b4825ab50cf29ff38d46bea567b",
+        "added_exact_parameter_comments": 3,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "digest_state",
+            "before_token_index": 564,
+            "after_token_index": 564
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+        "mode": "100644",
+        "required_old_blob": "22bd90a0e661469a67771badd79ca3e5f70da6b3",
+        "git_blob": "c6ac390de3ac3093e2f068e114101fa4e4e13616",
+        "sha256": "19bda2e0ded1c2dbeff39954ac5d0c29e4b9ac9c890209257fe6a3d1ce130cf7",
+        "bytes": 9072,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+        "rust_lexemes_before": 972,
+        "lexeme_sha256_before": "9ed2922a544772056312d21922dab7bef9aed93fe3884da3de041f7dd3fe019a",
+        "added_exact_parameter_comments": 7,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "append",
+            "before_token_index": 429,
+            "after_token_index": 429
+          },
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "append",
+            "before_token_index": 463,
+            "after_token_index": 464
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+        "mode": "100644",
+        "required_old_blob": "0d2ca138bd26df9bd8c53df0424c7924caa15478",
+        "git_blob": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b",
+        "sha256": "daae1cb895478377603f9001418b0d16f664da0e5042de88e7680fc584f98610",
+        "bytes": 18784,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-contracts/src/final_use_store.rs",
+        "rust_lexemes_before": 3482,
+        "lexeme_sha256_before": "7ee15bce02d24dffb1e3dd096654df43e3be6bc04880b0c27acf8c5070e10e4e",
+        "added_exact_parameter_comments": 3,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "mode": "100644",
+        "required_old_blob": "44724ae8a1a39619a57be5b719f69939673906fd",
+        "git_blob": "afbb4ec7961849d9baaf40a9759584aaccfee334",
+        "sha256": "ce5a466b706e5eb1c30d5e61fd6a605c6a4bb4cf289faba24f6fdd343cbc293e",
+        "bytes": 55404,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "rust_lexemes_before": 9896,
+        "lexeme_sha256_before": "5b70057dbabfd7fb3af3c3c493def9ab38afd9f660fba59d47ce702cc69108da",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+        "mode": "100644",
+        "required_old_blob": "2acc757fd0525a6f30947badf7fb716a9e7b64e9",
+        "git_blob": "700385c52fd6a31bd98b6d7e148eba56879a3082",
+        "sha256": "204bea6a929b4ed67df2c20f22a65d63fa55f4f7866e2dbbc7bb1ff1a81a5da1",
+        "bytes": 53976,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-context-compiler/src/provider_request.rs",
+        "rust_lexemes_before": 8024,
+        "lexeme_sha256_before": "861f6ba45a169b2515eae9dbe9dccc1decd93d4c7d1aa4710db6a2ec7043b96e",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "validate_bounded_text",
+            "before_token_index": 528,
+            "after_token_index": 528
+          },
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "validate_bounded_text",
+            "before_token_index": 6131,
+            "after_token_index": 6132
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+        "mode": "100644",
+        "required_old_blob": "0bd78900ad762610858a7d805db9538d893f2307",
+        "git_blob": "52d16861093cf7bd55e5afb7a681d194cc54e858",
+        "sha256": "50c1dcadc52e4345197225ce26dcce88d865acd48433d3e7589639e19c366b41",
+        "bytes": 8050,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+        "rust_lexemes_before": 1089,
+        "lexeme_sha256_before": "339fe95ed4cf9f568225406f284853dce1c138a059dbca3952d1866bc4899130",
+        "added_exact_parameter_comments": 4,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+        "mode": "100644",
+        "required_old_blob": "47a814b0c9ca649b770d6010ef296ffd7506bd0a",
+        "git_blob": "850b31715a08f8221c5aab91686a5e44e5e17cd8",
+        "sha256": "64e79292115a0037feea4ae7cdb0079990f9440a701deb228d84cbb485d9e023",
+        "bytes": 41271,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-ledger/src/run_start.rs",
+        "rust_lexemes_before": 7277,
+        "lexeme_sha256_before": "375c0bd48cb730f164c48917d50a3bf42c873055e576d253d904a2a216abd479",
+        "added_exact_parameter_comments": 3,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
+        "mode": "100644",
+        "required_old_blob": "4ecdd15b0e48f558de30a53fc05ff3fa07736930",
+        "git_blob": "f58f0b2bb557e15dcbb1eb692822933c159b4411",
+        "sha256": "6ecd5c8ebfd2a4bea70c2372f950e193e8382b032d8b35310472940f10180901",
+        "bytes": 14819,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-learning-ledger/src/segments.rs",
+        "rust_lexemes_before": 2266,
+        "lexeme_sha256_before": "c4282249b0b436b5f20ba8948bb53268ed484fc57662500edb6e46bae36b7e9e",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/group.rs",
+        "mode": "100644",
+        "required_old_blob": "4ca228c3dae8b251875d5ff6f4df8b073cf25b69",
+        "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+        "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+        "bytes": 19485,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-ndu/src/group.rs",
+        "rust_lexemes_before": 3133,
+        "lexeme_sha256_before": "9f7c5cbb25b274e135094cb1617c8e909c347e308e8370ec8a762da1faf594ef",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "assess_group_continuation",
+            "before_token_index": 719,
+            "after_token_index": 719
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "mode": "100644",
+        "required_old_blob": "a4d965853ea2efeea2e1f22061b5010ce784651d",
+        "git_blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+        "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68",
+        "bytes": 12588,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "rust_lexemes_before": 2265,
+        "lexeme_sha256_before": "62cea89bfa3df2a7fd23ccabe523df1933ba5c003b351e9b2d3ea0ebb0d7ad17",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+        "mode": "100644",
+        "required_old_blob": "0db129dc9da34371bd62f16d45b7bf77f56e3b09",
+        "git_blob": "b4c7de1148fae9d86d5f109e1a81bb218de283cd",
+        "sha256": "8fae24921538d25b5aebd04b41c8f8c489840b63d2ab1b09c46bb93fd05703f7",
+        "bytes": 19613,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-prompt-registry/src/admission.rs",
+        "rust_lexemes_before": 3253,
+        "lexeme_sha256_before": "d59a410496ca7d0e6a2336f030d65f2d4a4a0efe9c05d14e664ed984bc811879",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "mode": "100644",
+        "required_old_blob": "dcad4ab66bc88db8b7afc3a34fcab7946be9425f",
+        "git_blob": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054",
+        "sha256": "0fb1d27852e5cb88514bfb2d814098b19d69dd1efd9497fe00281bbef6b15e9c",
+        "bytes": 36250,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-prompt-registry/src/lib.rs",
+        "rust_lexemes_before": 6489,
+        "lexeme_sha256_before": "0132a4822a7c76d10cd186244788764a45309c65fb41d2b6aa34dc379e449ec7",
+        "added_exact_parameter_comments": 12,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "mode": "100644",
+        "required_old_blob": "70e83b8805e5f125f8f3ef4cb100ef29dad337a2",
+        "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+        "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+        "bytes": 19055,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-bellman-operator/src/learned.rs",
+        "rust_lexemes_before": 3363,
+        "lexeme_sha256_before": "5a2c961dcc48054e91e7a9959888c8e92c4a583b62d01da1df6ae8de5c0581fa",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "mode": "100644",
+        "required_old_blob": "bfd20f819f161e89bdeba16e2774e8185ece182b",
+        "git_blob": "5897971b93e1769c56cad9a6c6226465c159ec6d",
+        "sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+        "bytes": 9072,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "rust_lexemes_before": 1649,
+        "lexeme_sha256_before": "3e902b450d2e1086257995f2e9e962bbd210ca4866165f5c98d41eb7d3df031c",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+        "mode": "100644",
+        "required_old_blob": "c5071867fe840e01180e2c5b28d0e2dd8eb98b6e",
+        "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+        "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac",
+        "bytes": 17221,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-bellman-operator/src/world_model.rs",
+        "rust_lexemes_before": 3145,
+        "lexeme_sha256_before": "0a521d7736370b10875bd60a445194109f7ceaabdc17c5bec8544297a026e23c",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "mode": "100644",
+        "required_old_blob": "ef6f82068b4a8b013b215d633de25477a81219b2",
+        "git_blob": "0790a39596629b0d042cd1a343688f9f1cb43400",
+        "sha256": "1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd",
+        "bytes": 14778,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-fleet/src/module_catalog.rs",
+        "rust_lexemes_before": 2623,
+        "lexeme_sha256_before": "dbdc70ed5118502cb581604c2b5cad9a5680b6da6cde5c1c0314851a9466016e",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/holdout_codec.rs",
+        "mode": "100644",
+        "required_old_blob": "6711d44c843b546f01ffd71a59922d3585819442",
+        "git_blob": "68a2bb6eb0e93020bc74df36a3cef0ffbd084d56",
+        "sha256": "316398c59559be150956a4ed54b8ce0ba991a3f3436452a0ac36dc26b5f6ae60",
+        "bytes": 3772,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-intelligence-eval/src/holdout_codec.rs",
+        "rust_lexemes_before": 757,
+        "lexeme_sha256_before": "4d95cc7048df9c6142abad2c1f7abe28e1f20ed47b73b4c95f59b222b2f9c3a5",
+        "added_exact_parameter_comments": 4,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+        "mode": "100644",
+        "required_old_blob": "b46cb572492afa8646b92e5213ce9c47a4feaf7d",
+        "git_blob": "65d71a566c92610b2c8dfd655d66a66d3400d4b7",
+        "sha256": "79362d3c0002afcb04921fec1f99b76508ae94a72c01fe501ac524c4155f81e5",
+        "bytes": 12255,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+        "rust_lexemes_before": 1975,
+        "lexeme_sha256_before": "f486edd67c91bd8ec5723f5294a135a08d8627bcb12a68ad8327c21b0e24e0f6",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/citation_audit.rs",
+        "mode": "100644",
+        "required_old_blob": "1f33264234f9d0456d3a165fbcb68f4dc187eb1a",
+        "git_blob": "5e7c1e679d93cb46af2e6bcbe63b31aa2e09348d",
+        "sha256": "d5559fdad4902d8eb5a9dd4b7c1d96ca8acc4fe4ddc4bb3af6e8395fdd316361",
+        "bytes": 14663,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-intelligence-eval/src/citation_audit.rs",
+        "rust_lexemes_before": 2592,
+        "lexeme_sha256_before": "c593594e54762817adc8b094607a5168bc33c5001282a8924da595f84b5eb0af",
+        "added_exact_parameter_comments": 8,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "mode": "100644",
+        "required_old_blob": "4c3bd68de097911f41689a253cab1bae4c8e956f",
+        "git_blob": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+        "sha256": "a02565788d40d30c287a39b880091a0dcf4bd71f28d9984b4bf7265ae297782e",
+        "bytes": 15672,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "rust_lexemes_before": 2619,
+        "lexeme_sha256_before": "815d568ce589cd9e56015602c3ed304cec8c1c03cacccf3bc6c2f28c7e9d00fb",
+        "added_exact_parameter_comments": 6,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": false,
+        "optional_trailing_call_commas": [
+          {
+            "kind": "rustfmt_optional_trailing_call_comma",
+            "callee": "evaluate_candidates_with_policy",
+            "before_token_index": 485,
+            "after_token_index": 485
+          }
+        ],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "mode": "100644",
+        "required_old_blob": "5f302904be9d2cedd948f4a480b83ce409f756cb",
+        "git_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+        "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+        "bytes": 12845,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "rust_lexemes_before": 1969,
+        "lexeme_sha256_before": "5329ea30579955ea7ecfa881e984f796c72c586ff4cdad0daca489adee03c8f8",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "mode": "100644",
+        "required_old_blob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210",
+        "git_blob": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+        "sha256": "9dc729603eb22a59537b62fd1c8966194c1926e64b45c005526e856b2056c90d",
+        "bytes": 28220,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "rust_lexemes_before": 4161,
+        "lexeme_sha256_before": "43551f31014abfac89e18649b06dd4d0377150e43a5bf0b499aca235257877bd",
+        "added_exact_parameter_comments": 3,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+        "mode": "100644",
+        "required_old_blob": "802a710ead4c14a5188c5de32d83a4cb9e8e128a",
+        "git_blob": "6c2e0bf3fc684024fd70c66622a989d035b16558",
+        "sha256": "0e7db431beb4a25306c7548f2b3c81d1c7e323e6e8550a3d0ceccb0cd32d7750",
+        "bytes": 38617,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+        "rust_lexemes_before": 6264,
+        "lexeme_sha256_before": "cb8509a7143e94e4faffe860693da5efd0918b5237dbc874faf3f4cdf694ee6c",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+        "mode": "100644",
+        "required_old_blob": "c1ec83675e45e4d320a98f328aa92a8654e48f2c",
+        "git_blob": "7853f8e950895a841324e5851f8e46d7e2da726d",
+        "sha256": "04de9c9e17061d74a04016779a16d42f127b9e6345288730a5386e91fe7fb7ed",
+        "bytes": 33501,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/module_runtime.rs",
+        "rust_lexemes_before": 4883,
+        "lexeme_sha256_before": "c7d4c0c181ab7d24ef95750d2112436b9c483790fbb22695a32632c5aac6d2f9",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+        "mode": "100644",
+        "required_old_blob": "fa54ee1a17ee9f2e051239ca944158cbf1316c24",
+        "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+        "sha256": "a6e26b6eb06550a66378a8a7db9a8800b1bca0928ee85088d695c0485fb3a362",
+        "bytes": 8659,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+        "rust_lexemes_before": 1853,
+        "lexeme_sha256_before": "7b062496ceeb643ff065feb71c89c73ecb52861fd3f0362a7868465eb83c4a23",
+        "added_exact_parameter_comments": 4,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+        "mode": "100644",
+        "required_old_blob": "ecafb152877594a9c473b8c3ebdfcc68a54c8920",
+        "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+        "sha256": "b2360c32b6468a9e875f01aaad2f503bb01a17c8c2d2e9ad2e5405d6a6e49b38",
+        "bytes": 12825,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+        "rust_lexemes_before": 2688,
+        "lexeme_sha256_before": "bfd51765c31b4f64181643c0bda3d62f7ed1ae0d2887a36855bd6f315689e9a8",
+        "added_exact_parameter_comments": 2,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+        "mode": "100644",
+        "required_old_blob": "35eaeb6d00ccfeb880ea622226631ce6dc23a610",
+        "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+        "sha256": "6508f368fefb12800b90af7ad8ade04f74165f3d538e5e52c402334bddb47bb9",
+        "bytes": 26352,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/planner_store.rs",
+        "rust_lexemes_before": 4447,
+        "lexeme_sha256_before": "1e030f29169b98d54d951f01452f7576d55556d57d1f19a402a8cdf9b5d8290b",
+        "added_exact_parameter_comments": 3,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+        "mode": "100644",
+        "required_old_blob": "5af64f618f754eab3c3c208c5898a4e95e731838",
+        "git_blob": "f5097319a95a770c8a9e1dd4b945e0017bef54d1",
+        "sha256": "743b3f1c8ccc0b5d38a3d24767eb5bf386d300a7e5dbb5e189263fbd3cf03cc8",
+        "bytes": 26047,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+        "rust_lexemes_before": 4689,
+        "lexeme_sha256_before": "897a8eedcb8417b26ac854812b69e25d18f8d6483628c9f12df93bdeef29168a",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+        "mode": "100644",
+        "required_old_blob": "f58e2419072d33ebcfa6bc72c090da10825fa5d9",
+        "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+        "sha256": "cd32162d1593741b27d1f67f3eb8801da0f0d0b45de3a54ab189ccc45c061a4d",
+        "bytes": 16924,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/src/wsp_context.rs",
+        "rust_lexemes_before": 2735,
+        "lexeme_sha256_before": "a0559ad02c92ac2afd36976863e27e34428dd02338af51eda362df38ce2c7e7e",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-runtime/src/lib.rs",
+        "mode": "100644",
+        "required_old_blob": "0aed92de2962cb525017633f99dccba5cc1fef99",
+        "git_blob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c",
+        "sha256": "44fe63c3773f3bb497e55c02575508ad944cf77a5855ffbdfc8c4ae230416d79",
+        "bytes": 44361,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-runtime/src/lib.rs",
+        "rust_lexemes_before": 7218,
+        "lexeme_sha256_before": "6cf3c1b12b8aca82efbabe71e0669678b03c024a3a5a79ad0a2a701080536d03",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+        "mode": "100644",
+        "required_old_blob": "028d27f2d18cd1d2ae8e7684592559cc87386643",
+        "git_blob": "f94bee6d273caf8819ebd4ffcbdb994845db27a2",
+        "sha256": "62ef7afb16f32fbf8f1bd11e396b9a9d6a31218612ce28def4832c8c25a813bf",
+        "bytes": 3072,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/main492-argument-comments-formatted/postimages/codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+        "rust_lexemes_before": 540,
+        "lexeme_sha256_before": "a788adcfa8822ee17496b6e6580d0d1fd6b7054198c7c6ab1455d5d82d5dd049",
+        "added_exact_parameter_comments": 1,
+        "existing_comments_unchanged": true,
+        "strict_noncomment_lexemes_unchanged": true,
+        "optional_trailing_call_commas": [],
+        "other_noncomment_lexemes_unchanged": true
+      }
+    ],
+    "successor_files_for_lint": [
+      {
+        "path": "codex-rs/hepta-evidence/src/lib.rs",
+        "mode": "100644",
+        "bytes": 5124,
+        "sha256": "d5f6cbbe7d78f7f854eaedc91cd0230896224e6b658a51208246eb3d0a7d9467",
+        "git_blob": "e7080c8ebaf5b377d9f8d97404667da54d271b1b",
+        "required_old_blob": "f35706fbded103e2c401110baeab06ae304f9510",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7927-qualified-native/postimages/codex-rs/hepta-evidence/src/lib.rs"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_store.rs",
+        "mode": "100644",
+        "bytes": 16434,
+        "sha256": "5b19985b74ce8fa72ee22243861a83318f4de6276411243ad631f809dafa87d6",
+        "git_blob": "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+        "required_old_blob": "e2edb4a6036d9387433b799e29377846e480b1da",
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7927-qualified-native/postimages/codex-rs/hepta-evidence/src/provider_store.rs"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/provider_turn_tests.rs",
+        "mode": "100644",
+        "bytes": 14508,
+        "sha256": "f836450127d61cea676443b017effc4cb9f777fdd3f1c7f58b54bfec3d0bce49",
+        "git_blob": "8dbc79fae6c6fbf29e949f7053e61ad11a497760",
+        "required_old_blob": null,
+        "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7927-qualified-native/postimages/codex-rs/hepta-evidence/src/provider_turn_tests.rs"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "bytes": 8343,
+        "sha256": "18e920c75e67fa7862293fd9c00afce3864b5ac0a602bcf8b07d51cb64f6c300",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/src/lib.rs",
+        "local_copy": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/src/lib.rs"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "bytes": 11420,
+        "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "local_copy": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-bin-proposed/codex-rs/utils/cargo-bin/tests/cargo_bin.rs"
+      },
+      {
+        "path": "scripts/test_hepta_native_feedback.py",
+        "mode": "100644",
+        "git_blob": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+        "bytes": 26767,
+        "sha256": "47b24db8df7e64d82961d62a2d16d9dd97e5d9e1f43f10e7735fc5b0d2d284ee",
+        "original_commit": "8d1c0f8603f988dfcef77e808183931f18c4aab8",
+        "local_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-origin-proposed/scripts/test_hepta_native_feedback.py",
+        "preservation": "Original method body added to unchanged current module; all old and new AST verified.",
+        "local_copy": "/workspace/scratch/7e58851b46c3/branch-audit/cohort2941-cargo-origin-proposed/scripts/test_hepta_native_feedback.py"
+      }
+    ],
+    "windows_fixture_excluded": true
+  },
+  "exact_final_source_entries": [
+    {
+      "path": "codex-rs/utils/path-utils/src/private_state_windows.rs",
+      "old": "d9a936d224c0a0dff2f76119ea5dce604a2ffd14",
+      "new": "2ac57abba39e957c545f3003991a2deb6145a3bc",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/canonical_digest.rs",
+      "old": "331d16b144b559d170c5e2919b6c042b45289f61",
+      "new": "cbee1b36b6744f4cf91faed5672e8690a1c6824a",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "old": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f",
+      "new": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+      "old": "03f4df15838b6c71fc0017fdb75cb179fb1b70a7",
+      "new": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+      "old": "383ef3eb7a62873b74faa50f097f7aa11130b18a",
+      "new": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/registry.rs",
+      "old": "4cf710096f435626b2ab72dd2a750a4ba815a549",
+      "new": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/compiler.rs",
+      "old": "097fdfa4646ad8ea77cc177d76da88824a11fe4b",
+      "new": "24c56904504effc64cc7964149a3a845ec83217c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+      "old": "0195d24fca437fd458fb880e80176e4d566baced",
+      "new": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-wire/src/stream.rs",
+      "old": "f0e9a8586b5d185b75cf6a39743d74bc83ec70d0",
+      "new": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-wire/src/version.rs",
+      "old": "4287abda99c5dd634f7fa707546ab893e10bf202",
+      "new": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+      "old": "4400bc87f29c93dde97951b16a44a3fc5312d0ee",
+      "new": "ea1acffb0ea2fc43ceed3db01e0105e8de83f12c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "old": "a02fff5d9b220d79d51e9e8749b759cf3c300835",
+      "new": "17dc8627ce127fddd6ee56ef948b23b66855c96e",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+      "old": "67293895c1de5d3edac98afcd1b8835317e3f656",
+      "new": "760922b6a6f259bc71c454ac42f98d0668efcc76",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_registry.rs",
+      "old": "b108ad1c24514bf395733570493e6527cf71dfd4",
+      "new": "42f04f13ad8fa5bca19e5ad3d025ac1081923719",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal.rs",
+      "old": "fa75d62606c535b2408eeb875a51d435a3c7bcf9",
+      "new": "37222cef754551cd0434effbeb86feaba460e708",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "old": "5201bc68fe1224413c66d1dcce799118ca9a8d27",
+      "new": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification.rs",
+      "old": "95e5db16f8d9b4264cb5108b7249912b1926ef10",
+      "new": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+      "old": "267f90b8a3198bfe376b497e107b18fd7cecb700",
+      "new": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "old": "0c94f12fa2316380117c7f6dd5225701da2804cc",
+      "new": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+      "old": "cd73b3d54b5ef86e2ef9a91e119b5c5c667a7abc",
+      "new": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+      "old": "e9a91217d07806c1dab903fc636a87fa408a912e",
+      "new": "c5a313016f08297d7af6af4dcfd2a597180a5a7a",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "old": "c7adbbc5c68f9a0724ecf995d2a025bc649ab397",
+      "new": "0ac951b07772b06a32031e4bcb07cb56d8627917",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "old": "1bb13d1bcf9a5f2a0483d8fd218e2d44f1f142ca",
+      "new": "76105ab52658a62ff70d1243e1f447dda730efcd",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+      "old": "eef46b0ab4d27214cad511ac2b0152a5b05a24b3",
+      "new": "aa4c5ddf61967715220d08d29389043e2f9de7e8",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+      "old": "22bd90a0e661469a67771badd79ca3e5f70da6b3",
+      "new": "c6ac390de3ac3093e2f068e114101fa4e4e13616",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+      "old": "0d2ca138bd26df9bd8c53df0424c7924caa15478",
+      "new": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "old": "44724ae8a1a39619a57be5b719f69939673906fd",
+      "new": "afbb4ec7961849d9baaf40a9759584aaccfee334",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+      "old": "2acc757fd0525a6f30947badf7fb716a9e7b64e9",
+      "new": "700385c52fd6a31bd98b6d7e148eba56879a3082",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+      "old": "0bd78900ad762610858a7d805db9538d893f2307",
+      "new": "52d16861093cf7bd55e5afb7a681d194cc54e858",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+      "old": "47a814b0c9ca649b770d6010ef296ffd7506bd0a",
+      "new": "850b31715a08f8221c5aab91686a5e44e5e17cd8",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
+      "old": "4ecdd15b0e48f558de30a53fc05ff3fa07736930",
+      "new": "f58f0b2bb557e15dcbb1eb692822933c159b4411",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "old": "4ca228c3dae8b251875d5ff6f4df8b073cf25b69",
+      "new": "5557036931785474c250d74253cac1226d8104fe",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "old": "a4d965853ea2efeea2e1f22061b5010ce784651d",
+      "new": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+      "old": "0db129dc9da34371bd62f16d45b7bf77f56e3b09",
+      "new": "b4c7de1148fae9d86d5f109e1a81bb218de283cd",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "old": "dcad4ab66bc88db8b7afc3a34fcab7946be9425f",
+      "new": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "old": "70e83b8805e5f125f8f3ef4cb100ef29dad337a2",
+      "new": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "old": "bfd20f819f161e89bdeba16e2774e8185ece182b",
+      "new": "5897971b93e1769c56cad9a6c6226465c159ec6d",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+      "old": "c5071867fe840e01180e2c5b28d0e2dd8eb98b6e",
+      "new": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+      "old": "ef6f82068b4a8b013b215d633de25477a81219b2",
+      "new": "0790a39596629b0d042cd1a343688f9f1cb43400",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_codec.rs",
+      "old": "6711d44c843b546f01ffd71a59922d3585819442",
+      "new": "68a2bb6eb0e93020bc74df36a3cef0ffbd084d56",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "old": "b46cb572492afa8646b92e5213ce9c47a4feaf7d",
+      "new": "65d71a566c92610b2c8dfd655d66a66d3400d4b7",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/citation_audit.rs",
+      "old": "1f33264234f9d0456d3a165fbcb68f4dc187eb1a",
+      "new": "5e7c1e679d93cb46af2e6bcbe63b31aa2e09348d",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "old": "4c3bd68de097911f41689a253cab1bae4c8e956f",
+      "new": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "old": "5f302904be9d2cedd948f4a480b83ce409f756cb",
+      "new": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "old": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210",
+      "new": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+      "old": "802a710ead4c14a5188c5de32d83a4cb9e8e128a",
+      "new": "6c2e0bf3fc684024fd70c66622a989d035b16558",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+      "old": "c1ec83675e45e4d320a98f328aa92a8654e48f2c",
+      "new": "7853f8e950895a841324e5851f8e46d7e2da726d",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "old": "fa54ee1a17ee9f2e051239ca944158cbf1316c24",
+      "new": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "old": "ecafb152877594a9c473b8c3ebdfcc68a54c8920",
+      "new": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "old": "35eaeb6d00ccfeb880ea622226631ce6dc23a610",
+      "new": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+      "old": "5af64f618f754eab3c3c208c5898a4e95e731838",
+      "new": "f5097319a95a770c8a9e1dd4b945e0017bef54d1",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "old": "f58e2419072d33ebcfa6bc72c090da10825fa5d9",
+      "new": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/lib.rs",
+      "old": "0aed92de2962cb525017633f99dccba5cc1fef99",
+      "new": "96c74d042d205ce8dfac8b495b2ecfa047e8833c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+      "old": "028d27f2d18cd1d2ae8e7684592559cc87386643",
+      "new": "f94bee6d273caf8819ebd4ffcbdb994845db27a2",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/lib.rs",
+      "old": "f35706fbded103e2c401110baeab06ae304f9510",
+      "new": "e7080c8ebaf5b377d9f8d97404667da54d271b1b",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/provider_store.rs",
+      "old": "e2edb4a6036d9387433b799e29377846e480b1da",
+      "new": "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/provider_turn_tests.rs",
+      "old": null,
+      "new": "8dbc79fae6c6fbf29e949f7053e61ad11a497760",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+      "old": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd",
+      "new": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+      "old": null,
+      "new": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/test_hepta_native_feedback.py",
+      "old": "50116cd25f356494df8e7238eaed4d5b9b0d4b16",
+      "new": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+      "mode": "100644"
+    }
+  ],
+  "previous_original_native_117_path_retention": "qualification/main-consolidation/rust-native-owner-history-20261211/SOURCE_RETENTION.json",
+  "small_sidecar_retention": "qualification/main-consolidation/rust_native_owner_sidecars_20261211/SOURCE_RETENTION.json",
+  "small_sidecar_summary": {
+    "original_nodes": 18,
+    "archive_files": 40,
+    "source_edits": 0,
+    "active_workflow_edits": 0,
+    "original_parents": [
+      "ab5d15b93dc148e6afac88d36c9c52d0d5dca3db",
+      "ea5b4be1c1c5dcae1f455fd9f5757f68fb304097",
+      "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+      "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "8378004dc472a8c556829104a23696b08856920d",
+      "a98882bd3a37ced70405b61ab76a17142fa8b16e",
+      "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "ea49074f28b4e8daaaba6b980d2eba2621738205",
+      "a44195e1607861c9b406a06915d5387dca975fdc",
+      "2fbc38730796ce8638d5cde13a5670732eda03b1"
+    ]
+  },
+  "unchanged_protection": {
+    "protected_refs": 993,
+    "hia_named_refs": 301,
+    "protected_history_nodes": 2009,
+    "protected_added_parent_overlap": []
+  },
+  "scope_limits": [
+    "This stage retains 26 new original commits, not the entire 43-node cargo cohort or all remaining branches.",
+    "Seven-crate native tests qualify e05 and 83 postimages. The disjoint annotation formatting stage changes the final codex-rs tree; it is not described as having already passed the whole native or hosted suite.",
+    "149 exact parameter comments and 11 reviewed optional call trailing commas preserve other Rust lexemes; full restored-source argument lint remains separate.",
+    "The extra global-Dwarnings Clippy probe failed; current policy tests-mode Clippy passed.",
+    "Skills sidecar, Windows lifecycle fixture, and broader Windows Agentd endpoint remediation are not included in this stage.",
+    "No remote branch deletion or HIA ref change is authorized by this source ledger."
+  ],
+  "published_qualification_artifacts": [
+    {
+      "path": "qualification/main-consolidation/rust-native-owner-successors-20261211/native-qualification/qualified-source-and-results.tar.gz",
+      "bytes": 474256,
+      "sha256": "a5d285514a0f417faab20f0ac6d7bf7832cb15e643a6a976765232c2bd3dfd59",
+      "git_blob": "71a1bd0a17e5751600efff08f166690247a4aa58"
+    },
+    {
+      "path": "qualification/main-consolidation/rust-native-owner-successors-20261211/annotation-qualification/formatted-source-and-review.tar.gz",
+      "bytes": 237719,
+      "sha256": "158eb2663dade2a775d9112dc1d63d43fbf6dd20fca779ada1d1e3af324a818a",
+      "git_blob": "ad0e1db1f1ff7a4e7467097d37b1623b6a3a21f4"
+    }
+  ]
+}

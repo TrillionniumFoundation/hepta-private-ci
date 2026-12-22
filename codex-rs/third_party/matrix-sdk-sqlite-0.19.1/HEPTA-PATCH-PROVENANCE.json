@@ -81,7 +81,7 @@
   ],
   "minimal_patch_sha256": "1177b9a6e78efadfdecfd719c9e40a9dd8890c9422fc4837dc7f4b12c6de88c9",
   "all_other_archive_files_unchanged": false,
-  "storage_and_sql_implementation_unchanged": true,
+  "storage_and_sql_implementation_unchanged": false,
   "upstream_storage_migration_is_real": true,
   "previous_provenance_record": {
     "commit": "c2130629037b342e6e48154867b65acc8fc82434",
@@ -101,7 +101,7 @@
     ],
     "all_other_archive_files_unchanged_at_that_record": true
   },
-  "current_followup_scope": "Current source identities include the explicitly listed repository-formatting changes. Original minimal patches retain their original bytes and original dependency-change scope.",
+  "current_followup_scope": "The source identities include the historical repository-formatting changes and the separately recorded bounded cipher KDF blocking isolation candidate. Historical minimal patches retain their original bytes and original dependency-change scope.",
   "formatting_provenance": {
     "path": "HEPTA-FORMATTING-PROVENANCE.json",
     "sha256": "4fe4adc5f7cb6df60781a165770a16fa1312c00f5e0222eaa589d4dbd038f665",
@@ -117,5 +117,71 @@
     "original_record_commit": "7c47b2b5fd341a872e3a8fe37fcabb0a4cc2e00a",
     "change": "Both Cargo manifests already changed rusqlite =0.39.0 to =0.41.1 in the merge result; both parents retain the original pin. This formatting change leaves both manifests unchanged.",
     "original_record_to_current_patch_sha256": "ce1a7178e0d6b90f6d840026eb87e21a4b6bcb00b26b94b774f227527ac60c77"
+  },
+  "sql_migrations_unchanged_by_cipher_followup": true,
+  "cipher_kdf_blocking_followup": {
+    "schema": "hepta.matrix-sqlite.cipher-blocking-candidate.v1",
+    "base_commit": "09ed87cbf3e31ff09e5d1ebf078ad0f1d863eb1c",
+    "kind": "bounded runtime scheduling and error reporting; no cipher format, KDF, SQL migration, or dependency change",
+    "qualification": "candidate only; no successful compile or runtime result claimed",
+    "source_files": [
+      {
+        "path": "src/store_cipher.rs",
+        "before": null,
+        "after": {
+          "git_blob": "87f48da9a61610fccd1bb8eb61403039042107f9",
+          "sha256": "25201ea2da63c4f2b128b237c1e1bb5335bf8266073508fc57c1f34bf2172776",
+          "bytes": 5462
+        }
+      },
+      {
+        "path": "src/utils.rs",
+        "before": {
+          "git_blob": "795e8455faa9a51fe6c547d626e233cf06483afb",
+          "sha256": "4d06d1b2838e1a3d44b048d980d11328315e4d6be670f62140362a8b551fe0e7",
+          "bytes": 30065
+        },
+        "after": {
+          "git_blob": "8e665b506d98b1c3645de64b70537bff39909bff",
+          "sha256": "75ce3ba476722508c0e5dbebb3f308dd59d734d8d049709e577c1212e605b03a",
+          "bytes": 26716
+        }
+      },
+      {
+        "path": "src/lib.rs",
+        "before": {
+          "git_blob": "33d10acccbbb3af5e07fdc79faceac96912a2440",
+          "sha256": "f09e4b8f5e3d0fc1215cdcc7e10e78c7f2b5c919ef93881b3b91fdb85e1efafc",
+          "bytes": 14829
+        },
+        "after": {
+          "git_blob": "d81efb2beb61ffb9a265cee4339552e534b5d678",
+          "sha256": "378d9b000203737b332a063906f312bf1faa5cd211ca7fe36560bc3611c206a2",
+          "bytes": 14847
+        }
+      },
+      {
+        "path": "src/error.rs",
+        "before": {
+          "git_blob": "76308b3a7d435063de5c2460bdf0c24f49cde06f",
+          "sha256": "79a91290b1341d406ad86760bb499013eddb81da21cbb2e1222902cfd5e376a9",
+          "bytes": 6046
+        },
+        "after": {
+          "git_blob": "f3962788cc213b1f90cbd86fe3b610d14071f5b7",
+          "sha256": "5864db81cf0290ee627af8535158d20d3dcb14d82136df0a4f4930f30ef112dd",
+          "bytes": 6428
+        }
+      }
+    ],
+    "async_owner_retains_database_access": true,
+    "worker_owns_only_secret_encrypted_cipher_and_capacity_permit": true,
+    "process_wide_worker_limit": 4,
+    "capacity_wait_is_cancellable": true,
+    "running_worker_retains_permit_after_owner_cancellation": true,
+    "existing_zeroization_preserved": true,
+    "started_workers_can_outlive_async_cancellation": true,
+    "production_five_second_startup_bound_unchanged": true,
+    "production_human_passphrase_rounds_unchanged": 200000
   }
 }

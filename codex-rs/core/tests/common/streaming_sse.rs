@@ -9,6 +9,7 @@ use tokio::net::TcpListener;
 use tokio::sync::Mutex as TokioMutex;
 use tokio::sync::Notify;
 use tokio::sync::oneshot;
+use tokio::task::JoinSet;
 
 /// Streaming SSE chunk payload gated by a per-chunk signal.
 #[derive(Debug)]
@@ -17,12 +18,19 @@ pub struct StreamingSseChunk {
     pub body: String,
 }
 
+/// Exact HTTP head and body received by the streaming fixture.
+#[derive(Debug, Clone)]
+pub struct StreamingSseRequest {
+    pub head: String,
+    pub body: Vec<u8>,
+}
+
 /// Minimal streaming SSE server for tests that need gated per-chunk delivery.
 pub struct StreamingSseServer {
     uri: String,
-    requests: Arc<TokioMutex<Vec<Vec<u8>>>>,
+    requests: Arc<TokioMutex<Vec<StreamingSseRequest>>>,
     request_notify: Arc<Notify>,
-    shutdown: oneshot::Sender<()>,
+    shutdown: Option<oneshot::Sender<()>>,
     task: tokio::task::JoinHandle<()>,
 }
 
@@ -32,6 +40,14 @@ impl StreamingSseServer {
     }
 
     pub async fn requests(&self) -> Vec<Vec<u8>> {
+        self.requests_with_headers()
+            .await
+            .into_iter()
+            .map(|request| request.body)
+            .collect()
+    }
+
+    pub async fn requests_with_headers(&self) -> Vec<StreamingSseRequest> {
         self.requests.lock().await.clone()
     }
 
@@ -44,9 +60,21 @@ impl StreamingSseServer {
         }
     }
 
-    pub async fn shutdown(self) {
-        let _ = self.shutdown.send(());
-        let _ = self.task.await;
+    pub async fn shutdown(mut self) {
+        if let Some(shutdown) = self.shutdown.take() {
+            let _ = shutdown.send(());
+        }
+        tokio::time::timeout(std::time::Duration::from_secs(5), &mut self.task)
+            .await
+            .expect("streaming SSE shutdown exceeded five seconds")
+            .expect("streaming SSE accept task failed");
+    }
+}
+
+impl Drop for StreamingSseServer {
+    fn drop(&mut self) {
+        // The outer task owns the JoinSet, so aborting it also cancels every connection.
+        self.task.abort();
     }
 }
 
@@ -95,15 +123,21 @@ pub async fn start_streaming_sse_server_with_response_header_gates(
     let (shutdown_tx, mut shutdown_rx) = oneshot::channel();
 
     let task = tokio::spawn(async move {
+        let mut handlers = JoinSet::new();
         loop {
             tokio::select! {
                 _ = &mut shutdown_rx => break,
+                finished = handlers.join_next(), if !handlers.is_empty() => {
+                    if let Some(Err(error)) = finished {
+                        eprintln!("streaming SSE handler failed: {error}");
+                    }
+                }
                 accept_res = listener.accept() => {
                     let (mut stream, _) = accept_res.expect("accept streaming SSE connection");
                     let state = Arc::clone(&state);
                     let requests = Arc::clone(&requests_for_task);
                     let request_notify = Arc::clone(&request_notify_for_task);
-                    tokio::spawn(async move {
+                    handlers.spawn(async move {
                         let (request, body_prefix) = read_http_request(&mut stream).await;
                         let Some((method, path)) = parse_request_line(&request) else {
                             let _ = write_http_response(&mut stream, /*status*/ 400, "bad request", "text/plain").await;
@@ -137,7 +171,10 @@ pub async fn start_streaming_sse_server_with_response_header_gates(
                                     return;
                                 }
                             };
-                            requests.lock().await.push(body);
+                            requests.lock().await.push(StreamingSseRequest {
+                                head: request.clone(),
+                                body,
+                            });
                             request_notify.notify_one();
                             let Some((header_gate, chunks, completion)) = take_next_stream(&state).await else {
                                 let _ = write_http_response(&mut stream, /*status*/ 500, "no responses queued", "text/plain").await;
@@ -173,6 +210,7 @@ pub async fn start_streaming_sse_server_with_response_header_gates(
                 }
             }
         }
+        handlers.shutdown().await;
     });
 
     (
@@ -180,7 +218,7 @@ pub async fn start_streaming_sse_server_with_response_header_gates(
             uri,
             requests,
             request_notify,
-            shutdown: shutdown_tx,
+            shutdown: Some(shutdown_tx),
             task,
         },
         completion_receivers,
@@ -505,9 +543,12 @@ mod tests {
             "POST /v1/responses HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 4\r\n\r\nbody";
         let mut first_stream = connect(server.uri()).await;
         send_request(&mut first_stream, request).await;
-        timeout(Duration::from_secs(5), server.wait_for_request_count(1))
-            .await
-            .expect("physical request recorded before headers");
+        timeout(
+            Duration::from_secs(5),
+            server.wait_for_request_count(/*count*/ 1),
+        )
+        .await
+        .expect("physical request recorded before headers");
         assert_eq!(server.requests().await, vec![b"body".to_vec()]);
         let mut scratch = [0; 1];
         assert!(
@@ -686,6 +727,7 @@ data: {"type":"response.completed","response":{"id":"resp-1"}}
             .expect("build HTTP client");
         let resp = client
             .post(url)
+            .header("x-fixture-marker", "original-header")
             .json(&payload)
             .send()
             .await
@@ -698,6 +740,23 @@ data: {"type":"response.completed","response":{"id":"resp-1"}}
         let completion = completions.remove(0);
         let completed_at = completion.await.expect("completion timestamp");
         assert!(completed_at > 0);
+        let recorded = server.requests_with_headers().await;
+        assert_eq!(recorded.len(), 1);
+        assert!(
+            recorded[0]
+                .head
+                .starts_with("POST /v1/responses HTTP/1.1\r\n")
+        );
+        assert_eq!(
+            header_value(&recorded[0].head, "x-fixture-marker"),
+            Some("original-header"),
+        );
+        assert_eq!(
+            serde_json::from_slice::<serde_json::Value>(&recorded[0].body)
+                .expect("recorded request body"),
+            payload,
+        );
+        assert_eq!(server.requests().await, vec![recorded[0].body.clone()]);
 
         server.shutdown().await;
     }
@@ -785,5 +844,80 @@ data: {"type":"response.completed","response":{"id":"resp-1"}}
         let (server, _) = start_streaming_sse_server(Vec::new()).await;
         let shutdown = timeout(Duration::from_millis(200), server.shutdown()).await;
         assert!(shutdown.is_ok());
+    }
+
+    #[tokio::test]
+    async fn shutdown_cancels_owned_header_gates_without_events() {
+        let (first_release, first_gate) = oneshot::channel();
+        let (second_release, second_gate) = oneshot::channel();
+        let (server, _) = start_streaming_sse_server_with_response_header_gates(
+            vec![
+                vec![StreamingSseChunk {
+                    gate: None,
+                    body: "event: first-withheld\n\n".to_string(),
+                }],
+                vec![StreamingSseChunk {
+                    gate: None,
+                    body: "event: second-withheld\n\n".to_string(),
+                }],
+            ],
+            vec![Some(first_gate), Some(second_gate)],
+        )
+        .await;
+        let request = "POST /v1/responses HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 0\r\n\r\n";
+        let mut first_stream = connect(server.uri()).await;
+        let mut second_stream = connect(server.uri()).await;
+        send_request(&mut first_stream, request).await;
+        send_request(&mut second_stream, request).await;
+        timeout(Duration::from_secs(5), server.wait_for_request_count(2))
+            .await
+            .expect("both physical requests recorded before their headers");
+        assert_eq!(server.requests().await.len(), 2);
+
+        timeout(Duration::from_millis(200), server.shutdown())
+            .await
+            .expect("shutdown cancels both owned header gates");
+        for stream in [&mut first_stream, &mut second_stream] {
+            assert_eq!(
+                timeout(Duration::from_secs(5), read_to_end(stream))
+                    .await
+                    .expect("owned connection closes without headers or events"),
+                ""
+            );
+        }
+        assert!(first_release.send(()).is_err());
+        assert!(second_release.send(()).is_err());
+    }
+
+    #[tokio::test]
+    async fn dropping_server_cancels_owned_chunk_gate() {
+        let (release, gate) = oneshot::channel();
+        let (server, _) = start_streaming_sse_server(vec![vec![StreamingSseChunk {
+            gate: Some(gate),
+            body: "event: withheld-after-headers\n\n".to_string(),
+        }]])
+        .await;
+        let mut stream = connect(server.uri()).await;
+        send_request(
+            &mut stream,
+            "POST /v1/responses HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 0\r\n\r\n",
+        )
+        .await;
+        let (headers, remainder) =
+            timeout(Duration::from_secs(5), read_until(&mut stream, "\r\n\r\n"))
+                .await
+                .expect("response headers arrive before the held chunk");
+        assert_eq!(status_code(&headers), 200);
+        assert_eq!(remainder, "");
+        assert_eq!(server.requests().await.len(), 1);
+
+        drop(server);
+        assert_eq!(
+            timeout(Duration::from_secs(5), read_to_end(&mut stream))
+                .await
+                .expect("dropping the owner closes its held connection"),
+            ""
+        );
+        assert!(release.send(()).is_err());
     }
 }

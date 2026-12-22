@@ -44,6 +44,10 @@ codex_rust_crate(
         "//codex-rs/state:src/runtime/queued_items_tests.rs",
         "//codex-rs/thread-store:src/store.rs",
     ],
+    windows_unit_test_namespaces = [
+        "final_use::store::windows::tests::",
+        "authority_lease::windows::tests::",
+    ],
 )
 
 # Local AuthBus models stay isolated from the product library's feature set.

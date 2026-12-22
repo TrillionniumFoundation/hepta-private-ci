@@ -17,6 +17,10 @@ use crate::Generation;
 use crate::StableId;
 
 pub const EXECUTION_CONTRACT_VERSION_V1: &str = "hepta.execution.contract.v1";
+/// The supported Codex protocol is a wire contract, not an upstream crate dependency.
+pub const CODEX_APP_SERVER_V2_PROTOCOL_ID_V1: &str = "codex.app-server.v2";
+/// Keep pure Cell admission at the same bound as the legacy App Server adapter.
+pub const MAX_CODEX_APP_SERVER_VERSION_BYTES_V1: usize = 128;
 
 /// The execution surface requested by a cell.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -90,6 +94,13 @@ impl GenerationFenceWitnessV1 {
         if self.predecessor_generation == Some(self.generation) {
             return Err(ExecutionContractError::GenerationSelfPredecessor);
         }
+        // A writer handoff names the exact generation that was fenced.
+        let Some(predecessor) = self.predecessor_generation else {
+            return Err(ExecutionContractError::NonSuccessorGeneration);
+        };
+        if predecessor.get().checked_add(1) != Some(self.generation.get()) {
+            return Err(ExecutionContractError::NonSuccessorGeneration);
+        }
         if !self.old_writer_fenced || !self.route_cutover_observed {
             return Err(ExecutionContractError::FenceNotComplete);
         }
@@ -115,6 +126,17 @@ impl CodexTurnBindingV1 {
     pub fn validate(&self) -> Result<(), ExecutionContractError> {
         if self.app_server_version.is_empty() {
             return Err(ExecutionContractError::EmptyText("app server version"));
+        }
+        if self.app_server_version.len() > MAX_CODEX_APP_SERVER_VERSION_BYTES_V1
+            || self
+                .app_server_version
+                .bytes()
+                .any(|byte| byte.is_ascii_control())
+        {
+            return Err(ExecutionContractError::InvalidAppServerVersion);
+        }
+        if self.protocol_id.as_str() != CODEX_APP_SERVER_V2_PROTOCOL_ID_V1 {
+            return Err(ExecutionContractError::UnsupportedProtocol);
         }
         if self.source_admission_digest.is_zero() {
             return Err(ExecutionContractError::ZeroDigest("source admission"));
@@ -223,7 +245,27 @@ impl RuntimeToolIntentV1 {
         if self.arguments_digest.is_zero() {
             return Err(ExecutionContractError::ZeroDigest("tool arguments"));
         }
+        // The submitted arguments must be the exact final-use payload. A
+        // separately bound digest is insufficient: the two cannot drift.
+        if self.arguments_digest != self.cell.final_payload.digest {
+            return Err(ExecutionContractError::ToolPayloadMismatch);
+        }
         Ok(())
+    }
+
+    /// Binds the entire native tool operation, not only its Cell envelope.
+    /// A receipt for the same Cell with a different tool, arguments, host or
+    /// idempotency key cannot be reused as the proof of this operation.
+    #[must_use]
+    pub fn intent_digest(&self) -> Digest32 {
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"hepta.runtime.tool.intent.v1");
+        bytes.extend_from_slice(self.cell.intent_digest().as_array());
+        push_id(&mut bytes, &self.tool_id);
+        bytes.extend_from_slice(self.arguments_digest.as_array());
+        push_id(&mut bytes, &self.idempotency_key);
+        push_id(&mut bytes, &self.host_scope);
+        Digest32::of_bytes(&bytes)
     }
 }
 
@@ -239,13 +281,24 @@ pub struct ToolOutcomeV1 {
 
 impl ToolOutcomeV1 {
     pub fn validate(&self) -> Result<(), ExecutionContractError> {
-        if self.terminal_observed && self.stdout_digest.is_none() && self.stderr_digest.is_none() {
+        // A silent process can still provide an observed terminal exit.
+        if self.terminal_observed
+            && self.exit_code.is_none()
+            && self.stdout_digest.is_none()
+            && self.stderr_digest.is_none()
+        {
             return Err(ExecutionContractError::MissingTerminalOutcome);
         }
         if self.stdout_digest.is_some_and(Digest32::is_zero)
             || self.stderr_digest.is_some_and(Digest32::is_zero)
         {
             return Err(ExecutionContractError::ZeroDigest("tool output"));
+        }
+        // An exit code is only observable when the tool reached terminality.
+        // Otherwise a forged "rejected before admission" receipt could
+        // conceal a completed process and authorize a second execution.
+        if !self.terminal_observed && self.exit_code.is_some() {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
         }
         Ok(())
     }
@@ -298,6 +351,54 @@ impl ExecutionReceiptV1 {
         if self.final_payload_digest.validate().is_err() {
             return Err(ExecutionContractError::ReceiptBindingMismatch);
         }
+        if self.outcome_digest.is_some_and(Digest32::is_zero) {
+            return Err(ExecutionContractError::ZeroDigest("execution outcome"));
+        }
+        if matches!(
+            self.status,
+            ExecutionStatusV1::Completed | ExecutionStatusV1::Failed
+        ) && self.outcome_digest.is_none()
+        {
+            return Err(ExecutionContractError::MissingTerminalOutcome);
+        }
+        // Completed or failed effects cannot be re-admitted. A terminally
+        // failed operation may still need reconciliation under the same ID.
+        // Unknown effects are reconcile-only, never pre-admission retries.
+        // Rollback after a known failure is a separate governed operation.
+        let recovery_allowed = matches!(
+            (self.status, self.recovery),
+            (ExecutionStatusV1::Completed, RecoveryDispositionV1::None)
+                | (ExecutionStatusV1::Failed, RecoveryDispositionV1::None)
+                | (
+                    ExecutionStatusV1::Failed,
+                    RecoveryDispositionV1::ReconcileSameOperation
+                )
+                | (ExecutionStatusV1::Failed, RecoveryDispositionV1::Quarantine)
+                | (
+                    ExecutionStatusV1::Failed,
+                    RecoveryDispositionV1::RollbackToPredecessor
+                )
+                | (
+                    ExecutionStatusV1::Indeterminate,
+                    RecoveryDispositionV1::ReconcileSameOperation
+                )
+                | (
+                    ExecutionStatusV1::Indeterminate,
+                    RecoveryDispositionV1::Quarantine
+                )
+                | (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None)
+                | (
+                    ExecutionStatusV1::Rejected,
+                    RecoveryDispositionV1::RetryBeforeAdmission
+                )
+                | (
+                    ExecutionStatusV1::Rejected,
+                    RecoveryDispositionV1::Quarantine
+                )
+        );
+        if !recovery_allowed {
+            return Err(ExecutionContractError::StatusRecoveryMismatch);
+        }
         Ok(())
     }
 }
@@ -306,6 +407,8 @@ impl ExecutionReceiptV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RuntimeReceiptV1 {
     pub execution: ExecutionReceiptV1,
+    /// Exact binding to tool identity, arguments, idempotency key and host.
+    pub runtime_intent_digest: Digest32,
     pub tool_outcome: ToolOutcomeV1,
 }
 
@@ -317,11 +420,17 @@ impl RuntimeReceiptV1 {
         intent.validate()?;
         self.tool_outcome.validate()?;
         self.execution.validate_against(&intent.cell)?;
+        if self.runtime_intent_digest != intent.intent_digest() {
+            return Err(ExecutionContractError::ReceiptBindingMismatch);
+        }
         if self.execution.outcome_digest != Some(self.tool_outcome.outcome_digest()) {
             return Err(ExecutionContractError::OutcomeDigestMismatch);
         }
         let status = self.execution.status;
         let outcome = &self.tool_outcome;
+        if status == ExecutionStatusV1::Failed && !outcome.terminal_observed {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
+        }
         if status == ExecutionStatusV1::Completed
             && (!outcome.terminal_observed || outcome.exit_code.is_some_and(|code| code != 0))
         {
@@ -352,6 +461,7 @@ impl RuntimeReceiptV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RuntimeExecutionError {
     InvalidIntent(ExecutionContractError),
+    InvalidReceipt(ExecutionContractError),
     Rejected,
     Indeterminate,
     Transport(String),
@@ -378,13 +488,46 @@ pub trait NativeExecutionAdapter: Send + Sync {
     ) -> impl Future<Output = Result<RuntimeReceiptV1, RuntimeExecutionError>> + Send;
 }
 
+/// Admit a native tool call through the shared structural safety gate.
+///
+/// Unlike calling `NativeExecutionAdapter::execute` directly, this entry
+/// rejects an invalid or expired intent before any backend invocation and
+/// rechecks the returned receipt against the exact tool, arguments, host,
+/// idempotency key, generation and payload before forwarding it to the caller.
+///
+/// This does not authenticate physical host evidence, grant Final-use, or
+/// replace the production writer / independent observer.
+pub async fn execute_native_tool_intent<A: NativeExecutionAdapter>(
+    adapter: &A,
+    now_ms: u64,
+    intent: RuntimeToolIntentV1,
+) -> Result<RuntimeReceiptV1, RuntimeExecutionError> {
+    intent
+        .validate()
+        .map_err(RuntimeExecutionError::InvalidIntent)?;
+    if now_ms >= intent.cell.deadline_ms {
+        return Err(RuntimeExecutionError::InvalidIntent(
+            ExecutionContractError::ExpiredDeadline,
+        ));
+    }
+
+    let receipt = adapter.execute(intent.clone()).await?;
+    receipt
+        .validate_against(&intent)
+        .map_err(RuntimeExecutionError::InvalidReceipt)?;
+    Ok(receipt)
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ExecutionContractError {
     EmptyText(&'static str),
     ExpiredDeadline,
     ZeroDigest(&'static str),
     ZeroConnection,
+    InvalidAppServerVersion,
+    UnsupportedProtocol,
     PayloadScopeMismatch,
+    ToolPayloadMismatch,
     WrongIntentKind,
     MissingTerminalOutcome,
     MissingCodexBinding,
@@ -392,8 +535,10 @@ pub enum ExecutionContractError {
     ReceiptBindingMismatch,
     OutcomeDigestMismatch,
     StatusOutcomeMismatch,
+    StatusRecoveryMismatch,
     WriterIdentityCollision,
     GenerationSelfPredecessor,
+    NonSuccessorGeneration,
     FenceNotComplete,
 }
 
@@ -425,3 +570,7 @@ fn push_optional_digest(bytes: &mut Vec<u8>, value: Option<Digest32>) {
         None => bytes.push(0),
     }
 }
+
+#[cfg(test)]
+#[path = "execution_contract_tests.rs"]
+mod tests;

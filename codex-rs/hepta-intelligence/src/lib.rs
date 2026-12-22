@@ -6,6 +6,27 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_ridge_artifact;
+pub use cell_ridge_artifact::CellRidgeArtifactErrorV1;
+pub use cell_ridge_artifact::CellRidgeArtifactPinV1;
+pub use cell_ridge_artifact::CellRidgeArtifactPinV2;
+pub use cell_ridge_artifact::CellRidgeArtifactV1;
+pub use cell_ridge_artifact::CellRidgeArtifactV2;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactOutcomeV3;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactPinV3;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactV3;
+pub use cell_ridge_artifact::CellRidgeReadoutProvenanceV3;
+pub use cell_ridge_artifact::CellRidgeRowSourcesV1;
+pub use cell_ridge_artifact::LoadedCellRidgeArtifactV1;
+pub use cell_ridge_artifact::LoadedCellRidgeArtifactV2;
+pub use cell_ridge_artifact::LoadedCellRidgeReadoutArtifactV3;
+pub use cell_ridge_artifact::load_cell_ridge_artifact_v1;
+pub use cell_ridge_artifact::load_cell_ridge_artifact_v2;
+pub use cell_ridge_artifact::load_cell_ridge_readout_artifact_v3;
+pub use cell_ridge_artifact::publish_cell_ridge_artifact_v1;
+pub use cell_ridge_artifact::publish_cell_ridge_artifact_v2;
+pub use cell_ridge_artifact::publish_cell_ridge_readout_artifact_v3;
+
 // `CanonicalRunOutcomeV1` intentionally keeps its bounded ready envelope inline.
 // Boxing that public product boundary would add heap allocation and break the
 // stable API solely to satisfy a size heuristic; the enum is constructed once
@@ -68,8 +89,12 @@ pub use outcome_credit_v2::ObservedOutcomeRequestV2;
 pub use outcome_credit_v2::OutcomeCreditClosureErrorV2;
 pub use outcome_credit_v2::OutcomeCreditClosureReceiptV2;
 pub use outcome_credit_v2::OutcomeCreditClosureRequestV2;
+pub use outcome_credit_v2::OutcomeCreditHistoryReceiptV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryRequestV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryStateV1;
 pub use outcome_credit_v2::append_observed_outcome_v2;
 pub use outcome_credit_v2::append_outcome_credit_v2;
+pub use outcome_credit_v2::read_outcome_credit_history_v1;
 
 mod objective_run;
 
@@ -89,6 +114,7 @@ pub use plasticity_product::AnchoredPlasticityWriterErrorV1;
 pub use plasticity_product::AnchoredPlasticityWriterV1;
 pub use plasticity_product::CandidateEvaluationAdmissionV1;
 pub use plasticity_product::ParameterPlasticityDispositionV1;
+pub use plasticity_product::ParameterPlasticityProductBindingV1;
 pub use plasticity_product::ParameterPlasticityProductErrorV1;
 pub use plasticity_product::ParameterPlasticityProductReceiptV1;
 pub use plasticity_product::ParameterPlasticityProductRequestV1;
@@ -98,6 +124,8 @@ pub use plasticity_product::PlasticityWriterStateV1;
 pub use plasticity_product::no_change_disposition_signing_payload_v1;
 pub use plasticity_product::plasticity_admission_signing_payload_v1;
 pub use plasticity_product::propose_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::replay_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::validate_authenticated_parameter_plasticity_v1;
 
 mod topology_canary_product;
 mod topology_product;
@@ -148,6 +176,7 @@ pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
 
 mod prompt_pipeline;
+mod prompt_product_v3;
 
 pub use prompt_pipeline::PreparedPromptContextV1;
 pub use prompt_pipeline::PreparedPromptDeliveryV1;
@@ -165,6 +194,7 @@ mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod provider_bound_prompt;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +210,23 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use provider_bound_prompt::PreparedProviderBoundPromptV2;
+pub use provider_bound_prompt::ProviderBoundPromptErrorV2;
+pub use provider_bound_prompt::ProviderBoundPromptPrepareRequestV2;
+pub use provider_bound_prompt::ProviderRequestBuilderV2;
+pub use provider_bound_prompt::ProviderRequestMaterializationV2;
+pub use provider_bound_prompt::prepare_provider_bound_prompt_v2;
+
+pub use prompt_product_v3::PreparedPromptDeliveryV3;
+pub use prompt_product_v3::PromptExactTokenizerV3;
+pub use prompt_product_v3::PromptExecutionProfileV3;
+pub use prompt_product_v3::PromptProductV3Error;
+pub use prompt_product_v3::PromptRegistryCompilationRequestV3;
+pub use prompt_product_v3::PromptRegistryCompiledContextV3;
+pub use prompt_product_v3::PromptTokenizerIdentityV3;
+pub use prompt_product_v3::compile_prompt_registry_v3;
+pub use prompt_product_v3::observe_prompt_delivery_v3;
+pub use prompt_product_v3::prepare_prompt_delivery_v3;
 
 mod pipeline;
 
@@ -359,3 +406,13 @@ mod vertical_tests;
 #[cfg(test)]
 #[path = "plasticity_product_tests.rs"]
 mod plasticity_product_tests;
+
+mod generation_episode;
+pub use generation_episode::FrozenGenerationEpisodeInputV1;
+pub use generation_episode::FrozenGenerationEpisodeV1;
+pub use generation_episode::GenerationEpisodeErrorV1;
+pub use generation_episode::GenerationEpisodeEvidenceV1;
+pub use generation_episode::append_generation_outcome_credit_v1;
+pub use generation_episode::append_generation_outcome_v1;
+#[cfg(test)]
+pub(crate) mod generation_episode_test_support;

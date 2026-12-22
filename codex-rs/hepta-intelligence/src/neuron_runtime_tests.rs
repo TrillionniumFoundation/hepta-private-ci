@@ -110,7 +110,7 @@ impl NeuronModelPort for UnboundModel {
     }
 }
 
-fn native() -> SparseConfig {
+pub(crate) fn native() -> SparseConfig {
     SparseConfig {
         model_digest: Digest32::of_bytes(b"head"),
         normalization_digest: Digest32::of_bytes(b"normalization"),
@@ -129,7 +129,7 @@ fn native() -> SparseConfig {
     }
 }
 
-fn config(native: &SparseConfig) -> NeuronRuntimeConfigV1 {
+pub(crate) fn config(native: &SparseConfig) -> NeuronRuntimeConfigV1 {
     NeuronRuntimeConfigV1 {
         config_id: checked(StableId::new("config.product")),
         generation: native.generation,

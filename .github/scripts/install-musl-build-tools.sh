@@ -52,6 +52,13 @@ runner_temp="${RUNNER_TEMP:-/tmp}"
 tool_root="${runner_temp}/codex-musl-tools-${TARGET}"
 mkdir -p "${tool_root}"
 
+# Keep both Zig caches outside the checkout, including the sysroot probe below.
+export ZIG_GLOBAL_CACHE_DIR="${tool_root}/zig-global-cache"
+export ZIG_LOCAL_CACHE_DIR="${tool_root}/zig-local-cache"
+mkdir -p "${ZIG_GLOBAL_CACHE_DIR}" "${ZIG_LOCAL_CACHE_DIR}"
+printf 'ZIG_GLOBAL_CACHE_DIR=%s\nZIG_LOCAL_CACHE_DIR=%s\n' \
+  "${ZIG_GLOBAL_CACHE_DIR}" "${ZIG_LOCAL_CACHE_DIR}" >> "${GITHUB_ENV}"
+
 libcap_root="${tool_root}/libcap-${libcap_version}"
 libcap_src_root="${libcap_root}/src"
 libcap_prefix="${libcap_root}/prefix"
@@ -140,6 +147,14 @@ for arg in "\$@"; do
       args+=("-idirafter" "\${arg#-I}")
       continue
       ;;
+    -march=armv8-a+crypto)
+      # Zig parses -march as a CPU model plus features, not a GNU architecture.
+      # Preserve ARMv8-A and its crypto extension using Zig's feature names.
+      if [[ "${arch}" == "aarch64" ]]; then
+        args+=("-mcpu=generic+v8a+crypto" "-Wa,-march=armv8-a+crypto")
+        continue
+      fi
+      ;;
     -Wp,-U_FORTIFY_SOURCE)
       # aws-lc-sys emits this GCC preprocessor forwarding form in debug
       # builds, but zig cc expects the define flag directly.
@@ -198,6 +213,14 @@ for arg in "\$@"; do
       # Avoid making glibc headers win over musl headers.
       args+=("-idirafter" "\${arg#-I}")
       continue
+      ;;
+    -march=armv8-a+crypto)
+      # Zig parses -march as a CPU model plus features, not a GNU architecture.
+      # Preserve ARMv8-A and its crypto extension using Zig's feature names.
+      if [[ "${arch}" == "aarch64" ]]; then
+        args+=("-mcpu=generic+v8a+crypto" "-Wa,-march=armv8-a+crypto")
+        continue
+      fi
       ;;
     -Wp,-U_FORTIFY_SOURCE)
       # aws-lc-sys emits this GCC forwarding form in debug builds; zig c++

@@ -87,8 +87,8 @@ fn task(id: &str) -> Result<AutomationTaskDraft, Box<dyn std::error::Error>> {
         THREAD_ID,
         "bounded batch work",
         AutomationSchedule::Once,
-        100,
-        1,
+        /*first_run_at_ms*/ 100,
+        /*created_at_ms*/ 1,
     );
     draft.task_id = AutomationTaskId::parse(id)?;
     Ok(draft)
@@ -111,7 +111,7 @@ async fn bounded_batch_drains_only_its_admission_budget() -> Result<(), Box<dyn 
     let mut scheduler = AutomationScheduler::new(
         store,
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
@@ -162,7 +162,7 @@ async fn unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted(
     let mut scheduler = AutomationScheduler::new(
         store,
         Arc::new(UnknownQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )

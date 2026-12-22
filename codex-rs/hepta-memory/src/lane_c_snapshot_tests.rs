@@ -35,8 +35,8 @@ fn vector(cut: &DurableCognitiveSnapshot) -> LaneCGenerationVectorV1 {
         tombstone_frontier: cut.frontiers().tombstone,
         knowledge_fact_frontier: cut.frontiers().knowledge_facts,
         knowledge_graph_generation: cut.frontiers().knowledge_graph,
-        compact_checkpoint_generation: Generation::new(1).unwrap(),
-        prompt_registry_revision: Revision::new(1).unwrap(),
+        compact_checkpoint_generation: Generation::new(/*value*/ 1).unwrap(),
+        prompt_registry_revision: Revision::new(/*value*/ 1).unwrap(),
         retrieval_profile_digest: digest,
         encoder_preprocessor_digest: digest,
         authority_epoch: 1,
@@ -50,7 +50,7 @@ fn vector(cut: &DurableCognitiveSnapshot) -> LaneCGenerationVectorV1 {
 #[tokio::test]
 async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(100);
+    let owner = agent_id(/*suffix*/ 100);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
     let scope = CognitiveScope::AgentPrivate;
@@ -103,9 +103,15 @@ async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() 
         .await
         .unwrap();
 
-    let full = store.lane_c_snapshot(&access, &scope, 300).await.unwrap();
+    let full = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 300)
+        .await
+        .unwrap();
     let first_page = store
-        .lane_c_snapshot_page(&access, &scope, 300, 1, None)
+        .lane_c_snapshot_page(
+            &access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1,
+            /*after*/ None,
+        )
         .await
         .unwrap();
     assert_eq!(first_page.frontiers(), full.frontiers());
@@ -118,7 +124,13 @@ async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() 
     let cursor = first_page.next().cloned().expect("continuation");
 
     let second_page = store
-        .lane_c_snapshot_page(&access, &scope, 300, 1, Some(cursor))
+        .lane_c_snapshot_page(
+            &access,
+            &scope,
+            /*now_unix_seconds*/ 300,
+            /*maximum_heads*/ 1,
+            Some(cursor),
+        )
         .await
         .unwrap();
     assert_eq!(second_page.frontiers(), full.frontiers());
@@ -140,7 +152,7 @@ async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() 
 #[tokio::test]
 async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(99);
+    let owner = agent_id(/*suffix*/ 99);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
     let scope = CognitiveScope::AgentPrivate;
@@ -161,7 +173,10 @@ async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
             .unwrap();
     }
     let first_page = store
-        .lane_c_snapshot_page(&access, &scope, 300, 1, None)
+        .lane_c_snapshot_page(
+            &access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1,
+            /*after*/ None,
+        )
         .await
         .unwrap();
     let cursor = first_page.next().cloned().expect("continuation");
@@ -176,7 +191,13 @@ async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
 
     assert!(matches!(
         store
-            .lane_c_snapshot_page(&access, &scope, 300, 1, Some(cursor))
+            .lane_c_snapshot_page(
+                &access,
+                &scope,
+                /*now_unix_seconds*/ 300,
+                /*maximum_heads*/ 1,
+                Some(cursor)
+            )
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
@@ -185,7 +206,7 @@ async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
 #[tokio::test]
 async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(101);
+    let owner = agent_id(/*suffix*/ 101);
     let layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
@@ -204,7 +225,10 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
         )
         .await
         .unwrap();
-    let before = store.lane_c_snapshot(&access, &scope, 200).await.unwrap();
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     assert_eq!(before.frontiers().memory, 1);
     assert_eq!(before.frontiers().source, 1);
     assert_eq!(
@@ -226,7 +250,7 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
     store.pool.close().await;
     let reopened = CognitiveStore::open(&layout).await.unwrap();
     let recovered = reopened
-        .revalidate_lane_c_snapshot(&access, &scope, &before, 201)
+        .revalidate_lane_c_snapshot(&access, &scope, &before, /*now_unix_seconds*/ 201)
         .await
         .unwrap();
     assert_eq!(recovered.snapshot(), before.snapshot());
@@ -239,7 +263,7 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
         .unwrap();
     assert!(matches!(
         reopened
-            .revalidate_lane_c_snapshot(&access, &scope, &recovered, 201)
+            .revalidate_lane_c_snapshot(&access, &scope, &recovered, /*now_unix_seconds*/ 201)
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
@@ -247,13 +271,13 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
         .correct_memory(
             &access,
             &first.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &memory_revision(scope.clone(), "corrected fact", citation),
         )
         .await
         .unwrap();
     let corrected = reopened
-        .lane_c_snapshot(&access, &scope, 202)
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 202)
         .await
         .unwrap();
     assert_eq!(
@@ -266,7 +290,7 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
     );
     assert!(matches!(
         reopened
-            .revalidate_lane_c_snapshot(&access, &scope, &before, 202)
+            .revalidate_lane_c_snapshot(&access, &scope, &before, /*now_unix_seconds*/ 202)
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
@@ -275,7 +299,7 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
 #[tokio::test]
 async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(102);
+    let owner = agent_id(/*suffix*/ 102);
     let layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
@@ -294,12 +318,15 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
         )
         .await
         .unwrap();
-    let before = store.lane_c_snapshot(&access, &scope, 200).await.unwrap();
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     store
         .forget_memory(
             &access,
             &first.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope: scope.clone(),
                 reason: "owner request".to_string(),
@@ -310,12 +337,15 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
         .await
         .unwrap();
     // A committed deletion is immediate, even when its validity label is future-dated.
-    let deleted = store.lane_c_snapshot(&access, &scope, 201).await.unwrap();
+    let deleted = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 201)
+        .await
+        .unwrap();
     assert_eq!(deleted.frontiers().tombstone, 1);
     assert_eq!(deleted.snapshot().records[0].state, RecordState::Tombstone);
     assert!(matches!(
         store
-            .revalidate_lane_c_snapshot(&access, &scope, &before, 201)
+            .revalidate_lane_c_snapshot(&access, &scope, &before, /*now_unix_seconds*/ 201)
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
@@ -335,7 +365,7 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
     let reopened = CognitiveStore::open(&layout).await.unwrap();
     assert_eq!(
         reopened
-            .lane_c_snapshot(&access, &scope, 202)
+            .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 202)
             .await
             .unwrap()
             .snapshot(),
@@ -346,7 +376,7 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
 #[tokio::test]
 async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(103);
+    let owner = agent_id(/*suffix*/ 103);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::workspace_private(owner.clone(), workspace("allowed"));
     let scope = CognitiveScope::WorkspacePrivate {
@@ -380,36 +410,50 @@ async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
         )
         .await
         .unwrap();
-    let unexpired = store.lane_c_snapshot(&access, &scope, 140).await.unwrap();
+    let unexpired = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 140)
+        .await
+        .unwrap();
     assert_eq!(unexpired.snapshot().records.len(), 1);
-    let cut = store.lane_c_snapshot(&access, &scope, 200).await.unwrap();
+    let cut = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     assert!(cut.snapshot().records.is_empty());
     assert_eq!(cut.frontiers().memory, 2);
     assert_eq!(cut.frontiers(), unexpired.frontiers());
     assert!(matches!(
         store
-            .revalidate_lane_c_snapshot(&access, &scope, &unexpired, 200)
+            .revalidate_lane_c_snapshot(&access, &scope, &unexpired, /*now_unix_seconds*/ 200)
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
     assert!(matches!(
         store
-            .lane_c_snapshot(&CognitiveAccess::agent_private(owner), &scope, 200)
+            .lane_c_snapshot(
+                &CognitiveAccess::agent_private(owner),
+                &scope,
+                /*now_unix_seconds*/ 200
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
     assert!(matches!(
         store
             .lane_c_snapshot(
-                &CognitiveAccess::agent_private(agent_id(104)),
+                &CognitiveAccess::agent_private(agent_id(/*suffix*/ 104)),
                 &CognitiveScope::AgentPrivate,
-                200
+                /*now_unix_seconds*/ 200
             )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
     let agent_cut = store
-        .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, 200)
+        .lane_c_snapshot(
+            &access,
+            &CognitiveScope::AgentPrivate,
+            /*now_unix_seconds*/ 200,
+        )
         .await
         .unwrap();
     assert_eq!(agent_cut.frontiers().memory, 0);
@@ -419,26 +463,41 @@ async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
 #[tokio::test]
 async fn context_binding_rejects_forged_owner_frontiers_and_clock_regression() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(105);
+    let owner = agent_id(/*suffix*/ 105);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
     let scope = CognitiveScope::AgentPrivate;
-    let cut = store.lane_c_snapshot(&access, &scope, 200).await.unwrap();
-    let bound = cut.bind_context(vector(&cut), 200_001, 210_000).unwrap();
+    let cut = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
+    let bound = cut
+        .bind_context(
+            vector(&cut),
+            /*acquired_at_unix_ms*/ 200_001,
+            /*lease_expires_unix_ms*/ 210_000,
+        )
+        .unwrap();
     assert_eq!(bound.snapshot(), cut.snapshot());
     let mut forged = vector(&cut);
     forged.tombstone_frontier += 1;
     assert_eq!(
-        cut.bind_context(forged, 200_001, 210_000),
+        cut.bind_context(
+            forged, /*acquired_at_unix_ms*/ 200_001, /*lease_expires_unix_ms*/ 210_000
+        ),
         Err(SnapshotProviderError::GenerationGone)
     );
     assert_eq!(
-        cut.bind_context(vector(&cut), 201_000, 210_000),
+        cut.bind_context(
+            vector(&cut),
+            /*acquired_at_unix_ms*/ 201_000,
+            /*lease_expires_unix_ms*/ 210_000
+        ),
         Err(SnapshotProviderError::InvalidLeaseWindow)
     );
     assert!(matches!(
         store
-            .revalidate_lane_c_snapshot(&access, &scope, &cut, 199)
+            .revalidate_lane_c_snapshot(&access, &scope, &cut, /*now_unix_seconds*/ 199)
             .await,
         Err(CognitiveStoreError::Invalid(_))
     ));
@@ -447,7 +506,7 @@ async fn context_binding_rejects_forged_owner_frontiers_and_clock_regression() {
 #[tokio::test]
 async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
     let temp = TempDir::new().unwrap();
-    let owner = agent_id(106);
+    let owner = agent_id(/*suffix*/ 106);
     let layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
@@ -476,12 +535,15 @@ async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
         .correct_memory(
             &access,
             &first.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &memory_revision(scope.clone(), "current", citation),
         )
         .await
         .unwrap();
-    let current = store.lane_c_snapshot(&access, &scope, 200).await.unwrap();
+    let current = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     let retained_witness = current.cut_digest().to_string();
     store.pool.close().await;
     #[cfg(unix)]
@@ -500,7 +562,12 @@ async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
     let reopened = CognitiveStore::open(&layout).await.unwrap();
     assert!(matches!(
         reopened
-            .revalidate_lane_c_cut(&access, &scope, retained_witness.parse().unwrap(), 201)
+            .revalidate_lane_c_cut(
+                &access,
+                &scope,
+                retained_witness.parse().unwrap(),
+                /*now_unix_seconds*/ 201
+            )
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));

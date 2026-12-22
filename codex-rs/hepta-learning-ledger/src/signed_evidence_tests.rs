@@ -51,13 +51,13 @@ fn trust() -> LearningEvidenceTrustV1 {
             signer(
                 "generator",
                 "controller-a",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             signer(
                 "evaluator",
                 "controller-b",
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Evaluator,
             ),
         ],
@@ -90,13 +90,83 @@ fn sign(
 }
 
 #[test]
+fn original_owner_enrollment_is_read_only_exact_and_current() {
+    let mut host = trust();
+    host.signers[1].roles.push(LearningEvidenceRoleV1::Observer);
+    host.signers[1].revoked_at = Some(80);
+    let mut owner = host.signers[1].clone();
+    let verifier = LearningEvidenceVerifierV1::new(host).expect("host trust");
+    owner.roles.reverse();
+    assert_eq!(
+        verifier.require_signer_binding(LearningEvidenceRoleV1::Evaluator, &owner, /*now*/ 50),
+        Ok(())
+    );
+    assert_eq!(
+        verifier.require_signer_binding(LearningEvidenceRoleV1::Generator, &owner, /*now*/ 50),
+        Err(SignedEvidenceError::RoleMismatch)
+    );
+    assert_eq!(
+        verifier.require_signer_binding(LearningEvidenceRoleV1::Evaluator, &owner, /*now*/ 80),
+        Err(SignedEvidenceError::Revoked)
+    );
+    assert!(matches!(
+        verifier.require_signer_binding(
+            LearningEvidenceRoleV1::Evaluator,
+            &owner,
+            /*now*/ 101
+        ),
+        Err(SignedEvidenceError::Principal(_))
+    ));
+    let mut changed = owner.clone();
+    changed.controller_id = id("substituted-controller");
+    assert_eq!(
+        verifier.require_signer_binding(
+            LearningEvidenceRoleV1::Evaluator,
+            &changed,
+            /*now*/ 50
+        ),
+        Err(SignedEvidenceError::InvalidTrust)
+    );
+    changed = owner.clone();
+    changed.revoked_at = None;
+    assert_eq!(
+        verifier.require_signer_binding(
+            LearningEvidenceRoleV1::Evaluator,
+            &changed,
+            /*now*/ 50
+        ),
+        Err(SignedEvidenceError::InvalidTrust)
+    );
+    changed = owner.clone();
+    changed.roles.push(LearningEvidenceRoleV1::Evaluator);
+    assert_eq!(
+        verifier.require_signer_binding(
+            LearningEvidenceRoleV1::Evaluator,
+            &changed,
+            /*now*/ 50
+        ),
+        Err(SignedEvidenceError::InvalidTrust)
+    );
+    changed = owner;
+    changed.principal.principal_id = id("unregistered");
+    assert_eq!(
+        verifier.require_signer_binding(
+            LearningEvidenceRoleV1::Evaluator,
+            &changed,
+            /*now*/ 50
+        ),
+        Err(SignedEvidenceError::UnknownSigner)
+    );
+}
+
+#[test]
 fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
     let verifier = must(LearningEvidenceVerifierV1::new(trust()), "host trust");
     let signed = sign(
         &verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"observed metrics",
     );
     let admitted = must(
@@ -104,7 +174,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
             LearningEvidenceRoleV1::Evaluator,
             &signed,
             b"observed metrics",
-            50,
+            /*now*/ 50,
         ),
         "authentic evidence",
     );
@@ -114,7 +184,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
             LearningEvidenceRoleV1::Evaluator,
             &signed,
             b"edited metrics",
-            50
+            /*now*/ 50
         ),
         Err(SignedEvidenceError::PayloadMismatch)
     );
@@ -122,7 +192,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
         &verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        1,
+        /*seed*/ 1,
         b"observed metrics",
     );
     assert_eq!(
@@ -130,7 +200,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
             LearningEvidenceRoleV1::Evaluator,
             &forged,
             b"observed metrics",
-            50
+            /*now*/ 50
         ),
         Err(SignedEvidenceError::InvalidSignature)
     );
@@ -141,7 +211,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
             LearningEvidenceRoleV1::Evaluator,
             &edited,
             b"observed metrics",
-            50
+            /*now*/ 50
         ),
         Err(SignedEvidenceError::InvalidSignature)
     );
@@ -154,7 +224,7 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         &verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"metrics",
     );
     let mut new_trust = trust();
@@ -164,7 +234,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
     }
     let rotated = must(LearningEvidenceVerifierV1::new(new_trust), "rotated trust");
     assert_eq!(
-        rotated.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        rotated.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::ContextMismatch)
     );
     let mut revoked_trust = trust();
@@ -177,15 +252,25 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         &revoked,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"metrics",
     );
     assert_eq!(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", 50),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::Revoked)
     );
     let observer_before_revocation = must(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", 30),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 30,
+        ),
         "not yet revoked",
     );
     let generator_before_revocation = must(
@@ -195,11 +280,11 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
                 &revoked,
                 "generator",
                 LearningEvidenceRoleV1::Generator,
-                1,
+                /*seed*/ 1,
                 b"plan",
             ),
             b"plan",
-            30,
+            /*now*/ 30,
         ),
         "generator",
     );
@@ -207,7 +292,7 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         verify_signed_role_separation(
             &generator_before_revocation,
             &observer_before_revocation,
-            50
+            /*now*/ 50
         ),
         Err(SignedEvidenceError::Revoked)
     );
@@ -215,12 +300,17 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         verify_signed_role_separation(
             &generator_before_revocation,
             &observer_before_revocation,
-            15
+            /*now*/ 15
         ),
         Err(SignedEvidenceError::ValidityWindow)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 91),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 91
+        ),
         Err(SignedEvidenceError::ValidityWindow)
     );
     let mut wrong_scope = signed.clone();
@@ -230,12 +320,17 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
             LearningEvidenceRoleV1::Evaluator,
             &wrong_scope,
             b"metrics",
-            50
+            /*now*/ 50
         ),
         Err(SignedEvidenceError::ContextMismatch)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Observer, &signed, b"metrics", 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Observer,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::RoleMismatch)
     );
 }
@@ -252,11 +347,11 @@ fn distinct_keys_do_not_make_one_controller_independent() {
                 &verifier,
                 "generator",
                 LearningEvidenceRoleV1::Generator,
-                1,
+                /*seed*/ 1,
                 b"plan",
             ),
             b"plan",
-            50,
+            /*now*/ 50,
         ),
         "generator",
     );
@@ -267,16 +362,16 @@ fn distinct_keys_do_not_make_one_controller_independent() {
                 &verifier,
                 "evaluator",
                 LearningEvidenceRoleV1::Evaluator,
-                2,
+                /*seed*/ 2,
                 b"metrics",
             ),
             b"metrics",
-            50,
+            /*now*/ 50,
         ),
         "evaluator",
     );
     assert_eq!(
-        verify_signed_role_separation(&generator, &evaluator, 50),
+        verify_signed_role_separation(&generator, &evaluator, /*now*/ 50),
         Err(SignedEvidenceError::ControllerCollision)
     );
     let verifier = must(
@@ -290,11 +385,11 @@ fn distinct_keys_do_not_make_one_controller_independent() {
                 &verifier,
                 "generator",
                 LearningEvidenceRoleV1::Generator,
-                1,
+                /*seed*/ 1,
                 b"plan",
             ),
             b"plan",
-            50,
+            /*now*/ 50,
         ),
         "generator",
     );
@@ -305,16 +400,16 @@ fn distinct_keys_do_not_make_one_controller_independent() {
                 &verifier,
                 "evaluator",
                 LearningEvidenceRoleV1::Evaluator,
-                2,
+                /*seed*/ 2,
                 b"metrics",
             ),
             b"metrics",
-            50,
+            /*now*/ 50,
         ),
         "evaluator",
     );
     assert_eq!(
-        verify_signed_role_separation(&generator, &evaluator, 50),
+        verify_signed_role_separation(&generator, &evaluator, /*now*/ 50),
         Ok(())
     );
 }
@@ -325,7 +420,7 @@ fn observer_and_evaluator_require_pairwise_independence() {
     independent.signers.push(signer(
         "observer",
         "controller-c",
-        3,
+        /*seed*/ 3,
         LearningEvidenceRoleV1::Observer,
     ));
     let verifier = must(LearningEvidenceVerifierV1::new(independent), "host trust");
@@ -336,11 +431,11 @@ fn observer_and_evaluator_require_pairwise_independence() {
                 &verifier,
                 "observer",
                 LearningEvidenceRoleV1::Observer,
-                3,
+                /*seed*/ 3,
                 b"frontier",
             ),
             b"frontier",
-            50,
+            /*now*/ 50,
         ),
         "observer",
     );
@@ -351,16 +446,16 @@ fn observer_and_evaluator_require_pairwise_independence() {
                 &verifier,
                 "evaluator",
                 LearningEvidenceRoleV1::Evaluator,
-                2,
+                /*seed*/ 2,
                 b"metrics",
             ),
             b"metrics",
-            50,
+            /*now*/ 50,
         ),
         "evaluator",
     );
     assert_eq!(
-        verify_signed_independent_roles_v1(&observer, &evaluator, 50),
+        verify_signed_independent_roles_v1(&observer, &evaluator, /*now*/ 50),
         Ok(())
     );
 
@@ -368,7 +463,7 @@ fn observer_and_evaluator_require_pairwise_independence() {
     shared.signers.push(signer(
         "observer",
         "controller-b",
-        3,
+        /*seed*/ 3,
         LearningEvidenceRoleV1::Observer,
     ));
     let verifier = must(
@@ -382,11 +477,11 @@ fn observer_and_evaluator_require_pairwise_independence() {
                 &verifier,
                 "observer",
                 LearningEvidenceRoleV1::Observer,
-                3,
+                /*seed*/ 3,
                 b"frontier",
             ),
             b"frontier",
-            50,
+            /*now*/ 50,
         ),
         "observer",
     );
@@ -397,16 +492,16 @@ fn observer_and_evaluator_require_pairwise_independence() {
                 &verifier,
                 "evaluator",
                 LearningEvidenceRoleV1::Evaluator,
-                2,
+                /*seed*/ 2,
                 b"metrics",
             ),
             b"metrics",
-            50,
+            /*now*/ 50,
         ),
         "evaluator",
     );
     assert_eq!(
-        verify_signed_independent_roles_v1(&observer, &evaluator, 50),
+        verify_signed_independent_roles_v1(&observer, &evaluator, /*now*/ 50),
         Err(SignedEvidenceError::ControllerCollision)
     );
 }
@@ -423,17 +518,22 @@ fn verified_evidence_current_check_preserves_original_window_and_scheduled_revoc
         &verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"metrics",
     );
     let verified = must(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual signature before revocation",
     );
     let original = verified.clone();
-    assert_eq!(verified.revalidate_current(&verifier, 79), Ok(()));
+    assert_eq!(verified.revalidate_current(&verifier, /*now*/ 79), Ok(()));
     assert_eq!(
-        verified.revalidate_current(&verifier, 80),
+        verified.revalidate_current(&verifier, /*now*/ 80),
         Err(SignedEvidenceError::Revoked)
     );
     assert_eq!(
@@ -446,21 +546,26 @@ fn verified_evidence_current_check_preserves_original_window_and_scheduled_revoc
         &verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"metrics",
     );
     let verified = must(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual signature",
     );
-    assert_eq!(verified.revalidate_current(&verifier, 20), Ok(()));
-    assert_eq!(verified.revalidate_current(&verifier, 90), Ok(()));
+    assert_eq!(verified.revalidate_current(&verifier, /*now*/ 20), Ok(()));
+    assert_eq!(verified.revalidate_current(&verifier, /*now*/ 90), Ok(()));
     assert_eq!(
-        verified.revalidate_current(&verifier, 19),
+        verified.revalidate_current(&verifier, /*now*/ 19),
         Err(SignedEvidenceError::ValidityWindow)
     );
     assert_eq!(
-        verified.revalidate_current(&verifier, 91),
+        verified.revalidate_current(&verifier, /*now*/ 91),
         Err(SignedEvidenceError::ValidityWindow)
     );
 }
@@ -475,11 +580,16 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
         &original_verifier,
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
-        2,
+        /*seed*/ 2,
         b"metrics",
     );
     let original = must(
-        original_verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        original_verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual original signature",
     );
     for change in 0..5 {
@@ -516,7 +626,7 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
             "actual current registry",
         );
         assert_eq!(
-            original.revalidate_current(&current, 50),
+            original.revalidate_current(&current, /*now*/ 50),
             Err(SignedEvidenceError::ContextMismatch)
         );
         // The replacement configuration is valid: a fresh, actually signed proof
@@ -527,10 +637,10 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
             .sign(&replacement.signing_bytes())
             .to_bytes();
         let verified = must(
-            current.verify(role, &replacement, b"metrics", 50),
+            current.verify(role, &replacement, b"metrics", /*now*/ 50),
             "replacement signature",
         );
-        assert_eq!(verified.revalidate_current(&current, 50), Ok(()));
+        assert_eq!(verified.revalidate_current(&current, /*now*/ 50), Ok(()));
     }
     let mut configured = trust();
     configured
@@ -541,7 +651,277 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
         "principal removed",
     );
     assert_eq!(
-        original.revalidate_current(&removed, 50),
+        original.revalidate_current(&removed, /*now*/ 50),
         Err(SignedEvidenceError::UnknownSigner)
     );
+}
+
+#[test]
+fn learning_evidence_signature_scope_rechecks_original_live_admission() {
+    use crate::signature_verification::strict_verifications;
+    use crate::with_learning_evidence_signature_verification_scope;
+
+    let verifier = must(
+        LearningEvidenceVerifierV1::new(trust()),
+        "actual host trust",
+    );
+    let payload = b"same original learning evidence payload";
+    let evidence = sign(
+        &verifier,
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        /*seed*/ 1,
+        payload,
+    );
+    let start = strict_verifications();
+    with_learning_evidence_signature_verification_scope(|| {
+        let first = must(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 50,
+            ),
+            "original actual signature",
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 51
+            ),
+            Ok(first),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 91
+            ),
+            Err(SignedEvidenceError::ValidityWindow),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 19
+            ),
+            Err(SignedEvidenceError::ValidityWindow),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Evaluator,
+                &evidence,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::RoleMismatch),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                b"changed physical payload",
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::PayloadMismatch),
+        );
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                &vec![0; MAX_PAYLOAD_BYTES + 1],
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::PayloadLimit),
+        );
+        let mut changed_epoch = evidence.clone();
+        changed_epoch.authority_epoch += 1;
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &changed_epoch,
+                payload,
+                /*now*/ 50,
+            ),
+            Err(SignedEvidenceError::ContextMismatch),
+        );
+        let mut unknown = evidence.clone();
+        unknown.principal_id = id("unknown-real-signer");
+        assert_eq!(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &unknown,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::UnknownSigner),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+
+        let mut revoked_host = trust();
+        revoked_host.signers[0].revoked_at = Some(60);
+        let revoked = must(
+            LearningEvidenceVerifierV1::new(revoked_host),
+            "scheduled revocation",
+        );
+        let scheduled = sign(
+            &revoked,
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            /*seed*/ 1,
+            payload,
+        );
+        must(
+            revoked.verify(
+                LearningEvidenceRoleV1::Generator,
+                &scheduled,
+                payload,
+                /*now*/ 50,
+            ),
+            "real signature before scheduled revocation",
+        );
+        let after_scheduled_signature = strict_verifications();
+        assert_eq!(
+            revoked.verify(
+                LearningEvidenceRoleV1::Generator,
+                &scheduled,
+                payload,
+                /*now*/ 60
+            ),
+            Err(SignedEvidenceError::Revoked),
+        );
+        assert_eq!(strict_verifications(), after_scheduled_signature);
+
+        let mut current_host = trust();
+        current_host.authority_epoch += 1;
+        for signer in &mut current_host.signers {
+            signer.principal.authority_epoch = current_host.authority_epoch;
+        }
+        let current = must(
+            LearningEvidenceVerifierV1::new(current_host),
+            "actual new host epoch",
+        );
+        assert_eq!(
+            current.verify(
+                LearningEvidenceRoleV1::Generator,
+                &evidence,
+                payload,
+                /*now*/ 50
+            ),
+            Err(SignedEvidenceError::ContextMismatch),
+        );
+        assert_eq!(strict_verifications(), after_scheduled_signature);
+
+        let mut corrupt = evidence.clone();
+        corrupt.signature[0] ^= 1;
+        for _ in 0..2 {
+            assert_eq!(
+                verifier.verify(
+                    LearningEvidenceRoleV1::Generator,
+                    &corrupt,
+                    payload,
+                    /*now*/ 50
+                ),
+                Err(SignedEvidenceError::InvalidSignature),
+            );
+        }
+        assert_eq!(strict_verifications() - after_scheduled_signature, 2);
+    });
+    let after_scope = strict_verifications();
+    must(
+        verifier.verify(
+            LearningEvidenceRoleV1::Generator,
+            &evidence,
+            payload,
+            /*now*/ 50,
+        ),
+        "a later phase executes strict verification again",
+    );
+    assert_eq!(strict_verifications() - after_scope, 1);
+}
+
+#[test]
+fn learning_evidence_signature_context_pending_rechecks_live_admission() {
+    use std::cell::Cell;
+    use std::future::Future;
+    use std::future::poll_fn;
+    use std::task::Context;
+    use std::task::Poll;
+    use std::task::Waker;
+
+    use crate::LearningEvidenceSignatureContextV1;
+    use crate::signature_verification::strict_verifications;
+
+    for scheduled_revocation in [true, false] {
+        let mut configured = trust();
+        if scheduled_revocation {
+            configured.signers[0].revoked_at = Some(60);
+        }
+        let verifier = must(
+            LearningEvidenceVerifierV1::new(configured),
+            "actual original signer registry",
+        );
+        let payload = b"original evidence survives suspension but not expired authority";
+        let signed = sign(
+            &verifier,
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            /*seed*/ 1,
+            payload,
+        );
+        let now = Cell::new(/*value*/ 50);
+        let mut first_poll = true;
+        let mut signature_context = LearningEvidenceSignatureContextV1::new();
+        let start = strict_verifications();
+        let mut future = Box::pin(signature_context.run_future(poll_fn(|_| {
+            let result = verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &signed,
+                payload,
+                now.get(),
+            );
+            if first_poll {
+                first_poll = false;
+                must(result, "actual strict signature before suspension");
+                Poll::Pending
+            } else {
+                Poll::Ready(result)
+            }
+        })));
+        let mut task = Context::from_waker(Waker::noop());
+        assert!(matches!(future.as_mut().poll(&mut task), Poll::Pending));
+        assert_eq!(strict_verifications() - start, 1);
+        now.set(if scheduled_revocation { 60 } else { 91 });
+        let rejected = match future.as_mut().poll(&mut task) {
+            Poll::Ready(result) => result,
+            Poll::Pending => panic!("the second original verification completes synchronously"),
+        };
+        let expected = if scheduled_revocation {
+            SignedEvidenceError::Revoked
+        } else {
+            SignedEvidenceError::ValidityWindow
+        };
+        assert_eq!(rejected, Err(expected));
+        assert_eq!(strict_verifications() - start, 1);
+        drop(future);
+        assert_eq!(
+            signature_context.run(|| verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &signed,
+                payload,
+                now.get(),
+            )),
+            Err(if scheduled_revocation {
+                SignedEvidenceError::Revoked
+            } else {
+                SignedEvidenceError::ValidityWindow
+            }),
+        );
+        assert_eq!(strict_verifications() - start, 1);
+    }
 }

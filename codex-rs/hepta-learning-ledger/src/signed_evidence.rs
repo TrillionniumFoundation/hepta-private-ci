@@ -9,7 +9,6 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::AuthenticatedPrincipalV1;
@@ -18,6 +17,10 @@ use crate::verify_independent_roles;
 
 const MAX_SIGNERS: usize = 64;
 const MAX_PAYLOAD_BYTES: usize = 1_048_576;
+
+#[path = "current_actor.rs"]
+mod current_actor;
+pub(crate) use current_actor::CurrentLearningActorV1;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum LearningEvidenceRoleV1 {
@@ -282,6 +285,44 @@ impl LearningEvidenceVerifierV1 {
         self.authority_epoch
     }
 
+    /// Check an owner's supplied key metadata against this immutable host trust.
+    /// This read-only enrollment check neither signs nor authenticates a payload;
+    /// callers must still verify every returned evidence object with `verify`.
+    pub fn require_signer_binding(
+        &self,
+        expected_role: LearningEvidenceRoleV1,
+        supplied: &TrustedLearningSignerV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        let enrolled = self
+            .signers
+            .get(&supplied.principal.principal_id)
+            .ok_or(SignedEvidenceError::UnknownSigner)?;
+        let mut canonical = supplied.clone();
+        canonical.roles.sort();
+        if enrolled != &canonical {
+            return Err(SignedEvidenceError::InvalidTrust);
+        }
+        enrolled.principal.validate(now)?;
+        if enrolled.revoked_at.is_some_and(|at| now >= at) {
+            return Err(SignedEvidenceError::Revoked);
+        }
+        if !enrolled.roles.contains(&expected_role) {
+            return Err(SignedEvidenceError::RoleMismatch);
+        }
+        Ok(())
+    }
+
+    /// Recheck an already verified payload against this current trust snapshot.
+    /// Retain the original payload, signer, role and validity-window checks.
+    pub fn revalidate(
+        &self,
+        evidence: &VerifiedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        evidence.revalidate_current(self, now)
+    }
+
     pub fn verify(
         &self,
         expected_role: LearningEvidenceRoleV1,
@@ -324,13 +365,11 @@ impl LearningEvidenceVerifierV1 {
         if Digest32::of_bytes(payload) != evidence.payload_digest {
             return Err(SignedEvidenceError::PayloadMismatch);
         }
-        VerifyingKey::from_bytes(&signer.verifying_key)
-            .map_err(|_| SignedEvidenceError::InvalidKey)?
-            .verify_strict(
-                &evidence.signing_bytes(),
-                &Signature::from_bytes(&evidence.signature),
-            )
-            .map_err(|_| SignedEvidenceError::InvalidSignature)?;
+        crate::signature_verification::verify_exact(
+            &signer.verifying_key,
+            &evidence.signing_bytes(),
+            &evidence.signature,
+        )?;
         Ok(VerifiedLearningEvidenceV1 {
             principal: signer.principal.clone(),
             controller_id: signer.controller_id.clone(),

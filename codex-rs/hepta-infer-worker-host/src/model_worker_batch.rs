@@ -260,7 +260,8 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 status,
                 drive_q24: observed.drive_q24,
                 prediction_q24: observed.prediction_q24,
-                observed_memory_bytes: loaded_selected_bytes.max(observed.observed_memory_bytes),
+                // Keep receipts no lower than the model's loaded residency.
+                observed_memory_bytes: observed.observed_memory_bytes.max(loaded_selected_bytes),
                 transient_allocation_bytes: observed.transient_allocation_bytes,
                 queue_age_micros: observed.queue_age_micros,
                 latency_micros: observed.latency_micros,
@@ -304,16 +305,18 @@ mod tests {
     use super::super::ResourceGrant;
     use super::super::WorkerRequest;
     use super::*;
+    use pretty_assertions::assert_eq;
 
     #[derive(Default)]
     struct BatchMock {
         reported_transient_bytes: Option<u64>,
-        reported_resident_bytes: Option<u64>,
+        reported_memory_bytes: Option<u64>,
         batches: usize,
         single_calls: usize,
         truncated: bool,
         corrupt_head: bool,
         indeterminate_with_output: bool,
+        non_terminal_last_row: bool,
         swap_items: bool,
         fail_batch: bool,
     }
@@ -377,13 +380,20 @@ mod tests {
                         },
                         drive_q24: vec![1 << 24; req.expected_output_width],
                         prediction_q24: vec![0; req.expected_output_width],
-                        observed_memory_bytes: self.reported_resident_bytes.unwrap_or(2048),
+                        observed_memory_bytes: self.reported_memory_bytes.unwrap_or(2048),
                         transient_allocation_bytes: self.reported_transient_bytes.unwrap_or(128),
                         queue_age_micros: 3,
                         latency_micros: 10,
                     },
                 })
                 .collect();
+            if self.non_terminal_last_row
+                && let Some(last) = outputs.last_mut()
+            {
+                last.feature.terminal_observed = false;
+                last.feature.drive_q24.clear();
+                last.feature.prediction_q24.clear();
+            }
             if self.truncated {
                 outputs.pop();
             }
@@ -395,7 +405,7 @@ mod tests {
     }
 
     fn worker(driver: BatchMock) -> InferenceWorker<BatchMock> {
-        worker_with_memory_budget(driver, 4096)
+        worker_with_memory_budget(driver, /*maximum_memory_bytes*/ 4096)
     }
 
     fn worker_with_memory_budget(
@@ -413,11 +423,17 @@ mod tests {
             maximum_memory_bytes,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.v2".into(), 5, grant, driver).expect("worker");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.v2".into(),
+            /*generation*/ 5,
+            grant,
+            driver,
+        )
+        .expect("worker");
         worker
             .load_model(
-                1,
+                /*now_ms*/ 1,
                 ModelManifest {
                     model_id: "model.v2".into(),
                     model_digest: "2".repeat(64),
@@ -466,7 +482,7 @@ mod tests {
         let mut worker = worker(BatchMock::default());
         let results = worker
             .run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
@@ -488,12 +504,12 @@ mod tests {
     #[test]
     fn batch_observations_keep_the_loaded_model_residency() {
         let mut worker = worker(BatchMock {
-            reported_resident_bytes: Some(512),
+            reported_memory_bytes: Some(512),
             ..BatchMock::default()
         });
         let results = worker
             .run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
@@ -512,7 +528,7 @@ mod tests {
         let mut worker = worker(BatchMock::default());
         let receipts = worker
             .run_neuron_features_batch_receipts(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
@@ -530,7 +546,7 @@ mod tests {
         let mut worker = worker(BatchMock::default());
         assert_eq!(
             worker.run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.1", 'b'),]
             ),
@@ -543,16 +559,40 @@ mod tests {
         same_reservation.authorization.payload_digest = digest.clone();
         same_reservation.authorization.lease_payload_digest = digest;
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![first, same_reservation]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![first, same_reservation]
+            ),
             Err(Error::FeatureContract)
         );
         let mut changed = feature("request.2", 'c');
         changed.feature_vector_q24[0] += 1;
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![changed]),
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![changed]),
             Err(Error::PayloadMismatch)
         );
         assert_eq!(worker.driver.batches, 0);
+    }
+
+    #[test]
+    fn batch_receipt_preserves_loaded_residency_against_underreporting_driver() {
+        let mut worker = worker(BatchMock {
+            reported_memory_bytes: Some(0),
+            ..BatchMock::default()
+        });
+        let results = worker
+            .run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.1", 'b'), feature("request.2", 'c')],
+            )
+            .expect("two-row batch");
+        assert_eq!(results.len(), 2);
+        assert!(results.iter().all(|row| row.observed_memory_bytes == 1024));
+        assert_eq!(worker.driver.batches, 1);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(!worker.poisoned);
     }
 
     #[test]
@@ -564,7 +604,7 @@ mod tests {
         let mut worker = worker_with_memory_budget(BatchMock::default(), maximum_memory_bytes);
         assert_eq!(
             worker.run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             ),
@@ -591,13 +631,13 @@ mod tests {
         oversized.authorization.maximum_tokens = 129;
         oversized.authorization.reservation_maximum_tokens = 129;
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![oversized]),
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![oversized]),
             Err(Error::TokenLimit)
         );
         let mut oversubscribed = feature("request.over", 'b');
         oversubscribed.authorization.maximum_tokens = 65;
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![oversubscribed]),
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![oversubscribed]),
             Err(Error::TokenLimit)
         );
         assert_eq!(worker.driver.batches, 0);
@@ -613,7 +653,7 @@ mod tests {
         changed.authorization.lease_payload_digest = payload;
         assert_eq!(
             worker.run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), changed,]
             ),
@@ -622,7 +662,7 @@ mod tests {
         let mut cancelled = feature("request.3", 'd');
         cancelled.authorization.cancelled = true;
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![cancelled]),
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![cancelled]),
             Err(Error::FeatureContract)
         );
         assert_eq!(worker.driver.batches, 0);
@@ -635,7 +675,7 @@ mod tests {
             ..BatchMock::default()
         });
         let err = worker.run_neuron_features_batch(
-            100,
+            /*now_ms*/ 100,
             "model.v2",
             vec![feature("request.1", 'b'), feature("request.2", 'b')],
         );
@@ -644,7 +684,11 @@ mod tests {
         assert_eq!(worker.models["model.v2"].active_requests, 0);
         assert!(worker.poisoned);
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![feature("request.3", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.3", 'b')]
+            ),
             Err(Error::IndeterminateLifecycle)
         );
     }
@@ -667,7 +711,7 @@ mod tests {
         ] {
             let mut worker = worker(driver);
             let err = worker.run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             );
@@ -685,7 +729,11 @@ mod tests {
             ..BatchMock::default()
         });
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![feature("request.1", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.1", 'b')]
+            ),
             Err(Error::DriverFailure(
                 "batch terminality unknown".to_string()
             ))
@@ -695,7 +743,11 @@ mod tests {
         assert_eq!(worker.models["model.v2"].active_requests, 0);
         assert!(worker.poisoned);
         assert_eq!(
-            worker.run_neuron_features_batch(100, "model.v2", vec![feature("request.2", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.2", 'b')]
+            ),
             Err(Error::IndeterminateLifecycle)
         );
         assert_eq!(worker.driver.batches, 1);
@@ -712,7 +764,7 @@ mod tests {
                 ..BatchMock::default()
             });
             let result = worker.run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![
                     feature("request.cohort.a", 'b'),
@@ -730,7 +782,7 @@ mod tests {
                 assert!(worker.poisoned);
                 assert_eq!(
                     worker.run_neuron_features_batch(
-                        100,
+                        /*now_ms*/ 100,
                         "model.v2",
                         vec![feature("request.after-fence", 'b')],
                     ),
@@ -750,7 +802,11 @@ mod tests {
         });
         assert!(
             exact
-                .run_neuron_features_batch(100, "model.v2", vec![feature("exact", 'b')])
+                .run_neuron_features_batch(
+                    /*now_ms*/ 100,
+                    "model.v2",
+                    vec![feature("exact", 'b')]
+                )
                 .is_ok()
         );
         assert!(!exact.poisoned);
@@ -762,7 +818,7 @@ mod tests {
             });
             assert_eq!(
                 worker.run_neuron_features_batch(
-                    100,
+                    /*now_ms*/ 100,
                     "model.v2",
                     vec![feature("request.overgrant", 'b')],
                 ),
@@ -774,12 +830,230 @@ mod tests {
             assert_eq!(worker.models["model.v2"].active_requests, 0);
             assert_eq!(
                 worker.run_neuron_features_batch(
-                    100,
+                    /*now_ms*/ 100,
                     "model.v2",
                     vec![feature("request.after-fence", 'b')],
                 ),
                 Err(Error::IndeterminateLifecycle)
             );
         }
+    }
+
+    #[test]
+    fn batch_peak_gated_scratch_is_admitted_before_backend_dispatch() {
+        let a = feature("request.1", 'b');
+        let b = feature("request.2", 'c');
+        let requests = [a.clone(), b.clone()];
+        // Retain the original output-only grant rejection. The current V1
+        // contract charges both owned inputs (32 bytes), which already
+        // exceeds the earlier one-vector gated scratch floor (16 bytes).
+        assert_eq!(minimum_neuron_batch_output_bytes(&requests), Ok(96));
+        assert_eq!(minimum_neuron_batch_input_bytes(&requests), Ok(32));
+        let mut worker = worker_with_memory_budget(
+            BatchMock::default(),
+            /*maximum_memory_bytes*/ 1024 + 96,
+        );
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![a, b]),
+            Err(Error::ModelCapacity)
+        );
+        assert_eq!(worker.driver.batches, 0);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.v2"].active_requests, 0);
+        assert!(!worker.poisoned);
+    }
+
+    #[test]
+    fn driver_error_after_physical_batch_cannot_be_retried() {
+        let mut worker = worker(BatchMock {
+            fail_batch: true,
+            ..BatchMock::default()
+        });
+        let requests = vec![feature("request.1", 'b'), feature("request.2", 'c')];
+        // Preserve the driver's original diagnostic after the physical call;
+        // the generation fence, rather than rewriting that error, blocks retry.
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests.clone()),
+            Err(Error::DriverFailure("batch terminality unknown".to_string()))
+        );
+        assert!(worker.poisoned);
+        assert_eq!(worker.driver.batches, 1);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.v2"].active_requests, 0);
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(worker.driver.batches, 1);
+    }
+
+    #[test]
+    fn oversized_physical_batch_transient_quarantines_generation() {
+        // The admitted tensor floor fits, but the measured resident/transient
+        // report after one physical batch exceeds this original bounded grant.
+        let mut worker = worker_with_memory_budget(
+            BatchMock::default(),
+            /*maximum_memory_bytes*/ 2048 + 128 - 1,
+        );
+        let requests = vec![feature("request.1", 'b'), feature("request.2", 'c')];
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests.clone()),
+            Err(Error::ModelCapacity)
+        );
+        assert!(worker.poisoned);
+        assert_eq!(worker.driver.batches, 1);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.v2"].active_requests, 0);
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(worker.driver.batches, 1);
+    }
+
+    #[test]
+    fn individually_safe_rows_must_not_hide_additive_batch_transients() {
+        // One row fits (2048 resident + 16 input + 128 transient = 2192),
+        // but both rows require 2048 + 32 + 256 = 2336 bytes.
+        let mut single = worker_with_memory_budget(
+            BatchMock::default(),
+            /*maximum_memory_bytes*/ 2303,
+        );
+        let single_result = single
+            .run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.single", 'b')],
+            )
+            .expect("one row fits the same grant");
+        assert_eq!(single_result.len(), 1);
+        assert_eq!(single_result[0].status, ExecutionStatus::Succeeded);
+        assert!(!single.poisoned);
+
+        let mut worker = worker_with_memory_budget(
+            BatchMock::default(),
+            /*maximum_memory_bytes*/ 2303,
+        );
+        let requests = vec![feature("request.1", 'b'), feature("request.2", 'c')];
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests.clone()),
+            Err(Error::ModelCapacity)
+        );
+        assert!(worker.poisoned);
+        assert_eq!(worker.driver.batches, 1);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.v2"].active_requests, 0);
+        assert_eq!(
+            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(worker.driver.batches, 1);
+    }
+
+    #[test]
+    fn mixed_batch_preserves_all_observations_and_receipts_without_authority_or_retry() {
+        // A known completed row must not disappear when a later row is
+        // indeterminate. Return the complete observation set and fence all
+        // later dispatch; never publish unknown-row numerical output.
+        let requests = vec![feature("request.1", 'b'), feature("request.2", 'c')];
+        let mut observed_worker = worker(BatchMock {
+            non_terminal_last_row: true,
+            ..BatchMock::default()
+        });
+        let observations = observed_worker
+            .run_neuron_features_batch(/*now_ms*/ 100, "model.v2", requests.clone())
+            .expect("complete mixed observations");
+        assert_eq!(
+            observations
+                .iter()
+                .map(|row| (
+                    row.request_id.as_str(),
+                    row.status,
+                    row.terminal_observed,
+                    row.drive_q24.clone(),
+                    row.prediction_q24.clone(),
+                ))
+                .collect::<Vec<_>>(),
+            vec![
+                (
+                    "request.1",
+                    ExecutionStatus::Succeeded,
+                    true,
+                    vec![1 << 24; 3],
+                    vec![0; 3],
+                ),
+                (
+                    "request.2",
+                    ExecutionStatus::Indeterminate,
+                    false,
+                    vec![],
+                    vec![],
+                ),
+            ]
+        );
+        assert!(observed_worker.poisoned);
+        assert!(observed_worker.active_requests.is_empty());
+        assert_eq!(observed_worker.models["model.v2"].active_requests, 0);
+        assert_eq!(
+            observed_worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                requests.clone(),
+            ),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(observed_worker.driver.batches, 1);
+        assert_eq!(observed_worker.driver.single_calls, 0);
+
+        let mut receipt_worker = worker(BatchMock {
+            non_terminal_last_row: true,
+            ..BatchMock::default()
+        });
+        let receipts = receipt_worker
+            .run_neuron_features_batch_receipts(/*now_ms*/ 100, "model.v2", requests.clone())
+            .expect("complete mixed typed receipts");
+        assert_eq!(
+            receipts
+                .iter()
+                .map(|row| (
+                    row.status,
+                    row.drive_q24.clone(),
+                    row.prediction_q24.clone(),
+                    row.authority,
+                ))
+                .collect::<Vec<_>>(),
+            vec![
+                (
+                    codex_hepta_infer_core::NeuronFeatureTerminalStatusV1::Succeeded,
+                    vec![1 << 24; 3],
+                    vec![0; 3],
+                    codex_hepta_types::AuthorityPosture::DENY_ALL,
+                ),
+                (
+                    codex_hepta_infer_core::NeuronFeatureTerminalStatusV1::Indeterminate,
+                    vec![],
+                    vec![],
+                    codex_hepta_types::AuthorityPosture::DENY_ALL,
+                ),
+            ]
+        );
+        assert_ne!(receipts[0].request_digest, receipts[1].request_digest);
+        assert!(receipt_worker.poisoned);
+        assert!(receipt_worker.active_requests.is_empty());
+        assert_eq!(receipt_worker.models["model.v2"].active_requests, 0);
+        assert_eq!(
+            receipt_worker.run_neuron_features_batch_receipts(
+                /*now_ms*/ 100,
+                "model.v2",
+                requests,
+            ),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(receipt_worker.driver.batches, 1);
+        assert_eq!(receipt_worker.driver.single_calls, 0);
     }
 }

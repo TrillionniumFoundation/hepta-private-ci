@@ -95,6 +95,16 @@ impl CircuitEdgeV1 {
     }
 }
 
+/// Declared execution requirements bound into a circuit candidate's digest.
+/// This construction input does not grant the listed capabilities.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CircuitExecutionRequirementsV1 {
+    pub capability_set: Vec<String>,
+    pub route_policy_digest: Sha256Digest,
+    pub parameter_bundle_digest: Sha256Digest,
+    pub resource_profile_digest: Sha256Digest,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct NeuralCircuitCandidateV1 {
@@ -122,6 +132,30 @@ pub struct CircuitCompilationReceiptV1 {
 }
 
 impl NeuralCircuitCandidateV1 {
+    /// Build with grouped requirements using the same canonical shape checks.
+    pub fn new_with_requirements(
+        circuit_id: impl Into<String>,
+        version: u32,
+        predecessor_digest: Option<Sha256Digest>,
+        entry_node: impl Into<String>,
+        nodes: Vec<CircuitNodeV1>,
+        edges: Vec<CircuitEdgeV1>,
+        requirements: CircuitExecutionRequirementsV1,
+    ) -> Result<Self, TaskFlowError> {
+        Self::new(
+            circuit_id,
+            version,
+            predecessor_digest,
+            entry_node,
+            nodes,
+            edges,
+            requirements.capability_set,
+            requirements.route_policy_digest,
+            requirements.parameter_bundle_digest,
+            requirements.resource_profile_digest,
+        )
+    }
+
     pub fn new(
         circuit_id: impl Into<String>,
         version: u32,
@@ -437,8 +471,8 @@ mod tests {
     fn v1() -> NeuralCircuitCandidateV1 {
         NeuralCircuitCandidateV1::new(
             "retrieval-control",
-            1,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
             "observe",
             vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
@@ -478,7 +512,7 @@ mod tests {
         let current = v1();
         let successor = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(current.circuit_digest.clone()),
             "observe",
             vec![
@@ -510,7 +544,7 @@ mod tests {
         let current = v1();
         let wrong = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(digest("wrong-predecessor")),
             "observe",
             current.nodes.clone(),
@@ -525,7 +559,7 @@ mod tests {
 
         let widened = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(current.circuit_digest.clone()),
             "observe",
             vec![
@@ -585,8 +619,8 @@ mod tests {
     fn circuit_reuses_taskflow_cycle_and_terminal_rejection() {
         let result = NeuralCircuitCandidateV1::new(
             "loop",
-            1,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
             "a",
             vec![
                 CircuitNodeV1::new("a", CircuitNodeRoleV1::Decide),
@@ -606,5 +640,36 @@ mod tests {
             digest("resources"),
         );
         assert!(result.is_err());
+    }
+    #[test]
+    fn grouped_requirements_preserve_exact_circuit_identity() {
+        let original = v1();
+        let grouped = NeuralCircuitCandidateV1::new_with_requirements(
+            original.circuit_id.clone(),
+            original.version,
+            original.predecessor_digest.clone(),
+            original.entry_node.clone(),
+            original.nodes.clone(),
+            original.edges.clone(),
+            CircuitExecutionRequirementsV1 {
+                capability_set: original.capability_set.clone(),
+                route_policy_digest: original.route_policy_digest.clone(),
+                parameter_bundle_digest: original.parameter_bundle_digest.clone(),
+                resource_profile_digest: original.resource_profile_digest.clone(),
+            },
+        )
+        .expect("same canonical candidate");
+        assert_eq!(grouped, original);
+        let (grouped_definition, grouped_receipt) = grouped
+            .compile_taskflow()
+            .expect("grouped canonical TaskFlow");
+        let (original_definition, original_receipt) = original
+            .compile_taskflow()
+            .expect("original canonical TaskFlow");
+        assert_eq!(
+            grouped_definition.definition_digest(),
+            original_definition.definition_digest(),
+        );
+        assert_eq!(grouped_receipt, original_receipt);
     }
 }

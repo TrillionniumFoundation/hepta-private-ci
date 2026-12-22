@@ -96,6 +96,8 @@ WINDOWS_WAL_INPUTS = frozenset(
 
 
 CANONICAL_DOC_GROUPS = {
+    # P5 benchmark metrics are an input to the exact NDU qualification contract.
+    "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json": {"objective", "learning"},
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
     "docs/data/DATA_AUTHORITY.json": set(GROUPS),
@@ -120,7 +122,8 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         ):
             raise ValueError(f"invalid repository path: {path!r}")
 
-        if path in WINDOWS_WAL_INPUTS:
+        # The Role control WAL and its owner dependencies require native Windows.
+        if path in WINDOWS_WAL_INPUTS or path.startswith("codex-rs/hepta-cell-roles/"):
             windows_wal = True
 
         if path in DERIVED_ONLY_DOCS:
@@ -197,6 +200,13 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         if path in {"codex-rs/Cargo.toml", "codex-rs/Cargo.lock"}:
             full_repo = True
             selected.update(GROUPS)
+            continue
+
+        # The retired NDU native lane included its own policy regression.
+        # Keep that explicit even when no opaque Cargo consumer widens scope.
+        if path == "scripts/test_hepta_ndu_portfolio_ci.py":
+            selected.update(PACKAGE_GROUPS["hepta-ndu"])
+            derived = True
             continue
 
         if path.startswith("scripts/hepta_ci_") or path.startswith(

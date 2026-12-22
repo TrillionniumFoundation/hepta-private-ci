@@ -1,5 +1,10 @@
 //! Cross-platform async Unix domain socket helpers.
 
+mod owner_local;
+pub use owner_local::OwnerLocalIncoming;
+pub use owner_local::OwnerLocalListener;
+pub use owner_local::OwnerLocalStream;
+
 use std::io::Result as IoResult;
 use std::path::Path;
 use std::pin::Pin;
@@ -10,17 +15,21 @@ use tokio::io::AsyncRead;
 use tokio::io::AsyncWrite;
 use tokio::io::ReadBuf;
 
+#[cfg(target_os = "linux")]
+mod inherited;
+
 /// Creates `socket_dir` if needed and restricts it to the current user where
 /// the platform exposes Unix permissions.
 pub async fn prepare_private_socket_directory(socket_dir: impl AsRef<Path>) -> IoResult<()> {
     platform::prepare_private_socket_directory(socket_dir.as_ref()).await
 }
 
-/// Returns whether `socket_path` points at a stale Unix socket rendezvous path.
+/// Returns whether `socket_path` identifies a Unix socket rendezvous entry.
 ///
-/// On Unix this checks the file type. On Windows, `uds_windows` represents the
-/// rendezvous as a regular path, so existence is the only useful stale-path
-/// signal available.
+/// On Unix this checks the file type. On Windows this checks the AF_UNIX
+/// reparse tag without following the entry. This does not establish listener
+/// liveness or authorize removal; callers retain their connection probes and
+/// ownership checks.
 pub async fn is_stale_socket_path(socket_path: impl AsRef<Path>) -> IoResult<bool> {
     platform::is_stale_socket_path(socket_path.as_ref()).await
 }
@@ -71,6 +80,14 @@ impl UnixStream {
     /// peer identity on Unix.
     pub fn ensure_current_user_peer(&self) -> IoResult<()> {
         platform::ensure_current_user_peer(&self.inner)
+    }
+
+    /// Admit the dedicated process owner or its actual Root supervisor before
+    /// reading an inherited host-control protocol. This preserves Root's
+    /// existing private-path access without admitting another unprivileged UID.
+    #[cfg(target_os = "linux")]
+    pub fn ensure_current_user_or_root_peer(&self) -> IoResult<()> {
+        platform::ensure_current_user_or_root_peer(&self.inner)
     }
 }
 
@@ -158,6 +175,11 @@ mod platform {
         UnixListener::bind(socket_path).map(Listener)
     }
 
+    #[cfg(target_os = "linux")]
+    pub(super) fn from_std(listener: std::os::unix::net::UnixListener) -> IoResult<Listener> {
+        UnixListener::from_std(listener).map(Listener)
+    }
+
     impl Listener {
         pub(super) async fn accept(&mut self) -> IoResult<Stream> {
             self.0.accept().await.map(|(stream, _addr)| stream)
@@ -170,6 +192,21 @@ mod platform {
 
     #[cfg(any(target_os = "linux", target_os = "android"))]
     pub(super) fn ensure_current_user_peer(stream: &Stream) -> IoResult<()> {
+        ensure_peer_uid(peer_uid(stream)?)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(super) fn ensure_current_user_or_root_peer(stream: &Stream) -> IoResult<()> {
+        let uid = peer_uid(stream)?;
+        if uid == 0 {
+            Ok(())
+        } else {
+            ensure_peer_uid(uid)
+        }
+    }
+
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    fn peer_uid(stream: &Stream) -> IoResult<libc::uid_t> {
         let mut credentials = libc::ucred {
             pid: 0,
             uid: 0,
@@ -188,7 +225,13 @@ mod platform {
         if result != 0 {
             return Err(io::Error::last_os_error());
         }
-        ensure_peer_uid(credentials.uid)
+        if credentials_len as usize != std::mem::size_of::<libc::ucred>() {
+            return Err(io::Error::new(
+                ErrorKind::PermissionDenied,
+                "Unix peer credentials are incomplete",
+            ));
+        }
+        Ok(credentials.uid)
     }
 
     #[cfg(any(
@@ -273,10 +316,13 @@ mod platform {
 
 #[cfg(windows)]
 mod platform {
+    use std::fs::OpenOptions;
     use std::io;
     use std::io::Result as IoResult;
     use std::net::Shutdown;
     use std::ops::Deref;
+    use std::os::windows::fs::OpenOptionsExt;
+    use std::os::windows::io::AsRawHandle;
     use std::os::windows::io::AsRawSocket;
     use std::os::windows::io::AsSocket;
     use std::os::windows::io::BorrowedSocket;
@@ -293,6 +339,14 @@ mod platform {
     use tokio::task;
     use tokio_util::compat::Compat;
     use tokio_util::compat::FuturesAsyncReadCompatExt;
+    use windows_sys::Win32::Foundation::HANDLE;
+    use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_TAG_INFO;
+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
+    use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
+    use windows_sys::Win32::Storage::FileSystem::FileAttributeTagInfo;
+    use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
+    use windows_sys::Win32::System::SystemServices::IO_REPARSE_TAG_AF_UNIX;
 
     pub(super) struct Stream(Compat<Async<WindowsUnixStream>>);
 
@@ -335,7 +389,40 @@ mod platform {
     }
 
     pub(super) async fn is_stale_socket_path(socket_path: &Path) -> IoResult<bool> {
-        tokio::fs::try_exists(socket_path).await
+        let socket_path = socket_path.to_path_buf();
+        spawn_blocking_io(move || has_unix_socket_tag(&socket_path)).await
+    }
+
+    fn has_unix_socket_tag(path: &Path) -> IoResult<bool> {
+        // A stopped AF_UNIX listener leaves a reparse entry. Inspect the
+        // entry itself, and do not classify other files or reparse tags as sockets.
+        let file = match OpenOptions::new()
+            .access_mode(FILE_READ_ATTRIBUTES)
+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
+            .open(path)
+        {
+            Ok(file) => file,
+            Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(false),
+            Err(err) => return Err(err),
+        };
+        let mut info = FILE_ATTRIBUTE_TAG_INFO {
+            FileAttributes: 0,
+            ReparseTag: 0,
+        };
+        // SAFETY: the file owns and keeps the handle alive. The fixed-size
+        // writable buffer matches FileAttributeTagInfo.
+        let queried = unsafe {
+            GetFileInformationByHandleEx(
+                file.as_raw_handle() as HANDLE,
+                FileAttributeTagInfo,
+                (&raw mut info).cast(),
+                std::mem::size_of::<FILE_ATTRIBUTE_TAG_INFO>() as u32,
+            )
+        };
+        if queried == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(info.ReparseTag == IO_REPARSE_TAG_AF_UNIX)
     }
 
     async fn spawn_blocking_io<T>(

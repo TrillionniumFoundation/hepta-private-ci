@@ -8,81 +8,55 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         ".github/workflows/hepta-repository-integrity.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_cleanup_consumers.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/format.py",
-      "callers": [
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "just/make"
-      ],
+      "callers": ["justfile"],
+      "entrypointKinds": ["just/make"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-launchd-cutover-bridge",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta_source_registry_closure.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/just-shell.py",
-      "callers": [
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "just/make"
-      ],
+      "callers": ["justfile"],
+      "entrypointKinds": ["just/make"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-state-snapshot",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta-generation-pointer",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/list-bazel-clippy-targets.sh",
-      "callers": [
-        ".github/workflows/bazel.yml",
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "CI",
-        "just/make"
-      ],
+      "callers": [".github/workflows/bazel.yml", "justfile"],
+      "entrypointKinds": ["CI", "just/make"],
       "status": "active"
     },
     {
@@ -94,19 +68,13 @@
         ".github/workflows/hepta-development-docs.yml",
         ".github/workflows/hepta-implementation-readiness.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_ci_v8.py",
-      "callers": [
-        ".github/workflows/hepta-consolidated-source.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-consolidated-source.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -116,43 +84,43 @@
         ".github/workflows/hepta-lane-d-semantic-conformance.yml",
         ".github/workflows/hepta-ndu-recursion.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/lane_a_foundation_lib.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/uv.lock",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/check_blob_size.py",
-      "callers": [
-        ".github/workflows/blob-size-policy.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/check_artifact_budget.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_artifact_budget.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-install-live-gateway",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -161,50 +129,31 @@
         ".github/workflows/lane-a-foundation.yml",
         ".github/workflows/repo-checks.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_paper_evidence.py",
-      "callers": [
-        ".github/workflows/hepta-cns-embodiment.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-cns-embodiment.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-implementation-maps.py",
-      "callers": [
-        "scripts/hepta-module-docs.py"
-      ],
-      "entrypointKinds": [
-        "CI",
-        "indirect"
-      ],
+      "callers": ["scripts/hepta-module-docs.py"],
+      "entrypointKinds": ["CI", "indirect"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_ci_source_identity.py",
-      "callers": [
-        ".github/workflows/hepta-consolidated-source.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-consolidated-source.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/verify_lane_a_foundation.py",
-      "callers": [
-        ".github/workflows/lane-a-foundation.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/lane-a-foundation.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -219,17 +168,13 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         ".github/workflows/hepta-implementation-readiness.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-cutover-guard",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -239,10 +184,7 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         "justfile"
       ],
-      "entrypointKinds": [
-        "CI",
-        "just/make"
-      ],
+      "entrypointKinds": ["CI", "just/make"],
       "status": "active"
     },
     {
@@ -252,27 +194,19 @@
         ".github/workflows/hepta-lane-d-semantic-conformance.yml",
         ".github/workflows/hepta-ndu-recursion.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_module_status_facts.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/test-remote-env.sh",
-      "callers": [
-        ".github/workflows/rust-ci-full-nextest-platform.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/rust-ci-full-nextest-platform.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -280,50 +214,31 @@
       "callers": [
         "scripts/hepta-technical-receipts.py (manual/CI integration)"
       ],
-      "entrypointKinds": [
-        "manual",
-        "indirect"
-      ],
+      "entrypointKinds": ["manual", "indirect"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_module_doc_metadata.py",
-      "callers": [
-        ".github/workflows/hepta-audit-remediation.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-audit-remediation.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/run_tui_with_exec_server.sh",
-      "callers": [
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "just/make"
-      ],
+      "callers": ["justfile"],
+      "entrypointKinds": ["just/make"],
       "status": "active"
     },
     {
       "script": "scripts/readme_toc.py",
-      "callers": [
-        ".github/workflows/repo-checks.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/repo-checks.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_lane_d_scope.py",
-      "callers": [
-        ".github/workflows/hepta-consolidated-source.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-consolidated-source.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -338,59 +253,37 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         ".github/workflows/hepta-implementation-readiness.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-technical-closure.py",
-      "callers": [
-        ".github/workflows/hepta-implementation-readiness.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-implementation-readiness.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_cleanup_history.py",
-      "callers": [
-        ".github/workflows/hepta-development-docs.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-development-docs.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-lane-e-closure.py",
-      "callers": [
-        ".github/workflows/hepta-lane-e-gap-closure.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-lane-e-gap-closure.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/list-bazel-release-targets.sh",
-      "callers": [
-        ".github/workflows/bazel.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/bazel.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/build_codex_package.py",
-      "callers": [
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "just/make"
-      ],
+      "callers": ["justfile"],
+      "entrypointKinds": ["just/make"],
       "status": "active"
     },
     {
@@ -400,29 +293,19 @@
         ".github/workflows/hepta-development-docs.yml",
         ".github/workflows/hepta-implementation-readiness.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/stage_npm_packages.py",
-      "callers": [
-        ".github/workflows/rust-release.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/rust-release.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/test_hepta_lane_b_truth.py",
-      "callers": [
-        ".github/workflows/hepta-lane-b-truth.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-lane-b-truth.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -434,9 +317,7 @@
         ".github/workflows/hepta-implementation-readiness.yml",
         ".github/workflows/hnmf-qualification.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -445,145 +326,97 @@
         ".github/workflows/hepta-audit-remediation.yml",
         ".github/workflows/hepta-consolidated-source.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/asciicheck.py",
-      "callers": [
-        ".github/workflows/repo-checks.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/repo-checks.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-lane-d-semantic-conformance.py",
-      "callers": [
-        ".github/workflows/hepta-lane-d-semantic-conformance.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-lane-d-semantic-conformance.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/start-codex-exec.sh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta-live-soak.sh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta-lane-b-truth.py",
-      "callers": [
-        ".github/workflows/hepta-lane-b-truth.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-lane-b-truth.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-watchdog.sh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/test_hepta_gap_closure.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta_ci_v8.py",
-      "callers": [
-        ".github/workflows/hepta-consolidated-source.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-consolidated-source.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/pyproject.toml",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/verify_lane_a_pr_tuple.py",
-      "callers": [
-        ".github/workflows/lane-a-foundation.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/lane-a-foundation.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-immutable-release-tree",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta-implementation-dossiers.py",
-      "callers": [
-        ".github/workflows/hepta-implementation-readiness.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-implementation-readiness.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/debug-codex.sh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/run_lane_a_native_qualification.sh",
-      "callers": [
-        ".github/workflows/lane-a-foundation.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/lane-a-foundation.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-paper-evidence.py",
-      "callers": [
-        ".github/workflows/hepta-cns-embodiment.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/hepta-cns-embodiment.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
@@ -592,21 +425,13 @@
         ".github/workflows/hepta-audit-remediation.yml",
         ".github/workflows/hepta-consolidated-source.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/verify_openbao_compatibility.py",
-      "callers": [
-        ".github/workflows/openbao-compatibility.yml",
-        "justfile"
-      ],
-      "entrypointKinds": [
-        "CI",
-        "just/make"
-      ],
+      "callers": [".github/workflows/openbao-compatibility.yml", "justfile"],
+      "entrypointKinds": ["CI", "just/make"],
       "status": "active"
     },
     {
@@ -618,105 +443,79 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         ".github/workflows/hepta-implementation-readiness.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/hepta-install-live-watchdog",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/lane_a_foundation_core.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/.lock",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/pyvenv.cfg",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/CACHEDIR.TAG",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/.gitignore",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/hepta-runtime-tests/canary-e2e.sh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/test_zsh.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/test_layout.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/test_cargo.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/test_cli.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/layout.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -726,191 +525,139 @@
         ".github/workflows/hnmf-qualification.yml",
         ".github/workflows/repo-checks.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/codex_package/v8.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/dotslash.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/ripgrep.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/cargo.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/version.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/test_archive.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/cli.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/rg",
-      "callers": [
-        ".github/workflows/rust-release.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/rust-release.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/codex_package/archive.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/__init__.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/zsh.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/targets.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/codex-zsh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/install/test_install_sh.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/install/install.sh",
-      "callers": [
-        ".github/workflows/rust-release.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/rust-release.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/install/install.ps1",
-      "callers": [
-        ".github/workflows/rust-release.yml"
-      ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "callers": [".github/workflows/rust-release.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/mcp_conformance/test_official_conformance.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/run_codex_compliance.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/test_codex_compliance.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/test_review_regressions.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/regression-baseline-v1.json",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/review_regressions.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -920,97 +667,73 @@
         ".github/workflows/hnmf-qualification.yml",
         ".github/workflows/repo-checks.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/mcp_conformance/codex_conformance_adapter.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/server.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/test_server.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/review-regression-baseline-v1.json",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/mcp_conformance/official_conformance.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate.fish",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate.ps1",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate.bat",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate.nu",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate.csh",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate_this.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -1053,10 +776,7 @@
         ".github/workflows/v8-canary.yml",
         "justfile"
       ],
-      "entrypointKinds": [
-        "CI",
-        "just/make"
-      ],
+      "entrypointKinds": ["CI", "just/make"],
       "status": "active"
     },
     {
@@ -1065,25 +785,19 @@
         ".github/workflows/hepta-diagnostic-source-export.yml",
         ".github/workflows/sdk.yml"
       ],
-      "entrypointKinds": [
-        "CI"
-      ],
+      "entrypointKinds": ["CI"],
       "status": "active"
     },
     {
       "script": "scripts/.venv/bin/pydoc.bat",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/deactivate.bat",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
@@ -1097,163 +811,273 @@
         ".github/workflows/sdk.yml",
         "justfile"
       ],
-      "entrypointKinds": [
-        "CI",
-        "just/make"
-      ],
+      "entrypointKinds": ["CI", "just/make"],
       "status": "active"
     },
     {
       "script": "scripts/.venv/bin/python3.13",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/bin/activate",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/_virtualenv.pth",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/_virtualenv.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff/__main__.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff/_find_ruff.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff/__init__.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/REQUESTED",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/RECORD",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/METADATA",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/INSTALLER",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/WHEEL",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/sboms/ruff.cyclonedx.json",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/.venv/lib/python3.13/site-packages/ruff-0.15.13.dist-info/licenses/LICENSE",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/smoke_tests/uv.lock",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/smoke_tests/conftest.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/smoke_tests/fixtures.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/smoke_tests/test_codex_package.py",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
     },
     {
       "script": "scripts/codex_package/smoke_tests/pyproject.toml",
       "callers": [],
-      "entrypointKinds": [
-        "manual/indirect"
-      ],
+      "entrypointKinds": ["manual/indirect"],
       "status": "candidate-archive"
+    },
+    {
+      "script": "scripts/retained_artifact.py",
+      "callers": [
+        "qualification/cell_source_retention_20261204_5362/rebuild_evidence.py",
+        "qualification/cell_source_set_proposal_20261204_5362/rebuild_evidence.py",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/chain1037-ci/rebuild_evidence.py"
+      ],
+      "entrypointKinds": ["indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_retained_artifact.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/restore_retained_file.py",
+      "callers": [
+        "qualification/exec-session-resume-package-boundary-20261130/README.md",
+        "qualification/ledger_history_freeze_20261130/README.md",
+        "qualification/memory-real-expiry-fixture-20261130/README.md",
+        "qualification/native-cell-main-20261130/README.md",
+        "qualification/test-observation-byte-relation-20261201-fadf/README.md",
+        "scripts/test_restore_retained_file.py",
+        "scripts/restore_retained_tree.py",
+        "qualification/rust-consolidation/historical-diagnostics/cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb/RESTORE.md",
+        "qualification/circuit_heldout_native_20261204_5362/RESTORE.md",
+        ".github/scripts/INVENTORY_INPUT_STORAGE.md",
+        "scripts/test_restore_retained_inventory.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_file.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_retained_chain_ci.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_matrix_capture.py",
+      "callers": [
+        ".github/scripts/test_hepta_cell_split_evidence_observer.py",
+        ".github/scripts/test_hepta_cell_split_matrix_capture.py",
+        "scripts/hepta_cell_split_evidence_observer.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_perf_gate.py",
+      "callers": [
+        ".github/scripts/test_hepta_cell_split_evidence_observer.py",
+        ".github/scripts/test_hepta_cell_split_matrix_capture.py",
+        ".github/scripts/test_hepta_cell_split_perf_gate.py",
+        "scripts/hepta_cell_split_evidence_observer.py",
+        "scripts/hepta_cell_split_matrix_capture.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/hepta_cell_split_evidence_observer.py",
+      "callers": [".github/scripts/test_hepta_cell_split_evidence_observer.py"],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/restore_retained_tree.py",
+      "callers": [
+        "qualification/main-consolidation/rust_native_owner_residual54_20261211/README.md",
+        "scripts/test_restore_retained_tree.py",
+        "qualification/main-consolidation/cell_diagonal_lifecycle_history_20261211/README.md",
+        "qualification/main-consolidation/cell_finite_edit_history_20261211/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/README.md",
+        "qualification/main-consolidation/learning-eval-ops-3d802/README.md",
+        "qualification/main-consolidation/ndu_source_history_20261211/README.md",
+        "qualification/main-consolidation/wsp_value_rank_history_20261211/README.md",
+        "qualification/main-consolidation/cell_derivative_eligibility_20261211/README.md",
+        "qualification/main-consolidation/dense-router-historical-evidence-ddb4dbd/README.md",
+        "qualification/main-consolidation/e12-cell-boundary-history-20261212/README.md",
+        "qualification/main-consolidation/memory-native-preparation-503d2860/README.md",
+        "qualification/main-consolidation/native-memory-337-dual-source-20261212/README.md",
+        "qualification/main-consolidation/neuron_observer_history_20261211/README.md",
+        "qualification/main-consolidation/pft_statistics_admission_history_20261211/README.md",
+        "qualification/main-consolidation/readiness_source_history_20261211/README.md",
+        "qualification/main-consolidation/rust-native-owner-history-20261211/README.md",
+        "qualification/main-consolidation/rust-native-owner-successors-20261211/README.md",
+        "qualification/main-consolidation/rust_native_owner_sidecars_20261211/README.md",
+        "qualification/main-consolidation/source_navigation_observer_history_20261211/README.md",
+        "qualification/main-consolidation/standalone-regression-source-custody-f970-5045/README.md",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/environment-recovery/RESTORE.md",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/native-ci-1933/RESTORE.md",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/native-ci-700/RESTORE.md",
+        "qualification/decentralized-learning-audit-20261129/followup-ci/native-ci-additional/RESTORE.md",
+        "qualification/wsp_ndu_bellman_envelope_20261205/RESTORE.md",
+        "qualification/wsp_weights2fix_m1_replay_20261205/RESTORE.md",
+        "qualification/wsp-ndu-cost-contract-20261204/RESTORE.md",
+        "qualification/wsp_b49_partition_retention_20261205/RESTORE.md",
+        "qualification/wsp_ndu_cost_only_20261204/RESTORE.md",
+        "qualification/wsp_ndu_prospective_20261204/RESTORE.md",
+        "qualification/wsp_ndu_two_law_20261204/RESTORE.md",
+        "qualification/hcsn_reset_identification_20261204/RESTORE.md",
+        "qualification/hcsn_continuation_20261205/RESTORE.md",
+        "qualification/hcsn_continuation_20261207/RESTORE.md",
+        "qualification/hcsn_implicit_control_20261208/RESTORE.md",
+        "qualification/hcsn_continuous_flow_20261209/RESTORE.md",
+        "qualification/wsp_physics_factorial_train64_20261205/RESTORE.md",
+        "qualification/decentralized_learning_20261204_3f50/RESTORE.md",
+        "qualification/wsp_qwen_configuration_reanalysis_20261205/RESTORE.md",
+        "qualification/dense-cell-head-main-20261130/RESTORE.md",
+        "qualification/public-digits-krylov-supplement-20261130/RESTORE.md",
+        "qualification/cell_source_set_withdrawal_20261204_3a1d/RESTORE.md",
+        "qualification/frozen-task-patch-adapter-20261201-fadf/RESTORE.md",
+        "qualification/wsp_safe_q_polytope_20261205/RESTORE.md",
+        "qualification/wsp_fit53_fixed64_reference_20261204/RESTORE.md",
+        "qualification/cell_derivative_eligibility_20261208/RESTORE.md",
+        "qualification/pft-anchored-head-20261210/RESTORE.md",
+        "qualification/hf-trajectory-schema-20261201-fadf/RESTORE.md",
+        "qualification/wsp_joint_q91_blind256_20261205/RESTORE.md",
+        "qualification/wsp_safe_q_blind256_20261205/RESTORE.md",
+        "qualification/cell-edge-flat-evidence-20261201-fadf/RESTORE.md",
+        "qualification/decentralized-learning-audit-20261129/RESTORE.md",
+        "qualification/cell-edge-science-proposal-20261201-fadf/RESTORE.md",
+        "qualification/cell_diag_parameter_boundary_20261208/RESTORE.md",
+        "qualification/rust_consolidation_archive_history_20261211/RESTORE.md",
+        "qualification/cell-visible-input-binding-20261201-fadf/RESTORE.md",
+        "qualification/dense-head-update-owner-20261130/RESTORE.md"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_tree.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_inventory.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
+      "status": "active"
     }
   ]
 }

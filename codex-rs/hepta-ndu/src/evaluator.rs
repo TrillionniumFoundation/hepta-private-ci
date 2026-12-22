@@ -31,7 +31,7 @@ use crate::evaluation_digest::push_axis_values;
 use crate::scoring::pareto_frontier;
 use crate::scoring::score_frontier;
 
-const MAX_CONTRIBUTIONS: usize = 4096;
+pub(crate) const MAX_CONTRIBUTIONS: usize = 4096;
 const MAX_CANDIDATES: usize = 128;
 const MAX_UTILITY_DIMENSIONS: usize = 8;
 const MAX_RISK_RESOURCE_DIMENSIONS: usize = 32;
@@ -82,11 +82,31 @@ pub fn evaluate_candidates(
 /// remains advisory and carries no selection or effect authority.
 pub fn evaluate_candidates_with_policy(
     set: ContributionSet,
+    profile: UtilityProfile,
+    scalarization: Option<ScalarizationProfile>,
+    policy: EvaluationPolicyV1,
+) -> Result<NduEvaluationReceiptV2, NduError> {
+    let started = std::time::Instant::now();
+    let result = evaluate_candidates_inner(set, profile, scalarization, policy);
+    let metrics = crate::operational_metrics::process_metrics();
+    metrics.record_evaluation(started.elapsed());
+    metrics.record_evaluation_outcome(result.as_ref().ok().map(|receipt| &receipt.base));
+    if let Ok(receipt) = &result {
+        metrics.record_candidate_rejections(receipt.base.rejected_candidates.len());
+    }
+    result
+}
+
+pub(crate) fn evaluate_candidates_inner(
+    set: ContributionSet,
     mut profile: UtilityProfile,
     scalarization: Option<ScalarizationProfile>,
     mut policy: EvaluationPolicyV1,
 ) -> Result<NduEvaluationReceiptV2, NduError> {
     validate_profile(&mut profile)?;
+    if let Some(scalarization) = &scalarization {
+        crate::ValidatedScalarizationProfileV1::try_new(&profile, scalarization.clone())?;
+    }
     validate_contribution_envelope(&set)?;
     let validated_policy = validate_evaluation_policy(&profile, &mut policy)?;
     let evaluation_policy_digest = digest_evaluation_policy(&policy);
@@ -472,6 +492,23 @@ fn accumulate(
     normalize_axis_values(&mut contribution.resource)?;
     normalize_axis_values(&mut contribution.uncertainty)?;
     validate_known_axes(&contribution, profile)?;
+    // Validate each observation before aggregation can offset or hide it.
+    for (field, values) in [
+        ("risk", &contribution.risk),
+        ("resource", &contribution.resource),
+        ("uncertainty", &contribution.uncertainty),
+    ] {
+        for value in values {
+            if value.value < FixedQ32::ZERO {
+                return Err(NduError::NegativeContributionValue {
+                    candidate: contribution.candidate_id.to_string(),
+                    organ: contribution.organ_id.to_string(),
+                    field,
+                    axis: value.axis.to_string(),
+                });
+            }
+        }
+    }
     let contribution_digest = digest_contribution(&contribution);
     let candidate_id = contribution.candidate_id.clone();
     let accumulator = grouped.entry(candidate_id.clone()).or_default();

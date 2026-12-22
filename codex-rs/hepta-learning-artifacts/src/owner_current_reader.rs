@@ -24,13 +24,16 @@ use super::MAX_HEAD_RECORDS;
 use super::MAX_SMALL_RECORD_BYTES;
 use super::SignedCurrentArtifactHeadV1;
 use super::VerifiedCurrentArtifactHeadV1;
-use super::decode_checkpoint;
 use super::decode_signed_head;
 use super::encode_signed_head;
 use super::open_owner_file;
 use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_current_reader_complete.rs"]
+mod complete;
 
 /// Read the existing owner's CURRENT store without acquiring its writer fence.
 ///
@@ -42,9 +45,49 @@ pub struct ArtifactOwnerCurrentReaderV1 {
     root: PathBuf,
     verifier: ArtifactOwnerVerifierV1,
     required_current_head: SignedCurrentArtifactHeadV1,
+    observation_fence: Option<super::owner_observation::CurrentObservationFenceV1>,
+    #[cfg(target_os = "linux")]
+    complete_withdrawals: Option<crate::DatasetWithdrawalRegistry>,
 }
 
 impl ArtifactOwnerCurrentReaderV1 {
+    /// The original strict observation profile. It requires a canonical root,
+    /// an existing pinned O inode, complete ACK phases and actual file/parent
+    /// synchronization under O. The portable open_existing contract is separate.
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    pub fn open(
+        root: impl AsRef<Path>,
+        trust: ArtifactOwnerTrustV1,
+        required_current_head: SignedCurrentArtifactHeadV1,
+    ) -> Result<Self, ArtifactOwnerHostError> {
+        let root = root.as_ref();
+        if !root.is_absolute()
+            || root.canonicalize()? != root
+            || !fs::symlink_metadata(root)?.is_dir()
+        {
+            return Err(ArtifactOwnerHostError::CurrentObservationFence);
+        }
+        let observation_fence =
+            super::owner_observation::CurrentObservationFenceV1::open_existing(root)?;
+        Ok(Self {
+            root: root.to_owned(),
+            verifier: ArtifactOwnerVerifierV1::new(trust)?,
+            required_current_head,
+            observation_fence: Some(observation_fence),
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
+        })
+    }
+
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    pub fn open(
+        _root: impl AsRef<Path>,
+        _trust: ArtifactOwnerTrustV1,
+        _required_current_head: SignedCurrentArtifactHeadV1,
+    ) -> Result<Self, ArtifactOwnerHostError> {
+        Err(ArtifactOwnerHostError::UnsupportedObservationPlatform)
+    }
+
     pub fn open_existing(
         root: impl AsRef<Path>,
         trust: ArtifactOwnerTrustV1,
@@ -66,6 +109,9 @@ impl ArtifactOwnerCurrentReaderV1 {
             root,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
+            observation_fence: None,
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
         };
         reader.store_reader().discover_current_head(now)?;
         Ok(reader)
@@ -90,10 +136,33 @@ impl ArtifactOwnerCurrentReaderV1 {
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let store = self.store_reader();
+        let observation = self
+            .observation_fence
+            .as_ref()
+            .map(super::owner_observation::CurrentObservationFenceV1::acquire_bounded)
+            .transpose()?;
+        if let Some(guard) = observation.as_ref() {
+            guard.require_acknowledged(&store)?;
+        }
         for _ in 0..2 {
-            let (view, before) = store.current_registry_view(now)?;
+            #[cfg(target_os = "linux")]
+            self.require_complete_profile_floor()?;
+            let (view, before) = store.current_registry_view(now).map_err(|error| {
+                if observation.is_some() && matches!(error, ArtifactOwnerHostError::PathBoundary) {
+                    ArtifactOwnerHostError::CurrentObservationFence
+                } else {
+                    error
+                }
+            })?;
+            #[cfg(target_os = "linux")]
+            let view = self.apply_complete_profile(view, now)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
+                #[cfg(target_os = "linux")]
+                self.require_complete_profile_floor()?;
+                if let Some(guard) = observation.as_ref() {
+                    guard.validate()?;
+                }
                 return Ok(view);
             }
         }
@@ -108,22 +177,27 @@ pub(super) struct ArtifactOwnerStoreReader<'a> {
 }
 
 impl ArtifactOwnerStoreReader<'_> {
+    pub(super) fn recovery_required_operations(
+        &self,
+    ) -> Result<Vec<super::ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+        let mut pending = Vec::new();
+        for operation in super::acknowledgement::checkpoint_operations(self.root)? {
+            let recovered = self
+                .recover_publication(&operation)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovered.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovered.checkpoint);
+            }
+        }
+        Ok(pending)
+    }
+
     fn current_registry_receipt(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+        for checkpoint in super::acknowledgement::checkpoint_entries(self.root)? {
             if phase_code(checkpoint.phase)
                 < phase_code(ArtifactPublicationPhaseV1::RegistryDurable)
             {
@@ -154,7 +228,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -171,7 +245,16 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current)?;
+        let registry = self.registry_at_current(&current, now)?;
+        Ok((registry, current))
+    }
+
+    pub(super) fn registry_at_current(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+        now: u64,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -179,16 +262,26 @@ impl ArtifactOwnerStoreReader<'_> {
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok((
-            VerifiedCurrentRegistryViewV1::new(
-                receipt,
-                registry,
-                current.witness_digest,
-                current.trust_digest,
-                current.signed.clone(),
+        let mut view = VerifiedCurrentRegistryViewV1::new(
+            receipt,
+            registry,
+            current.witness_digest,
+            current.trust_digest,
+            current.signed.clone(),
+        );
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&current.signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        view.bind_use_window(
+            crate::VerifiedCurrentRegistryUseWindowV1::from_verified_head(
+                &current.signed.witness,
+                signer,
+                now,
             ),
-            current,
-        ))
+        );
+        Ok(view)
     }
 
     pub(super) fn recover_current_registry(
@@ -225,8 +318,13 @@ impl ArtifactOwnerStoreReader<'_> {
         now: u64,
     ) -> Result<Option<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
-        for entry in fs::read_dir(self.root.join("heads"))? {
-            if records.len() >= MAX_HEAD_RECORDS {
+        // Bound the actual iterator, including entries that are not head
+        // records. Filtering first would leave ignored files unbounded.
+        for (index, entry) in fs::read_dir(self.root.join("heads"))?
+            .take(MAX_HEAD_RECORDS + 1)
+            .enumerate()
+        {
+            if index >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
             let entry = entry?;
