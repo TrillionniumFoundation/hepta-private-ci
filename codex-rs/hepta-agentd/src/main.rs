@@ -1,3 +1,4 @@
+use std::path::Path;
 use std::path::PathBuf;
 
 use codex_hepta_agentd::AgentdConfig;
@@ -10,7 +11,61 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 use std::ffi::OsString;
 use std::sync::Arc;
 
+const USAGE: &str = "\
+Usage: codex-hepta-agentd [OPTIONS]
+
+Options:
+  -h, --help                                     Show this help without opening daemon owners
+  --authbus-trust-file PATH                       AuthBus trust configuration
+  --authbus-checkpoint-file PATH                  External AuthBus replay checkpoint
+  --objective-profile-file PATH                  Objective admission profile
+  --automation-effect-host-file PATH             Automation effect host configuration
+  --evidence-trust-file PATH                      Kernel evidence trust configuration
+  --evidence-recovery-frontier-file PATH          Retained evidence recovery frontier
+  --evidence-recovery-frontier-trust-file PATH    Trust for the evidence recovery frontier
+  --intelligence-authority-file PATH              Current intelligence authority records
+  --intelligence-authority-signer ID              Expected intelligence authority signer
+  --intelligence-authority-verifying-key HEX      Intelligence authority verification key
+  --plasticity-bootstrap-descriptor PATH          Existing plasticity owner descriptor
+  --plasticity-bootstrap-descriptor-digest HEX    Expected plasticity descriptor digest
+  --intuition-policy-bootstrap-descriptor PATH    Existing intuition policy owner descriptor
+  --intuition-policy-bootstrap-descriptor-digest HEX
+                                                  Expected intuition policy descriptor digest
+
+Required daemon environment:
+  HEPTA_FLEET_ROOT, HEPTA_AGENT_ID, HEPTA_AGENT_GENERATION,
+  HEPTA_AGENT_HOME, HEPTA_AGENT_RUN_ROOT, CODEX_HOME.
+  The current directory must match the registered agent workspace.
+
+AuthBus trust/checkpoint, evidence frontier/trust, and each descriptor/digest
+must be supplied together. The three intelligence authority options form one group.
+";
+
 fn main() -> anyhow::Result<()> {
+    // Only the daemon's bare help is environment-independent. Helper aliases
+    // and reserved argv1 dispatches must retain their existing arg0 path.
+    let mut help_args = std::env::args_os();
+    let argv0 = help_args.next().unwrap_or_default();
+    let daemon_name = Path::new(&argv0).file_name().is_some_and(|name| {
+        matches!(
+            name.to_str(),
+            Some(
+                "codex-hepta-agentd"
+                    | "codex-hepta-agentd.exe"
+                    | "hepta-agentd"
+                    | "hepta-agentd.exe"
+            )
+        )
+    });
+    if daemon_name
+        && help_args
+            .next()
+            .is_some_and(|arg| arg == "--help" || arg == "-h")
+        && help_args.next().is_none()
+    {
+        print!("{USAGE}");
+        return Ok(());
+    }
     let mut config = AgentdConfig::from_process_environment()?;
     let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
     codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
