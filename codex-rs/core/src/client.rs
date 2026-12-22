@@ -953,7 +953,18 @@ impl ModelClient {
                     }
                     let retry_delay = match &error {
                         ApiError::Transport(transport_error) => {
-                            retry_config.retry_delay_after_error(transport_error, retry_index)
+                            match retry_config.retry_delay_after_error(transport_error, retry_index)
+                            {
+                                Ok(delay) => delay,
+                                Err(retry_error) => {
+                                    let retry_error = self
+                                        .state
+                                        .provider
+                                        .map_api_error(ApiError::Transport(retry_error));
+                                    trace_attempt.record_failed(&retry_error);
+                                    return Err(retry_error);
+                                }
+                            }
                         }
                         _ => None,
                     };
@@ -2146,7 +2157,10 @@ impl ModelClientSession {
             {
                 if let Some(attempt) = admitted_provider_attempt.take()
                     && let Err(terminal_error) = attempt
-                        .finish_immediate(None, "ephemeral_final_use_revalidation")
+                        .finish_immediate(
+                            /*http_status*/ None,
+                            "ephemeral_final_use_revalidation",
+                        )
                         .await
                 {
                     return Err(terminal_error);
@@ -2243,10 +2257,14 @@ impl ModelClientSession {
                         match &err {
                             ApiError::Transport(transport_error) => retry_config
                                 .retry_delay_after_error(transport_error, memory_retry_index),
-                            _ => None,
+                            _ => Ok(None),
                         }
                     } else {
-                        None
+                        Ok(None)
+                    };
+                    let (err, retry_delay) = match retry_delay {
+                        Ok(delay) => (err, delay),
+                        Err(retry_error) => (ApiError::Transport(retry_error), None),
                     };
                     let response_debug_context = redact_ephemeral_response_debug_context(
                         extract_response_debug_context_from_api_error(&err),

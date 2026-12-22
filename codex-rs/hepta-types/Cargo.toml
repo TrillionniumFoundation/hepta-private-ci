@@ -13,5 +13,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/types-fixed", "codex-utils-hia-native/types-identity", "codex-utils-hia-native/numeric-rescale"]
+
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 sha2 = { workspace = true }

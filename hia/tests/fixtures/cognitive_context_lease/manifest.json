@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.cognitive-context-lease.original.v1",
+  "base": "cf09b712e1e74e001613b13b876e6a1c0672d9e9",
+  "files": {
+    "cognitive_context.rs.txt": {
+      "source_path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "bytes": 20664,
+      "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+      "git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471"
+    },
+    "cognitive_context_core.rs.txt": {
+      "source_path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "bytes": 28979,
+      "sha256": "e7f03c804800cb60dc26a804bd8cfbbc4531a1cec7d34cc062d23e7aceff335a",
+      "git_blob": "16fdb359a28a2aa342594b6ffe6a29a073a446e4"
+    },
+    "state_control.rs.txt": {
+      "source_path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "bytes": 61008,
+      "sha256": "1c826df4c7396232bbfbe95b9e91d3a715d511805d6716153328ea2814a307f3",
+      "git_blob": "4b9caebf3036ff3a39c7e673e7f71cba51aaf849"
+    },
+    "cognitive_context_tests.rs.txt": {
+      "source_path": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+      "bytes": 9022,
+      "sha256": "4e4a90429d1da335e39d89a847dd6d7521be984cb11efc960d9809e2f2b3d55d",
+      "git_blob": "21b5cb0e03f66fc86645a73fd978626ce1e9638a"
+    }
+  },
+  "blocks": {
+    "registration": {
+      "bytes": 1327,
+      "sha256": "a212f825a62f42c24115071bcfe7972f05ceaedb16b876f618e52614e3df0bdc"
+    },
+    "validation": {
+      "bytes": 1673,
+      "sha256": "17a57643e5e46a4e9aac21c2590f632ddd6396c46bb6d33e8cbac3604fd626d9"
+    },
+    "cleanup_block": {
+      "bytes": 477,
+      "sha256": "e7edda34b8abe6932b89f9520a0c4736bfdaa2a0e562ceaba825c73ce0dde21f"
+    },
+    "validation_block": {
+      "bytes": 1103,
+      "sha256": "461ee63ff1b06fbb8115963cd1dcbdd2cbe6ef589e48eb5dbd718acd9d5e22f1"
+    }
+  },
+  "actual_caller_boundary": {
+    "original_prefix": "cognitive_context_core::read_with_retrieval_context_and_learning calls optional CognitiveRetrievalLearningSink::append_with_delivery_policy before returning its response/cut to the outer wrapper.",
+    "retained_order": "core owner cut -> optional retrieval journal append -> outer live retrieval/ranker reads, authenticated plan and compatibility checks -> original outer owner-cut revalidation -> registration digest/plan/lock checks -> HIA cleanup plan -> existing map insertion",
+    "refusal_boundary": "A native ABI refusal changes no lease-map rows and authorizes no later insertion. A prior committed retrieval journal prefix remains as originally ordered. No cross-owner atomic rollback is claimed.",
+    "validation_route": "CognitiveContextRevalidate obtains the current retrieval/ranker identities, validates the existing local lease, then performs the unchanged core owner/cut checks; final control generation/readiness fences remain unchanged."
+  }
+}

@@ -25,13 +25,17 @@ use crate::SourceDraft;
 use crate::SourceRevisionId;
 use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
-use crate::framing::frame_part;
 
 #[path = "cognitive_fact_digest_batch.rs"]
 mod fact_digest_batch;
 
+#[path = "cognitive_framed_digest_memo.rs"]
+pub(crate) mod framed_digest_memo;
+
 #[path = "cognitive_canonical_identity_memo.rs"]
 mod canonical_identity_memo;
+
+pub(crate) use canonical_identity_memo::ExpectedIdentities;
 
 #[path = "cognitive_fact_set_digest.rs"]
 mod fact_set_digest;
@@ -842,12 +846,7 @@ pub(crate) fn occurrence_edge_id(memory: &str, revision: i64, relation_key: &str
 }
 
 pub(crate) fn framed_digest(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {
-    let mut hasher = Sha256::new();
-    frame_part(&mut hasher, domain);
-    for part in parts {
-        frame_part(&mut hasher, part);
-    }
-    finish_digest(hasher)
+    Sha256Digest::from_sha256_output(framed_digest_memo::expected(domain, parts))
 }
 
 fn finish_digest(hasher: Sha256) -> Sha256Digest {

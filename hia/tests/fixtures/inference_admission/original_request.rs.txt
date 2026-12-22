@@ -1,0 +1,9 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InferenceRequest {
+    pub request_id: StableId,
+    pub reservation_id: StableId,
+    pub model_digest: Digest32,
+    pub prompt_digest: Digest32,
+    pub maximum_tokens: u32,
+    pub deadline_ms: u64,
+}

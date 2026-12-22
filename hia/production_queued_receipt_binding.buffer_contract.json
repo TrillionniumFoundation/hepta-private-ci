@@ -1,0 +1,238 @@
+{
+  "authority_boundary": "The complete original external/live verifier, current SQLx fence, writer guard and later durable receipt/operation binding remain at the unchanged original callsites. HIA comparisons neither create authority nor authorize SQLite ownership transfer. Original fencing and payload hashes are computed at their original positions; their algorithms are unchanged.",
+  "byte_layout": "Actual piece[64:128] and expected piece[128:192], each copied in full and zero padded after count. Every frame carries both complete lengths. Unequal lengths require offset/count/payload0 and produce Stale. Equal empty strings require offset/count0 and advance. Equal nonempty lengths require offset<length and count=min(64,length-offset). No receipt-sized business limit or field truncation.",
+  "decision_codes": {
+    "1": "advance to next original field, only after last byte piece",
+    "16": "original StaleReceipt; forbidden for inherited None or equal empty byte strings",
+    "2": "next byte piece; never receipt acceptance"
+  },
+  "durable_writer_exited": false,
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "error_order": [
+    "policy.scalar(Field::Schema",
+    "policy.bytes(Field::Namespace",
+    "policy.bytes(Field::Lease",
+    "policy.bytes(Field::Owner",
+    "policy.bytes(Field::Grant",
+    "policy.scalar(Field::AuthorityEpoch",
+    "policy.scalar(Field::OwnerEpoch",
+    "policy.scalar(Field::Generation",
+    "policy.inherited(",
+    "writer.authority.fencing_token_digest()?",
+    "policy.bytes(Field::Fence",
+    "Sha256Digest::for_bytes(receipt.payload_json.as_bytes())",
+    "policy.bytes(Field::Payload"
+  ],
+  "export": "codex_hia_production_queued_receipt_binding",
+  "field_ids": {
+    "1": "schema",
+    "10": "fencing_token_digest",
+    "11": "payload_sha256",
+    "2": "namespace",
+    "3": "lease_id",
+    "4": "owner_agent_id",
+    "5": "authority_grant_digest",
+    "6": "authority_epoch",
+    "7": "owner_epoch",
+    "8": "generation",
+    "9": "inherited_from_generation"
+  },
+  "historical_qualification_transferred": false,
+  "qualification_sources": [
+    {
+      "bytes": 422237,
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "e4bbb9a8a3fd80e149da8bfd552a377b494910dc60c9f0d90020d4f9112d70ed"
+    },
+    {
+      "bytes": 23257,
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "146a5543b65ac446a6a5a413e152f9414b8763253398d3730fd0dba85ba4b266"
+    },
+    {
+      "bytes": 3196,
+      "path": "codex-rs/hepta-contracts/src/agent_id.rs",
+      "sha256": "456b322e28ab0ab6f26f7ae5b2fde5d6d8a9a28b9bb467371664e185e2a88650"
+    },
+    {
+      "bytes": 4973,
+      "path": "codex-rs/hepta-contracts/src/receipt.rs",
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+    },
+    {
+      "bytes": 702,
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "sha256": "6c32218347373fb6cd21acb7d85cfb332e2389bafa433d98bf6124b32af3e3ff"
+    },
+    {
+      "bytes": 2596,
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "sha256": "233d045c1bd999470b3e8eb2381a3b8d7eb1f0a6e899a738190075d13ec2c40a"
+    },
+    {
+      "bytes": 26165,
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "sha256": "788da963d2170316de9e0a48b4704426b8a75397d120cf9a1590b5413fb927ee"
+    },
+    {
+      "bytes": 2789,
+      "path": "codex-rs/hepta-memory/src/production_queued_receipt_binding.rs",
+      "sha256": "64331c8b480e8d3a0a2744e6c8b6bc11dedf7ac48ac88bfbac9ca20052d6e345"
+    },
+    {
+      "bytes": 5438,
+      "path": "codex-rs/hepta-memory/src/production_queued_receipt_codec.rs",
+      "sha256": "f4c5e7b015f8962e27cc63a68db4d605f7bad48a62e49614cc07b42dc251e3ba"
+    },
+    {
+      "bytes": 1327,
+      "path": "codex-rs/hepta-memory/src/production_queued_receipt_reference.rs",
+      "sha256": "739226620dd13c8c2150373ce60d87189233caafec7b2524063d3093c0e5766b"
+    },
+    {
+      "bytes": 13565,
+      "path": "codex-rs/hepta-memory/src/production_queued_receipt_tests.rs",
+      "sha256": "a8b376e1323e9490482d9b4fb701598868ce6658432407472b33025f31976477"
+    },
+    {
+      "bytes": 158967,
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "sha256": "963fd30efd979cff2501b2662f9c1892e8ee77c68bd790f883c5782120a1317a"
+    },
+    {
+      "bytes": 3403,
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "sha256": "2cbdd4b44ffa09eecd8b9f7acd96029fef8a42d35bbea62a0e37f39ac3911c26"
+    },
+    {
+      "bytes": 9907,
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "sha256": "0c07ff4790ff8871df53789b9ad71fa66d83d9714d62519b42f5915241b9fc5a"
+    },
+    {
+      "bytes": 1583,
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "bytes": 17860,
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "sha256": "cf7d2de04c3735b8fbe4de50b882e4f9dd3be9b5ba8a11bae6e2401033379083"
+    },
+    {
+      "bytes": 637,
+      "path": "codex-rs/utils/hia-native/src/production_queued_receipt_binding.rs",
+      "sha256": "b12d82addaf1b5c45900f1e478ee788a268c1f5d293b36ac81ebea5478b8edce"
+    },
+    {
+      "bytes": 31905,
+      "path": "hia/build.py",
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8"
+    },
+    {
+      "bytes": 18452,
+      "path": "hia/cargo_build.rs",
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288"
+    },
+    {
+      "bytes": 9666,
+      "path": "hia/consumer_manifest.py",
+      "sha256": "773adde72fcf669b8b793945dfc2aaa6d37a7ee5eb44ef05d6edae96d890df81"
+    },
+    {
+      "bytes": 180224,
+      "path": "hia/joint_module_roles.json",
+      "sha256": "606241264e505c5c0bae89014ac60aeb953a8fdedd670f83268dfd6408a65bce"
+    },
+    {
+      "bytes": 41851,
+      "path": "hia/production_queued_receipt_binding.hepta",
+      "sha256": "e26c74b489c7874699297ef795a720c9aa4a3c1a90fd29235c94e039316f33a6"
+    },
+    {
+      "bytes": 5060,
+      "path": "hia/tests/production_queued_receipt_oracle.py",
+      "sha256": "99f7e2ccef601c7e778a8c532c6f75c50a257348d1ca47601674da4e4c140071"
+    },
+    {
+      "bytes": 30316,
+      "path": "hia/tests/test_network_host_abi.py",
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "bytes": 5939,
+      "path": "hia/tests/test_production_queued_receipt_binding_abi.py",
+      "sha256": "a67af28c6988d3ae14fb2ff923d821aeed2fa45d6556c1353e107f098dcd4362"
+    },
+    {
+      "bytes": 3945,
+      "path": "hia/toolchain.json",
+      "sha256": "ff70df47b1e3bb357cc344f376ffdaf8ff5b8b9fda8855466b9c33f8534867c6"
+    }
+  ],
+  "qualified": false,
+  "raw_case_plan": {
+    "case_groups": {
+      "absent-inherited-source": 8,
+      "byte-piece-mismatch": 498,
+      "complete-byte-piece": 180,
+      "complete-inherited-order": 64,
+      "complete-u64-scalar": 256,
+      "different-full-byte-lengths": 216,
+      "malformed-byte-or-inherited-shape": 12,
+      "malformed-domain-before-capacity": 9,
+      "noncanonical-final-piece-padding": 12,
+      "noncanonical-padding": 512,
+      "short-input-before-output-capacity": 192,
+      "short-output-untouched": 200,
+      "trailing-input": 9
+    },
+    "reentrant_calls": 32,
+    "sequential_calls": 2168,
+    "target_execution": "NOT_RUN",
+    "total_calls": 2200
+  },
+  "reply_bytes": 200,
+  "reply_layout": "Echo all192 request bytes followed by one u64 decision. Output and workspace remain untouched on invalid frame or short output. Rust checks exact echo, length, and legal continuation/error edges before using reply.",
+  "request_bytes": 192,
+  "schema": "codex.hia.production-queued-receipt-buffer-contract.v1",
+  "source_authority": {
+    "base_commit": "9a0eed3d85c12db28075d0c663c50c98645f9068",
+    "base_tree": "e21fba98073969c13a7b6e6184df19d5545ca22f",
+    "original_file": {
+      "bytes": 156046,
+      "git_blob": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5",
+      "mode": "100644",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "sha256": "e377e2259e1f19418d393db4f24240908cd7215275e1c2ca704e6835dd3cad64"
+    },
+    "original_predicate": {
+      "bytes": 1172,
+      "git_blob": "818cd097a9fa3dfff976e8f245e2b7ad73b113d9",
+      "mode": "100644",
+      "sha256": "a45a7a81bf2aab1a8f9ef708c72649b53363e2e6d9f5e282fc6caad693777d4f"
+    },
+    "original_reference": "codex-rs/hepta-memory/src/production_queued_receipt_reference.rs"
+  },
+  "source_bytes": 41851,
+  "source_sha256": "e26c74b489c7874699297ef795a720c9aa4a3c1a90fd29235c94e039316f33a6",
+  "sqlite_or_sqlx_replaced": false,
+  "status": {
+    "200": "complete reply",
+    "4294967294": "short output",
+    "4294967295": "invalid frame, before capacity check"
+  },
+  "target_execution": "NOT_RUN",
+  "wire_words_little_endian_u64": [
+    "version=1",
+    "field 1..11",
+    "kind scalar=0, bytes=1, inherited=2",
+    "complete actual scalar or full byte length",
+    "complete expected scalar or full byte length",
+    "inherited presence 0|1; other kinds0",
+    "byte offset; other kinds0",
+    "byte count min(64,remaining); other kinds0"
+  ],
+  "workspace_bytes_required": 0
+}

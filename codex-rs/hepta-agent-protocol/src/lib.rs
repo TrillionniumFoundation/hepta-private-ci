@@ -55,6 +55,7 @@ pub const MAX_CONTROL_FRAME_BYTES: u64 = 65_536;
 pub const MAX_AUTOMATION_EFFECT_WIRE_BYTES: usize = 24 * 1024;
 /// Maximum serialized cognitive context accepted by both Agentd and the final model consumer.
 pub const MAX_COGNITIVE_CONTEXT_BYTES: usize = 8 * 1024;
+pub const PRODUCTION_WRITER_RECOVERY_CAPABILITY: &str = "cognitive.production.recovery-snapshot";
 pub const COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY: &str = "cognitive.context.revalidate";
 pub const MAX_EVENT_BATCH: u16 = 256;
 pub const MAX_FEDERATION_CONTROL_LIST: u16 = 128;
@@ -596,6 +597,7 @@ pub enum AgentdMethod {
     KernelEvidenceVerify {
         request: KernelEvidenceVerifyV1,
     },
+    ProductionWriterRecoverySnapshot,
     CognitiveContext {
         query: String,
         limit: u16,
@@ -746,6 +748,7 @@ pub enum AgentdPayload {
         run_id: String,
         conflict_digest: String,
     },
+    ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     AuthBusTextStatus(AuthBusTextStatus),
@@ -773,6 +776,28 @@ pub enum AgentdPayload {
         code: String,
         message: String,
     },
+}
+
+/// An observation captured by the current verified production writer. This is
+/// not authority. The supervisor must authenticate and independently retain the
+/// exact cut before it can be used for a later writable recovery.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProductionWriterRecoverySnapshotV1 {
+    pub owner_agent_id: AgentId,
+    /// Fleet process identity used by the authenticated control request.
+    pub spawn_generation: u64,
+    /// Durable writer sequence, which advances by exactly one per successor.
+    pub lease_generation: u64,
+    pub database_path: PathBuf,
+    pub lease_id: String,
+    pub authority_grant_digest: Sha256Digest,
+    pub authority_epoch: u64,
+    pub owner_epoch: u64,
+    pub lease_expires_at_unix_seconds: u64,
+    pub profile: String,
+    pub schema_digest: Sha256Digest,
+    pub state_digest: Sha256Digest,
 }
 
 /// A bounded read from the owning Agent's canonical SQLite store. The digest
@@ -1073,7 +1098,7 @@ mod tests {
                 read_digest: snapshot.read_digest.clone(),
                 omitted_records: snapshot.omitted_records,
                 items: snapshot.items.clone(),
-                plan: snapshot.plan.clone(),
+                plan: snapshot.plan,
             },
         };
         let bytes = serde_json::to_vec(&request).expect("serialize revalidation request");
@@ -1341,13 +1366,8 @@ mod tests {
             attach
         );
 
-        let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
-            snapshot.run_id.clone(),
-            2,
-            "operator_request".to_string(),
-        );
+        let cancel =
+            AgentdRequest::run_cancel(14, 3, snapshot.run_id, 2, "operator_request".to_string());
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
         assert!(cancel_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(

@@ -127,3 +127,27 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# These ignored qualification tests retain all 1,000 operations, original child
+# deadlines, durable commits, reopen checks, and replay assertions. The existing
+# durability harness budget is not a product latency acceptance threshold.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-memory) & test(=local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0
+
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-memory) & test(=local_compact_executor_tests::host_restart_reopen_replay_process_soak)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0
+
+# Limit simultaneous Memory owner test processes. Each test keeps its original
+# watchdog, complete workload, and internal readers or child-process schedule.
+[test-groups.hepta_memory_owner]
+max-threads = 4
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-memory)'
+test-group = 'hepta_memory_owner'

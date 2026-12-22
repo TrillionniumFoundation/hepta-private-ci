@@ -36,6 +36,10 @@ use crate::CognitiveContextSnapshot;
 const MAX_CONTEXT_JSON_BYTES: usize = crate::MAX_COGNITIVE_CONTEXT_BYTES;
 const CONTEXT_READ_BINDING_DOMAIN: &[u8] = b"hepta.agentd.cognitive-context-read.v1";
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_context_delivery_native.rs"]
+mod delivery_native;
+
 /// Only storage failures may invalidate the canonical SQLite owner. A revoked
 /// or unavailable optional ranker closes the ranked read, not other store ports.
 #[derive(Debug)]
@@ -344,12 +348,32 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let encoded_bytes = serde_json::to_vec(&response)
             .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?
             .len();
-        if encoded_bytes > MAX_CONTEXT_JSON_BYTES - 1024 {
-            response.items.pop();
-            continue;
+        #[cfg(feature = "hia-native")]
+        {
+            use delivery_native::DeliveryDecision;
+            match delivery_native::decide(
+                encoded_bytes,
+                response.items.len(),
+                limit,
+                MAX_CONTEXT_JSON_BYTES,
+            )? {
+                DeliveryDecision::DropOversized => {
+                    response.items.pop();
+                    continue;
+                }
+                DeliveryDecision::Keep => {}
+                DeliveryDecision::KeepAndFinish => break,
+            }
         }
-        if response.items.len() == usize::from(limit) {
-            break;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if encoded_bytes > MAX_CONTEXT_JSON_BYTES - 1024 {
+                response.items.pop();
+                continue;
+            }
+            if response.items.len() == usize::from(limit) {
+                break;
+            }
         }
     }
 

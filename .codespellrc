@@ -3,5 +3,6 @@
 skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+# Preserve exact retained transport diagnostics and unsigned-view identifiers.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^\s*"error": "SyntaxError: Unexpected token 'r', \\"remote hel\\"\.{3} is not valid JSON",?$|^\s*au=a\.view\('<u8'\);bu=b\.view\('<u8'\);mask=au!=bu$
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness

@@ -33,6 +33,22 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[path = "generation_bound_support_lookup.rs"]
+mod support_lookup;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_channel_order.rs"]
+mod channel_order;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_order_native.rs"]
+mod order_native;
+
+#[cfg(feature = "hia-native")]
+pub(crate) use order_native::order_admitted_scores;
+#[cfg(test)]
+pub(crate) use order_native::order_admitted_scores_with;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";
@@ -423,6 +439,17 @@ pub struct RecallPacketV1 {
 
 impl RecallPacketV1 {
     pub fn validate(&self) -> Result<(), RecallErrorV1> {
+        self.validate_with_support_lookup(support_lookup::maximum)
+    }
+
+    fn validate_with_support_lookup(
+        &self,
+        mut lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
         for (name, digest) in [
             ("cue", self.cue_digest),
             ("policy", self.policy_digest),
@@ -537,20 +564,19 @@ impl RecallPacketV1 {
             }
             if let Some(left) = previous {
                 let ordered = if let Some(engram) = &self.engram {
-                    let left_activation = engram
-                        .support_strength(&left.record_id, left.record_revision)
+                    let left_activation = lookup(engram, &left.record_id, left.record_revision)?
                         .ok_or_else(|| {
                             RecallErrorV1::InvalidEngram(
                                 "selected record has no active engram support".to_string(),
                             )
                         })?;
-                    let right_activation = engram
-                        .support_strength(&selection.record_id, selection.record_revision)
-                        .ok_or_else(|| {
-                            RecallErrorV1::InvalidEngram(
-                                "selected record has no active engram support".to_string(),
-                            )
-                        })?;
+                    let right_activation =
+                        lookup(engram, &selection.record_id, selection.record_revision)?
+                            .ok_or_else(|| {
+                                RecallErrorV1::InvalidEngram(
+                                    "selected record has no active engram support".to_string(),
+                                )
+                            })?;
                     left_activation > right_activation
                         || (left_activation == right_activation
                             && (left.weighted_score > selection.weighted_score
@@ -569,9 +595,7 @@ impl RecallPacketV1 {
                     return Err(RecallErrorV1::NonCanonicalCollection("recall_selections"));
                 }
             } else if let Some(engram) = &self.engram
-                && engram
-                    .support_strength(&selection.record_id, selection.record_revision)
-                    .is_none()
+                && lookup(engram, &selection.record_id, selection.record_revision)?.is_none()
             {
                 return Err(RecallErrorV1::InvalidEngram(
                     "selected record has no active engram support".to_string(),
@@ -792,6 +816,34 @@ pub fn build_candidate_union(
     policy: &RetrievalPolicyV1,
     candidates: Vec<RetrievalChannelCandidateV1>,
 ) -> Result<CandidateUnionV1, RecallErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, channel_order::order)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, |candidates, _| {
+            candidates.sort_by(|left, right| {
+                left.channel
+                    .cmp(&right.channel)
+                    .then_with(|| left.channel_rank.cmp(&right.channel_rank))
+                    .then_with(|| left.record.record_id.cmp(&right.record.record_id))
+                    .then_with(|| left.record.revision.cmp(&right.record.revision))
+            });
+            Ok(())
+        })
+    }
+}
+
+fn build_candidate_union_with_channel_order(
+    cue: &MemoryCueV1,
+    policy: &RetrievalPolicyV1,
+    candidates: Vec<RetrievalChannelCandidateV1>,
+    order_channels: impl FnOnce(
+        &mut [RetrievalChannelCandidateV1],
+        &BTreeMap<(StableId, Revision), Digest32>,
+    ) -> Result<(), RecallErrorV1>,
+) -> Result<CandidateUnionV1, RecallErrorV1> {
     cue.validate()?;
     policy.validate()?;
     if candidates.len() > MAX_GENERATION_BOUND_CANDIDATES {
@@ -830,13 +882,7 @@ pub fn build_candidate_union(
     let mut union = BTreeMap::<(StableId, Revision), UnionBuilder>::new();
 
     let mut candidates = candidates;
-    candidates.sort_by(|left, right| {
-        left.channel
-            .cmp(&right.channel)
-            .then_with(|| left.channel_rank.cmp(&right.channel_rank))
-            .then_with(|| left.record.record_id.cmp(&right.record.record_id))
-            .then_with(|| left.record.revision.cmp(&right.record.revision))
-    });
+    order_channels(&mut candidates, &records)?;
 
     for candidate in candidates {
         let Some(policy_row) = policy_rows.get(&candidate.channel) else {
@@ -900,6 +946,9 @@ pub fn build_candidate_union(
         .into_values()
         .map(UnionBuilder::finish)
         .collect::<Vec<_>>();
+    #[cfg(feature = "hia-native")]
+    order_native::order(&mut entries)?;
+    #[cfg(not(feature = "hia-native"))]
     entries.sort_by(|left, right| {
         right
             .weighted_score

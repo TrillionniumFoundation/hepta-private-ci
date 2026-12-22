@@ -88,32 +88,50 @@ impl AgentdState {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
                         crate::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
+                if self
+                    .production_writer
+                    .get()
+                    .is_some_and(|host| host.production_mutation().is_some())
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::PRODUCTION_WRITER_RECOVERY_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("kernel.evidence", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "kernel.evidence",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
@@ -127,16 +145,20 @@ impl AgentdState {
                 );
                 if self.objective_runtime.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("objective.start", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -179,6 +201,39 @@ impl AgentdState {
                 required_ports_ready,
                 admission_open,
             }),
+            crate::AgentdMethod::ProductionWriterRecoverySnapshot => {
+                if fenced || lifecycle != AgentLifecycle::Running {
+                    return Err(AgentdError::GenerationFenced(
+                        "production recovery snapshot requires the current running generation"
+                            .to_string(),
+                    ));
+                }
+                let host = self.production_writer.get().ok_or_else(|| {
+                    AgentdError::Invalid("no verified production writer is configured".to_string())
+                })?;
+                let snapshot =
+                    crate::production_writer_bootstrap::production_writer_recovery_snapshot_v1(
+                        host,
+                        &self.identity,
+                    )
+                    .await?;
+                // The signed writer lease can still be valid after Supervisor
+                // changes the serving generation during the SQLite await.
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    if runtime.fenced
+                        || runtime.lifecycle != AgentLifecycle::Running
+                        || runtime.current_generation != current_generation
+                    {
+                        return Err(AgentdError::GenerationFenced(
+                            "production recovery snapshot generation changed during capture"
+                                .to_string(),
+                        ));
+                    }
+                }
+                AgentdPayload::ProductionWriterRecoverySnapshot(snapshot)
+            }
             crate::AgentdMethod::Drain => {
                 AgentdPayload::Drain(self.request_drain(automation.as_ref()).await?)
             }
@@ -260,13 +315,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let store = owner.read_store;
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
                 let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
@@ -343,13 +399,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let store = owner.read_store;
                 let result = crate::cognitive_context::revalidate_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
@@ -764,13 +821,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let lifetime = i64::from(lifetime_seconds);
                 if !(1..=MAX_FEDERATION_GRANT_LIFETIME_SECONDS).contains(&lifetime) {
                     return Err(AgentdError::Invalid(format!(
@@ -816,8 +874,8 @@ impl AgentdState {
                             "memory federation expiry exceeds the supported clock".to_string(),
                         )
                     })?;
-                let result = store
-                    .grant_federated_recall(
+                let result = control
+                    .grant(
                         &owner_access,
                         &FederationGrantRequest {
                             consumer_agent_id,
@@ -858,17 +916,18 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let capability_id =
                     FederationCapabilityId::parse(capability_id.as_str().to_string())
                         .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(Some(status)) => status,
                     Ok(None) => {
                         return Err(AgentdError::Invalid(
@@ -888,14 +947,14 @@ impl AgentdState {
                     &self.identity.workspace,
                     status.capability.scope().owner_scope(),
                 )?;
-                if let Err(error) = store
-                    .revoke_federated_recall_by_id(&owner_access, &capability_id, now_seconds()?)
+                if let Err(error) = control
+                    .revoke_by_id(&owner_access, &capability_id, now_seconds()?)
                     .await
                 {
                     return self.cognitive_error_response(request_id, current_generation, error);
                 }
                 self.fence_after_durable_change()?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(Some(status)) => status,
                     Ok(None) => {
                         return Err(AgentdError::Protocol(
@@ -928,14 +987,15 @@ impl AgentdState {
                         crate::MAX_FEDERATION_CONTROL_LIST
                     )));
                 }
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
-                let statuses = match store.list_federation_capabilities(usize::from(limit)).await {
+                let control = owner.federation;
+                let statuses = match control.list(usize::from(limit)).await {
                     Ok(statuses) => statuses,
                     Err(error) => {
                         return self.cognitive_error_response(
@@ -962,17 +1022,18 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let capability_id =
                     FederationCapabilityId::parse(capability_id.as_str().to_string())
                         .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(status) => status,
                     Err(error) => {
                         return self.cognitive_error_response(
@@ -1055,6 +1116,9 @@ impl AgentdState {
             }
             CognitiveStoreError::Invalid(message) => Err(AgentdError::Invalid(message)),
             CognitiveStoreError::Conflict(message) => Err(AgentdError::Protocol(message)),
+            error @ CognitiveStoreError::NativeBoundary(_) => {
+                Err(AgentdError::CognitiveStore(error))
+            }
         }
     }
 
@@ -1409,3 +1473,11 @@ fn now_seconds() -> Result<i64, AgentdError> {
     i64::try_from(seconds)
         .map_err(|_| AgentdError::Protocol("system clock exceeds i64 seconds".to_string()))
 }
+
+#[cfg(test)]
+#[path = "state_cognitive_boundary_tests.rs"]
+mod cognitive_boundary_tests;
+
+#[cfg(test)]
+#[path = "state_federation_control_tests.rs"]
+mod federation_control_tests;

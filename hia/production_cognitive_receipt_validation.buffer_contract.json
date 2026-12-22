@@ -1,0 +1,377 @@
+{
+  "decision_codes": {
+    "1": "header accepted; compute original write digest",
+    "16": "original StaleReceipt",
+    "2": "write digest equal; compute original receipt digest",
+    "3": "receipt digest equal; original Ok"
+  },
+  "durable_writer_exited": false,
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "error_order": [
+    "schema",
+    "namespace length and bytes",
+    "external_effect",
+    "original write digest Result and exact error object",
+    "complete claimed write digest equality",
+    "original receipt digest",
+    "complete claimed receipt digest equality"
+  ],
+  "export": "codex_hia_production_cognitive_receipt_validation",
+  "external_verifier_replaced": false,
+  "historical_qualification_transferred": false,
+  "original_callers": {
+    "ProductionCognitiveMutationCapability::correct_with_kg": "original transaction commit, then validate, then return",
+    "ProductionCognitiveMutationCapability::forget_with_kg": "original transaction commit, then validate, then return",
+    "ProductionCognitiveMutationCapability::remember_with_kg": "original transaction commit, then validate, then return"
+  },
+  "qualification_sources": [
+    {
+      "bytes": 422237,
+      "git_blob": "a9492d1144b5a341923406d2c09dfffc4285b63e",
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "e4bbb9a8a3fd80e149da8bfd552a377b494910dc60c9f0d90020d4f9112d70ed"
+    },
+    {
+      "bytes": 23257,
+      "git_blob": "9eae6ca3443d8177fbbf8101cdd5c6d558cee8c5",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "146a5543b65ac446a6a5a413e152f9414b8763253398d3730fd0dba85ba4b266"
+    },
+    {
+      "bytes": 5964,
+      "git_blob": "a56a857df309c8bf10376bddb66d344afba83862",
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "sha256": "3fca6c9ee8f7a65a24bd0d4c6487f976df8633784388ccbf5e7d4740f1c15490"
+    },
+    {
+      "bytes": 16823,
+      "git_blob": "b6c73ae9f3029a7821ebf064106bbc54f843c3a9",
+      "path": "codex-rs/hepta-agentd/src/production_writer_bootstrap.rs",
+      "sha256": "2404466c5ff243e130efd9ab257b1a48248b1363f39d36f89df3f7ec7081ad6a"
+    },
+    {
+      "bytes": 22003,
+      "git_blob": "cde55a43e65560d4a00790a2945dd4e27b3ae80d",
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "sha256": "86fbad40e373fd42e047df238defd772fb141bb552f6832ca6d56d1d111d49a5"
+    },
+    {
+      "bytes": 4973,
+      "git_blob": "bc8bb81d4e29d54877fb406899aa9269a924c444",
+      "path": "codex-rs/hepta-contracts/src/receipt.rs",
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+    },
+    {
+      "bytes": 702,
+      "git_blob": "e101400612e5c6ae850a0fc9c2cdde79f61dbdc7",
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "sha256": "6c32218347373fb6cd21acb7d85cfb332e2389bafa433d98bf6124b32af3e3ff"
+    },
+    {
+      "bytes": 2596,
+      "git_blob": "1c5a14047fa2b3db92bae88bf274f35a70002517",
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "sha256": "233d045c1bd999470b3e8eb2381a3b8d7eb1f0a6e899a738190075d13ec2c40a"
+    },
+    {
+      "bytes": 32110,
+      "git_blob": "e93fdc7350bbd4d87e9c1bb7eaf2dd4ee9cda1a4",
+      "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "sha256": "d44c3f6e9eb5ccd8814d0ae0a2c84efef7c371d09a99299db94e57b2a7654b75"
+    },
+    {
+      "bytes": 20526,
+      "git_blob": "f2a77828c670d69fe847b66aea32eeb9eade8d80",
+      "path": "codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+      "sha256": "d7a00c314fc41f0378a96afe1298269fffc33650c1c0e62c4729c9c395b12561"
+    },
+    {
+      "bytes": 26165,
+      "git_blob": "a8bb545055afce7e06dc3a3993c00dafda7cc7a4",
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "sha256": "788da963d2170316de9e0a48b4704426b8a75397d120cf9a1590b5413fb927ee"
+    },
+    {
+      "bytes": 4258,
+      "git_blob": "a68da3c62ea2c9851391dc853a56135a214a9719",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+      "sha256": "f9489b71fa381b4d2bcc3301c8b92d09b4080b8ffe26000a4911ec0cface218f"
+    },
+    {
+      "bytes": 15742,
+      "git_blob": "62e607b5c957bd52cd897935fc46194a6dc58aaf",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+      "sha256": "d6ecf1c1c8cf6b6152d9e379528610ba899bfd223f6d81b55f84b4b05479ad27"
+    },
+    {
+      "bytes": 4850,
+      "git_blob": "27fbfb28fd27e1f40d7a0e3259b947cec863a0f5",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_receipt_codec.rs",
+      "sha256": "7bba59d30c147da2a45042245543cb4642029f344de48104c58c7ac3c23ae6cf"
+    },
+    {
+      "bytes": 1401,
+      "git_blob": "0d726b3fa42504ae7ea39cf7de2ce3cb0464089f",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_receipt_reference.rs",
+      "sha256": "280aab458d1d92616afb96490bae2325a75b39292b88b23cf8097d83ece60b94"
+    },
+    {
+      "bytes": 13231,
+      "git_blob": "bb06b840ed24ad058a8162562e4299c78f27f228",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_receipt_tests.rs",
+      "sha256": "38e5ff3abd7eaee97d5d9ab919ef743a78501a3588173c175905cdf9aa3a2ff8"
+    },
+    {
+      "bytes": 2135,
+      "git_blob": "6e6d320e486c40b871b8e913302d1beed3ea6c2c",
+      "path": "codex-rs/hepta-memory/src/production_cognitive_receipt_validation.rs",
+      "sha256": "9ba60e562e2a513fe682191c131e677554eca8b04c56fda9dcf926f2c2ff75e2"
+    },
+    {
+      "bytes": 158967,
+      "git_blob": "404204c27ead95b70cddf2f2183e35debabe735f",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "sha256": "963fd30efd979cff2501b2662f9c1892e8ee77c68bd790f883c5782120a1317a"
+    },
+    {
+      "bytes": 561,
+      "git_blob": "827fabeabe124d8feb32c812e6091ba15ce3492f",
+      "path": "codex-rs/utils/hia-native/BUILD.bazel",
+      "sha256": "7fe8e3e9357b1f1fd9d2dbc4ff2fb2e69fcabb80a39517543e6c945d4a7a3c1c"
+    },
+    {
+      "bytes": 3403,
+      "git_blob": "6711dd09dfe7cee6ebf488e878639f8a3b24f9fd",
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "sha256": "2cbdd4b44ffa09eecd8b9f7acd96029fef8a42d35bbea62a0e37f39ac3911c26"
+    },
+    {
+      "bytes": 9907,
+      "git_blob": "87537e4c5572c54a799c8ee4c8d9c36196646404",
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "sha256": "0c07ff4790ff8871df53789b9ad71fa66d83d9714d62519b42f5915241b9fc5a"
+    },
+    {
+      "bytes": 1583,
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a",
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "bytes": 17860,
+      "git_blob": "56a78245fe6f97126f8716992c48ec6b6f84633a",
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "sha256": "cf7d2de04c3735b8fbe4de50b882e4f9dd3be9b5ba8a11bae6e2401033379083"
+    },
+    {
+      "bytes": 660,
+      "git_blob": "aca3a5d5540c19b6b113f12faf5f94170f4cbc39",
+      "path": "codex-rs/utils/hia-native/src/production_cognitive_receipt_validation.rs",
+      "sha256": "41e5f488c608b847563e451edc2f87ff25d20678b657b15e0990268e19770ad9"
+    },
+    {
+      "bytes": 31905,
+      "git_blob": "1b045dde4b5dfb78ba9bdb986187a49b41f783ae",
+      "path": "hia/build.py",
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8"
+    },
+    {
+      "bytes": 18452,
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc",
+      "path": "hia/cargo_build.rs",
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288"
+    },
+    {
+      "bytes": 9666,
+      "git_blob": "f32b4050374a41bbb19036ddfdb3aca6606d5918",
+      "path": "hia/consumer_manifest.py",
+      "sha256": "773adde72fcf669b8b793945dfc2aaa6d37a7ee5eb44ef05d6edae96d890df81"
+    },
+    {
+      "bytes": 180224,
+      "git_blob": "397c770bfe682f83b2f78f4529fcc5ebe4dda8bf",
+      "path": "hia/joint_module_roles.json",
+      "sha256": "606241264e505c5c0bae89014ac60aeb953a8fdedd670f83268dfd6408a65bce"
+    },
+    {
+      "bytes": 57811,
+      "git_blob": "0fb2ab775d366eab43da476775423d4c3c615f15",
+      "path": "hia/production_cognitive_receipt_validation.hepta",
+      "sha256": "266eb0b1c131574044368c0574091540cd065716bc6d6d6d6c8a4db78b93cd2e"
+    },
+    {
+      "bytes": 5797,
+      "git_blob": "b4bd44857a49a85f7aaa54e668e7a21c0150b537",
+      "path": "hia/tests/production_cognitive_receipt_validation_oracle.py",
+      "sha256": "b92b444343b3d386267b6f11ea1cfbdab9b42d871daffc4a1e2c0a7f787440c2"
+    },
+    {
+      "bytes": 30316,
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca",
+      "path": "hia/tests/test_network_host_abi.py",
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "bytes": 6692,
+      "git_blob": "570ac9a2545f1f4c497058713a8d1c985b650de2",
+      "path": "hia/tests/test_production_cognitive_receipt_validation_abi.py",
+      "sha256": "5ad0714ee253ae2a907b109ff3ab9168961d040979dc97e2c994e4e33a95d20e"
+    },
+    {
+      "bytes": 3945,
+      "git_blob": "acf98cb03e8685b4bdd652db1c4b00291f49bced",
+      "path": "hia/toolchain.json",
+      "sha256": "ff70df47b1e3bb357cc344f376ffdaf8ff5b8b9fda8855466b9c33f8534867c6"
+    }
+  ],
+  "qualified": false,
+  "raw_case_plan": {
+    "case_groups": {
+      "bad-version-before-capacity": 9,
+      "complete-claim-length-not-prefix": 22,
+      "complete-digest-equality": 6,
+      "complete-namespace-length-not-prefix": 6,
+      "digest-witness-padding": 4,
+      "every-digest-byte": 768,
+      "every-namespace-byte": 58,
+      "every-reversed-digest-byte": 768,
+      "header-short-circuit-shapes": 64,
+      "header-witness-padding": 3,
+      "invalid-bool-transport": 2,
+      "invalid-computed-length-transport": 8,
+      "invalid-schema-transport": 2,
+      "nonzero-reserved-before-capacity": 6,
+      "reentrant-independent-frames": 32,
+      "short-input-before-capacity": 208,
+      "short-output-unchanged": 216,
+      "trailing-input": 9,
+      "unknown-phase-before-capacity": 9,
+      "unused-digest-header-bytes": 8,
+      "unused-header-digest-bytes": 4
+    },
+    "reentrant_calls": 32,
+    "reentrant_phases": {
+      "header": 11,
+      "receipt_digest": 10,
+      "write_digest": 11
+    },
+    "sequential_calls": 2180,
+    "target_execution": "NOT_RUN",
+    "total_calls": 2212
+  },
+  "reply_bytes": 216,
+  "request_bytes": 208,
+  "schema": "codex.hia.production-cognitive-receipt-validation-buffer-contract.v1",
+  "serialized_byte_order_changed": false,
+  "source_authority": {
+    "actual_parent_binding_path": "/workspace/scratch/758fa3df4bbf/operations-lease-head-route-execution-v1/actual-source-binding-v1.json",
+    "actual_parent_clean_receipt": {
+      "bytes": 43498,
+      "git_blob": "43291d905e4c43e10404277c6173dbbcc1cfaeeb",
+      "path": "/workspace/scratch/758fa3df4bbf/operations-lease-head-route-execution-v1/published-binding-rendered-v1/actual-receipt.json",
+      "sha256": "d6989df9fdfd663b72bc0aad59c1773652b53bf5453be7472334bb8fc1a4e04a"
+    },
+    "actual_parent_commit": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+    "actual_parent_manifest": {
+      "bytes": 3792919,
+      "git_blob": "c5f6f4850e38b6aefa9780814ce649e2207b74e5",
+      "sha256": "e1357a18d44c87f0e7e15a7bd5fa032bc2bb0f791f5eb497b834bc826370228e"
+    },
+    "actual_parent_tree": "9e60283946421b063d8cea82f128fc96a749e445",
+    "original_digest_type": {
+      "bytes": 4973,
+      "git_blob": "bc8bb81d4e29d54877fb406899aa9269a924c444",
+      "mode": "100644",
+      "path": "codex-rs/hepta-contracts/src/receipt.rs",
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+    },
+    "original_method": {
+      "bytes": 507,
+      "git_blob": "5bd2008feec4b7f952d5ef1ad5e922614613824f",
+      "sha256": "74b9343addf060e3368507a8b82e4867f92079189066006a0249c1feba2c7516"
+    },
+    "original_reference": "codex-rs/hepta-memory/src/production_cognitive_receipt_reference.rs",
+    "original_source": {
+      "bytes": 157736,
+      "git_blob": "3b239dc505420aa7021923d8405415a56e8b5ea6",
+      "mode": "100644",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "sha256": "8248261055769789e4f6df430a3f05bdd347f71dbf73c4708466ee6c111de27e"
+    }
+  },
+  "source_bytes": 57811,
+  "source_sha256": "266eb0b1c131574044368c0574091540cd065716bc6d6d6d6c8a4db78b93cd2e",
+  "sql_or_single_writer_changed": false,
+  "standard_digest_algorithm_changed": false,
+  "status": {
+    "216": "complete reply",
+    "4294967294": "short output after valid frame",
+    "4294967295": "invalid frame"
+  },
+  "target_execution": "NOT_RUN",
+  "wire_contract": {
+    "computed_digest_algorithm_changed": false,
+    "computed_digest_length_64_basis": "unchanged original Sha256Digest::for_bytes, computed from original serde and hashing helpers",
+    "default_original_body_exact": true,
+    "frame_invalid": 4294967295,
+    "future_actual_parent": null,
+    "future_compiled_source": null,
+    "header_namespace": "production_cognitive_mutation",
+    "long_claims": "HIA compares the complete length first; no prefix can be accepted",
+    "named_symbol": "codex_hia_production_cognitive_receipt_validation",
+    "namespace_full_length": 29,
+    "native_and_rust_tests": "NOT_RUN",
+    "no_SQL_or_lock_changes": true,
+    "output_unwritten_on_error": true,
+    "padding": "zero after min(logical_length,physical_capacity)",
+    "phases": {
+      "1": {
+        "action_on_success": 1,
+        "next_effect": "original production_cognitive_write_digest Result"
+      },
+      "2": {
+        "action_on_success": 2,
+        "next_effect": "original compute_receipt_sha256"
+      },
+      "3": {
+        "action_on_success": 3,
+        "next_effect": "return original Ok"
+      }
+    },
+    "reply_bytes": 216,
+    "request_bytes": 208,
+    "schema": "hepta.production-cognitive-receipt-abi-source.v1",
+    "short_output": 4294967294,
+    "source_parent_compare": "3a6e23c320916bc4feaa4095375543ca4422d2bd",
+    "spans": {
+      "claimed_digest_witness": [
+        80,
+        144
+      ],
+      "computed_digest_complete": [
+        144,
+        208
+      ],
+      "namespace_witness": [
+        48,
+        80
+      ]
+    },
+    "stale_action": 16,
+    "status": "SOURCE_ONLY",
+    "three_original_postcommit_callers_unchanged": true,
+    "validation_before_output_capacity": true,
+    "version": 1,
+    "word_order": [
+      "version",
+      "phase",
+      "schema_or_claimed_length",
+      "namespace_length_or_computed_length",
+      "external_effect_or_zero",
+      "reserved_zero"
+    ],
+    "workspace_unchanged": true
+  },
+  "workspace_bytes_required": 0
+}

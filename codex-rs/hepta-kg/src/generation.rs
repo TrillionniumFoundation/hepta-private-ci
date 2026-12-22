@@ -19,6 +19,13 @@ use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "query_rules.rs"]
+mod query_rules;
+
+#[path = "generation_digest_memo.rs"]
+mod generation_digest_memo;
+
 #[path = "indexed_query.rs"]
 mod indexed_query;
 pub use indexed_query::VerifiedKnowledgeGenerationV2;
@@ -74,6 +81,7 @@ pub struct KnowledgeSupportV2 {
 }
 
 impl KnowledgeSupportV2 {
+    #[cfg(not(feature = "hia-native"))]
     fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
         ensure_digest("support_fact", self.source_fact_digest)?;
         ensure_digest("support_validity", self.validity_digest)?;
@@ -87,12 +95,22 @@ impl KnowledgeSupportV2 {
         Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn visible_at(&self, unix_seconds: i64) -> bool {
         self.valid_from_unix_seconds
             .is_none_or(|valid_from| valid_from <= unix_seconds)
             && self
                 .valid_to_unix_seconds
                 .is_none_or(|valid_to| unix_seconds < valid_to)
+    }
+    #[cfg(feature = "hia-native")]
+    fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
+        query_rules::validate(self)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn visible_at(&self, unix_seconds: i64) -> bool {
+        query_rules::visible_at(self, unix_seconds)
     }
 }
 
@@ -475,6 +493,7 @@ struct SupportWorkBudget {
 }
 
 impl SupportWorkBudget {
+    #[cfg(not(feature = "hia-native"))]
     fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
         let maximum = maximum.unwrap_or(DEFAULT_QUERY_SUPPORT_WORK_V2);
         if maximum == 0 || maximum > MAX_QUERY_SUPPORT_WORK_V2 {
@@ -489,6 +508,7 @@ impl SupportWorkBudget {
         })
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
         let Some(maximum) = self.maximum else {
             return Ok(());
@@ -502,6 +522,15 @@ impl SupportWorkBudget {
         }
         self.used = attempted;
         Ok(())
+    }
+    #[cfg(feature = "hia-native")]
+    fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
+        query_rules::external(maximum)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
+        query_rules::charge(self, amount)
     }
 }
 
@@ -535,6 +564,7 @@ pub fn query_relations_external(
     query_relations_impl::<true>(generation, query, budget)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn admit_external_query_shape(
     query: &KnowledgeRelationQueryV2,
 ) -> Result<(), KnowledgeGenerationErrorV2> {
@@ -544,6 +574,13 @@ fn admit_external_query_shape(
         return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
     }
     Ok(())
+}
+
+#[cfg(feature = "hia-native")]
+fn admit_external_query_shape(
+    query: &KnowledgeRelationQueryV2,
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    query_rules::admit_external_query_shape(query)
 }
 
 fn query_relations_impl<const MEASURE_WORK: bool>(
@@ -904,13 +941,18 @@ fn canonicalize_supports(
         return Err(KnowledgeGenerationErrorV2::SupportLimitExceeded);
     }
     supports.sort();
-    let mut identities = BTreeSet::new();
+    // Derived Ord compares source_id, then source_revision, before every
+    // other support field. Equal identities therefore form one sorted run.
+    // Keep each original validation before detecting that item's duplicate.
+    let mut previous: Option<&KnowledgeSupportV2> = None;
     for support in supports.iter() {
         support.validate()?;
-        let identity = (support.source_id.clone(), support.source_revision);
-        if !identities.insert(identity) {
+        if previous.is_some_and(|value| {
+            value.source_id == support.source_id && value.source_revision == support.source_revision
+        }) {
             return Err(KnowledgeGenerationErrorV2::DuplicateSupport);
         }
+        previous = Some(support);
     }
     Ok(())
 }
@@ -943,6 +985,10 @@ fn validate_live_supports(
 }
 
 fn compute_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
+    generation_digest_memo::expected(generation)
+}
+
+fn calculate_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
     // Keep the V2 byte framing without allocating a second copy of all lineage.
     let mut digest = Digest32Builder::default();
     digest.update(GENERATION_DOMAIN);
@@ -1184,3 +1230,7 @@ fn push_relation_kind(digest: &mut Digest32Builder, value: &KnowledgeRelationKin
 #[cfg(test)]
 #[path = "generation_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "generation_support_order_tests.rs"]
+mod support_order_tests;

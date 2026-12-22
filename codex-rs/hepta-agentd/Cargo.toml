@@ -11,6 +11,30 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+hia-native = [
+    "codex-app-server/hia-native",
+    "codex-hepta-automation/hia-native",
+    "codex-hepta-bellman-operator/hia-native",
+    "codex-hepta-context-compiler/hia-native",
+    "codex-hepta-learning-ledger/hia-native",
+    "codex-hepta-learning-artifacts/hia-native",
+    "codex-hepta-memory/hia-native",
+    "codex-hepta-memory-retrieval/hia-native",
+    "codex-hepta-ndu/hia-native",
+    "codex-hepta-neuron/hia-native",
+    "codex-hepta-intuition/hia-native",
+    "codex-hepta-objective/hia-native",
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/cognitive-context-delivery",
+    "codex-utils-hia-native/cognitive-learned-order",
+    "codex-utils-hia-native/cognitive-context-lease",
+    "codex-hepta-prompt-registry/hia-native",
+    "codex-hepta-prompt-optimizer/hia-native",
+    "codex-utils-hia-native/agent-run-deadline",
+    "codex-utils-hia-native/agent-run-transition",
+    "codex-utils-hia-native/agent-run-context",
+]
 # Agentd is the named Hepta product host for scoped cognitive mutations. This
 # default is local to the Agentd crate; ordinary Codex/App Server binaries do
 # not enable HeptaCognitiveWrite by default.
@@ -83,6 +107,7 @@ codex-protocol = { workspace = true }
 codex-uds = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
 codex-utils-cli = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-utils-home-dir = { workspace = true }
 codex-state = { workspace = true }
 ed25519-dalek = { workspace = true }
@@ -104,13 +129,14 @@ tokio-util = { workspace = true }
 tracing = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
-rustix = { workspace = true, features = ["fs"] }
+rustix = { workspace = true, features = ["fs", "process"] }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
 codex-hepta-operations = { workspace = true }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }

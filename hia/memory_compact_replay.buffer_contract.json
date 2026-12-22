@@ -1,0 +1,243 @@
+{
+  "schema": "codex.hia.memory-compact-replay-buffer-contract.v1",
+  "source_bytes": 11794,
+  "source_sha256": "eea7ffd8552b7e84424231b82ab03d0fed75efd6cc3cca46dbc8d365008e8944",
+  "source_authority": {
+    "base_commit": "44ffada6b24dff4e0aa8b4559e9522269dd37059",
+    "effective_actual_parent_tree": "4ad6890f465be98803b69f9913c73473a777ecdc",
+    "full_original_function_identity": {
+      "source_path": "codex-rs/hepta-memory/src/compact_persistence.rs",
+      "source_bytes": 30478,
+      "source_sha256": "ae2c03ac81efc7459cd1deb3f746b80a450ef30f7eb931733873e0c549c4ca6d",
+      "effective_parent_tree": "4ad6890f465be98803b69f9913c73473a777ecdc",
+      "functions": [
+        {
+          "name": "CompactPersistenceJournal::reopen",
+          "bytes": 633,
+          "sha256": "27c19b6631febfe10b557bde855a4cb53882f63622d6145d11a34e260c862ef6"
+        },
+        {
+          "name": "CompactPersistenceJournal::replay",
+          "bytes": 5501,
+          "sha256": "aad24cf962abab1249595016b33bc0ca8868703dfb100508c01863223a0b8ef0"
+        }
+      ],
+      "default_original_body_changed": false,
+      "native_original_outer_validation_changed": false,
+      "target_execution": "NOT_RUN"
+    },
+    "path": "codex-rs/hepta-memory/src/compact_persistence.rs"
+  },
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "export": "codex_hia_memory_compact_replay",
+  "request_bytes": 72,
+  "reply_bytes": 88,
+  "workspace_bytes_required": 0,
+  "frame_version": 1,
+  "wire_words_little_endian_u64": [
+    "version=1",
+    "kind: Intent1, CheckpointCommitted2, Indeterminate3, Reconciled4, Rehydrated5",
+    "phase: initial0, original text or full-payload service completed1",
+    "exact full operation-key binding presence 0|1",
+    "state: None0,Pending1,Indeterminate2,Committed3,Rejected4",
+    "exact full operation-key rehydration witness presence 0|1",
+    "outcome: Committed1,Rejected2,StillIndeterminate3; other kinds0",
+    "full original event sequence u64, correlation only",
+    "reserved=0"
+  ],
+  "reply_layout": "Nine original request words echoed exactly, then decision code and next-state. No identity truncation or SHA transformation.",
+  "decision_codes": {
+    "1": "original Unicode text service",
+    "2": "original full digest/revision service",
+    "3": "insert original Intent and Pending",
+    "4": "Committed",
+    "5": "Indeterminate",
+    "6": "reconcile outcome state",
+    "7": "insert full rehydration witness; state unchanged",
+    "16": "IllegalTransition intent does not exist",
+    "17": "duplicate intent",
+    "18": "commit transition is invalid",
+    "19": "indeterminate transition is invalid",
+    "20": "reconcile transition is invalid",
+    "21": "rehydration transition is invalid",
+    "22": "duplicate rehydration witness"
+  },
+  "continuation_admission": "Phase1 only Intent with binding absent, or Commit/Indeterminate/Rehydrated with binding present. Phase0 Reconciled finishes directly. Private synchronous adapter calls at most twice, admitting event/phase-specific replies before mutation.",
+  "status": {
+    "4294967295": "invalid frame, output untouched; precedes capacity",
+    "4294967294": "short output, untouched",
+    "88": "complete reply"
+  },
+  "identity_and_digest_domain": "Full String keys and serde-transparent Sha256Digest strings remain outside the bounded ABI, including over-1MiB strings accepted by original replay. Full equality and hashing remain original Rust services. No fixed64 assumption or numeric/hash fallback.",
+  "error_order": [
+    "original sequence",
+    "original schema/namespace/fence/previous/computed digest",
+    "HIA duplicate intent or missing binding",
+    "original text or full payload service at its original point",
+    "HIA state transition",
+    "HIA duplicate rehydration witness",
+    "complete reply admission before mutation"
+  ],
+  "raw_oracle_scope": "Independent original branch model; frozen Rust functions and four full consumer comparisons separately establish complete-domain equivalence.",
+  "raw_case_plan": {
+    "case_groups": {
+      "original-private-state-domain": 540,
+      "short-input-before-capacity": 72,
+      "noncanonical-trailing-input": 9,
+      "malformed-domain-before-capacity": 22,
+      "invalid-continuation": 7,
+      "short-output-untouched": 88
+    },
+    "reentrant_calls": 32,
+    "total_calls": 770,
+    "target_execution": "NOT_RUN"
+  },
+  "qualified": false,
+  "historical_qualification_transferred": false,
+  "target_execution": "NOT_RUN",
+  "durable_writer_exited": false,
+  "sqlite_or_sqlx_replaced": false,
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 422237,
+      "sha256": "e4bbb9a8a3fd80e149da8bfd552a377b494910dc60c9f0d90020d4f9112d70ed"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23257,
+      "sha256": "146a5543b65ac446a6a5a413e152f9414b8763253398d3730fd0dba85ba4b266"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/receipt.rs",
+      "bytes": 4973,
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2596,
+      "sha256": "233d045c1bd999470b3e8eb2381a3b8d7eb1f0a6e899a738190075d13ec2c40a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "bytes": 702,
+      "sha256": "6c32218347373fb6cd21acb7d85cfb332e2389bafa433d98bf6124b32af3e3ff"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "bytes": 26165,
+      "sha256": "788da963d2170316de9e0a48b4704426b8a75397d120cf9a1590b5413fb927ee"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_persistence.rs",
+      "bytes": 30939,
+      "sha256": "393754b1e0449cd9cf2409a264cf0fe757e8e077418c54205694f9ffdf9c4581"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_replay_native.rs",
+      "bytes": 10069,
+      "sha256": "826a19b286dfb850b95133e9b572e2cbbb03d75a3be24686a61d139218cc1fb6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_replay_native_tests.rs",
+      "bytes": 12032,
+      "sha256": "065575413604bb602525af10867d95c45e9654968d1cbddb39434e2ca050dfc3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_replay_reference.rs",
+      "bytes": 6412,
+      "sha256": "73f62501376025e7976279dd8033aba514ba050e124520f4f3a14a23566b66b1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_replay_memo.rs",
+      "bytes": 7751,
+      "sha256": "32daefd00a3915ec4e7d376cf20c4d8b8f0754fd2013fd0412f0a2ee1bb1255a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "bytes": 49649,
+      "sha256": "c1b273535c61ab86485b2e33d822d9db9885d0e65506f2c3670f22ed38de2c99"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 3403,
+      "sha256": "2cbdd4b44ffa09eecd8b9f7acd96029fef8a42d35bbea62a0e37f39ac3911c26"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 9907,
+      "sha256": "0c07ff4790ff8871df53789b9ad71fa66d83d9714d62519b42f5915241b9fc5a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 17860,
+      "sha256": "cf7d2de04c3735b8fbe4de50b882e4f9dd3be9b5ba8a11bae6e2401033379083"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_compact_replay.rs",
+      "bytes": 565,
+      "sha256": "47d8322b9aa211663d991142e8708ad9cb74c7218b9d2f98107f8b23ac752a36"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 31905,
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18452,
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 9666,
+      "sha256": "773adde72fcf669b8b793945dfc2aaa6d37a7ee5eb44ef05d6edae96d890df81"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 180224,
+      "sha256": "606241264e505c5c0bae89014ac60aeb953a8fdedd670f83268dfd6408a65bce"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3945,
+      "sha256": "ff70df47b1e3bb357cc344f376ffdaf8ff5b8b9fda8855466b9c33f8534867c6"
+    },
+    {
+      "path": "hia/memory_compact_replay.hepta",
+      "bytes": 11794,
+      "sha256": "eea7ffd8552b7e84424231b82ab03d0fed75efd6cc3cca46dbc8d365008e8944"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "path": "hia/tests/memory_compact_replay_oracle.py",
+      "bytes": 3829,
+      "sha256": "c1b7ef0e399dbe928a2586b25363c15fd87f8be06a94b01d6f437c74cd89749b"
+    },
+    {
+      "path": "hia/tests/test_memory_compact_replay_abi.py",
+      "bytes": 5150,
+      "sha256": "3b91ef30ab2a5b922f731fd238e3f5efa041220db62b31aa8a7959770cd4d0ea"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_fixed_columns.rs",
+      "bytes": 963,
+      "sha256": "8c001bc81965725e1cdf2f09ad015d471991198281a713eab727162fe43dad7b"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_fixed_columns_tests.rs",
+      "bytes": 7365,
+      "sha256": "9809f1b566f630b91961107d0757cc93fd5c53a11c91c7b79e6c435f60b061f9"
+    }
+  ]
+}

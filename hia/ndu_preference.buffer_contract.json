@@ -1,0 +1,269 @@
+{
+  "schema": "codex.hia.ndu-preference-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_preference",
+  "source_bytes": 22181,
+  "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5",
+  "scope": "Complete bounded numerical preference iteration; typed Rust retains normalized axis identities, state/revision/digest/receipt construction and authority.",
+  "input": {
+    "exact_bytes": "32 + 16 * dimensions",
+    "encoding": "Little endian; signed i64 two's-complement values.",
+    "header": {
+      "0": "u64 protocol=1",
+      "8": "u64 dimensions in 1..=64",
+      "16": "u64 eta in 268435456..=1073741824",
+      "24": "u64 initial revision in 1..=18446744073709551615"
+    },
+    "axes": "From byte 32, one signed i64 current and one signed i64 target per axis; each value in -4294967296..=4294967296."
+  },
+  "output": {
+    "minimum_capacity": "64 + 64 * (16 + 8 * dimensions)",
+    "maximum_required_capacity": 33856,
+    "header": [
+      "protocol=1",
+      "dimensions",
+      "status",
+      "iterations",
+      "initial residual",
+      "terminal residual",
+      "maximum residual",
+      "total projection count"
+    ],
+    "header_encoding": "Eight little-endian u64 values.",
+    "statuses": {
+      "0": "Converged; complete accepted iteration trace follows.",
+      "1": "Original revision arithmetic error; exactly 64 bytes and all five summary values zero.",
+      "2": "Exhausted 64 iterations; exactly 64 bytes with original terminal summary."
+    },
+    "trace_record": "u64 residual, u64 projection count, followed by dimensions signed i64 values; all little endian.",
+    "success_written_bytes": "64 + iterations * (16 + 8 * dimensions)",
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": "8 * dimensions + 64 * (16 + 8 * dimensions)",
+    "maximum_required_capacity": 34304,
+    "tail_unchanged": true,
+    "ownership": "Invocation-local values and trace scratch only; never externally authoritative."
+  },
+  "semantics": {
+    "rounding": "Signed Q32 multiplication with nearest-even rounding, followed by the original bounded projection.",
+    "convergence": "Residual <= 4096 before the first step or after any accepted step, including step 64.",
+    "ordering": "After each numerical step, revision overflow precedes convergence and exhaustion; an initially converged state performs no revision increment.",
+    "iteration_limit": 64
+  },
+  "return_values": {
+    "64 or trace length": "A complete domain response; status determines typed success or the original domain error.",
+    "4294967294": "Valid frame with insufficient full output or workspace capacity; no writes.",
+    "4294967295": "Invalid frame length/version/dimensions/eta/revision/value; no writes."
+  },
+  "mutation": "Input unchanged. Full frame validation precedes capacity checks and all writes. ABI refusals preserve every output/workspace byte; domain errors may use private workspace and publish only their complete 64-byte header.",
+  "typed_host": "The safe utility bridge checks each slice against the original 1 MiB bound, calls only the fixed admitted symbol and validates the return code. The domain adapter validates the whole reply before constructing original state, digest and receipts; no native-production numerical fallback.",
+  "historical_original_reference_record": {
+    "preference_path": "codex-rs/hepta-ndu/src/preference.rs",
+    "preference_sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839",
+    "fixed_path": "codex-rs/hepta-ndu/src/fixed.rs",
+    "fixed_sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7",
+    "raw_reference": "Independent Fraction/nearest-even model; separate full-crate typed tests retain the original Rust loop and receipts."
+  },
+  "historical_qualification_record": {
+    "recorded_in_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_contract_sha256": "4cd0013a189fc906a28936e5cace004427d45eb9fa7e37d54440a5645cc1d3ee",
+    "applies_to_receiving_candidate": false,
+    "independently_reverified_in_this_task": false,
+    "record": {
+      "source_candidate_only": true,
+      "raw_abi_executed_for_candidate": false,
+      "typed_consumer_qualified": false,
+      "locked_aggregate_qualified": false,
+      "whole_product_qualified": false,
+      "historical_qualification_transferred": false
+    }
+  },
+  "original_reference": {
+    "receiving_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+    "retained_sources": [
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/preference.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/preference.rs.txt",
+        "bytes": 15865,
+        "sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839",
+        "git_blob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2"
+      },
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/fixed.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/fixed.rs.txt",
+        "bytes": 1354,
+        "sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7",
+        "git_blob": "3111b64a669a64527d115c08def12b9d25f0d6b1"
+      },
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/preference_tests.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/preference_tests.rs.txt",
+        "bytes": 9494,
+        "sha256": "18371e5cd93b3cda3309cd60eb2eb891f95f1c15d95f090ed288f8ba201899a0",
+        "git_blob": "c6eb235e319f531fae6f5aa6c592d07a95e791fe"
+      }
+    ],
+    "raw_reference_kind": "shared current-candidate original Rust O0/O3 raw and witness bytes",
+    "original_Rust_raw_driver_complete": true,
+    "typed_reference": "Original Rust algorithm retained for default and differential tests; not executed in this source-only task.",
+    "shared_source_driver": "hia/tests/ndu_original_reference.py",
+    "frozen_source_manifest": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+    "current_candidate_execution_required": true,
+    "historical_Mac_success_transferred": false,
+    "Python_numeric_expectations": false,
+    "shared_counts": {
+      "Cargo_commands": 2,
+      "Rust_compiler_commands": 4,
+      "original_Rust_processes": 6,
+      "ordinary_aggregation": 758,
+      "ordinary_preference": 396,
+      "whole_sequences": [
+        70000,
+        32769,
+        65537
+      ]
+    },
+    "gate_native_calls_per_selected_symbol": 1408
+  },
+  "qualification": {
+    "source_candidate_only": true,
+    "current_raw_abi_executed": false,
+    "original_Rust_raw_differential_executed": false,
+    "typed_consumer_qualified": false,
+    "locked_aggregate_qualified": false,
+    "whole_product_qualified": false,
+    "historical_qualification_transferred": false
+  },
+  "integration_parent": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-ndu/src/preference.rs",
+      "bytes": 16900,
+      "sha256": "a53d61caa8274b2b53026ac0260b63677c9334fceb312f10f46b86ce3ad0bb95"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
+      "bytes": 9494,
+      "sha256": "18371e5cd93b3cda3309cd60eb2eb891f95f1c15d95f090ed288f8ba201899a0"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native.rs",
+      "bytes": 9373,
+      "sha256": "3d9dde42716270a20560ecae27bc4c1f1f7ee53b2f0af430f9881734db7b88dd"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+      "bytes": 10000,
+      "sha256": "8d4aa68633bbb62fc1e2d0c2df4aa16e704eb6fad6d1ffe1e61eac97ed037c6a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_preference.rs",
+      "bytes": 639,
+      "sha256": "9dfeebab9ec95646cde7e6e78e94d87de4a98464a124472b9fa9b2c840e0bb11"
+    },
+    {
+      "path": "hia/tests/test_ndu_preference_abi.py",
+      "bytes": 1653,
+      "sha256": "bb550cd66b5929b38afff4de73ef80acf42cbd1472b5254f6819ad2871fd009d"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "bytes": 1663,
+      "sha256": "72b888231532c8490c0c016641a55d77e02e25ac3de5b6f229a143280fdf38d7"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+      "bytes": 7354,
+      "sha256": "5e15a5d85fb8b4cb6e61ddea2649ad8b2247fcb35ee9c925ce1d2ab776b01f15"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/preference.rs.txt",
+      "bytes": 15865,
+      "sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/fixed.rs.txt",
+      "bytes": 1354,
+      "sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/preference_tests.rs.txt",
+      "bytes": 9494,
+      "sha256": "18371e5cd93b3cda3309cd60eb2eb891f95f1c15d95f090ed288f8ba201899a0"
+    },
+    {
+      "path": "hia/tests/ndu_original_runtime.py",
+      "bytes": 20639,
+      "sha256": "8c9c9fe6fd85d3e3a7f11f1ad8f733a97de5171965084f761d15e362dbcc1209"
+    },
+    {
+      "path": "hia/tests/ndu_original_archive_inputs.py",
+      "bytes": 13632,
+      "sha256": "107094ff676a7ef8d09d4ee20fba7ce6c459ecfeb9c5294be9ff730b62886551"
+    },
+    {
+      "path": "hia/tests/ndu_original_dependencies.py",
+      "bytes": 24838,
+      "sha256": "cdca39eebd8c0211e9de14584e180d310b0083f209f4314cbae3d39a9507905c"
+    },
+    {
+      "path": "hia/tests/ndu_original_reference.py",
+      "bytes": 12317,
+      "sha256": "d30851bd32f1c685bd8428e92dc26241a6c6b8e7a0863795d366f8a79cca2a25"
+    },
+    {
+      "path": "hia/tests/ndu_original_inputs.py",
+      "bytes": 10109,
+      "sha256": "1d2f436f0649126d85873df3847d9bd8a5af69068fe649bebc6841fd494dc5e8"
+    },
+    {
+      "path": "hia/tests/ndu_aggregation_sequence_reader.py",
+      "bytes": 15691,
+      "sha256": "7e9647e6e7570b1dea782042dfcb7b3411a9d066b21ae1b93021ec7741489ea0"
+    },
+    {
+      "path": "hia/ndu_original_evidence.py",
+      "bytes": 15154,
+      "sha256": "935851347290a4cfd145d83765ce3a2d935613964c734969c58e3758ed01181c"
+    },
+    {
+      "path": "hia/ndu_reference_report.py",
+      "bytes": 24573,
+      "sha256": "96557fcfa18b25c37ae9390a34f822db33a00cf7821dda8babd5e6e222b5d29a"
+    },
+    {
+      "path": "hia/ndu_abi_report.py",
+      "bytes": 21830,
+      "sha256": "6c013b3bb50d12c92327b1dd243213620c2af1fc3ff42a2548592ed9a5c39beb"
+    },
+    {
+      "path": "hia/tests/ndu_abi_worker.py",
+      "bytes": 16286,
+      "sha256": "2a7859eac60ffd6ef8f0695719f6a8be4c7930aae7f6b6cc965ae1ffdae56629"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+      "bytes": 31862,
+      "sha256": "bcaaa965394c47b4ed9988b58a4b86940716dd5750070abf1d48ba6d2ea66cdb"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/dependency-source-manifest.json",
+      "bytes": 3491,
+      "sha256": "cd3fe06a3fcc2f4dd5cb4c818794af4ab0e8164d26af551073a270952c04c3a4"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/original-source-authority.json",
+      "bytes": 30438,
+      "sha256": "2a8d7590376ae3e87a53752eb35653ed298af8407b5d61d9d2b4c227d9701dfe"
+    }
+  ]
+}

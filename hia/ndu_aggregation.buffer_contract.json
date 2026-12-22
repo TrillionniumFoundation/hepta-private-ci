@@ -1,0 +1,546 @@
+{
+  "schema": "codex.hia.ndu-aggregation-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_aggregation",
+  "source_bytes": 18479,
+  "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+  "input": {
+    "exact_bytes": "32 + 24 * slots + 16 * updates",
+    "encoding": "little endian u64; signed values encoded as two-complement i64",
+    "header": [
+      "version=1",
+      "slots in 0..=80",
+      "updates in 0..=32768",
+      "reserved=0"
+    ],
+    "slots": "Three u64 per slot: operator (1=checked Sum,2=signed Maximum,3=signed Minimum,4=RequireEqual), present (0 or 1), value. Absent value must be zero.",
+    "updates": "Two u64 per update: valid slot index, signed incoming value.",
+    "maximum_required_bytes": 526240
+  },
+  "output": {
+    "exact_written_bytes": "48 + 16 * slots",
+    "header": [
+      "version=1",
+      "slots",
+      "status",
+      "applied count",
+      "failed slot or u64::MAX",
+      "reserved=0"
+    ],
+    "slots": "Two u64 per slot: present, signed value. Complete accepted prefix state, including on a domain error.",
+    "statuses": {
+      "0": "All updates applied; applied=updates and failed_slot=u64::MAX.",
+      "1": "Signed addition overflows i64; failed update not applied.",
+      "2": "RequireEqual conflict; failed update not applied."
+    },
+    "maximum_required_bytes": 1328,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": "16 * slots",
+    "maximum_required_bytes": 1280,
+    "state": "Complete accepted-prefix [present,value] scratch; invocation-local, no authority.",
+    "tail_unchanged": true
+  },
+  "return_values": {
+    "48 + 16 * slots": "Complete domain reply; status determines success or domain error.",
+    "4294967294": "Valid frame but insufficient output/workspace capacity; no writes.",
+    "4294967295": "Invalid complete frame, including any update or slot; no writes."
+  },
+  "mutation": "Input is immutable. Validate the entire frame before checking capacity and writing. ABI refusals leave both complete destination buffers unchanged. Domain errors return the last accepted state.",
+  "typed_host": "Original envelope/profile/contribution validation, normalization, axis IDs, organ uniqueness, digests and receipts remain typed. Update ordinals retain original first-error order across candidate batching. Bounded chunk resume carries only prior native state; no numerical production fallback or second authority writer.",
+  "historical_original_reference_record": {
+    "source_commit": "ffcbfdfad702537243f8d5b1a10dc6973d16ef3f",
+    "source_tree": "1903b59a499df317532770d28eb6d396183bbff7",
+    "actual_original_source": "verification/baseline-current-ndu-for-root-r1",
+    "files": [
+      {
+        "path": "evaluator.rs",
+        "bytes": 26753,
+        "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36",
+        "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462"
+      },
+      {
+        "path": "evaluator_tests.rs",
+        "bytes": 12843,
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+      }
+    ],
+    "sourceObjects_evaluator_matches": true,
+    "legacy_operation_sourceBlob_not_used_as_current_identity": true
+  },
+  "historical_qualification_record": {
+    "recorded_in_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_contract_sha256": "46bb92e42f40e177cefc5334c9e3b78bb7e7d63c0445312e431345fb7732d1ca",
+    "applies_to_receiving_candidate": false,
+    "independently_reverified_in_this_task": false,
+    "record": {
+      "candidate_raw_abi_executed": true,
+      "raw_gate_path": "hia/tests/test_ndu_aggregation_abi.py",
+      "typed_full_crate_executed": false,
+      "actual_next_source_and_roles_bound": false,
+      "whole_product_qualified": false
+    }
+  },
+  "original_reference": {
+    "receiving_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+    "retained_sources": [
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/evaluator.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/evaluator.rs.txt",
+        "bytes": 26753,
+        "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462",
+        "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36"
+      },
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/evaluator_tests.rs.txt",
+        "bytes": 12843,
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5",
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8"
+      }
+    ],
+    "raw_reference_kind": "shared current-candidate original Rust O0/O3 raw and witness bytes",
+    "original_Rust_raw_driver_complete": true,
+    "typed_reference": "Original Rust algorithm retained for default and differential tests; not executed in this source-only task.",
+    "shared_source_driver": "hia/tests/ndu_original_reference.py",
+    "frozen_source_manifest": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+    "current_candidate_execution_required": true,
+    "historical_Mac_success_transferred": false,
+    "Python_numeric_expectations": false,
+    "shared_counts": {
+      "Cargo_commands": 2,
+      "Rust_compiler_commands": 4,
+      "original_Rust_processes": 6,
+      "ordinary_aggregation": 758,
+      "ordinary_preference": 396,
+      "whole_sequences": [
+        70000,
+        32769,
+        65537
+      ]
+    },
+    "gate_native_calls_per_selected_symbol": 2704,
+    "raw_full_sequence_gate_integrated": true,
+    "whole_sequence_native_chunks": [
+      3,
+      2,
+      3
+    ]
+  },
+  "qualification": {
+    "source_candidate_only": true,
+    "current_raw_abi_executed": false,
+    "original_Rust_raw_differential_executed": false,
+    "typed_consumer_qualified": false,
+    "locked_aggregate_qualified": false,
+    "whole_product_qualified": false,
+    "historical_qualification_transferred": false
+  },
+  "integration_parent": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "bytes": 27766,
+      "sha256": "a58435217aa1c36cd67472b611bf5c240c09a134868b5c55342b1ee3ad149a24"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "bytes": 12843,
+      "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+      "bytes": 11931,
+      "sha256": "368d84d724c3d103172ade111090f69cf8afb313ed480baaad3c8a05ce4b9e4b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+      "bytes": 22127,
+      "sha256": "0c5944d1c70e94e3abd6b537a09a5770229cd6ea31c3aef2b6398b3067281309"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+      "bytes": 663,
+      "sha256": "c3f822bda5846b90e1aada55b39a1ddf1fe56da37b8fe17a6fab5364c9a8d086"
+    },
+    {
+      "path": "hia/tests/test_ndu_aggregation_abi.py",
+      "bytes": 2955,
+      "sha256": "b918436c24580281f9ccf9366c89763fc07331c1625791f0ea47582655c0eaa6"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "bytes": 12890,
+      "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/evaluator.rs.txt",
+      "bytes": 26753,
+      "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/evaluator_tests.rs.txt",
+      "bytes": 12843,
+      "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 63403,
+      "sha256": "05eed103b8b84a099f3fc88ba04b048f346ae95ebe0bb9cf9ef2a2ca6275f1d5"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 85773,
+      "sha256": "0aff7f1ec4161cc6cbfb55653afafe342ad577eb3ee25b1d02491c0fa6f8cf15"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_support_strength.rs",
+      "bytes": 5557,
+      "sha256": "be65b0d620571758d98a11657c3c270fcacc799c9f2a14359dc4531b43646f38"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_support_strength_tests.rs",
+      "bytes": 27119,
+      "sha256": "8219d9fceaf6e31f71a747147955fa032167260e8bc6eaaf58db6a92e39e74fb"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 819,
+      "sha256": "9de989fab9a050a08d4104e3ba71a7627229ec6c70769c5fdbe8c6ee92ef0c5d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "bytes": 9106,
+      "sha256": "84981b64ae23fea85bb07e628ffb3d4a6e36cf62b1e4488fe4b1a535a7117f23"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 49079,
+      "sha256": "92f19613ffb011d6e089666cc31858a13818f864d8850d82c36ba8beb7b36646"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "bytes": 31779,
+      "sha256": "7c20e4d630447dbb86a42f34da7daa0799ff7f8915abfdd91aec2b91deb90376"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "bytes": 16590,
+      "sha256": "ddc771a422716ea61f58cfe7acddd6636a7fb8d65779b4243ff5b301e8d8bb72"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
+      "bytes": 21285,
+      "sha256": "8f1607f8929ea0f3f223b0e116d11a87788728b4bad50414e8180e9f0e65312c"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "bytes": 7518,
+      "sha256": "6415c89b65779d66af7cb63860c141f219a3209acf2437bdaa24ec617a567ac3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2596,
+      "sha256": "233d045c1bd999470b3e8eb2381a3b8d7eb1f0a6e899a738190075d13ec2c40a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "bytes": 18930,
+      "sha256": "481e342fae3d41243b62145e71f6a125d1d75a6e398b50551470356bb1b56bc7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 5964,
+      "sha256": "3fca6c9ee8f7a65a24bd0d4c6487f976df8633784388ccbf5e7d4740f1c15490"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 3403,
+      "sha256": "2cbdd4b44ffa09eecd8b9f7acd96029fef8a42d35bbea62a0e37f39ac3911c26"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 9907,
+      "sha256": "0c07ff4790ff8871df53789b9ad71fa66d83d9714d62519b42f5915241b9fc5a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 17860,
+      "sha256": "cf7d2de04c3735b8fbe4de50b882e4f9dd3be9b5ba8a11bae6e2401033379083"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 422237,
+      "sha256": "e4bbb9a8a3fd80e149da8bfd552a377b494910dc60c9f0d90020d4f9112d70ed"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 180224,
+      "sha256": "606241264e505c5c0bae89014ac60aeb953a8fdedd670f83268dfd6408a65bce"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 9666,
+      "sha256": "773adde72fcf669b8b793945dfc2aaa6d37a7ee5eb44ef05d6edae96d890df81"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3945,
+      "sha256": "ff70df47b1e3bb357cc344f376ffdaf8ff5b8b9fda8855466b9c33f8534867c6"
+    },
+    {
+      "path": "bazel/rules/hia_gnu_consumers.bzl",
+      "bytes": 7536,
+      "sha256": "a4b6eb27669ae68991de10d36ba37ff861e56b743db7512739acf73ba7bbeb02"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+      "bytes": 38807,
+      "sha256": "2c5f69646643e053c67632be20b796c002a2ad4749319aa039f563aa913e49e7"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs",
+      "bytes": 4238,
+      "sha256": "5d73f2960aad0b92353a4810b9fb24206d0d77366393a707b38b80e1e400e5f7"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs",
+      "bytes": 15593,
+      "sha256": "1eab999cb32f0fea28b59ea5a040036adfa76c1225fbbef1930a80f8e2b95fed"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs",
+      "bytes": 8248,
+      "sha256": "dd495bf010ec83809e964424a8b878c16bef0729f53ad18b7343a2fd8786f312"
+    },
+    {
+      "path": "hia/tests/ndu_original_runtime.py",
+      "bytes": 20639,
+      "sha256": "8c9c9fe6fd85d3e3a7f11f1ad8f733a97de5171965084f761d15e362dbcc1209"
+    },
+    {
+      "path": "hia/tests/ndu_original_archive_inputs.py",
+      "bytes": 13632,
+      "sha256": "107094ff676a7ef8d09d4ee20fba7ce6c459ecfeb9c5294be9ff730b62886551"
+    },
+    {
+      "path": "hia/tests/ndu_original_dependencies.py",
+      "bytes": 24838,
+      "sha256": "cdca39eebd8c0211e9de14584e180d310b0083f209f4314cbae3d39a9507905c"
+    },
+    {
+      "path": "hia/tests/ndu_original_reference.py",
+      "bytes": 12317,
+      "sha256": "d30851bd32f1c685bd8428e92dc26241a6c6b8e7a0863795d366f8a79cca2a25"
+    },
+    {
+      "path": "hia/tests/ndu_original_inputs.py",
+      "bytes": 10109,
+      "sha256": "1d2f436f0649126d85873df3847d9bd8a5af69068fe649bebc6841fd494dc5e8"
+    },
+    {
+      "path": "hia/tests/ndu_aggregation_sequence_reader.py",
+      "bytes": 15691,
+      "sha256": "7e9647e6e7570b1dea782042dfcb7b3411a9d066b21ae1b93021ec7741489ea0"
+    },
+    {
+      "path": "hia/ndu_original_evidence.py",
+      "bytes": 15154,
+      "sha256": "935851347290a4cfd145d83765ce3a2d935613964c734969c58e3758ed01181c"
+    },
+    {
+      "path": "hia/ndu_reference_report.py",
+      "bytes": 24573,
+      "sha256": "96557fcfa18b25c37ae9390a34f822db33a00cf7821dda8babd5e6e222b5d29a"
+    },
+    {
+      "path": "hia/ndu_abi_report.py",
+      "bytes": 21830,
+      "sha256": "6c013b3bb50d12c92327b1dd243213620c2af1fc3ff42a2548592ed9a5c39beb"
+    },
+    {
+      "path": "hia/tests/ndu_abi_worker.py",
+      "bytes": 16286,
+      "sha256": "2a7859eac60ffd6ef8f0695719f6a8be4c7930aae7f6b6cc965ae1ffdae56629"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+      "bytes": 31862,
+      "sha256": "bcaaa965394c47b4ed9988b58a4b86940716dd5750070abf1d48ba6d2ea66cdb"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/dependency-source-manifest.json",
+      "bytes": 3491,
+      "sha256": "cd3fe06a3fcc2f4dd5cb4c818794af4ab0e8164d26af551073a270952c04c3a4"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/original-source-authority.json",
+      "bytes": 30438,
+      "sha256": "2a8d7590376ae3e87a53752eb35653ed298af8407b5d61d9d2b4c227d9701dfe"
+    }
+  ],
+  "memory_support_strength_consumer": {
+    "integration_base": {
+      "commit": "2d805d3178ab7ee4eac87df8888050acb8e0faf0",
+      "tree": "82e9745747dae71dfda58fa3fba68f7affab2fd6"
+    },
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "function": "select_engram_candidates_with_order",
+    "adapter": "codex-rs/hepta-memory-retrieval/src/engram_support_strength.rs",
+    "selected_operation": "Existing ndu_aggregation operator 2, signed Maximum; no new kernel, opcode, pin or ABI.",
+    "public_domain": "The original callers have already validated the admitted union with at most 512 entries and the receipt with at most 448 active nodes. Each node has sorted unique bounded support and a raw activation in 1..=FixedQ32::ONE.raw(). Complete (StableId, Revision) identities remain host-owned.",
+    "frame_partition": "Sort and deduplicate the complete candidate keys using their unchanged Ord implementation, then partition at 64 keys. Join each node's original support against each local key cut. At most one update per node/key gives at most 64 * 448 = 28672 updates in each of at most eight frames, below the unchanged 32768-update bound.",
+    "initial_state": "Every slot uses operator 2, present 1 and signed value zero. Initial state is not counted as an update. After all replies pass, retain only positive values so unmatched candidates remain absent exactly as in the original BTreeMap fold.",
+    "buffer_bounds": {
+      "candidate_limit": 512,
+      "active_node_limit": 448,
+      "slots_per_frame": 64,
+      "maximum_frames": 8,
+      "updates_per_frame": 28672,
+      "source_max_bytes": 460320,
+      "output_max_bytes": 1072,
+      "workspace_max_bytes": 1024
+    },
+    "reply_checks": [
+      "Exact returned byte count 48 + 16 * slots",
+      "All six header words equal version 1, slot count, status 0, applied update count, failed-index u64::MAX and reserved zero",
+      "Every slot is present with signed raw value in 0..=ONE",
+      "A slot is positive exactly when a validated positive update touched it"
+    ],
+    "atomicity": "Input union and complete receipt remain borrowed and unchanged. The map remains local until every frame and every slot passes, including the last frame; a late native or protocol refusal returns RecallErrorV1::Arithmetic without a partial result or Rust fallback.",
+    "error_order": "Only the original active_support_strength callee at the start of select_engram_candidates_with_order changes under hia-native. Generated input/cue/policy/generation/candidate validation and settling retain their original order before this selector. Assignment retains cue, policy, input, recall, union identity and selected-record evidence checks before reaching the same selector. Subsequent eligible-support ordering, score filtering, final native ordering, selection construction, disposition, resources, receipt and packet digests remain at their original positions.",
+    "default_feature": "The original active_support_strength call remains unchanged without hia-native. Its complete body also remains available under cfg(test), so its wide private domain is not redefined by the new bounded transport.",
+    "wide_private_domain": "The preserved helper continues to implement max(0, signed activation) for zero, negative and full-i64 values and for private collections above 448/512. The new bounded adapter rejects such out-of-public-domain transport inputs before invoking a backend.",
+    "production_routes": [
+      "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> select_engram_candidates -> select_engram_candidates_with_order -> support_strength::collect",
+      "Memory execute_owner_observation -> observe_retrieval_assignment -> select_engram_candidates -> select_engram_candidates_with_order -> support_strength::collect"
+    ],
+    "native_route": "Retrieval hia-native forwards codex-utils-hia-native/ndu-aggregation. Memory already forwards Retrieval/hia-native. Existing Agentd-via-NDU registration is preserved; Agentd also already forwards Memory/hia-native and Retrieval/hia-native. The explicit GNU Bazel bridge feature list adds ndu-aggregation for the same safe bridge and existing native artifact provider.",
+    "semantic_reference": {
+      "revision": "3781bec55ae5e581a996d95781361d3d90ba4c99",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 63057,
+      "sha256": "a1e9ad647a676efef82b1e612762055de24ce0bc9a709466415613e15d853314",
+      "git_blob": "04847922deaac1f81fd1994b30fd398a1dab73a4",
+      "function": "active_support_strength",
+      "function_bytes": 1299,
+      "function_sha256": "d8482e0f36f146eda0d71fc801136cccd74ed5c7fdaad55ba807b3b115582c67",
+      "function_git_blob": "bf93a02de5d8ec1f021166336d2355581bae80ee"
+    },
+    "selector_reference": {
+      "revision": "3781bec55ae5e581a996d95781361d3d90ba4c99",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
+      "bytes": 21285,
+      "sha256": "8f1607f8929ea0f3f223b0e116d11a87788728b4bad50414e8180e9f0e65312c",
+      "git_blob": "0bf277488f7a4ed52fb9cb6490590e35bd867a2f",
+      "function": "original_select_engram_candidates",
+      "unchanged": true
+    },
+    "ordinary_host_tests": "Four new methods exercise exact complete frames and replies, full 128-byte IDs with distinct revisions, zero omission, 512 candidates by 448 active nodes, late eighth-frame refusal, full original public recall and assignment objects, error precedence and the private wide helper. Injected replies qualify only the host codec; they do not establish HIA execution.",
+    "current_raw_abi_qualification": "NOT_RUN",
+    "current_default_owner_qualification": "NOT_RUN",
+    "current_native_owner_qualification": "NOT_RUN",
+    "planned_owner_method_count": 168,
+    "historical_qualification_transferred": false
+  },
+  "memory_support_lookup_consumer": {
+    "integration_base": {
+      "commit": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "tree": "4256a9f6b7df55acca95f32feb9ffc784bca27b6"
+    },
+    "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "function": "RecallPacketV1::validate_with_support_lookup",
+    "adapter": "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs",
+    "selected_operation": "Existing ndu_aggregation operator 2 SignedMaximum, one initially vacant slot. No new kernel, opcode, ABI, feature, platform, or pin.",
+    "production_routes": [
+      "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum",
+      "GeneratedRecallV1::validate -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum",
+      "Memory execute_owner_observation -> observe_retrieval_assignment -> GeneratedRecallV1::validate -> RecallPacketV1::validate -> validate_with_support_lookup -> support_lookup::maximum"
+    ],
+    "public_domain": "The original packet validator admits the complete Engram receipt first: at most 448 active nodes, each with at most 512 canonically sorted unique full (StableId, Revision) support entries and activation in 1..=ONE. The unchanged selection loop has at most 16 records. The first record is queried once; each subsequent record queries previous then current, at most 31 calls.",
+    "identity": "Host binary_search_by retains the full original StableId comparator and complete u64 Revision. No ID bytes, hashes, ranks, or compressed identifiers enter the numerical frame.",
+    "initial_state": "Operator 2, present=0, value=0. No match returns None. The first matching update makes the slot present, including raw zero or i64::MIN. Subsequent updates use full signed comparison. Unlike the existing batched positive-map consumer, this helper never initializes a present zero or clamps values.",
+    "private_domain": "The original unbounded Rust Option maximum method and complete frozen reference remain available without hia-native and under cfg(test). The new codec admits full i64 activation bits within its explicit 448/512 transport bounds; it does not replace the old helper on oversized private collections.",
+    "buffer_bounds": {
+      "slots": 1,
+      "updates_max": 448,
+      "source_max_bytes": 7224,
+      "output_bytes": 64,
+      "workspace_bytes": 16,
+      "calls_per_packet_max": 31
+    },
+    "reply_checks": [
+      "Exact returned byte count 64",
+      "Six header words exactly [1,1,0,updates,u64::MAX,0]",
+      "No updates requires present=0,value=0",
+      "With updates, require present=1 and value bitwise equal to one matched input; signed maximum computation remains in the locked kernel"
+    ],
+    "error_order": "Original packet digests/disposition/bounds/authority and full receipt validation precede every query. Original selection digest/score/collections/duplicate/support-membership checks remain before that selection query. Queries retain first, previous, current positions. Native or protocol failure propagates RecallErrorV1::Arithmetic at that position with no fallback; original missing-support, ordering, channel-count and final packet-digest errors retain their original positions.",
+    "atomicity": "The complete packet, receipt, nodes and supports stay immutably borrowed. All frame and reply data remain local; late-field or bridge errors expose no partial change.",
+    "default_feature": "Default maximum delegates to the untouched wide support_strength method and wraps its Option in Ok. The public result and public API are unchanged.",
+    "semantic_reference": {
+      "revision": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 63352,
+      "sha256": "3b79185487fbcf59a8f93f7d4c1d444cb9b510c0ab354a27a3d9b216e16d72a4",
+      "git_blob": "d03e842d7d65c025bb4feec69526007e841b893d",
+      "function": "EngramRecallReceiptV1::support_strength",
+      "function_bytes": 726,
+      "function_sha256": "832c846771ecd96704fa071ef6db898a44560de80fb6dbcf1d392ee3cfc5b4c6",
+      "function_git_blob": "926fde90d1217d93a4a8654dfe6c878e6fdee679"
+    },
+    "validator_reference": {
+      "revision": "11e168844c0043ba46d91103f81864c09c2b52d7",
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 48753,
+      "sha256": "38ae784e80e81301f5d4bf922f9a23f7e5b068de54409f8141aa2d6c41474d98",
+      "git_blob": "ca2eab50a4a8065be77b4f065bc4b2911e2df585",
+      "function": "RecallPacketV1::validate",
+      "function_bytes": 8142,
+      "function_sha256": "40ac402ccd484c9df31aa9639e2093a7edfc53975d7f12c183a497276116de73",
+      "function_git_blob": "ff103337bae2f5749327e8f105ca6870cd019180"
+    },
+    "reference_scope": "Frozen full validator and maximum bodies are copied with receiver/callee spelling changes only. Frozen maximum never calls the new adapter or production maximum. The existing receipt validator and digest calculation remain shared and are not claimed as an independent whole-product oracle.",
+    "ordinary_tests": {
+      "paths": [
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs"
+      ],
+      "new_methods": 4,
+      "prior_owner_methods": 168,
+      "planned_owner_methods": 172,
+      "qualification": "NOT_RUN",
+      "injected_reply_qualification": "TRANSPORT_ONLY_NOT_NATIVE"
+    },
+    "native_qualification": "NOT_RUN for this candidate; existing NDU2704, learned3372, default168, native168, Bazel168 and CI results do not transfer."
+  }
+}

@@ -36,6 +36,41 @@ use crate::framing::frame_part;
 #[path = "local_lease_outbox_readback.rs"]
 mod readback;
 
+#[path = "local_lease_outbox_row_access.rs"]
+mod checked_rows;
+
+#[cfg(feature = "hia-native")]
+#[path = "local_outcome_transition_native.rs"]
+mod outcome_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "local_reconcile_continuation.rs"]
+mod reconcile_continuation;
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+#[path = "local_reconcile_durable_effects.rs"]
+mod reconcile_durable_effects;
+#[cfg(all(feature = "hia-native", test))]
+#[path = "local_reconcile_reference.rs"]
+mod reconcile_reference;
+#[cfg(feature = "hia-native")]
+#[path = "local_reconcile_transaction.rs"]
+mod reconcile_transaction;
+#[cfg(all(feature = "hia-native", test))]
+#[path = "local_reconcile_transaction_tests.rs"]
+mod reconcile_transaction_tests;
+
+#[cfg(test)]
+#[path = "local_outcome_transition_tests.rs"]
+mod outcome_tests;
+
 pub const LOCAL_LEASE_OUTBOX_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_LEASE_OUTBOX_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_LEASE_OUTBOX_EXTERNAL_EFFECTS: bool = false;
@@ -2359,6 +2394,30 @@ impl LocalLeaseOutbox {
 
     /// Retain an owner-validated observation in the same event and transaction
     /// as its outcome. The ordinary reconciliation API keeps its legacy payload.
+    #[cfg(feature = "hia-native")]
+    pub(crate) async fn reconcile_with_payload(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        payload: String,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        // A synchronous reply correlation to this borrowed writer instance.
+        // This is not a business ID or resource-state authorization ticket.
+        let instance = std::ptr::from_ref(self).addr() as u64;
+        let owner_scope = std::num::NonZeroU64::new(instance)
+            .ok_or_else(|| reconcile_continuation::protocol("null borrowed writer instance"))?;
+        let mut policy = reconcile_transaction::NativeContinuationPolicy;
+        self.reconcile_with_payload_hia_continuation(
+            occurrence_key,
+            outcome,
+            payload,
+            owner_scope,
+            &mut policy,
+        )
+        .await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub(crate) async fn reconcile_with_payload(
         &self,
         occurrence_key: String,
@@ -3520,6 +3579,14 @@ pub(crate) async fn load_lease_chain(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
+    checked_lease_rows(&rows, lease_id, expected_owner)
+}
+
+fn checked_lease_rows<R: checked_rows::CheckedRow>(
+    rows: &[R],
+    lease_id: &str,
+    expected_owner: &AgentId,
+) -> Result<(Option<LocalLease>, usize), LocalLeaseOutboxError> {
     if rows.len() > MAX_LEASE_ROWS {
         return Err(corrupt(format!(
             "lease journal exceeds {MAX_LEASE_ROWS} rows"
@@ -3539,15 +3606,9 @@ pub(crate) async fn load_lease_chain(
         }
         let generation = read_u64(row, "generation")?;
         validate_generation(generation)?;
-        let fencing_token: String = row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?;
+        let fencing_token: String = row.get_text("fencing_token")?;
         validate_text(&fencing_token, "fencing token", /*max_bytes*/ 256)?;
-        let state = LocalLeaseState::parse(
-            row.try_get::<String, _>("state")
-                .map_err(crate::cognitive_store::unavailable)?
-                .as_str(),
-        )?;
+        let state = LocalLeaseState::parse(row.get_text("state")?.as_str())?;
         let authority_epoch = optional_u64(row, "authority_epoch")?;
         let owner_epoch = optional_u64(row, "owner_epoch")?;
         let lease_expires_at_unix_seconds = optional_u64(row, "lease_expires_at_unix_seconds")?;
@@ -4222,67 +4283,75 @@ fn advance_outcome_state(
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
-        return Err(corrupt(format!(
-            "occurrence {occurrence_key} contains duplicate {kind} transition"
-        )));
+    #[cfg(feature = "hia-native")]
+    {
+        outcome_native::advance(states, seen_kinds, occurrence_key, kind)
     }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
+            return Err(corrupt(format!(
+                "occurrence {occurrence_key} contains duplicate {kind} transition"
+            )));
+        }
 
-    let current = states.get(occurrence_key).copied();
-    let next = match (current, kind) {
-        (None, "admitted") => LocalOutcomeState::Queued,
-        (None, _) => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} has {kind} transition before admission"
-            )));
-        }
-        (Some(_), "admitted") => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} contains a late or duplicate admission"
-            )));
-        }
-        (Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate), "indeterminate") => {
-            LocalOutcomeState::Indeterminate
-        }
-        // Higher-level qualification sagas may learn that the target-side
-        // write already committed while the local occurrence is still in its
-        // durable Queued state.  They record that fact as a single
-        // `reconcile_committed` event (the `apply` path).  Replay must accept
-        // this direct terminal transition just as it accepts the usual
-        // Indeterminate -> Committed recovery path.
-        (
-            Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
-            "reconcile_committed",
-        ) => LocalOutcomeState::Committed,
-        // The corresponding `reject` path can also settle a still-queued
-        // qualification without first manufacturing an indeterminate marker.
-        // It is terminal and one-shot; later transitions remain rejected by
-        // the terminal-state arm below (and duplicate kinds are rejected
-        // above).
-        (
-            Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
-            "reconcile_rejected",
-        ) => LocalOutcomeState::Rejected,
-        (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
-            LocalOutcomeState::Indeterminate
-        }
-        (
-            Some(
-                LocalOutcomeState::Queued
-                | LocalOutcomeState::Indeterminate
-                | LocalOutcomeState::RolledBack,
-            ),
-            "rolled_back",
-        ) => LocalOutcomeState::RolledBack,
-        (Some(state), _) => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} has invalid {kind} transition from {}",
-                state.as_str()
-            )));
-        }
-    };
-    states.insert(occurrence_key.to_string(), next);
-    Ok(())
+        let current = states.get(occurrence_key).copied();
+        let next = match (current, kind) {
+            (None, "admitted") => LocalOutcomeState::Queued,
+            (None, _) => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} has {kind} transition before admission"
+                )));
+            }
+            (Some(_), "admitted") => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} contains a late or duplicate admission"
+                )));
+            }
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "indeterminate",
+            ) => LocalOutcomeState::Indeterminate,
+            // Higher-level qualification sagas may learn that the target-side
+            // write already committed while the local occurrence is still in its
+            // durable Queued state.  They record that fact as a single
+            // `reconcile_committed` event (the `apply` path).  Replay must accept
+            // this direct terminal transition just as it accepts the usual
+            // Indeterminate -> Committed recovery path.
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "reconcile_committed",
+            ) => LocalOutcomeState::Committed,
+            // The corresponding `reject` path can also settle a still-queued
+            // qualification without first manufacturing an indeterminate marker.
+            // It is terminal and one-shot; later transitions remain rejected by
+            // the terminal-state arm below (and duplicate kinds are rejected
+            // above).
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "reconcile_rejected",
+            ) => LocalOutcomeState::Rejected,
+            (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
+                LocalOutcomeState::Indeterminate
+            }
+            (
+                Some(
+                    LocalOutcomeState::Queued
+                    | LocalOutcomeState::Indeterminate
+                    | LocalOutcomeState::RolledBack,
+                ),
+                "rolled_back",
+            ) => LocalOutcomeState::RolledBack,
+            (Some(state), _) => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} has invalid {kind} transition from {}",
+                    state.as_str()
+                )));
+            }
+        };
+        states.insert(occurrence_key.to_string(), next);
+        Ok(())
+    }
 }
 
 /// Reject a normal release/rollback while any admitted local occurrence is
@@ -4537,27 +4606,17 @@ pub(crate) async fn verify_outbox_chain_integrity(
 
 fn checked_event_row(
     lease_id: &str,
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
 ) -> Result<EventRow, LocalLeaseOutboxError> {
     let event = EventRow {
         sequence: read_u64(row, "event_sequence")?,
-        event_id: row
-            .try_get("event_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        occurrence_key: row
-            .try_get("occurrence_key")
-            .map_err(crate::cognitive_store::unavailable)?,
+        event_id: row.get_text("event_id")?,
+        occurrence_key: row.get_text("occurrence_key")?,
         owner_agent_id: parse_agent(row, "owner_agent_id")?,
         generation: read_u64(row, "generation")?,
-        fencing_token: row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?,
-        kind: row
-            .try_get("event_kind")
-            .map_err(crate::cognitive_store::unavailable)?,
-        payload_json: row
-            .try_get("payload_json")
-            .map_err(crate::cognitive_store::unavailable)?,
+        fencing_token: row.get_text("fencing_token")?,
+        kind: row.get_text("event_kind")?,
+        payload_json: row.get_text("payload_json")?,
         payload_sha256: digest_from_row(row, "payload_sha256")?,
         previous_sha256: digest_from_row(row, "previous_sha256")?,
         event_sha256: digest_from_row(row, "event_sha256")?,
@@ -4585,30 +4644,18 @@ fn checked_event_row(
 
 fn checked_outbox_row(
     lease_id: &str,
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
 ) -> Result<OutboxRow, LocalLeaseOutboxError> {
     let outbox = OutboxRow {
         sequence: read_u64(row, "outbox_sequence")?,
-        outbox_id: row
-            .try_get("outbox_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        event_id: row
-            .try_get("event_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        occurrence_key: row
-            .try_get("occurrence_key")
-            .map_err(crate::cognitive_store::unavailable)?,
+        outbox_id: row.get_text("outbox_id")?,
+        event_id: row.get_text("event_id")?,
+        occurrence_key: row.get_text("occurrence_key")?,
         owner_agent_id: parse_agent(row, "owner_agent_id")?,
         generation: read_u64(row, "generation")?,
-        fencing_token: row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?,
-        topic: row
-            .try_get("topic")
-            .map_err(crate::cognitive_store::unavailable)?,
-        payload_json: row
-            .try_get("payload_json")
-            .map_err(crate::cognitive_store::unavailable)?,
+        fencing_token: row.get_text("fencing_token")?,
+        topic: row.get_text("topic")?,
+        payload_json: row.get_text("payload_json")?,
         payload_sha256: digest_from_row(row, "payload_sha256")?,
         previous_sha256: digest_from_row(row, "previous_sha256")?,
         outbox_sha256: digest_from_row(row, "outbox_sha256")?,
@@ -4795,10 +4842,19 @@ async fn current_outcome(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
+    checked_occurrence_outcome(&rows, lease_id, occurrence_key, owner)
+}
+
+fn checked_occurrence_outcome<R: checked_rows::CheckedRow>(
+    rows: &[R],
+    lease_id: &str,
+    occurrence_key: &str,
+    owner: &AgentId,
+) -> Result<LocalOutcomeState, LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
     let mut seen_kinds = BTreeSet::new();
     for row in rows {
-        let event = checked_event_row(lease_id, &row)?;
+        let event = checked_event_row(lease_id, row)?;
         if event.owner_agent_id != *owner {
             return Err(corrupt("occurrence event belongs to a foreign owner"));
         }
@@ -5347,20 +5403,19 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
 
-fn read_u64(row: &sqlx::sqlite::SqliteRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
-    let value: i64 = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+fn read_u64(
+    row: &impl checked_rows::CheckedRow,
+    column: &str,
+) -> Result<u64, LocalLeaseOutboxError> {
+    let value: i64 = row.get_i64(column)?;
     u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative")))
 }
 
 fn optional_u64(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<Option<u64>, LocalLeaseOutboxError> {
-    let value: Option<i64> = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: Option<i64> = row.get_optional_i64(column)?;
     value
         .map(|value| u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative"))))
         .transpose()
@@ -5384,22 +5439,18 @@ fn prior_binding(lease: &LocalLease) -> Option<LocalLeaseBinding> {
 }
 
 fn digest_from_row(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
-    let value: String = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: String = row.get_text(column)?;
     Sha256Digest::parse(value).map_err(corrupt)
 }
 
 fn parse_agent(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<AgentId, LocalLeaseOutboxError> {
-    let value: String = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: String = row.get_text(column)?;
     AgentId::parse(value).map_err(|error| corrupt(error.to_string()))
 }
 
@@ -5442,7 +5493,12 @@ pub(crate) async fn verify_local_lease_outbox(
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
         let events = verify_event_chain(&mut transaction, &lease_id, owner)
             .await
-            .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
+            .map_err(|error| match error {
+                LocalLeaseOutboxError::Store(CognitiveStoreError::NativeBoundary(message)) => {
+                    CognitiveStoreError::NativeBoundary(message)
+                }
+                other => CognitiveStoreError::Corrupt(other.to_string()),
+            })?;
         let outbox = verify_outbox_chain(&mut transaction, &lease_id, owner)
             .await
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;

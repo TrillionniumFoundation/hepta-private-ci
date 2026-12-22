@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+hia-native = ["codex-client/hia-native"]
+
 [dependencies]
 codex-utils-time = { workspace = true }
 async-channel = { workspace = true }

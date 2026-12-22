@@ -1,0 +1,309 @@
+{
+  "schema": "codex.hia.operations-owner-handoff-buffer-contract.v1",
+  "source_bytes": 12597,
+  "source_sha256": "26d5b366f630abe4e89837e3fbf653935474ccf131ebbb5fdd6fa02bdc38ba59",
+  "source_authority": {
+    "commit": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
+    "tree": "f272eac85666ffc6d724d0d0f55b363c52f49e25",
+    "path": "codex-rs/hepta-operations/src/durable_store.rs",
+    "full_source_identity": {
+      "bytes": 58545,
+      "sha256": "9608dc5e6e76ba0325d10d2c238b1de4fa6412c4236404c4fd8ae525a030b4e5",
+      "git_blob": "c10862478c85931433d4c6a8e2cacd622c9155a3"
+    },
+    "original_function": {
+      "bytes": 5537,
+      "sha256": "5edec61a86522a1b55bf6b2032e255dd9d8e9bae62e61a4d0a7db3105ca35f94",
+      "git_blob": "96e48ffe0ff6c9f5fed3194e8a3e2fc13145805f"
+    },
+    "reference_transform": "Only method name/visibility changes. Complete original async body remains, including all SQL, awaits, clock calls, next_revision and signed binds. Original reference still shares unchanged existing lower services."
+  },
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "export": "codex_hia_operations_owner_handoff",
+  "frame_version": 1,
+  "request_bytes": 64,
+  "reply_bytes": 96,
+  "workspace_bytes_required": 0,
+  "request_u64_le": [
+    "version=1",
+    "step:operation1,outbox2",
+    "state",
+    "current generation or operation fence",
+    "requested generation or outbox fence",
+    "reserved0",
+    "reserved0",
+    "reserved0"
+  ],
+  "operation_state_codes": {
+    "0": "Prepared",
+    "1": "Dispatching",
+    "2": "Dispatched",
+    "3": "Indeterminate",
+    "4": "Applied",
+    "5": "NotApplied",
+    "6": "Quarantined"
+  },
+  "outbox_state_codes": {
+    "0": "Queued",
+    "1": "Leased",
+    "2": "Acknowledged",
+    "3": "Indeterminate",
+    "4": "Quarantined"
+  },
+  "reply_u64_le": [
+    "version echo",
+    "step echo",
+    "status",
+    "next_fence or0",
+    "action",
+    "reserved0",
+    "state echo",
+    "first echo",
+    "second echo",
+    "reserved0",
+    "reserved0",
+    "reserved0"
+  ],
+  "status_codes": {
+    "0": "success",
+    "1": "InvalidTransition(owner_handoff)",
+    "2": "StaleGeneration",
+    "3": "Corrupt(non-handoff outbox state)",
+    "4": "Capacity"
+  },
+  "action_codes": {
+    "1": "equal-generation replay and original commit",
+    "2": "handoff operation to Indeterminate",
+    "3": "preserve existing Indeterminate digest",
+    "4": "mark Leased outbox Indeterminate",
+    "5": "preserve Acknowledged/Indeterminate outbox"
+  },
+  "abi_status": {
+    "96": "complete reply",
+    "4294967295": "invalid input; no write",
+    "4294967294": "short output; no write"
+  },
+  "wire_admission": "Exact length, version, step/state domain, nonzero Generation values for step1 and reserved zeros. Invalid input precedes output capacity. Fences use all u64 values. Every input field and reserved reply word is checked; only legal discrete state/action/error shapes are admitted before effects. Rust does not repeat numeric comparisons or max arithmetic.",
+  "numeric_boundaries": "Generation is the original private u64 monotonic newtype, constructor rejects zero. Stored generation stays eight-byte BLOB. Negative SQLite fence values fail original to_u64 during row decoding before Core step2. Core uses checked full-u64 max+1; later original to_i64 and next_revision order are unchanged. No lease/projection generation conversion is introduced.",
+  "error_order": [
+    "BEGIN IMMEDIATE",
+    "now_millis",
+    "ensure_clock_not_behind",
+    "complete operation read/decode or Missing",
+    "terminal state",
+    "stale generation",
+    "equal-generation replay + original commit",
+    "handoff state",
+    "complete outbox read/decode or Missing",
+    "outbox state",
+    "checked full-u64 max(fences)+1",
+    "existing next_revision",
+    "original ledger SQL/binds/await",
+    "original outbox SQL/binds/await",
+    "original complete readback",
+    "original commit"
+  ],
+  "cancellation": "No new await, retry, lock, owner, connection, rollback policy or unknown-commit handling. Original transaction lifetime and await positions remain exact. Native computations are synchronous borrowed calls before original mutations.",
+  "raw_case_plan": {
+    "case_groups": {
+      "operation-terminal-stale-replay-handoff": 448,
+      "outbox-before-checked-max-increment": 405,
+      "invalid-length-before-capacity": 64,
+      "invalid-length": 64,
+      "trailing-input": 3,
+      "invalid-domain-before-capacity": 11,
+      "invalid-domain": 11,
+      "short-output-untouched": 192,
+      "larger-output-tail-untouched": 2
+    },
+    "sequential_calls": 1200,
+    "reentrant_calls": 32,
+    "total_calls": 1232,
+    "execution": "NOT_RUN"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 5964,
+      "sha256": "3fca6c9ee8f7a65a24bd0d4c6487f976df8633784388ccbf5e7d4740f1c15490",
+      "git_blob": "a56a857df309c8bf10376bddb66d344afba83862"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/operations_host.rs",
+      "bytes": 13083,
+      "sha256": "affcfbbf7f247a9689824054801dcf5a93ae996472ece506c5c2db4725b65d75",
+      "git_blob": "19e8c07cb625ed2de70d68aff6ecdb2a1f3bf315"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2596,
+      "sha256": "233d045c1bd999470b3e8eb2381a3b8d7eb1f0a6e899a738190075d13ec2c40a",
+      "git_blob": "1c5a14047fa2b3db92bae88bf274f35a70002517"
+    },
+    {
+      "path": "codex-rs/hepta-operations/Cargo.toml",
+      "bytes": 1013,
+      "sha256": "2b379bd9697884f35a8664208c085c01cdcb54082acb3ef826a7931f228f7a75",
+      "git_blob": "12b88320a72e31caaa6d22c63c1f0cca1b51918a"
+    },
+    {
+      "path": "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+      "bytes": 5709,
+      "sha256": "56a4c5109cfe37c32729d8ab3b8ff985c9001304bf574f9e9209ef3cc1ae1cdc",
+      "git_blob": "a17f3ad230d2998ce2718b91b45012aa63f94af5"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/claim_transition.rs",
+      "bytes": 4078,
+      "sha256": "7c896ecc3d604b8142e17593370854b8fe220337fc372a2db1095fe04a8ce2fb",
+      "git_blob": "f9aa60d604f9e360d932adbe8dbfddda50a924d7"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_model.rs",
+      "bytes": 11749,
+      "sha256": "c23917e5f8873d4961c2883a9c16b15f020791549bc636930f4be03ae6c1b6ee",
+      "git_blob": "c06ee51d731c7481b05bcfc87414bd42f791472c"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store.rs",
+      "bytes": 59243,
+      "sha256": "7b992626e5687b37fd4683a9de506fd5ee76ba082adfbf1a8e897baf652079dc",
+      "git_blob": "5ba940a6f0d7206bb3b3d0b71b6fe1610613a82e"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "bytes": 23755,
+      "sha256": "fe5056ceebf0289e4fde819026d92860511089751a4b1504c9e455126b4c28aa",
+      "git_blob": "3d8bbe2e5c99fe71dacc7b1f5e8c878c02045236"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/lib.rs",
+      "bytes": 2929,
+      "sha256": "b4a59d59d07b10c8a75e61feb36871814aefd73c15f27be39126cc385c6bd311",
+      "git_blob": "38ad54dff3ad91dbad3a2a3995173ee66e51612d"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/owner_handoff_codec.rs",
+      "bytes": 6362,
+      "sha256": "87559d0934b93595900b148e42045745de889ab05adc9bdfb9820c65b202527e",
+      "git_blob": "4dae99a524b537e3b61825e8f433d39768e3cfe2"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/owner_handoff_codec_tests.rs",
+      "bytes": 7019,
+      "sha256": "98432435ac0a124403cc884cb49edac2433c63d518f67d105276c4e2c7a83cf5",
+      "git_blob": "12b2bf7e32a2f1bf544a130189a527be5844ebc4"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/owner_handoff_native.rs",
+      "bytes": 5367,
+      "sha256": "d40b76f240d128c1e85f330ca5735f4a64a8c1cbe58e6a7afdc2c0ecb55a21eb",
+      "git_blob": "1bc6fca5eea5e660413509f67ebc57185fb2e44c"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/owner_handoff_reference.rs",
+      "bytes": 6110,
+      "sha256": "0c9727950780ca5549da5788c2aeb83dc3c111f63d2431abd418cc30191c2b1a",
+      "git_blob": "9f473c28783c95d02318916b28742f4d653d15de"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/owner_handoff_store_tests.rs",
+      "bytes": 17617,
+      "sha256": "1fa980bb9c2558b07f62e7b5d10b464685c7ca338630169a55a18e86362d00b7",
+      "git_blob": "162107a5249adb92d725c84028a762af6627bbdd"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/sqlite.rs",
+      "bytes": 1183,
+      "sha256": "e0bdbc9bddfae434fec9368dc79e7a1928afbec297bcb3f6dca6aee4afd63604",
+      "git_blob": "44fcc9b8413a4619fa020f301f7d72a793966e68"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 3403,
+      "sha256": "2cbdd4b44ffa09eecd8b9f7acd96029fef8a42d35bbea62a0e37f39ac3911c26",
+      "git_blob": "6711dd09dfe7cee6ebf488e878639f8a3b24f9fd"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 9907,
+      "sha256": "0c07ff4790ff8871df53789b9ad71fa66d83d9714d62519b42f5915241b9fc5a",
+      "git_blob": "87537e4c5572c54a799c8ee4c8d9c36196646404"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 17860,
+      "sha256": "cf7d2de04c3735b8fbe4de50b882e4f9dd3be9b5ba8a11bae6e2401033379083",
+      "git_blob": "56a78245fe6f97126f8716992c48ec6b6f84633a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/operations_owner_handoff.rs",
+      "bytes": 617,
+      "sha256": "32110ae4296cc879e3b06114dbdff63f8f6664294df638c4add00250c83fb0ed",
+      "git_blob": "61eeb5990320a07728446bf797f08cd941fa0659"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 31905,
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8",
+      "git_blob": "1b045dde4b5dfb78ba9bdb986187a49b41f783ae"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 180224,
+      "sha256": "606241264e505c5c0bae89014ac60aeb953a8fdedd670f83268dfd6408a65bce",
+      "git_blob": "397c770bfe682f83b2f78f4529fcc5ebe4dda8bf"
+    },
+    {
+      "path": "hia/operations_owner_handoff.hepta",
+      "bytes": 12597,
+      "sha256": "26d5b366f630abe4e89837e3fbf653935474ccf131ebbb5fdd6fa02bdc38ba59",
+      "git_blob": "a7c449a4be04b9d372b58bfd9619e8e4f0e760ee"
+    },
+    {
+      "path": "hia/tests/operations_owner_handoff_oracle.py",
+      "bytes": 3577,
+      "sha256": "d4842d5e8a69b42146c53bfa5ffdd6c3bb00b47ad2bf23038f7dda896ab36cf2",
+      "git_blob": "d9ec6c143473a1b049d3855eb282dd899ae09a3d"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_operations_owner_handoff_abi.py",
+      "bytes": 6177,
+      "sha256": "62dd4ef5db2b211c377ba9dd8ceea974158add5cc8fc7cc71fd37e4d2ac9d0c4",
+      "git_blob": "6486d9c3f3ab03d20cf52505f8fd599bedd8b31a"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3945,
+      "sha256": "ff70df47b1e3bb357cc344f376ffdaf8ff5b8b9fda8855466b9c33f8534867c6",
+      "git_blob": "acf98cb03e8685b4bdd652db1c4b00291f49bced"
+    }
+  ],
+  "scope": {
+    "source_only": true,
+    "raw_abi_executed": false,
+    "rust_consumer_executed": false,
+    "complete_sqlite_backend": false,
+    "new_writer": false,
+    "authority_provider_migrated": false
+  }
+}

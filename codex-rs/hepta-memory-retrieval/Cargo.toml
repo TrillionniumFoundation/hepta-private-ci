@@ -13,6 +13,18 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+hia-native = [
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/cognitive-learned-order",
+    "codex-utils-hia-native/memory-engram-active-confidence",
+    "codex-utils-hia-native/memory-engram-path-compare",
+    "codex-utils-hia-native/memory-engram-resource-budget",
+    "codex-utils-hia-native/ndu-aggregation",
+]
+
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-utils-hia-native = { workspace = true, optional = true }

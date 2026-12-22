@@ -93,6 +93,8 @@ pub enum FeasibilityOutcomeV1 {
         reason: &'static str,
         atom_ids: Vec<StableId>,
     },
+    /// The admitted native boundary failed; no Rust domain fallback was used.
+    NativeBoundary,
     Exhausted,
 }
 
