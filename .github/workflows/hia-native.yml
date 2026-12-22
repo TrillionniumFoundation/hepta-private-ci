@@ -1,6 +1,12 @@
 name: HIA native owners
 
 on:
+  workflow_call:
+    inputs:
+      source_revision:
+        description: Exact caller head commit to qualify and admit in evidence.
+        required: true
+        type: string
   workflow_dispatch:
   pull_request:
     paths:
@@ -35,6 +41,8 @@ permissions:
 
 concurrency:
   group: "${{ github.workflow }}::${{ github.event.pull_request.head.ref || github.ref_name }}"
+  # Reusable calls inherit the caller's github.workflow, so blocking-ci calls
+  # have a different group from standalone HIA runs and the caller's own group.
   # Supersede unfinished validation of older commits in the same PR or branch.
   # Cancelled runs keep their logs and cannot satisfy the aggregate success gate.
   cancel-in-progress: true
@@ -72,9 +80,28 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           path: source
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.source_revision || github.sha }}
           fetch-depth: 1
           persist-credentials: false
+
+      - name: Verify exact qualification source
+        env:
+          REQUESTED_REVISION: "${{ inputs.source_revision }}"
+          EVENT_HEAD_REVISION: "${{ github.event.pull_request.head.sha || github.sha }}"
+          WORKFLOW_REVISION: "${{ github.sha }}"
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          requested = os.environ["REQUESTED_REVISION"]
+          expected = requested or os.environ["WORKFLOW_REVISION"]
+          if not re.fullmatch(r"[0-9a-f]{40}", expected):
+              raise ValueError("qualification source must be an exact commit SHA")
+          if requested and requested != os.environ["EVENT_HEAD_REVISION"]:
+              raise ValueError("qualification source must equal the caller event head")
+          actual = subprocess.check_output(["git", "-C", "source", "rev-parse", "HEAD"], text=True).strip()
+          if actual != expected:
+              raise ValueError("qualification checkout differs from its exact source commit")
+          PY
 
       - name: Verify declared native consumer routes
         run: python3 -I source/hia/tests/test_consumer_manifest_routes.py
@@ -368,9 +395,29 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           path: source
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.source_revision || github.sha }}
           fetch-depth: 1
           persist-credentials: false
+
+      - name: Verify exact qualification source
+        env:
+          REQUESTED_REVISION: "${{ inputs.source_revision }}"
+          EVENT_HEAD_REVISION: "${{ github.event.pull_request.head.sha || github.sha }}"
+          WORKFLOW_REVISION: "${{ github.sha }}"
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          requested = os.environ["REQUESTED_REVISION"]
+          expected = requested or os.environ["WORKFLOW_REVISION"]
+          if not re.fullmatch(r"[0-9a-f]{40}", expected):
+              raise ValueError("qualification source must be an exact commit SHA")
+          if requested and requested != os.environ["EVENT_HEAD_REVISION"]:
+              raise ValueError("qualification source must equal the caller event head")
+          actual = subprocess.check_output(["git", "-C", "source", "rev-parse", "HEAD"], text=True).strip()
+          if actual != expected:
+              raise ValueError("qualification checkout differs from its exact source commit")
+          PY
+
       - name: Read the exact compiler revision for evidence admission
         id: lock
         run: |
@@ -400,7 +447,7 @@ jobs:
       - name: Require complete default and native consumer evidence
         env:
           MATRIX_RESULT: "${{ needs.consumers.result }}"
-          EXPECTED_REVISION: "${{ github.sha }}"
+          EXPECTED_REVISION: "${{ inputs.source_revision || github.sha }}"
         run: |
           python3 source/hia/validation_matrix.py \
             --repo source \
@@ -419,7 +466,7 @@ jobs:
           merge-multiple: true
       - name: Verify packaged native CLI against the packaged Rust reference
         env:
-          EXPECTED_REVISION: "${{ github.sha }}"
+          EXPECTED_REVISION: "${{ inputs.source_revision || github.sha }}"
         run: |
           python3 - <<'PY'
           import hashlib, json, os, tarfile
