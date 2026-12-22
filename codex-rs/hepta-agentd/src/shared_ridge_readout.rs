@@ -15,6 +15,8 @@ use tracing::Instrument;
 
 #[path = "shared_ridge_readout_cold.rs"]
 mod cold;
+#[path = "shared_ridge_readout_detached.rs"]
+mod detached;
 #[path = "shared_ridge_readout_files.rs"]
 mod files;
 #[path = "shared_ridge_readout_fit.rs"]
@@ -28,6 +30,8 @@ mod state;
 #[path = "shared_ridge_readout_types.rs"]
 mod types;
 pub use cold::LoadedSharedRidgeReadoutCandidateV3;
+pub use detached::ComputedRidgeReadoutFitV1;
+pub use detached::DetachedRidgeReadoutFitV1;
 pub use fit::RidgeReadoutFitBindingV1;
 pub use fit::RidgeReadoutFitBudgetV1;
 pub use fit::RidgeReadoutFitCostV1;

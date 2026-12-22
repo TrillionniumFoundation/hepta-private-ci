@@ -378,6 +378,8 @@ pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
 
 mod shared_ridge_readout;
+pub use shared_ridge_readout::ComputedRidgeReadoutFitV1;
+pub use shared_ridge_readout::DetachedRidgeReadoutFitV1;
 pub use shared_ridge_readout::LoadedSharedRidgeReadoutCandidateV3;
 pub use shared_ridge_readout::PendingRidgeReadoutV1;
 pub use shared_ridge_readout::RegisteredRidgeReadoutErrorV1;

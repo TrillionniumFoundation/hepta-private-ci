@@ -30,7 +30,7 @@ use super::RidgeReadoutVersionV1;
 
 /// Backing-storage reservation, excluding existing inputs, allocator and RSS.
 /// OS quotas remain a host responsibility; this is not a measured peak.
-const RESERVED_NUMERIC_WORKING_BYTES: u64 = 2 << 20;
+pub(super) const RESERVED_NUMERIC_WORKING_BYTES: u64 = 2 << 20;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RidgeReadoutFitBudgetV1 {
@@ -48,6 +48,12 @@ pub enum RidgeReadoutFitErrorV1 {
     Source(#[from] SharedRidgeCellErrorV1),
     #[error("fixed-anchor numerical fit: {0}")]
     Numerical(#[from] FixedAnchorReadoutErrorV1),
+    #[error("registered readout numerical worker already reserved")]
+    Busy,
+    #[error("registered readout numerical quota unavailable")]
+    QuotaUnavailable,
+    #[error("detached numerical worker: {0}")]
+    Worker(#[from] tokio::task::JoinError),
     #[error("ridge readout fit budget")]
     Budget,
     #[error("ridge readout fit completed after deadline")]
@@ -82,7 +88,7 @@ pub struct RidgeReadoutFittedCandidateV1 {
     pub(crate) profile: NumericObservationRidgeProfileV1,
     pub(crate) parent_manifest: ValidatedArtifactManifestV2,
     pub(crate) genesis_manifest: ValidatedArtifactManifestV2,
-    cost: RidgeReadoutFitCostV1,
+    pub(super) cost: RidgeReadoutFitCostV1,
 }
 
 impl RidgeReadoutFittedCandidateV1 {
@@ -114,7 +120,7 @@ impl RidgeReadoutFittedCandidateV1 {
     }
 }
 
-fn micros(started: Instant) -> Result<u64, RidgeReadoutFitErrorV1> {
+pub(super) fn micros(started: Instant) -> Result<u64, RidgeReadoutFitErrorV1> {
     u64::try_from(started.elapsed().as_nanos().div_ceil(1_000))
         .map_err(|_| RidgeReadoutFitErrorV1::Deadline)
 }

@@ -16,7 +16,7 @@ use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_types::StableId;
 
 impl RegisteredRidgeReadoutOwnerV1<'_> {
-    fn require_training_g2(
+    pub(super) fn require_training_g2(
         &mut self,
         expected: &RegisteredRidgeReadoutVersionV1,
         owner: &LearningArtifactOwnerService,
@@ -51,6 +51,7 @@ impl RegisteredRidgeReadoutOwnerV1<'_> {
         now: u64,
     ) -> Result<RidgeReadoutFittedCandidateV1, Error> {
         self.require_training_g2(expected, owner, now)?;
+        let _permit = super::detached::acquire_numeric_permit(self.identity.namespace_digest)?;
         let current = self.slot.version()?;
         let fitted = self
             .slot

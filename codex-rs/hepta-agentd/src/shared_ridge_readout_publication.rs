@@ -85,13 +85,13 @@ fn require_fitted_parent(
 }
 
 impl RidgeReadoutSlotV1 {
-    fn require_publication_capture(
+    pub(super) fn require_publication_capture(
         &self,
         current: &RidgeReadoutVersionV1,
         fitted: &RidgeReadoutFitBindingV1,
-    ) -> Result<(), Error> {
+    ) -> Result<(), RidgeReadoutErrorV1> {
         if self.journal.state.pending.is_some() {
-            return Err(RidgeReadoutErrorV1::Pending.into());
+            return Err(RidgeReadoutErrorV1::Pending);
         }
         let captured = &fitted.expected_version;
         if self.journal.binding != fitted.deployed
@@ -106,7 +106,7 @@ impl RidgeReadoutSlotV1 {
                     && receipt.epoch == captured.epoch
             })
         {
-            return Err(RidgeReadoutErrorV1::Conflict.into());
+            return Err(RidgeReadoutErrorV1::Conflict);
         }
         self.journal.reserve(0)?;
         Ok(())
