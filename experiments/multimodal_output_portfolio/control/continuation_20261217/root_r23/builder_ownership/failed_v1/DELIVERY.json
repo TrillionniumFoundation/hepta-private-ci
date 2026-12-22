@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.native-delivery.v1",
+  "status": "SOURCE_AND_STATIC_READY_FOR_INDEPENDENT_PEER_AND_ROOT_ONLY_NATIVE",
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "source_DEL": "01bdb983281353c2cf256a746ca321db0fd8f131",
+  "source_peer": "cc7395b0eac1eb09212a8a5163705e978ad58102",
+  "artifacts": {
+    "carrier": {
+      "bytes": 30517,
+      "sha256": "bc8876915963254408108c4f40755fd9d0f5f1079b2ee727a54e6ce906009764",
+      "git_blob": "029aa2687623a91d6a62a50cb4cf9692a8db33c5",
+      "normal_fullfetch": true
+    },
+    "worker": {
+      "bytes": 11762,
+      "sha256": "a3522f490c6e6c37bacd87d5fa5b7a08630c7e5d341b90a93333a8a866b505a1",
+      "git_blob": "68a85f2b6e006f3c5047cb5f06439f155cbe8673",
+      "normal_fullfetch": true
+    },
+    "INPUT": {
+      "bytes": 111075,
+      "sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+      "git_blob": "f5323f55f55be66b63d304c0f852d13503479ef2",
+      "normal_fullfetch": true
+    },
+    "REQUEST": {
+      "bytes": 151025,
+      "sha256": "275f6ac41eb1b33c1ef92234fd40a6de158293d6ff102a1871145db34491e2e5",
+      "git_blob": "257798cb93ac07019a4cffd0dcd63473a9ec0559",
+      "normal_fullfetch": true
+    },
+    "review": {
+      "bytes": 5233,
+      "sha256": "e4df6675da6490a6d9b57a0fc89db62af34934c3d63e1786b2022eae54305d21",
+      "git_blob": "9c6cd2e3fcfb57a4e17977ea1b3871dc8888f433",
+      "normal_fullfetch": true
+    },
+    "carrier_derivation_patch": {
+      "bytes": 24257,
+      "sha256": "b2b45e997ce4ed8a1d24e2ee1e6905bb1fab78e431ead022f6ec6d5f23e81d26",
+      "git_blob": "b47f5486b9bf2dead9085ab14958981fb0481de0",
+      "normal_fullfetch": true
+    },
+    "worker_derivation_patch": {
+      "bytes": 12877,
+      "sha256": "7355ac891a3ea678a03bd5ccdd22ad68dd27ef1496b3ef712ce3dc8a973ffb87",
+      "git_blob": "0a1bd8c38fb00d5bdcf1f8932f225473a7019f27",
+      "normal_fullfetch": true
+    },
+    "static_checker": {
+      "bytes": 12003,
+      "sha256": "1a0aad912f122fdd603e4f768acc08ad7bf4f0dbb9f4ac4b5d089433dea3fafa",
+      "git_blob": "43028299ab3aed4354be6dd3f961e875e28b7f19",
+      "normal_fullfetch": true
+    },
+    "static_result": {
+      "bytes": 2884,
+      "sha256": "fc5a5ab92ca809f4cf6c178877e08970ee5a2247440a525ce62a804652986ee5",
+      "git_blob": "c4a1912566ee67d93109d5cf725d105d29dba2a5",
+      "normal_fullfetch": true
+    },
+    "static_input_map": {
+      "bytes": 4300,
+      "sha256": "6b7b14cccdcf3cf556b2d55828cefb70cd4a7e0145ea3403a5acdc30c75e0728",
+      "git_blob": "4f5147124b6f8ea2fdee422c3629413ee34e3548",
+      "normal_fullfetch": true
+    }
+  },
+  "unique_native_request": {
+    "host": "rog",
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+    "idempotency_key": "ndu-r23-builder-ownership-native-v1-bc8876915963-f58d510094f0",
+    "REQUEST_git_blob": "257798cb93ac07019a4cffd0dcd63473a9ec0559",
+    "stdin_exact_input_sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+    "dispatches_by_this_agent": 0,
+    "unknown_policy": "Only original-identity recovery; no replacement-key replay."
+  },
+  "source_payloads": [
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+      "bytes": 14794,
+      "sha256": "e37b89da20cb503a88b438f411827a9a6e0ba96206fb19c7c6d1ea851ef56fa8",
+      "git_blob": "274282728ec5243717f97323ff1c28c9a51eed83",
+      "new": false,
+      "before": {
+        "bytes": 13229,
+        "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba",
+        "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3"
+      }
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+      "bytes": 5909,
+      "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5",
+      "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "new": true,
+      "before": null
+    }
+  ],
+  "same_accepted_resources": {
+    "work_seconds": 80,
+    "publication_seconds": 95,
+    "H_timeout_seconds": 100,
+    "child_wall_seconds": 30,
+    "child_cpu_soft": 60,
+    "child_cpu_hard": 61,
+    "memory_bytes": 536870912,
+    "child_file_size": 16777216,
+    "child_open_files": 256,
+    "H_cpu_quota_percent": 100,
+    "H_nice": 15
+  },
+  "same_tool_pins": true,
+  "five_formatter_support_pins_unchanged": true,
+  "derivation": {
+    "reference_carrier": "64f035eb15e66608be5d828b27e31383fd807cbc",
+    "reference_worker": "ce16502449c32c9b1a6374cafb10b7cbbd7cfd3d",
+    "reference_INPUT": "d569cc7f3ec4bb88f4f5bd9f9a9a3bc3aec247a9",
+    "reference_REQUEST": "ad4c9e20d0163d8ebd252a2d5a501da437566bbe",
+    "reference_actual_RESULT": "e42d200f693e6c55cad03ae59909a082ca316fb7",
+    "reference_actual_peer": "a56738dd235aa83395f1528384ead3a39bc8415d",
+    "unchanged_carrier_helpers": 16,
+    "unchanged_worker_helpers": 4,
+    "unchanged_actual_unittest_recorder": true,
+    "carrier_patch_counts": {
+      "add": 133,
+      "del": 104
+    },
+    "worker_patch_counts": {
+      "add": 93,
+      "del": 83
+    }
+  },
+  "planned_phase_matrix": {
+    "old_positive": {
+      "methods": 2,
+      "passes": 2,
+      "specified_failures": 0,
+      "compile_helpers": 2,
+      "stop_helpers": 0,
+      "real_Python_children": 2,
+      "fully_mocked_stop": 0,
+      "physical_files": 6
+    },
+    "old_negative": {
+      "methods": 2,
+      "passes": 0,
+      "specified_failures": 2,
+      "compile_helpers": 1,
+      "stop_helpers": 1,
+      "real_Python_children": 0,
+      "fully_mocked_stop": 1,
+      "physical_files": 3
+    },
+    "after": {
+      "methods": 4,
+      "passes": 4,
+      "specified_failures": 0,
+      "compile_helpers": 3,
+      "stop_helpers": 3,
+      "real_Python_children": 2,
+      "fully_mocked_stop": 1,
+      "physical_files": 7
+    }
+  },
+  "planned_totals": {
+    "selected_method_invocations": 8,
+    "real_compile_helper_calls": 6,
+    "real_stop_helper_calls": 4,
+    "actual_tiny_Python_children": 4,
+    "fully_mocked_stop": 2,
+    "physical_fixture_files": 16
+  },
+  "acceptance": {
+    "old_positive": "Exactly two methods pass with original0/23 actual tiny-child outcomes and complete logs.",
+    "old_negative": "Exactly two AssertionError witnesses; fully mocked post-reap mutating-signal ordering and missing default-SIGCHLD pre-spawn refusal. No real PID-reuse incident or unrelated signalling.",
+    "after": "All four methods pass, zero skip/error/xfail; observe both actual cleanup receipts, original exit values, safe mocked ordering and pre-spawn guard before child logs.",
+    "physical": "Sixteen complete original helper fixture files across phases; parent rereads every receipt/log and exact directory set.",
+    "format": "Actual unchanged just fmt after all tests; default selector excludes both tools/hcsn Python paths. Require its explicit no-format output and all four tested source-view identities; no tests follow formatting and no full-Python-format claim.",
+    "ownership": "Linux; default SIGCHLD and exclusive waiter from spawn through final reap. No arbitrary external reaper or detached-session descendant guarantee.",
+    "exception_scope": "No actual post-spawn timeout/KeyboardInterrupt experiment; source review only.",
+    "final_gate": "Real required fmt, four whole tested views unchanged, complete originals/manifests, no tests after format. ROOT fresh-main preimage/new-test absence before canonical publication."
+  },
+  "verification": {
+    "signature": "checkBuilderNative(blobs,integrity,applyOne,checkBuilderOwnershipFix,checkFixedTreeLeaves)",
+    "all_inputs": "Full SHA-to-raw-text map enumerated in static_input_map. No source execution.",
+    "integrity": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+    "patch_checker": "118bd234fe7e51ec5559f4d08123c035af96b70b",
+    "product_checker": "779d2af98d9b2bbbce3c2ccf856d5f3043cc1d0d",
+    "tree_checker": "383c4a06b11afd11912a69d8f62a7b14a00e5450",
+    "static_checks": 130,
+    "product_and_tree_checks": 212,
+    "total_checks": 342
+  },
+  "actual_results": {
+    "native_started": false,
+    "Python_compile_or_execution": false,
+    "Rust_compiler_calls": 0,
+    "model_calls": 0,
+    "tests_run": 0,
+    "H_calls": 0,
+    "refs_changed": false
+  },
+  "remaining": [
+    "Independent carrier peer before ROOT sole native dispatch.",
+    "ROOT full original acceptance and fresh canonical preimage/absence lease if qualification succeeds.",
+    "Continue25 remaining fixed22e9 recognized source reviews; unchanged15206 chain-derived denominator."
+  ]
+}

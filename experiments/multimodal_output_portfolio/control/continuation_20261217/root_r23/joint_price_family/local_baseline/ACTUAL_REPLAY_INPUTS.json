@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.J1.actual-independent-replay-input-map.v1",
+  "signature": "verifyJ1ActualScientific(inputs, integrity)",
+  "checker": {
+    "bytes": 25285,
+    "sha256": "6940930e6325c7b4a8cfef0f983c26eb899899fe63f74d791aac58a31045d872",
+    "git_blob": "cd1de67b5cf68973254799e5c80a47d771ce0944",
+    "normal_fullfetch": true
+  },
+  "expected_result": {
+    "bytes": 31900,
+    "sha256": "330f2b326d17a4343f390dd0a439c2291bc1cb764cd7bf1e31998642a00cd1d8",
+    "git_blob": "60f0a819ad70bca8b3828429ad82a639e3eac37b",
+    "normal_fullfetch": true
+  },
+  "integrity": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+  "inputs": {
+    "baseline": {
+      "bytes": 111199,
+      "sha256": "eb20bdfbfa394b4c1632903505fd061494c23ca7cf15742032e30d39c3b8cd55",
+      "git_blob": "b317eb4ad496f9fd1fcdb9172af3bda6e6f9369b"
+    },
+    "audit": {
+      "bytes": 3756542,
+      "sha256": "31ec445907ae28e3e7193e8b7fbee4e0b0f297d2f1afc1d627e98d267643ee00",
+      "git_blob": "06f4deacaddc42f9ad09a319941e32f14d1cef00"
+    },
+    "inner": {
+      "bytes": 6881,
+      "sha256": "8a3545d8f1b1b2cc8611582c6c79ba4214211c1bfe19472fa9b79b5d414f2923",
+      "git_blob": "5ee2fc42f171764308ce04cddb2fb2516294f321"
+    },
+    "outer": {
+      "bytes": 22082,
+      "sha256": "629ee4411c6417172a532f46d46b79614214299a7eda9155dc506b7e31d76943",
+      "git_blob": "2409ae025f1b1ec3dd3cf7abee24cc91e74011cc"
+    },
+    "manifest": {
+      "bytes": 2590,
+      "sha256": "f4b4bce21fe4ea685d144707f620dae8703a2163b0f730703382c1fac1ebc87d",
+      "git_blob": "fba6a7b22a373d236d9e41699f0f2c0b2be2fef1"
+    },
+    "cfg": {
+      "bytes": 245695,
+      "sha256": "6686bd582cd80b029bbc335f23d992ded5a878f50a2692c57a020c5ed35cccf4",
+      "git_blob": "8ce683f2e57eea22e305b388b6a04e09f547a758"
+    },
+    "rawRoots": {
+      "bytes": 280644,
+      "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+      "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+    },
+    "hstatus": {
+      "bytes": 730,
+      "sha256": "bdf844f0cff7cceedaff2cd4905c023c100225ea642fc4588a72693e9c34132b",
+      "git_blob": "f9e41cb7b3566046a891cfa03bad4e3d1b9873a6"
+    },
+    "houtput": {
+      "bytes": 2332,
+      "sha256": "303810e4df6ab35a828fd78e1c8e6c74a829c27ceadfc19fb219a24e4324a9dc",
+      "git_blob": "8b8565135f8dade4ec8c1d1b46482cb02d782eed"
+    },
+    "hlaunch": {
+      "bytes": 41290,
+      "sha256": "ad093c6c5dc7df09814a021bec49ffdddc9dc29303fa5f83a0ac98acfd190709",
+      "git_blob": "e35e04a7380000af7d663443a6a5188a8aa33edd"
+    },
+    "reception": {
+      "bytes": 5797,
+      "sha256": "4b421a5123402ea72703523db86ecf795957b2b8a18f936f4a616664d33dca2c",
+      "git_blob": "21a9d09d1f2aaba69d69ff245a34545504996bae"
+    },
+    "request": {
+      "bytes": 311792,
+      "sha256": "ad5a331de3d8bba71a8a13c912bcdce777f28cc18e7c61d1cdb9a10be5826cb8",
+      "git_blob": "144ce3d02eb51d82f98844dcdd3d498f0ec3f489"
+    },
+    "resources": {
+      "bytes": 2822,
+      "sha256": "1d7bd6fcf7856ab834bba62ce1175eb132660cd03f862e0d993568531c518cf4",
+      "git_blob": "19d2031cdde6d47bfe4e248e8ab576ac7ee5af3d"
+    },
+    "attestation": {
+      "bytes": 3514,
+      "sha256": "a2d9c943d96bd70c4523595699ba1120adafcb110f6cb23e2b5c7a0c37a2cbb6",
+      "git_blob": "3f513952fb10dbf161472b09dc8bc7c612aea969"
+    },
+    "stdout": {
+      "bytes": 753,
+      "sha256": "e346bd0c5dd8cd81b73b9eaea259f5fbe7bacae89568d73fd44f48a7c9be06a4",
+      "git_blob": "0b5eeca7c62932b4627122ae6a0100426b81d892"
+    },
+    "stderr": {
+      "bytes": 421,
+      "sha256": "495281888ca01ede93cc916cc97f26e7ee8ca87356c1008e9c65eaa01168cdb0",
+      "git_blob": "5e7eb7184affafced96510511b23eb3042272926"
+    }
+  },
+  "usage": "Fetch every full raw UTF8 blob by git_blob; do not JSON-reserialize original inputs. Evaluate only JavaScript checker with the integrity helper. Exact integer math on original saved data; no native or model run."
+}

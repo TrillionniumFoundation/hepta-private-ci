@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.root.builder-native-v2.replay.v1",
+  "exact_replay": {
+    "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.native-static-check.v2",
+    "checks": 92,
+    "inherited_source_and_native_checks": 342,
+    "total_checks": 434,
+    "passed": true,
+    "input": {
+      "bytes": 112023,
+      "sha256": "a0b37decd10d3e63d9251c223b4e02799c77a95e1583c5fedef25dc402515643",
+      "git_blob": "b2618d05106793cb2020d8c1b06381d1539bb6c5"
+    },
+    "request": {
+      "bytes": 152035,
+      "sha256": "61fbe1ea120a8a320f4a544e9e2eacbfc9de613cf88a0c5471168ef36ff8bb06",
+      "git_blob": "f2a620a40000c9ebf4ff1637c7714f8ae4fea06b"
+    },
+    "carrier": {
+      "bytes": 30551,
+      "sha256": "33e701c3c75986d7b58ab9647b5ef3292d713eee29fef468fd9914d7bf0427f3",
+      "git_blob": "f301e2b6c4b0536a6bb28c3e9f3808a50f964257"
+    },
+    "worker": {
+      "bytes": 11762,
+      "sha256": "21d62740550c4ad7d58c65ffc3fde85263e1839eedb89119a8b9c3c3f5161925",
+      "git_blob": "225d793caef70468a1cd1771531c437760e17344"
+    },
+    "worker_delta": {
+      "bytes": 397,
+      "sha256": "2a1a4100e5e1f659765b560756160111f0121310b596aafff45df8c7e766a9d1",
+      "git_blob": "653ef63e4de9dd6fc09bbd3806b526335ca16ba4"
+    },
+    "product": {
+      "bytes": 14798,
+      "sha256": "0c14a6ab6cae8703dfd878b5f24811b4a006d147eaa8138bcf14d73ecb3c8d36",
+      "git_blob": "9b84149bb2fa08d79305ce5b3db928615a747f94"
+    },
+    "test": {
+      "bytes": 6472,
+      "sha256": "17f594edb3d613c2aef5e3c81d59ea0eec7093d738f5b240901ba768ab9f4a85",
+      "git_blob": "2cbbfe77cc3f7a96ad70431594afbf0f3e4a7ba1"
+    },
+    "source_delta": {
+      "bytes": 2455,
+      "sha256": "a3fdc2c4e99d119681a5441aa8f643e44758faadfce3f3591a635a34c5b8f665",
+      "git_blob": "f2a20667ea341603245e57d857eb872436513ed9"
+    },
+    "full_original_patch": {
+      "bytes": 12377,
+      "sha256": "a41c94b792bc2488817076320c852597ef6c580068557e2f44fd31853a62e118",
+      "git_blob": "f8376fa9b068bf7833e255931c1161ae0ed5024b"
+    },
+    "carrier_delta": {
+      "bytes": 1106,
+      "sha256": "df866c6fcc30663a947ee3ea48dfb4dff1373e41d2dcd137b1eee7cdc037d61c",
+      "git_blob": "d47e5ec9798b53dcf1d1fbae082133617fa6f83f"
+    },
+    "fixed_native_plan": {
+      "old_positive": {
+        "methods": 2,
+        "passes": 2,
+        "specified_failures": 0,
+        "compile_helpers": 2,
+        "stop_helpers": 0,
+        "real_Python_children": 2,
+        "fully_mocked_stop": 0,
+        "physical_files": 6
+      },
+      "old_negative": {
+        "methods": 2,
+        "passes": 0,
+        "specified_failures": 2,
+        "compile_helpers": 1,
+        "stop_helpers": 1,
+        "real_Python_children": 0,
+        "fully_mocked_stop": 1,
+        "physical_files": 3
+      },
+      "after": {
+        "methods": 4,
+        "passes": 4,
+        "specified_failures": 0,
+        "compile_helpers": 3,
+        "stop_helpers": 3,
+        "real_Python_children": 2,
+        "fully_mocked_stop": 1,
+        "physical_files": 7
+      }
+    },
+    "totals": {
+      "selected_method_invocations": 8,
+      "real_compile_helper_calls": 6,
+      "real_stop_helper_calls": 4,
+      "actual_tiny_Python_children": 4,
+      "fully_mocked_stop": 2,
+      "physical_fixture_files": 16
+    },
+    "observed_v1": {
+      "exit_code": 1,
+      "old_positive_pass": 2,
+      "old_intended_failures": 2,
+      "after_methods_pass": 4,
+      "skipped": 0,
+      "failed_gate": "finite original helper accounting",
+      "cpu_seconds": -8.673617379884035e-19,
+      "fmt_executed": false
+    },
+    "binary64_JS_counterexamples": {
+      "negative_unchanged_counters": -5.551115123125783e-17,
+      "positive_unchanged_counters": 5.551115123125783e-17,
+      "component_difference_result": 0
+    },
+    "actual_v2_native_qualification": false,
+    "Python_execution": false,
+    "H_calls": 0,
+    "refs_changed": false,
+    "limits_expanded": false,
+    "scope": "Full source/input/request inverse and immutable v1 failure binding only. The same four-method v2 qualification and actual fmt remain ROOT-only and pending. Exact-zero regression deliberately mocks unchanged RUSAGE_CHILDREN counters, not a CPU measurement."
+  },
+  "source_peer": {
+    "bytes": 3961,
+    "sha256": "56b8d4244d8150b23a70fcc5206a741b86b939d664dea78af2f29185c0b615f6",
+    "git_blob": "ea621a1eb13865bb139badd86a7b233b38a4e037"
+  },
+  "native_started": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.schema3.resolver-two-substitution.patch.v1",
+  "old_git": "537a5e0c1407a6b3af47b19c20f869beb6ec9e03",
+  "proposed": {
+    "bytes": 10131,
+    "sha256": "81d0def27e2c95ecf083c17880dd92a4a9b2c817acdf16e7c042adf7967dcba4",
+    "git_blob": "01c6633c9acc547e2240a2f500f2553ec557c25f",
+    "normal_fullfetch": true
+  },
+  "substitutions": [
+    {
+      "old": "DISPATCHER_SHA256 = \"e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba\"",
+      "new": "DISPATCHER_SHA256 = \"17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264\""
+    },
+    {
+      "old": "    releases, current, runners, control = router._routing_map(registry)",
+      "new": "    # Validate the complete installed schema-3 envelope, including its scoped\n    # observation identity. Manage inspection remains on the retained control\n    # and original runner; it never selects the observation release.\n    releases, current, runners, control, _observation = router._routing_envelope(registry)"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--request-id",
+    "ndu-j1-colab-backend-profile-v1",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-backend-profile-v1/backend_probe_v2.py",
+    "--artifact",
+    "J1_BACKEND.json",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-backend-profile-v1/PRIVATE_INPUTS.json",
+    "--colab-private-inputs-v1"
+  ],
+  "cwd": "/",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 120,
+  "idempotency_key": "ndu-j1-backend-plan-r23-0e0a422794f8"
+}

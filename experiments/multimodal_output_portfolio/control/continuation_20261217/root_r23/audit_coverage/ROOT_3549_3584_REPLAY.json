@@ -1,0 +1,2587 @@
+{
+  "schema": "hepta.root.audit3549_3584.independent-replay.v1",
+  "audit3549": {
+    "coverage": {
+      "schema": "hepta.R23.semantic-batch8.increment-check.v1",
+      "checks": 14390,
+      "prior_rows": 3525,
+      "inherited_identical": 3525,
+      "new_semantic_rows": 24,
+      "new_recognized_sources": 7,
+      "new_method_or_actual_records": 17,
+      "current_rows": 3549,
+      "denominator": 15206,
+      "remaining": 11657,
+      "changed_total": 782,
+      "changed_reviewed": 185,
+      "changed_pending": 597,
+      "recognized_sources_total": 156,
+      "recognized_sources_reviewed": 129,
+      "recognized_sources_pending": 27,
+      "unchanged_subtree_remaining_from_prior_chain": 11060,
+      "native_runs_by_this_agent": 0,
+      "all_repository_audit_complete": false
+    },
+    "tree": {
+      "schema": "hepta.R21.fixed-extra-dependency-binding.v1",
+      "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+      "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+      "checks": 572,
+      "trees_checked": 9,
+      "rows": [
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/probe_a.py",
+          "git_blob": "961cc3ed6b2ceb68fdc6176ff1fa5e778e8ff004",
+          "mode": "100644",
+          "bytes": 24505,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "probe_a.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "961cc3ed6b2ceb68fdc6176ff1fa5e778e8ff004"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/checks/run_record_checks_once.py",
+          "git_blob": "d8aff8ac047f0467640e77518d3206455cff2ad9",
+          "mode": "100644",
+          "bytes": 4110,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "checks",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b463bdff367ceee2d789e7b3a3d597abee351543"
+            },
+            {
+              "tree": "b463bdff367ceee2d789e7b3a3d597abee351543",
+              "entry": "run_record_checks_once.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d8aff8ac047f0467640e77518d3206455cff2ad9"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/verify_collected_outputs.py",
+          "git_blob": "72ac006e9fd23c819b0d18e3e4c96b1d8603860d",
+          "mode": "100644",
+          "bytes": 8290,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "verify_collected_outputs.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "72ac006e9fd23c819b0d18e3e4c96b1d8603860d"
+            }
+          ]
+        },
+        {
+          "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+          "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+          "mode": "100644",
+          "bytes": 13229,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+            },
+            {
+              "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+              "entry": "hcsn",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+            },
+            {
+              "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+              "entry": "reflected_comparison_20261221",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192"
+            },
+            {
+              "tree": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192",
+              "entry": "build_package.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eac44e0607e131840859e7aa6ece1040dacb28a3"
+            }
+          ]
+        },
+        {
+          "path": "tools/hcsn/reflected_comparison_20261221/cloud_bootstrap.py",
+          "git_blob": "b4c2f83723d0a053076d43fede019178093e14d5",
+          "mode": "100644",
+          "bytes": 12430,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+            },
+            {
+              "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+              "entry": "hcsn",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+            },
+            {
+              "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+              "entry": "reflected_comparison_20261221",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192"
+            },
+            {
+              "tree": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192",
+              "entry": "cloud_bootstrap.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b4c2f83723d0a053076d43fede019178093e14d5"
+            }
+          ]
+        },
+        {
+          "path": "tools/hcsn/reflected_comparison_20261221/cloud_metadata_probe.py",
+          "git_blob": "5f30f0557a2b299052047bcedd3ec2d0f8d62221",
+          "mode": "100644",
+          "bytes": 3200,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+            },
+            {
+              "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+              "entry": "hcsn",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+            },
+            {
+              "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+              "entry": "reflected_comparison_20261221",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192"
+            },
+            {
+              "tree": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192",
+              "entry": "cloud_metadata_probe.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5f30f0557a2b299052047bcedd3ec2d0f8d62221"
+            }
+          ]
+        },
+        {
+          "path": "tools/hcsn/reflected_comparison_20261221/cloud_request_v1.py",
+          "git_blob": "84e8e61559a82deccdb37606f15d714e69d5ed0c",
+          "mode": "100644",
+          "bytes": 14032,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+            },
+            {
+              "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+              "entry": "hcsn",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+            },
+            {
+              "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+              "entry": "reflected_comparison_20261221",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192"
+            },
+            {
+              "tree": "5349289b6fb0d6c34d83d8f6c3114cfbcdd1b192",
+              "entry": "cloud_request_v1.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "84e8e61559a82deccdb37606f15d714e69d5ed0c"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/PROTOCOL_FROZEN.json",
+          "git_blob": "6ace80434bb36d491ac22f4ec092f6109b06247b",
+          "mode": "100644",
+          "bytes": 4559,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "PROTOCOL_FROZEN.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6ace80434bb36d491ac22f4ec092f6109b06247b"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/RESULT.json",
+          "git_blob": "5afbcd3f88a0a6e6edbf67846b78e17a9f1681a0",
+          "mode": "100644",
+          "bytes": 2926,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5afbcd3f88a0a6e6edbf67846b78e17a9f1681a0"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/TERMINAL.json",
+          "git_blob": "7a3858556fc3b74d4a4c7b1c750eb183a53ab221",
+          "mode": "100644",
+          "bytes": 482,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "TERMINAL.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a3858556fc3b74d4a4c7b1c750eb183a53ab221"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/checks/OUTER_EXECUTION_RECEIPT.json",
+          "git_blob": "b6b3d84e2a0052ac7980722ec74d39cb115c1025",
+          "mode": "100644",
+          "bytes": 1429,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "checks",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b463bdff367ceee2d789e7b3a3d597abee351543"
+            },
+            {
+              "tree": "b463bdff367ceee2d789e7b3a3d597abee351543",
+              "entry": "OUTER_EXECUTION_RECEIPT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b6b3d84e2a0052ac7980722ec74d39cb115c1025"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/checks/RESULT.json",
+          "git_blob": "4f499b0ec96f3bc7e63d9fd011dbc76e949c3c59",
+          "mode": "100644",
+          "bytes": 1194,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "checks",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b463bdff367ceee2d789e7b3a3d597abee351543"
+            },
+            {
+              "tree": "b463bdff367ceee2d789e7b3a3d597abee351543",
+              "entry": "RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4f499b0ec96f3bc7e63d9fd011dbc76e949c3c59"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/COLLECTED_ARTIFACT_INDEPENDENT_CHECK.json",
+          "git_blob": "ad1ae76768b76cb77086f7e717adc750975b850d",
+          "mode": "100644",
+          "bytes": 1540,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "COLLECTED_ARTIFACT_INDEPENDENT_CHECK.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ad1ae76768b76cb77086f7e717adc750975b850d"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/RESULT.json",
+          "git_blob": "8a0ca33fc6de31f4c56e0502c3b7d406d555f092",
+          "mode": "100644",
+          "bytes": 1808,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8a0ca33fc6de31f4c56e0502c3b7d406d555f092"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/ROOT_INDEPENDENT_CHECK_OUTER.json",
+          "git_blob": "10a2abbfda5a5f503bb6021ea73545f598ff5a5c",
+          "mode": "100644",
+          "bytes": 1603,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "ROOT_INDEPENDENT_CHECK_OUTER.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "10a2abbfda5a5f503bb6021ea73545f598ff5a5c"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/CANDIDATE_IDENTITIES.json",
+          "git_blob": "bacb6f5e4c166b8b63df19ce9b77531cfe3016e6",
+          "mode": "100644",
+          "bytes": 10251,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "CANDIDATE_IDENTITIES.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bacb6f5e4c166b8b63df19ce9b77531cfe3016e6"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/INPUT_MANIFEST.json",
+          "git_blob": "c1959e12c400434a5d27ec2b69a6da6f74be842d",
+          "mode": "100644",
+          "bytes": 16883,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "INPUT_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c1959e12c400434a5d27ec2b69a6da6f74be842d"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/OUTPUT_MANIFEST.json",
+          "git_blob": "b3bb245ba15f184efe6a1d1b2d55cea3e0bef19c",
+          "mode": "100644",
+          "bytes": 1044,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "OUTPUT_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b3bb245ba15f184efe6a1d1b2d55cea3e0bef19c"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/PROTOCOL.json",
+          "git_blob": "7709f9fbd9233fab8b93995089a801789f7a185b",
+          "mode": "100644",
+          "bytes": 3355,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "PROTOCOL.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7709f9fbd9233fab8b93995089a801789f7a185b"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/ORIGINAL_STDOUT.jsonl",
+          "git_blob": "88e90d586d4ea537cb7df6624e3e1ce37f1424d9",
+          "mode": "100644",
+          "bytes": 3167,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "ORIGINAL_STDOUT.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "88e90d586d4ea537cb7df6624e3e1ce37f1424d9"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-pocket4-catchup-a-metadata-20261221-0b80-r1/ORIGINAL_TERMINAL_STATUS.json",
+          "git_blob": "b938330122c222eef299a3f231186ace470dc485",
+          "mode": "100644",
+          "bytes": 729,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-pocket4-catchup-a-metadata-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "039977e8879da9fe66855a137bc4ab9d14f555d4"
+            },
+            {
+              "tree": "039977e8879da9fe66855a137bc4ab9d14f555d4",
+              "entry": "ORIGINAL_TERMINAL_STATUS.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b938330122c222eef299a3f231186ace470dc485"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/checks/PROTOCOL.json",
+          "git_blob": "8c7cc4e7585ce0169f3770ae036fb42463b3e520",
+          "mode": "100644",
+          "bytes": 3153,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "checks",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b463bdff367ceee2d789e7b3a3d597abee351543"
+            },
+            {
+              "tree": "b463bdff367ceee2d789e7b3a3d597abee351543",
+              "entry": "PROTOCOL.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8c7cc4e7585ce0169f3770ae036fb42463b3e520"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/checks/stdout.log",
+          "git_blob": "ebbf85f57dfa8b72b016a09250c72185cb0764b2",
+          "mode": "100644",
+          "bytes": 8390,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "checks",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b463bdff367ceee2d789e7b3a3d597abee351543"
+            },
+            {
+              "tree": "b463bdff367ceee2d789e7b3a3d597abee351543",
+              "entry": "stdout.log",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ebbf85f57dfa8b72b016a09250c72185cb0764b2"
+            }
+          ]
+        },
+        {
+          "path": "research/wsp_twig_replication_20261221_0b80/transformer/BOOTSTRAP_RECEIPT.json",
+          "git_blob": "ccd23c5cb07ea70ddc795cfca8dedf83ce279b75",
+          "mode": "100644",
+          "bytes": 749,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "wsp_twig_replication_20261221_0b80",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79"
+            },
+            {
+              "tree": "f1b3bcd9d90d80b32e2c14c4d7102f4a04fa3b79",
+              "entry": "transformer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb60232a6afc4aaa1e18e2d47f439976d26164c"
+            },
+            {
+              "tree": "efb60232a6afc4aaa1e18e2d47f439976d26164c",
+              "entry": "BOOTSTRAP_RECEIPT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ccd23c5cb07ea70ddc795cfca8dedf83ce279b75"
+            }
+          ]
+        }
+      ]
+    },
+    "saved": {
+      "schema": "hepta.R23.semantic-batch8.saved-evidence-check.v1",
+      "checks": 249,
+      "passed": true,
+      "comparison": {
+        "bootstrap_exact_request_copy": true,
+        "archive_downloads": 0,
+        "compiler_or_model_launches": 0
+      },
+      "pocket4": {
+        "original_status": "failed",
+        "original_exit_code": 1,
+        "configuration_gate": "at most four unique config paths",
+        "actual_command_reads": 1,
+        "actual_raw_bytes": 903,
+        "phase_b": false,
+        "new_observation": false
+      },
+      "twig": {
+        "original_record_checks": 9,
+        "original_tables_reported": 34,
+        "recorded_published_identities": 51,
+        "registered_edits": 46,
+        "keeps": [
+          37,
+          48,
+          50,
+          51,
+          52
+        ],
+        "reported_parameter_words": 1479938,
+        "reported_nonzero_words": 38011,
+        "new_game_or_model_execution": 0,
+        "new_weight_construction": 0,
+        "reported_final_identity": "196c9b6c4e598830d889d2c12190a4a888a1595d33facb027d00ba02210b69ea",
+        "archive_member_bodies_not_independently_fetched": [
+          {
+            "path": "FINAL_WEIGHTS_SPARSE.json",
+            "bytes": 661780,
+            "sha256": "750cc2a464cc40f6399d90edabea1ec390941dffbb9db65a264530a58976db14"
+          },
+          {
+            "path": "PHYSICAL_CALLS.jsonl",
+            "bytes": 108983,
+            "sha256": "19d65d96c1e9532f4c4a5f746e581a13c090c908ed927a6cfe257e6e8bd99499"
+          },
+          {
+            "path": "UPSTREAM_STDOUT.txt",
+            "bytes": 62,
+            "sha256": "389e54ce06611528dd68937418d8551ff2bd42bf7fc268f6100f5aab0d332ffa"
+          }
+        ],
+        "raw_sparse_reconstruction_rerun": false,
+        "raw_physical_event_replay": false
+      },
+      "H_calls": 0,
+      "refs_changed": false
+    }
+  },
+  "audit3584": {
+    "coverage": {
+      "schema": "hepta.R23.semantic-batch9.increment-check.v1",
+      "checks": 18149,
+      "prior_rows": 3549,
+      "inherited_identical": 3549,
+      "new_semantic_rows": 35,
+      "new_recognized_sources": 2,
+      "new_original_text_records": 25,
+      "new_binary_semantic_reviews": 8,
+      "current_rows": 3584,
+      "denominator": 15206,
+      "remaining": 11622,
+      "changed_total": 782,
+      "changed_reviewed": 220,
+      "changed_pending": 562,
+      "recognized_sources_total": 156,
+      "recognized_sources_reviewed": 131,
+      "recognized_sources_pending": 25,
+      "unchanged_subtree_remaining_from_prior_chain": 11060,
+      "native_runs_by_this_agent": 0,
+      "all_repository_audit_complete": false
+    },
+    "tree": {
+      "schema": "hepta.R21.fixed-extra-dependency-binding.v1",
+      "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+      "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+      "checks": 732,
+      "trees_checked": 8,
+      "rows": [
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/BINARY_TRANSPORT_RECOVERY.json",
+          "git_blob": "7141118c34e0e271bc60a00e36da5d41ca00149d",
+          "mode": "100644",
+          "bytes": 18466,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "BINARY_TRANSPORT_RECOVERY.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7141118c34e0e271bc60a00e36da5d41ca00149d"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/CLOUD_METADATA_PREPARATION_RESULT.json",
+          "git_blob": "83122e430f779739f6c99751edd774b44838d279",
+          "mode": "100644",
+          "bytes": 1494,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "CLOUD_METADATA_PREPARATION_RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "83122e430f779739f6c99751edd774b44838d279"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/GIT_BINARY_TRANSPORT_NOTE.zh.md",
+          "git_blob": "e9afca161e7764b658896456b66bd7466b034720",
+          "mode": "100644",
+          "bytes": 1444,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "GIT_BINARY_TRANSPORT_NOTE.zh.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9afca161e7764b658896456b66bd7466b034720"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/ORIGINAL_ARTIFACT_MANIFEST.json",
+          "git_blob": "9413fd248433ee8711a38bf11a349e75276c6997",
+          "mode": "100644",
+          "bytes": 887,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "ORIGINAL_ARTIFACT_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9413fd248433ee8711a38bf11a349e75276c6997"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/ORIGINAL_PROFILE.json",
+          "git_blob": "2fdee662c1942167f95158357b5a9e4a8b5cff43",
+          "mode": "100644",
+          "bytes": 535,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "ORIGINAL_PROFILE.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2fdee662c1942167f95158357b5a9e4a8b5cff43"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/ORIGINAL_RECEIPT_RECOVERY_PROVENANCE.json",
+          "git_blob": "f2894312cb65a2270091b88750f4961f92ea4a51",
+          "mode": "100644",
+          "bytes": 1638,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "ORIGINAL_RECEIPT_RECOVERY_PROVENANCE.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f2894312cb65a2270091b88750f4961f92ea4a51"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/ORIGINAL_REMOTE_STATUS.json",
+          "git_blob": "99d5080c33e6ab9b820b8ce92a91f562a94b830d",
+          "mode": "100644",
+          "bytes": 641,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "ORIGINAL_REMOTE_STATUS.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "99d5080c33e6ab9b820b8ce92a91f562a94b830d"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/evidence/SCIENTIFIC_SUMMARY.json",
+          "git_blob": "191dee6f5de554a4143778911719c2724d77863f",
+          "mode": "100644",
+          "bytes": 3251,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c"
+            },
+            {
+              "tree": "1c0a3bd0d7d9474862dacdeec5df8abc7c71f17c",
+              "entry": "SCIENTIFIC_SUMMARY.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "191dee6f5de554a4143778911719c2724d77863f"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/INPUT_MANIFEST.json",
+          "git_blob": "5bf34588bf712ad4163e0e6bf79158d4df7ea6da",
+          "mode": "100644",
+          "bytes": 4421,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "inputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "206379fa8ca2b7588c571faef268104b1c2e0620"
+            },
+            {
+              "tree": "206379fa8ca2b7588c571faef268104b1c2e0620",
+              "entry": "INPUT_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5bf34588bf712ad4163e0e6bf79158d4df7ea6da"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/fixture/folds.npy",
+          "git_blob": "0f952d0bba2bf287ee4689d80c8f29fd95ad131b",
+          "mode": "100644",
+          "bytes": 3461,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "inputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "206379fa8ca2b7588c571faef268104b1c2e0620"
+            },
+            {
+              "tree": "206379fa8ca2b7588c571faef268104b1c2e0620",
+              "entry": "fixture",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e"
+            },
+            {
+              "tree": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e",
+              "entry": "folds.npy",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0f952d0bba2bf287ee4689d80c8f29fd95ad131b"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/fixture/meta.json",
+          "git_blob": "453718b4ce1448343b24513b5a1375d30cb7ce3a",
+          "mode": "100644",
+          "bytes": 955,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "inputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "206379fa8ca2b7588c571faef268104b1c2e0620"
+            },
+            {
+              "tree": "206379fa8ca2b7588c571faef268104b1c2e0620",
+              "entry": "fixture",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e"
+            },
+            {
+              "tree": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e",
+              "entry": "meta.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "453718b4ce1448343b24513b5a1375d30cb7ce3a"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/fixture/summary.json",
+          "git_blob": "11a250680a2b431b58081302abc3194746b0d903",
+          "mode": "100644",
+          "bytes": 898,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "inputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "206379fa8ca2b7588c571faef268104b1c2e0620"
+            },
+            {
+              "tree": "206379fa8ca2b7588c571faef268104b1c2e0620",
+              "entry": "fixture",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e"
+            },
+            {
+              "tree": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e",
+              "entry": "summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "11a250680a2b431b58081302abc3194746b0d903"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/fixture/y.npy",
+          "git_blob": "0a7b7b332d6d49c6cfd149633ceb5cc8e9ec5cc8",
+          "mode": "100644",
+          "bytes": 3461,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "inputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "206379fa8ca2b7588c571faef268104b1c2e0620"
+            },
+            {
+              "tree": "206379fa8ca2b7588c571faef268104b1c2e0620",
+              "entry": "fixture",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e"
+            },
+            {
+              "tree": "bdc359bf6b81c0aa2190f1b649e7368a1ddba02e",
+              "entry": "y.npy",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0a7b7b332d6d49c6cfd149633ceb5cc8e9ec5cc8"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/CLOUD_PAYLOAD_MANIFEST.json",
+          "git_blob": "53229a2e7928969e57577b5fb77b718632cd2ef5",
+          "mode": "100644",
+          "bytes": 3634,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "CLOUD_PAYLOAD_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "53229a2e7928969e57577b5fb77b718632cd2ef5"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/PROTOCOL.json",
+          "git_blob": "6848ddf94f864b8b85eb1fa7ec69a0fef0529efb",
+          "mode": "100644",
+          "bytes": 10407,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "PROTOCOL.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6848ddf94f864b8b85eb1fa7ec69a0fef0529efb"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py",
+          "git_blob": "4325beb77fbf26bbd26c551651034afb30da2f7f",
+          "mode": "100644",
+          "bytes": 193623,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "cloud_entry.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4325beb77fbf26bbd26c551651034afb30da2f7f"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/ACTUAL_INPUT_LAYOUT.json",
+          "git_blob": "b925d49996d20153b52299a42fb6c3f59db81df0",
+          "mode": "100644",
+          "bytes": 1620,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "ACTUAL_INPUT_LAYOUT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b925d49996d20153b52299a42fb6c3f59db81df0"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BOOTSTRAP_RECEIPT.json",
+          "git_blob": "39ba2fdaee65bf7e03cb819442845b34d9242e04",
+          "mode": "100644",
+          "bytes": 683,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "BOOTSTRAP_RECEIPT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39ba2fdaee65bf7e03cb819442845b34d9242e04"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/CALL_LEDGER.jsonl",
+          "git_blob": "e91236027d1e34b2558203cc92e30359b5aae7b6",
+          "mode": "100644",
+          "bytes": 1624,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "CALL_LEDGER.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e91236027d1e34b2558203cc92e30359b5aae7b6"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_0_LOGITS.f64le",
+          "git_blob": "f3331722d511e4308495e6b07931befec8a1ac26",
+          "mode": "100644",
+          "bytes": 5344,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "FOLD_0_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f3331722d511e4308495e6b07931befec8a1ac26"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_1_LOGITS.f64le",
+          "git_blob": "1a9f72c3b7fa501367ef13f831b646c10853864e",
+          "mode": "100644",
+          "bytes": 5336,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "FOLD_1_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1a9f72c3b7fa501367ef13f831b646c10853864e"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_2_LOGITS.f64le",
+          "git_blob": "612793b564ea1f23f21fd24b6a7417e58a43c548",
+          "mode": "100644",
+          "bytes": 5328,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "FOLD_2_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "612793b564ea1f23f21fd24b6a7417e58a43c548"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_3_LOGITS.f64le",
+          "git_blob": "60eb2b671ad5baea85c62276f410736df6d1e868",
+          "mode": "100644",
+          "bytes": 5328,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "FOLD_3_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "60eb2b671ad5baea85c62276f410736df6d1e868"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_4_LOGITS.f64le",
+          "git_blob": "59c880e6647a36f692e242067f4a94de4aed50ab",
+          "mode": "100644",
+          "bytes": 5328,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "FOLD_4_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "59c880e6647a36f692e242067f4a94de4aed50ab"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/INPUT_BINDING.json",
+          "git_blob": "61a056c5755245a5ab88ca28b36692b6677cc96b",
+          "mode": "100644",
+          "bytes": 126,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "INPUT_BINDING.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "61a056c5755245a5ab88ca28b36692b6677cc96b"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/NUMERIC_PROFILE.json",
+          "git_blob": "044719cebdd18e58d2c025e045e85ff03a81d0a3",
+          "mode": "100644",
+          "bytes": 4000,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "NUMERIC_PROFILE.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "044719cebdd18e58d2c025e045e85ff03a81d0a3"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/OFFICIAL_EVALUATE_RESULT.json",
+          "git_blob": "fc0496bf498e8757eb97ee6cf95d36fb78adb25b",
+          "mode": "100644",
+          "bytes": 472,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "OFFICIAL_EVALUATE_RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fc0496bf498e8757eb97ee6cf95d36fb78adb25b"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/OOF_LOGITS.f64le",
+          "git_blob": "7386228c69f1b387dec14bef8448a4364ff268da",
+          "mode": "100644",
+          "bytes": 26664,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "OOF_LOGITS.f64le",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7386228c69f1b387dec14bef8448a4364ff268da"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/OUTPUT_MANIFEST.json",
+          "git_blob": "74a3033189d8c711082147f10964f0c19013d3ab",
+          "mode": "100644",
+          "bytes": 6766,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "OUTPUT_MANIFEST.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "74a3033189d8c711082147f10964f0c19013d3ab"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/PROFILE_BEFORE_IMPORT.json",
+          "git_blob": "c7ce69264a091ad94973cc64f6c70807fd7798d2",
+          "mode": "100644",
+          "bytes": 1729,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "PROFILE_BEFORE_IMPORT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7ce69264a091ad94973cc64f6c70807fd7798d2"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/PROTOCOL_USED.json",
+          "git_blob": "6848ddf94f864b8b85eb1fa7ec69a0fef0529efb",
+          "mode": "100644",
+          "bytes": 10407,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "PROTOCOL_USED.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6848ddf94f864b8b85eb1fa7ec69a0fef0529efb"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/REFERENCE_COMPARISON.json",
+          "git_blob": "32de9aa810419c54b077a21180ce3920d48b69ff",
+          "mode": "100644",
+          "bytes": 1665,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "REFERENCE_COMPARISON.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "32de9aa810419c54b077a21180ce3920d48b69ff"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/RESULT.json",
+          "git_blob": "10cb80db0424ff83b5dfa7dd4aaa55c39736a154",
+          "mode": "100644",
+          "bytes": 1840,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "RESULT.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "10cb80db0424ff83b5dfa7dd4aaa55c39736a154"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/UPSTREAM_STATIC_CHECK.json",
+          "git_blob": "451e21d48b4016bc3a69bd0d6284e30942326911",
+          "mode": "100644",
+          "bytes": 60,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "outputs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8"
+            },
+            {
+              "tree": "096ceccba583b2d3884d67d55a53ddc6bb6ff3d8",
+              "entry": "UPSTREAM_STATIC_CHECK.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "451e21d48b4016bc3a69bd0d6284e30942326911"
+            }
+          ]
+        },
+        {
+          "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/recover_original_receipts.py",
+          "git_blob": "3b964df55c59de62c5cf49382b180c28caa15b8d",
+          "mode": "100644",
+          "bytes": 4972,
+          "steps": [
+            {
+              "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+              "entry": "research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "667b8bda438141ad3ad2f28d14bc6833fa00ac54"
+            },
+            {
+              "tree": "667b8bda438141ad3ad2f28d14bc6833fa00ac54",
+              "entry": "hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52689a393303c6a68d790893026cf8621975fe4d"
+            },
+            {
+              "tree": "52689a393303c6a68d790893026cf8621975fe4d",
+              "entry": "replay",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6504a192914405326bbed15d1277b1d64ab681e"
+            },
+            {
+              "tree": "b6504a192914405326bbed15d1277b1d64ab681e",
+              "entry": "recover_original_receipts.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3b964df55c59de62c5cf49382b180c28caa15b8d"
+            }
+          ]
+        }
+      ]
+    },
+    "saved": {
+      "schema": "hepta.coretab.saved-fixture-independent-check.v1",
+      "checks": 30787,
+      "input_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+      "decoded": {
+        "compressed_bytes": 140585,
+        "payload_bytes": 256644,
+        "blocks": 8,
+        "adler32": 391348650,
+        "members": 19,
+        "staged_bytes": 190422
+      },
+      "auc": {
+        "method": "Independent exact integer positive-negative pair counts and independent average ranks over saved IEEE754 binary64 scores; ties count one half; no model calls",
+        "folds": [
+          {
+            "fold": 0,
+            "rows": 668,
+            "positive": 95,
+            "negative": 573,
+            "wins": 44694,
+            "ties": 9741,
+            "numerator": 99129,
+            "denominator": 108870,
+            "reduced_numerator": "173",
+            "reduced_denominator": "190",
+            "auc": 0.9105263157894737
+          },
+          {
+            "fold": 1,
+            "rows": 667,
+            "positive": 94,
+            "negative": 573,
+            "wins": 49278,
+            "ties": 4584,
+            "numerator": 103140,
+            "denominator": 107724,
+            "reduced_numerator": "45",
+            "reduced_denominator": "47",
+            "auc": 0.9574468085106383
+          },
+          {
+            "fold": 2,
+            "rows": 666,
+            "positive": 94,
+            "negative": 572,
+            "wins": 40040,
+            "ties": 13728,
+            "numerator": 93808,
+            "denominator": 107536,
+            "reduced_numerator": "41",
+            "reduced_denominator": "47",
+            "auc": 0.8723404255319149
+          },
+          {
+            "fold": 3,
+            "rows": 666,
+            "positive": 94,
+            "negative": 572,
+            "wins": 47476,
+            "ties": 6292,
+            "numerator": 101244,
+            "denominator": 107536,
+            "reduced_numerator": "177",
+            "reduced_denominator": "188",
+            "auc": 0.9414893617021277
+          },
+          {
+            "fold": 4,
+            "rows": 666,
+            "positive": 94,
+            "negative": 572,
+            "wins": 48620,
+            "ties": 5139,
+            "numerator": 102379,
+            "denominator": 107536,
+            "reduced_numerator": "102379",
+            "reduced_denominator": "107536",
+            "auc": 0.9520439666716263
+          }
+        ],
+        "pooled": {
+          "rows": 3333,
+          "positive": 471,
+          "negative": 2862,
+          "wins": 1206599,
+          "ties": 39484,
+          "numerator": 2452682,
+          "denominator": 2696004,
+          "reduced_numerator": "1226341",
+          "reduced_denominator": "1348002",
+          "auc": 0.9097471665472306
+        },
+        "cv_auc": 0.9267693756411562
+      },
+      "binary": {
+        "oof": {
+          "path": "OOF_LOGITS.f64le",
+          "bytes": 26664,
+          "sha256": "536f574a36ae664a7b33c220eaf1e201d1e7f3870da77f1c439a7e53c2baab26",
+          "git_blob": "7386228c69f1b387dec14bef8448a4364ff268da",
+          "connector_direct_bytes": true
+        },
+        "folds": [
+          {
+            "path": "FOLD_0_LOGITS.f64le",
+            "bytes": 5344,
+            "sha256": "c7fe075ff3c60be550052161b7504f705429dda815511cc261550f39d8b8bf7f",
+            "git_blob": "f3331722d511e4308495e6b07931befec8a1ac26",
+            "connector_direct_bytes": true,
+            "recoding": null
+          },
+          {
+            "path": "FOLD_1_LOGITS.f64le",
+            "bytes": 5336,
+            "sha256": "e9ec62f0691e3455218b61490d0072205d17c8cf61971250f31b301a40d4bf94",
+            "git_blob": "1a9f72c3b7fa501367ef13f831b646c10853864e",
+            "connector_direct_bytes": true,
+            "recoding": null
+          },
+          {
+            "path": "FOLD_2_LOGITS.f64le",
+            "bytes": 5328,
+            "sha256": "666cbe0abfa0e98da12abc199f445efe8491230c53bd6376b614d9298d18fdf3",
+            "git_blob": "612793b564ea1f23f21fd24b6a7417e58a43c548",
+            "connector_direct_bytes": false,
+            "recoding": {
+              "returned_bytes": 8005,
+              "returned_sha256": "7ad44b39b82cffe5ad3b394ad3b4935fba7f8ab587578a781ecc4da33059ae1f",
+              "observed_byte_values": 190,
+              "scope": "Character-recoded connector response; exact OOF slice independently matches original fixed-tree and manifest pins. No claim direct base64 decoded to original bytes."
+            }
+          },
+          {
+            "path": "FOLD_3_LOGITS.f64le",
+            "bytes": 5328,
+            "sha256": "d5057a9e4d023ecf1918ddee66bed2ca7b8689661059e57040ebca872bf7d773",
+            "git_blob": "60eb2b671ad5baea85c62276f410736df6d1e868",
+            "connector_direct_bytes": false,
+            "recoding": {
+              "returned_bytes": 7990,
+              "returned_sha256": "c806633a06aba435886916652b5c5dd671871199f8ee8aca84ad7e6d80a3c47a",
+              "observed_byte_values": 218,
+              "scope": "Character-recoded connector response; exact OOF slice independently matches original fixed-tree and manifest pins. No claim direct base64 decoded to original bytes."
+            }
+          },
+          {
+            "path": "FOLD_4_LOGITS.f64le",
+            "bytes": 5328,
+            "sha256": "ad0f45e27e635ec5ded9a55c0384e727be935ccdfdf132e572055eb9845dc9c8",
+            "git_blob": "59c880e6647a36f692e242067f4a94de4aed50ab",
+            "connector_direct_bytes": true,
+            "recoding": null
+          }
+        ],
+        "original_lossless_transport_supplement_members_verified": 13
+      },
+      "original_receipts": {
+        "job_id": "525ebf5e-9b77-4128-bd95-1e6c16c09911",
+        "terminal": "succeeded",
+        "exit_code": 0,
+        "stopped": true,
+        "submit_attempts": 1,
+        "wall_record_interval_seconds": 2.5300750732421875,
+        "builds": 6,
+        "forwards": 5,
+        "build_rows": 16665,
+        "forward_rows": 3333
+      },
+      "scope": {
+        "new_model_calls": 0,
+        "new_optimizer_steps": 0,
+        "new_native_processes": 0,
+        "original_author_oof_logits_available": false,
+        "original_network_npz_not_independently_reexecuted": true,
+        "original_archive_zip_not_redecoded": true,
+        "no_new_generalization_or_global_ndu_result": true,
+        "observed_package_versions_not_author_version_lock": true,
+        "all3333_development_rows_previously_exposed": true
+      }
+    },
+    "recomputed_binary_pins": {
+      "7386228c69f1b387dec14bef8448a4364ff268da": {
+        "bytes": 26664,
+        "sha256": "536f574a36ae664a7b33c220eaf1e201d1e7f3870da77f1c439a7e53c2baab26",
+        "git_blob": "7386228c69f1b387dec14bef8448a4364ff268da"
+      },
+      "f3331722d511e4308495e6b07931befec8a1ac26": {
+        "bytes": 5344,
+        "sha256": "c7fe075ff3c60be550052161b7504f705429dda815511cc261550f39d8b8bf7f",
+        "git_blob": "f3331722d511e4308495e6b07931befec8a1ac26"
+      },
+      "1a9f72c3b7fa501367ef13f831b646c10853864e": {
+        "bytes": 5336,
+        "sha256": "e9ec62f0691e3455218b61490d0072205d17c8cf61971250f31b301a40d4bf94",
+        "git_blob": "1a9f72c3b7fa501367ef13f831b646c10853864e"
+      },
+      "612793b564ea1f23f21fd24b6a7417e58a43c548": {
+        "bytes": 5328,
+        "sha256": "666cbe0abfa0e98da12abc199f445efe8491230c53bd6376b614d9298d18fdf3",
+        "git_blob": "612793b564ea1f23f21fd24b6a7417e58a43c548"
+      },
+      "60eb2b671ad5baea85c62276f410736df6d1e868": {
+        "bytes": 5328,
+        "sha256": "d5057a9e4d023ecf1918ddee66bed2ca7b8689661059e57040ebca872bf7d773",
+        "git_blob": "60eb2b671ad5baea85c62276f410736df6d1e868"
+      },
+      "59c880e6647a36f692e242067f4a94de4aed50ab": {
+        "bytes": 5328,
+        "sha256": "ad0f45e27e635ec5ded9a55c0384e727be935ccdfdf132e572055eb9845dc9c8",
+        "git_blob": "59c880e6647a36f692e242067f4a94de4aed50ab"
+      },
+      "0f952d0bba2bf287ee4689d80c8f29fd95ad131b": {
+        "bytes": 3461,
+        "sha256": "66533908896f909aa3a4acf894d5e7b8164367a48a54e4ed8a01d6e3d5825e77",
+        "git_blob": "0f952d0bba2bf287ee4689d80c8f29fd95ad131b"
+      },
+      "0a7b7b332d6d49c6cfd149633ceb5cc8e9ec5cc8": {
+        "bytes": 3461,
+        "sha256": "b1229972fc3bddde411b77a625b2c2a0f85fc73c2faf28eb5bdbb6a4549eb7df",
+        "git_blob": "0a7b7b332d6d49c6cfd149633ceb5cc8e9ec5cc8"
+      }
+    }
+  },
+  "all_results_exact": true,
+  "source_execution": false
+}

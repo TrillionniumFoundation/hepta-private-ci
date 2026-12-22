@@ -1,0 +1,20 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "\"\"\"Prepare fresh, private dependency and exact-input recovery directories.\"\"\"\nimport os,sys,stat,json,hashlib,venv,time\nstart=time.monotonic()\nif sys.version_info[:2]!=(3,12): raise RuntimeError(\"Python3.12 required\")\nwith open(os.path.realpath(sys.executable),\"rb\") as f: binary=f.read(8020929)\nif len(binary)!=8020928 or hashlib.sha256(binary).hexdigest()!=\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\": raise RuntimeError(\"base Python identity\")\nos.umask(0o077)\nparent=\"/home/qian-qi/HeptaRuntimeTasks\"\nroots=[\"ndu-j1-cpu-env-r23-v1\",\"ndu-j1-local-input-recovery-v1\"]\nfd=os.open(parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\ntry:\n    info=os.fstat(fd)\n    if info.st_uid!=os.getuid(): raise RuntimeError(\"private owner\")\n    for name in roots:\n        try: os.stat(name,dir_fd=fd,follow_symlinks=False)\n        except FileNotFoundError: pass\n        else: raise RuntimeError(\"fresh directory required\")\n    for name in roots: os.mkdir(name,0o700,dir_fd=fd)\n    os.fsync(fd)\nfinally: os.close(fd)\nvenv.EnvBuilder(with_pip=True,symlinks=False,clear=False,upgrade_deps=False).create(parent+\"/\"+roots[0]+\"/venv\")\nprint(json.dumps({\"schema\":\"hepta.j1.private-preparation-roots.v1\",\"python\":sys.version.split()[0],\"environment_root\":parent+\"/\"+roots[0],\"recovery_root\":parent+\"/\"+roots[1],\"scientific_calls\":0,\"system_packages_changed\":False,\"installed_scientific_packages\":[],\"wall_seconds\":time.monotonic()-start},sort_keys=True),flush=True)\n"
+  ],
+  "cwd": "/",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 90,
+  "idempotency_key": "ndu-j1-local-roots-r23-v1-a254cc06590b"
+}

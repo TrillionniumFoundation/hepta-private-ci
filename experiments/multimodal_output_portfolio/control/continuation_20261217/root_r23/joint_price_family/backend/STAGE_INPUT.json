@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.j1.backend-stage.v1",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-backend-profile-v1",
+  "task": "ndu-j1-colab-backend-profile-v1",
+  "fixed_runtime": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "bytes": 466,
+      "sha256": "8ac8d4f614f2a762a7cf750d7a8163ace46e2fb0af065c5fb3199f9dc0331cb7"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v17-private-upload-observation-v1/colab_private_protocol.py",
+      "bytes": 15695,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+    }
+  ],
+  "files": [
+    {
+      "path": "inputs/BACKEND_REQUEST.json",
+      "text": "{\n  \"schema\": \"hepta.j1.backend-profile-input.v1\",\n  \"owning_task\": \"ndu-j1-colab-backend-profile-v1\",\n  \"purpose\": \"Observe existing Python and Torch under the unchanged private CPU profile\",\n  \"model_calls\": 0,\n  \"encoder_calls\": 0,\n  \"installations\": 0\n}\n",
+      "bytes": 258,
+      "sha256": "049d108d2f784ff24158c9db95ff8cba6f5ea0242be67507d37542ad4beb298c",
+      "git_blob": "169fdf268dc4b001d7ca05bab75239d85d81202c"
+    },
+    {
+      "path": "backend_probe.py",
+      "text": "\"\"\"Read existing backend identity under the normal private CPU profile; no model.\"\"\"\nimport hashlib, importlib.metadata, json, os, resource, stat, sys, time\nWALL0=time.monotonic()\ndef need(value,why):\n    if not value: raise ValueError(why)\ndef sha(value): return hashlib.sha256(value).hexdigest()\ndef read_whole(path,size,digest):\n    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n    try:\n        before=os.fstat(fd)\n        need(stat.S_ISREG(before.st_mode) and before.st_uid==os.getuid() and stat.S_IMODE(before.st_mode)==0o600 and before.st_nlink==1 and before.st_size==size,\"private exact input\")\n        body=os.read(fd,size+1);after=os.fstat(fd)\n        need(len(body)==size and sha(body)==digest and (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns),\"whole stable input\")\n        return body\n    finally: os.close(fd)\ndef main():\n    need(len(sys.argv)==1,\"zero argv\")\n    root=os.environ.get(\"HEPTA_PRIVATE_INPUT_ROOT\",\"\")\n    att=os.environ.get(\"HEPTA_PRIVATE_INPUT_ATTESTATION\",\"\")\n    need(os.path.isabs(root) and os.path.realpath(root)==root and os.path.isabs(att) and os.path.basename(att)==\"hepta-input-attestation.json\" and os.path.realpath(att)==att,\"existing private protocol\")\n    raw=read_whole(os.path.join(root,\"BACKEND_REQUEST.json\"),258,\"049d108d2f784ff24158c9db95ff8cba6f5ea0242be67507d37542ad4beb298c\")\n    request=json.loads(raw)\n    need(request[\"owning_task\"]==\"ndu-j1-colab-backend-profile-v1\",\"fixed probe task\")\n    limits={k:list(resource.getrlimit(getattr(resource,\"RLIMIT_\"+k))) for k in (\"CPU\",\"AS\",\"FSIZE\",\"NOFILE\",\"CORE\")}\n    need(limits=={\"CPU\":[45,46],\"AS\":[1073741824,1073741824],\"FSIZE\":[4194304,4194304],\"NOFILE\":[64,64],\"CORE\":[0,0]} and len(os.sched_getaffinity(0))==1 and os.getpriority(os.PRIO_PROCESS,0)>=15,\"unchanged actual private CPU profile\")\n    for key in (\"OMP_NUM_THREADS\",\"MKL_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"VECLIB_MAXIMUM_THREADS\",\"BLIS_NUM_THREADS\"):\n        os.environ[key]=\"1\"\n    sys.dont_write_bytecode=True\n    result={\"schema\":\"hepta.j1.backend-profile-observation.v1\",\"probe_completed\":True,\"backend_ready\":False,\"python\":sys.version.split()[0],\"torch\":None,\"torch_package_version\":None,\"device\":\"cpu\",\"actual_limits\":limits,\"affinity\":sorted(os.sched_getaffinity(0)),\"model_calls\":0,\"encoder_calls\":0,\"backward_calls\":0,\"optimizer_calls\":0,\"dependency_installations\":0,\"source_bytes_sha256\":sha(open(__file__,\"rb\").read()) if os.path.isfile(__file__) else None}\n    try:\n        result[\"torch_package_version\"]=importlib.metadata.version(\"torch\")\n        import torch\n        torch.set_num_threads(1);torch.set_num_interop_threads(1)\n        x=torch.tensor([1.0,2.0],dtype=torch.float32,device=\"cpu\")\n        need(torch.equal(x+x,torch.tensor([2.0,4.0],dtype=torch.float32)),\"existing CPU scalar arithmetic\")\n        result.update(backend_ready=True,torch=torch.__version__,torch_config_sha256=sha(torch.__config__.show().encode()),torch_threads=[torch.get_num_threads(),torch.get_num_interop_threads()],probe_scalar_elements=2)\n    except Exception as error:\n        result[\"backend_error\"]={\"type\":type(error).__name__,\"message\":str(error)[:2048]}\n    need(time.process_time()<38 and time.monotonic()-WALL0<48,\"bounded observation publication\")\n    result.update(actual_cpu_seconds=time.process_time(),actual_wall_seconds=time.monotonic()-WALL0,peak_process_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)\n    body=(json.dumps(result,sort_keys=True,separators=(\",\",\":\"),allow_nan=False)+\"\\n\").encode(\"ascii\")\n    need(len(body)<=16384,\"small runtime observation\")\n    path=os.path.join(os.path.dirname(att),\"J1_BACKEND.json\")\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n    try:\n        view=memoryview(body)\n        while view:\n            n=os.write(fd,view);need(n>0,\"complete write\");view=view[n:]\n        os.fsync(fd)\n    finally: os.close(fd)\n    need(read_whole(path,len(body),sha(body))==body,\"whole runtime observation readback\")\n    print(json.dumps({\"schema\":\"hepta.j1.backend-profile-terminal.v1\",\"probe_completed\":True,\"backend_ready\":result[\"backend_ready\"],\"result\":{\"name\":\"J1_BACKEND.json\",\"bytes\":len(body),\"sha256\":sha(body)}},sort_keys=True),flush=True)\nif __name__==\"__main__\": main()\n",
+      "bytes": 4364,
+      "sha256": "7aeb6a509b38a3a372556e0d34cf84bc083d6234fbb469d24866a26648cb39c7",
+      "git_blob": "64b0d93d8e06795037f8cd5183d6dc78bbd87829"
+    },
+    {
+      "path": "PRIVATE_INPUTS.json",
+      "text": "{\n  \"schema\": \"hepta-private-input-manifest-v1\",\n  \"owning_task\": \"ndu-j1-colab-backend-profile-v1\",\n  \"is_private\": true,\n  \"license_name\": \"Proprietary\",\n  \"total_bytes\": 258,\n  \"files\": [\n    {\n      \"name\": \"BACKEND_REQUEST.json\",\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-j1-backend-profile-v1/inputs/BACKEND_REQUEST.json\",\n      \"bytes\": 258,\n      \"sha256\": \"049d108d2f784ff24158c9db95ff8cba6f5ea0242be67507d37542ad4beb298c\"\n    }\n  ]\n}\n",
+      "bytes": 453,
+      "sha256": "a91863db7a65c5b055cdd0b279296d10a831ee0cc0186ea8fb723624f4545bf5",
+      "git_blob": "4e71eaec9daea1757e81db90daba2d58fd650715"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.N12.schema3-recovery-source-review-delivery.v1",
+  "status": "SOURCE_ONLY_PROPOSAL_NOT_DEPLOYED_OR_AUTHORIZED_FOR_OLD_JOB_REPLAY",
+  "original_job_id": "58791d8a-55ca-4bbc-b6ae-93944afde691",
+  "current_outer_dispatcher": {
+    "git_blob": "5a2b22066ddf3f587cda2543aa280cb5e0c3df66",
+    "bytes": 31582,
+    "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264"
+  },
+  "old_control_dispatcher_git": "a8ba360e41a02eee4580e59b48e4379e92a7f959",
+  "old_control_resolver_git": "537a5e0c1407a6b3af47b19c20f869beb6ec9e03",
+  "current_map_semantic_review": {
+    "bytes": 28808,
+    "sha256": "a3e2bb434b6b506b637c3152c72da35ff470c76e743b4522164decc5bc129ae9",
+    "git_blob": "cf70848a2e231206d8e42e1687e0e4fd57e7b201"
+  },
+  "original_disk_map_bytes_claimed": false,
+  "actual_current_stage_request": {
+    "bytes": 510,
+    "sha256": "0e2f295b3e9406021980d87d7574391618434970d2bbdabead6fdc10bebd7ceb",
+    "git_blob": "0170e5357632f712c5ceef8d9b8d6adfd630a8b9"
+  },
+  "actual_current_stage_output": {
+    "bytes": 557,
+    "sha256": "4279fe857d1bad6894e5f2b2acea99d6a4f8a6c62747435e01e580905c264e85",
+    "git_blob": "c55f3adb8ea6d45f708a242b37a558926a480816"
+  },
+  "proposed_resolver": {
+    "bytes": 10131,
+    "sha256": "81d0def27e2c95ecf083c17880dd92a4a9b2c817acdf16e7c042adf7967dcba4",
+    "git_blob": "01c6633c9acc547e2240a2f500f2553ec557c25f",
+    "normal_fullfetch": true
+  },
+  "two_substitution_patch": {
+    "bytes": 1018,
+    "sha256": "84165993267ff04197526cb88cc34ce1479022b7bfbd48a28907df7c36307a97",
+    "git_blob": "447507b77c15da4387db809f9d0a47b4a366cc0e",
+    "normal_fullfetch": true
+  },
+  "checker": {
+    "bytes": 12843,
+    "sha256": "f409c534613cdd852abec7529e23574476037e1b528d47a96417006106db9f80",
+    "git_blob": "99f450a851be2776175bdc4d8fd8f338ff28bbe0",
+    "normal_fullfetch": true
+  },
+  "result": {
+    "bytes": 8006,
+    "sha256": "ff0ce3ee982d0693703954765e2bb0e7e0bfc9804201c4d7d14d134fdaaf4d14",
+    "git_blob": "e6e2bc0726d69daff67f323083d18b74e1d5faf2",
+    "normal_fullfetch": true
+  },
+  "report": {
+    "bytes": 3923,
+    "sha256": "1450278e1772e339782de89732fafde589e60edaf4823f1e3cf7c27c801ae159",
+    "git_blob": "e195eca450eb30ff06efc0df680b9e4a1a15d8f4",
+    "normal_fullfetch": true
+  },
+  "independent_peer": {
+    "git_blob": "3d796c589a4c3628f5ab6eba9c9bb8c899e7293a",
+    "bytes": 6681,
+    "sha256": "e9bdef1bd335b444331e845b92c116a1f5ac234470c6488462d304d8d70d1de6",
+    "checks": 76,
+    "synthetic_rejections": 14
+  },
+  "static_checks": 76,
+  "synthetic_rejection_cases": 14,
+  "guard_functions_unchanged": 13,
+  "actual_actions": {
+    "H": 0,
+    "native": 0,
+    "registry_writes": 0,
+    "deployment": 0,
+    "old_job_replays": 0
+  },
+  "remaining": [
+    "Independent source peer/native fixtures and future normal control-release activation are separate gates, none performed here.",
+    "New proposed source pins must continue to fail against current old control manifest; no bypass or temporary rewrite.",
+    "Original N12 remains UNKNOWN. Inspection-format repair does not prove absence, safe retirement or any numerical result."
+  ],
+  "supersedes": {
+    "bytes": 2935,
+    "sha256": "991aa3ca052c89d649346422ae00a3ea172def4509531d10f00b39832039ce37",
+    "git_blob": "8fe639587024c1937ccc0aef9faf00b4feb198b1",
+    "normal_fullfetch": true
+  }
+}

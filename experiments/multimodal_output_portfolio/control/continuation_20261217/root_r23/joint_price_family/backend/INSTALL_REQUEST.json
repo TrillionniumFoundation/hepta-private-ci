@@ -1,0 +1,38 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-m",
+    "pip",
+    "--isolated",
+    "install",
+    "--only-binary=:all:",
+    "--no-cache-dir",
+    "--no-compile",
+    "--disable-pip-version-check",
+    "--retries",
+    "0",
+    "--timeout",
+    "20",
+    "--index-url",
+    "https://download.pytorch.org/whl/cpu",
+    "--report",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/INSTALL_REPORT.json",
+    "torch==2.14.1+cpu",
+    "numpy==2.2.6"
+  ],
+  "cwd": "/",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 300,
+  "idempotency_key": "ndu-j1-isolated-cpu-install-torch2141-numpy226-v1"
+}

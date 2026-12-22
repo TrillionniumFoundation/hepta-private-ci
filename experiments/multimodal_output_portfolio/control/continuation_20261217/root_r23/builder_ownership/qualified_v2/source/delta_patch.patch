@@ -1,0 +1,39 @@
+diff --git a/tools/hcsn/reflected_comparison_20261221/build_package.py b/tools/hcsn/reflected_comparison_20261221/build_package.py
+--- a/tools/hcsn/reflected_comparison_20261221/build_package.py
++++ b/tools/hcsn/reflected_comparison_20261221/build_package.py
+@@ -140,7 +140,7 @@
+         after = resource.getrusage(resource.RUSAGE_CHILDREN)
+         attempt.update(exit_code=exit_code, exit_code_known=exit_code is not None,
+             wall_seconds=time.monotonic()-before,
++            cpu_seconds=(after.ru_utime-usage.ru_utime)+(after.ru_stime-usage.ru_stime))
+-            cpu_seconds=after.ru_utime+after.ru_stime-usage.ru_utime-usage.ru_stime)
+         save(out / "BUILD_RECEIPT.json", record)
+     if not attempt["termination"]["termination_confirmed"]:
+         raise RuntimeError("native compiler cleanup unconfirmed; logs and source retained")
+diff --git a/tools/hcsn/reflected_comparison_20261221/test_build_package.py b/tools/hcsn/reflected_comparison_20261221/test_build_package.py
+--- a/tools/hcsn/reflected_comparison_20261221/test_build_package.py
++++ b/tools/hcsn/reflected_comparison_20261221/test_build_package.py
+@@ -125,8 +125,11 @@
+         with fixture("nondefault_sigchld") as directory:
+             record = {"commands": []}
+             process = CompletedChild(exit_code=23)
++            # Both exact counters are unchanged; sum-first arithmetic loses a low bit.
++            unchanged_usage = mock.Mock(ru_utime=1.0, ru_stime=3 * 2.0 ** -54)
+             caught = None
+             with mock.patch.object(MODULE.signal, "getsignal", return_value=signal.SIG_IGN), \
++                 mock.patch.object(MODULE.resource, "getrusage", return_value=unchanged_usage) as usage, \
+                  mock.patch.object(MODULE.subprocess, "Popen", return_value=process) as spawn:
+                 try:
+                     MODULE.compile_once(["synthetic-no-spawn"], directory, directory, record)
+@@ -139,6 +142,11 @@
+             self.assertIsInstance(caught, RuntimeError)
+             self.assertIn("exclusive child ownership", str(caught))
+             self.assertFalse(record["commands"][0]["started"])
++            self.assertEqual(usage.call_args_list, [mock.call(MODULE.resource.RUSAGE_CHILDREN)] * 2)
++            self.assertEqual(
++                record["commands"][0]["cpu_seconds"], 0.0,
++                "BUILD-CPU-DELTA-01 unchanged child counters must report exact zero",
++            )
+ 
+ 
+ if __name__ == "__main__":

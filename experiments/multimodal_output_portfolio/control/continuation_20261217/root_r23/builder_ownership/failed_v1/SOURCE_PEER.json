@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.R23.builder-ownership.native-independent-peer.v1",
+  "status": "NO_BLOCKING_SOURCE_DEFECT_FOUND_FOR_ONE_EXACT_BOUNDED_NATIVE_QUALIFICATION",
+  "delivery": {
+    "bytes": 8604,
+    "sha256": "a58224a2466703c09dc1a84292ae9c5de94e579aa86c03a748721f0e89003efd",
+    "git_blob": "e51aba565cde374ec5fbec2742cf2993dd1e842d"
+  },
+  "replay": {
+    "bytes": 4382,
+    "sha256": "9d6386997a507972b0a65ec79800ade889f4d0d777761b4916b0e3f7733f29ff",
+    "git_blob": "1f42d584ff6923dfc096631cb43e8fc895bc864f",
+    "normal_fullfetch": true
+  },
+  "reviewed_artifacts": {
+    "carrier": {
+      "bytes": 30517,
+      "sha256": "bc8876915963254408108c4f40755fd9d0f5f1079b2ee727a54e6ce906009764",
+      "git_blob": "029aa2687623a91d6a62a50cb4cf9692a8db33c5",
+      "normal_fullfetch": true
+    },
+    "worker": {
+      "bytes": 11762,
+      "sha256": "a3522f490c6e6c37bacd87d5fa5b7a08630c7e5d341b90a93333a8a866b505a1",
+      "git_blob": "68a85f2b6e006f3c5047cb5f06439f155cbe8673",
+      "normal_fullfetch": true
+    },
+    "INPUT": {
+      "bytes": 111075,
+      "sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+      "git_blob": "f5323f55f55be66b63d304c0f852d13503479ef2",
+      "normal_fullfetch": true
+    },
+    "REQUEST": {
+      "bytes": 151025,
+      "sha256": "275f6ac41eb1b33c1ef92234fd40a6de158293d6ff102a1871145db34491e2e5",
+      "git_blob": "257798cb93ac07019a4cffd0dcd63473a9ec0559",
+      "normal_fullfetch": true
+    },
+    "test": {
+      "path": "tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+      "bytes": 5909,
+      "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5",
+      "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "new": true,
+      "before": null
+    },
+    "product_prior_peer": "cc7395b0eac1eb09212a8a5163705e978ad58102"
+  },
+  "independent_conclusions": [
+    "已全文读 carrier 30,517 B、worker 11,762 B 与真实测试 5,909 B；沿用已独立审查的产品修复，重新检查 stop_compiler/compile_once 的调用关系。342 项作者检查本地纯 JavaScript 精确重放，结果逐字段相等；两份完整派生补丁重放，16 通用 carrier helpers、4 worker helpers 与 RecordingResult 逐字相同。",
+    "worker 导入完整 pinned build_package.py 与 test_build_package.py，检查两原 helper 的 co_filename 后只用单次委托包装观察。compile_once 内对 stop_compiler 的调用仍走真实原函数；测试明确 mock 的两个安全边界没有被伪装为内核实际 PID 复用。worker 不导入模型或执行 Rust 编译。",
+    "old_positive 两方法产生两真实短 Python 子进程，观察原 exit 0/23、stdout/stderr 和完整 BUILD_RECEIPT。old_negative 两方法必须各以指定 AssertionError 失败；解析/导入/进程/超时错误不能充当负例。第一项通过显式 CompletedChild/waitid/killpg/时钟 mock 观察旧代码回收后再次发送变更信号；第二项通过 getsignal/Popen mock 观察旧代码未在默认 SIGCHLD 前提不满足时拒绝启动。",
+    "after 四方法必须全部通过、零 skip/error/xfail，真实短子进程仍原 exit 0/23。父进程独立核验每个 helper receipt、实际日志、返回/错误、默认 SIGCHLD 预启动拒绝、所有物理目录集合与精确数量。后像预启动拒绝只保留先写 receipt，不允许出现子进程日志。",
+    "完整三阶段共 8 方法调用、6 compile helper 入口、4 stop helper 入口、4 真实短 Python 子进程、2 显式模拟 stop 调用、16 物理 fixture 文件。以上是待验证的固定计划，不是已完成原生结果。",
+    "生命周期前提始终为 Linux 默认 SIGCHLD、从 spawn 到最后 reap 独占该子进程的 wait/reap。真实 capture 用 WNOWAIT 保留 leader，再 killpg，最后 wait；已修产品也在唯一 reap 前发送全部变更信号。没有任意外部 reaper、真实 PID 复用或脱离进程组后代的防护保证。",
+    "REQUEST 原 stdin、carrier/self pin、新 root 和派生 idempotency key 完全绑定；使用原 1 CPU/512 MiB/nice 15/H 100 s，work 80/publication 95，子命令最多 30 s 并受总 deadline 约束。未增加任何限额、安装、云调用或重试。原 helper 的 180 s 参数不变，本次只运行立即结束的固定脚本。",
+    "1 MiB 日志阈值是轮询阈值，完整磁盘 spool 继承 16 MiB 单文件硬上限；不是文件系统配额。成功路径 cap+1 全读并核定实际返回码，超限/超时/未确认 ownership 均不能通过。",
+    "全部方法之后才执行原仓库真实 just fmt。原 selector 排除两个 tools/hcsn Python 文件；要求明确零 selector 输出、四份已测视图仍逐字相同、工具和 support unchanged。不能宣称 Python 格式化运行；格式之后没有测试调用。",
+    "失败路径仍发布保留原件与 complete spool；ROOT 必须以 H 真实 terminal exit/完整 durable stdout、RESULT/MANIFEST/所有列出原件共同验收，不能仅凭 product_gate_complete 字段。成功后 canonical 发布仍须 fresh main preimage 和新测试不存在的门。"
+  ],
+  "nonclaims": {
+    "native_started_by_reviewer": false,
+    "Python_execution": false,
+    "Rust_compilation": false,
+    "model_execution": false,
+    "actual_timeout_or_KeyboardInterrupt_experiment": false,
+    "actual_PID_reuse_experiment": false,
+    "H_calls": 0,
+    "refs_changed": false
+  },
+  "root_next": "可原样唯一调度 REQUEST 257798cb93ac07019a4cffd0dcd63473a9ec0559；保留原请求身份，unknown 只原身份恢复，不换 key 重跑。此结论仅源审准入，原生资格待实际结果。"
+}

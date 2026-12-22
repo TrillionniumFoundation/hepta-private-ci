@@ -1,0 +1,162 @@
+[
+  {
+    "name": "export amended",
+    "before": {
+      "bytes": 10218,
+      "sha256": "7cc1933574f196ec8ebbf1a61fccdfbcb90b4361de4b0684b96d88be6b11be67",
+      "git_blob": "4581a42096a3697f5cc7ae2af3b68aefcbc9593c"
+    },
+    "after": {
+      "bytes": 10218,
+      "sha256": "0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4",
+      "git_blob": "1b2da685b0fae97781a09989df8f699b63e4f2c6"
+    },
+    "patch": "diff --git a/export_amended.py b/export_amended.py\n--- a/export_amended.py\n+++ b/export_amended.py\n@@ -15,8 +15,8 @@\n import stat\n import time\n \n+ADAPTER = \"ec12ada34cd268bc501ff94ebe28d8f49cc50bd624cdb7c723b14ce77447507d\"\n+RUNNER = \"e4d0b7b95735c95ee621e5ff6f69918199dd24bb688cc7f939734fe5efb1d34f\"\n-ADAPTER = \"6bad4f2ecaaa054f663d412d3416d1da38ea00e47650a93f67bd2afe509b5dcb\"\n-RUNNER = \"4a235a8f934b5d99792675aa5fa349372e33606aded45b1f21120e4856ec4015\"\n OLD_JOB = \"952a45d1-418c-466a-a8ae-fbf79072039e\"\n IDENTITY = (\"job_id\", \"payload_sha256\", \"endpoint\", \"kernel_id\", \"session_id\")\n \n",
+    "add": 2,
+    "del": 2
+  },
+  {
+    "name": "construct amended",
+    "before": {
+      "bytes": 12655,
+      "sha256": "32041b32242149206d70240783df1794b0270e16202497c91962e3df68a8d91c",
+      "git_blob": "946bebc1e119f714ac965becca990e41d203810d"
+    },
+    "after": {
+      "bytes": 12777,
+      "sha256": "bd693d8f2fae4198f125bb561c343b223264e1b0f8acb67269b34f9a002efb98",
+      "git_blob": "61c1cf2e33e0936419bfcef838aa3010d2fd4ab4"
+    },
+    "patch": "diff --git a/construct_amended.py b/construct_amended.py\n--- a/construct_amended.py\n+++ b/construct_amended.py\n@@ -1,4 +1,4 @@\n+\"\"\"Sequential official dispatch of reviewed resource successor for unchanged scientific batches c11..c19 after completed c10 receipt admission.\n-\"\"\"Sequential official dispatch of reviewed resource successor for unchanged scientific batches c10..c19.\n \n No automatic retry, alternate account, source change, or scientific fallback.\n Any uncertain/nonzero router call stops the sequence for original-ID recovery.\n@@ -16,7 +16,7 @@\n ACCOUNT = '1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'\n PREPARED = 'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c'\n ENTRY = 'ba16e0312973729b9922a543e7c0d06a62a296dd08004181c721398a52b09714'\n+EXPORT = '0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4'\n-EXPORT = '7cc1933574f196ec8ebbf1a61fccdfbcb90b4361de4b0684b96d88be6b11be67'\n VERIFY = '9b0cee9062ef1083ce13f23889a5fd850750f443abee47d958d1ac01be95a001'\n \n \n@@ -119,9 +119,9 @@\n \n def main():\n     os.umask(0o077)\n+    base = ROOT / 'control' / 'remaining129_resource_driver_v4_receipt_amendment_v1'\n-    base = ROOT / 'control' / 'remaining145_resource_driver_v4'\n     base.mkdir(mode=0o700)\n+    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v4-receipt-amendment-v1', first=11, last=19,\n-    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v4', first=10, last=19,\n           time=time.time(), pid=os.getpid(), no_retries=True, no_alternate_account=True,\n           no_independent_law=True, all_first160_original_bytes_must_be_verified=True))\n     start, cpu = time.monotonic(), time.process_time()\n@@ -129,7 +129,7 @@\n     completed = []\n     try:\n         prepared = json.loads(checked(ROOT / 'construct' / 'PREPARED_INDEX.json', PREPARED))\n+        checked(ROOT / 'export_formal_receipts_registered_runner_v1.py', EXPORT)\n-        checked(ROOT / 'export_formal_receipts.py', EXPORT)\n         checked(ROOT / 'verify_construct_batch.py', VERIFY)\n         source_manifest = json.loads(checked(ROOT / 'source' / 'SOURCE_MANIFEST_FROZEN.json', '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8'))\n         for field in source_manifest['files']:\n@@ -148,7 +148,7 @@\n             resource_map.validate_reused_receipts(batch, raw)\n         save(base / 'PREFIX_REUSE_VERIFIED.json', dict(reused_worlds=160, batches=10,\n              member_and_all_nine_role_bytes_equal=True, new_Actor=0, new_LP=0, new_DP=0))\n+        for index in range(11, 20):\n-        for index in range(10, 20):\n             current = index\n             previous_root = Path('/home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221') if index == 10 else ROOT\n             previous = json.loads(checked(previous_root / 'control' / f'construct_{index-1:02d}' / 'VERIFIED.json'))\n@@ -186,7 +186,7 @@\n                  'original collection and owned runtime released')\n             receipt = str(Path(collection['outputs']['directory']) / 'router-receipt.json')\n             call_once(directory, 'EXPORT', ['/usr/bin/python3', '-I', '-S',\n+                       str(ROOT / 'export_formal_receipts_registered_runner_v1.py'), '--task-root', str(ROOT),\n-                       str(ROOT / 'export_formal_receipts.py'), '--task-root', str(ROOT),\n                        '--router-receipt', receipt, '--phase', 'construct', '--index', str(index)], 30)\n             call_once(directory, 'VERIFY', ['/usr/bin/python3', '-I', '-S',\n                        str(ROOT / 'verify_construct_batch.py'), '--task-root', str(ROOT),\n",
+    "add": 7,
+    "del": 7
+  },
+  {
+    "name": "audit amended",
+    "before": {
+      "bytes": 11933,
+      "sha256": "06cb087702613861f69c8bd5aca553c1a390747e9dfe80c448638bc55331da0f",
+      "git_blob": "143cb1e1e3bc624e3346b76f04649e1795ec2b88"
+    },
+    "after": {
+      "bytes": 11975,
+      "sha256": "943b82ccad377b1f141abb54bc9cc8ca39f73512241b46df1fb2ff651f44a190",
+      "git_blob": "c2e42c521e7001fead82ae5c0ad3aa63b6081a98"
+    },
+    "patch": "diff --git a/audit_amended.py b/audit_amended.py\n--- a/audit_amended.py\n+++ b/audit_amended.py\n@@ -17,7 +17,7 @@\n CLI = '/home/qian-qi/.local/bin/hepta-compute'\n ACCOUNT = '1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'\n ENTRY = 'ba16e0312973729b9922a543e7c0d06a62a296dd08004181c721398a52b09714'\n+EXPORT = '0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4'\n-EXPORT = '7cc1933574f196ec8ebbf1a61fccdfbcb90b4361de4b0684b96d88be6b11be67'\n VERIFY = '9dba438a49007451d211705cb343853b57cd95979550f5eda4cfcd743db03dd2'\n \n \n@@ -139,7 +139,7 @@\n         need(prepared['phase'] == 'audit' and prepared['global_seal'] == pin(seal_raw)\n              and prepared['exact_case_count'] == 305 and len(prepared['batches']) == 20,\n              'same post-seal prepared audit axis')\n+        checked(ROOT / 'export_formal_receipts_registered_runner_v1.py', EXPORT)\n-        checked(ROOT / 'export_formal_receipts.py', EXPORT)\n         checked(ROOT / 'verify_audit_batch.py', VERIFY)\n         for index in range(20):\n             current = index\n@@ -179,7 +179,7 @@\n                  'original collection and owned runtime released')\n             receipt = str(Path(collection['outputs']['directory']) / 'router-receipt.json')\n             call_once(directory, 'EXPORT', ['/usr/bin/python3', '-I', '-S',\n+                       str(ROOT / 'export_formal_receipts_registered_runner_v1.py'), '--task-root', str(ROOT),\n-                       str(ROOT / 'export_formal_receipts.py'), '--task-root', str(ROOT),\n                        '--router-receipt', receipt, '--phase', 'audit', '--index', str(index)], 30)\n             call_once(directory, 'VERIFY', ['/usr/bin/python3', '-I', '-S',\n                        str(ROOT / 'verify_audit_batch.py'), '--task-root', str(ROOT),\n",
+    "add": 3,
+    "del": 3
+  },
+  {
+    "name": "audit v5",
+    "before": {
+      "bytes": 11975,
+      "sha256": "943b82ccad377b1f141abb54bc9cc8ca39f73512241b46df1fb2ff651f44a190",
+      "git_blob": "c2e42c521e7001fead82ae5c0ad3aa63b6081a98"
+    },
+    "after": {
+      "bytes": 11975,
+      "sha256": "58f83e36ad67f7092b49428873a9e225b08322d77102f03396f14fbab435354c",
+      "git_blob": "7e5e130e7bce09e4e596a9cbd2cc34654ed4e8f6"
+    },
+    "patch": "diff --git a/audit_v5.py b/audit_v5.py\n--- a/audit_v5.py\n+++ b/audit_v5.py\n@@ -13,12 +13,12 @@\n import sys\n import time\n \n+ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v5-20261221')\n-ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221')\n CLI = '/home/qian-qi/.local/bin/hepta-compute'\n ACCOUNT = '1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'\n ENTRY = 'ba16e0312973729b9922a543e7c0d06a62a296dd08004181c721398a52b09714'\n EXPORT = '0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4'\n+VERIFY = 'c9af70267442a858536dcd7022592a20791bf76d4fbf50d002bb2a5d72d2b00c'\n-VERIFY = '9dba438a49007451d211705cb343853b57cd95979550f5eda4cfcd743db03dd2'\n \n \n def need(ok, text):\n",
+    "add": 2,
+    "del": 2
+  },
+  {
+    "name": "construct v5",
+    "before": {
+      "bytes": 12777,
+      "sha256": "bd693d8f2fae4198f125bb561c343b223264e1b0f8acb67269b34f9a002efb98",
+      "git_blob": "61c1cf2e33e0936419bfcef838aa3010d2fd4ab4"
+    },
+    "after": {
+      "bytes": 12742,
+      "sha256": "c1c6838744d47fc191f1a7f7360ee39e02fdd678cf4517032a51c7d4e09b4c1b",
+      "git_blob": "635f91a34075c81252a6f2cbd1dfab4a8e884d95"
+    },
+    "patch": "diff --git a/construct_v5.py b/construct_v5.py\n--- a/construct_v5.py\n+++ b/construct_v5.py\n@@ -1,4 +1,4 @@\n+\"\"\"Sequential official dispatch of reviewed resource successor for unchanged scientific batches c17..c19 after exact reuse of272 completed worlds.\n-\"\"\"Sequential official dispatch of reviewed resource successor for unchanged scientific batches c11..c19 after completed c10 receipt admission.\n \n No automatic retry, alternate account, source change, or scientific fallback.\n Any uncertain/nonzero router call stops the sequence for original-ID recovery.\n@@ -11,13 +11,13 @@\n import sys\n import time\n \n+ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v5-20261221')\n-ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221')\n CLI = '/home/qian-qi/.local/bin/hepta-compute'\n ACCOUNT = '1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'\n+PREPARED = 'e196de3c6ae7c4aa579f6716918b684d37a9779b6e5b40ba029d343113971122'\n-PREPARED = 'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c'\n ENTRY = 'ba16e0312973729b9922a543e7c0d06a62a296dd08004181c721398a52b09714'\n EXPORT = '0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4'\n+VERIFY = 'fe5dfa7c5a0de31a95e84cb4b9f56506a94ff6bd9d7e6ff392c084f58bd82f0b'\n-VERIFY = '9b0cee9062ef1083ce13f23889a5fd850750f443abee47d958d1ac01be95a001'\n \n \n def need(ok, text):\n@@ -119,11 +119,11 @@\n \n def main():\n     os.umask(0o077)\n+    base = ROOT / 'control' / 'remaining33_resource_driver_v5'\n-    base = ROOT / 'control' / 'remaining129_resource_driver_v4_receipt_amendment_v1'\n     base.mkdir(mode=0o700)\n+    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v5', first=17, last=19,\n-    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v4-receipt-amendment-v1', first=11, last=19,\n           time=time.time(), pid=os.getpid(), no_retries=True, no_alternate_account=True,\n+          no_independent_law=True, all_first272_original_bytes_must_be_verified=True))\n-          no_independent_law=True, all_first160_original_bytes_must_be_verified=True))\n     start, cpu = time.monotonic(), time.process_time()\n     current = None\n     completed = []\n@@ -131,14 +131,14 @@\n         prepared = json.loads(checked(ROOT / 'construct' / 'PREPARED_INDEX.json', PREPARED))\n         checked(ROOT / 'export_formal_receipts_registered_runner_v1.py', EXPORT)\n         checked(ROOT / 'verify_construct_batch.py', VERIFY)\n+        source_manifest = json.loads(checked(ROOT / 'source' / 'SOURCE_MANIFEST_FROZEN.json', '37e2ff4ec03d86f81f29230f83af2e8819dc77d73ca5e3add4f9ea1cca76ae78'))\n-        source_manifest = json.loads(checked(ROOT / 'source' / 'SOURCE_MANIFEST_FROZEN.json', '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8'))\n         for field in source_manifest['files']:\n             raw = checked(ROOT / 'source' / field['name'], field['sha256'])\n             need(len(raw) == field['bytes'], 'complete resource-source identity')\n         sys.dont_write_bytecode = True\n         sys.path.insert(0, str(ROOT / 'source'))\n         import resource_continuation as resource_map\n+        prefix = json.loads(checked(ROOT / 'source' / 'PREFIX272_REUSE_MANIFEST.json', '488479ff6054be7c2db7ecc233c01d6d7f9a2e331d506b27e614e64a3e436d6b'))\n-        prefix = json.loads(checked(ROOT / 'source' / 'FIRST160_REUSE_MANIFEST.json', '6448d0ee6afaa6224dfe27eda222a3d8e986f95c069f928827e1856e238be4fe'))\n         for prior in prefix['batches']:\n             checked(Path(prior['verified_path']), prior['verified']['sha256'])\n             item = json.loads(checked(Path(prior['receipt_item_path']), prior['receipt_item']['sha256']))\n@@ -146,11 +146,11 @@\n             batch = prepared['batches'][prior['batch_index']]\n             resource_map.validate_prepared(batch, 'construct')\n             resource_map.validate_reused_receipts(batch, raw)\n+        save(base / 'PREFIX_REUSE_VERIFIED.json', dict(reused_worlds=272, batches=17,\n-        save(base / 'PREFIX_REUSE_VERIFIED.json', dict(reused_worlds=160, batches=10,\n              member_and_all_nine_role_bytes_equal=True, new_Actor=0, new_LP=0, new_DP=0))\n+        for index in range(17, 20):\n-        for index in range(11, 20):\n             current = index\n+            previous_root = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221') if index == 17 else ROOT\n-            previous_root = Path('/home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221') if index == 10 else ROOT\n             previous = json.loads(checked(previous_root / 'control' / f'construct_{index-1:02d}' / 'VERIFIED.json'))\n             need(previous['batch_index'] == index - 1 and\n                  previous['all_required_original_seal_checks_passed'] is True and\n",
+    "add": 12,
+    "del": 12
+  },
+  {
+    "name": "seal v5",
+    "before": {
+      "bytes": 4614,
+      "sha256": "ac5c8a47c985f49ccae48d366df699b23871fce8abdca2e184f94141c097fcde",
+      "git_blob": "ebc37a9b7d200342709b1bec06bde3974dd11d24"
+    },
+    "after": {
+      "bytes": 4705,
+      "sha256": "c0f0bdbb30079e3867d129bfd5875d27579183b1ce71ca306dec22ae69970c91",
+      "git_blob": "42d9aa7ef44b8ac0c0761c35b2dddb55f40748e3"
+    },
+    "patch": "diff --git a/seal_v5.py b/seal_v5.py\n--- a/seal_v5.py\n+++ b/seal_v5.py\n@@ -11,9 +11,9 @@\n import sys\n import time\n \n+ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v5-20261221')\n+PREPARED = 'e196de3c6ae7c4aa579f6716918b684d37a9779b6e5b40ba029d343113971122'\n+SOURCE = '37e2ff4ec03d86f81f29230f83af2e8819dc77d73ca5e3add4f9ea1cca76ae78'\n-ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221')\n-PREPARED = 'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c'\n-SOURCE = '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8'\n \n \n def main():\n@@ -32,7 +32,7 @@\n     c.need(len(prepared['batches']) == 20, 'complete declared batch count')\n     batches = []\n     for i in range(20):\n+        origin = Path('/home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221') if i < 10 else (Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221') if i < 17 else ROOT)\n-        origin = Path('/home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221') if i < 10 else ROOT\n         directory = origin / 'control' / f'construct_{i:02d}'\n         checked = c.unique(c.read(directory / 'VERIFIED.json', 1 << 20))\n         c.need(checked['all_required_original_seal_checks_passed'] is True and\n",
+    "add": 4,
+    "del": 4
+  },
+  {
+    "name": "audit verifier v5",
+    "before": {
+      "bytes": 6081,
+      "sha256": "9dba438a49007451d211705cb343853b57cd95979550f5eda4cfcd743db03dd2",
+      "git_blob": "807452eba52b0902ad2eeb73ec85a2d20d1666fe"
+    },
+    "after": {
+      "bytes": 6081,
+      "sha256": "c9af70267442a858536dcd7022592a20791bf76d4fbf50d002bb2a5d72d2b00c",
+      "git_blob": "ed7ccbec80390ec4bc578194e811f0fe31c0bc69"
+    },
+    "patch": "diff --git a/audit_verifier_v5.py b/audit_verifier_v5.py\n--- a/audit_verifier_v5.py\n+++ b/audit_verifier_v5.py\n@@ -20,7 +20,7 @@\n            'exact saved audit-index identity')\n     source_raw = c.read(source / 'SOURCE_MANIFEST_FROZEN.json', 1 << 20)\n     c.need(c.pin(source_raw)['sha256'] ==\n+           '37e2ff4ec03d86f81f29230f83af2e8819dc77d73ca5e3add4f9ea1cca76ae78',\n-           '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8',\n            'same frozen source manifest')\n     manifest = c.unique(source_raw)\n     for row in manifest['files']:\n",
+    "add": 1,
+    "del": 1
+  },
+  {
+    "name": "export v4",
+    "before": {
+      "bytes": 10134,
+      "sha256": "130bd9587724c90004d6dd84e64d18e5aed6b170ce4be630db73a6a7d628a363",
+      "git_blob": "5861c8afd5bdcbcc15ed16b32f2a88d3bcc96f39"
+    },
+    "after": {
+      "bytes": 10218,
+      "sha256": "7cc1933574f196ec8ebbf1a61fccdfbcb90b4361de4b0684b96d88be6b11be67",
+      "git_blob": "4581a42096a3697f5cc7ae2af3b68aefcbc9593c"
+    },
+    "patch": "diff --git a/export_v4.py b/export_v4.py\n--- a/export_v4.py\n+++ b/export_v4.py\n@@ -11,6 +11,7 @@\n import os\n from pathlib import Path\n import sqlite3\n+import sys\n import stat\n import time\n \n@@ -64,7 +65,10 @@\n     root = Path(a.task_root)\n     need(root.is_absolute() and a.phase in (\"construct\", \"audit\") and 0 <= a.index < 20,\n          \"fixed phase/index\")\n+    sys.dont_write_bytecode = True\n+    sys.path.insert(0, str(root / 'source'))\n+    from resource_continuation import task_id\n+    request_id = task_id(a.phase, a.index)\n-    request_id = f\"wsp0b80-fixedc-305-v2-{'c' if a.phase == 'construct' else 'a'}{a.index:02d}\"\n     record_raw = read(Path(a.router_receipt))\n     record = json.loads(record_raw)\n     need(record[\"request_id\"] == request_id and record[\"state\"] == \"COLLECTED\"\n",
+    "add": 5,
+    "del": 1
+  },
+  {
+    "name": "construct verifier v4",
+    "before": {
+      "bytes": 5621,
+      "sha256": "152dc21e0893878a8c8ef4e4e0f852065cfb7ff677d68df8f083433bf01cc7f5",
+      "git_blob": "f369aab99dadd91a66afd5f2bd5f6c10eceeb7d8"
+    },
+    "after": {
+      "bytes": 5621,
+      "sha256": "9b0cee9062ef1083ce13f23889a5fd850750f443abee47d958d1ac01be95a001",
+      "git_blob": "8811049e18ab075af5e8cfc7b8236abf877dff63"
+    },
+    "patch": "diff --git a/construct_verifier_v4.py b/construct_verifier_v4.py\n--- a/construct_verifier_v4.py\n+++ b/construct_verifier_v4.py\n@@ -17,14 +17,14 @@\n     import seal_construct as seal\n     source_raw = c.read(source / 'SOURCE_MANIFEST_FROZEN.json', 1 << 20)\n     c.need(c.pin(source_raw)['sha256'] ==\n+           '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8',\n-           '27b0f4b82aa48d5184543e214231cafe043f37b5596919ff81d1c84eba191add',\n            'original frozen source manifest')\n     manifest = c.unique(source_raw)\n     for row in manifest['files']:\n         c.read(source / row['name'], 1 << 20, row)\n     prep_raw = c.read(root / 'construct' / 'PREPARED_INDEX.json', 1 << 20)\n     c.need(c.pin(prep_raw)['sha256'] ==\n+           'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c',\n-           '8d2906d71ce243151f56ac4e4aef86e713b5d178304bb76ffe44895835e3b15f',\n            'complete original rebound index')\n     prep = c.unique(prep_raw)\n     batch = prep['batches'][a.index]\n",
+    "add": 2,
+    "del": 2
+  },
+  {
+    "name": "mapper template instantiation",
+    "before": {
+      "bytes": 5085,
+      "sha256": "d593ea28257729b135bcfa7be9125b41e9d1c86ebbad20696a0f129c1470b5a9",
+      "git_blob": "3b257a190cf7444a7222ffdee3eddb3299dd7f88"
+    },
+    "after": {
+      "bytes": 5138,
+      "sha256": "c1ef67582c130babffae4553f5cc9bf00825ccc46a36a9611297a747cc47d171",
+      "git_blob": "4e6f95f3e49ae28814a3d125781c23f292a4a676"
+    },
+    "patch": "diff --git a/mapper_template_instantiation.py b/mapper_template_instantiation.py\n--- a/mapper_template_instantiation.py\n+++ b/mapper_template_instantiation.py\n@@ -5,7 +5,7 @@\n from pathlib import Path\n import stat\n import zipfile\n+MAP_SHA = '483ed679a9003400aa224f4a7acfa3920b1f7767b31640bd915a15957e5520f0'\n-MAP_SHA = '__MAP_SHA__'\n ROOT = Path(__file__).resolve().parent\n def need(ok, label):\n     if not ok: raise ValueError(label)\n",
+    "add": 1,
+    "del": 1
+  }
+]

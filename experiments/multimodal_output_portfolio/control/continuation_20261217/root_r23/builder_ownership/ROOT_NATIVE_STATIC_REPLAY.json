@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.root.build.native-static-replay.v1",
+  "delivery": {
+    "bytes": 8604,
+    "sha256": "a58224a2466703c09dc1a84292ae9c5de94e579aa86c03a748721f0e89003efd",
+    "git_blob": "e51aba565cde374ec5fbec2742cf2993dd1e842d"
+  },
+  "independent_root_exact_replay": true,
+  "result": {
+    "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.native-static-check.v1",
+    "checks": 130,
+    "source_and_tree_checks": 212,
+    "total_checks": 342,
+    "passed": true,
+    "input": {
+      "bytes": 111075,
+      "sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+      "git_blob": "f5323f55f55be66b63d304c0f852d13503479ef2"
+    },
+    "request": {
+      "bytes": 151025,
+      "sha256": "275f6ac41eb1b33c1ef92234fd40a6de158293d6ff102a1871145db34491e2e5",
+      "git_blob": "257798cb93ac07019a4cffd0dcd63473a9ec0559"
+    },
+    "carrier": {
+      "bytes": 30517,
+      "sha256": "bc8876915963254408108c4f40755fd9d0f5f1079b2ee727a54e6ce906009764",
+      "git_blob": "029aa2687623a91d6a62a50cb4cf9692a8db33c5"
+    },
+    "worker": {
+      "bytes": 11762,
+      "sha256": "a3522f490c6e6c37bacd87d5fa5b7a08630c7e5d341b90a93333a8a866b505a1",
+      "git_blob": "68a85f2b6e006f3c5047cb5f06439f155cbe8673"
+    },
+    "derivation_patches": {
+      "carrier": {
+        "bytes": 24257,
+        "sha256": "b2b45e997ce4ed8a1d24e2ee1e6905bb1fab78e431ead022f6ec6d5f23e81d26",
+        "git_blob": "b47f5486b9bf2dead9085ab14958981fb0481de0"
+      },
+      "worker": {
+        "bytes": 12877,
+        "sha256": "7355ac891a3ea678a03bd5ccdd22ad68dd27ef1496b3ef712ce3dc8a973ffb87",
+        "git_blob": "0a1bd8c38fb00d5bdcf1f8932f225473a7019f27"
+      }
+    },
+    "unchanged_carrier_helpers": 16,
+    "unchanged_worker_helpers": 4,
+    "unchanged_unittest_event_recorder": true,
+    "plan": {
+      "old_positive": {
+        "methods": 2,
+        "passes": 2,
+        "specified_failures": 0,
+        "compile_helpers": 2,
+        "stop_helpers": 0,
+        "real_Python_children": 2,
+        "fully_mocked_stop": 0,
+        "physical_files": 6
+      },
+      "old_negative": {
+        "methods": 2,
+        "passes": 0,
+        "specified_failures": 2,
+        "compile_helpers": 1,
+        "stop_helpers": 1,
+        "real_Python_children": 0,
+        "fully_mocked_stop": 1,
+        "physical_files": 3
+      },
+      "after": {
+        "methods": 4,
+        "passes": 4,
+        "specified_failures": 0,
+        "compile_helpers": 3,
+        "stop_helpers": 3,
+        "real_Python_children": 2,
+        "fully_mocked_stop": 1,
+        "physical_files": 7
+      }
+    },
+    "totals": {
+      "selected_method_invocations": 8,
+      "real_compile_helper_calls": 6,
+      "real_stop_helper_calls": 4,
+      "actual_tiny_Python_children": 4,
+      "fully_mocked_stop": 2,
+      "physical_fixture_files": 16
+    },
+    "actual_native_qualification": false,
+    "Python_compile_or_execution": false,
+    "H_calls": 0,
+    "refs_changed": false,
+    "Rust_or_model_runs": 0,
+    "timeout_interrupt_and_PID_reuse_experiments": 0,
+    "scope": "Source/static and exact derivation validation only. ROOT owns the sole original same-limit native dispatch and later actual log acceptance/current-main preimage publication. DefaultSIGCHLD/exclusivewaiter is an explicit lifecycle premise; no strong sandbox or arbitrary external-reaper guarantee."
+  },
+  "input_count": 20,
+  "native_dispatch_performed": false
+}

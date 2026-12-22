@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.source-delivery.v1",
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "finding": "The actual old builder may send a mutating process-group signal after wait releases its leader PID; it lacks a default-SIGCHLD/exclusive-waiter precondition. This is a source-level ordering defect, not an observed unrelated-process signal.",
+  "changes": [
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+      "before": {
+        "bytes": 13229,
+        "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba",
+        "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3"
+      },
+      "after": {
+        "bytes": 14794,
+        "sha256": "e37b89da20cb503a88b438f411827a9a6e0ba96206fb19c7c6d1ea851ef56fa8",
+        "git_blob": "274282728ec5243717f97323ff1c28c9a51eed83"
+      }
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+      "before": null,
+      "after": {
+        "bytes": 5909,
+        "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5",
+        "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65"
+      }
+    }
+  ],
+  "artifacts": {
+    "after": {
+      "bytes": 14794,
+      "sha256": "e37b89da20cb503a88b438f411827a9a6e0ba96206fb19c7c6d1ea851ef56fa8",
+      "git_blob": "274282728ec5243717f97323ff1c28c9a51eed83",
+      "normal_fullfetch": true
+    },
+    "test": {
+      "bytes": 5909,
+      "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5",
+      "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "normal_fullfetch": true
+    },
+    "patch": {
+      "bytes": 11716,
+      "sha256": "d47357da2ed50ece806d1fe5cec232257fba52d980a24fde8cac162d350a91c3",
+      "git_blob": "c7f907403daca8eb35af45e8a059772b6d161f51",
+      "normal_fullfetch": true
+    },
+    "absence": {
+      "bytes": 55561,
+      "sha256": "14cfc52b79ca1e0b8912917e018334588a24a9bf857d6434a7082d92cdec93e2",
+      "git_blob": "8b1397bc20c9be7eaacb6d320a7093b04c1609cf",
+      "normal_fullfetch": true
+    },
+    "checker": {
+      "bytes": 6045,
+      "sha256": "e684e204d360cbda3b813b94a31c1b394614f78747d5c4fc1d551c5aa462f0da",
+      "git_blob": "779d2af98d9b2bbbce3c2ccf856d5f3043cc1d0d",
+      "normal_fullfetch": true
+    },
+    "check_result": {
+      "bytes": 1448,
+      "sha256": "81dd23abbc828a25382e8b77b6a9f080a9d6cddba1fde7ff5b3a0dda7809b62c",
+      "git_blob": "db7e0665c3b3f3b304992b981a8292dd9007c9bc",
+      "normal_fullfetch": true
+    },
+    "review": {
+      "bytes": 5162,
+      "sha256": "c81d4ee75499977655f07d64691dcfc6c4633b5c3fd4b1ce07ac5c60f844ec65",
+      "git_blob": "04769dc12bb1cc0269c3f0b75fc3b22a8568bae1",
+      "normal_fullfetch": true
+    }
+  },
+  "static": {
+    "checks": 34,
+    "tree_checks": 178,
+    "total": 212,
+    "signature": "checkBuilderOwnershipFix(blobs, integrity, applyOne, treeChecker)",
+    "helpers": {
+      "integrity": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+      "patch": "118bd234fe7e51ec5559f4d08123c035af96b70b",
+      "tree": "383c4a06b11afd11912a69d8f62a7b14a00e5450"
+    },
+    "required_blobs": [
+      "eac44e0607e131840859e7aa6ece1040dacb28a3",
+      "274282728ec5243717f97323ff1c28c9a51eed83",
+      "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "c7f907403daca8eb35af45e8a059772b6d161f51",
+      "8b1397bc20c9be7eaacb6d320a7093b04c1609cf"
+    ]
+  },
+  "patch_counts": {
+    "addition_lines": 188,
+    "deletion_lines": 16
+  },
+  "native_plan": {
+    "old_positive_methods": 2,
+    "old_specified_semantic_failures": 2,
+    "after_methods": 4,
+    "zero_skip": true
+  },
+  "status": "source-only; independent peer and actual native function gate/formatter pending",
+  "actual_Rust_compilation": 0,
+  "Python_compile_or_execution": false,
+  "H_calls": 0,
+  "refs_changed": false,
+  "new_model_runs": 0,
+  "old_protocols_or_archives_modified": false,
+  "canonical_publication_requires_fresh_preimage": true
+}

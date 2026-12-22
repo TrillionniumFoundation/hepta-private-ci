@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 424, in <module>
+    run_python("after")
+    ~~~~~~~~~~^^^^^^^^^
+  File "<string>", line 289, in run_python
+    need(math.isfinite(attempt["wall_seconds"]) and attempt["wall_seconds"] >= 0 and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         math.isfinite(attempt["cpu_seconds"]) and attempt["cpu_seconds"] >= 0,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "finite original helper accounting")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 14, in need
+    raise ValueError(message)
+ValueError: finite original helper accounting

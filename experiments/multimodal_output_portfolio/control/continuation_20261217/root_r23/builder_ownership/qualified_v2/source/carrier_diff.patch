@@ -1,0 +1,21 @@
+diff --git a/BUILD_OWNERSHIP_NATIVE.py b/BUILD_OWNERSHIP_NATIVE.py
+--- a/BUILD_OWNERSHIP_NATIVE.py
++++ b/BUILD_OWNERSHIP_NATIVE.py
+@@ -2,7 +2,7 @@
+ import hashlib, json, math, os, re, stat, sys, time
+ from pathlib import Path
+ START = time.monotonic()
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v2")
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1")
+ MAX_INPUT = 1024 * 1024
+ MAX_FILE = 2 * 1024 * 1024
+ LOG_LIMIT = 1024 * 1024
+@@ -296,7 +296,7 @@
+         if rejected:
+             need(attempt["started"] is False and attempt["status"] == "not_started" and
+                  attempt["exit_code_known"] is False and attempt["exit_code"] is None and
++                 attempt["termination"] is None and attempt["cpu_seconds"] == 0.0 and
+-                 attempt["termination"] is None and
+                  row["error_type"] == "RuntimeError" and
+                  row["error_message"] == "compiler cleanup requires default SIGCHLD and exclusive child ownership",
+                  "actual default-SIGCHLD guard refused before Popen")

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.R23.CE05v2.ROOT-static-replay.v1",
+  "delivery": {
+    "bytes": 7839,
+    "sha256": "14a9f5358abe491baf2e7cc63a2bd0903fec10bf7bbcc06d163603e3dd072e12",
+    "git_blob": "bb06497278aeeda85841b607eaa13043c573e1ef"
+  },
+  "entire_result_equal": true,
+  "result": {
+    "schema": "hepta.R23.CE05.native-v2.delta-check.v1",
+    "passed": true,
+    "checks": 89,
+    "prior_checks": 181,
+    "total_checks": 270,
+    "inputs": {
+      "input": {
+        "bytes": 105305,
+        "sha256": "fe12d793692ef764374bc7484ea4de23d5e4f5cf9395a66ded06903fb5edbfdb",
+        "git_blob": "7c301c6f37bf23da91294039d2ee7d9054f05253"
+      },
+      "request": {
+        "bytes": 143829,
+        "sha256": "4fd9adf3b9e12b0a2835f5b2b86805df9b498cdc634efcb457db3d631fec1d00",
+        "git_blob": "8c4a0c776dc86ea2ed1520d0ca9659cd396d31b7"
+      },
+      "carrier": {
+        "bytes": 30907,
+        "sha256": "48a305eab28dcba95dbb3b0e24d0912c9e90305a8eda7d6003f2968117fee92f",
+        "git_blob": "c0c33529f41be47a7fdc42c6a189d09949b51369"
+      },
+      "formatted_common": {
+        "bytes": 5016,
+        "sha256": "014926ba555dd43824cb121e35f2e37af82c6bcfcafa6fd2cc9482eaa74aabef",
+        "git_blob": "72005d88f4a24f13d2fa0fcee88fc3891b0443a8"
+      },
+      "formatted_test": {
+        "bytes": 2397,
+        "sha256": "b8e86a3210b4886b06399e42520e03d8b56a28d553130af45e1f5e947294cd66",
+        "git_blob": "d67091e7a3f853c9e01a441f7bd218cac89eea35"
+      },
+      "actual_v1_result": {
+        "bytes": 47049,
+        "sha256": "e0d70b2c4fbc294861ebafa0d7bad66baefb00b6add5de69ef7ba15cfd8dc4d7",
+        "git_blob": "d7a17d6166f175d68ced2f899f3ab5b17e0cbd1d"
+      },
+      "actual_v1_manifest": {
+        "bytes": 18952,
+        "sha256": "6f39075cced8796a5ff6b5aaa57d51376c615b2ec49b8600c55e20609d3dcd03",
+        "git_blob": "8b3f7ec12c9eb227605a82dd4ba7c44f94590155"
+      }
+    },
+    "changed_semantics": "none relative to the accepted CE05 repaired source and its three tests; common imports and one test macro were formatted",
+    "changed_carrier_lines": {
+      "add": 1,
+      "del": 1
+    },
+    "new_native_executions": 0,
+    "Python_compiled": false,
+    "Rust_compiled": false,
+    "formatter_run": false,
+    "H_called": false,
+    "refs_changed": false,
+    "old_v1_postfmt_retested": false
+  },
+  "reviewer": "ROOT"
+}

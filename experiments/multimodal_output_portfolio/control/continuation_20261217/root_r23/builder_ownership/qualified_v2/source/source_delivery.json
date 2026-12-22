@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.cpu-delta-source.v2",
+  "base_source_delivery": "01bdb983281353c2cf256a746ca321db0fd8f131",
+  "base_native_delivery": "e51aba565cde374ec5fbec2742cf2993dd1e842d",
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "fixed_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "before_product": "274282728ec5243717f97323ff1c28c9a51eed83",
+  "before_test": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+  "product": {
+    "bytes": 14798,
+    "sha256": "0c14a6ab6cae8703dfd878b5f24811b4a006d147eaa8138bcf14d73ecb3c8d36",
+    "git_blob": "9b84149bb2fa08d79305ce5b3db928615a747f94"
+  },
+  "test": {
+    "bytes": 6472,
+    "sha256": "17f594edb3d613c2aef5e3c81d59ea0eec7093d738f5b240901ba768ab9f4a85",
+    "git_blob": "2cbbfe77cc3f7a96ad70431594afbf0f3e4a7ba1"
+  },
+  "delta_patch": {
+    "bytes": 2455,
+    "sha256": "a3fdc2c4e99d119681a5441aa8f643e44758faadfce3f3591a635a34c5b8f665",
+    "git_blob": "f2a20667ea341603245e57d857eb872436513ed9"
+  },
+  "original_preimage_full_patch": {
+    "bytes": 12377,
+    "sha256": "a41c94b792bc2488817076320c852597ef6c580068557e2f44fd31853a62e118",
+    "git_blob": "f8376fa9b068bf7833e255931c1161ae0ed5024b"
+  },
+  "delta_counts": {
+    "product": {
+      "add": 1,
+      "del": 1
+    },
+    "test": {
+      "add": 8,
+      "del": 0
+    }
+  },
+  "failure_preserved": {
+    "job": "1a29cfacbc3-d253-90df",
+    "pins": [
+      {
+        "bytes": 43880,
+        "sha256": "8cfa67ed76c41bade6360703eb4ce9b1a1ab8ec9d435354e567015215f2c3592",
+        "git_blob": "995714650d5a7b10c129e3af199975a22ef08613"
+      },
+      {
+        "bytes": 16993,
+        "sha256": "bcfa56d7b5fdc0aa8c72eab9752b5022967ca80e2a791eda3fa6f87f5a67b82a",
+        "git_blob": "cdad7d0db4867f98a666aafc3f96943dd156dcf1"
+      },
+      {
+        "bytes": 13492,
+        "sha256": "7c01f60e7f2fe4252dcd591c2e44cdb71fd83295095764debf07656a8bf71203",
+        "git_blob": "e3f40e351d51510885f4036009bd1cef8c8a3249"
+      },
+      {
+        "bytes": 8677,
+        "sha256": "5b14a2f2b967d66094ce25b5af680221c086ce7129949692eaddea950896b9ef",
+        "git_blob": "fd1fb6f02d575453ecba678630ed8e0091afa82f"
+      },
+      {
+        "bytes": 729,
+        "sha256": "ce6ae0438e19739e787d7a248d06ffad6019683ff82f4b780c618c46f63726a9",
+        "git_blob": "a15c685cdf8bf8d532728723dfc162a454f0304e"
+      }
+    ],
+    "exit_code": 1,
+    "error": "ValueError: finite original helper accounting",
+    "old2_positive": "pass",
+    "old2_semantic": "specified AssertionError failures",
+    "after4_unittest": "pass zero skip, before parent accounting rejection",
+    "native_product_gate_complete": false,
+    "fmt_started": false,
+    "observed_cpu_seconds": -8.673617379884035e-19
+  },
+  "change": "One product expression now adds the user and system counter deltas separately; there is no clamp or tolerance. The existing pre-spawn rejection method additionally freezes both RUSAGE_CHILDREN calls to unchanged exact binary64 counters, checks the exact two call arguments, and requires the actual compile_once receipt CPU to be exactly zero.",
+  "frozen_counter_regression": {
+    "user": 1,
+    "system": "3 * 2**-54",
+    "before_equals_after": true,
+    "old_sum_first_result": "2**-54 > 0",
+    "new_component_deltas_result": 0,
+    "reason_positive_counterexample": "The original unguarded control still fails its original pre-spawn witness before the new assertion; its physical receipt remains nonnegative so no unrelated parent accounting gate masks the intended old witness.",
+    "native_measurement_claim": false
+  },
+  "scope": "No native/Python execution in this source delivery. Default-SIGCHLD and exclusive child waiter assumptions, original failure archive, resource limits, selected four lifecycle methods and all historical protocol seals are unchanged. ROOT owns fresh qualification and later main preimage verification."
+}

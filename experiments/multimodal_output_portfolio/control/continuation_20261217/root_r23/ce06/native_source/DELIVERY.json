@@ -1,0 +1,231 @@
+{
+  "schema": "hepta.R23.SAVED_AUDIT_CE06.native-package-delivery.v1",
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "source_delivery": "be7836dde24edcf09e388c262a4ece3d3f436c64",
+  "changes": [
+    {
+      "path": "tools/hcsn/reflected_network_20261221/audit_saved_results.py",
+      "before": {
+        "bytes": 28911,
+        "sha256": "dabf3beb23ff28775103ebfae16a094c2962ccbda11540af57cb3d1c3cfa020d",
+        "git_blob": "20bdedcc0dd42ddad5d204cbc7856381a3566c46"
+      },
+      "after": {
+        "bytes": 29239,
+        "sha256": "b300aacf206fa6d1f5e2a07b14b48f29342534080e5681db532ebdca0945898d",
+        "git_blob": "6d3e1c4a21527b099c83617572d725cccb55768c"
+      }
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/test_audit_saved_results.py",
+      "before": null,
+      "after": {
+        "bytes": 4848,
+        "sha256": "c6fad22866210fd7e99869714aaea6cb45a0a9a99d1c025f17251dd8552c0f65",
+        "git_blob": "8cf2633ffcef2b2d29559100d7be3cf0de9010b6"
+      }
+    }
+  ],
+  "artifacts": {
+    "carrier": {
+      "bytes": 28250,
+      "sha256": "82694ada293c2926399fefa774615bdf540a21f4517e8908336f13fca47ebab8",
+      "git_blob": "64f035eb15e66608be5d828b27e31383fd807cbc",
+      "normal_fullfetch": true
+    },
+    "worker": {
+      "bytes": 11152,
+      "sha256": "7bd90c52aa1fe0ddaed5456d07974eb8a1ba02fd3c3b1b739bfb7627874c2ea0",
+      "git_blob": "ce16502449c32c9b1a6374cafb10b7cbbd7cfd3d",
+      "normal_fullfetch": true
+    },
+    "INPUT": {
+      "bytes": 141516,
+      "sha256": "bb0a9775bde3215552059fff95aa4471358057878805cfbef100b0e967371e08",
+      "git_blob": "d569cc7f3ec4bb88f4f5bd9f9a9a3bc3aec247a9",
+      "normal_fullfetch": true
+    },
+    "REQUEST": {
+      "bytes": 181739,
+      "sha256": "9f1071987630939dd89ca005f7612d9ae377b7af1a5f63575a5ea4308e57f01e",
+      "git_blob": "ad4c9e20d0163d8ebd252a2d5a501da437566bbe",
+      "normal_fullfetch": true
+    },
+    "carrier_derivation": {
+      "bytes": 22406,
+      "sha256": "23cfd69dcf6d78c1b9927cb5a3176839004038842d84127d20fba740f3447bdc",
+      "git_blob": "97673bf60733de7b79ce8e5bffe9bd80310fcb89",
+      "normal_fullfetch": true
+    },
+    "worker_derivation": {
+      "bytes": 9721,
+      "sha256": "7fec42b9ea7b9d18de38d5c33147aa2ed96118733fd9c4e61cbac608c6825053",
+      "git_blob": "7efbd3545d1d7f255b3a341517736cf568e2bf65",
+      "normal_fullfetch": true
+    },
+    "checker": {
+      "bytes": 12464,
+      "sha256": "082168897942e5ced0eb5e1ca2070de36010b5410e0efd64976a7bc300ddd9f0",
+      "git_blob": "16d491d47468fe8a77745326e6421f94e297f4fc",
+      "normal_fullfetch": true
+    },
+    "check_result": {
+      "bytes": 1448,
+      "sha256": "16751273958087cf3afd99bba18ce79acc6e7cad1f560b6102c1bc700cbf255c",
+      "git_blob": "b559b9270794c73174e76365d3e230f74a38e47b",
+      "normal_fullfetch": true
+    },
+    "review": {
+      "bytes": 8123,
+      "sha256": "16c90c3f4a21ef18f80ecfc5ffbcea8986089a1181b8e735a6fafdbe032bd4d6",
+      "git_blob": "a1cf109055b7d06614a6fde7e72bcc419f3d95fa",
+      "normal_fullfetch": true
+    }
+  },
+  "dispatch": {
+    "owner": "ROOT only",
+    "ready_for_independent_source_peer": true,
+    "dispatched": false,
+    "request_key": "ndu-r23-saved-audit-native-v1-82694ada293c-bb0a9775bde3",
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-saved-audit-native-v1",
+    "full_stdin_must_equal_INPUT": true,
+    "resources": {
+      "host": "rog",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 100
+    },
+    "limits": {
+      "work_seconds": 80,
+      "publication_seconds": 95,
+      "H_timeout_seconds": 100,
+      "child_wall_seconds": 30,
+      "child_cpu_soft": 60,
+      "child_cpu_hard": 61,
+      "memory_bytes": 536870912,
+      "child_file_size": 16777216,
+      "child_open_files": 256,
+      "H_cpu_quota_percent": 100,
+      "H_nice": 15
+    }
+  },
+  "static_checks": {
+    "carrier_package": 126,
+    "original_source": 198,
+    "total": 324,
+    "all_passed": true,
+    "Python_compiled_or_executed": false,
+    "checker_function": "checkSavedAuditNative(blobs, integrity, applyOne, sourceChecker)",
+    "integrity_helper": {
+      "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+    },
+    "patch_helper": {
+      "git_blob": "118bd234fe7e51ec5559f4d08123c035af96b70b"
+    },
+    "source_checker": {
+      "git_blob": "87b3b76d3aa523e69e44039e045aad9036e00ce7"
+    },
+    "required_full_blobs": [
+      {
+        "git_blob": "d569cc7f3ec4bb88f4f5bd9f9a9a3bc3aec247a9",
+        "bytes": 141516,
+        "sha256": "bb0a9775bde3215552059fff95aa4471358057878805cfbef100b0e967371e08"
+      },
+      {
+        "git_blob": "ad4c9e20d0163d8ebd252a2d5a501da437566bbe",
+        "bytes": 181739,
+        "sha256": "9f1071987630939dd89ca005f7612d9ae377b7af1a5f63575a5ea4308e57f01e"
+      },
+      {
+        "git_blob": "64f035eb15e66608be5d828b27e31383fd807cbc",
+        "bytes": 28250,
+        "sha256": "82694ada293c2926399fefa774615bdf540a21f4517e8908336f13fca47ebab8"
+      },
+      {
+        "git_blob": "ce16502449c32c9b1a6374cafb10b7cbbd7cfd3d",
+        "bytes": 11152,
+        "sha256": "7bd90c52aa1fe0ddaed5456d07974eb8a1ba02fd3c3b1b739bfb7627874c2ea0"
+      },
+      {
+        "git_blob": "be7836dde24edcf09e388c262a4ece3d3f436c64",
+        "bytes": 4807,
+        "sha256": "4c8cea2b578917b435a83cafa4f788ea4f572c2ded380a9397c6899bd8895067"
+      },
+      {
+        "git_blob": "a51c6c1df16acc23bbb75f10b2ca2842ec612e07",
+        "bytes": 882845,
+        "sha256": "f490be5b358bf8d55c233acff474bfbbeceb1d5923f5159e012a92424e6791e4"
+      },
+      {
+        "git_blob": "8d03be7802581b1fc50ce3bc8fb347ec08689a3e",
+        "bytes": 24807,
+        "sha256": "7ea791f6e776afdb9f7c3046f557e0dcb1867bdea875140bcca6358ae7fdf93a"
+      },
+      {
+        "git_blob": "5346b2536d9536a4b2ced59ca0bbbdeb1f107200",
+        "bytes": 7702,
+        "sha256": "691caf8d0d84c0f61f2b794fbfd2d1abcdfc2cd7c63a3122f5d8e42ebc52434d"
+      },
+      {
+        "git_blob": "bd649962ded05976e439caf530ecf347a1b27c14",
+        "bytes": 87731,
+        "sha256": "041265d9acde6cba4dfb5d16eb36c1948f28fe6b711aead3d78d0e0a74980995"
+      },
+      {
+        "git_blob": "5baf88e38ffb6799e89011360d47c7bef57b54f4",
+        "bytes": 7263,
+        "sha256": "1f140a040bca9a307bc96ee1b946825722ebd9c87b6f5971a70e94def2ebc403"
+      },
+      {
+        "git_blob": "d9dbd6575048a9a313a5945c30902d6bcb48a2c0",
+        "bytes": 43111,
+        "sha256": "f5cc2f5aba996191a85fd972858c33db104bccf2e8d606234266756c168c0d03"
+      },
+      {
+        "git_blob": "ffba083c92923e7c98eb3216ed8e6a1a7dd3001f",
+        "bytes": 3058,
+        "sha256": "c0c6ce6bee44c2dbd397ad4a1df78ab80f0cc2d0be25c6b8b9ca7584383f2389"
+      },
+      {
+        "git_blob": "97673bf60733de7b79ce8e5bffe9bd80310fcb89",
+        "bytes": 22406,
+        "sha256": "23cfd69dcf6d78c1b9927cb5a3176839004038842d84127d20fba740f3447bdc"
+      },
+      {
+        "git_blob": "7efbd3545d1d7f255b3a341517736cf568e2bf65",
+        "bytes": 9721,
+        "sha256": "7fec42b9ea7b9d18de38d5c33147aa2ed96118733fd9c4e61cbac608c6825053"
+      }
+    ]
+  },
+  "native_plan": {
+    "old_positive_methods": 2,
+    "old_specified_semantic_failures": 3,
+    "after_methods": 5,
+    "skips": 0,
+    "actual_loss_calls": 19,
+    "actual_main_calls": 6,
+    "synthetic_archive_audit_stub_calls": 4,
+    "physical_final_reports": 6,
+    "retained_before_after_copies": 10,
+    "all_retained_report_files": 16,
+    "actual_formatter": true,
+    "no_postfmt_tests": true
+  },
+  "complete_capture_contract": "Real complete modules and actual loss/main with labelled synthetic archive-audit stub; original function delegation, actual CE return values, retained before/after report bytes and independently reread physical fixtures. No historical archive replay.",
+  "formatter_scope": "Original actual just fmt default selector excludes both tools/hcsn Python files; exact no-format message plus four tested-view byte identities required. No afterfmt test.",
+  "status": "source/static checks passed; independent peer, actual native function qualification, formatter and ROOT acceptance pending",
+  "canonical_publication_pending": {
+    "requires_fresh_current_main_preimage": true,
+    "new_test_absence_required": true,
+    "original_archive_protocols_unchanged": true
+  },
+  "native_runs": 0,
+  "H_calls": 0,
+  "model_or_solver_runs": 0,
+  "refs_changed": false,
+  "original_archive_corruption_claimed": false,
+  "global_atomic_publication_claimed": false
+}

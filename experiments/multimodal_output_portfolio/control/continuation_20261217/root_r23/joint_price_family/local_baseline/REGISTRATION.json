@@ -1,0 +1,782 @@
+{
+  "schema": "hepta.j1.family-registration-template.v1",
+  "status": "SCIENTIFIC_SPEC_FIXED_RUNTIME_FROZEN",
+  "family_id": "J1_joint_positive_coverage_price_family_v1",
+  "scope": "Positive-coverage joint restoration with cached real encodings; independent from original N12 UNKNOWN and legacy gates.",
+  "source": {
+    "core": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "normal_fullfetch": true
+    },
+    "caller": {
+      "bytes": 29784,
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+      "normal_fullfetch": true
+    },
+    "call_contract": {
+      "bytes": 9642,
+      "sha256": "8868409584ef702dff8e2c53445d5f17c25e96b488aeece353b907f54ae1d741",
+      "git_blob": "4ba09839d534d33e97c48ca0667956365727d7cd",
+      "normal_fullfetch": true
+    },
+    "independent_peer": {
+      "git_blob": "b0453b33c2378fd57e881dd4b852ef8439592897",
+      "bytes": 12540,
+      "sha256": "5377d10284725f3d048ed29765145a1d61f0daf528c4bbbcef72a10b07a5a226"
+    }
+  },
+  "provider_binding": {
+    "provider": "local_heptaruntime",
+    "host": "rog",
+    "account": null,
+    "accelerator": "cpu",
+    "automatic_account_rotation": false,
+    "actual_backend": {
+      "python": "3.12.3",
+      "torch": "2.14.1+cpu",
+      "device": "cpu"
+    },
+    "actual_backend_receipt": {
+      "bytes": 3898,
+      "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1",
+      "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8"
+    },
+    "actual_local_interpreter_identity": {
+      "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+      "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+      "bytes": 8020928,
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    },
+    "runtime_rule": "Freeze observed ROG Python/Torch/device/interpreter identity before baseline; use one qualified local software/resource profile throughout. No borrowed cloud runtime or guessed historical versions."
+  },
+  "family": {
+    "price_scales": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "base_fee_by_depth": [
+      [
+        "10",
+        "64"
+      ],
+      [
+        "25",
+        "64"
+      ],
+      [
+        "39",
+        "64"
+      ]
+    ],
+    "fee_interpretation": "fixed structural call-unit preference prices, not calibrated CPU prices",
+    "arms": [
+      "mean",
+      "implicit_cubic_q8over9"
+    ],
+    "proposal_steps_per_arm_per_price": 4,
+    "step_sizes": [
+      [
+        "1",
+        "256"
+      ],
+      [
+        "1",
+        "512"
+      ],
+      [
+        "1",
+        "1024"
+      ],
+      [
+        "1",
+        "2048"
+      ]
+    ],
+    "total_training_slots": 24,
+    "failed_slots": "Closed failures remain in chronological history; UNKNOWN is not closed or replayed. No compensating extra proposals.",
+    "sphere": "all827123 F32 words against originaltheta0; exact radius^2=1/64",
+    "quality": "all96 per-context/per-modality expected fidelity >= actual damaged input; old literal32 gate not claimed",
+    "primary_law": "fine64_q",
+    "actual_NDU_domain": [
+      0,
+      1
+    ],
+    "proxy_domain_extension": [
+      -1,
+      1
+    ],
+    "proxy_scope": "gradient proposal only; decoded feedback frozen; full shared adapter/flow/policy/heads",
+    "initialization": "one actual common TRAIN8 cohort shared by all6 arms, identicaltheta7 bytes",
+    "selection": "all24 slots closed,9 slots per price: common+4mean+4NDU; pooled strong mean and interval NDU TRAIN selectors",
+    "evaluation": "all eval8 retained; historical use unknown, exact text overlap acknowledged; only after TRAIN lock",
+    "free_STOP": "lambda1 analytic negative control; positive action floors exclude pure STOP; no free-STOP optimality claim"
+  },
+  "resources": {
+    "protocol_git": "e5653e658f56e6eacdb22a832d95342df09b687a",
+    "priority": "normal HeptaRuntime Colab/Kaggle private v17; qualified existing CPU fallback only if needed",
+    "cpu_soft": 45,
+    "cpu_hard": 46,
+    "wall_seconds": 60,
+    "address_space_bytes": 1073741824,
+    "science_cpu_seconds": 33,
+    "science_wall_seconds": 43,
+    "including_publication_cpu_seconds": 38,
+    "including_publication_wall_seconds": 48,
+    "no_installs": true,
+    "no_network": true,
+    "threads": 1
+  },
+  "current_initial": {
+    "name": "CURRENT.f32",
+    "bytes": 3308492,
+    "initial_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+    "initial_git": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+    "subsequent": "actual admitted same-arm next checkpoint only"
+  },
+  "origin": {
+    "name": "THETA0.f32",
+    "bytes": 3308492,
+    "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "git": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+  },
+  "fixed_scientific_inputs": [
+    {
+      "name": "neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    {
+      "name": "neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    {
+      "name": "actual_ndu_assessment.py",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    {
+      "name": "joint_core.py",
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "BANK_ORIGINALS.tar.gz",
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "archive_parts_manifest_git": "cfa484e44fbaeab25c528720cdec51b17d357ce1",
+      "parts": [
+        {
+          "name": "part-000.bin",
+          "bytes": 524288,
+          "sha256": "6cd26ce48468850288c6ab4fd175a7d6b81a06748c00e72425c3b0752df6e35a",
+          "git_blob": "dabe347b3211ed906e2ebca8e65178b47e0274e4"
+        },
+        {
+          "name": "part-001.bin",
+          "bytes": 524288,
+          "sha256": "b933af9832b9fde7319b091f6a7fd28762f3b297a93016f6638cecc46713d2c4",
+          "git_blob": "01e0af1636314d119047798f863d374b19afe547"
+        },
+        {
+          "name": "part-002.bin",
+          "bytes": 148930,
+          "sha256": "ec565f73708ae9f7e576242a329210bfab168332f366e1595060028d776c51d8",
+          "git_blob": "e3145d3f530d8c6026ce0b639020db38303ac0e5"
+        }
+      ]
+    },
+    {
+      "name": "ENCODER_ACTUAL.json",
+      "bytes": 51958,
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346",
+      "git": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946"
+    },
+    {
+      "name": "THETA0.f32",
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+    },
+    {
+      "name": "CURRENT.f32",
+      "bytes": 3308492,
+      "initial_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "initial_git": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "subsequent": "actual admitted same-arm next checkpoint only"
+    }
+  ],
+  "new_encoder_forward_calls": 0,
+  "new_encoder_vjp_calls": 0,
+  "freeze_rule": "Only operational identities and actual runtime evidence may be filled. Any science/source/grid/gate/budget change requires a new explicit version before science.",
+  "task_id_policy": {
+    "baseline_request_id": null,
+    "phase_request_ids": "Distinct new J1 owning tasks/request IDs fixed before their normal plans; semantic slot labels below are not actual provider UUIDs.",
+    "unknown": "UNKNOWN is neither closed nor replayed; no alternate-account retry."
+  },
+  "data": {
+    "archive": {
+      "name": "BANK_ORIGINALS.tar.gz",
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "archive_parts_manifest_git": "cfa484e44fbaeab25c528720cdec51b17d357ce1",
+      "parts": [
+        {
+          "name": "part-000.bin",
+          "bytes": 524288,
+          "sha256": "6cd26ce48468850288c6ab4fd175a7d6b81a06748c00e72425c3b0752df6e35a",
+          "git_blob": "dabe347b3211ed906e2ebca8e65178b47e0274e4"
+        },
+        {
+          "name": "part-001.bin",
+          "bytes": 524288,
+          "sha256": "b933af9832b9fde7319b091f6a7fd28762f3b297a93016f6638cecc46713d2c4",
+          "git_blob": "01e0af1636314d119047798f863d374b19afe547"
+        },
+        {
+          "name": "part-002.bin",
+          "bytes": 148930,
+          "sha256": "ec565f73708ae9f7e576242a329210bfab168332f366e1595060028d776c51d8",
+          "git_blob": "e3145d3f530d8c6026ce0b639020db38303ac0e5"
+        }
+      ]
+    },
+    "encoder_actual": {
+      "name": "ENCODER_ACTUAL.json",
+      "bytes": 51958,
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346",
+      "git": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946"
+    },
+    "encoder_source_manifest_git": "eb64b5551820aa2f75b2cd2e0e02f98cc16d02e2",
+    "executed_encoder_source_git": "07ba1c6ca18c173835879fe355edb44ce5f7bd21",
+    "bank_manifest_git": "1c61fff70a9bb4362400984fae84118aee0fa431",
+    "train_ids": [
+      "P06_02",
+      "P09_01",
+      "P14_03",
+      "P08_25",
+      "P15_11",
+      "P16_02",
+      "P12_05",
+      "P22_105"
+    ],
+    "eval_ids": [
+      "P03_26",
+      "P26_30",
+      "P28_23",
+      "P32_07",
+      "P02_13",
+      "P11_21",
+      "P04_26",
+      "P07_18"
+    ],
+    "eval_limit": "Participant groups separated; historical eval use and pretraining exposure unknown; evalP07_18/trainP14_03 share exact input/target text and text embedding. All16 bytes physically present and hashed; EVAL not used in proposals/TRAIN selection."
+  },
+  "slot_order": [
+    {
+      "slot": "price0_mean_0",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "mean",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price0_mean_1",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "mean",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price0_mean_2",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "mean",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price0_mean_3",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "mean",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price0_ndu_0",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price0_ndu_1",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price0_ndu_2",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price0_ndu_3",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_mean_0",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "mean",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price1_mean_1",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "mean",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_mean_2",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "mean",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_mean_3",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "mean",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_ndu_0",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price1_ndu_1",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_ndu_2",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price1_ndu_3",
+      "scale": [
+        "1",
+        "2"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_mean_0",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "mean",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price2_mean_1",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "mean",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_mean_2",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "mean",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_mean_3",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "mean",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_ndu_0",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 0,
+      "step_size": [
+        "1",
+        "256"
+      ],
+      "initial_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2"
+    },
+    {
+      "slot": "price2_ndu_1",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 1,
+      "step_size": [
+        "1",
+        "512"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_ndu_2",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 2,
+      "step_size": [
+        "1",
+        "1024"
+      ],
+      "initial_checkpoint_sha256": null
+    },
+    {
+      "slot": "price2_ndu_3",
+      "scale": [
+        "1",
+        "4"
+      ],
+      "arm": "implicit_cubic_q8over9",
+      "step": 3,
+      "step_size": [
+        "1",
+        "2048"
+      ],
+      "initial_checkpoint_sha256": null
+    }
+  ],
+  "operational_ledger": "Registration stays immutable after runtime binding; actual request IDs, receipts, failure/UNKNOWN status and checkpoint chains live in a separately authenticated append-only ROOT ledger.",
+  "admission": {
+    "common_baseline": "One complete actual TRAIN8 cohort qualifies the declared backend/resource profile before proposal slots. Its per-price scientific eligibility is reported separately; train_step requires original-ball and actual-domain validity at that price, not an invented initial quality pass.",
+    "step_acceptance": "Whole exact F32 ball; all96 raw-restoration floors under all3 laws; distinct actual controls; actual domain[0,1]; strict fine64 objective interval improvement lower>1/2^32; candidate bytes differ.",
+    "objective": "Original recursive h(u)=9u/8+u^3/64, risk coefficient1/4; complete73-leaf public-history grouping and both child/root h inverses. Global equal-weight mean over8 actual roots.",
+    "proxy": "Only proposed gradient extends to[-1,1]; freezes actual feedback and public alias partition. Actual codec, fee and objective gates unchanged.",
+    "failure": "Closed actual failed slots consume their slot without compensating proposals. Fully returned proposals retained before actual evaluation. ROOT authenticates complete original receipts; child declarations alone do not close slots.",
+    "baseline_repricing": "Caller reprice_baseline reconstructs original actual compact at requested registered price without new model/encoder calls.",
+    "lock": "All24 fixed slots closed, complete9-slot pool per price including common and eight proposals; no EVAL before immutable TRAIN lock; unresolved slots prevent lock.",
+    "cold": "Each selected checkpoint requires8 independent TRAIN and8 independent EVAL cold context shards plus whole-cohort reconstruction; deterministic byte/partition/quality/call checks, no proxy acceptance.",
+    "negative_control": "Lambda1 free-STOP analytic bound retained; deterministic STOP is excluded by current positive-coverage family. No global/free-STOP optimum claim."
+  },
+  "budgets": {
+    "per_actual_context": {
+      "payloads": 292,
+      "leaves": 73,
+      "policy": 9,
+      "initial": 1,
+      "pre_flow": 36,
+      "post_flow": 72,
+      "heads": 288,
+      "emit": 288,
+      "decode": 292,
+      "logical_model_methods": 406,
+      "learned_linear_applications": 517
+    },
+    "per_completed_training_slot": {
+      "actual_contexts": 8,
+      "proxy_contexts": 8,
+      "backward": 8,
+      "actual_logical_model_methods": 3248,
+      "proxy_logical_model_methods": 2736,
+      "actual_heads": 2304,
+      "proxy_heads": 2304,
+      "actual_emits": 2304,
+      "actual_tree_decodes": 2336,
+      "bank_validation_decodes": 64
+    },
+    "training_slots": 24,
+    "common_baseline_cohorts": 1,
+    "maximum_selected_entries": 6,
+    "verification_rule": "At most2 TRAIN-selected entries per price; exact same whole checkpoint may share verified cohort bytes with sharing explicitly reported. No unregistered compensating reruns.",
+    "maximum_if_six_distinct_selected": {
+      "baseline_jobs": 1,
+      "step_jobs": 24,
+      "evaluation_cohort_jobs": 6,
+      "cold_context_jobs": 96,
+      "total_science_jobs": 127,
+      "actual_contexts": 344,
+      "proxy_contexts": 192,
+      "backwards": 192,
+      "actual_model_methods": 139664,
+      "proxy_model_methods": 65664,
+      "actual_heads": 99072,
+      "actual_emits": 99072,
+      "actual_tree_decodes": 100448,
+      "bank_validation_decodes": 8128
+    },
+    "resource_counts_are_caps_not_observed_cost": true
+  },
+  "execution_transport": {
+    "schema": "hepta.j1.local-private-transport-contract.v1",
+    "status": "SOURCE_AND_ACTUAL_RUNTIME_FROZEN",
+    "existing_entry": "ROOT's already supported bounded ROG native carrier; no invented hepta-compute provider flag",
+    "basis_protocol_git": "e5653e658f56e6eacdb22a832d95342df09b687a",
+    "basis_scope": "Exact scientific-child numeric limits/private inventory semantics only; no Colab endpoint/kernel/session claim.",
+    "outer_source": {
+      "bytes": 37466,
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3",
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027"
+    },
+    "child_bootstrap_source": {
+      "bytes": 4764,
+      "sha256": "8be98e54ddc973fe8203d4c6f7e5a0f1a77153621b2e73dd7b7e0581718ed751",
+      "git_blob": "da0e2908d7eb169a90022e96bd016ae8df29fb3a"
+    },
+    "local_verifier_source": {
+      "bytes": 37466,
+      "sha256": "0c644d7bc5edcaad5e0d90dc9ee5a6d8311c1ea39060942c0510bc00bbebb9e3",
+      "git_blob": "325747ee4d317d7b2fd40ad59a2bbff11bb65027"
+    },
+    "receipt_schemas": {
+      "inputs": "hepta-rog-private-input-attestation-v1",
+      "resources": "hepta-rog-private-process-resource-v1",
+      "outer": "hepta-j1-rog-local-run-v1"
+    },
+    "reserved_filenames": [
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "identity_fields": [
+      "provider",
+      "host",
+      "owning_task",
+      "run_nonce",
+      "code_sha256",
+      "manifest_sha256",
+      "registration_sha256",
+      "python_executable_sha256",
+      "outer_source_sha256"
+    ],
+    "science_entry": "Fresh isolated zero-argv original ca738 caller; existing owner0600 attestation locates work.",
+    "wall_enforcement": "Watchdog60s for owned new child process group; reap before postimages; prior N12/cloud processes untouched.",
+    "truth_boundary": "Local outer verifier authenticates actual limits, exit and whole before/after bytes. Caller does not authenticate transport receipt content.",
+    "entry_scope": "This outer admits only the common TRAIN8 baseline. Follow-on fixed scientific phases require separate reviewed source and immutable actual ledger records under the same registered science and qualified backend; this carrier is not a general phase dispatcher.",
+    "actual_backend_receipt": {
+      "bytes": 3898,
+      "sha256": "22dea0696185c2df69a9ae893abbabbe2ae0e5f077bad670c5ffce90d76a77a1",
+      "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8"
+    },
+    "actual_copied_interpreter_receipt": {
+      "bytes": 538,
+      "sha256": "fd084428e20b755afe1f88233a3651ae20d66fd9c200ff6135121f249560529c",
+      "git_blob": "95eb4ad0a2b9d8a14754cc76a1070b3b2e780af1"
+    },
+    "actual_input_recovery_receipt": {
+      "bytes": 2051,
+      "sha256": "72d9ce422a705506c4e5aebb4de96db4e958df9d8ad5e898680e30fe3ea51f10",
+      "git_blob": "ee59c900bc2ccb6927feab2e8c3da202e7264cd1"
+    },
+    "outer_requested_limits": {
+      "host": "rog",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 120
+    },
+    "registration_status_scope": "Top status records operational runtime freeze only; all scientific fields remain the original specification."
+  },
+  "fallback_evidence": {
+    "cloud_receipts": [
+      {
+        "bytes": 5941,
+        "sha256": "3347b0b46530a6f203b7c5c4bb60a00d53e310224421ddbad592f06fb4a10a1d",
+        "git_blob": "66ff443c5f5046d29262e08be1805f2d5bb1bbb9"
+      },
+      {
+        "bytes": 3348,
+        "sha256": "147c879836392500edd901e032c88a824df057215cca09a45e6a06d35f242d3f",
+        "git_blob": "d805e9219a796c70ecb9a6e409b5d6507388623b"
+      }
+    ],
+    "qiqian_probe_status": "REJECTED_COLAB_RUNTIME_NOT_TASK_OWNED",
+    "kernel_submit_attempts": 0,
+    "runtime_submit_attempts": 0,
+    "reservation_released": true,
+    "unowned_runtime_released": false,
+    "six_account_evaluation_all_ready_false": true,
+    "scientific_calls_before_fallback": 0,
+    "authorization": "ROOT requests local ROG fallback design after actual normal cloud failure. This artifact does not dispatch."
+  }
+}

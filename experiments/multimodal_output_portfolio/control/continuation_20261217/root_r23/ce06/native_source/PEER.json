@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.R23.CE06-AUDIT_OUTPUT_01.independent-source-native-package-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "conclusion": "No blocking source defect found. The exact original REQUEST ad4c9e20d0163d8ebd252a2d5a501da437566bbe is suitable for ROOT's single bounded actual qualification, subject to the existing source/tool/fresh-root checks. Product/native/formatter acceptance remains pending actual execution.",
+  "native_delivery": {
+    "bytes": 8580,
+    "sha256": "ae57b9d694f39d3e01603af9de48d7193355c6cdc8b7ee5b2b3f10f24015f89f",
+    "git_blob": "043ed8806be4bad255de38bd073fade1551f5040"
+  },
+  "source_delivery": {
+    "bytes": 4807,
+    "sha256": "4c8cea2b578917b435a83cafa4f788ea4f572c2ded380a9397c6899bd8895067",
+    "git_blob": "be7836dde24edcf09e388c262a4ece3d3f436c64"
+  },
+  "before": {
+    "bytes": 28911,
+    "sha256": "dabf3beb23ff28775103ebfae16a094c2962ccbda11540af57cb3d1c3cfa020d",
+    "git_blob": "20bdedcc0dd42ddad5d204cbc7856381a3566c46"
+  },
+  "after": {
+    "bytes": 29239,
+    "sha256": "b300aacf206fa6d1f5e2a07b14b48f29342534080e5681db532ebdca0945898d",
+    "git_blob": "6d3e1c4a21527b099c83617572d725cccb55768c"
+  },
+  "test": {
+    "bytes": 4848,
+    "sha256": "c6fad22866210fd7e99869714aaea6cb45a0a9a99d1c025f17251dd8552c0f65",
+    "git_blob": "8cf2633ffcef2b2d29559100d7be3cf0de9010b6"
+  },
+  "carrier": {
+    "bytes": 28250,
+    "sha256": "82694ada293c2926399fefa774615bdf540a21f4517e8908336f13fca47ebab8",
+    "git_blob": "64f035eb15e66608be5d828b27e31383fd807cbc",
+    "normal_fullfetch": true
+  },
+  "worker": {
+    "bytes": 11152,
+    "sha256": "7bd90c52aa1fe0ddaed5456d07974eb8a1ba02fd3c3b1b739bfb7627874c2ea0",
+    "git_blob": "ce16502449c32c9b1a6374cafb10b7cbbd7cfd3d",
+    "normal_fullfetch": true
+  },
+  "raw_input": {
+    "bytes": 141516,
+    "sha256": "bb0a9775bde3215552059fff95aa4471358057878805cfbef100b0e967371e08",
+    "git_blob": "d569cc7f3ec4bb88f4f5bd9f9a9a3bc3aec247a9",
+    "normal_fullfetch": true
+  },
+  "request": {
+    "bytes": 181739,
+    "sha256": "9f1071987630939dd89ca005f7612d9ae377b7af1a5f63575a5ea4308e57f01e",
+    "git_blob": "ad4c9e20d0163d8ebd252a2d5a501da437566bbe",
+    "normal_fullfetch": true
+  },
+  "independent_static_replay": {
+    "bytes": 1668,
+    "sha256": "b64bccc9f4b41d8518a8f6d5d5e81226766bec706ad117b40030f4b4d549d69d",
+    "git_blob": "ea63f9b637f2a9792f7caa7643b35168fbd48dcb",
+    "normal_fullfetch": true
+  },
+  "static_replay": {
+    "carrier_package_checks": 126,
+    "source_checks": 198,
+    "total": 324,
+    "entire_author_result_exact": true,
+    "source_checker": "87b3b76d3aa523e69e44039e045aad9036e00ce7",
+    "package_checker": "16d491d47468fe8a77745326e6421f94e297f4fc",
+    "product_two_path_patch_replay": true,
+    "carrier_worker_derivation_full_replay": true,
+    "integrity_and_patches": "Whole Git/UTF8/SHA identities; independent session diff parser/apply helper; all source/checker inputs obtained as complete ordinary Git blobs.",
+    "no_Python_compile_or_execution": true
+  },
+  "reviewed_scope": [
+    "Reviewed both complete changed function bodies, the full five-method test, all new native carrier semantics and the complete worker. Whole two-site replacement and patch reconstruction establish that the remainder of the original auditor, including the entire historical audit() body and seal/threshold constants, is byte-identical.",
+    "Read the full INPUT/REQUEST as data, verify all embedded scientific/test/support sources and exact raw stdin/argv, and exactly reproduce all324 source/tree/arithmetic/package checks.",
+    "Checked the observation wrappers independently of the carrier summaries: each delegates once to the original loss/invoke, records the original return value and report bytes, then returns that value. No reimplemented loss or writer is substituted."
+  ],
+  "CE06": {
+    "finding": "For ten equal finite logits, true cross-entropy is ln10. Adding this small term to a large maximum before subtracting the target logit destroys the term or shifts it by common-offset rounding.",
+    "exact_change": "high + log(total) - logits[label] -> log(total) - (logits[label] - high)",
+    "invariant_path": "Exponent centering, normalization and gradient x/total-(i==label) remain exactly unchanged.",
+    "planned_native_input": "Real float.hex-recorded finite offsets 2^30,2^54,2^55,-2^55 and labels0,3,9; no JSON integer reconstruction of those large values.",
+    "old_first_failure": "The old common-offset method stops at the first shift2^30/label0. The carrier requires the actual returned loss2.3025851249694824 and its specified AssertionError, and does not claim the remaining old loop iterations ran.",
+    "scope": "This demonstrates a finite synthetic-input defect. It does not prove those offsets occurred in any sealed historical result or establish translation invariance after arbitrary input-rounding loss."
+  },
+  "audit_output": {
+    "finding": "Old main could overwrite a report inside the immutable bundle or an existing external report after audit() had finished its original-execution-preservation comparison.",
+    "repair": "Resolve bundle/output first; reject bundle itself and descendants; reject an existing target or dangling target symlink before audit(); create the fresh external report with mode x.",
+    "ordinary_path": "New external reports remain permitted, including an existing external directory without the target file.",
+    "preserved_scope": "All historical archive checks, result identities, protocol bindings and thresholds remain unchanged.",
+    "limit": "Exclusive target creation does not promise atomic complete publication or protection from hostile parent-directory replacement. A write failure can leave a new incomplete external report. Existing sealed archives/reports are not rewritten by this qualification."
+  },
+  "native_gate_plan": {
+    "old_positive_methods": 2,
+    "old_negative_methods": 3,
+    "after_methods": 5,
+    "expected_old_failures": "Exact method-specific AssertionError sentinels for overwritten existing report, report inside immutable bundle and finite common-offset CE. Timeout/import/setup/other exceptions cannot pass.",
+    "total_actual_loss_calls": 19,
+    "total_actual_main_calls": 6,
+    "total_explicit_archive_stub_calls": 4,
+    "per_phase": [
+      {
+        "phase": "old_positive",
+        "loss": 3,
+        "main": 1,
+        "archive_stub": 1
+      },
+      {
+        "phase": "old_negative",
+        "loss": 1,
+        "main": 2,
+        "archive_stub": 2
+      },
+      {
+        "phase": "after",
+        "loss": 15,
+        "main": 3,
+        "archive_stub": 1
+      }
+    ],
+    "physical_final_reports": 6,
+    "retained_before_after_copies": 10,
+    "total_report_files": 16,
+    "evidence": "Worker snapshots before/after original report bytes before assertions can stop a method; parent rereads every actual file and requires exact inventories and source origins. Candidate rejection requires original bytes retained, exact ValueError/FileExistsError and zero audit-stub calls.",
+    "no_archive_replay": "Only audit() is explicitly mocked with a labelled synthetic report. Actual CLI parsing, path resolution, report creation, CE and gradient functions execute from the complete pinned module."
+  },
+  "resource_and_format": {
+    "source_reference": "Actually qualified SCAN carrier/worker. Sixteen carrier helpers, four worker helpers and complete unittest recorder are byte-identical.",
+    "unchanged": "1CPU,512MiB,nice15,80s work/95s publication/100s outer,original child wall/CPU/file/FD caps,complete retained output and WNOWAIT/default-SIGCHLD ownership.",
+    "source_contract": "Fresh private root only, full input/source/tool identities, no install, no Rust/model/solver/network or remote-ref operation.",
+    "required_fmt": "Original actual just fmt runs after all tests, requires rc0 and the exact no-format message because both changed tools/hcsn Python paths are excluded. All four tested source views and both formatted payloads must remain byte-identical; no post-format test.",
+    "not_claimed": "A filesystem quota, strong sandbox, Python formatting by an excluded selector, or already successful native qualification."
+  },
+  "remaining": [
+    "ROOT single actual carrier dispatch and complete old2/old3/after5,19/6/4 invocation accounting, sixteen report originals, formatter and whole-source admission.",
+    "Before canonical adoption, check fresh current-main old source plus new-test absence. Fixed22e9 connected-tree absence is not a lease on current main.",
+    "Keep historical protocol seals/archive/result identities and prior failed records intact; a later real audit must use a fresh external output."
+  ],
+  "reviewer_actions": {
+    "H_calls": 0,
+    "Python_runs": 0,
+    "native_runs": 0,
+    "model_or_solver_runs": 0,
+    "refs_changed": false,
+    "ordinary_Git_blobs": true
+  }
+}

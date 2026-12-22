@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.N12.schema3-recovery-independent-source-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "conclusion": "No blocking source defect found in the two-substitution resolver compatibility proposal. It remains a source-only future normal-release proposal; it is intentionally rejected by the current unchanged control manifest and does not authorize recovery, retirement or replay of the UNKNOWN N12 task.",
+  "delivery": {
+    "bytes": 2935,
+    "sha256": "991aa3ca052c89d649346422ae00a3ea172def4509531d10f00b39832039ce37",
+    "git_blob": "8fe639587024c1937ccc0aef9faf00b4feb198b1"
+  },
+  "proposal": {
+    "bytes": 10131,
+    "sha256": "81d0def27e2c95ecf083c17880dd92a4a9b2c817acdf16e7c042adf7967dcba4",
+    "git_blob": "01c6633c9acc547e2240a2f500f2553ec557c25f"
+  },
+  "current_dispatcher": {
+    "bytes": 31582,
+    "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+    "git_blob": "5a2b22066ddf3f587cda2543aa280cb5e0c3df66"
+  },
+  "old_resolver": {
+    "bytes": 9887,
+    "sha256": "5d9a33d367e2eab7f7bc9f4b448e33c6a7ede04d6a4247f67eabd834f75b97db",
+    "git_blob": "537a5e0c1407a6b3af47b19c20f869beb6ec9e03"
+  },
+  "old_dispatcher": {
+    "bytes": 25699,
+    "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "git_blob": "a8ba360e41a02eee4580e59b48e4379e92a7f959"
+  },
+  "actual_stage_request": {
+    "bytes": 510,
+    "sha256": "0e2f295b3e9406021980d87d7574391618434970d2bbdabead6fdc10bebd7ceb",
+    "git_blob": "0170e5357632f712c5ceef8d9b8d6adfd630a8b9"
+  },
+  "actual_stage_output": {
+    "bytes": 557,
+    "sha256": "4279fe857d1bad6894e5f2b2acea99d6a4f8a6c62747435e01e580905c264e85",
+    "git_blob": "c55f3adb8ea6d45f708a242b37a558926a480816"
+  },
+  "semantic_map_wrapper": {
+    "bytes": 28808,
+    "sha256": "a3e2bb434b6b506b637c3152c72da35ff470c76e743b4522164decc5bc129ae9",
+    "git_blob": "cf70848a2e231206d8e42e1687e0e4fd57e7b201"
+  },
+  "independent_replay": {
+    "bytes": 8556,
+    "sha256": "707c7ef0e045a40c311eaa4183d463455d3d35f57e502ca4eea85ac41a476cd9",
+    "git_blob": "f92c92e613a181810114c32c07ad13ccefa2f379",
+    "normal_fullfetch": true
+  },
+  "static_checks": 76,
+  "synthetic_JS_rejections": 14,
+  "reviewed_logic": [
+    "Read the complete proposed resolver, original resolver, minimal substitution record, the current full-envelope routing function and make_plan, old routing-map gate, actual request/output and semantic map wrapper. Replayed all76 checks exactly, including the thirteen unchanged dispatcher guard function bodies.",
+    "The current outer dispatcher validates schema3 before selecting the retained control for action manage. That control still binds the old dispatcher and old resolver. The old resolver passes the full schema3 registry to the old schema1/2-only _routing_map; its first rejection is DISPATCH_ROUTING_ENVELOPE_INVALID. The resolver's existing error mapping adds STAGE_, agreeing with the full actual 76-byte stdout.",
+    "The only code changes are the exact dispatcher digest and use of _routing_envelope(registry), receiving its fifth validated observation result. There is no raw original_routing extraction, exception fallback, identity override, allowed-command addition or runner-current fallback.",
+    "The full new envelope validator preserves legacy schema1/2 parsing and validates the original registry/control plus the complete observation identity: retained routing and base release hashes, source inventory, interpreter/runner binding, nonoverlapping directory, distinct label, account, sorted unique UUIDs and exactly fetch/read/status. Only the observation adapter may differ from the retained base.",
+    "The returned observation value is unused in stage runner selection. The stage resolver still selects the original runner from the read-only job ledger and checks complete control/original releases, expected ABI/profile pairs, original account/auth/protocol/SDK identities, imported-source closure and original runner bytes.",
+    "Before returning, the unchanged resolver rereads account and registry files and the job's ledger runner mapping. _ReadOnlyAdapter gains no Engine, writable Ledger constructor, submit/run/release entrypoint. No existing guard is weakened to force the proposal to pass.",
+    "The current semantic map binds qiqian observation to a different existing job and fetch/read/status only. The original N12 request remains tomas / 58791d8a-55ca-4bbc-b6ae-93944afde691 / manage stage-inspect. It cannot borrow the unrelated observation closure.",
+    "The current control pins disagree with both proposed resolver and required current dispatcher, so direct replacement under that old registered directory must remain rejected. A future normally registered complete control release is a separate gate; no temporary manifest override or changed guard is part of this proposal."
+  ],
+  "evidence_limits": [
+    "The map wrapper is serialized parsed native structure, not original disk bytes. This review validates its semantic identities and does not claim an original on-disk registry SHA or filesystem state.",
+    "The14 malformed-map rejections are independent pure-JS structural checks. They do not constitute executing the actual Python validator, reading a live ledger, native source compilation or exercising provider recovery.",
+    "The retained map contains the expected original runner route; current job-ledger state still requires the unchanged actual ledger check. This review supplies no new existence/absence or safe-retirement certificate.",
+    "The generic retire/bootstrap failure cannot be localized to an executed line solely from this inspection-format explanation. No numerical wrapper/result is inferred.",
+    "Existing provider/account acquisition side-effect limitations are unchanged; this source-only review made no SDK or filesystem call and does not independently certify a live inspection as effect-free."
+  ],
+  "pending": [
+    "Keep current registration and source guards intact; original N12 remains UNKNOWN and is not replayed or substituted on another account.",
+    "Any future normal compatibility release needs complete actual closure/native fixture qualification, legacy and schema3 cases, exact original disk-map before/after evidence, and retained job identities. None occurred here.",
+    "J1 qualified fallback work remains a separate new task identity and cannot be reported as completion of original N12."
+  ],
+  "actions": {
+    "H_calls": 0,
+    "native_executions": 0,
+    "provider_calls": 0,
+    "registry_writes": 0,
+    "deployments": 0,
+    "old_job_replays": 0,
+    "Git_ref_mutations": 0,
+    "ordinary_Git_blobs_only": true
+  }
+}

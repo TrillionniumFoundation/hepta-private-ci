@@ -1,0 +1,463 @@
+{
+  "schema": "hepta.J1.fixed-lambda-family-independent-delivery.v1",
+  "status": "COMPLETE_EXACT_ANALYTIC_EXTENSION_NO_NEW_EXPERIMENT",
+  "supersedes_progress": "556550d8c1fb50786a7bccdd6a7939122fff7cf4",
+  "artifacts": {
+    "checker": {
+      "bytes": 19907,
+      "sha256": "f5826894f253bc5482dd99585c2247186957762f58f8a8337a265e1e1330450b",
+      "git_blob": "47e875dcca826a88bd8068a810bc6fdcde4e4fef",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 444763,
+      "sha256": "96a3da3252ce1972588ffdb9bff908198933d7ce2abfcbbe524e049bc493b692",
+      "git_blob": "2347d232fbd23e7bd5c06892798c929c00bd1b56",
+      "normal_fullfetch": true
+    },
+    "proof": {
+      "bytes": 16309,
+      "sha256": "c9f22a8bc3724d205a310b2f1dd262d3c7017cdaf3b072951fd788a9dd8fcf29",
+      "git_blob": "d7c4e2a421af81ec3355ae15e8805871b93bef50",
+      "normal_fullfetch": true
+    }
+  },
+  "entry": "fixedLambdaPortfolioBound(rawRoots, core, ndu, codec, oldResult, I)",
+  "integrity_factory": "2c76f3d4ad021e2bfc15327d92137917e8e503c6",
+  "exact_source_inputs": {
+    "raw_roots": {
+      "bytes": 280644,
+      "sha256": "85ee95efe8a7208c20e8fd36c38ade7e8ceae96a13fdecf361cbeae51d78b193",
+      "git_blob": "4946c4e75e1610fa5ba10e2afbb22fcb1a36cced"
+    },
+    "final_joint_core": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "original_ndu": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "original_codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "prior_lambda1_certificate": {
+      "bytes": 29754,
+      "sha256": "7a143c57392ac331f8f513b35201fe527daa7ec1514ba1a0e365c0bfb817a7bd",
+      "git_blob": "49851b2114e1c68d8737f8676d251ee8e1e07d44"
+    }
+  },
+  "exact_checks": 1371,
+  "prices": 3,
+  "context_price_rows": 48,
+  "cohorts": 6,
+  "inverse_certificates": 150,
+  "exact_inverse_comparisons": 12000,
+  "independent_Q32_threshold_comparisons": 96,
+  "findings": [
+    {
+      "lambda": [
+        "1",
+        "1"
+      ],
+      "child_floor_CE_cap": [
+        "36205",
+        "65536"
+      ],
+      "child_floor_NDU_interval": [
+        [
+          "591688660322568346493543",
+          "1208925819614629174706176"
+        ],
+        [
+          "73961082540321043311693",
+          "151115727451828646838272"
+        ]
+      ],
+      "unrestricted_child_NDU_interval": [
+        [
+          "326099221116557364887999",
+          "604462909807314587353088"
+        ],
+        [
+          "652198442233114729775999",
+          "1208925819614629174706176"
+        ]
+      ],
+      "excluded_contexts": [
+        "P03_26",
+        "P26_30",
+        "P28_23",
+        "P32_07",
+        "P02_13",
+        "P11_21",
+        "P04_26",
+        "P07_18",
+        "P06_02",
+        "P09_01",
+        "P14_03",
+        "P08_25",
+        "P15_11",
+        "P16_02",
+        "P12_05",
+        "P22_105"
+      ],
+      "not_excluded_contexts": [],
+      "unrestricted_child_excluded": [
+        "P03_26",
+        "P26_30",
+        "P28_23",
+        "P32_07",
+        "P02_13",
+        "P11_21",
+        "P04_26",
+        "P07_18",
+        "P06_02",
+        "P09_01",
+        "P14_03",
+        "P08_25",
+        "P15_11",
+        "P16_02",
+        "P12_05",
+        "P22_105"
+      ],
+      "raw_joint_quality_boundary": [
+        "5546378075",
+        "8589934592"
+      ],
+      "boundary_inclusive": true
+    },
+    {
+      "lambda": [
+        "1",
+        "2"
+      ],
+      "child_floor_CE_cap": [
+        "203629",
+        "262144"
+      ],
+      "child_floor_NDU_interval": [
+        [
+          "829311296193996319501465",
+          "1208925819614629174706176"
+        ],
+        [
+          "414655648096998159750733",
+          "604462909807314587353088"
+        ]
+      ],
+      "unrestricted_child_NDU_interval": [
+        [
+          "429350293594942979858439",
+          "604462909807314587353088"
+        ],
+        [
+          "858700587189885959716879",
+          "1208925819614629174706176"
+        ]
+      ],
+      "excluded_contexts": [
+        "P03_26",
+        "P26_30",
+        "P08_25"
+      ],
+      "not_excluded_contexts": [
+        "P28_23",
+        "P32_07",
+        "P02_13",
+        "P11_21",
+        "P04_26",
+        "P07_18",
+        "P06_02",
+        "P09_01",
+        "P14_03",
+        "P15_11",
+        "P16_02",
+        "P12_05",
+        "P22_105"
+      ],
+      "unrestricted_child_excluded": [],
+      "raw_joint_quality_boundary": [
+        "6563699811",
+        "8589934592"
+      ],
+      "boundary_inclusive": true
+    },
+    {
+      "lambda": [
+        "1",
+        "4"
+      ],
+      "child_floor_CE_cap": [
+        "931693",
+        "1048576"
+      ],
+      "child_floor_NDU_interval": [
+        [
+          "59172018661467706448441",
+          "75557863725914323419136"
+        ],
+        [
+          "946752298583483303175057",
+          "1208925819614629174706176"
+        ]
+      ],
+      "unrestricted_child_NDU_interval": [
+        [
+          "240304845301797153757183",
+          "302231454903657293676544"
+        ],
+        [
+          "961219381207188615028733",
+          "1208925819614629174706176"
+        ]
+      ],
+      "excluded_contexts": [],
+      "not_excluded_contexts": [
+        "P03_26",
+        "P26_30",
+        "P28_23",
+        "P32_07",
+        "P02_13",
+        "P11_21",
+        "P04_26",
+        "P07_18",
+        "P06_02",
+        "P09_01",
+        "P14_03",
+        "P08_25",
+        "P15_11",
+        "P16_02",
+        "P12_05",
+        "P22_105"
+      ],
+      "unrestricted_child_excluded": [],
+      "raw_joint_quality_boundary": [
+        "7062624003",
+        "8589934592"
+      ],
+      "boundary_inclusive": true
+    }
+  ],
+  "global": [
+    {
+      "lambda": [
+        "1",
+        "1"
+      ],
+      "split": "train",
+      "pure_STOP_interval": [
+        [
+          "5043067230345856732366219",
+          "9671406556917033397649408"
+        ],
+        [
+          "5043067230345856732366227",
+          "9671406556917033397649408"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "4827606913644085317946879",
+        "9671406556917033397649408"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "53865079175442853604835",
+          "2417851639229258349412352"
+        ],
+        [
+          "107730158350885707209679",
+          "4835703278458516698824704"
+        ]
+      ],
+      "conclusion": "EXCLUDED_BY_GLOBAL_UPPER_BOUND"
+    },
+    {
+      "lambda": [
+        "1",
+        "1"
+      ],
+      "split": "eval",
+      "pure_STOP_interval": [
+        [
+          "1246931273450772072146623",
+          "2417851639229258349412352"
+        ],
+        [
+          "1246931273450772072146625",
+          "2417851639229258349412352"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "4786622443930945102046111",
+        "9671406556917033397649408"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "201102649872143186540381",
+          "9671406556917033397649408"
+        ],
+        [
+          "201102649872143186540399",
+          "9671406556917033397649408"
+        ]
+      ],
+      "conclusion": "EXCLUDED_BY_GLOBAL_UPPER_BOUND"
+    },
+    {
+      "lambda": [
+        "1",
+        "2"
+      ],
+      "split": "train",
+      "pure_STOP_interval": [
+        [
+          "89158433759425111046673",
+          "151115727451828646838272"
+        ],
+        [
+          "713267470075400888373385",
+          "1208925819614629174706176"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "2937177142689766502609507",
+        "4835703278458516698824704"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "-84107262388162949115971",
+          "4835703278458516698824704"
+        ],
+        [
+          "-10513407798520368639495",
+          "604462909807314587353088"
+        ]
+      ],
+      "conclusion": "NOT_EXCLUDED_BY_THIS_GLOBAL_UPPER_BOUND"
+    },
+    {
+      "lambda": [
+        "1",
+        "2"
+      ],
+      "split": "eval",
+      "pure_STOP_interval": [
+        [
+          "5650973272300378225305715",
+          "9671406556917033397649408"
+        ],
+        [
+          "5650973272300378225305723",
+          "9671406556917033397649408"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "1464277194528533925485075",
+        "2417851639229258349412352"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "-206135505813757476634585",
+          "9671406556917033397649408"
+        ],
+        [
+          "-206135505813757476634565",
+          "9671406556917033397649408"
+        ]
+      ],
+      "conclusion": "NOT_EXCLUDED_BY_THIS_GLOBAL_UPPER_BOUND"
+    },
+    {
+      "lambda": [
+        "1",
+        "4"
+      ],
+      "split": "train",
+      "pure_STOP_interval": [
+        [
+          "6036867299740357924007705",
+          "9671406556917033397649408"
+        ],
+        [
+          "6036867299740357924007713",
+          "9671406556917033397649408"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "6646622793108195790834533",
+        "9671406556917033397649408"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "-152438873341959466706707",
+          "2417851639229258349412352"
+        ],
+        [
+          "-304877746683918933413403",
+          "4835703278458516698824704"
+        ]
+      ],
+      "conclusion": "NOT_EXCLUDED_BY_THIS_GLOBAL_UPPER_BOUND"
+    },
+    {
+      "lambda": [
+        "1",
+        "4"
+      ],
+      "split": "eval",
+      "pure_STOP_interval": [
+        [
+          "5981795927727477259635881",
+          "9671406556917033397649408"
+        ],
+        [
+          "5981795927727477259635889",
+          "9671406556917033397649408"
+        ]
+      ],
+      "registered_global_actual_interval_upper_bound": [
+        "6643082302026093006360289",
+        "9671406556917033397649408"
+      ],
+      "free_minus_global_envelope_interval": [
+        [
+          "-82660796787326968340551",
+          "1208925819614629174706176"
+        ],
+        [
+          "-661286374298615746724385",
+          "9671406556917033397649408"
+        ]
+      ],
+      "conclusion": "NOT_EXCLUDED_BY_THIS_GLOBAL_UPPER_BOUND"
+    }
+  ],
+  "independent_algebra_peer": {
+    "agent": "/root/policy_geometry_r20",
+    "scope": "Child polynomial, root endpoint choice, B_hi monotonic propagation, exact dyadic Q32 caps, distinction between floor-preserving B and unrestricted-child A.",
+    "raw16_classification_recomputed_by_peer": false,
+    "condition_integrated": "Bind actual original inverse80 ceiling implementation for comparison to actual evaluator upper endpoints."
+  },
+  "scope": {
+    "profile": "implicit_cubic_q8over9",
+    "raw_root_rounding": "Every new price recomputed by BigInt ties-even Q32; no unrounded raw root substituted.",
+    "current_three_probability_laws": "All covered directly. No TV approximation required.",
+    "endpoint_interpretation": "Upper relaxation, not neural attainability; bounding envelope low endpoint is not an actual model lower bound.",
+    "pure_STOP": "Counterfactual root-action enlargement; not admitted by current positive-coverage laws.",
+    "child_floor_scope": "At half price the three excluded contexts depend on keeping child floor. If child pureSTOP also admitted, half price has no exclusion from A.",
+    "not_excluded": "No claim of feasible gain, model/domain/quality/ball success or mean-arm outcome.",
+    "no_new_native": true,
+    "no_model": true,
+    "no_optimizer": true,
+    "no_changed_prices": true,
+    "no_changed_refs": true,
+    "root_classes": "All16 fixed raw four-input tuples pairwise distinct; per-context8-way aggregation justified by final core root_key.",
+    "raw_files": "Prior2099qualification reused; current pass reconstructs joint qualities and new prices without claiming new raw media decoding.",
+    "previous_unknown_N12": "Unchanged; no replay or retirement."
+  }
+}

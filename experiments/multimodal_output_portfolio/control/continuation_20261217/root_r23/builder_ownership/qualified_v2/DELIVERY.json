@@ -1,0 +1,172 @@
+{
+  "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.native-delivery.v2",
+  "status": "SOURCE_AND_434_STATIC_CHECKS_COMPLETE_AWAITING_FINAL_INDEPENDENT_PEER_AND_ROOT_NATIVE",
+  "supersedes_for_dispatch": "e51aba565cde374ec5fbec2742cf2993dd1e842d",
+  "original_failure_retained": true,
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "fixed_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "artifacts": {
+    "source_delivery": {
+      "bytes": 3893,
+      "sha256": "918295872afc93ca8e6821fa7e13060f71bb2938fcb38a93f06cadf429d8874b",
+      "git_blob": "a86e5862741862956a65470dceea4d2587f21d69"
+    },
+    "product": {
+      "bytes": 14798,
+      "sha256": "0c14a6ab6cae8703dfd878b5f24811b4a006d147eaa8138bcf14d73ecb3c8d36",
+      "git_blob": "9b84149bb2fa08d79305ce5b3db928615a747f94"
+    },
+    "test": {
+      "bytes": 6472,
+      "sha256": "17f594edb3d613c2aef5e3c81d59ea0eec7093d738f5b240901ba768ab9f4a85",
+      "git_blob": "2cbbfe77cc3f7a96ad70431594afbf0f3e4a7ba1"
+    },
+    "delta_patch": {
+      "bytes": 2455,
+      "sha256": "a3fdc2c4e99d119681a5441aa8f643e44758faadfce3f3591a635a34c5b8f665",
+      "git_blob": "f2a20667ea341603245e57d857eb872436513ed9"
+    },
+    "full_patch": {
+      "bytes": 12377,
+      "sha256": "a41c94b792bc2488817076320c852597ef6c580068557e2f44fd31853a62e118",
+      "git_blob": "f8376fa9b068bf7833e255931c1161ae0ed5024b"
+    },
+    "carrier": {
+      "bytes": 30551,
+      "sha256": "33e701c3c75986d7b58ab9647b5ef3292d713eee29fef468fd9914d7bf0427f3",
+      "git_blob": "f301e2b6c4b0536a6bb28c3e9f3808a50f964257"
+    },
+    "carrier_diff": {
+      "bytes": 1106,
+      "sha256": "df866c6fcc30663a947ee3ea48dfb4dff1373e41d2dcd137b1eee7cdc037d61c",
+      "git_blob": "d47e5ec9798b53dcf1d1fbae082133617fa6f83f"
+    },
+    "input": {
+      "bytes": 112023,
+      "sha256": "a0b37decd10d3e63d9251c223b4e02799c77a95e1583c5fedef25dc402515643",
+      "git_blob": "b2618d05106793cb2020d8c1b06381d1539bb6c5"
+    },
+    "request": {
+      "bytes": 152035,
+      "sha256": "61fbe1ea120a8a320f4a544e9e2eacbfc9de613cf88a0c5471168ef36ff8bb06",
+      "git_blob": "f2a620a40000c9ebf4ff1637c7714f8ae4fea06b"
+    },
+    "checker": {
+      "bytes": 11851,
+      "sha256": "f107ec8043f477c3e27795b5f02783822c75e0a6fe5a643bdedff83298df931a",
+      "git_blob": "de92925dec301fa683c3cf5154c48125e2526c97"
+    },
+    "check_result": {
+      "bytes": 3860,
+      "sha256": "731ef7e37550ab3e56940e0f41ef39ebaaa859d01c79b6d4010a17bdc89452b9",
+      "git_blob": "e0f7c2a05e8173c3fcc48024dc6d108fce6d8fdd"
+    },
+    "input_map": {
+      "bytes": 7282,
+      "sha256": "99c5ab2e3117681b7c771ab30d843b113923554d9de918e903cb84fd0f5878ce",
+      "git_blob": "37f17b691cd3ba6fe15a77023b129151df241e4f"
+    },
+    "review": {
+      "bytes": 4913,
+      "sha256": "08d27af6093c9bd5c01db1acdac9f40437cbfab1f55d6367686fab354b1b5ea0",
+      "git_blob": "06ad13db3683c8c8681633473a8a91958f1b2be6"
+    },
+    "worker_diff": {
+      "bytes": 397,
+      "sha256": "2a1a4100e5e1f659765b560756160111f0121310b596aafff45df8c7e766a9d1",
+      "git_blob": "653ef63e4de9dd6fc09bbd3806b526335ca16ba4"
+    }
+  },
+  "worker": {
+    "bytes": 11762,
+    "sha256": "21d62740550c4ad7d58c65ffc3fde85263e1839eedb89119a8b9c3c3f5161925",
+    "git_blob": "225d793caef70468a1cd1771531c437760e17344"
+  },
+  "request_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v2",
+  "idempotency_key": "ndu-r23-builder-ownership-native-v2-33e701c3c759-a0b37decd10d",
+  "source_delta_counts": {
+    "product": {
+      "add": 1,
+      "del": 1
+    },
+    "test": {
+      "add": 8,
+      "del": 0
+    }
+  },
+  "carrier_delta_counts": {
+    "add": 2,
+    "del": 2
+  },
+  "test_methods": {
+    "old_positive": {
+      "tests": [
+        "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code",
+        "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code"
+      ]
+    },
+    "old_negative": {
+      "tests": [
+        "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+        "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn"
+      ]
+    },
+    "after": {
+      "tests": [
+        "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code",
+        "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code",
+        "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+        "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn"
+      ]
+    }
+  },
+  "expected_counts": {
+    "selected_method_invocations": 8,
+    "real_compile_helper_calls": 6,
+    "real_stop_helper_calls": 4,
+    "actual_tiny_Python_children": 4,
+    "fully_mocked_stop": 2,
+    "physical_fixture_files": 16
+  },
+  "checks": {
+    "delta": 92,
+    "inherited": 342,
+    "total": 434
+  },
+  "replay": {
+    "signature": "checkBuilderNativeV2(blobs,I,applyOne,baseNativeChecker,sourceChecker,treeChecker)",
+    "input_map": "37f17b691cd3ba6fe15a77023b129151df241e4f",
+    "expected": "e0f7c2a05e8173c3fcc48024dc6d108fce6d8fdd"
+  },
+  "failed_native_v1": {
+    "job": "1a29cfacbc3-d253-90df",
+    "result": "995714650d5a7b10c129e3af199975a22ef08613",
+    "manifest": "cdad7d0db4867f98a666aafc3f96943dd156dcf1",
+    "after_worker": "e3f40e351d51510885f4036009bd1cef8c8a3249",
+    "observations": "fd1fb6f02d575453ecba678630ed8e0091afa82f",
+    "rejected_receipt": "a15c685cdf8bf8d532728723dfc162a454f0304e",
+    "old_positive_pass": 2,
+    "old_specified_failures": 2,
+    "after_method_pass": 4,
+    "zero_skip": true,
+    "parent_gate_failed": "finite original helper accounting",
+    "cpu_seconds": -8.673617379884035e-19,
+    "fmt_reached": false
+  },
+  "revision": "Separately subtract user and system RUSAGE_CHILDREN counters before addition. No clamp/tolerance. Existing no-spawn test has a deterministic identical-counter fixture and exact zero assertion. Parent gate stronger; worker changes only one ROOT line to match carrier/INPUT, resources unchanged.",
+  "all_new_blobs_normal_git_full_readback": true,
+  "Python_or_Rust_execution": false,
+  "H_calls": 0,
+  "refs_changed": false,
+  "remaining": "Independent delta peer, then one ROOT-only native run of this exact INPUT/REQUEST; require original old2/old2/after4 and actual fmt/source identity gates. Fresh current-main preimage/new-test absence before publication. No native v2 result is asserted.",
+  "rejects_undispatched_draft": {
+    "delivery": "91e74f66dd683e7f5e89478cb53870af01ac24d5",
+    "input": "2060e82b2dadb283c0f69fe24c0d7c9299c0cda9",
+    "request": "01febd8a7af0b6884c184ae902d2d6f1791886b7",
+    "reason": "Independent peer found old worker ROOT=v1 while carrier/INPUT ROOT=v2; no H dispatch occurred. Final worker one-line ROOT correction and independent triple-ROOT gate required."
+  },
+  "worker_delta_counts": {
+    "add": 1,
+    "del": 1
+  }
+}

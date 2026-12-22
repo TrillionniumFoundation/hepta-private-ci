@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.BUILD_PROCESS_OWNERSHIP_01.independent-source-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "status": "NO_BLOCKING_SOURCE_DEFECT_WITH_EXPLICIT_EXCLUSIVE_WAITER_PREMISE",
+  "source_DEL": "01bdb983281353c2cf256a746ca321db0fd8f131",
+  "before": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+  "after": "274282728ec5243717f97323ff1c28c9a51eed83",
+  "tests": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+  "exact_patch": "c7f907403daca8eb35af45e8a059772b6d161f51",
+  "full_tree_absence": "8b1397bc20c9be7eaacb6d320a7093b04c1609cf",
+  "static_replay": {
+    "bytes": 3872,
+    "sha256": "478f979f0b5bc98cd5bd28a82606edd331733de7d997c8ed48cc51cd90e6c403",
+    "git_blob": "9113adc36872462755ad6ca4e4a2570e4b833553",
+    "normal_fullfetch": true
+  },
+  "static_checks": 212,
+  "reviewed_full_texts": [
+    "old13229B builder",
+    "new14794B builder",
+    "new5909B real-function test",
+    "11716B exact two-path patch",
+    "55561B complete connected-tree absence evidence",
+    "6045B static checker",
+    "5162B author source review"
+  ],
+  "conclusion": "The candidate repairs the specific old ordering defect without changing the compiler command, package protocol or scientific work. Every mutating process-group signal in stop_compiler now precedes its only leader reap. compile_once retains that leader through normal completion and funnels both normal and exceptional paths through cleanup. This is ready for a bounded actual real-function qualification carrier; no native qualification or canonical publication is claimed yet.",
+  "ownership_reasoning": [
+    "start_new_session=True makes the compiler the leader of a private session/process group. With default SIGCHLD and no external waiter/reaper for this child throughout the lifecycle, an exited-but-unreaped leader retains its numeric PID and therefore prevents that same identifier being recycled before the final group signal.",
+    "The pre-spawn guard rejects missing waitid/WNOWAIT capability and nondefault SIGCHLD. This enforces a necessary runtime condition; it cannot prove that arbitrary other threads do not concurrently reap the child.",
+    "wait_compiler_leader observes only WEXITED|WNOHANG|WNOWAIT. Its timeout path does not reap. No process.wait or process.poll remains in compile_once before cleanup.",
+    "stop_compiler first rejects an already populated returncode, then performs a WNOWAIT ownership observation. Detected ChildProcessError propagates before any mutating signal. This is fail-closed detection, not synchronization against a concurrent reaper violating the documented premise between observation and signal.",
+    "SIGTERM is followed by at most3seconds of nonreaping observation, then SIGKILL while the leader remains owned, then the sole process.wait(timeout=3). Even a leader that exited0 before cleanup stays unreaped through both signals, so its original status is retained.",
+    "After the sole reap, only killpg(PGID,0) read-only existence probes remain. PID reuse can create an ambiguous existence observation and make cleanup conservatively fail; it never triggers another mutating signal.",
+    "Normal leader return no longer skips cleanup. An unconfirmed cleanup is rejected before the normal compile success path or subsequent packaging can continue. The existing actual nonzero return remains a native-compilation failure."
+  ],
+  "path_review": [
+    {
+      "path": "normal0",
+      "source_behavior": "Nonreaping observation; final cleanup; actual returncode0 retained; success only if group cleanup confirmed.",
+      "planned_native_coverage": "Tiny real Python child prints one line; full stdout/stderr and actual exit0 checked."
+    },
+    {
+      "path": "normal23",
+      "source_behavior": "Same final cleanup; actual returncode23 retained; native compilation failed RuntimeError.",
+      "planned_native_coverage": "Tiny real Python child exits23."
+    },
+    {
+      "path": "work timeout or post-spawn BaseException",
+      "source_behavior": "Record original timed_out/interrupted classification, rethrow original error after finally cleanup; final receipt stores known or unknown child exit without polling early.",
+      "planned_native_coverage": "Source control-flow review only in the frozen four-method plan; do not label this a measured real timeout/interrupt experiment."
+    },
+    {
+      "path": "pre-spawn guard or Popen failure",
+      "source_behavior": "No owned child cleanup attempted; final receipt records not_started and unknown exit; original exception propagates.",
+      "planned_native_coverage": "Synthetic SIGCHLD disposition/Popen counterexample checks refusal before spawn."
+    },
+    {
+      "path": "known released leader or detected external reaping",
+      "source_behavior": "No mutating group signal after detection; cleanup unconfirmed is not accepted.",
+      "planned_native_coverage": "Ordering mock witnesses the old forbidden post-reap mutation; no attempt to induce real PID reuse."
+    }
+  ],
+  "test_semantics": {
+    "old_positive_methods": 2,
+    "old_specified_semantic_failures": 2,
+    "after_methods": 4,
+    "source_import": "Complete actual builder module, real compile_once and stop_compiler; main/rustc/model never invoked by these tests.",
+    "ordering_counterexample": "CompletedChild and kernel/time primitives are explicitly mocked. Old code performs SIGTERM then wait/reap and reaches the next SIGKILL; the mocked killpg raises the exact BUILD-PROCESS-OWNERSHIP-01 post-reap sentinel. Candidate executes both mutating signals before one reap.",
+    "guard_counterexample": "Only getsignal observation and Popen are mocked. Old compile_once calls Popen and then returns nonzero; assertion observes spawn count1 and fails with the missing-pre-spawn-guard sentinel. Candidate calls no Popen and emits the specific ownership RuntimeError.",
+    "positive_control_scope": "Actual synthetic Python children, not an extracted imitation of the builder helper or Rust compiler success.",
+    "old_negative_scope": "Deterministic lifecycle ordering/guard tests, not an OS PID-reuse experiment, not a native sandbox proof.",
+    "no_new_skip": true,
+    "currently_executed": false
+  },
+  "unchanged_scope": {
+    "imports_and_source_lists": true,
+    "entire_main_and_packaging_byte_identical": true,
+    "native_flags_and_original_Rust195_constraint_unchanged": true,
+    "work_timeout_seconds": 180,
+    "cleanup_wait_caps_seconds": [
+      3,
+      3,
+      3
+    ],
+    "original_resource_limits_not_widened": true,
+    "model_or_training_work": 0,
+    "historical_archives_and_protocols_unchanged": true
+  },
+  "explicit_limits": [
+    "Linux-specific guard matches the existing Linux x86_64 CLI gate; no portable/Windows fallback is claimed.",
+    "Default SIGCHLD must remain compatible with exclusive ownership across the lifecycle; external reapers or concurrent signal-disposition interference violate this caller contract.",
+    "Process-group cleanup does not claim to capture descendants that deliberately establish another session or process group.",
+    "A wait timeout, failed kill or ambiguous post-reap group probe may leave cleanup unconfirmed. The code rejects success and retains logs/source instead of broadening permission or signalling a known-unowned group.",
+    "The frozen four-method gate does not actually exercise an OS timeout or KeyboardInterrupt after spawn; its exception-path coverage is source-level.",
+    "This patch does not claim to fix other whole-builder concerns such as general output quotas, hostile directories or atomic archive publication."
+  ],
+  "remaining_for_ROOT": [
+    "Prepare and independently source-review one bounded qualification carrier with old2positive/old2specifiednegative/after4zero-skip, complete stdout/stderr, retained real receipts and no Rust/model.",
+    "Run mandatory actual original just fmt selector and verify all tested source bytes stay equal; do not run tests after formatting.",
+    "Before canonical publication, match fresh current-main preimage and new-test absence; fixed22e9 absence alone is not a current lease."
+  ],
+  "reviewer_execution": {
+    "Python_compile_or_execution": false,
+    "Rust": false,
+    "H_calls": 0,
+    "PID_reuse_experiment": false,
+    "refs_changed": false,
+    "tool_permissions_or_host_limits_changed": false
+  }
+}

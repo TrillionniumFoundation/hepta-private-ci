@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.coretab.saved-fixture-independent-check.v1",
+  "checks": 30787,
+  "input_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "decoded": {
+    "compressed_bytes": 140585,
+    "payload_bytes": 256644,
+    "blocks": 8,
+    "adler32": 391348650,
+    "members": 19,
+    "staged_bytes": 190422
+  },
+  "auc": {
+    "method": "Independent exact integer positive-negative pair counts and independent average ranks over saved IEEE754 binary64 scores; ties count one half; no model calls",
+    "folds": [
+      {
+        "fold": 0,
+        "rows": 668,
+        "positive": 95,
+        "negative": 573,
+        "wins": 44694,
+        "ties": 9741,
+        "numerator": 99129,
+        "denominator": 108870,
+        "reduced_numerator": "173",
+        "reduced_denominator": "190",
+        "auc": 0.9105263157894737
+      },
+      {
+        "fold": 1,
+        "rows": 667,
+        "positive": 94,
+        "negative": 573,
+        "wins": 49278,
+        "ties": 4584,
+        "numerator": 103140,
+        "denominator": 107724,
+        "reduced_numerator": "45",
+        "reduced_denominator": "47",
+        "auc": 0.9574468085106383
+      },
+      {
+        "fold": 2,
+        "rows": 666,
+        "positive": 94,
+        "negative": 572,
+        "wins": 40040,
+        "ties": 13728,
+        "numerator": 93808,
+        "denominator": 107536,
+        "reduced_numerator": "41",
+        "reduced_denominator": "47",
+        "auc": 0.8723404255319149
+      },
+      {
+        "fold": 3,
+        "rows": 666,
+        "positive": 94,
+        "negative": 572,
+        "wins": 47476,
+        "ties": 6292,
+        "numerator": 101244,
+        "denominator": 107536,
+        "reduced_numerator": "177",
+        "reduced_denominator": "188",
+        "auc": 0.9414893617021277
+      },
+      {
+        "fold": 4,
+        "rows": 666,
+        "positive": 94,
+        "negative": 572,
+        "wins": 48620,
+        "ties": 5139,
+        "numerator": 102379,
+        "denominator": 107536,
+        "reduced_numerator": "102379",
+        "reduced_denominator": "107536",
+        "auc": 0.9520439666716263
+      }
+    ],
+    "pooled": {
+      "rows": 3333,
+      "positive": 471,
+      "negative": 2862,
+      "wins": 1206599,
+      "ties": 39484,
+      "numerator": 2452682,
+      "denominator": 2696004,
+      "reduced_numerator": "1226341",
+      "reduced_denominator": "1348002",
+      "auc": 0.9097471665472306
+    },
+    "cv_auc": 0.9267693756411562
+  },
+  "binary": {
+    "oof": {
+      "path": "OOF_LOGITS.f64le",
+      "bytes": 26664,
+      "sha256": "536f574a36ae664a7b33c220eaf1e201d1e7f3870da77f1c439a7e53c2baab26",
+      "git_blob": "7386228c69f1b387dec14bef8448a4364ff268da",
+      "connector_direct_bytes": true
+    },
+    "folds": [
+      {
+        "path": "FOLD_0_LOGITS.f64le",
+        "bytes": 5344,
+        "sha256": "c7fe075ff3c60be550052161b7504f705429dda815511cc261550f39d8b8bf7f",
+        "git_blob": "f3331722d511e4308495e6b07931befec8a1ac26",
+        "connector_direct_bytes": true,
+        "recoding": null
+      },
+      {
+        "path": "FOLD_1_LOGITS.f64le",
+        "bytes": 5336,
+        "sha256": "e9ec62f0691e3455218b61490d0072205d17c8cf61971250f31b301a40d4bf94",
+        "git_blob": "1a9f72c3b7fa501367ef13f831b646c10853864e",
+        "connector_direct_bytes": true,
+        "recoding": null
+      },
+      {
+        "path": "FOLD_2_LOGITS.f64le",
+        "bytes": 5328,
+        "sha256": "666cbe0abfa0e98da12abc199f445efe8491230c53bd6376b614d9298d18fdf3",
+        "git_blob": "612793b564ea1f23f21fd24b6a7417e58a43c548",
+        "connector_direct_bytes": false,
+        "recoding": {
+          "returned_bytes": 8005,
+          "returned_sha256": "7ad44b39b82cffe5ad3b394ad3b4935fba7f8ab587578a781ecc4da33059ae1f",
+          "observed_byte_values": 190,
+          "scope": "Character-recoded connector response; exact OOF slice independently matches original fixed-tree and manifest pins. No claim direct base64 decoded to original bytes."
+        }
+      },
+      {
+        "path": "FOLD_3_LOGITS.f64le",
+        "bytes": 5328,
+        "sha256": "d5057a9e4d023ecf1918ddee66bed2ca7b8689661059e57040ebca872bf7d773",
+        "git_blob": "60eb2b671ad5baea85c62276f410736df6d1e868",
+        "connector_direct_bytes": false,
+        "recoding": {
+          "returned_bytes": 7990,
+          "returned_sha256": "c806633a06aba435886916652b5c5dd671871199f8ee8aca84ad7e6d80a3c47a",
+          "observed_byte_values": 218,
+          "scope": "Character-recoded connector response; exact OOF slice independently matches original fixed-tree and manifest pins. No claim direct base64 decoded to original bytes."
+        }
+      },
+      {
+        "path": "FOLD_4_LOGITS.f64le",
+        "bytes": 5328,
+        "sha256": "ad0f45e27e635ec5ded9a55c0384e727be935ccdfdf132e572055eb9845dc9c8",
+        "git_blob": "59c880e6647a36f692e242067f4a94de4aed50ab",
+        "connector_direct_bytes": true,
+        "recoding": null
+      }
+    ],
+    "original_lossless_transport_supplement_members_verified": 13
+  },
+  "original_receipts": {
+    "job_id": "525ebf5e-9b77-4128-bd95-1e6c16c09911",
+    "terminal": "succeeded",
+    "exit_code": 0,
+    "stopped": true,
+    "submit_attempts": 1,
+    "wall_record_interval_seconds": 2.5300750732421875,
+    "builds": 6,
+    "forwards": 5,
+    "build_rows": 16665,
+    "forward_rows": 3333
+  },
+  "scope": {
+    "new_model_calls": 0,
+    "new_optimizer_steps": 0,
+    "new_native_processes": 0,
+    "original_author_oof_logits_available": false,
+    "original_network_npz_not_independently_reexecuted": true,
+    "original_archive_zip_not_redecoded": true,
+    "no_new_generalization_or_global_ndu_result": true,
+    "observed_package_versions_not_author_version_lock": true,
+    "all3333_development_rows_previously_exposed": true
+  }
+}

@@ -1,0 +1,265 @@
+diff --git a/tools/hcsn/reflected_comparison_20261221/build_package.py b/tools/hcsn/reflected_comparison_20261221/build_package.py
+--- a/tools/hcsn/reflected_comparison_20261221/build_package.py
++++ b/tools/hcsn/reflected_comparison_20261221/build_package.py
+@@ -46,8 +46,31 @@
+     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+ 
+ 
++def require_compiler_ownership():
++    """Linux lifecycle: this caller must exclusively wait/reap the compiler PID."""
++    if (not all(hasattr(os, name) for name in ("waitid", "P_PID", "WEXITED", "WNOHANG", "WNOWAIT"))
++            or signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL):
++        raise RuntimeError("compiler cleanup requires default SIGCHLD and exclusive child ownership")
++
++
++def wait_compiler_leader(process, timeout):
++    """Observe the leader's exit without releasing its PID/process-group identity."""
++    deadline = time.monotonic() + timeout
++    while os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is None:
++        left = deadline - time.monotonic()
++        if left <= 0:
++            raise subprocess.TimeoutExpired(process.args, timeout)
++        time.sleep(min(0.05, left))
++
++
+ def stop_compiler(process):
++    """Send every mutating group signal while the exclusively owned leader is unreaped."""
++    require_compiler_ownership()
++    if process.returncode is not None:
++        raise RuntimeError("compiler leader ownership already released")
++    # Fail closed if another waiter has already reaped this PID. No external
++    # waiter/reaper may act on this child during the entire lifecycle.
++    os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+-    """Stop only the session/process group created for this compiler attempt."""
+     result = {"process_group_id": process.pid, "signals": [],
+               "termination_confirmed": False, "leader_exit_code": None}
+ 
+@@ -64,17 +87,18 @@
+             result["signals"].append(signal.Signals(signum).name)
+         except ProcessLookupError:
+             pass
++        if signum == signal.SIGTERM:
++            try:
++                wait_compiler_leader(process, 3)
++            except subprocess.TimeoutExpired:
++                pass
++    # SIGKILL precedes the only reap, including when SIGTERM exited the leader.
++    # Subsequent signal 0 probes are read-only and never trigger another kill.
++    result["leader_exit_code"] = process.wait(timeout=3)
++    deadline = time.monotonic() + 3
++    while group_exists() and time.monotonic() < deadline:
++        time.sleep(0.05)
++    result["process_group_absent"] = not group_exists()
+-        try:
+-            process.wait(timeout=3)
+-        except subprocess.TimeoutExpired:
+-            pass
+-        deadline = time.monotonic() + 3
+-        while group_exists() and time.monotonic() < deadline:
+-            time.sleep(0.05)
+-        if not group_exists():
+-            break
+-    result.update(leader_exit_code=process.poll(),
+-                  process_group_absent=not group_exists())
+     result["termination_confirmed"] = (result["leader_exit_code"] is not None
+                                         and result["process_group_absent"])
+     return result
+@@ -91,32 +115,35 @@
+     before, usage = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
+     process = None
+     try:
++        require_compiler_ownership()
+         with (out / "BUILD_STDOUT.log").open("wb") as stdout, (out / "BUILD_STDERR.log").open("wb") as stderr:
+             process = subprocess.Popen(command, cwd=source, stdout=stdout, stderr=stderr,
+                                        start_new_session=True)
+             attempt.update(status="running", started=True, pid=process.pid,
+                            process_group_id=process.pid)
+             save(out / "BUILD_RECEIPT.json", record)
++            wait_compiler_leader(process, 180)
+-            process.wait(timeout=180)
+             attempt["status"] = "returned"
+     except BaseException as error:
+         attempt.update(status=("timed_out" if isinstance(error, subprocess.TimeoutExpired)
+                                else "interrupted" if process is not None else "not_started"),
+                        error_type=type(error).__name__, error=str(error))
++        raise
++    finally:
+         if process is not None:
+             try:
+                 attempt["termination"] = stop_compiler(process)
+             except BaseException as stop_error:
+                 attempt["termination"] = {"termination_confirmed": False,
+                     "error_type": type(stop_error).__name__, "error": str(stop_error)}
++        exit_code = process.returncode if process is not None else None
+-        raise
+-    finally:
+-        exit_code = process.poll() if process is not None else None
+         after = resource.getrusage(resource.RUSAGE_CHILDREN)
+         attempt.update(exit_code=exit_code, exit_code_known=exit_code is not None,
+             wall_seconds=time.monotonic()-before,
++            cpu_seconds=(after.ru_utime-usage.ru_utime)+(after.ru_stime-usage.ru_stime))
+-            cpu_seconds=after.ru_utime+after.ru_stime-usage.ru_utime-usage.ru_stime)
+         save(out / "BUILD_RECEIPT.json", record)
++    if not attempt["termination"]["termination_confirmed"]:
++        raise RuntimeError("native compiler cleanup unconfirmed; logs and source retained")
+     if process.returncode != 0:
+         raise RuntimeError("native compilation failed; logs and source retained")
+ 
+diff --git a/tools/hcsn/reflected_comparison_20261221/test_build_package.py b/tools/hcsn/reflected_comparison_20261221/test_build_package.py
+new file mode 100644
+--- /dev/null
++++ b/tools/hcsn/reflected_comparison_20261221/test_build_package.py
+@@ -0,0 +1,153 @@
++"""Real builder lifecycle regressions; synthetic Python children, no Rust or model."""
++import contextlib
++import importlib.util
++import os
++from pathlib import Path
++import signal
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++SOURCE = Path(__file__).with_name("build_package.py")
++SPEC = importlib.util.spec_from_file_location("build_package_under_test", SOURCE)
++MODULE = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(MODULE)
++
++
++@contextlib.contextmanager
++def fixture(name):
++    retained = os.environ.get("BUILD_PACKAGE_TEST_FIXTURES")
++    if retained:
++        directory = Path(retained).resolve() / name
++        directory.mkdir(parents=True, exist_ok=False, mode=0o700)
++        yield directory
++    else:
++        with tempfile.TemporaryDirectory(prefix="build-lifecycle-") as directory:
++            yield Path(directory)
++
++
++class CompletedChild:
++    def __init__(self, exit_code=0):
++        self.pid = 424242
++        self.args = ["synthetic-no-spawn"]
++        self.returncode = None
++        self.exit_code = exit_code
++
++    def wait(self, timeout):
++        self.returncode = self.exit_code
++        return self.returncode
++
++    def poll(self):
++        return self.returncode
++
++
++class CompilerLifecycleTests(unittest.TestCase):
++    def test_zero_exit_keeps_actual_return_code(self):
++        with fixture("zero_exit") as directory:
++            record = {"commands": []}
++            MODULE.compile_once(
++                [sys.executable, "-I", "-B", "-c", "print('compiler fixture')"],
++                directory, directory, record,
++            )
++            attempt = record["commands"][0]
++            self.assertTrue(attempt["started"])
++            self.assertEqual(attempt["status"], "returned")
++            self.assertTrue(attempt["exit_code_known"])
++            self.assertEqual(attempt["exit_code"], 0)
++            self.assertEqual((directory / "BUILD_STDOUT.log").read_bytes(), b"compiler fixture\n")
++            self.assertEqual((directory / "BUILD_STDERR.log").read_bytes(), b"")
++
++    def test_nonzero_exit_keeps_actual_return_code(self):
++        with fixture("nonzero_exit") as directory:
++            record = {"commands": []}
++            with self.assertRaisesRegex(RuntimeError, "native compilation failed"):
++                MODULE.compile_once(
++                    [sys.executable, "-I", "-B", "-c", "raise SystemExit(23)"],
++                    directory, directory, record,
++                )
++            attempt = record["commands"][0]
++            self.assertTrue(attempt["started"])
++            self.assertEqual(attempt["status"], "returned")
++            self.assertTrue(attempt["exit_code_known"])
++            self.assertEqual(attempt["exit_code"], 23)
++
++    def test_cleanup_retains_leader_until_last_mutating_group_signal(self):
++        process = CompletedChild()
++        events, clock = [], [0]
++        last_signal = [None]
++        original_wait = process.wait
++
++        def wait(timeout):
++            events.append(("reap", timeout))
++            return original_wait(timeout)
++
++        def observe(kind, pid, flags):
++            self.assertEqual(kind, MODULE.os.P_PID)
++            self.assertEqual(pid, process.pid)
++            self.assertTrue(flags & MODULE.os.WNOWAIT)
++            self.assertIsNone(process.returncode)
++            events.append(("observe", pid))
++            return object()
++
++        def killpg(pid, signum):
++            self.assertEqual(pid, process.pid)
++            if signum:
++                self.assertIsNone(
++                    process.returncode,
++                    "BUILD-PROCESS-OWNERSHIP-01 mutating group signal after leader reap",
++                )
++                last_signal[0] = signum
++                events.append(("signal", signum))
++            elif last_signal[0] == signal.SIGKILL:
++                raise ProcessLookupError("original group gone")
++            # A group observed after releasing the PID may have a different
++            # owner. The old algorithm must not send it another mutating signal.
++
++        def monotonic():
++            clock[0] += 1
++            return clock[0]
++
++        process.wait = wait
++        with mock.patch.object(MODULE.signal, "getsignal", return_value=signal.SIG_DFL), \
++             mock.patch.object(MODULE.os, "waitid", side_effect=observe), \
++             mock.patch.object(MODULE.os, "killpg", side_effect=killpg), \
++             mock.patch.object(MODULE.time, "monotonic", side_effect=monotonic), \
++             mock.patch.object(MODULE.time, "sleep"):
++            receipt = MODULE.stop_compiler(process)
++        self.assertTrue(receipt["termination_confirmed"])
++        self.assertEqual(receipt["leader_exit_code"], 0)
++        self.assertEqual(receipt["signals"], ["SIGTERM", "SIGKILL"])
++        reap = next(i for i, event in enumerate(events) if event[0] == "reap")
++        self.assertTrue(all(i < reap for i, event in enumerate(events) if event[0] == "signal"))
++
++    def test_nondefault_sigchld_is_rejected_before_spawn(self):
++        with fixture("nondefault_sigchld") as directory:
++            record = {"commands": []}
++            process = CompletedChild(exit_code=23)
++            # Both exact counters are unchanged; sum-first arithmetic loses a low bit.
++            unchanged_usage = mock.Mock(ru_utime=1.0, ru_stime=3 * 2.0 ** -54)
++            caught = None
++            with mock.patch.object(MODULE.signal, "getsignal", return_value=signal.SIG_IGN), \
++                 mock.patch.object(MODULE.resource, "getrusage", return_value=unchanged_usage) as usage, \
++                 mock.patch.object(MODULE.subprocess, "Popen", return_value=process) as spawn:
++                try:
++                    MODULE.compile_once(["synthetic-no-spawn"], directory, directory, record)
++                except RuntimeError as error:
++                    caught = error
++            self.assertEqual(
++                spawn.call_count, 0,
++                "BUILD-PROCESS-OWNERSHIP-01 missing default SIGCHLD pre-spawn guard",
++            )
++            self.assertIsInstance(caught, RuntimeError)
++            self.assertIn("exclusive child ownership", str(caught))
++            self.assertFalse(record["commands"][0]["started"])
++            self.assertEqual(usage.call_args_list, [mock.call(MODULE.resource.RUSAGE_CHILDREN)] * 2)
++            self.assertEqual(
++                record["commands"][0]["cpu_seconds"], 0.0,
++                "BUILD-CPU-DELTA-01 unchanged child counters must report exact zero",
++            )
++
++
++if __name__ == "__main__":
++    unittest.main()

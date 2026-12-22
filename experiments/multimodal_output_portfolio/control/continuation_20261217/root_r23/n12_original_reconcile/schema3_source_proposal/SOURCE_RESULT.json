@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.schema3.stage-compatibility.static-check.v1",
+  "passed": true,
+  "checks": 76,
+  "check_labels": [
+    "whole source old dispatcher",
+    "whole source current dispatcher",
+    "whole source old resolver",
+    "whole source proposed resolver",
+    "function exists _parent",
+    "function exists _parent",
+    "unchanged existing guard _parent",
+    "function exists _regular",
+    "function exists _regular",
+    "unchanged existing guard _regular",
+    "function exists _read_file",
+    "function exists _read_file",
+    "unchanged existing guard _read_file",
+    "function exists _unique_object",
+    "function exists _unique_object",
+    "unchanged existing guard _unique_object",
+    "function exists _json_file",
+    "function exists _json_file",
+    "unchanged existing guard _json_file",
+    "function exists _parse",
+    "function exists _parse",
+    "unchanged existing guard _parse",
+    "function exists _account",
+    "function exists _account",
+    "unchanged existing guard _account",
+    "function exists _ledger_runner",
+    "function exists _ledger_runner",
+    "unchanged existing guard _ledger_runner",
+    "function exists _release_map",
+    "function exists _release_map",
+    "unchanged existing guard _release_map",
+    "function exists _routing_map",
+    "function exists _routing_map",
+    "unchanged existing guard _routing_map",
+    "function exists _identity_digest",
+    "function exists _identity_digest",
+    "unchanged existing guard _identity_digest",
+    "function exists _interpreter_target",
+    "function exists _interpreter_target",
+    "unchanged existing guard _interpreter_target",
+    "function exists _verify_release",
+    "function exists _verify_release",
+    "unchanged existing guard _verify_release",
+    "unique resolver substitution",
+    "unique resolver substitution",
+    "only two declared resolver substitutions",
+    "complete envelope used, no bare unwrap fallback",
+    "semantic map provenance boundary",
+    "actual parsed schema3 all semantic bindings",
+    "retained current release",
+    "current control still old schema2 dispatcher",
+    "current control still exact old resolver",
+    "old resolver handed incompatible schema3 envelope",
+    "current dispatcher keeps manage on retained control",
+    "original unchanged N12 observation request",
+    "actual returned error code matches first guard",
+    "N12 cannot consume unrelated observation closure",
+    "N12 retained original runner route preserved",
+    "proposed new sources intentionally fail unchanged current closure pins",
+    "whole source parsed map review",
+    "whole source actual stage request",
+    "whole source actual stage response",
+    "synthetic malformed map rejects: unknown wrapper schema",
+    "synthetic malformed map rejects: extra wrapper field",
+    "synthetic malformed map rejects: missing observation",
+    "synthetic malformed map rejects: nested schema3",
+    "synthetic malformed map rejects: execute command inserted",
+    "synthetic malformed map rejects: duplicate observation jobs",
+    "synthetic malformed map rejects: empty observation account",
+    "synthetic malformed map rejects: nonadapter source altered",
+    "synthetic malformed map rejects: interpreter identity altered",
+    "synthetic malformed map rejects: retained routing identity altered",
+    "synthetic malformed map rejects: observation directory aliases control",
+    "synthetic malformed map rejects: observation label aliases original",
+    "synthetic malformed map rejects: observation adapter unchanged",
+    "synthetic malformed map rejects: unregistered observation source"
+  ],
+  "pins": {
+    "old_dispatcher": {
+      "bytes": 25699,
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+      "git_blob": "a8ba360e41a02eee4580e59b48e4379e92a7f959"
+    },
+    "current_dispatcher": {
+      "bytes": 31582,
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "git_blob": "5a2b22066ddf3f587cda2543aa280cb5e0c3df66"
+    },
+    "old_resolver": {
+      "bytes": 9887,
+      "sha256": "5d9a33d367e2eab7f7bc9f4b448e33c6a7ede04d6a4247f67eabd834f75b97db",
+      "git_blob": "537a5e0c1407a6b3af47b19c20f869beb6ec9e03"
+    },
+    "proposed_resolver": {
+      "bytes": 10131,
+      "sha256": "81d0def27e2c95ecf083c17880dd92a4a9b2c817acdf16e7c042adf7967dcba4",
+      "git_blob": "01c6633c9acc547e2240a2f500f2553ec557c25f"
+    },
+    "map_review": {
+      "bytes": 28808,
+      "sha256": "a3e2bb434b6b506b637c3152c72da35ff470c76e743b4522164decc5bc129ae9",
+      "git_blob": "cf70848a2e231206d8e42e1687e0e4fd57e7b201"
+    },
+    "request": {
+      "bytes": 510,
+      "sha256": "0e2f295b3e9406021980d87d7574391618434970d2bbdabead6fdc10bebd7ceb",
+      "git_blob": "0170e5357632f712c5ceef8d9b8d6adfd630a8b9"
+    },
+    "response": {
+      "bytes": 557,
+      "sha256": "4279fe857d1bad6894e5f2b2acea99d6a4f8a6c62747435e01e580905c264e85",
+      "git_blob": "c55f3adb8ea6d45f708a242b37a558926a480816"
+    }
+  },
+  "root_cause": "Current outer dispatcher validates schema3 and routes manage to retained control. Its exact old resolver passes the full schema3 map to the old schema2-only _routing_map. The first rejection matches actual stage output.",
+  "original_job_id": "58791d8a-55ca-4bbc-b6ae-93944afde691",
+  "current_control_label": "private-upload-recovery-control-v1",
+  "observation_account": "qiqian",
+  "observation_job_ids": [
+    "5ca87196-bf5c-4ce3-9d65-b0e5e938c8a2"
+  ],
+  "observation_commands": [
+    "fetch",
+    "read",
+    "status"
+  ],
+  "current_map_accepts_proposed_sources": false,
+  "proposed_pair": {
+    "resolver": {
+      "bytes": 10131,
+      "sha256": "81d0def27e2c95ecf083c17880dd92a4a9b2c817acdf16e7c042adf7967dcba4",
+      "git_blob": "01c6633c9acc547e2240a2f500f2553ec557c25f"
+    },
+    "dispatcher": {
+      "bytes": 31582,
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "git_blob": "5a2b22066ddf3f587cda2543aa280cb5e0c3df66"
+    }
+  },
+  "negative_cases": [
+    {
+      "case": "unknown wrapper schema",
+      "static_JS_rejection": "schema3 envelope"
+    },
+    {
+      "case": "extra wrapper field",
+      "static_JS_rejection": "schema3 envelope"
+    },
+    {
+      "case": "missing observation",
+      "static_JS_rejection": "schema3 envelope"
+    },
+    {
+      "case": "nested schema3",
+      "static_JS_rejection": "actual retained schema2"
+    },
+    {
+      "case": "execute command inserted",
+      "static_JS_rejection": "observation fixed scope shape"
+    },
+    {
+      "case": "duplicate observation jobs",
+      "static_JS_rejection": "observation fixed scope shape"
+    },
+    {
+      "case": "empty observation account",
+      "static_JS_rejection": "observation fixed scope shape"
+    },
+    {
+      "case": "nonadapter source altered",
+      "static_JS_rejection": "only observation adapter may differ"
+    },
+    {
+      "case": "interpreter identity altered",
+      "static_JS_rejection": "observation retained identity"
+    },
+    {
+      "case": "retained routing identity altered",
+      "static_JS_rejection": "observation retained identity"
+    },
+    {
+      "case": "observation directory aliases control",
+      "static_JS_rejection": "observation independent directory"
+    },
+    {
+      "case": "observation label aliases original",
+      "static_JS_rejection": "observation base selection"
+    },
+    {
+      "case": "observation adapter unchanged",
+      "static_JS_rejection": "only observation adapter may differ"
+    },
+    {
+      "case": "unregistered observation source",
+      "static_JS_rejection": "observation complete inventory"
+    }
+  ],
+  "scope": "Pure JS source identity and actual parsed-map semantic checks; no Python,filesystem,ledger,provider verification or activation. Semantic wrapper is not original disk bytes. Original N12 remains UNKNOWN.",
+  "H_calls": 0,
+  "native_runs": 0,
+  "registry_writes": 0,
+  "provider_calls": 0,
+  "old_job_replays": 0
+}

@@ -1,0 +1,1102 @@
+{
+  "ROOT_acceptance_pending": true,
+  "after4_methods_confirmed": false,
+  "changed_before_tests": [
+    "tools/hcsn/reflected_comparison_20261221/build_package.py",
+    "tools/hcsn/reflected_comparison_20261221/test_build_package.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "tool_version_0",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "tool_version_0.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14,
+        "git_blob": "cefa5b99f6f8219c460e42854f07b1a17b7fc13c",
+        "path": "tool_version_0.stdout",
+        "sha256": "63990b3ee50c49ab28d70e29c0f967f0c71330e39243ffeb4d3a8d5878c8a978"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.011917496100068092
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "tool_version_1",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "tool_version_1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19,
+        "git_blob": "dce5793dab257c5fd708eed1937ab76c67fb7d96",
+        "path": "tool_version_1.stdout",
+        "sha256": "97452bcde974ef512f9552791fc4f6a3219a724877671fba270baca1a6075b74"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.011831965995952487
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "tool_version_2",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "tool_version_2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12,
+        "git_blob": "93f93fa71849782456a4bbc7a8b1020e765adc95",
+        "path": "tool_version_2.stdout",
+        "sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.011820514919236302
+    },
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "tool_version_3",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "tool_version_3.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 37,
+        "git_blob": "cfc8bc2e6f3c9904d767fdf41489ee13963e9f2d",
+        "path": "tool_version_3.stdout",
+        "sha256": "d6b17507521f49d18d7069bef041e649e8ce41890ef3db0fbfac1923b9383a9f"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.011232003103941679
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "init",
+        "--quiet",
+        "--template=",
+        "--initial-branch=fixture"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_004",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_004.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_004.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011618086136877537
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "add",
+        "--all"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_005",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_005.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_005.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011716289911419153
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "commit",
+        "--quiet",
+        "-m",
+        "exact fixed22e9 builder-ownership source and formatter subset"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_006",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_006.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_006.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011541802901774645
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_007",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_007.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "44c6dd45a99b544bfee3fe3c65a354b65f024626",
+        "path": "git_007.stdout",
+        "sha256": "3aa6a0838d330aaa97a35a60df5791e97c87bb2b281781576052094606544926"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011356496019288898
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_008",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_008.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "3710146248b2c55be3a6db12d9561c438c61d041",
+        "path": "git_008.stdout",
+        "sha256": "7c75230a8d32b93f28024f7618d4b01ee832ab616c00eb701912bd633170c576"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011596665950492024
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_009",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_009.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_009.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.0116785888094455
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_010",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_010.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 58,
+        "git_blob": "8ed7783eae5c97fc07246a0ffe234cee6cb5a7b4",
+        "path": "git_010.stdout",
+        "sha256": "50f92abef40cd47ec1b8248204d012cee86cce7a1ab28f75c1b358ed0218dfc5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011314106872305274
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "user.name=Hepta Native Fixture",
+        "-c",
+        "user.email=native-fixture@example.invalid",
+        "-C",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1",
+      "issue": null,
+      "label": "git_011",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "git_011.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 63,
+        "git_blob": "54a9f5b1b0233d6dde7ff5310ef7fb4bc991d760",
+        "path": "git_011.stdout",
+        "sha256": "d03885206117f49597ca2471bf4af370b4657749293c5d3e73dd58042b033feb"
+      },
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.011334103997796774
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/WORKER.py",
+        "old_positive",
+        "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control",
+      "issue": null,
+      "label": "python_old_positive",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 366,
+        "git_blob": "bfcd12bfec33d3eeb539b750f7d231ea313bd666",
+        "path": "python_old_positive.stderr",
+        "sha256": "5d7065f5544873a1c3d2da67e5f23821d688fa4b5d25acaaacd487a69f633413"
+      },
+      "stdout": {
+        "bytes": 225,
+        "git_blob": "6d4b3ad911eb7fda9ae7b3a538a335359c6762f8",
+        "path": "python_old_positive.stdout",
+        "sha256": "5f114e4fe5bb39d6d6f457090b0c1bd089e6fb5c4fd7a3b41448702cdccf8ee9"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.09216514485888183
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/WORKER.py",
+        "old_negative",
+        "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control",
+      "issue": null,
+      "label": "python_old_negative",
+      "output_limit_exceeded": false,
+      "returncode": 1,
+      "stderr": {
+        "bytes": 3335,
+        "git_blob": "5d882075b27eced6d31b6d643cd3c7b53896e2c3",
+        "path": "python_old_negative.stderr",
+        "sha256": "47ad33a30e13ca50bd13252d448008175e7f715bc69d07ed80def29340d6cce7"
+      },
+      "stdout": {
+        "bytes": 227,
+        "git_blob": "5b222dbe18b105b5b93c228bd262fc3392a569f7",
+        "path": "python_old_negative.stdout",
+        "sha256": "11beea3cdd7df356ca782d6c04e35656081eeebeb07d4ad041484fe3423fee3e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.06184500898234546
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/WORKER.py",
+        "after",
+        "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/after",
+      "issue": null,
+      "label": "python_after",
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 688,
+        "git_blob": "d065a741c4abdd0274fba7bece462224b129f7f0",
+        "path": "python_after.stderr",
+        "sha256": "5a443c5f78fb8fb7a7baaa43c69b9578420abb768eeaa89174aae12726ec1820"
+      },
+      "stdout": {
+        "bytes": 219,
+        "git_blob": "dfad85541d478da3986892d27979e710756bde43",
+        "path": "python_after.stdout",
+        "sha256": "1edc8131d3d7204bdaf47a898e13984cda96df5d14c24a023e1bbf174f1fcb90"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "wall_seconds": 0.16245343396440148
+    }
+  ],
+  "error": {
+    "message": "finite original helper accounting",
+    "type": "ValueError"
+  },
+  "exit_code": 1,
+  "fixture_baseline_commit": "78b58a725a50fc6f4981b5e19321c3cde45c4fad",
+  "fixture_baseline_tree": "af85d40a97c5a38b4b7a924f67de6cd611678fc4",
+  "fixture_files_old_negative": [
+    {
+      "bytes": 639,
+      "git_blob": "42cb96b15afcb7cf8746c6e3cea06ec57b46c8c4",
+      "path": "fixtures/old_negative/nondefault_sigchld/BUILD_RECEIPT.json",
+      "sha256": "4263aa1bf4ebf4daf13168e8c7c51b77613d1f979c216da4c738c66dfb9f1b08"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "fixtures/old_negative/nondefault_sigchld/BUILD_STDOUT.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "fixtures/old_negative/nondefault_sigchld/BUILD_STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "fixture_files_old_positive": [
+    {
+      "bytes": 724,
+      "git_blob": "1e5b418703f0b13b6bd97700e46f020a5a1ea637",
+      "path": "fixtures/old_positive/zero_exit/BUILD_RECEIPT.json",
+      "sha256": "10b36b126d99298670481c09cc092a1d417028e9f36ade9636bdf0036c2562ae"
+    },
+    {
+      "bytes": 17,
+      "git_blob": "84597630fd213bc2939cb409f3d7c4164cb3f418",
+      "path": "fixtures/old_positive/zero_exit/BUILD_STDOUT.log",
+      "sha256": "74173113757160a9f0768815fe5801b361776a0bcd715d85ec13cdb76e3421b6"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "fixtures/old_positive/zero_exit/BUILD_STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 722,
+      "git_blob": "8ea1c951f2b89a6d91886d578f03959eb0d0a772",
+      "path": "fixtures/old_positive/nonzero_exit/BUILD_RECEIPT.json",
+      "sha256": "324e0b03ae1a632a5ec063795367f06ee4049daa5291882b8cac75116e8fdf94"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "fixtures/old_positive/nonzero_exit/BUILD_STDOUT.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "fixtures/old_positive/nonzero_exit/BUILD_STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "formatted_equal_tested": false,
+  "input": {
+    "bytes": 111075,
+    "git_blob": "f5323f55f55be66b63d304c0f852d13503479ef2",
+    "sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb"
+  },
+  "new_model_calls": 0,
+  "old2_methods_confirmed": true,
+  "old2_semantic_methods_confirmed": true,
+  "package_installs": 0,
+  "parent_cpu_seconds": 0.108796093,
+  "product_gate_complete": false,
+  "python_old_negative": {
+    "actual_builder_origin": {
+      "bytes": 13229,
+      "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/build_package.py",
+      "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+    },
+    "arm": "control",
+    "collected_ids": [
+      "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+      "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn",
+      "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code",
+      "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code"
+    ],
+    "errors": 0,
+    "events": [
+      {
+        "event": "start",
+        "id": "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal"
+      },
+      {
+        "event": "failure",
+        "exception_message": "0 is not None : BUILD-PROCESS-OWNERSHIP-01 mutating group signal after leader reap",
+        "exception_type": "AssertionError",
+        "id": "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/test_build_package.py\", line 117, in test_cleanup_retains_leader_until_last_mutating_group_signal\n    receipt = MODULE.stop_compiler(process)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/WORKER.py\", line 138, in observed_stop\n    value = original_stop(process)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/build_package.py\", line 63, in stop_compiler\n    os.killpg(process.pid, signum)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/mock.py\", line 1247, in _execute_mock_call\n    result = effect(*args, **kwargs)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/test_build_package.py\", line 96, in killpg\n    self.assertIsNone(\n    ~~~~~~~~~~~~~~~~~^\n        process.returncode,\n        ^^^^^^^^^^^^^^^^^^^\n        \"BUILD-PROCESS-OWNERSHIP-01 mutating group signal after leader reap\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 1321, in assertIsNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 0 is not None : BUILD-PROCESS-OWNERSHIP-01 mutating group signal after leader reap\n"
+      },
+      {
+        "event": "stop",
+        "id": "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal"
+      },
+      {
+        "event": "start",
+        "id": "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn"
+      },
+      {
+        "event": "failure",
+        "exception_message": "1 != 0 : BUILD-PROCESS-OWNERSHIP-01 missing default SIGCHLD pre-spawn guard",
+        "exception_type": "AssertionError",
+        "id": "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/test_build_package.py\", line 135, in test_nondefault_sigchld_is_rejected_before_spawn\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        spawn.call_count, 0,\n        ^^^^^^^^^^^^^^^^^^^^\n        \"BUILD-PROCESS-OWNERSHIP-01 missing default SIGCHLD pre-spawn guard\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 0 : BUILD-PROCESS-OWNERSHIP-01 missing default SIGCHLD pre-spawn guard\n"
+      },
+      {
+        "event": "stop",
+        "id": "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn"
+      }
+    ],
+    "expected_failures": 0,
+    "failures": 2,
+    "input_sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+    "lifecycle_observations": {
+      "Rust_compiler_executions": 0,
+      "actual_builder_origin": {
+        "bytes": 13229,
+        "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/build_package.py",
+        "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+      },
+      "actual_child_calls": 0,
+      "compile_calls": [
+        {
+          "actual_child": false,
+          "case": "nondefault_sigchld",
+          "command": [
+            "synthetic-no-spawn"
+          ],
+          "error_message": "native compilation failed; logs and source retained",
+          "error_type": "RuntimeError",
+          "explicit_Popen_mock": true,
+          "files": [
+            {
+              "bytes": 639,
+              "git_blob": "42cb96b15afcb7cf8746c6e3cea06ec57b46c8c4",
+              "path": "fixtures/old_negative/nondefault_sigchld/BUILD_RECEIPT.json",
+              "sha256": "4263aa1bf4ebf4daf13168e8c7c51b77613d1f979c216da4c738c66dfb9f1b08"
+            },
+            {
+              "bytes": 0,
+              "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "path": "fixtures/old_negative/nondefault_sigchld/BUILD_STDOUT.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 0,
+              "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "path": "fixtures/old_negative/nondefault_sigchld/BUILD_STDERR.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "record": {
+            "commands": [
+              {
+                "argv": [
+                  "synthetic-no-spawn"
+                ],
+                "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; unreported descendant CPU is not imputed",
+                "cpu_seconds": 0.0,
+                "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/fixtures/old_negative/nondefault_sigchld",
+                "exit_code": 23,
+                "exit_code_known": true,
+                "kind": "compile_only",
+                "pid": 424242,
+                "process_group_id": 424242,
+                "started": true,
+                "status": "returned",
+                "termination": null,
+                "timeout_seconds": 180,
+                "wall_seconds": 0.00012263981625437737
+              }
+            ]
+          },
+          "source": "fixtures/old_negative/nondefault_sigchld"
+        }
+      ],
+      "model_executions": 0,
+      "schema": "hepta.builder-ownership.lifecycle-observations.v1",
+      "scope": "Actual complete compile_once and stop_compiler helpers. Positive controls create only tiny Python children. Two deterministic negative cases explicitly mock child/kernel or Popen/getsignal; no real PID reuse is induced.",
+      "stop_calls": [
+        {
+          "command": [
+            "synthetic-no-spawn"
+          ],
+          "entry_returncode": null,
+          "error_message": "0 is not None : BUILD-PROCESS-OWNERSHIP-01 mutating group signal after leader reap",
+          "error_type": "AssertionError",
+          "explicit_kernel_and_child_mock": true,
+          "final_returncode": 0,
+          "pid": 424242,
+          "receipt": null,
+          "returned": false
+        }
+      ]
+    },
+    "observation_record": {
+      "bytes": 3149,
+      "git_blob": "1b1dc2c6fb49a94019437d2ecc689972c8b9f284",
+      "path": "python_old_negative.OBSERVATIONS.json",
+      "sha256": "d78e5215ec6843dd45a794e7ec7d747534fea798976ae94f101d6e73bb9af9b7"
+    },
+    "phase": "old_negative",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "requested_ids": [
+      "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+      "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn"
+    ],
+    "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.python-worker.v1",
+    "scope": "Real builder helpers with unchanged original function bodies, receipt/log files and single delegations observed. Only four tiny Python child executions across all phases; mock ordering is not an OS PID-reuse experiment. Timeout/interrupt paths are source-reviewed only.",
+    "skips": 0,
+    "successes": 0,
+    "test_module_origin": {
+      "bytes": 5909,
+      "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+      "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5"
+    },
+    "testsRun": 2,
+    "unexpected_successes": 0,
+    "wall_seconds": 0.022766040172427893,
+    "wasSuccessful": false,
+    "worker_exit_code": 1
+  },
+  "python_old_positive": {
+    "actual_builder_origin": {
+      "bytes": 13229,
+      "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/build_package.py",
+      "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+    },
+    "arm": "control",
+    "collected_ids": [
+      "test_build_package.CompilerLifecycleTests.test_cleanup_retains_leader_until_last_mutating_group_signal",
+      "test_build_package.CompilerLifecycleTests.test_nondefault_sigchld_is_rejected_before_spawn",
+      "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code",
+      "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code"
+    ],
+    "errors": 0,
+    "events": [
+      {
+        "event": "start",
+        "id": "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code"
+      },
+      {
+        "event": "success",
+        "id": "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code"
+      },
+      {
+        "event": "stop",
+        "id": "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code"
+      },
+      {
+        "event": "start",
+        "id": "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code"
+      },
+      {
+        "event": "success",
+        "id": "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code"
+      },
+      {
+        "event": "stop",
+        "id": "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code"
+      }
+    ],
+    "expected_failures": 0,
+    "failures": 0,
+    "input_sha256": "f58d510094f0e23e1769d600929912493bda3e35435d6611a833ef77b2c644fb",
+    "lifecycle_observations": {
+      "Rust_compiler_executions": 0,
+      "actual_builder_origin": {
+        "bytes": 13229,
+        "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/build_package.py",
+        "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+      },
+      "actual_child_calls": 2,
+      "compile_calls": [
+        {
+          "actual_child": true,
+          "case": "zero_exit",
+          "command": [
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "print('compiler fixture')"
+          ],
+          "error_message": null,
+          "error_type": null,
+          "explicit_Popen_mock": false,
+          "files": [
+            {
+              "bytes": 724,
+              "git_blob": "1e5b418703f0b13b6bd97700e46f020a5a1ea637",
+              "path": "fixtures/old_positive/zero_exit/BUILD_RECEIPT.json",
+              "sha256": "10b36b126d99298670481c09cc092a1d417028e9f36ade9636bdf0036c2562ae"
+            },
+            {
+              "bytes": 17,
+              "git_blob": "84597630fd213bc2939cb409f3d7c4164cb3f418",
+              "path": "fixtures/old_positive/zero_exit/BUILD_STDOUT.log",
+              "sha256": "74173113757160a9f0768815fe5801b361776a0bcd715d85ec13cdb76e3421b6"
+            },
+            {
+              "bytes": 0,
+              "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "path": "fixtures/old_positive/zero_exit/BUILD_STDERR.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "record": {
+            "commands": [
+              {
+                "argv": [
+                  "/usr/bin/python3",
+                  "-I",
+                  "-B",
+                  "-c",
+                  "print('compiler fixture')"
+                ],
+                "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; unreported descendant CPU is not imputed",
+                "cpu_seconds": 0.0077789999999999995,
+                "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/fixtures/old_positive/zero_exit",
+                "exit_code": 0,
+                "exit_code_known": true,
+                "kind": "compile_only",
+                "pid": 2246735,
+                "process_group_id": 2246735,
+                "started": true,
+                "status": "returned",
+                "termination": null,
+                "timeout_seconds": 180,
+                "wall_seconds": 0.015899192076176405
+              }
+            ]
+          },
+          "source": "fixtures/old_positive/zero_exit"
+        },
+        {
+          "actual_child": true,
+          "case": "nonzero_exit",
+          "command": [
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "raise SystemExit(23)"
+          ],
+          "error_message": "native compilation failed; logs and source retained",
+          "error_type": "RuntimeError",
+          "explicit_Popen_mock": false,
+          "files": [
+            {
+              "bytes": 722,
+              "git_blob": "8ea1c951f2b89a6d91886d578f03959eb0d0a772",
+              "path": "fixtures/old_positive/nonzero_exit/BUILD_RECEIPT.json",
+              "sha256": "324e0b03ae1a632a5ec063795367f06ee4049daa5291882b8cac75116e8fdf94"
+            },
+            {
+              "bytes": 0,
+              "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "path": "fixtures/old_positive/nonzero_exit/BUILD_STDOUT.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 0,
+              "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "path": "fixtures/old_positive/nonzero_exit/BUILD_STDERR.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "record": {
+            "commands": [
+              {
+                "argv": [
+                  "/usr/bin/python3",
+                  "-I",
+                  "-B",
+                  "-c",
+                  "raise SystemExit(23)"
+                ],
+                "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; unreported descendant CPU is not imputed",
+                "cpu_seconds": 0.006707999999999999,
+                "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/fixtures/old_positive/nonzero_exit",
+                "exit_code": 23,
+                "exit_code_known": true,
+                "kind": "compile_only",
+                "pid": 2246740,
+                "process_group_id": 2246740,
+                "started": true,
+                "status": "returned",
+                "termination": null,
+                "timeout_seconds": 180,
+                "wall_seconds": 0.007636599941179156
+              }
+            ]
+          },
+          "source": "fixtures/old_positive/nonzero_exit"
+        }
+      ],
+      "model_executions": 0,
+      "schema": "hepta.builder-ownership.lifecycle-observations.v1",
+      "scope": "Actual complete compile_once and stop_compiler helpers. Positive controls create only tiny Python children. Two deterministic negative cases explicitly mock child/kernel or Popen/getsignal; no real PID reuse is induced.",
+      "stop_calls": []
+    },
+    "observation_record": {
+      "bytes": 4966,
+      "git_blob": "b10d7e01c1d4087732180842f5b9de2ff46cb150",
+      "path": "python_old_positive.OBSERVATIONS.json",
+      "sha256": "cc2a893abb4b35a5e0fbe5b33e229b15a4b5ef806c3ebbeef7c08179f20072d5"
+    },
+    "phase": "old_positive",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "requested_ids": [
+      "test_build_package.CompilerLifecycleTests.test_zero_exit_keeps_actual_return_code",
+      "test_build_package.CompilerLifecycleTests.test_nonzero_exit_keeps_actual_return_code"
+    ],
+    "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.python-worker.v1",
+    "scope": "Real builder helpers with unchanged original function bodies, receipt/log files and single delegations observed. Only four tiny Python child executions across all phases; mock ordering is not an OS PID-reuse experiment. Timeout/interrupt paths are source-reviewed only.",
+    "skips": 0,
+    "successes": 2,
+    "test_module_origin": {
+      "bytes": 5909,
+      "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r23-builder-ownership-native-v1/control/tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+      "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5"
+    },
+    "testsRun": 2,
+    "unexpected_successes": 0,
+    "wall_seconds": 0.04559782496653497,
+    "wasSuccessful": true,
+    "worker_exit_code": 0
+  },
+  "reaped_children_cpu_seconds": 0.225844,
+  "schema": "hepta.R23.BUILD_PROCESS_OWNERSHIP_01.native-result.v1",
+  "scope": "Real complete builder helpers with tiny Python child controls and explicit kernel/Popen mocks; no Rust/model, PID reuse or timeout experiment",
+  "source_before": {
+    "after": [
+      {
+        "bytes": 14794,
+        "git_blob": "274282728ec5243717f97323ff1c28c9a51eed83",
+        "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+        "sha256": "e37b89da20cb503a88b438f411827a9a6e0ba96206fb19c7c6d1ea851ef56fa8"
+      },
+      {
+        "bytes": 5909,
+        "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+        "path": "tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+        "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5"
+      }
+    ],
+    "control": [
+      {
+        "bytes": 13229,
+        "git_blob": "eac44e0607e131840859e7aa6ece1040dacb28a3",
+        "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+        "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+      },
+      {
+        "bytes": 5909,
+        "git_blob": "9f3a17e0dc264b0668ea81a6b078463308e45c65",
+        "path": "tools/hcsn/reflected_comparison_20261221/test_build_package.py",
+        "sha256": "0540f340345a832ffe4f5e9bf4a77b541824aa37d559e360d438812484ed36b5"
+      }
+    ]
+  },
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_delivery": "01bdb983281353c2cf256a746ca321db0fd8f131",
+  "tools_before": {
+    "/home/qian-qi/.cargo/bin/just": {
+      "bytes": 6215008,
+      "gid": 1000,
+      "git_blob": "ca1853a70018ea085682b5cc7a0cbb6f76b06036",
+      "mode": 509,
+      "requested": "/home/qian-qi/.cargo/bin/just",
+      "resolved": "/home/qian-qi/.cargo/bin/just",
+      "sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+      "uid": 1000
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv": {
+      "bytes": 38861440,
+      "gid": 1000,
+      "git_blob": "caa89568249e5cb4c287ce1b8cbffe80fc76683f",
+      "mode": 448,
+      "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-format-uv-v2/bin/uv",
+      "sha256": "e930174cfb1365088be3adfe0c11fc34bf7416696210a38d696fc028c9b0d001",
+      "uid": 1000
+    },
+    "/usr/bin/git": {
+      "bytes": 4551864,
+      "gid": 0,
+      "git_blob": "d52eac4dcf8192c30c94d21f05520622b67d9b8f",
+      "mode": 493,
+      "requested": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7",
+      "uid": 0
+    },
+    "/usr/bin/python3": {
+      "bytes": 7477160,
+      "gid": 0,
+      "git_blob": "7b80a4c7dd84e362a605aa22d30e46309ef2e460",
+      "mode": 493,
+      "requested": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "uid": 0
+    }
+  },
+  "upstream_refs_changed": false,
+  "wall_seconds_before_publication": 0.6022035819478333
+}

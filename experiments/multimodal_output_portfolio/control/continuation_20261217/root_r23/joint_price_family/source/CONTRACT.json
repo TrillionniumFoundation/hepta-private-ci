@@ -1,0 +1,280 @@
+{
+  "schema": "hepta.j1.private-source-call-contract.v1",
+  "status": "SOURCE_COMPLETE_PENDING_NATIVE_PEER_COMPILE_AND_ACTUAL_RUNTIME",
+  "core": {
+    "bytes": 34123,
+    "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+    "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+    "normal_fullfetch": true
+  },
+  "caller": {
+    "bytes": 29784,
+    "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+    "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4",
+    "normal_fullfetch": true
+  },
+  "entry": "zero argv, existing HEPTA_PRIVATE_INPUT_ROOT and HEPTA_PRIVATE_INPUT_ATTESTATION",
+  "profile": {
+    "protocol_git": "e5653e658f56e6eacdb22a832d95342df09b687a",
+    "priority": "normal HeptaRuntime Colab/Kaggle private v17; qualified existing CPU fallback only if needed",
+    "cpu_soft": 45,
+    "cpu_hard": 46,
+    "wall_seconds": 60,
+    "address_space_bytes": 1073741824,
+    "science_cpu_seconds": 33,
+    "science_wall_seconds": 43,
+    "including_publication_cpu_seconds": 38,
+    "including_publication_wall_seconds": 48,
+    "no_installs": true,
+    "no_network": true,
+    "threads": 1
+  },
+  "scientific_input_fixed_bytes": 7976376,
+  "request_max_bytes": 8192,
+  "baseline_gzip_max_bytes": 262144,
+  "max_scientific_input_bytes": 8246712,
+  "input_headroom_below_8MiB": 141896,
+  "max_input_files": 10,
+  "phases": [
+    "baseline_train",
+    "step_train",
+    "evaluate_locked",
+    "cold_context"
+  ],
+  "new_foundation_encoder_calls": 0,
+  "new_foundation_encoder_VJP_calls": 0,
+  "compile_executed_by_author": false,
+  "native_executed_by_author": false,
+  "runtime_qualification": "No observed time/RSS success is claimed. Complete common baseline is the actual profile qualification before any arm starts; one fixed runtime must be used throughout the registered family.",
+  "inputs": [
+    {
+      "name": "neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    {
+      "name": "neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    {
+      "name": "actual_ndu_assessment.py",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    {
+      "name": "joint_core.py",
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "BANK_ORIGINALS.tar.gz",
+      "bytes": 1197506,
+      "sha256": "dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52",
+      "archive_parts_manifest_git": "cfa484e44fbaeab25c528720cdec51b17d357ce1",
+      "parts": [
+        {
+          "name": "part-000.bin",
+          "bytes": 524288,
+          "sha256": "6cd26ce48468850288c6ab4fd175a7d6b81a06748c00e72425c3b0752df6e35a",
+          "git_blob": "dabe347b3211ed906e2ebca8e65178b47e0274e4"
+        },
+        {
+          "name": "part-001.bin",
+          "bytes": 524288,
+          "sha256": "b933af9832b9fde7319b091f6a7fd28762f3b297a93016f6638cecc46713d2c4",
+          "git_blob": "01e0af1636314d119047798f863d374b19afe547"
+        },
+        {
+          "name": "part-002.bin",
+          "bytes": 148930,
+          "sha256": "ec565f73708ae9f7e576242a329210bfab168332f366e1595060028d776c51d8",
+          "git_blob": "e3145d3f530d8c6026ce0b639020db38303ac0e5"
+        }
+      ]
+    },
+    {
+      "name": "ENCODER_ACTUAL.json",
+      "bytes": 51958,
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346",
+      "git": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946"
+    },
+    {
+      "name": "THETA0.f32",
+      "bytes": 3308492,
+      "sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "git": "3ba32e181dc7d8d4b6dbe7e37dc0087fbc3532f4"
+    },
+    {
+      "name": "CURRENT.f32",
+      "bytes": 3308492,
+      "initial_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "initial_git": "6e23126d078e4eadb22154bd8598bcd25d83f877",
+      "subsequent": "actual admitted same-arm next checkpoint only"
+    },
+    {
+      "name": "J1_REQUEST.json",
+      "bytes": "actual <=8192; ROOT freezes whole registration/runtime/phase pins"
+    },
+    {
+      "name": "J1_BASELINE.json.gz",
+      "conditional": "step_train or cold_context",
+      "bytes": "actual <=262144",
+      "sha256": null,
+      "source": "whole prior actually received bundle plus actual receipt; no fabricated pending pin"
+    }
+  ],
+  "binary_reception": {
+    "ref": "f6d5c02486119978e146d2bfaa59567c45fba503",
+    "prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_original_bank_reception_v1/archive_parts_v1/",
+    "method": "fetch_file encoding base64; concatenate three original parts and verify full1197506-byte archive before staging"
+  },
+  "family": {
+    "price_scales": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "base_fee_by_depth": [
+      [
+        "10",
+        "64"
+      ],
+      [
+        "25",
+        "64"
+      ],
+      [
+        "39",
+        "64"
+      ]
+    ],
+    "fee_interpretation": "fixed structural call-unit preference prices, not calibrated CPU prices",
+    "arms": [
+      "mean",
+      "implicit_cubic_q8over9"
+    ],
+    "proposal_steps_per_arm_per_price": 4,
+    "step_sizes": [
+      [
+        "1",
+        "256"
+      ],
+      [
+        "1",
+        "512"
+      ],
+      [
+        "1",
+        "1024"
+      ],
+      [
+        "1",
+        "2048"
+      ]
+    ],
+    "total_training_slots": 24,
+    "failed_slots": "Closed failures remain in chronological history; UNKNOWN is not closed or replayed. No compensating extra proposals.",
+    "sphere": "all827123 F32 words against originaltheta0; exact radius^2=1/64",
+    "quality": "all96 per-context/per-modality expected fidelity >= actual damaged input; old literal32 gate not claimed",
+    "primary_law": "fine64_q",
+    "actual_NDU_domain": [
+      0,
+      1
+    ],
+    "proxy_domain_extension": [
+      -1,
+      1
+    ],
+    "proxy_scope": "gradient proposal only; decoded feedback frozen; full shared adapter/flow/policy/heads",
+    "initialization": "one actual common TRAIN8 cohort shared by all6 arms, identicaltheta7 bytes",
+    "selection": "all24 slots closed,9 slots per price: common+4mean+4NDU; pooled strong mean and interval NDU TRAIN selectors",
+    "evaluation": "all eval8 retained; historical use unknown, exact text overlap acknowledged; only after TRAIN lock",
+    "free_STOP": "lambda1 analytic negative control; positive action floors exclude pure STOP; no free-STOP optimality claim"
+  },
+  "calls": {
+    "per_actual_context": {
+      "payloads": 292,
+      "leaves": 73,
+      "policy": 9,
+      "initial": 1,
+      "pre_flow": 36,
+      "post_flow": 72,
+      "heads": 288,
+      "emit": 288,
+      "decode": 292,
+      "logical_model_methods": 406,
+      "learned_linear_applications": 517
+    },
+    "per_step_if_complete": {
+      "actual_contexts": 8,
+      "proxy_contexts": 8,
+      "backward": 8,
+      "actual_logical_model_methods": 3248,
+      "proxy_logical_model_methods": 2736,
+      "actual_heads": 2304,
+      "proxy_heads": 2304,
+      "actual_emits": 2304,
+      "actual_tree_decodes": 2336,
+      "bank_validation_decodes": 64
+    },
+    "all24_steps_if_complete": {
+      "actual_contexts": 192,
+      "proxy_contexts": 192,
+      "backward": 192,
+      "actual_logical_model_methods": 77952,
+      "proxy_logical_model_methods": 65664
+    },
+    "failure_scope": "RUN_TALLIES records attempted calls. Complete phases independently check exact full counts."
+  },
+  "outputs": {
+    "common_to_all": [
+      "J1_RESULT.json",
+      "J1_AUDIT.json.gz"
+    ],
+    "baseline_and_evaluation": [
+      "J1_BASELINE.json.gz"
+    ],
+    "step": [
+      "J1_CANDIDATE.f32",
+      "J1_BASELINE.json.gz when full candidate evaluation finishes"
+    ],
+    "cold": [
+      "J1_MEDIA.bin"
+    ],
+    "mandatory_protocol": [
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "caps": {
+      "result": 1048576,
+      "audit_gzip": 2097152,
+      "baseline_gzip": 262144,
+      "candidate": 3308492,
+      "cold_media_max": 3498975,
+      "total_science": 7340032
+    },
+    "publication": "O_EXCL0600, fsync, whole owner/type/stability/readback equality; returned proposal checkpoint is published before actual evaluation; hard-kill/incomplete prefix is not a verified candidate."
+  },
+  "root_admission": [
+    "Read and authenticate every original provider receipt, closed-slot report and complete TRAIN selection lock; source only checks metadata structure, pin strings and chain values.",
+    "Freeze one actual runtime plus the complete lambda/arm/step registry before science; never fill unknown actual pins with guessed IDs.",
+    "Require actual exit0, complete final stdout whole-readback receipt, exact artifacts and logical statuses; resource/partial/quality/domain failure is not accepted.",
+    "Keep original N12 UNKNOWN UUID isolated; J1 has a new owner/task/request/input/target identity.",
+    "Selected candidates require all full per-context cold media shards and whole-cohort reconstruction before final performance claims."
+  ]
+}

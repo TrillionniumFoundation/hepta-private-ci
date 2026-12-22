@@ -1,0 +1,68 @@
+function checkBatch8Evidence(blobs,integrity){
+ const {pinText,utf8}=integrity;let checks=0;const need=(ok,msg)=>{checks++;if(!ok)throw Error(msg);};
+ const norm=x=>Array.isArray(x)?x.map(norm):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,norm(x[k])])):x;
+ const eq=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b));
+ const get=id=>{const t=blobs[id];need(typeof t==="string"&&pinText(t).git_blob===id,"complete pinned input "+id);return t;};
+ const J=id=>JSON.parse(get(id));
+ const bootstrap=get("b4c2f83723d0a053076d43fede019178093e14d5"),request=get("84e8e61559a82deccdb37606f15d714e69d5ed0c"),builder=get("eac44e0607e131840859e7aa6ece1040dacb28a3");
+ const head=request.slice(0,request.indexOf("\n")),prefix="_EMBEDDED_RUN_PLAN_JSON = '";
+ need(head.startsWith(prefix)&&head.endsWith("'")&&request.slice(head.length+1)===bootstrap,"one complete embedded plan plus exact reviewed bootstrap");
+ const plan=JSON.parse(head.slice(prefix.length,-1));
+ need(plan.status==="sealed_for_one_execution"&&plan.attempt_identity==="hcsn-da8d-reflected-comparison-cpu-v1","sealed one-execution identity");
+ need(plan.resources.outer_wall_seconds===600&&plan.resources.cpu_affinity_count===1&&plan.resources.address_space_bytes===2147483648&&plan.resources.artifact_limit_bytes===33554432,"frozen comparison envelope");
+ need(plan.parent_archive.bytes===1541073&&plan.parent_archive.sha256==="94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd"&&plan.source_bundle.bytes===1375977&&plan.source_bundle.sha256==="2fd626f0d2b26bed9d0b76137af892b3e4fc9dca91d57f621421591908a857e8","sealed package/parent pins; no archive fetched");
+ for(const literal of ['response.status != 200 or response.url != url','sum(x["bytes"] for x in files) > 64*1024*1024','sha(protocol_path) != plan["protocol_sha256"]','os.execv(sys.executable, argv)','"scientific_status": "not_started", "artifact_complete": False'])need(bootstrap.includes(literal),"actual fetch/handoff/failure boundary");
+ need(builder.includes('rustc 1.95.0 ')&&builder.includes('"--edition=2024", "-O"')&&builder.includes('> (2, 39)')&&builder.includes("source_identity_scope"),"build/ABI scope distinct from model execution");
+ need(builder.includes("for signum in (signal.SIGTERM, signal.SIGKILL):")&&builder.indexOf("process.wait(timeout=3)")<builder.indexOf("result.update(leader_exit_code=process.poll()"),"old ownership order covered by separate proposed repair");
+ const probe=get("961cc3ed6b2ceb68fdc6176ff1fa5e778e8ff004"),ppRaw=get("6ace80434bb36d491ac22f4ec092f6109b06247b"),pp=JSON.parse(ppRaw),pr=J("5afbcd3f88a0a6e6edbf67846b78e17a9f1681a0"),pt=J("7a3858556fc3b74d4a4c7b1c750eb183a53ab221"),po=J("b938330122c222eef299a3f231186ace470dc485"),stdout=get("88e90d586d4ea537cb7df6624e3e1ce37f1424d9");
+ need(pinText(probe).sha256===pp.source_sha256&&pinText(probe).bytes===pp.source_bytes&&pr.source_sha256===pp.source_sha256&&pr.protocol_sha256===pinText(ppRaw).sha256,"actual probe/source/protocol bindings");
+ const lines=stdout.trimEnd().split("\n"),events=lines.map(x=>JSON.parse(x));
+ need(events.length===3&&eq(events.map(x=>x.kind),["EVENT_STARTED","RESULT","TERMINAL"])&&eq(events[1].result,pr)&&eq(events[2],pt),"original complete three-event stdout equals stored records");
+ need(pt.stdout_bytes_before_terminal===utf8(lines.slice(0,2).join("\n")+"\n").length,"exact terminal byte offset");
+ need(pr.status==="FAILED"&&pr.failure_code==="CONFIG_FILE_COUNT_LIMIT"&&pt.passed===false&&po.state==="failed"&&po.exit_code===1&&!po.timed_out&&!po.cancelled,"actual failed bounded metadata observation");
+ need(po.output_complete&&po.output_durable&&po.terminal_publication_confirmed&&po.log_synced.stdout&&po.log_synced.stderr&&!po.log_truncated.stdout&&!po.log_truncated.stderr&&po.log_bytes.stdout.seen===utf8(stdout).length&&po.log_bytes.stdout.stored===3167,"durable complete original failure");
+ need(pr.commands.length===1&&pr.commands[0].role==="systemctl"&&pr.commands[0].returncode===0&&pr.commands[0].stdout_bytes===903&&pr.commands[0].stderr_bytes===0&&pr.commands[0].reaped&&pr.commands[0].complete,"one actual bounded read-only command");
+ need(pr.counters.target_content_bytes_read===903&&pr.counters.config_files_read_attempts===0&&pr.counters.component_opens===0&&pr.counters.proc_stat_reads===0&&pr.files.length===0&&pr.config_files.length===0&&pr.journal_log_views.length===0&&pr.proc_reads.length===0,"stopped before config/state/proc/journal work");
+ need(pr.environment_binding==="unresolved"&&pr.phase_b_authorized===false&&pp.phase_b_authorized===false&&Object.values(pr.operations).every(x=>x===0),"no historical branch, phase-B, broker, encoder or model claim");
+ need(probe.includes("len(paths)<=4 and len(set(q for _,q in paths))==len(paths)")&&probe.includes("CONFIG_FILE_COUNT_LIMIT"),"count-or-duplicate gate, no invented hidden path count");
+ const runner=get("d8aff8ac047f0467640e77518d3206455cff2ad9"),rp=J("8c7cc4e7585ce0169f3770ae036fb42463b3e520"),rr=J("4f499b0ec96f3bc7e63d9fd011dbc76e949c3c59"),ro=J("b6b3d84e2a0052ac7980722ec74d39cb115c1025"),log=get("ebbf85f57dfa8b72b016a09250c72185cb0764b2");
+ const registered=rp.inputs.find(x=>x.path==="run_record_checks_once_v2.py");
+ need(pinText(runner).bytes===registered.bytes&&pinText(runner).sha256===registered.sha256,"published runner aliases exact historical v2 bytes");
+ need(rr.status==="COMPLETED"&&rr.exit_code===0&&ro.exit_code===0&&eq(JSON.parse(ro.output),rr),"original offline checker and outer receipt agree");
+ need(pinText(log).bytes===rr.stdout.bytes&&pinText(log).sha256===rr.stdout.sha256&&rr.stderr.bytes===0,"whole original checker stdout/recorded empty stderr");
+ const headers=log.trimEnd().split("\n").filter(x=>x.startsWith("--- check_"));
+ need(eq(headers,rr.checker_start_headers)&&headers.length===rp.expected_checkers&&headers.length===9&&log.endsWith("Verified 34 files and completed all 9 checks.\n"),"all nine named checkers and original completion");
+ need(rr.original_completion_marker===true&&rr.original_runner_attempts===1&&["new_author_calls","neural_forwards","new_games","training_steps","new_scientific_outcomes_generated"].every(k=>rr[k]===0),"record recomputation is not new game/model evidence");
+ const tpRaw=get("7709f9fbd9233fab8b93995089a801789f7a185b"),tiRaw=get("c1959e12c400434a5d27ec2b69a6da6f74be842d"),trRaw=get("8a0ca33fc6de31f4c56e0502c3b7d406d555f092"),tbRaw=get("ccd23c5cb07ea70ddc795cfca8dedf83ce279b75"),tcRaw=get("bacb6f5e4c166b8b63df19ce9b77531cfe3016e6");
+ const tp=JSON.parse(tpRaw),ti=JSON.parse(tiRaw),tr=JSON.parse(trRaw),tb=JSON.parse(tbRaw),candidates=JSON.parse(tcRaw).records,check=J("ad1ae76768b76cb77086f7e717adc750975b850d"),outer=J("10a2abbfda5a5f503bb6021ea73545f598ff5a5c"),outputs=J("b3bb245ba15f184efe6a1d1b2d55cea3e0bef19c");
+ need(pinText(get("b09ae36ad74981f8eeda059438c68fa1f666d73e")).sha256===tr.source_sha256&&tr.source_sha256===tp.source_sha256&&tb.source_sha256===tr.source_sha256,"actual transformer runner source binds prior audited whole source");
+ need(pinText(tpRaw).sha256===tr.protocol_sha256&&tr.protocol_sha256===tb.protocol_sha256&&pinText(tiRaw).sha256===tp.input_manifest_sha256&&tb.input_manifest_sha256===tp.input_manifest_sha256,"whole scientific protocol and input manifest bindings");
+ need(outer.exit_code===0&&eq(JSON.parse(outer.output),check)&&check.status==="PASS","original independent byte checker receipt, not new execution");
+ need(ti.files.length===71&&new Set(ti.files.map(x=>x.path)).size===71&&ti.files.reduce((s,x)=>s+x.bytes,0)===ti.total_bytes&&ti.total_bytes===tp.input_bytes,"complete registered upstream71-file inventory");
+ for(const f of ti.files)need(eq(Object.keys(f).sort(),["bytes","git_blob","path","sha256"])&&Number.isSafeInteger(f.bytes)&&f.bytes>0&&/^[0-9a-f]{40}$/.test(f.git_blob)&&/^[0-9a-f]{64}$/.test(f.sha256)&&!f.path.startsWith("/")&&!f.path.split("/").includes(".."),"one full ordinary upstream inventory record; source body not fetched");
+ need(candidates.length===51&&ti.trajectory_records===51&&tr.counts.published_identity_checks===51&&tp.scientific_contract.expected_published_identities===51,"fifty-one registered candidate records");
+ const editTurns=[],keepTurns=[];
+ for(let i=0;i<candidates.length;i++){
+  const x=candidates[i],turn=i<12?i+1:i+2;
+  need(eq(Object.keys(x).sort(),["action","actual_sha256","equal","sha256","turn"])&&x.turn===turn&&/^[0-9a-f]{64}$/.test(x.sha256)&&x.sha256===x.actual_sha256&&x.equal===true,"one complete recorded identity equality, turn13 absent");
+  need(x.action==="edit"||x.action==="keep","declared candidate action");
+  if(x.action==="keep"){keepTurns.push(x.turn);need(i>0&&x.sha256===candidates[i-1].sha256,"keep retains prior recorded identity");}else editTurns.push(x.turn);
+ }
+ const programTurns=ti.files.map(f=>/\/turn-(\d+)\.wspl$/.exec(f.path)).filter(Boolean).map(m=>+m[1]);
+ need(eq(programTurns,editTurns)&&editTurns.length===46&&keepTurns.length===5&&ti.programs===46&&eq(keepTurns,[37,48,50,51,52]),"all46 recorded edits have a registered program and five keeps do not");
+ need(tr.status==="ALL_51_PUBLISHED_IDENTITIES_REBUILT"&&tr.counts.edits===46&&tr.counts.keeps===5&&tr.counts.plan_entered===92&&tr.counts.plan_returned===92&&tr.counts.apply_entered===46&&tr.counts.apply_returned===46&&tr.counts.compile_edit_entered===46&&tr.counts.compile_edit_returned===46,"actual reported finite compiler invocation counts");
+ need(tr.counts.initial_plan_returned===46&&tr.counts.replay_plan_returned===46&&tr.counts.upstream_bank_calls===tp.scientific_contract.original_bank_calls&&tr.original_main_invocations===1&&tr.historical_rejected_turn_13_recreated===false,"same frozen trajectory scope, no recovered rejected candidate");
+ need(["scientific_forward_calls","games","optimizer_steps","gradient_steps","author_model_calls"].every(k=>tr[k]===0)&&tr.parent_graph.includes("no inference semantic or quality test"),"compiler result remains outside model-quality claims");
+ need(tr.final.parameter_words===1479938&&tr.final.parameter_words===ti.parameters&&tr.final.numeric_nonzero===38011&&tr.final.numeric_nonzero===ti.expected_numeric_nonzero&&tr.final.negative_zero===0,"reported final F32 word/nonzero/signed-zero scope");
+ need(candidates.at(-1).sha256===tr.final.artifact_sha256&&tr.final.artifact_sha256===tp.expected_final_artifact_sha256&&tr.final.artifact_sha256===check.final_stdlib_reconstructed_artifact_sha256,"all published final identity fields agree; reconstruction not rerun");
+ need(eq(check.compiler_resource_counts.initial,check.compiler_resource_counts.apply_replay)&&check.compiler_resource_counts.initial.operations===17395166&&check.compiler_resource_counts.initial.rounded_values===141297,"reported two compiler-plan resource totals agree");
+ need(check.physical_call_event_counts.published_identity===51&&Object.values(check.physical_call_event_counts).reduce((a,b)=>a+b,0)===tr.physical_call_log.events&&tr.physical_call_log.events===421,"reported physical call event-count reconciliation");
+ const known={"BOOTSTRAP_RECEIPT.json":tbRaw,"CANDIDATE_IDENTITIES.json":tcRaw,"INPUT_MANIFEST.json":tiRaw,"PROTOCOL.json":tpRaw,"RESULT.json":trRaw};
+ const unavailable=[];
+ need(outputs.files.length===8&&new Set(outputs.files.map(x=>x.path)).size===8,"complete original output inventory");
+ for(const x of outputs.files){if(Object.hasOwn(known,x.path)){const p=pinText(known[x.path]);need(p.bytes===x.bytes&&p.sha256===x.sha256,"available whole output member "+x.path);}else unavailable.push({path:x.path,bytes:x.bytes,sha256:x.sha256});}
+ need(eq(unavailable.map(x=>x.path),["FINAL_WEIGHTS_SPARSE.json","PHYSICAL_CALLS.jsonl","UPSTREAM_STDOUT.txt"]),"three archive members are explicitly not independently fetched");
+ need(outputs.files.reduce((a,b)=>a+b.bytes,0)===outputs.bytes_excluding_manifest&&outputs.bytes_excluding_manifest===803871&&check.logical_output_bytes===outputs.bytes_excluding_manifest+1044&&check.physical_output_bytes===check.logical_output_bytes+check.archive_bytes&&check.physical_output_bytes===1610884,"complete reported physical/logical byte accounting");
+ need(get("72ac006e9fd23c819b0d18e3e4c96b1d8603860d").includes("assert sha(canonical) == EXPECTED_FINAL == sparse['artifact_sha256']"),"reviewed independent sparse words reconstruction endpoint");
+ return {schema:"hepta.R23.semantic-batch8.saved-evidence-check.v1",checks,passed:true,comparison:{bootstrap_exact_request_copy:true,archive_downloads:0,compiler_or_model_launches:0},pocket4:{original_status:"failed",original_exit_code:1,configuration_gate:"at most four unique config paths",actual_command_reads:1,actual_raw_bytes:903,phase_b:false,new_observation:false},twig:{original_record_checks:9,original_tables_reported:34,recorded_published_identities:51,registered_edits:46,keeps:keepTurns,reported_parameter_words:1479938,reported_nonzero_words:38011,new_game_or_model_execution:0,new_weight_construction:0,reported_final_identity:tr.final.artifact_sha256,archive_member_bodies_not_independently_fetched:unavailable,raw_sparse_reconstruction_rerun:false,raw_physical_event_replay:false},H_calls:0,refs_changed:false};
+}
