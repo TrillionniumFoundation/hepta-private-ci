@@ -105,6 +105,75 @@ The original `codex-rs/codex-app-server` source alias remains navigation to the 
 
 These are source-maintenance bindings. Existing implementation-map operations, historical source observations, product caller state, HIA migration status and execution claims retain their separate evidence scopes. The added implementation-map root objects identify the frozen source used for this ownership review; they are not new runtime qualification receipts.
 
+### Exact codex-state source-maintenance partitions
+
+The path-ownership registry assigns the following existing thread, session,
+queue, goal and history implementation paths to `codex-integration`, with
+`agent-runtime` as deputy. These exact file partitions do not add a whole-crate
+Cargo binding or turn the shared SQLite substrate into a product-domain store:
+
+- `codex-rs/state/goals_migrations/0001_thread_goals.sql`
+- `codex-rs/state/goals_migrations/0002_thread_goal_continuation_deferrals.sql`
+- `codex-rs/state/queue_migrations/0001_queued_items.sql`
+- `codex-rs/state/queue_migrations/0002_queued_thread_revisions.sql`
+- `codex-rs/state/queue_migrations/0003_queued_client_bindings.sql`
+- `codex-rs/state/src/audit.rs`
+- `codex-rs/state/src/extract.rs`
+- `codex-rs/state/src/model/backfill_state.rs`
+- `codex-rs/state/src/model/graph.rs`
+- `codex-rs/state/src/model/project.rs`
+- `codex-rs/state/src/model/queued_item.rs`
+- `codex-rs/state/src/model/rollout_migration_state.rs`
+- `codex-rs/state/src/model/thread_goal.rs`
+- `codex-rs/state/src/model/thread_metadata.rs`
+- `codex-rs/state/src/paths.rs`
+- `codex-rs/state/src/runtime/backfill.rs`
+- `codex-rs/state/src/runtime/goals.rs`
+- `codex-rs/state/src/runtime/projects.rs`
+- `codex-rs/state/src/runtime/projects_tests.rs`
+- `codex-rs/state/src/runtime/queued_items.rs`
+- `codex-rs/state/src/runtime/queued_items_tests.rs`
+- `codex-rs/state/src/runtime/rollout_migration.rs`
+- `codex-rs/state/src/runtime/test_support.rs`
+- `codex-rs/state/src/runtime/thread_section_order.rs`
+- `codex-rs/state/src/runtime/thread_section_order_tests.rs`
+- `codex-rs/state/src/runtime/thread_sections.rs`
+- `codex-rs/state/src/runtime/thread_sections_tests.rs`
+- `codex-rs/state/src/runtime/threads.rs`
+- `codex-rs/state/thread_history_migrations/0001_thread_history.sql`
+- `codex-rs/state/thread_history_migrations/0002_thread_items_item_type.sql`
+- `codex-rs/state/thread_history_migrations/0003_turn_rollout_positions.sql`
+- `codex-rs/state/thread_history_migrations/0004_thread_items_updated_at_ordinal.sql`
+
+The read-only audit queries return persisted thread metadata without creating,
+migrating or repairing the database. Extraction and backfill retain the existing
+rollout-to-thread representation and recovery ordering. The timestamp helper
+and test-support file retain their existing filesystem and fixture behavior;
+test setup does not confer production authority.
+
+Thread goals, queued items and client bindings, thread topology, and existing
+Codex project/section organization continue through the supplied StateRuntime.
+The queue's dispatch-completion removal remains conditional on durable Core
+turn admission; explicit user deletion and cancellation retain their distinct
+original guards. JSONL history projection and its checkpoint remain atomic at
+the existing SQLite boundary, while paginated thread metadata retains its
+existing SQLite authority. Source maintenance does not recast every SQLite row
+as a disposable projection or add a new Hepta project writer.
+
+The listed dedicated goals, queue and thread-history migrations remain ordered
+schema resources with their original upgrade lineage. The mixed historical
+`codex-rs/state/migrations` chain is not included in this partition and must not
+be deleted merely because an entry drops an older table. The generated-memory
+and job store, diagnostic logs, remote-control enrollment and enablement,
+external-agent configuration import, shared recovery policy and crate-level
+composition retain separate ownership decisions. Calls from rollout into the
+generated-memory owner remain delegated effects.
+
+The complete `codex-state` member remains partially assigned. Existing canonical
+write domains, runtime/writer authority, module source roots, work-package write
+permissions and historical qualification receipts are unchanged by these exact
+maintenance namespaces.
+
 ### Native source and scope
 
 The registered primary source is [codex-rs/hepta-codex-adapter/src/lib.rs](../../../codex-rs/hepta-codex-adapter/src/lib.rs); the current boundary includes `CodexOperationIntent`, `AppServerRequestBinding`, `TerminalOutcome`, `CodexAdapterReceipt`, typed terminal/rejection adapters, and durable thread-read reconciliation. The named product caller is [codex-rs/hepta-infer-worker-host/src/native_app_server.rs](../../../codex-rs/hepta-infer-worker-host/src/native_app_server.rs); final-use authority is obtained through [codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs](../../../codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs); the production CLI composition root is [codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs](../../../codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs); and durable request/reconciliation ownership is in [codex-rs/hepta-infer-core/src/native_control.rs](../../../codex-rs/hepta-infer-core/src/native_control.rs). This is repository-controlled source composition, not proof of target-host provider execution, independent acceptance, activation, promotion, or release. Read the [fault matrix](FAULT_MATRIX.md) and [current native implementation](../../../qualification/module-execution-dossiers/detail/runtime.codex.md#8-current-native-implementation) together.
