@@ -15,6 +15,7 @@ use crate::SpawnSpec;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control_intent;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
@@ -77,6 +78,28 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        if control_intent::cancel_restart_if_unresolved(record.layout.run_root(), agent_id)
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            slot.restart_pending = false;
+            slot.restart_not_before = None;
+            if slot.runtime.is_none()
+                && matches!(record.lifecycle.lifecycle, AgentLifecycle::Stopped | AgentLifecycle::Failed)
+                && read_lease(record.layout.run_root())?.is_none()
+            {
+                // Complete the override only after the current exit/launch
+                // protocols permit this terminal, unowned state.
+                process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+                    .map_err(exit_witness_fault)?;
+                #[cfg(unix)]
+                crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
+                control_intent::reconcile_absent(
+                    record.layout.run_root(), agent_id, record.lifecycle.lifecycle,
+                )
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            }
+            return Ok(());
+        }
         let Some(budget) = crate::restart_budget::recover_restart_budget(
             record.layout.run_root(),
             self.config.restart_max_attempts,
@@ -134,6 +157,17 @@ impl<D: ProcessDriver> Supervisor<D> {
                 "agent {agent_id} cannot start from {:?}",
                 record.lifecycle.lifecycle
             )));
+        }
+        control_intent::reconcile_absent(
+            record.layout.run_root(), agent_id, record.lifecycle.lifecycle,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        if control_intent::has_unresolved(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            return Err(SupervisorError::Invalid(
+                "an unresolved Stop/Kill intent blocks a new process".to_string(),
+            ));
         }
         let starting = self.registry.compare_and_transition(
             agent_id,
@@ -338,6 +372,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             record.lifecycle.generation,
             record.lifecycle.lifecycle,
         )?;
+        // Keep lease validation before adoption. A semantic intent error is
+        // propagated only after retaining an actually acquired handle.
+        let control_evidence = control_intent::recover_pending(
+            record.layout.run_root(),
+            agent_id,
+            lease.spawn_generation,
+            &lease.identity,
+            now,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()));
+        let mut control_fault = None;
         let spec = AdoptSpec {
             agent_id: agent_id.clone(),
             registry_generation: record.lifecycle.generation,
@@ -369,6 +414,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     #[cfg(unix)]
                     pending_launch_ack: false,
                 });
+                let mut recovered_control = None;
                 let admission = (|| -> Result<RuntimePhase, SupervisorError> {
                     process_exit_witness::ensure_bound_owner(
                         record.layout.run_root(),
@@ -388,6 +434,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                         slot.previous_release = slot.active_release.take();
                         slot.last_command = Some(leased.command().clone());
                         slot.active_release = Some(leased);
+                    }
+                    recovered_control = control_evidence?;
+                    if recovered_control.is_some() {
+                        // The durable request supplies its original deadline;
+                        // do not compute a fresh health/drain/stop grace here.
+                        return Ok(RuntimePhase::Running);
                     }
                     let runtime = slot.runtime.as_mut().ok_or_else(|| {
                         SupervisorError::Invalid(
@@ -428,8 +480,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                                 "rejected process owner was not retained".to_string(),
                             )
                         })?;
+                        slot.pending_control = Some(crate::control::pending::PendingControl::Kill {
+                            spawn_generation: runtime.spawn_generation,
+                        });
                         if runtime.process.kill().is_ok() {
                             runtime.phase = RuntimePhase::Killing;
+                            slot.pending_control = None;
                         }
                         if is_live_lifecycle(record.lifecycle.lifecycle) {
                             let generation = self.transition_without_runtime(
@@ -459,16 +515,28 @@ impl<D: ProcessDriver> Supervisor<D> {
                     record.lifecycle.generation,
                     SupervisorEventKind::OrphanAdopted,
                 );
+                if recovered_control.is_some() {
+                    // Use the actual current control path: it preserves the
+                    // original deadline, fences lifecycle races and owns retries.
+                    control_fault = self.stop_runtime_slot(agent_id, slot, now).err();
+                }
                 if record.lifecycle.lifecycle == AgentLifecycle::Running {
                     // Exact adoption closes Running-before-release-state publication.
                     self.persist_release_state(agent_id, slot)?;
                 }
             }
             Adoption::Missing => {
+                // Malformed intent bytes do not grant lease cleanup authority.
+                control_evidence?;
                 self.recover_exact_missing(agent_id, slot, record, &lease)?;
             }
             Adoption::Rejected => {
-                remove_lease(record.layout.run_root(), &lease)?;
+                let unresolved_control = control_evidence?.is_some();
+                // Rejected identity is not absence for an outstanding exact
+                // termination intent. Retain its lease and deny replacement.
+                if !unresolved_control {
+                    remove_lease(record.layout.run_root(), &lease)?;
+                }
                 let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
                     self.transition_without_runtime(
                         agent_id,
@@ -481,6 +549,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 };
                 slot.event(generation, SupervisorEventKind::OrphanRejected);
             }
+        }
+        if let Some(error) = control_fault {
+            return Err(error);
         }
         Ok(())
     }

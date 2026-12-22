@@ -9,6 +9,7 @@ mod cell_split_finalization;
 mod cell_split_supervisor_runtime_port;
 mod control;
 mod control_admission;
+mod control_intent;
 mod daemon;
 mod daemon_client;
 mod daemon_protocol;

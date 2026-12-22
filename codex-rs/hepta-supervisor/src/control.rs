@@ -9,6 +9,7 @@ use crate::ProcessDriver;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control_intent;
 use crate::restart_budget::RestartBudgetError;
 use crate::restart_budget::claim_restart;
 use crate::runtime::AgentRuntime;
@@ -119,24 +120,121 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
-        if cancel_restart {
-            self.cancel_pending_restart(agent_id, slot)?;
-        }
-        if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
+        if cancel_restart && slot.runtime.is_none() && self.cancel_idle_restart(agent_id, slot)? {
             return Ok(());
         }
-        slot.deferred_agent_action = None;
-        self.prepare_termination(agent_id, slot)?;
-        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
-        pending::stage(
+        let record = self.record(agent_id)?;
+        if cancel_restart {
+            let runtime = active_runtime(agent_id, slot)?;
+            // Persist the operator override before cancellation, lifecycle CAS
+            // or a signal. Recovery can finish the prepare-to-cancel crash cut.
+            control_intent::prepare_stop(
+                record.layout.run_root(),
+                agent_id,
+                runtime.spawn_generation,
+                &runtime.identity,
+                record.lifecycle.generation,
+                self.config.stop_grace,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            self.cancel_pending_restart(agent_id, slot)?;
+        }
+        let runtime = active_runtime(agent_id, slot)?;
+        let spawn_generation = runtime.spawn_generation;
+        let durable = control_intent::recover_pending(
+            record.layout.run_root(),
             agent_id,
-            slot,
-            pending::PendingControl::Stop {
+            spawn_generation,
+            &runtime.identity,
+            now,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        let control = match durable {
+            Some(control) => control,
+            None => pending::PendingControl::Stop {
                 spawn_generation,
                 deadline: deadline(now, self.config.stop_grace)?,
             },
-        )?;
-        pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
+        };
+        let urgent = match control {
+            pending::PendingControl::Kill { .. } => true,
+            pending::PendingControl::Stop { deadline, .. } => now >= deadline,
+            pending::PendingControl::Drain { .. } => false,
+        };
+        if !urgent
+            && self.defer_agent_action_for_matrix(
+                agent_id, slot, DeferredAgentActionKind::Stop, now,
+            )?
+        {
+            return Ok(());
+        }
+        slot.deferred_agent_action = None;
+        let result = if urgent {
+            // The original deadline cannot be replenished by Matrix deferral.
+            // Retain the v3 emergency-Kill owner even if preparation also fails.
+            let preparation = self.prepare_termination(agent_id, slot);
+            if preparation.is_err()
+                && let Some(runtime) = slot.runtime.as_mut()
+            {
+                runtime.healthy = false;
+                runtime.fenced = true;
+            }
+            let main = kill_retained_main(agent_id, slot, self.config.stop_grace);
+            let companion = self.kill_matrix_now(agent_id, slot);
+            for fault in [preparation.as_ref().err(), main.as_ref().err(), companion.as_ref().err()]
+                .into_iter()
+                .flatten()
+            {
+                slot.event(
+                    record.lifecycle.generation,
+                    SupervisorEventKind::DriverFault(bounded_message(fault.to_string())),
+                );
+            }
+            preparation.and(main).and(companion)
+        } else {
+            self.prepare_termination(agent_id, slot)?;
+            pending::stage(agent_id, slot, control).and_then(|()| {
+                pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
+            })
+        };
+        if cancel_restart
+            && result.is_ok()
+            && slot.runtime.as_ref().is_some_and(|runtime| {
+                matches!(runtime.phase, RuntimePhase::Stopping { .. } | RuntimePhase::Killing)
+            })
+        {
+            control_intent::mark_stop_requested(record.layout.run_root())
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        }
+        result
+    }
+
+    /// Cancel queued work without inventing a process or inferring an exit.
+    fn cancel_idle_restart(
+        &self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+    ) -> Result<bool, SupervisorError> {
+        let record = self.record(agent_id)?;
+        if slot.runtime.is_some()
+            || slot.matrix.runtime.is_some()
+            || slot.release_change.is_some()
+            || slot.release_transaction.as_ref().is_some_and(|transaction| !transaction.phase.terminal())
+            || !matches!(record.lifecycle.lifecycle, AgentLifecycle::Stopped | AgentLifecycle::Failed)
+            || crate::lease::read_lease(record.layout.run_root())?.is_some()
+            || crate::lease::read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
+        {
+            return Ok(false);
+        }
+        // An absent in-memory handle cannot override a retained durable owner.
+        crate::process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        control_intent::reconcile_absent(
+            record.layout.run_root(), agent_id, record.lifecycle.lifecycle,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        self.cancel_pending_restart(agent_id, slot)?;
+        Ok(true)
     }
 
     fn cancel_pending_restart(
@@ -166,13 +264,32 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
+        if slot.runtime.is_none()
+            && let Ok(true) = self.cancel_idle_restart(agent_id, slot)
+        {
+            return Ok(());
+        }
+        let intent = self.record(agent_id).and_then(|record| {
+            let runtime = slot.runtime.as_ref().ok_or_else(|| {
+                SupervisorError::Invalid(format!("agent {agent_id} is not active"))
+            })?;
+            control_intent::prepare_kill(
+                record.layout.run_root(),
+                agent_id,
+                runtime.spawn_generation,
+                &runtime.identity,
+                record.lifecycle.generation,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))
+        });
         let cancellation = self.cancel_pending_restart(agent_id, slot);
         slot.deferred_agent_action = None;
         // Collect every outcome: a failed durable cancellation or companion
         // signal must not abandon the already-owned main process.
         let companion = self.kill_matrix_now(agent_id, slot);
         let preparation = self.prepare_termination(agent_id, slot);
-        let main = if cancellation.is_err()
+        let main = if intent.is_err()
+            || cancellation.is_err()
             || companion.is_err()
             || preparation.is_err()
             || slot.runtime.as_ref().is_some_and(|runtime| runtime.fenced)
@@ -195,6 +312,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             })
         };
         for fault in [
+            intent.as_ref().err(),
             cancellation.as_ref().err(),
             companion.as_ref().err(),
             preparation.as_ref().err(),
@@ -208,7 +326,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SupervisorEventKind::DriverFault(bounded_message(fault.to_string())),
             );
         }
-        cancellation.and(companion).and(preparation).and(main)
+        let result = intent.and(cancellation).and(companion).and(preparation).and(main);
+        if result.is_ok() {
+            control_intent::mark_kill_requested(self.record(agent_id)?.layout.run_root())
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        }
+        result
     }
 
     pub(crate) fn restart_slot(
@@ -229,6 +352,13 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        if control_intent::has_unresolved(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            return Err(SupervisorError::Invalid(
+                "an unresolved Stop/Kill intent must be reconciled before restart".to_string(),
+            ));
+        }
         if slot.active_release.is_none() && slot.last_command.is_none() {
             return Err(SupervisorError::NoPreviousCommand(agent_id.clone()));
         }

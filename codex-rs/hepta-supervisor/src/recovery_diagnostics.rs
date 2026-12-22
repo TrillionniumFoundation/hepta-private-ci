@@ -62,6 +62,8 @@ pub struct RecoveryDiagnosticContext {
 pub struct RecoveryDiagnostic {
     pub agent_id: Option<String>,
     pub recovery_required: bool,
+    #[serde(default)]
+    pub unresolved_control_intent: bool,
     pub intent_status: Option<SignedIntentStatus>,
     pub release_transaction_phase: Option<ReleaseTransactionPhase>,
     pub intent_sha256: Option<Sha256Digest>,
@@ -80,6 +82,7 @@ pub fn diagnose_recovery(
     let mut diagnostic = RecoveryDiagnostic {
         agent_id: None,
         recovery_required: false,
+        unresolved_control_intent: false,
         intent_status: None,
         release_transaction_phase: None,
         intent_sha256: None,
@@ -121,6 +124,30 @@ pub fn diagnose_recovery(
                 &mut diagnostic,
                 RecoveryBlockerKind::DurabilityFailure,
                 "the process launch or exit witness cannot be read and validated",
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+        }
+    }
+
+    match crate::control_intent::has_unresolved(run_root) {
+        Ok(unresolved) => {
+            diagnostic.unresolved_control_intent = unresolved;
+            if unresolved {
+                diagnostic.recovery_required = true;
+                push_blocker(
+                    &mut diagnostic,
+                    RecoveryBlockerKind::ProcessAmbiguity,
+                    "a durable Stop/Kill intent still targets an exact process owner",
+                    RecoveryOperatorAction::FenceExactProcessAndObserveExit,
+                );
+            }
+        }
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                &mut diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                "the durable Stop/Kill intent cannot be read and validated",
                 RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
             );
         }

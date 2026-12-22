@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use std::sync::Arc;
 
 use super::*;
@@ -266,11 +268,11 @@ fn original_identity_refusals_and_partition_bounds_are_preserved() -> TestResult
             cell, generation, encoder, digest, width, /*action_width*/ 2, weights, bias,
             /*abstain_threshold_q24*/ 0,
         )?;
-        assert_eq!(head.evaluate(&f.batch), Err(error.clone()));
+        assert_eq!(head.evaluate(&f.batch), Err(error));
         for k in [1, 2, 4] {
             assert_eq!(
                 head.evaluate_partitioned_local_v1(&f.batch, k),
-                Err(CellHeadPartitionErrorV1::Head(error.clone()))
+                Err(CellHeadPartitionErrorV1::Head(error))
             );
         }
     }

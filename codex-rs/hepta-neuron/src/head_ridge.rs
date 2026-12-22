@@ -17,11 +17,22 @@ use crate::HeadStatisticsV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::canonical_cell_head_digest_v1;
 
+pub use crate::head_ridge_compile::HeadRidgeConfigV1;
+pub use crate::head_ridge_compile::HeadRidgeSolutionV1;
+pub use crate::head_ridge_compile::compile_head_charpoly_psd_ridge_v1;
+pub use crate::head_ridge_compile::compile_head_congruence_ridge_v1;
+pub use crate::head_ridge_compile::compile_head_exact_psd_ridge_v1;
+pub use crate::head_ridge_compile::compile_head_psd_sum_ridge_v1;
+pub use crate::head_ridge_compile::compile_head_ridge_v1;
+pub use crate::head_ridge_compile::compile_head_sdd_ridge_v1;
+pub use crate::head_ridge_compile::head_ridge_objective_digest_v1;
+pub use crate::head_ridge_compile::head_ridge_prior_digest_v1;
+
 const Q24: f64 = (1_u64 << 24) as f64;
 const Q48: f64 = (1_u64 << 48) as f64;
 const Q72: f64 = (1_u128 << 72) as f64;
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HeadRidgeErrorV1 {
     Contract(HeadLearningErrorV1),
     Head(CellHeadError),
@@ -32,6 +43,9 @@ pub enum HeadRidgeErrorV1 {
     IllConditioned,
     ParameterRange,
     ArithmeticOverflow,
+    Binding,
+    NumericallyUnresolved,
+    TrustRegion,
 }
 
 impl fmt::Display for HeadRidgeErrorV1 {

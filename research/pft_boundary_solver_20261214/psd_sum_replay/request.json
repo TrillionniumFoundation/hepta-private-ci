@@ -1,0 +1,187 @@
+{
+  "central_rows": [
+    {
+      "features_q24": [
+        33554432,
+        0
+      ],
+      "sample_id": "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e",
+      "targets_q24": [
+        33554432,
+        -33554432
+      ]
+    },
+    {
+      "features_q24": [
+        50331648,
+        0
+      ],
+      "sample_id": "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043",
+      "targets_q24": [
+        50331648,
+        -50331648
+      ]
+    },
+    {
+      "features_q24": [
+        0,
+        0
+      ],
+      "sample_id": "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c",
+      "targets_q24": [
+        16777216,
+        -16777216
+      ]
+    }
+  ],
+  "config": {
+    "maximum_delta_squared_q48_decimal": "340282366920938463463374607431768211455",
+    "maximum_per_action_error_q24": 16,
+    "regularization_q24": 16777216
+  },
+  "contract": {
+    "action_ids": [
+      "left",
+      "right"
+    ],
+    "encoder_digest": "a6d1c29fd94232ac59e80eae9b8474dcb344230ec71fd5357265b853757246a9",
+    "feature_schema_digest": "46821936094d83066e2b84293c6664cabf98965dbad35c00b2ec19b731216d90",
+    "feature_width": 2,
+    "generation": 1,
+    "normalization_digest": "908640732bf4b22b766c64894048a01461a6b90a2224d26caf034087c669e905",
+    "target_units_digest": "1300ce8f4c94cd9e1f6df268d0b01067e3767565ffe135f86513e3924feb0a00"
+  },
+  "prior": {
+    "abstain_threshold_q24": 8388608,
+    "bias_q24": [
+      0,
+      0,
+      2097152,
+      4194304
+    ],
+    "cell_id": "cell:synthetic-psd-example",
+    "head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+    "weights_q24": [
+      0,
+      0,
+      0,
+      0,
+      4194304,
+      0,
+      0,
+      2097152
+    ]
+  },
+  "profile": "hepta.head-psd-sum.row-oracle.research.v1",
+  "provenance": {
+    "canonical_candidate_sha256": "255e1a043069c812e616e3880824ebc9ae25388fb3b6813bd402520200967404",
+    "common_sha256": "41b0385b19c37287a6ee2bd4322a84987606c6374f5682d666848e3f5e396d44",
+    "packet_sha256": [
+      "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+      "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+      "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3"
+    ]
+  },
+  "shards": [
+    {
+      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+      "gram_q48_decimal": [
+        "1125899906842624",
+        "0",
+        "562949953421312",
+        "0",
+        "0",
+        "0",
+        "562949953421312",
+        "0",
+        "281474976710656"
+      ],
+      "rhs_q48_decimal": [
+        "1125899906842624",
+        "0",
+        "562949953421312",
+        "-1125899906842624",
+        "0",
+        "-562949953421312"
+      ],
+      "sample_ids": [
+        "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+      ],
+      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        2
+      ]
+    },
+    {
+      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+      "gram_q48_decimal": [
+        "2533274790395904",
+        "0",
+        "844424930131968",
+        "0",
+        "0",
+        "0",
+        "844424930131968",
+        "0",
+        "281474976710656"
+      ],
+      "rhs_q48_decimal": [
+        "2533274790395904",
+        "0",
+        "844424930131968",
+        "-2533274790395904",
+        "0",
+        "-844424930131968"
+      ],
+      "sample_ids": [
+        "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043"
+      ],
+      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        3
+      ]
+    },
+    {
+      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+      "gram_q48_decimal": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "281474976710656"
+      ],
+      "rhs_q48_decimal": [
+        "0",
+        "0",
+        "281474976710656",
+        "0",
+        "0",
+        "-281474976710656"
+      ],
+      "sample_ids": [
+        "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c"
+      ],
+      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261"
+    }
+  ]
+}

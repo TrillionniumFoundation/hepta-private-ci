@@ -202,6 +202,20 @@ impl HeadStatisticsV1 {
         Ok((digest.finish(), byte_count))
     }
 
+    /// Bind semantic declarations, the complete sample set, and exact moments.
+    pub fn digest(&self) -> Result<Digest32, HeadLearningErrorV1> {
+        let mut bytes = b"hepta.head-learning.statistics.q48.v1\0".to_vec();
+        bytes.extend_from_slice(self.contract.digest()?.as_array());
+        bytes.extend_from_slice(&(self.samples.len() as u64).to_be_bytes());
+        for sample in &self.samples {
+            bytes.extend_from_slice(sample.as_array());
+        }
+        for word in self.gram_q48.iter().chain(&self.rhs_q48) {
+            bytes.extend_from_slice(&word.to_be_bytes());
+        }
+        Ok(Digest32::of_bytes(&bytes))
+    }
+
     pub fn merge_exact(&self, source: &Self) -> Result<Self, HeadLearningErrorV1> {
         if self.contract != source.contract {
             return Err(HeadLearningErrorV1::ContractMismatch);
