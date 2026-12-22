@@ -311,3 +311,122 @@ fn typed_independent_evaluator_rejects_self_evaluation() {
     );
     assert_eq!(result, Err(RoleQualificationErrorV1::EvaluatorIsProposer));
 }
+
+#[derive(Clone, Copy)]
+enum ReceiptSubstitution {
+    Scope,
+    Capability,
+    FaultKind,
+}
+
+struct SubstitutingOwner {
+    original: FixtureOwner,
+    substitution: ReceiptSubstitution,
+}
+
+impl RoleQualificationOwnerV1 for SubstitutingOwner {
+    fn definition(&self) -> &CellDefinitionV2 {
+        self.original.definition()
+    }
+
+    fn reload_artifact(
+        &mut self,
+    ) -> Result<RoleQualificationArtifactReceiptV1, RoleQualificationOwnerErrorV1> {
+        self.original.reload_artifact()
+    }
+
+    fn step(
+        &mut self,
+        input_frontier_digest: Digest32,
+    ) -> Result<CellStepReceiptV1, RoleQualificationOwnerErrorV1> {
+        let mut receipt = self.original.step(input_frontier_digest)?;
+        match self.substitution {
+            ReceiptSubstitution::Scope => receipt.scope_digest = digest(80),
+            ReceiptSubstitution::Capability => receipt.capability_digest = digest(81),
+            ReceiptSubstitution::FaultKind => {}
+        }
+        Ok(receipt)
+    }
+
+    fn exercise_fault(
+        &mut self,
+        kind: RoleQualificationFaultKindV1,
+    ) -> Result<RoleQualificationFaultReceiptV1, RoleQualificationOwnerErrorV1> {
+        let mut receipt = self.original.exercise_fault(kind)?;
+        if matches!(self.substitution, ReceiptSubstitution::FaultKind) {
+            receipt.kind = RoleQualificationFaultKindV1::Rollback;
+        }
+        Ok(receipt)
+    }
+}
+
+#[test]
+fn harness_rejects_step_scope_and_capability_substitution() {
+    for substitution in [ReceiptSubstitution::Scope, ReceiptSubstitution::Capability] {
+        let definition = definition();
+        let harness =
+            RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+        let mut owner = SubstitutingOwner {
+            original: FixtureOwner { definition },
+            substitution,
+        };
+        assert_eq!(
+            harness.qualify(
+                &mut owner,
+                digest(50),
+                &metric_receipt(&harness.definition),
+                RoleQualificationFaultKindV1::ArtifactReload,
+                digest(51),
+            ),
+            Err(RoleQualificationErrorV1::Binding("step receipt"))
+        );
+    }
+}
+
+#[test]
+fn evidence_digest_rejects_step_scope_and_capability_substitution() {
+    for substitution in [ReceiptSubstitution::Scope, ReceiptSubstitution::Capability] {
+        let definition = definition();
+        let harness =
+            RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+        let mut owner = SubstitutingOwner {
+            original: FixtureOwner { definition },
+            substitution,
+        };
+        let artifact = owner.reload_artifact().expect("artifact");
+        let step = owner.step(digest(50)).expect("structural step");
+        let fault = owner
+            .exercise_fault(RoleQualificationFaultKindV1::ArtifactReload)
+            .expect("fault");
+        assert_eq!(
+            harness.evidence_bundle_digest(
+                &artifact,
+                &step,
+                &metric_receipt(&harness.definition),
+                &fault,
+            ),
+            Err(RoleQualificationErrorV1::Binding("step receipt"))
+        );
+    }
+}
+
+#[test]
+fn harness_rejects_a_different_fault_than_requested() {
+    let definition = definition();
+    let harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut owner = SubstitutingOwner {
+        original: FixtureOwner { definition },
+        substitution: ReceiptSubstitution::FaultKind,
+    };
+    assert_eq!(
+        harness.qualify(
+            &mut owner,
+            digest(50),
+            &metric_receipt(&harness.definition),
+            RoleQualificationFaultKindV1::ArtifactReload,
+            digest(51),
+        ),
+        Err(RoleQualificationErrorV1::Binding("requested fault kind"))
+    );
+}
