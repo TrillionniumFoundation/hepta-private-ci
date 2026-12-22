@@ -30,6 +30,7 @@ def interval(q, parent_logit, mask, advantage_texts, parent_action):
     need(len(q) == len(mask) == len(advantage_texts) == 6 and
          all(type(x) is bool for x in mask) and mask[0], 'six-action axis with legal STOP')
     need(all(type(x) is float and math.isfinite(x) for x in q) and q[0] == 0. and
+         -1. <= q[4] <= 1. and -1. <= q[5] <= 1. and
          type(parent_logit) is float and math.isfinite(parent_logit), 'finite original scores/logit')
     need(type(parent_action) is int and 0 <= parent_action < 6 and mask[parent_action] and
          first(q, mask) == parent_action, 'parent original first-index action')
