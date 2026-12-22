@@ -77,6 +77,16 @@ use terminal_journal::TerminalObservation;
 mod writer_lock;
 use writer_lock::DurableWriterLock;
 
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+#[path = "production_sqlite_owner_worker.rs"]
+mod sqlite_owner_worker;
+
 /// Schema version of the externally-authorized H4 writer boundary.
 pub const PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION: u32 = 1;
 /// Stable provenance namespace for production writer receipts.

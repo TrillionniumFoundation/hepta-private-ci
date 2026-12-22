@@ -102,6 +102,10 @@ pub struct InsertObservationFacts {
     pub accepted_pending_state: [u64; 16],
 }
 
+// A named function type keeps the macro separator outside the function type.
+// Both owned-frame release exports have the same C void return contract.
+type ReleaseFn = unsafe extern "C" fn(*mut c_void);
+
 macro_rules! api {
     ($($field:ident: $signature:ty => $symbol:literal),+ $(,)?) => {
         pub(super) struct Api { $(pub $field: $signature),+ }
@@ -131,13 +135,13 @@ api! {
     dispose: unsafe extern "C" fn(*mut c_void, *const Expected, *mut ResultSnapshot, *mut *mut c_void) -> c_int => c"hsb_dispose_quarantine_captured",
     destroy: unsafe extern "C" fn(*mut c_void) -> c_int => c"hsb_destroy",
     frame_read: unsafe extern "C" fn(*const c_void, c_int, *mut ErrorView) -> c_int => c"hsb_error_frame_read",
-    frame_release: unsafe extern "C" fn(*mut c_void) => c"hsb_error_frame_release",
+    frame_release: ReleaseFn => c"hsb_error_frame_release",
     row_count: unsafe extern "C" fn(*const c_void) -> usize => c"hsb_row_column_count",
     row_statement: unsafe extern "C" fn(*const c_void) -> u32 => c"hsb_row_statement_id",
     row_type: unsafe extern "C" fn(*const c_void, usize, *mut c_int) -> c_int => c"hsb_row_storage_type",
     row_i64: unsafe extern "C" fn(*const c_void, usize, *mut i64, *mut DecodeFacts) -> c_int => c"hsb_row_read_i64",
     row_text: unsafe extern "C" fn(*const c_void, usize, *mut TextView, *mut DecodeFacts) -> c_int => c"hsb_row_read_text_bytes",
-    row_release: unsafe extern "C" fn(*mut c_void) => c"hsb_row_release",
+    row_release: ReleaseFn => c"hsb_row_release",
     abi_probe: unsafe extern "C" fn(u32) -> u64 => c"hsb_rust_consumer_abi",
     import_probe: unsafe extern "C" fn(u32) -> *mut c_void => c"hsb_rust_consumer_import"
 }

@@ -23,6 +23,9 @@ use codex_hepta_types::StableId;
 #[path = "query_rules.rs"]
 mod query_rules;
 
+#[path = "generation_digest_memo.rs"]
+mod generation_digest_memo;
+
 #[path = "indexed_query.rs"]
 mod indexed_query;
 pub use indexed_query::VerifiedKnowledgeGenerationV2;
@@ -977,6 +980,10 @@ fn validate_live_supports(
 }
 
 fn compute_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
+    generation_digest_memo::expected(generation)
+}
+
+fn calculate_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
     // Keep the V2 byte framing without allocating a second copy of all lineage.
     let mut digest = Digest32Builder::default();
     digest.update(GENERATION_DOMAIN);

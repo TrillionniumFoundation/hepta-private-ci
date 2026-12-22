@@ -15,6 +15,8 @@ pub(super) struct DurableWriterLock {
     _lease_file: File,
     _database_path: PathBuf,
     _lease_path: PathBuf,
+    // Actual database identity, never the lock filename or a numeric scope.
+    _database_identity: Option<PathBuf>,
 }
 
 impl DurableWriterLock {
@@ -26,6 +28,7 @@ impl DurableWriterLock {
             _lease_file: tempfile::tempfile()?,
             _database_path: PathBuf::from("cursor-database-identity-fixture"),
             _lease_path: PathBuf::from("cursor-lease-identity-fixture"),
+            _database_identity: None,
         }))
     }
 
@@ -79,7 +82,13 @@ impl DurableWriterLock {
             _lease_file: lease_file,
             _database_path: database_lock_path,
             _lease_path: lease_lock_path,
+            _database_identity: Some(database_path.to_path_buf()),
         }))
+    }
+
+    #[cfg(feature = "sqlite-error-capture")]
+    pub(super) fn covers_database(&self, path: &Path) -> bool {
+        self._database_identity.as_deref() == Some(path)
     }
 
     fn open_and_lock(path: &Path) -> Result<File, ProductionWriterError> {

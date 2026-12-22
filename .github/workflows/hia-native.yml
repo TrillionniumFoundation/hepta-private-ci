@@ -322,7 +322,7 @@ jobs:
 
   native:
     name: native
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: consumers
     runs-on: ubuntu-24.04
     timeout-minutes: 15
