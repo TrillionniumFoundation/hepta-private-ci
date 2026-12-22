@@ -105,7 +105,7 @@ U=\min\{q^Tz+\operatorname{osc}(z)^2/8,\max_j z_j-z_y\}.
 
 本地通用 binary 编译单独用 wall `7.503311972` 秒、waited-child CPU `7.320311` 秒；构建与打包结束的 builder wall 为 `8.565785732` 秒，包含该次编译，不能重复加上。编译阶段模型/训练调用为 0，见 [BUILD_RECEIPT.json](BUILD_RECEIPT.json) 和 [PACKAGING_RECEIPT.json](PACKAGING_RECEIPT.json)。Colab 不安装 rustc，而是校验并使用固定 SHA 的 binary。
 
-云端两个公开输入归档下载分别记录 wall `0.305876837` 和 `0.260553416` 秒，已包含在 bootstrap 的 `0.668210071` 秒准备区间。原请求从 plan 到 complete/resources-reconciled 跨 `595.246122` 秒，即纽约时间 2026-12-21 22:58:20 至 23:08:15；其中有分配、绑定、dispatch、观察、回收和 release 的编排间隔，不能将其称为训练或纯传输时间。结果经正常 Git 工件传输后进入主线；恢复 receipt 记录字节/身份而没有单列该传输 wall，不能填成 0。
+云端两个公开输入归档下载分别记录 wall `0.305876837` 和 `0.260553416` 秒，已包含在 bootstrap 的 `0.668210071` 秒准备区间。原请求从 plan 到 complete/resources-reconciled 跨 `595.246122` 秒，即纽约时间 2026-12-21 22:58:20 至 23:08:15；其中有分配、绑定、dispatch、观察、回收和 release 的编排间隔，不能将其称为训练或纯传输时间。结果随后经正常 Git 工件传输进入主线：源验证、隔离对象创建和首次传输合计 wall `93.681349977` 秒，本地 fetch/解包未另记 wall。两个固定 blob 已在 main 验证后，删除了本任务专用的临时传输分支；见 [RAW_TRANSFER_RECEIPT.json](RAW_TRANSFER_RECEIPT.json)。
 
 ## 7. 三份审计产物与自身成本
 
