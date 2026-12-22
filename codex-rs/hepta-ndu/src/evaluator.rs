@@ -492,6 +492,23 @@ fn accumulate(
     normalize_axis_values(&mut contribution.resource)?;
     normalize_axis_values(&mut contribution.uncertainty)?;
     validate_known_axes(&contribution, profile)?;
+    // Validate each observation before aggregation can offset or hide it.
+    for (field, values) in [
+        ("risk", &contribution.risk),
+        ("resource", &contribution.resource),
+        ("uncertainty", &contribution.uncertainty),
+    ] {
+        for value in values {
+            if value.value < FixedQ32::ZERO {
+                return Err(NduError::NegativeContributionValue {
+                    candidate: contribution.candidate_id.to_string(),
+                    organ: contribution.organ_id.to_string(),
+                    field,
+                    axis: value.axis.to_string(),
+                });
+            }
+        }
+    }
     let contribution_digest = digest_contribution(&contribution);
     let candidate_id = contribution.candidate_id.clone();
     let accumulator = grouped.entry(candidate_id.clone()).or_default();

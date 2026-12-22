@@ -582,3 +582,124 @@ fn pareto_matches_independent_grid_oracle_and_input_permutations() {
         }
     }
 }
+
+#[test]
+fn negative_nonutility_observations_cannot_be_hidden_by_aggregation() {
+    let mut negative_risk = contribution_from("work", "observer", /*success*/ 1, /*latency*/ 0);
+    negative_risk.risk[0].value = FixedQ32::from_raw(-1);
+    let mut negative_resource = contribution_from("work", "observer", /*success*/ 1, /*latency*/ 0);
+    negative_resource.resource[0].value = FixedQ32::from_raw(-1);
+    let mut negative_uncertainty = contribution_from("work", "observer", /*success*/ 1, /*latency*/ 0);
+    negative_uncertainty.uncertainty[0].value = FixedQ32::from_raw(-1);
+
+    for (field, axis, negative) in [
+        ("risk", "privacy-risk", negative_risk),
+        ("resource", "compute", negative_resource),
+        ("uncertainty", "success", negative_uncertainty),
+    ] {
+        let mut profile = profile();
+        profile.required_organs.organ_ids.push(id("observer"));
+        profile.risk_ceilings[0].maximum = q32(/*value*/ 10);
+        let mut positive = contribution_from("work", "planner", /*success*/ 1, /*latency*/ 0);
+        for value in positive
+            .risk
+            .iter_mut()
+            .chain(&mut positive.resource)
+            .chain(&mut positive.uncertainty)
+        {
+            value.value = q32(/*value*/ 1);
+        }
+        for operator in [AggregationOperator::Sum, AggregationOperator::Maximum] {
+            let mut policy = must(legacy_evaluation_policy(&profile));
+            for rule in policy
+                .risk_rules
+                .iter_mut()
+                .chain(&mut policy.resource_rules)
+                .chain(&mut policy.uncertainty_rules)
+            {
+                rule.operator = operator;
+            }
+            for work_rows in [
+                [positive.clone(), negative.clone()],
+                [negative.clone(), positive.clone()],
+            ] {
+                let mut contributions = vec![
+                    contribution_from("abstain", "planner", /*success*/ 0, /*latency*/ 0),
+                    contribution_from("abstain", "observer", /*success*/ 0, /*latency*/ 0),
+                ];
+                contributions.extend(work_rows);
+                let error = must_err(evaluate_candidates_with_policy(
+                    set(contributions),
+                    profile.clone(),
+                    /*scalarization*/ None,
+                    policy.clone(),
+                ));
+                assert_eq!(
+                    error,
+                    NduError::NegativeContributionValue {
+                        candidate: "work".to_owned(),
+                        organ: "observer".to_owned(),
+                        field,
+                        axis: axis.to_owned(),
+                    }
+                );
+                assert_eq!(error.code(), "NDU-E004");
+            }
+        }
+    }
+}
+
+#[test]
+fn nonnegative_axes_preserve_zero_large_values_and_signed_utility() {
+    for nonnegative in [FixedQ32::ZERO, q32(/*value*/ 2)] {
+        let mut profile = profile();
+        profile.risk_ceilings[0].maximum = q32(/*value*/ 2);
+        profile.resource_ceilings[0].maximum = q32(/*value*/ 2);
+        let policy = must(legacy_evaluation_policy(&profile));
+        let mut abstain = contribution("abstain", /*success*/ -2, /*latency*/ 0);
+        let mut work = contribution("work", /*success*/ -1, /*latency*/ -1);
+        for row in [&mut abstain, &mut work] {
+            for value in row
+                .risk
+                .iter_mut()
+                .chain(&mut row.resource)
+                .chain(&mut row.uncertainty)
+            {
+                value.value = nonnegative;
+            }
+        }
+        let mut expected_work = work.clone();
+        expected_work.utility.sort();
+        expected_work.uncertainty.sort();
+        let receipt = must(evaluate_candidates_with_policy(
+            set(vec![abstain, work]),
+            profile,
+            /*scalarization*/ None,
+            policy,
+        ));
+        assert_eq!(receipt.base.advisory_recommendation, Some(id("work")));
+        assert!(receipt.base.rejected_candidates.is_empty());
+        let evaluated_work = must_some(
+            receipt
+                .base
+                .evaluated_candidates
+                .iter()
+                .find(|candidate| candidate.candidate_id == id("work")),
+            "work candidate",
+        );
+        assert_eq!(
+            (
+                &evaluated_work.utility,
+                &evaluated_work.risk,
+                &evaluated_work.resource,
+                &evaluated_work.uncertainty,
+            ),
+            (
+                &expected_work.utility,
+                &expected_work.risk,
+                &expected_work.resource,
+                &expected_work.uncertainty,
+            )
+        );
+    }
+}

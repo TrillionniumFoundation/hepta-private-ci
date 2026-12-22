@@ -472,7 +472,7 @@ fn write_control_intent(
     file.write_all(&bytes)?;
     file.sync_all()?;
     drop(file);
-    crate::durable_publish::publish(&temp, &final_path)?;
+    crate::durable_publish::publish_at(&temp, &final_path, "control_intent")?;
     Ok(())
 }
 

@@ -85,6 +85,10 @@ pub(crate) struct DeferredAgentAction {
 
 pub(crate) struct MatrixCompanionSlot<P> {
     pub runtime: Option<MatrixRuntime<P>>,
+    /// Same-owner cleanup survives a failed directory acknowledgement.
+    pub exit_lease_removal: Option<crate::matrix::MatrixProcessLeaseRemoval>,
+    /// A terminal observation is immutable while exact lease cleanup retries.
+    pub observed_exit: Option<ProcessExit>,
     pub configured: bool,
     pub degraded: bool,
     pub restart_attempt: u32,
@@ -104,6 +108,8 @@ impl<P> MatrixCompanionSlot<P> {
     fn new() -> Self {
         Self {
             runtime: None,
+            exit_lease_removal: None,
+            observed_exit: None,
             configured: false,
             degraded: false,
             restart_attempt: 0,
