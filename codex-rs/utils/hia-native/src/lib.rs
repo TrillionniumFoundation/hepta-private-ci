@@ -533,3 +533,7 @@ pub mod sqlite_error_capture;
 mod memory_compact_replay;
 #[cfg(feature = "memory-compact-replay")]
 pub use memory_compact_replay::memory_compact_replay;
+
+#[cfg(feature = "sqlite-owned-resource-v7")]
+#[path = "sqlite_owned_resource_v7/mod.rs"]
+pub mod sqlite_owned_resource_v7;

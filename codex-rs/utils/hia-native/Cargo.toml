@@ -13,6 +13,7 @@ doctest = false
 workspace = true
 
 [features]
+sqlite-owned-resource-v7 = ["hia-native", "dep:libc"]
 sqlite-error-capture = ["hia-native", "dep:libc", "dep:sha2"]
 memory-recall-decision = ["hia-native"]
 memory-candidate-admission = ["hia-native"]

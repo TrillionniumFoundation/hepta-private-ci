@@ -292,7 +292,16 @@ class TargetProvenanceTests(unittest.TestCase):
     def clippy_source(self):
         bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
         bridge.parent.mkdir(parents=True)
-        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
+        fixture = REPO / "hia/tests/fixtures/target_provenance/original-clippy-build.rs.original"
+        record = json.loads(fixture.with_suffix(".json").read_text())
+        original = fixture.read_bytes()
+        self.assertEqual(record["source_revision"], "3ff8525e4b10b32752823eb955368eae724eded7")
+        self.assertEqual(record["source_path"], "codex-rs/utils/hia-native/build.rs")
+        self.assertEqual(record["git_blob"], "fd03896c41fe90cff51cf7855294f28cc6436c13")
+        self.assertEqual(len(original), record["bytes"])
+        self.assertEqual(record["sha256"], "eaa12e287a21541138a9ab4d8297b2c523c6b69359d64a903f4ef9314709372e")
+        self.assertEqual(provenance.digest(original), record["sha256"])
+        bridge.write_bytes(original)
         for name in ("cargo_fd_build.rs", "cargo_fd_elf.rs"):
             shutil.copyfile(REPO / "hia" / name, self.repo / "hia" / name)
         (self.repo / "codex-rs/Cargo.toml").write_text("[workspace]\nmembers = []\n")
@@ -484,6 +493,41 @@ class TargetProvenanceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "failed command"):
                 provenance.main()
         self.assertTrue((self.target / provenance.ACTIVE).exists())
+
+
+    def test_current_v7_build_script_keeps_its_actual_new_include(self):
+        # Keep the old captured Clippy dependency fixture independent. This case
+        # compiles the current build script and checks its actual rustc dep-info.
+        self.clippy_source()
+        bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
+        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
+        for path in (REPO / "hia").glob("cargo_*.rs"):
+            shutil.copyfile(path, self.repo / "hia" / path.name)
+        self.commit()
+        lease = self.lease()
+        lease.acquire()
+        rustc = os.environ.get("RUSTC") or subprocess.check_output(
+            ["rustup", "which", "rustc"], cwd=REPO / "codex-rs", text=True).strip()
+        binary = self.target / "debug/build/hia-native-current/build_script_build-current"
+        binary.parent.mkdir(parents=True)
+        result = subprocess.run(
+            [rustc, "utils/hia-native/build.rs", "--edition=2024", "--crate-name", "build_script_build",
+             "--emit=dep-info,link", "-o", str(binary)], cwd=self.repo / "codex-rs",
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        observed = provenance.products(self.repo, self.target)
+        self.assertEqual(len(observed["hia_build_scripts"]), 1)
+        entry = next(iter(observed["hia_build_scripts"].values()))
+        helper = "hia/cargo_sqlite_owned_resource_v7.rs"
+        self.assertEqual(entry["inputs"][helper], provenance.file_record(self.repo / helper))
+        depinfo = binary.with_suffix(".d")
+        original = depinfo.read_text()
+        spelling = " utils/hia-native/../../../" + helper
+        self.assertIn(spelling, original)
+        depinfo.write_text(original.replace(spelling, ""))
+        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+            lease.finish(True)
+        self.assertTrue((self.target / provenance.ACTIVE).is_file())
 
 
 if __name__ == "__main__":
