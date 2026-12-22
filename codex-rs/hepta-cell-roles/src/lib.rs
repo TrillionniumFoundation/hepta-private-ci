@@ -8,6 +8,11 @@
 #![forbid(unsafe_code)]
 
 mod adapter_context;
+mod representation;
+mod memory_read;
+mod predictor;
+mod value;
+mod evaluator;
 mod role_gates;
 mod metric_policy;
 mod role_split_admission;
@@ -18,6 +23,16 @@ pub use adapter_context::CELL_ROLE_ADAPTER_SCHEMA_V1;
 pub use adapter_context::CellAdapterContextV1;
 pub use adapter_context::CellRoleAdapterErrorV1;
 pub use adapter_context::CellRoleStepV1;
+pub use representation::RepresentationResultV1;
+pub use representation::RepresentationAdapterV1;
+pub use memory_read::MemoryReadResultV1;
+pub use memory_read::MemoryReadAdapterV1;
+pub use predictor::PredictorResultV1;
+pub use predictor::PredictorAdapterV1;
+pub use value::ValueResultV1;
+pub use value::ValueAdapterV1;
+pub use evaluator::EvaluatorResultV1;
+pub use evaluator::EvaluatorAdapterV1;
 pub use role_gates::CellRoleGateErrorV1;
 pub use role_gates::CellRoleMetricKindV1;
 pub use role_gates::CellRoleMetricProfileV1;
