@@ -17,7 +17,7 @@ IID/OOD 是生成域名称。它们不是对抽样独立性、真实市场分布
 | parent | `f51f30195db1ed5d3fe5cc9903889ae67948ae2c33e58be3a71048ff49ee0033` | 原父模型 |
 | exact_active | `471acc6fb29e3d36f0093cf8c4bdd5bb20f3a8ee271730df63918283448f9f33` | 原 23 active 行的唯一精确修复、实际字序列化后通过原开发门 |
 | rejected_qp | `7a4919bc25811c1a33f0a2ed8921c2c67c968a83177937a0ed5aba3cf8da8e82` | 原 QP 唯一终点；旧 1,236 支持状态有 1 个教师动作不符，仍保留拒绝 |
-| gradient_original | `c654ce8de4064c5cac86cd3b36e5d96db00dfcc115a35dd1717db701775fb2a6` | 原 RHS，同信息解析对偶梯度，固定 8,192 步终点 |
+| gradient_original | `c654ce8de4064c5cac86cd3b36e5d96db00dfcc115a35dd1717db701775fb2a6` | 原 RHS，同49参数、同约束问题的固定对偶投影梯度，8,192 步终点 |
 | gradient_guard | `313e9f3ac80a13e2eceac4b3b718c9fd8314af0c52e2a1283010dc32178736e9` | 同生成 guard 的 RHS，另一个固定 8,192 步终点 |
 
 五份正文均为 196 个 F64 字、1,568 B；四个候选均保持原 147 字且落在原球内。本轮只复用其原字，没有新 QP、梯度更新、参数编辑或教师过滤表选择。梯度对照是固定连续代理问题的两种一阶算法运行，不是所有传统神经 BP 调度的穷尽对照。
