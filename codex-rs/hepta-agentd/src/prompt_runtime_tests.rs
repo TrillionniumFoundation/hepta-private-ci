@@ -561,6 +561,20 @@ fn with_prompt_pipeline_fixture(
         &Path,
     ),
 ) {
+    let _ = with_retained_prompt_pipeline_fixture(case);
+}
+
+fn with_retained_prompt_pipeline_fixture<T>(
+    case: impl FnOnce(
+        &AgentdPromptPipelineOwner,
+        &SelectedPromptPortfolioV1,
+        &PromptExerciseRequestV1,
+        codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        u64,
+        &[u8],
+        &Path,
+    ) -> T,
+) -> (T, tempfile::TempDir) {
     let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error}"));
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
@@ -784,7 +798,7 @@ fn with_prompt_pipeline_fixture(
         token_budget: 4096,
         truncation_policy_digest: digest("truncation:agentd-product"),
     };
-    case(
+    let result = case(
         &pipeline,
         &portfolio,
         &exercise_request,
@@ -793,6 +807,8 @@ fn with_prompt_pipeline_fixture(
         payload,
         &runtime_root,
     );
+    drop(pipeline);
+    (result, temporary)
 }
 
 #[test]
@@ -877,3 +893,6 @@ fn owner_remains_send_sync_with_fault_injection() {
 
 #[path = "prompt_runtime_model_tests.rs"]
 mod model_binding;
+
+#[path = "prompt_runtime_compilation_tests.rs"]
+mod current_compilation;

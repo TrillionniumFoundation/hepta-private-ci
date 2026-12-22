@@ -54,6 +54,10 @@ use serde::Serialize;
 
 #[path = "prompt_runtime_current.rs"]
 mod current;
+#[path = "prompt_runtime_compilation.rs"]
+mod compilation;
+
+pub use compilation::AgentdCurrentPromptCompilationV1;
 
 pub use current::PromptBoundRetrievalContext;
 pub use current::PromptRegistryCurrentV1;
@@ -527,6 +531,8 @@ impl std::error::Error for AgentdPromptPipelineError {}
 /// \`compile_prompt_registry_v2\`, and stages the resulting exact realization
 /// bytes into the same PromptRuntimeHost consumed by the embedded App Server.
 pub struct AgentdPromptPipelineOwner {
+    // Retire observations before releasing the registry and runtime owners.
+    incarnation: Arc<()>,
     registry: Mutex<DurablePromptRegistry>,
     runtime: Arc<AgentdPromptRuntimeOwner>,
 }
@@ -552,6 +558,7 @@ impl AgentdPromptPipelineOwner {
         let runtime = AgentdPromptRuntimeOwner::open_state_dir(runtime_directory)
             .map_err(AgentdPromptPipelineError::RuntimeOpen)?;
         Ok(Self {
+            incarnation: Arc::new(()),
             registry: Mutex::new(registry),
             runtime: Arc::new(runtime),
         })
@@ -590,29 +597,15 @@ impl AgentdPromptPipelineOwner {
         compilation_request: PromptRegistryCompilationRequestV2,
         tokenizer: &impl codex_hepta_context_compiler::ExactTokenizerV2,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptPipelineError> {
-        let compiled = {
-            let registry = self
-                .registry
-                .lock()
-                .map_err(|_| AgentdPromptPipelineError::StatePoisoned)?;
-            compile_prompt_registry_v2(
-                &registry,
-                portfolio,
-                exercise_request,
-                compilation_request,
-                tokenizer,
-            )
-            .map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?
-        };
-        self.runtime
-            .stage_compiled_prompt_context(
-                thread_id,
-                turn_id,
-                model,
-                requested_deadline_ms,
-                &compiled,
-            )
-            .map_err(AgentdPromptPipelineError::Stage)
+        let compiled = self.compile_current_context(
+            portfolio,
+            exercise_request,
+            compilation_request,
+            tokenizer,
+        )?;
+        self.stage_current_context(
+            thread_id, turn_id, model, requested_deadline_ms, &compiled, exercise_request,
+        )
     }
 }
 
