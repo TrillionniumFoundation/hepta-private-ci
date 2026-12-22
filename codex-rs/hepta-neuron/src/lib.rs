@@ -138,6 +138,7 @@ pub use deletion::NeuronDeletionRebuildPlanV1;
 pub use deletion::NeuronDeletionRebuildReceiptV1;
 pub use deletion::validate_deletion_rebuild;
 pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+pub use hcsn_pen_phase::HcsnPenPhaseFileErrorV1;
 pub use hcsn_pen_phase::HcsnPenPhaseV1;
 pub use hcsn_pen_phase::HcsnPenPredictionV1;
 pub use head_learning_contract::HeadLearningContractV1;
