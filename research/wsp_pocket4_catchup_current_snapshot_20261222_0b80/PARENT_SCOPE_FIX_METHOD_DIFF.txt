@@ -1,0 +1,22 @@
+--- unexecuted_v2_old_stat_gate/RESOURCE_REVISION_REVIEW_ZH.md
++++ revised_v2_current_snapshot/RESOURCE_REVISION_REVIEW_ZH.md
+@@ -28,13 +28,15 @@
+ 
+ 输入仍以8 KiB块流读；每次解压输出最多8 KiB，单行最多256 KiB，未选中记录解析后即释放。最多8,192条选中事件，保留字符串总计最多16 MiB；没有把53 MiB文件整体装入内存。384 MiB AS与512 MiB cgroup保持，未声称单靠字符串帽能给全部Python对象精确RSS上界。
+ 
+-## 同一已观察输入的严格身份条件
++## 固定路径、当前稳定状态与历史比较
+ 
+-新源常量 `PRIOR_FILES` 直接来自已经保存的原 `RESULT.json`，未做任何新的远端读取。四个角色的完整path/stat——dev、ino、size、uid、gid、mode、nlink、mtime、ctime——必须在新打开后与原值完全相等，**否则停止，不读取该文件正文**。先前存在的checkpoint现在缺失也停止。
++新源常量 `PRIOR_FILES` 来自已经保存的原 `RESULT.json`，没有新增远端读取。四个路径固定；各次打开仍严格检查 regular、owner、mode、nlink 和 no-follow。前三个小文件完整SHA必须与原已读值相同；先前存在的checkpoint现在缺失也停止。journal必须保持已见精确size 53,092,563 B，不能利用新64 MiB帽读取增长后的文件。
+ 
+-配置、基线、checkpoint再核原已读完整SHA。journal上次只stat，没有完整SHA，本稿不虚构该身份；只在新完整流读后产生首次完整hash。所有四文件仍须通过本次结束时的descriptor/path身份核查，分别稳定不等于全局原子快照。
++旧stat各字段——dev、ino、size、uid、gid、mode、nlink、mtime、ctime——都与新打开时的值比较并输出 `prior_stat_matches`，但旧stat整向量不再作为准入门。尤其旧ctime的变化不能当作旧内容改变的证明；dev/ino/mtime差异也只作为明确的历史比较记录，不伪称此前读过journal正文。这正是当前稳定快照诊断与原调用复现的区别。独立的当前owner/mode/no-follow与journal精确size门仍然有效。
+ 
+-这条身份门刻意包含ctime。如果生产程序只改mode/owner或重写目录项，导致ctime变化，即使内容可能没变也会拒绝；本稿不忽略该变化，不另做预探测，不为了读通而改绑定。源`open_input`在读取正文前执行新门，`source_chunks`在完整读完已有三个小文件后核原SHA。原 v1 未完成最终稳定检查的事实仍保留，不能倒填为旧快照已稳定。
++本次新打开后的完整stat必须与流读结束后的同一descriptor及路径指向完全相等；变化则停止，不对不稳定输入给出完整业务判断。三个小文件核原完整hash，journal上次只有stat、没有hash，本稿只在本次完整流读后生成新的当前内容SHA，不追认v1或历史exit6的内容。多个文件分别稳定仍不是全局原子快照。
++
++根指出上述范围问题之前的未执行草案完整保存在 `pre_review_old_stat_gate_v1/`，最小修正见 `PARENT_SCOPE_FIX_SOURCE_DIFF.txt` / `PARENT_SCOPE_FIX_PROTOCOL_DIFF.txt`。没有新H或载荷预探测，也没有改解析、六谓词或隐私规则。原v1未完成终前稳定门的事实不回填。
+ 
+ 完整原53,092,563 B journal在64 MiB帽内，余量为14,016,301 B；实际v2仍要求原精确size，不把这段余量当允许文件增长。若它是压缩流且解码超过64 MiB、记录数超过65,536、选中事件超过8,192或其它界限触发，仍拒绝并保留实际成本，不读取一个前缀就宣称完成原业务规则。
+ 
