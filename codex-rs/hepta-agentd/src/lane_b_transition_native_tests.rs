@@ -43,6 +43,7 @@ const PHASES: [RunPhase; 8] = [
 
 fn record(phase: RunPhase, revision: u64, deadline: u64, ack: Option<u64>) -> RunRecord {
     RunRecord {
+        approved_memory_input: None,
         snapshot: super::super::RunSnapshot {
             run_id: "run-transition".to_string(),
             request_digest: "1".repeat(64),

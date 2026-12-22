@@ -18,6 +18,7 @@ mod original {
 
 fn record(phase: RunPhase, revision: u64, deadline_ms: u64, ack: Option<u64>) -> RunRecord {
     RunRecord {
+        approved_memory_input: None,
         snapshot: super::super::RunSnapshot {
             run_id: "run-deadline".to_string(),
             request_digest: "1".repeat(64),
