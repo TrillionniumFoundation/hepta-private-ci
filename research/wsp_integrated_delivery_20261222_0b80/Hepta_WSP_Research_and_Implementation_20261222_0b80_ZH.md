@@ -1,10 +1,10 @@
 # Hepta Weight-Space Programming：真实权重、端到端诊断与原生实现
 
-日期：2026-12-22。版本：B49实际权重实现、匹配梯度对照与连续最小改动界更新；每项事实绑定其独立事件与观察时间，未闭合目标见第十节。
+日期：2026-12-22。版本：B49实际权重实现、512新世界确认、匹配梯度对照与正式HIA质量事务更新；每项事实绑定其独立事件与观察时间，未闭合目标见第十节。
 
 ## 一、结论与范围
 
-**已将一个具有端到端收益与全阈值风险保证的Hepta Neuron控制器实现为49个真实Belief权重修改：原球和147个保护参数保持，1,977条原约束及1,236个实际支持动作全部通过。这个结果成立于固定177个已曝光own-law世界；Pocket4的真实交易收益和整个系统的纯HIA实现仍有独立缺口。**
+**已用49个真实Belief权重完整实现固定177个世界的安全教师，并跑完512个新世界、五臂、两种动力学的确认。新确认中，精确编辑相对父模型的平均收益增加约0.009016/0.010416，但整体5%尾部损失增加约0.008411/0.007943；原有风险保证不能推广。Pocket4真父/当前子144次完整前向的两类首选动作仍未改善。HIA实际编辑、质量拒绝与恢复已执行，生产采用条件尚未满足。**
 
 本轮已查清Pocket4实际checkpoint与共享低秩参数族的限制，并完成当前checkpoint六次重复资格，以及真父/当前子各72次完整CPU前向；后者两类top1均未改善，保存输出的后续诊断只见小幅概率评分改善。Neuron研究从首次有害分叉、全局风险门推进到安全教师、共享权重实现、实际F64生产者验收和最小改动界。两条匹配的一阶梯度对照各完成8,192步，均留下11个教师动作不符，精确修复为0；梯度对照总CPU约2.54秒，精确修复约3.05秒，本例的优势是满足全部行为约束。HIA原生字级编辑、过滤、区间求解与正式Runtime事务已有实际执行；旧失败和泛化不足保持各自原记录。
 
@@ -12,8 +12,8 @@
 |---|---|---|
 | GPT理解/编辑权重 | 官方SCAN真实重放、toolkit原语、因果首分叉与保护子空间 | 任意裸checkpoint都能被唯一理解并修好 |
 | 减少无效训练 | 原W3精确上界；近最优Q回归仍有坏根；成功B49的原连续目标差距小于9.780894×10⁻¹⁴ | 所有BP无效或所有直接编辑更快 |
-| Neuron端到端改进 | B49真实权重在固定177世界完整实现安全教师，继承均值改善与逐世界全阈值风险不增 | 全部控制器都已权重化，或未来世界保证 |
-| 严格训练对照 | B49两条8,192步同问题梯度；同147参数1024确认；SCAN同257坐标语法BP达2,526/2,568且旧996/1,000 | 等信息、等算力下直接编辑普遍更优 |
+| Neuron端到端改进 | 固定177世界安全教师完整实现；新512世界平均收益增加，但六个分组/law的整体尾部风险均回退 | 新世界风险不增、普遍质量优势或全部控制器已权重化 |
+| 严格训练对照 | B49两条8,192步同问题梯度及冻结五臂新512确认；同147参数1024确认；SCAN同257坐标语法BP达2,526/2,568且旧996/1,000 | 等信息、等算力下直接编辑普遍更优 |
 | 原生实现 | 实际F32/F64编辑、保护与完整恢复；两笔B49事务从保存的实际Q派生接受/拒绝 | 规划、风险求解、存储、质量协调及所有后端全为HIA |
 | 当前模型与训练 | Pocket4现场观察RUNNING=0；真父/当前子144次完整前向、216项共同上游全字一致，旧72行top1零变化 | 正在连续训练、生产数值等价或真实PnL改善 |
 | 云算力 | Colab密钥环锁定；Kaggle认证HTTP_ERROR | 已分配GPU或已运行新的完整模型 |
@@ -38,7 +38,11 @@ scorer.3是各类别特征共享的一个向量，不是七个独立类别行；
 
 ### 2.2 观察时间与运行状态
 
-最近一次完整checkpoint与训练状态只读观察为2026-12-22 10:40:05.685 EST（15:40:05.685 UTC）：ADMITTED=0、RUNNING=0、COMPLETED=114、FAILED=2，状态HOLD_NEW_TRAINING_FORWARD_WINDOW。控制记录列出HOST_FULL_MEMORY_PSI_PRESSURE和TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；这是保存的守卫状态，本次没有重新读取/proc测量压力。同次采集记录为RUNNING，但已有249次CAPTURE_UNAVAILABLE、0新quote、连续失败249次。后续仅采集链路的观察见2.6节，不能用其时间更新checkpoint或训练状态的观察时间。
+最新只读刷新为2026-12-22 13:38:18.097109 EST（18:38:18.097109 UTC）：ADMITTED=0、RUNNING=0、COMPLETED=114、FAILED=2，仍为HOLD_NEW_TRAINING_FORWARD_WINDOW。当前blocker字段仅列TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；没有新测PSI，不能由字段不再列出压力推断压力消失。当前capture段227条FAILURE、0条QUOTE，CAPTURE_UNAVAILABLE，短尾三条均为SOCKET_CONNECT_FAILED。Execution当时activating/auto-restart、status6，短尾仍有IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID；Gateway瞬时running，但短尾保留刚才的readiness timeout/status7与restart。进程running不等于报价可用。
+
+本次candidate、adapter、base-manifest的完整SHA与stat均同15:40；控制器最新candidate引用也匹配。643,835,514B基座仅O_PATH/stat，正文读取0B，依据此前完整内容身份加当前元数据延续，不称本次重算全基座SHA。原H1a29f0c1002-d253-c1f2 durable exit0，12,872B stdout/0B stderr由ROOT直接读回并与RESULT逐JSON一致；文件正文读取257,214B，三个只读命令6,147B，self CPU .007266016秒、已等待子进程CPU .021829秒、主函数wall .076646122秒。全部18公开文件220,877B已全文读回。[最新只读刷新、固定源与原H记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/74344daacde93a07c13b871de65cae7b9e22ccbb/research/wsp_pocket4_final_readonly_refresh_20261222_0b80/README.zh.md)。
+
+此前一次checkpoint与训练状态只读观察为2026-12-22 10:40:05.685 EST（15:40:05.685 UTC）：ADMITTED=0、RUNNING=0、COMPLETED=114、FAILED=2，状态HOLD_NEW_TRAINING_FORWARD_WINDOW。控制记录列出HOST_FULL_MEMORY_PSI_PRESSURE和TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；这是保存的守卫状态，本次没有重新读取/proc测量压力。同次采集记录为RUNNING，但已有249次CAPTURE_UNAVAILABLE、0新quote、连续失败249次。17:04的独立采集链路观察见2.6节；两次旧观察保留各自时间，18:38的新刷新见上文。
 
 automatic_trading=false、orders=0。114个完成job分别重置optimizer、从配置父模型起步，不能算累积114代改进。当前登记候选的NO_FORWARD_TRIAL/future0只属于该条目，不否定另行完成的WATCH226及本轮CPU研究。candidate、base-manifest和adapter完整SHA均与此前相同；基础643,835,514B文件本次仅核O_PATH/fstat属性、内容读取0字节，其完整SHA来自先前检查。
 
@@ -101,6 +105,12 @@ PRICE的NLL为26行改善/6行退化，Brier为29改善/3退化，稳定概率�
 实际Execution日志反复报IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID、退出6，并进入既有startup hold。Gateway等待执行事件通道约240秒后报TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT:connect failed、退出7，再按已有规则重启。这与采集端连接失败一致，支持“执行恢复检查阻断下游网关及新输入”的解释；因未逐次取得errno或重演失败调用，该因果连接仍是有日志支持的推断，具体不合法cash记录或字段尚未定位。
 
 此故障发生在模型输入之前，修改模型参数不能修复它。五个只读H事件均已独立核完整durable exit0及stdout/stderr；没有修改历史执行数据、恢复守卫、服务或订单。恢复新时间验证须先核对真实执行恢复证据，再确认网关就绪与有效quote；不能用启动旧WATCH网关或放宽恢复检查替代。14个文件118,064B已全文与Git blob核验。[现场源码绑定、原日志和完整诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fe87b542cce1759d11a3aeefbfb14a9abe974f39/research/wsp_pocket_capture_live_diagnosis_20261222_0b80/README.zh.md)。
+
+### 2.7 恢复拒绝的六个分支及当前数据诊断
+
+已把实际安装来源固定到9682ccade08f936c1ffe48952e3036d06244a684，并核composition、journal、profile三个源leaf与安装manifest相等。IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID有六处赋值：execution关联不符、方向不符、完整execution缺现金基线、delta/现金非有限或超原gross门、accepted订单缺完整execution且缺严格零成交取消、最终基线后置检查失败。顶层exit6没有区分这些分支，也没有绑定原调用的输入摘要。
+
+首次当前状态只读诊断H1a29f22796c-d253-c33d明确exit1：journal为53,092,563B，超过事前16MiB物理上限，故在正文读取前停止。仅读配置1162B、基线119B、checkpoint192B；journal正文/记录/业务谓词求值均为0，最终四文件稳定门尚未到达。这个SOURCE_EXTENT_LIMIT不是账本坏数据的证据。原失败、源码及六分支定位已22文件171,477B全文回读；后续按实测大小重新制定的独立读取须保留此失败，不能默改原事件。[固定交付](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/34e0255ed59aa47567c3c1f86d365de43942d8ae/research/wsp_pocket4_catchup_source_diagnosis_20261222_0b80/README.zh.md)。
 
 ## 三、最新论文与实际复现层次
 
@@ -187,6 +197,16 @@ Weight Space Lab的保护性写入对Qwen3.5-4B和SmolLM2-360M，两臂candidate
 
 对Hepta的落实是：父候选保留只保证当前开发分数单调；编辑者能力、被编辑模型能力、实际字级执行和新数据质量分别验收。需联合实现的参数修改可作为一个有明确上限的原子候选整体校验和回滚，但不得在失败后无界扩大支持或改变质量门。[完整原始协议审阅、八个小源文件与零新模型执行边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd2a7dd9c7cc4a19ebd780b141f1b9638a817221/research/wsp_radar_r3_primary_protocol_audit_20261222_0b80/PRIMARY_PROTOCOL_AUDIT_ZH.md)。
 
+### 3.8 Theta：权重表示模型有价值，尚不能直接承担保护参数编辑
+
+[Weight Space Labs的Theta](https://arxiv.org/abs/2612.25075v1)于12月15日提交，官方项目提供200M/1B/3B权重自编码器。已按[固定源码e389fc60](https://github.com/weightspacelabs/theta/tree/e389fc60f3961e72bec04a58a647c07d8971f879)审阅tokenizer、pipeline、LAPE、核心网络、refine及训练notebook；没有把同名的小型WeightSpaceLab实验当成该官方模型复现。
+
+该模型将每256个权重压为128维latent，并使用参数名与shape相关的LAPE。官方编码由Qwen3-Embedding-8B的前512维归一化得到，运行器要求显式提供匹配向量或在字典中找到精确键。默认空description不会提供缺失LAPE的后备值；随意改层名、补零或随机向量会改变原方法。以固定200M版本计算，模型文件864,820,232B、LAPE向量1,628,102,752B和索引117,610,114B，共2,610,533,098B，这些大小不表示本次已下载完整模型。
+
+作者报告的重构存在明显损失：六个视觉网络平均原精度77.7%，200M重构37.9%、10步refinement后44.6%；3B相应55.0%与65.3%。refinement实际调用Adam和backward，另有BatchNorm统计重算。因此权重encoder可作为Agent的结构表示或候选先验，不能把有损round-trip当作本项目147个保护字及W1完整保持的操作。作者的训练加速指标含优化步数减少，不能直接当成端到端墙钟加速；其标签/停止规则也须与严格保留集分开比较。
+
+为判断实际Neuron层名w1(48,85)、b1(48)、w2(4,48)、b2(4)的官方LAPE兼容性，执行了一个仅访问固定HF版本f7e7f518的公开索引事件。原H1a29f1a9297-d253-c2c8明确exit1：90秒结束时读取61,997,056/117,610,114B、解析864,991行，未观察完整EOF。CPU .970460048秒，wall90.005404749秒；六个小输出26,169B保留，0模型/向量/embedding调用。由于未完成全索引及其整体SHA核验，mapping和missing均保持未定，不能宣称四键缺失或兼容。ROOT直接读回原H终态、完整774B stdout及562B stderr；没有换key或扩大预算重跑。
+
 ## 四、六个模块的诊断
 
 | 模块 | 已核事实 | 应修复的对象 |
@@ -227,9 +247,9 @@ Weight Space Lab的保护性写入对Qwen3.5-4B和SmolLM2-360M，两臂candidate
 
 两个BP最后策略相同，不能当独立复制。LP验证退化必须拒绝；BP未改变动作，没有严格提升。开发与验证采用同一数值环境的241世界重放，210,800 Actor调用及2,410精确DP，所有可比数值和动作一致，不能用环境差异解释泛化失败。这批世界已曝光，不再用作新确认。
 
-### 5.2 最新1024确认：直接编辑未建立质量优势
+### 5.2 同147参数1024确认：直接编辑未建立质量优势
 
-最新固定确认比较同147个可改Continuation参数、相同目标池，开发阶段24个直接候选、24个Adam候选；Adam四条轨迹合计20,000步、512万梯度行。选定主候选与三消融后，才评估512 IID+512 OOD，随后本轮只读结果。
+此前固定确认比较同147个可改Continuation参数、相同目标池，开发阶段24个直接候选、24个Adam候选；Adam四条轨迹合计20,000步、512万梯度行。选定主候选与三消融后，才评估512 IID+512 OOD，随后本轮只读结果。
 
 | 主候选相对对象 | own-law均值差及近似配对区间 | independent均值差及区间 |
 |---|---|---|
@@ -239,6 +259,35 @@ Weight Space Lab的保护性写入对Qwen3.5-4B和SmolLM2-360M，两臂candidate
 相对Adam的风险差约−.00230，区间跨0；调用数约减少.034，近似区间排除0。但八项严格有界区间都跨0，因此不能据此宣布统一质量/风险优势。相对父E6的总体风险反而增加约.00284/.00296。own-law逐世界均值49正、41负、934相同；部分世界仍有大幅退化。
 
 这里不能从次要候选中再挑均值更高者当事前主候选，也不能以未定价的额外容量控制器C替代同参数对照。这1024个世界已经用于确认并曝光，不能继续选参后再称其独立。[固定确认及根审记录](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/de6aaa730997530aee9a9204d7a6da29d3100a23)；[确认范围读回](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/66a2afb58fbe3b846b7bc8c273bb8a1feb25e10d)。
+
+### 5.3 B49新512世界确认：平均收益提高，尾部风险回退
+
+这次先冻结真实父、精确修复、原拒绝QP、原b梯度、强化b梯度五个1,568B参数正文，再按固定协议抽取256个IID域和256个OOD域世界。已登记5,520个历史世界全部参与去重；这只证明对该登记集合未重复，不声称已覆盖所有其他会话的历史。512个公开世界先完整封存，再生成图、运行原Actor、计算根分布。候选、阈值、预算和比较族均未随结果更改。
+
+原H1a29f129b97-d253-c263完整成功，累计CPU119.019717445秒、wall146.396255835秒。共237,103状态、1,185,515次完整50输出Actor前向、59,275,750个输出字；五臂的固定Q0—Q3原字均一致，四个修改候选均满足147保护字与原球。两law共5,120个根PMF和5,120个root Brier评分。6,208个原输出共72,941,571B；完整统计文件655,708B/SHA d4ddfd591955179b1bb8002f9d88464ae9cdd1aba1e970ebe2855e04d5b231b6，ROOT已逐字回收并核身份。
+
+下表为精确修复减父模型。收益越大越好；CVaR列是均匀混合根分布的最差5%损失，差值越小越好。区间是逐世界配对差的均值±1.96样本标准误，仅作描述，未作多重比较校正，不具有严格或同时覆盖保证。“IID”是抽样域标签，也不自动证明统计独立。
+
+| 分组 | law | 平均收益差 | 描述区间 | 混合损失CVaR差 | root Brier差 |
+|---|---|---:|---|---:|---:|
+| 全部512 | learned | +.0090160034 | [.0036126951,.0144193117] | +.0084109569 | −.0011445165 |
+| 全部512 | independent | +.0104158642 | [.0043794411,.0164522873] | +.0079429477 | −.0012390799 |
+| IID域256 | learned | +.0003160185 | [−.0019322050,.0025642419] | +.0015000374 | +.0000758229 |
+| IID域256 | independent | +.0005144050 | [−.0018363774,.0028651873] | +.0013957525 | +.0001018814 |
+| OOD域256 | learned | +.0177159884 | [.0072433147,.0281886620] | +.0158772018 | −.0023648560 |
+| OOD域256 | independent | +.0203173234 | [.0085887557,.0320458910] | +.0151727634 | −.0025800413 |
+
+六个分组/law的混合尾部损失都严格增加，风险不回退门全部失败。learned下63世界收益增加、30减少、419相同；independent下64增加、29减少、419相同。不能用均值正数抹去负世界，也不能用逐世界CVaR的平均代替混合CVaR：IID下前者变化约−.000267/−.000287，后者却增加+.001500/+.001396。该区别正是总体NDU风险控制必须处理的分布混合效应。
+
+同一新数据上，精确编辑相对两条梯度的策略指标相同：全部512的均值差为+.0002316679/+.0001672821，混合CVaR差为−.0007320117/−.0007235211；但IID的均值差为−.0000961522/−.0001139054，混合CVaR差反而为+.0002023506/+.0002099239。三分组×两law×两梯度共12个主要均值描述区间全部跨0。这是固定候选的质量对照，不构成直接编辑的总体优势。
+
+root Brier按各固定law的真实根事件概率q计算q(1−p)²+(1−q)p²。精确编辑在all/OOD平均优于父，在IID反而变差；相对梯度，all/OOD也更差。该评分反映指定模型law下的概率预测误差，不等于真实行情校准，更不能由动作匹配直接推出。原拒绝QP和精确修复的当前收益、风险及调用汇总相同，仅Brier有约1e−16量级差；这不能替代全动作数组逐字一致的核验。修复旧支持上的一个数值边界错误，与改善未见世界的质量，是两项不同的结果。
+
+若暂只考察预先列出的固定分布目标J=均值−κCVaR，忽略所有物理成本，all/learned在κ=1时增量约+.000605，κ=4时为−.024628；independent相应为+.002473、−.021356。这些是有限保存分布上的精确有向界结论，不能转换成人群泛化保证或已定价的生产NDU。当前结果要求保留独立的风险门、Belief评分和新分布验收，禁止因固定177世界已通过而自动部署。
+
+下图仅渲染已保存统计，未新增检验或模型执行；CSV保留18个主要比较的原有向界及描述区间。
+
+![B49新512世界的收益、尾部风险和Brier比较](B49_Fresh512_Comparison.svg)
 
 ## 六、新方法：先验证动作，再实现权重
 
@@ -345,7 +394,7 @@ CVaR(L)=min_η{η+E[(L−η)+]/β}。
 
 对非递减凹终末U，效用下降≤q[U(w−ℓ)−U(w−u)]。对J=Ereward−κCVaR−c_D ED−c_F EF，q缩放的D/F成本须是两策略共同的路径函数；即使动作相同也新增的前向、存储或门计算成本应另减c_Dε_D+c_Fε_F。混合世界的CVaR必须先构造共同混合分布，再用q=Σwᵢqᵢ，不能平均各世界CVaR。可进一步按互斥首次分叉事件求和细化界，并保留之前已产生的费用。
 
-这是标准耦合界在本项目的明确应用，尚未计算实际q、候选PMF或新质量结果。完整证明已独立审阅并修正实现成本条件。[首次分叉误差界与审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/87cd498314ee649c5f29b88f6414aecad939e541/research/wsp_partial_teacher_first_disagreement_20261222_0b80/FIRST_DISAGREEMENT_BOUNDS_ZH.md)。
+原理论事件只证明上述界，未计算实际q或新PMF。后续5.3节在新512世界计算的是相对父策略的首次分叉概率：精确编辑的均匀平均约.108946/.108981，93个世界为正、419个为零。这不是相对原安全教师的q，不能直接代入教师裕量账本。完整证明已独立审阅并修正实现成本条件。[首次分叉误差界与审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/87cd498314ee649c5f29b88f6414aecad939e541/research/wsp_partial_teacher_first_disagreement_20261222_0b80/FIRST_DISAGREEMENT_BOUNDS_ZH.md)。
 
 ### 6.8 原一次B49 QP：候选确实失败，失败原因已分离
 
@@ -363,7 +412,7 @@ CVaR(L)=min_η{η+E[(L−η)+]/β}。
 
 原H1a29ebdb782-d253-bbe7 durable exit0、完整435B stdout与空stderr；40输出文件848,210B已完整回收并由ROOT核全SHA、phase seal及保存动作/Q字。实际CPU3.049369610秒、wall3.099630482秒，不含前次QP、教师构造及预检。真实事件前独立127断言极小资格通过。完整私包1,282,930B/SHA 95eb5804e0b9a287db48bb4e545f8ea02cdb14e63d3a38108c371b9d153b5bc1，ROOT核211成员CRC、210对象SHA及303逻辑映射；五件原compact输入保持外部路径和SHA绑定。[87个已全文回读的源、协议、原事件与结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1d7520b22314bc30bb41ec9d44f07cba8c68517b/research/wsp_b49_exact_active_repair_20261222_0b80/README.zh.md)。
 
-该事件证明一个固定共享权重实现的存在与实际可执行性。它不证明所有76,984状态都匹配教师，也不覆盖新世界、独立law、生产物理成本、递归NDU或Pocket4大模型；参数存储误差界没有替代实际BLAS/exp/sigmoid验收。
+该事件证明一个固定共享权重实现的存在与实际可执行性。它不证明所有76,984状态都匹配教师，也不覆盖新世界、独立law、生产物理成本、递归NDU或Pocket4大模型；参数存储误差界没有替代实际BLAS/exp/sigmoid验收。 Belief的概率校准需要独立的proper-score评价；完整教师动作匹配只约束决策排序，不给出后验概率误差上界。
 
 ### 6.10 同49参数的一阶梯度对照：固定两臂均完成
 
@@ -389,6 +438,14 @@ CVaR(L)=min_η{η+E[(L−η)+]/β}。
 一次保存量分析得到Δ≈9.7808935554239065×10⁻¹⁴，严格小于9.780894×10⁻¹⁴；距离向上界为4.42288×10⁻⁷。原b仍含原严格动作余量，仅去掉额外存储guard；βopt是原连续约束加原球的唯一最小改动解。此界不宣称F64离散格点或全局NDU最优。它给同一约束下停止重复训练提供定量依据。
 
 唯一exec5e92ba读取385,049B保存输入，0新矩阵、求解器、梯度、模型或DP/PMF；fsync后CPU .045080616秒、wall .055210508秒，外exec wall .126145027秒。精确分数、整数平方根向上界、完整证明和两份独立静态审阅已9文件40,656B全文回读。[连续最小改动附录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/901b063f9c3815a78151baf36d6d64c3f614af7b/research/wsp_b49_saved_optimality_bound_20261222_0b80/README.zh.md)。
+
+### 6.12 动作实现与概率误差必须有共同可行域
+
+新512的Brier结果促使候选合同增加一个前置检查。对同一事件真实概率q、父预测p₀和候选p，期望Brier为B(p;q)=(p−q)²+q(1−q)。不差于父模型当且仅当p位于[max(0,q−|p₀−q|),min(1,q+|p₀−q|)]。该区间与固定Q/mask/平局规则下的目标动作集合相交，得到同时满足两个逐状态目标的精确概率集合。
+
+交为空时，单改该状态Belief概率不能同时满足两个逐状态目标；交非空仍不说明49个共享参数存在共同解。预先保留余量的非空闭区间K内，最佳Brier概率为clip(q,K)，额外误差恰为dist(q,K)²。开放端点、logit无穷边界、实际F64算序和保护参数继续按原合同处理。这是数学推论与下一次候选预检设计，没有用新512重新选参或追加质量试验。[完整推导与条件](B49_Action_and_Probability_Compatibility_ZH.md)。
+
+逐点评分要求可能强于平均要求，也不等于全局NDU约束。q须来自明确事件与law，评价truth不能变成线上输入；尾部风险仍须独立计算候选自身的完整轨迹分布。
 
 ## 七、NDU：任务收益、全局约束与真实成本
 
@@ -500,6 +557,8 @@ REA适合借鉴可检查工件和受控工具接口。Agent“理解电路”必
 
 研究接受明确限定固定教师实现；production_NDU、eligible_for_adoption和production_adoption始终为false。自动质量与代际协调由可信host落实，Runtime服务与HIA内核没有证明整笔事务。回滚资格覆盖单写者和可捕获异常，尚不覆盖任意断电、SIGKILL或并发篡改。完整公开源、原事件、私有输出封存与读回身份随本节交付，不能把缓存输出判定改写成一次新的模型质量实验。
 
+本节已在[固定提交53b9c3f7](https://github.com/TrillionniumFoundation/hepta-runtime/blob/53b9c3f74400f08e5ae0686717eeaa69d5e69bee/research/wsp_b49_saved_quality_formal_bridge_20261222_0b80/README.zh.md)完成87个公开文件、511,538B的全文与Git blob身份读回。完整私包1,085,985B，SHA256为973a48584fa559f0b1438f3df2fc9ef432ff1a8cb106777ced259c185ac8e094；ROOT独立读取全部194个ZIP成员并核193个清单成员的SHA及4,173,750个展开字节，另逐字核原生正逆参数、正式恢复视图、两案HEAD和完整RPC请求响应。native wire/output与原canary回执已保留，但没有另存完整before/after内存页，不能称独立整页复核。
+
 ## 九、算力、原始事件与失败保留
 
 ### 9.1 云端与完整前向
@@ -544,6 +603,7 @@ CPU为Torch2.15.0+cpu/NumPy2.3.5、F32、2个算子线程/1个interop线程，�
 | B49精确活动面修复及实际验收 | 3.049 / 3.100秒 | 一次精确解、一次49字RN；全部1977行和1236动作通过 |
 | B49两条固定一阶梯度对照 | 2.539 / 2.736秒 | 各8192步、合计32391168梯度行；各11实际动作不符 |
 | B49保存量最小改动界 | .045 / .055秒 | 385049B保存输入、精确对偶与距离上界，零新模型或求解 |
+| B49冻结五臂新512确认 | 119.020 / 146.396秒 | 237103状态、1185515完整Actor、5120根PMF及Brier；均值提高但混合尾部风险回退 |
 | HIA精确标量区间原生资格 | .289 / .575秒 | 37调用、1236行真实轴、74映射关闭 |
 | B49保存实际质量接入HIA/正式MCP，两案 | 1.405 / 1.478秒；1.338 / 1.409秒 | 每案2native、14tools；分别1/0动作不符，均完整恢复父；零新模型 |
 | HEAD rename后故障恢复资格 | .053 / .020秒 | 单微型夹具，磁盘1/旧内存0恢复全父至2；零native/MCP/模型 |
@@ -562,7 +622,11 @@ CPU可因并发高于wall；某些报告CPU包含初始化、wall从main开始�
 
 | 交付 | 固定提交 |
 |---|---|
-| Pocket4最新现场、实际checkpoint绑定 | 644d0176846a8f37a813fc72034e92a18f07f867 |
+| 新512确认图表、原18主要比较CSV及绘图源 | c6f3a43951a5b0a803b627c54833136ef81b093e |
+| Theta官方源码与首个LAPE索引读取的保留失败 | 0a9d908303766a80680d81d434873d182f639bbd |
+| Pocket4恢复六分支定位与首次只读extent失败 | 34e0255ed59aa47567c3c1f86d365de43942d8ae |
+| Pocket4 18:38最后只读刷新与checkpoint延续绑定 | 74344daacde93a07c13b871de65cae7b9e22ccbb |
+| Pocket4 15:40现场、实际checkpoint绑定 | 644d0176846a8f37a813fc72034e92a18f07f867 |
 | Pocket4较晚采集状态、实际服务源与执行恢复诊断 | fe87b542cce1759d11a3aeefbfb14a9abe974f39 |
 | 真父/当前子144完整前向与全部原始输出 | 33c3ecb7e15218757621ca84924dbea52f436c3f |
 | 保存输出NLL/Brier后续诊断 | 1eda7df95a632c228112990c8e8f61b524f3de0e |
@@ -583,6 +647,7 @@ CPU可因并发高于wall；某些报告CPU包含初始化、wall从main开始�
 | Runtime F64原生事务完整证据 | 0f869f1bcc5103cd7c19354d99666addb5e6a5e7 |
 | Runtime HIA安全过滤与完整归档 | b4c1fe33e72a7de54f74fb77f37e6cc0cb0ec651 |
 | Runtime HIA标量区间37调用与整页核验 | e9c64186e7a486d45338fbb333d22cde595490e7 |
+| Runtime B49保存实际质量、接受/拒绝及完整恢复 | 53b9c3f74400f08e5ae0686717eeaa69d5e69bee |
 
 私有大载荷的保存位置、完整SHA、归档清单与是否已跨主机读回逐项记录。尤其不能仅凭远端ZIP存在就说本地/Library已交付。Library既有大文件配额失败没有触发删除用户其他资料；本轮源码和小报告按授权持续推Git，最终小报告的Library保存结果与私包远端位置记录在独立交付回执。
 
@@ -592,7 +657,7 @@ CPU可因并发高于wall；某些报告CPU包含初始化、wall从main开始�
 |---|---|---|
 | Pocket4实测质量与交易收益 | 已完成真父/子144完整前向，旧72行两类top1未改善；Execution恢复拒绝、Gateway就绪超时与CAPTURE_UNAVAILABLE并存；历史ACT NOOP仍失败 | 以真实记录定位恢复拒绝，在不放宽守卫的条件下恢复可重放新输入，再于新时间分割检验任务质量、费用与收益 |
 | 其他教师与部署范围的权重实现 | B49固定教师已由49个真实参数完整实现；Q147原方向盒仍精确不可行，零裕量结论保留 | 对其他教师或参数族另建合同；B49的新世界与实际部署信息须独立验收，不能将一个已闭合教师推广为全部族已完成 |
-| 未见世界的稳定改进 | 旧64验证退化；最新1024对同147 Adam未建立优势 | 冻结方法与选择预算后，在未曝光世界独立比较；不能再用已见1024选参并称盲测 |
+| 未见世界的稳定改进 | 旧64验证退化；同147的1024对照未建立优势；新B49五臂512确认平均收益提高但六组混合CVaR均回退，IID概率评分变差 | 依据明确风险失败重建候选目标与保护范围，再冻结方法并使用另一批未曝光数据；不能把本次512继续调参后称作盲测 |
 | 部署信息与解析状态对齐 | 177世界完整转移、价值与mask可审计；其中部分信息未证明线上可得 | 风险/价值门只能使用部署时允许的信息，并验证Reset、费用前缀和law的一致性 |
 | 全部WSP组件HIA原生 | 字级编辑、逆编辑、动作过滤、精确标量区间与正式Runtime往返已执行 | HIA风险门生成、共享参数规划求解、存储/质量服务和live后端合同逐项实现与验收 |
 | Colab/Kaggle优先算力 | 两正式plan因密钥环/认证未就绪拒绝；CPU替代已完成 | 现有账户恢复可用认证后，由正式plan分配资源；不重用未知原事件 |
