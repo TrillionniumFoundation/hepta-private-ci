@@ -1,0 +1,44 @@
+--- V11/qualify_entry_v11.py
++++ V13/qualify_entry_v13.py
+@@ -35,7 +35,7 @@
+     raw = path.read_bytes()
+     assert len(raw) <= 1048576 and sha256(raw).hexdigest() == sys.argv[2]
+     manifest = json.loads(raw)
+-    assert manifest['schema'] == 'hepta.wsp.fresh-quality-host-qualification.v11'
++    assert manifest['schema'] == 'hepta.wsp.native-preflight-host-qualification.v13'
+     root = Path(__file__).resolve().parent
+     assert root == path.parent
+     output = root / 'qualification_actual_v1'
+@@ -64,27 +64,27 @@
+     assert len(data) == expected['bytes'] and sha256(data).hexdigest() == expected['sha256']
+     output.mkdir(mode=0o700)
+     (output / 'START.json').write_bytes(wire({'source_manifest_sha256': sys.argv[2],
+-        'science_calls': 0, 'native_calls': 0, 'model_calls': 0, 'tests_planned': 14}) + b'\n')
++        'science_calls': 0, 'native_calls': 0, 'model_calls': 0, 'tests_planned': 12}) + b'\n')
+     report = {'schema': manifest['schema'], 'completed': False, 'passed': False,
+               'model_calls': 0, 'Actor_calls': 0, 'PMF_calls': 0, 'HIA_calls': 0,
+               'native_calls': 0, 'process_starts': 0, 'fixture_only': True,
+               'source_manifest_sha256': sys.argv[2]}
+     try:
+         sys.path[:0] = [str(root / 'candidate'), str(root)]
+-        spec = importlib.util.spec_from_file_location('v11_finite_qualification', root / 'qualify_fresh_owner_v11.py')
++        spec = importlib.util.spec_from_file_location('v13_preflight_finite_qualification', root / 'qualify_preflight_owner_v13.py')
+         module = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(module)
+         module.INPUT_ROOT, module.OUTPUT = root / 'qualification_inputs', output
+         suite = unittest.defaultTestLoader.loadTestsFromTestCase(module.Qualification)
+-        assert suite.countTestCases() == 14
++        assert suite.countTestCases() == 12
+         with (output / 'finite_tests.stdout').open('x') as stream:
+             result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
+-        (output / 'ENDPOINT_STORAGE_GATES.json').write_bytes(wire(module.GATES) + b'\n')
++        (output / 'EXPLICIT_FIXTURE_SCOPE.json').write_bytes(wire(module.FIXTURE_COUNTS) + b'\n')
+         check_sources(root, manifest)
+         report.update(completed=True, passed=result.wasSuccessful(), tests=result.testsRun,
+                       failures=len(result.failures), errors=len(result.errors),
+                       candidate_source_and_inputs_unchanged=True,
+-                      both_endpoint_storage_gates_passed=all(x['passed'] for x in module.GATES.values()) and len(module.GATES) == 2)
++                      actual_runtime_origin_qualified=False, actual_native_arithmetic_reexecuted=False)
+     except BaseException as error:
+         report.update(error_type=type(error).__name__, error_message=str(error))
+     report.update(CPU_seconds=time.process_time(), wall_seconds=time.monotonic() - started)

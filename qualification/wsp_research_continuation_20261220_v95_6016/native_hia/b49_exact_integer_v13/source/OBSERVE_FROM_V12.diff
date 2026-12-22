@@ -1,0 +1,70 @@
+--- V12/qualification_observe_v12.py
++++ B49-V13/qualification_observe_v13.py
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ """Check only actual owner-issued native/VM reports against full-byte oracles."""
+ from hashlib import sha256
+-from qualification_binding_v12 import need, pin, wire
++from qualification_binding_v13 import need, pin, wire
+ 
+ PROFILE = "hepta.hia.agent.borrowed-byte-snapshots.v1"
+ 
+@@ -46,7 +46,7 @@
+ def check_measurements(measurements, cases, protocol, context, builds, evaluation):
+     need(measurements["schema"] == "hepta.hia.agent.measurements.v1"
+          and measurements["context"] == context and measurements["planned_workload_complete"] is True
+-         and measurements["planned_cases"] == len(cases) == 25 and measurements["outcome"] == "unchanged"
++         and measurements["planned_cases"] == len(cases) == 13 and measurements["outcome"] == "unchanged"
+          and measurements["baseline_artifact"] == builds["baseline"]["native_artifact"]
+          and measurements["candidate_artifact"] == builds["candidate"]["native_artifact"],
+          "actual full evaluation context, artifacts and workload")
+@@ -58,7 +58,7 @@
+          and evaluation["termination_confirmed"] is True and evaluation["outcome"] == "unchanged"
+          and evaluation["adopted"] is False, "retained original evaluation receipt")
+     rows = measurements["observations"]
+-    need(len(rows) == 25 and [row["index"] for row in rows] == list(range(25)),
++    need(len(rows) == 13 and [row["index"] for row in rows] == list(range(13)),
+          "actual complete case order")
+     native_calls, vm_cases, native_processes, vm_processes = 0, 0, 0, 0
+     results = []
+@@ -71,15 +71,15 @@
+              "both original child terminations confirmed")
+         rr, nr = reference["report"], native["report"]
+         for report in (rr, nr):
+-            need(report["complete"] is True and report["planned_cases"] == report["completed_cases"] == 25
++            need(report["complete"] is True and report["planned_cases"] == report["completed_cases"] == 13
+                  and report["warmup"] == 0 and report["repetitions"] == 1
+-                 and len(report["observations"]) == 25, "complete one-shot case accounting")
+-        need(rr["native_code_executed"] is False and nr["measured_calls"] == 25
++                 and len(report["observations"]) == 13, "complete one-shot case accounting")
++        need(rr["native_code_executed"] is False and nr["measured_calls"] == 13
+              and measurements["native_runs"][role]["traps"] == [], "no warmup, trap or hidden case")
+         need(nr["artifact_sha256"] == builds[role]["native_artifact"]["sha256"]
+              and rr["artifact_sha256"] == protocol["canonical_core_sha256"], "actual child artifact identity")
+         snapshots = native["buffer_snapshots"]
+-        need(len(snapshots) == 25, "parent-owned complete post-exit snapshots")
++        need(len(snapshots) == 13, "parent-owned complete post-exit snapshots")
+         for index, case in enumerate(cases):
+             ro, no = rr["observations"][index], nr["observations"][index]
+             need(rows[index][role + "_vm"] == ro and rows[index][role + "_native"] == no,
+@@ -94,15 +94,15 @@
+         vm_cases += rr["completed_cases"]
+         native_processes += int(native["started"])
+         vm_processes += int(reference["started"])
+-    need((native_calls, vm_cases, native_processes, vm_processes) == (50, 50, 2, 2),
++    need((native_calls, vm_cases, native_processes, vm_processes) == (26, 26, 2, 2),
+          "fixed normal two-batch execution counts")
+     return {"completed": True, "native_calls": native_calls, "VM_cases": vm_cases,
+         "native_processes": native_processes, "reference_processes": vm_processes,
+-        "public_boundary_cases": 23, "retained_original_center_cases": 2,
+-        "cases_per_role": 25, "full_certificate_oracle_matches": 100,
++        "public_boundary_cases": 11, "retained_original_center_cases": 2,
++        "cases_per_role": 13, "full_certificate_oracle_matches": 52,
+         "all_readonly_inputs_unchanged": True, "actual_native_ABI_nonoverlap_passed": True,
+         "all_VM_distinct_roots_three": True, "raw_native_pointer_addresses_exposed": False,
+         "norm_limb_bytes_returned_through_normal_measurements": False,
+-        "full_640_byte_certificate_matches": 96,
+-        "intentional_639_byte_extent_case_matches": 4,
++        "full_640_byte_certificate_matches": 52,
++        "intentional_639_byte_extent_case_matches": 0,
+         "Actor_calls": 0, "PMF_calls": 0, "parameter_transactions": 0, "rows": results}

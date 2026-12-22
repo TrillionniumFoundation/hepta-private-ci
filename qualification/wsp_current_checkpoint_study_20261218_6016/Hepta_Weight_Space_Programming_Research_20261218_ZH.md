@@ -1,6 +1,93 @@
 # Hepta Weight-Space Programming：实际检查点、权重编辑与全局价值研究
 
-## V94：共享 Belief 权重实现、原生范数检查与 NDU 搜索收缩
+## V95：修复实际 F32 存储缺陷，并给出停止继续优化的数学界
+
+本轮新增一个可复现的权重级故障及修复：原来已成功的 Belief49 F64 修改，直接存成 F32 后出现 11 个实际教师动作错误；沿原解析方向加入舍入余量后，全部 1,236 个支持动作恢复正确。无需重训，也没有重新求方向。HIA 的 B49 原生范数内核另完成 26 VM＋26 native 验证。最新 main 的精确最小改动结果和两臂梯度对照已接合，进一步给当前 RN32 点提供了明确的目标差距上界。
+
+### 权重级定位：存储字跨过了实际动作边界
+
+同一原父、同一 49 字支持、147 字保护集及原修改球下，实际结果为：
+
+| 固定端点 | 精确约束失败 / 1,977 | 教师动作错误 / 1,236 | 相对原父动作变化 |
+|---|---:|---:|---:|
+| 原父 | 本轮不重新优化 | 24 | 0 |
+| V94 F64 修复，原结果 | 0 | 0 | 24 |
+| 本轮直接 RN32 | 11 | 11 | 29 |
+| 本轮解析 RN32 | 0 | 0 | 24 |
+
+直接量化修正了原父 21 个错误、保留 3 个，并在原父原本正确的位置引入 8 个错误。保存原件的独立审计确认：11 条失败数学行对应的支持状态，正好是 11 个实际错误状态。解析修复的 1,236 字节动作表与 V94 成功表逐字一致；两候选的全部 Q0–Q3 输出、147 个保护参数都保持原字。[完整实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/b49_storage32/RESULT_REPORT_ZH.md)
+
+方法针对存储后的参数推导，而不只检查实数解。用 `u=2^-24`、`λ=2^-150` 保留 RN32 正常数与次正规数误差；对原射线 β+t·v 的全部约束形成下界、上界及障碍条件，选唯一最小可行 `2^-48` 网格点。实际 t 为 `41376253/281474976710656`。98 个量化字分别由整数／有理数执行 RN32 并核相邻字中点，避免 F64 中转造成双重舍入。
+
+最终平方范数约 0.1720091498，小于原上限约 0.3956508997；存储后的最小精确内向余量约 `1.3056421e-7`。A 的 CPU/wall 为 11.412001/11.488415 秒；B 在原数值环境重现父 Q6，再执行两候选，共 3,708 次 cached head，CPU/wall 为 0.148142/0.242525 秒。14 件原输出共 631,259 字节已完整回收。这是 49 个 F32 可表示值扩大到 F64、配合原 F64 推理的结果；完整 F32 算术仍是另一项验证。
+
+### 主分支接合：最小改动已接近最优，训练预算应转向尚未验证的目标
+
+main 已更新到 `165ac3ef22db5f4d60fed6b3eede3c0c153dc70e`。相对上一轮的 28 个提交、191 个变化路径中，本轮完整读取并核 Git blob 的重点材料为 11 件、89,552 字节。新增精确活动面方法产生另一个成功 F64 点，主分支还用保存非负乘子给出原连续投影问题的下界；该 F64 点的目标差距小于 `9.780894e-14`。[最新接合与来源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/latest_main_165/INTEGRATION_FINDINGS_ZH.md)
+
+本轮确认原父、H48 与原 1,977 行系统身份完全一致后，将同一下界用于当前 RN32 点。对原目标 `P=½‖β−β0‖²`，得到
+
+\[
+0\le P(\widehat\beta)-P(\beta_{\rm opt})<1.145055\times10^{-6},
+\qquad
+\|\widehat\beta-\beta_{\rm opt}\|\le0.001513310570.
+\]
+
+RN32 约束族是原连续可行集的子集，所以同一目标差距上界也适用于该域内最优 RN32 点。这给 Agent 一个停止继续细化相同最小改动子问题的依据；它不替代新世界、校准、全局 NDU 或生产收益。[精确数、证明与实际保存结果分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/b49_storage32/STORAGE32_OPTIMALITY_ZH.md)
+
+主分支两条各 8,192 步的解析对偶梯度均完整结束，仍各有 11 个原行失败和 11 个教师动作不符；没有新 PMF，因此不能由此断言收益变差。直接活动面路径使用此前 QP 找到的活动集合，梯度路径未读取它，历史信息取得成本需保留；这些事件也不是等 CPU 的比较。该一阶末层投影对照与已有全网／局部 Adam 对照分别报告，不把其中之一泛化为训练方法普遍失败。
+
+### 全局 NDU 的下一步：Q 与 Belief 的联合消融具有原预算可行性
+
+本轮逐字确认完整 E6 的 196 字读出头就是 B49 的原父。Q147 与 B49 支持不重叠，故相对同一原父的联合平方范数严格等于两者之和：`0.1546952444901931+0.1720091498297909≈0.326704394319984`，同时通过原 Q、原 B 两个精确半径上界，使用较小平方预算的约 82.5739%。没有构造或运行联合候选。
+
+预算可加不推出动作和收益可加。B 教师原先以父 Q0–Q3 为比较对象，Q 修改会改变其实际终止／继续边界。后续固定原父、仅 Q、仅 B、Q+B 四臂，完整报告两 law 的均值、混合 CVaR、调用以及 `U11−U10−U01+U00` 交互项。各 NDU 差值对风险系数和调用价格为仿射式，可直接给出胜出区域，而不选一个有利系数宣布全面优胜。[完整原父与组合推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/Q147_B49_COMPOSITION_ZH.md)
+
+### HIA 实际进展：原生 B49 算术通过，事务接合定位了接口缺陷
+
+B49 专用精确整数内核已经经过正常 HIA 编译和原生执行。13 个固定案例各运行两次，26 VM 与26 native的完整640字节输出摘要均与固定预期一致；覆盖49字scatter、正负零、次正规数、非有限值、保护字143/192/194、错误magic、短输入、最大相反数及预算边界。原生工作区8,192字节，范数累加使用66个64位limb。实际wall为5.488310秒；父CPU为2.562340秒，子进程user/system为2.249992/0.074399秒。这是算术与接口资格，没有运行模型或改变生产参数。[原始实际结果复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/HIA_B49_NATIVE_ACTUAL_ROOT_REVIEW.json)
+
+Q147 的V13接合将原生整数预检放到首个参数页写入前，并把预检、参数写入、质量评价及逆操作纳入同一owner的有限预算。12/12 host回归已实际通过，但其中的fixture不能计成native运行。后继首次实际live在正常代码admission阶段退出2：合成的全零样本误用了要求原始E6中心的 `pack_original_center_image`。该次完成2 VM＋2 native admission后即拒绝，预检／参数intents为空，Actor/PMF为0，wall为2.261480秒。完整124,728字节trace及原失败保留，修订只把这条合成构造调用改为既有 `pack_fixture_image`，生产中心校验保留。该修订单接口资格已单独执行一次并通过；不能据此记成新live成功。
+
+后继V13r2已按该修订实际运行，第二次在 `Session.freeze` 退出2：141,225字节workload以 `utf8` 内联提交，超过正式schema的65,536字符上限。完整285,728字节错误结果私下保留，公开投影剔除嵌入源码。该次同样只完成2 VM＋2 native代码admission，权重预检与参数intents为空，fresh Actor/PMF为0；wall为2.693135秒，父CPU为1.330730秒，子进程user/system为0.392489/0.064790秒。既有正式 `path` 来源支持固定文件与摘要；下一修订须按现有允许根目录和原限额核完整调用链，不能把单接口资格写成生命周期通过。[第二次实际失败](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/HIA_V13_R2_LIVE_FAILURE_PUBLIC.json)
+
+这里的原生边界必须明确：精确整数核和参数页使用HIA/native，来源与中心绑定、持久成本owner、完整Actor和PMF仍由Python执行。当前结果没有证明整套规划、NDU优化与故障恢复已经全部HIA化。
+
+### 独立新世界：统计协议已冻结，修复真实运行映像检查后进入生成
+
+新64世界采用固定的E6、解析RN32、Adam三臂；两域各32个独立世界，排除已知5,520个曝光签名，保留两law的完整路径分布。根节点已核31件冻结来源、20件原物理接口来源和5件实际输入，完整读取新的PMF、性能差分、首次动作分歧及统计代码。状态数和PMF原子不充当独立样本。总错误率0.05分给12个W1事件、8个配对均值事件和8个调用事件；在n=32时，CVaR95的分布无关总体界预先已知没有信息，因此有限样本通过也不能写成总体风险闭合。[完整来源复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/NEURON_V100_FULL_SOURCE_ROOT_REVIEW.json)
+
+此前云端入口拒绝源自实际文件映像身份检查。V99完整记录590条文件映射，发现路径stat与maps设备号不同。后继V101通过正常内核文件描述符检查取得16个完整逐字一致且元数据稳定的配对；15个map_files成功对象的inode吻合，但真实FD设备仍与maps不同。另一个零补齐地址请求返回ENOENT，原失败未重试或删去。该独立诊断正常收集并释放，18件原件1,512,533字节全部核对，最终CPU/wall为1.150077/1.607750秒。它尚未覆盖全部运行库，不能直接豁免旧门；下一版显式合同须覆盖所有实际文件映射，并保留真实FD、完整内容、前后范围集合及元数据检查。[实际映像诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/neuron_v101/RESULT_REPORT_ZH.md)
+
+### Pocket4 本次直接读取：检查点未变，训练与输入问题分别存在
+
+本次完整读取control、evaluation、input三个状态文件并取得adapter完整SHA。训练为114完成、2失败、0运行；adapter仍为9,988字节、`94a8a227…80ee0`。可用内存13,218,459,648字节高于8GiB门槛，但状态同时报告主机full-memory PSI压力和训练／前瞻窗口无法容纳。采集进程虽运行，当前片段215次均为连接失败、0报价，数据仍不可用。三个文件分开读取，不称跨文件原子快照，也不将设备生产时钟用作用户日期或研究时长。[本次完整安全投影与分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/pocket4_readonly_v95/READONLY_FINDINGS_ZH.md)
+
+这一实际状态支持继续以冻结检查点在独立资源研究。它不能支持“Pocket4正持续训练且收益未增”的描述；历史完成job之间会重置optimizer，当前没有运行中的训练worker。权重修复、合格行情恢复、前瞻窗口和真实收益验证分别记账，避免把输入或调度问题归因于神经元数学。
+
+### GPT编辑新32实体：原云执行成功，恢复既有输出
+
+原Colab H2任务经正式retained status确认已成功退出、进程组停止、提交次数仍为1，清单包含30科学工件、2日志，科学工件4,498,414字节。随后首次正式collect退出2，返回 `COLAB_ADAPTER_OPERATION_FAILED`，尚未确认完整收集或释放。质量与实际forward计数未读，不能从云端exit0判定E3优于Adam，也不能把收集故障视为科学失败。[新终态、原清单与收集失败](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v95_6016/new32_H2/CLOUD_TERMINAL_COLLECTION_UPDATE_ZH.md)
+
+已固定的三臂、32实体和六种格式保持；正在恢复原任务输出，不重新执行模型。云端171.674秒是进程收据区间，execute、inspect与collect的管理时间另列，不冒充GPU活跃时间。后处理独审源码在原任务启动后、任何H2质量读取前冻结；恢复原件后才实际执行，原超时、未知阶段及失败费用保持。
+
+### 本增量的结论与继续执行的边界
+
+| 目标 | 已取得的可核验证据 | 仍需完成 |
+| --- | --- | --- |
+| 直接修复B49权重缺陷 | 原F64成功点直接量化产生11个动作错误；解析RN32点恢复全部1,236动作，147保护字及Q0–Q3逐字保持 | 新世界、独立law、完整encoder与校准；当前支持结果不等于生产收益 |
+| 节省重复优化成本 | RN32在原充分约束投影域的目标差距小于1.145055e−6；已有F64点小于9.780894e−14 | 全局NDU与Q/B联合策略评价，不能继续把同一投影精度当主要能力缺口 |
+| 与传统训练比较 | 已有Adam三臂与系数区域；最新两条各8,192步对偶梯度结果完整接合 | 区分全网BP、局部Adam、末层对偶投影的任务、先验信息和费用口径 |
+| HIA原生权重编辑 | B49精确整数核26 VM＋26 native；Q147 host12项、两次真实接合失败及修订单接口资格保全 | 完整原生预检—写入—fresh质量—inverse实际链；需修复正式来源输入尺寸接合，host owner/Actor/PMF仍为Python |
+| 独立新64世界 | 三端点、已知5,520历史排除、完整两law与世界级统计源冻结 | 新全映像FD合同实际通过后生成；n32总体CVaR界无信息，不能因此宣称总体闭合 |
+| GPT编辑新32实体 | 原唯一云执行已确认成功结束，submit1，30科学工件与2日志清单 | 原正常collect返回操作失败，尚未确认完整收集／释放；继续恢复原结果，不重跑模型 |
+| Pocket4当前检查点 | 完整adapter身份未变；114完成、2失败、0运行 | 训练／前瞻窗口、主机压力、有效报价恢复及真实前瞻比较 |
+
+本增量没有设置每小时续研任务，没有以一个长时作业代替推导与研究，也没有将设备时间或等待网络的时间记为持续研究时长。已经确认失败的接口会保留来源和费用并作明确修订；未知外部状态优先恢复原任务证据，避免重复消耗同一实验预算。
+
+新四臂Q/B联合动作交互检查在单独的后继目录准备，尚未在此V95结果中计成执行。新HIA修订的实际生命周期、Colab输出恢复以及新映像合同推进时形成后继事件；本目录不预写它们的成功结果。
+
+## V94 历史结果与当时判断（当前状态见 V95）
 
 本轮完成了两个新的实际环节：把固定过滤教师实现为同一组 49 个共享权重，以及在 HIA 的 VM/机器码两条路径中执行精确参数范数预检。另一个解析结果排除了既有两个策略在根部随机混合后提高最佳固定-law NDU 的可能性。新实体对照完成 tokenizer 资格；联合 Q＋状态槽的 Colab 作业实际停在运行时映像身份检查，尚无新的求解结果。
 

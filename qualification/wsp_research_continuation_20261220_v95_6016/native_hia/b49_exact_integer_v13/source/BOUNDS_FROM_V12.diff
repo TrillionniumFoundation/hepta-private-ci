@@ -1,0 +1,64 @@
+--- V12/source_bounds_v12.py
++++ V13/source_bounds_b49_v13.py
+@@ -5,18 +5,18 @@
+ import os
+ 
+ ROOT = Path(__file__).resolve().parent
+-CORE = ROOT / "generated_revision02/q147_exact_preflight_v12.core.json"
++CORE = ROOT / "generated_v1/b49_exact_preflight_v13.core.json"
+ VISITS = {
+     "entry": 1, "header": 1,
+     "clear_work": 1025, "clear_work_body": 1024,
+     "clear_certificate": 81, "clear_certificate_body": 80,
+-    "scan_network": 4325, "scan_network_body": 4324,
+-    "scan_network_finite": 4324, "scan_network_next": 4324,
+-    "scan_center": 148, "scan_center_body": 147, "scan_center_next": 147,
+-    "q_loop": 148, "decode_q": 147,
+-    "product": 441, "add_head": 9 * 441, "add_body": 8 * 441,
+-    "add_tail": 257 * 441, "add_tail_body": 256 * 441,
+-    "product_done": 441, "product_next": 441, "q_next": 147,
++    "scan_network": 197, "scan_network_body": 196,
++    "scan_network_finite": 196, "scan_network_next": 196,
++    "scan_center": 50, "scan_center_body": 49, "scan_center_next": 49,
++    "q_loop": 50, "decode_q": 49,
++    "product": 147, "add_head": 9 * 147, "add_body": 8 * 147,
++    "add_tail": 257 * 147, "add_tail_body": 256 * 147,
++    "product_done": 147, "product_next": 147, "q_next": 49,
+     "subtract": 265, "subtract_body": 264, "subtract_done": 1,
+     "pack": 67, "pack_body": 66,
+     "compare_radius": 265, "compare_radius_body": 264, "compare_radius_equal": 264,
+@@ -83,26 +83,26 @@
+ if ticks > 10_000_000 or frame > 65536:
+     raise ValueError("fixed VM/native structural limits exceeded")
+ result = {
+-    "schema": "hepta.wsp.hia-q147-source-derived-bound.v12",
++    "schema": "hepta.wsp.hia-b49-source-derived-bound.v13",
+     "core_sha256": hashlib.sha256(raw).hexdigest(),
+     "source_only": True, "official_HIA_admission_performed": False,
+     "vm_calls": 0, "native_calls": 0, "model_calls": 0,
+     "data_numeric_evaluations": 0, "independent_source_structure_scan": True,
+     "conditional_reference_VM_tick_upper_bound": ticks,
+     "bound_assumptions": [
+-        "fixed finite input lengths and loop progression as proved in INTEGER_RANGE_PROOF_ZH.md",
++        "fixed finite input lengths and loop progression as proved in B49_INTEGER_RANGE_PROOF_ZH.md",
+         "no installed implementation replacement changing the pinned reference tick semantics",
+         "no internal calls or allocating/bulk opcodes; basic u64 loads/stores cost one operation tick",
+         "error branches have no more visits than the all-success upper envelope",
+     ],
+     "reference_no_machine_plan_frame_bytes": frame,
+     "real_emission_frame_and_native_wall_not_measured": True,
+-    "maximum_product_count": 441, "u16_digit_products": 7056,
+-    "maximum_shifted_product_digit_additions": 3528,
+-    "maximum_carry_tail_digit_additions": 112896,
+-    "network_word_pairs": 4324, "protected_word_pairs": 4177,
+-    "center_words": 147, "result_u64_limbs": 66,
+-    "input_bytes": 70424, "certificate_bytes": 640, "workspace_bytes": 8192,
++    "maximum_product_count": 147, "u16_digit_products": 2352,
++    "maximum_shifted_product_digit_additions": 1176,
++    "maximum_carry_tail_digit_additions": 37632,
++    "network_word_pairs": 196, "protected_word_pairs": 147,
++    "center_words": 49, "result_u64_limbs": 66,
++    "input_bytes": 3592, "certificate_bytes": 640, "workspace_bytes": 8192,
+     "maximum_workspace_byte_exclusive": 8192,
+     "maximum_arithmetic_workspace_byte_exclusive": 6400,
+     "blocks": rows,

@@ -1,0 +1,81 @@
+--- V11/fresh_quality_owner_v11.py
++++ V13/fresh_preflight_owner_v13.py
+@@ -14,7 +14,9 @@
+ import time
+ from owner_metadata_v2 import OwnerRejected, wire
+ from cost_owner import freeze
+-from fresh_quality_cost_v11 import NativeFreshCostOwner
++from fresh_preflight_cost_v13 import NativeFreshCostOwner
++from preflight_transaction_contract_v13 import FIXED_COST as PREFLIGHT_COST, OWNER_SCHEMA
++from native_q147_preflight_v13 import NativeQ147Preflight
+ from whole_f64_joint_owner_v1 import _JointRawOwner, actual_need, after_dispatch, stage_request
+ from rn32_target012_binding_v11 import PinnedRN32Endpoint
+ from target012_binding_v1 import digest, require, decoded
+@@ -25,8 +27,9 @@
+ INVERSE = 'f64-fresh-actor-pmf-whole-trial-inverse-v11'
+ 
+ 
+-def initial_binding(scope):
+-    return {'schema': q.SCHEMA, 'container_contract': scope,
++def initial_binding(scope, preflight_binding):
++    return {'schema': OWNER_SCHEMA, 'container_contract': scope,
++        'native_preflight_binding': preflight_binding,
+         'container_contract_id': digest(wire(scope)), 'dtype': 'f64le', 'shape': [3, 49],
+         'tensor_name': scope['tensor_name'], 'initial_sha256': q.PARENT['sha256'],
+         'storage_parameters': {'word_count': 147, 'norm_center_sha256': q.PARENT_Q['sha256']},
+@@ -46,7 +49,7 @@
+     # below binds the selected endpoint and complete gzip composition instead.
+     def initialize(self, artifact, tensor_binding):
+         artifact, binding = freeze([artifact, tensor_binding])
+-        wanted = initial_binding(self.scope)
++        wanted = initial_binding(self.scope, self.cost_owner.native_preflight.binding)
+         wanted.update(transaction_cost_contract=self.cost_owner.policy,
+                       transaction_cost_contract_id=self.cost_owner.contract_id)
+         require(wire(binding) == wire(wanted) and self.read(artifact) == self.binder.parent,
+@@ -68,6 +71,9 @@
+     def _apply(self, mode, lease, before, edits):
+         inverse = before == self.binder.candidate
+         wanted, gate = self.binder.admit(before, edits, self.scope, inverse=inverse)
++        native = None if inverse else self.cost_owner._preflight(before, edits, self.scope)
++        if native is not None:
++            gate = {**gate, 'actual_native_preflight': native}
+         pages = self._plan(edits, 147)
+         require(mode == 'buffer' and len(pages) == 1, 'E_V11_WHOLE', 'one full147 page')
+         output, receipt = self._page(mode, lease,
+@@ -176,11 +182,16 @@
+         raise OwnerRejected('E_V11_CALLER_QUALITY', 'archived-only V10 decision is not this fresh trial')
+ 
+ 
+-class FreshQualityOwner(NativeFreshCostOwner):
+-    def __init__(self, database, backend, *, binder, container_scope, producer):
++class PreflightFreshQualityOwner(NativeFreshCostOwner):
++    def __init__(self, database, backend, *, binder, container_scope, producer, native_preflight):
+         require(type(binder) is PinnedRN32Endpoint and type(producer) is FixedFreshProducer,
+                 'E_V11_TYPES', 'fixed full-checkpoint binder and internal producer')
+         self.binder, self.scope, self.producer = binder, binder.validate_scope(container_scope), producer
++        require(type(native_preflight) is NativeQ147Preflight
++                and native_preflight.backend is backend and native_preflight.binder is binder
++                and wire(native_preflight.scope) == wire(self.scope),
++                'E_V13_ORIGIN', 'same original source binder, service and native preflight')
++        self.native_preflight = native_preflight
+         require(producer.configuration_sha256 == self.scope['quality_contract_sha256']
+                 and producer.cfg['endpoint'] == binder.endpoint_name,
+                 'E_V11_SCOPE', 'same exact endpoint and producer configuration')
+@@ -191,7 +202,7 @@
+                 'E_V11_NAMESPACE', 'new owned0700 namespace')
+         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         os.close(fd)
+-        super().__init__(path, backend, quality_validator=None, cost_contract=q.FIXED_COST)
++        super().__init__(path, backend, quality_validator=None, cost_contract=PREFLIGHT_COST)
+         self.db.execute('CREATE TABLE container_meta(id INTEGER PRIMARY KEY CHECK(id=1),body TEXT NOT NULL)')
+         self.db.execute('INSERT INTO container_meta VALUES(1,?)', (wire(self.scope).decode(),))
+         self.db.execute('CREATE TABLE fresh_quality(quality_key TEXT PRIMARY KEY,stage_key TEXT UNIQUE NOT NULL,artifact TEXT NOT NULL,body TEXT NOT NULL)')
+@@ -205,7 +216,7 @@
+         return 147
+ 
+     def initialize(self, artifact):
+-        return super().initialize(artifact, initial_binding(self.scope))
++        return super().initialize(artifact, initial_binding(self.scope, self.native_preflight.binding))
+ 
+     def _phase_run(self, key, expected, original, kind, call, *, plan=None, lease=None):
+         self._cost_replay(key, original)
