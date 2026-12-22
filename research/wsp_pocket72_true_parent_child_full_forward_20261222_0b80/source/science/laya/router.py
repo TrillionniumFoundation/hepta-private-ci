@@ -1428,3 +1428,359 @@ class Router(HookRegistry):
     def decide_batch(self, states: Sequence[Any], schema: Any = None, *,
                      questions: Optional[Dict[str, Any]] = None,
                      return_details: bool = False, min_confidence: Optional[float] = None,
+                     **predict_kwargs) -> List[Any]:
+        """Answer many states against one schema (JSON schema or pydantic model) in one batched call.
+
+        The throughput form of :meth:`decide`: the schema is planned once and its questions
+        run over every state through :meth:`predict_batch` (grouped forward passes, results in
+        input order), then each state's answers are projected as ``decide`` does. Extra keyword
+        arguments (``batch_size=``, ``model=``, ``hooks=``, ...) are forwarded to
+        ``predict_batch``. See `laya.structured`.
+        """
+        from .structured import decide_batch as _decide_batch
+        return _decide_batch(self, states, schema, questions=questions,
+                             return_details=return_details, min_confidence=min_confidence,
+                             **predict_kwargs)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.unload()
+        return False
+
+    system_one = predict
+
+    def route_batch(
+        self,
+        requests: Sequence[Dict[str, Any]],
+        hooks_timeout: Optional[float] = None,
+        *,
+        hooks=None,
+        hooks_raise: Optional[bool] = None,
+    ) -> List[RouteDecision]:
+        """Route a heterogeneous request batch without loading any checkpoints.
+
+        Each request is a mapping with ``state`` and ``questions`` plus the same optional
+        routing overrides accepted by :meth:`route`: ``model``, ``task``, ``lang`` and
+        ``lang_guess``. The returned decisions preserve input order.
+
+        This is intentionally separate from inference so callers can inspect or aggregate
+        routing decisions before paying model-load cost.
+
+        Args:
+            requests: Sequence of request dictionaries, each requiring ``state`` and
+                ``questions``.
+            hooks_timeout: Override the Router's ``hooks_timeout`` for this call, applied to
+                every request's ``on_route`` dispatch, as on :meth:`route`.
+            hooks (HookArg): Per-call hook or sequence of hooks for this call.
+            hooks_raise: Override the Router's ``hooks_raise`` policy for this call.
+        """
+        if not isinstance(requests, SequenceABC) or isinstance(requests, (str, bytes)):
+            raise TypeError("requests must be a sequence of request dictionaries")
+
+        decisions: List[RouteDecision] = []
+        for i, request in enumerate(requests):
+            if not isinstance(request, dict):
+                raise TypeError("request %d must be a dict, got %s" % (i, type(request).__name__))
+            if "state" not in request:
+                raise ValueError("request %d is missing required key 'state'" % i)
+            if "questions" not in request:
+                raise ValueError("request %d is missing required key 'questions'" % i)
+
+            questions = request["questions"]
+            if not isinstance(questions, dict):
+                raise TypeError(
+                    "request %d 'questions' must be a dict, got %s"
+                    % (i, type(questions).__name__)
+                )
+
+            decisions.append(
+                self.route(
+                    request["state"],
+                    questions,
+                    model=request.get("model"),
+                    task=request.get("task"),
+                    lang=request.get("lang"),
+                    lang_guess=request.get("lang_guess"),
+                    hooks=hooks,
+                    hooks_raise=hooks_raise,
+                    hooks_timeout=hooks_timeout,
+                )
+            )
+
+        return decisions
+
+    def predict_batch(
+        self,
+        requests: Sequence[Dict[str, Any]],
+        batch_size: Optional[int] = None,
+        hooks_timeout: Optional[float] = None,
+        min_confidence: Optional[float] = None,
+        sort_by_length: bool = False,
+        *,
+        hooks=None,
+        on_predict_start=None,
+        on_predict_end=None,
+        hooks_raise: Optional[bool] = None,
+    ) -> List[Dict[str, Any]]:
+        """Route and execute a heterogeneous request batch with minimal model churn.
+
+        Requests are routed first and grouped by checkpoint. Within each checkpoint,
+        requests that share the same question schema are passed to
+        ``Agent.predict_batch`` so their states can share forward passes. Results are
+        then restored to the original request order.
+
+        Requests may independently specify ``model``, ``task``, ``lang``,
+        ``lang_guess``, ``max_len`` or ``head_max_len`` and may use different question schemas.
+        ``max_len`` / ``head_max_len`` are the per-request form of the token-budget override
+        ``predict`` takes as call arguments: they set the checkpoint's state and question-head
+        budgets for that one request, so a wide question can be asked without shrinking the
+        batch's other requests to the same window. Requests that ask for different budgets are
+        split into separate forward passes, since one ``Agent.predict_batch`` call carries one
+        budget for all its states. A start hook may still replace either value on ``ctx``.
+
+        Router-level predict hooks run per request, as ``predict`` runs them: each request
+        gets its own ``PredictContext``, so ``on_predict_start`` can replace that request's
+        state, questions or token budget, or ``ctx.skip(...)`` it, and ``on_predict_end``
+        sees and may replace its result. Requests are grouped for the forward pass after
+        their start hooks have run, and a checkpoint group's requests end in reverse of the
+        order they started. If a checkpoint group fails, every request of it whose start hook
+        ran fails with the exception, a cache hit included: each gets ``on_error`` and then
+        ``on_predict_end`` before the exception propagates.
+
+        Args:
+            requests: Sequence of request dictionaries. Every item requires ``state`` and
+                ``questions`` and may include ``model``, ``task``, ``lang`` or
+                ``lang_guess`` routing overrides and ``max_len`` / ``head_max_len`` token-budget
+                overrides.
+            batch_size: Optional maximum number of states per Agent forward-pass batch.
+            hooks_timeout: Override the Router's ``hooks_timeout`` for this call.
+            min_confidence: Optional float or per-bucket mapping for confidence gating.
+            sort_by_length: Forwarded to every ``Agent.predict_batch`` call, so each question
+                group pads to a shorter maximum; see ``Agent.predict_batch``. Results retain the
+                input order either way. Silently dropped for an attached agent whose
+                ``predict_batch`` predates the knob (#294).
+            hooks (HookArg): Per-call hook or sequence of hooks for this call.
+            on_predict_start (PredictHookArg): Plain callable or sequence of callables for start events.
+            on_predict_end (PredictHookArg): Plain callable or sequence of callables for end events.
+            hooks_raise: Override the Router's ``hooks_raise`` policy for this call.
+
+        Returns:
+            One normal Router prediction result per request, in the same order as the input.
+        """
+        mc = check_min_confidence(min_confidence) if min_confidence is not None else None
+        decisions = self.route_batch(requests, hooks=hooks, hooks_raise=hooks_raise, hooks_timeout=hooks_timeout)
+        if not decisions:
+            return []
+
+        # Dict insertion order preserves the order in which model groups first appear. This
+        # keeps cache effects deterministic while collapsing an arbitrarily interleaved
+        # workload to at most one load per routed checkpoint for this call.
+        groups: Dict[str, List[int]] = {}
+        for i, decision in enumerate(decisions):
+            # Indexed, not `.model`: an on_route hook may replace the decision with a plain dict,
+            # which `predict` accepts too. Normalised, because such a hook may name the checkpoint
+            # by an alias ("ml"), and that request must share its checkpoint's forward pass.
+            groups.setdefault(self.resolve(decision["model"]), []).append(i)
+
+        # Counted rather than marked with None: an end hook may leave a None result, which
+        # `predict` returns as it is.
+        results: List[Any] = [None] * len(requests)
+        answered = 0
+        # `compose_hooks`, not `list(self.hooks)`: the composition `predict` uses. It merges
+        # `set_default_hooks` defaults, then installed hooks, then this call's `hooks`,
+        # `on_predict_start` and `on_predict_end`. Reading the instance list alone silently
+        # dropped every `set_default_hooks` default from the batched path while `predict`
+        # kept them, which was the bug behind #909: a default audit or metrics hook saw no
+        # Router-level event for a request that arrived through `predict_batch`.
+        active = compose_hooks(self.hooks, hooks, on_predict_start, on_predict_end)
+        raise_errors = self.hooks_raise if hooks_raise is None else bool(hooks_raise)
+        timeout = self.hooks_timeout if hooks_timeout is None else validate_timeout(hooks_timeout)
+
+        for model_name, indices in groups.items():
+            agent = self.load(model_name)
+            started: List[PredictContext] = []
+            try:
+                # One context per request, built and started the way `predict` does it, so a
+                # start hook sees -- and can redact, rewrite or skip -- each request before it
+                # joins a shared forward pass. A request's own `max_len` / `head_max_len` seed the
+                # context here; the grouping below already splits on those fields, so this is the
+                # only place the per-request budget can enter.
+                for i in indices:
+                    ctx = PredictContext(states=[requests[i]["state"]], questions=requests[i]["questions"],
+                                         decision=dict(decisions[i]), model=model_name, agent=agent,
+                                         router=self,
+                                         max_len=requests[i].get("max_len"),
+                                         head_max_len=requests[i].get("head_max_len"))
+                    started.append(ctx)
+                    dispatch(active, "on_predict_start", ctx, raise_errors=raise_errors,
+                             lock=self._hooks_lock, timeout=timeout)
+
+                # Agent.predict_batch evaluates one shared question schema and token budget over
+                # many states. Preserve Router's heterogeneous-request API by splitting each
+                # checkpoint group again on what the start hooks left, so a rewritten question
+                # set or `ctx.max_len` only applies to its own request.
+                question_groups: List[Dict[str, Any]] = []
+                for i, ctx in zip(indices, started):
+                    if ctx.results is not None:
+                        # A cache hit short-circuits inference; keep the `routing` key predict adds.
+                        for result in ctx.results:
+                            if isinstance(result, dict):
+                                result.setdefault("routing", dict(decisions[i]))
+                        continue
+                    # Pass token-budget overrides only when set, as `predict` does, so an
+                    # Agent-like object that does not accept them still works.
+                    overrides = {key: value for key, value in (("max_len", ctx.max_len),
+                                                               ("head_max_len", ctx.head_max_len))
+                                 if value is not None}
+                    # `predict` forwards the language of the request so the agent can apply its
+                    # per-language temperatures; the batched path forwarded only the token
+                    # budgets, so the same request scored differently depending on the entry
+                    # point. Only computed for an agent that actually carries them: `lang` is
+                    # otherwise unused, and adding it to the group key would split a group that
+                    # shares one forward pass today.
+                    lang_key = None
+                    if getattr(agent, "lang_temperatures", None):
+                        lang_key = requests[i].get("lang")
+                        if lang_key is None:
+                            detection = decisions[i].get("detection") or {}
+                            lang_key = detection.get("language")
+                    # Order-sensitive at every nesting level (#166): options are positional, so two
+                    # equal schemas with different key orders must not share a group.
+                    schema = _question_schema(ctx.questions)
+                    for group in question_groups:
+                        if (group["schema"] == schema and group["overrides"] == overrides
+                                and group["lang"] == lang_key):
+                            group["items"].append((i, ctx))
+                            break
+                    else:
+                        question_groups.append({
+                            "questions": ctx.questions,
+                            "schema": schema,
+                            "overrides": overrides,
+                            "lang": lang_key,
+                            "items": [(i, ctx)],
+                        })
+
+                for group in question_groups:
+                    items = group["items"]
+                    batch_kwargs = dict(group["overrides"])
+                    if group["lang"] is not None:
+                        batch_kwargs["lang"] = group["lang"]
+                    if sort_by_length:
+                        # Passed only when on, as the token-budget overrides are: agents attached
+                        # via `attach()` may predate the knob (#294).
+                        batch_kwargs["sort_by_length"] = True
+                    skip = _SKIP_DEFAULTS.set(True)
+                    try:
+                        batch_results = agent.predict_batch(
+                            [ctx.states[0] for _, ctx in items],
+                            group["questions"],
+                            batch_size=batch_size,
+                            **batch_kwargs,
+                        )
+                    except TypeError as e:
+                        # Same tolerance `predict` has for an Agent-like object whose
+                        # `predict_batch` predates the `lang` (or `sort_by_length`) argument.
+                        retried = False
+                        for kwarg in ("lang", "sort_by_length"):
+                            if batch_kwargs.get(kwarg) is not None and \
+                                    "unexpected keyword argument '%s'" % kwarg in str(e):
+                                batch_kwargs.pop(kwarg)
+                                retried = True
+                        if retried:
+                            batch_results = agent.predict_batch(
+                                [ctx.states[0] for _, ctx in items],
+                                group["questions"],
+                                batch_size=batch_size,
+                                **batch_kwargs,
+                            )
+                        else:
+                            raise
+                    finally:
+                        _SKIP_DEFAULTS.reset(skip)
+
+                    if len(batch_results) != len(items):
+                        raise RuntimeError(
+                            "internal error: Agent.predict_batch returned %d results for %d states"
+                            % (len(batch_results), len(items))
+                        )
+
+                    for (i, ctx), result in zip(items, batch_results):
+                        result["routing"] = dict(decisions[i])
+                        ctx.results = [result]
+
+                # Usage is summed here, not while ending, so a malformed usage block (a cached
+                # payload's, say) fails the group like any other error instead of escaping from
+                # the end loop before a single end hook has run.
+                usages = [aggregate_usage(ctx.results) for ctx in started]
+                for ctx, usage in zip(started, usages):
+                    ctx.usage = usage
+            except BaseException as exc:
+                # The caller gets this exception and no result, so every started request of the
+                # group failed with it, including a cache hit or a request whose question group
+                # had already run. Each is still ended, so a hook that opens something in start
+                # (a span, an in-flight count) always sees the matching end.
+                for ctx in started:
+                    if ctx.results:
+                        apply_confidence_gate(ctx.results, mc)
+                self._end_contexts(active, started, raise_errors, timeout, error=exc)
+                raise
+
+            for ctx in started:
+                if ctx.results:
+                    apply_confidence_gate(ctx.results, mc)
+            self._end_contexts(active, started, raise_errors, timeout)
+            for i, ctx in zip(indices, started):
+                results[i] = ctx.results[0]
+            answered += len(indices)
+            # Drop this group's references before the next load() can evict its checkpoint:
+            # eviction's gc.collect() and empty_cache() only free an Agent nothing still holds,
+            # and every context of the group holds it as `ctx.agent`.
+            agent = ctx = started = question_groups = group = items = None
+
+        # Every input index is assigned exactly once by construction. Keep this assertion local
+        # so a future refactor cannot silently return a partially-filled batch.
+        if answered != len(requests):
+            raise RuntimeError("internal error: batch execution did not produce every result")
+
+        return results
+
+    predict_many = predict_batch
+
+    def _end_contexts(self, active: List[Any], contexts: List[PredictContext], raise_errors: bool,
+                      timeout: Optional[float] = None, error: Optional[BaseException] = None) -> None:
+        """Finish each request of a batch the way `predict` finishes one.
+
+        `error` is the exception that failed the batch, if one did: every context then fails
+        with it and gets `on_error` before its `on_predict_end`, as in `predict`. Contexts end
+        in reverse of the order they started, because all of them started before any ends: a
+        hook that sets something in start and resets it in end (a contextvar, a tracing
+        context) must unwind the last one first. Every context gets its `on_predict_end` even if
+        another's hooks raise; the first such failure is raised afterwards. On a failed context,
+        a raising hook is chained onto its error instead, as in `predict`. `elapsed_ms` is set
+        on all of them first, so one request's never includes another's error or end hooks.
+        """
+        now = time.perf_counter()
+        for ctx in contexts:
+            ctx.elapsed_ms = (now - ctx.started_at) * 1000.0
+            if error is not None:
+                ctx.error = error
+        first_error: Optional[BaseException] = None
+        for ctx in reversed(contexts):
+            events = ("on_error", "on_predict_end") if ctx.error is not None else ("on_predict_end",)
+            for event in events:
+                try:
+                    dispatch(active, event, ctx, raise_errors=raise_errors,
+                             lock=self._hooks_lock, timeout=timeout)
+                except BaseException as hook_exc:
+                    if ctx.error is not None:
+                        ctx.error.__context__ = hook_exc
+                    elif first_error is None:
+                        first_error = hook_exc
+        if first_error is not None:
+            raise first_error
+
+    def __repr__(self):
+        return "Router(loaded=%s, max_loaded=%d, default=%r)" % (self.loaded, self.max_loaded, self.default)
