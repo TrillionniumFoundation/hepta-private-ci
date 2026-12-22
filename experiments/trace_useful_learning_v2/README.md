@@ -120,3 +120,8 @@
 [ALTER与固定C精确原件恢复](d636_reproducibility_closure_20261221/README.md)：缺失COMPACT与305世界完整ZIP已恢复，861实际文件和完整输入/输出闭包核验；原科学程序未重跑。
 
 [同 owner detached readout 拟合 C6](runtime_detached_fit_c6_20261221/README.md)：固定 g1、实际 g2、g3 候选；worker 期间释放 owner 借用，完成重新验证。八份源码分成生产与测试两片；85 个不同用例的两阶段最后 PASS，保留首轮失败及原生 JUnit 缺口。
+
+
+### Upper32：192候选的完整保存残差传播
+
+[完整诊断与原始轨迹](hcsn_upper32_residual_propagation_20261221/README.md)：固定1,966,080条残差、5,898,240次递推，三种界均为0/192批次充分CE改善条件；完整保留6144逐例记录与24份轨迹，无模型重跑。Git保留全部50个包成员，未再加入相同94MB运输归档。
