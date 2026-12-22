@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.root.read-only-verifier-attempts.v1",
+  "functional_reruns": 0,
+  "attempts": [
+    {
+      "name": "v1",
+      "job": "1a29b99e539-d253-7544",
+      "digest": "bee70d7675752031e7e24699ed08b3b76f3d3e09b3922f4e3a3453425d8022b5",
+      "status": {
+        "at_unix_ms": 1797906886069,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a29b99e539-d253-7544",
+        "launch_nonce": "57097d1442799f7838b19711bbcf33ba",
+        "log_bytes": {
+          "stderr": {
+            "seen": 144,
+            "stored": 144
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "output": {
+        "audit_recorded": true,
+        "job_id": "1a29b99e539-d253-7544",
+        "stderr": {
+          "eof": true,
+          "next_offset": 144,
+          "offset": 0,
+          "size": 144,
+          "text": "Traceback (most recent call last):\n  File \"<stdin>\", line 77, in <module>\n  File \"<stdin>\", line 8, in need\nRuntimeError: historical4 then pass\n"
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "v2",
+      "job": "1a29b9b4258-d253-7565",
+      "digest": "bdfab159713e64ffecebafaac5f149bdb21f4e79c688b3b2a4a4367ac5c642ea",
+      "status": {
+        "at_unix_ms": 1797906973541,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a29b9b4258-d253-7565",
+        "launch_nonce": "bc1985a8cb8fb9ad74bd5adee11f03ce",
+        "log_bytes": {
+          "stderr": {
+            "seen": 212,
+            "stored": 212
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "output": {
+        "audit_recorded": true,
+        "job_id": "1a29b9b4258-d253-7565",
+        "stderr": {
+          "eof": true,
+          "next_offset": 212,
+          "offset": 0,
+          "size": 212,
+          "text": "  File \"<stdin>\", line 63\n    pat=re.compile(r'^\\s*(?:TRY\\s+(\\d+)\\s+)?(PASS|FAIL|SKIP)\\s+\\[[^\\]]*\\]\\s+(?:\\([^)]*\\)\\s+)?(.+?)\\s*\n                   ^\nSyntaxError: unterminated string literal (detected at line 63)\n"
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "v3",
+      "job": "1a29b9c02be-d253-7578",
+      "digest": "135a73c5bdf30092f1146ba1a64c581faf8c6e1a0dc81e6863228625b9a7cf25",
+      "status": {
+        "at_unix_ms": 1797907023296,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b9c02be-d253-7578",
+        "launch_nonce": "1caeb9fd8c1fcfaa911ef0c62ce1d55d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 459,
+            "stored": 459
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "output": {
+        "audit_recorded": true,
+        "job_id": "1a29b9c02be-d253-7578",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 459,
+          "offset": 0,
+          "size": 459,
+          "text": "{\n  \"result\": \"PASS\",\n  \"report_path\": \"/private/tmp/hepta-main-combination-root-d01ae8c518bc-v3/ROOT_INSTALLATION_CHECK.json\",\n  \"report_sha256\": \"a94a9634c135a727d21f787df0e3505f088525a27c175118ad77588a35eda063\",\n  \"source_only_tree\": \"3d26105b6ac72cb7df4a90ba523f593b340e0936\",\n  \"all_codex_entries_checked\": 10456,\n  \"changed_paths\": 69,\n  \"nextest_unique_pass\": 213,\n  \"population_real_pass\": 4,\n  \"archive_members\": 255,\n  \"publisher_unchanged\": true\n}\n"
+        }
+      }
+    }
+  ],
+  "publication_copy": {
+    "change": "remove one extra blank final line in Root verifier source only",
+    "original_executed_body_sha256": "a138fb77138ed965d087efdbb3b9d64049400bd9b9bcae0d45a8b3845c0e428a",
+    "published_python_sha256": "7d0526a8689a4ec66137b50aa3c15461a46c38e15f05b5f2c9ecbe569c1d373a",
+    "stage_v1_job": "1a29b9e31ee-d253-759f",
+    "stage_v1_exit_code": 1,
+    "stage_v1_failure": "git diff --check reported new blank line at ROOT_VERIFIER.py EOF",
+    "scientific_or_functional_reruns": 0
+  }
+}

@@ -1,0 +1,1598 @@
+{
+  "schema": "hepta.main-research.macos-case-ledger.v1",
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "count": 213,
+  "commands": {
+    "v1:1": {
+      "log": "test-main-combination-v1-1.log",
+      "log_sha256": "ad86fb6cf4d0cfbc01b524031e2596d001c839d9002df2f4f4eacad9234c0469",
+      "result_json": "test-main-combination-v1-1.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "-E",
+        "test(/(cell_population|metrics)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:2": {
+      "log": "test-main-combination-v1-2.log",
+      "log_sha256": "06debf538bb2908e717a2305e2cd568e78d32c1b480a8dbda06fc631b8e8a54f",
+      "result_json": "test-main-combination-v1-2.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-types",
+        "--lib",
+        "-E",
+        "test(/^cell_split_tests::/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:3": {
+      "log": "test-main-combination-v1-3.log",
+      "log_sha256": "ca42d50d2dacff6a7e3452a55eb459868f4abed5399ada24be98dd23d4af1848",
+      "result_json": "test-main-combination-v1-3.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "--lib",
+        "-E",
+        "test(/(neuron_feature|durable_control)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:4": {
+      "log": "test-main-combination-v1-4.log",
+      "log_sha256": "24788911e7de0e262e846288b44aa693bf71d893c88ea02bd65b5b4f5332a79c",
+      "result_json": "test-main-combination-v1-4.json",
+      "exit_code": 100,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(/(neuron_feature|sequence_reader|cell_sequence|final_use)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:5": {
+      "log": "test-main-combination-v1-5.log",
+      "log_sha256": "b085e97130f5aeeffb87b4ba35e89df4081ea12c585935f910ab0621274d27b0",
+      "result_json": "test-main-combination-v1-5.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--lib",
+        "-E",
+        "test(/taskflow/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:6": {
+      "log": "test-main-combination-v1-6.log",
+      "log_sha256": "c82c4827086625e28e2e6dafb1abbb3ab2703a16c04822efa677f826a8d9e41c",
+      "result_json": "test-main-combination-v1-6.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--test",
+        "authorized_effect",
+        "--test",
+        "durable_causal_chain",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:7": {
+      "log": "test-main-combination-v1-7.log",
+      "log_sha256": "2edd01aa12b80585fb52502ef02f1234720185975d9c9f1e7a44431b5bbc61ab",
+      "result_json": "test-main-combination-v1-7.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-fleet",
+        "--lib",
+        "-E",
+        "test(/lease_ledger/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:8": {
+      "log": "test-main-combination-v1-8.log",
+      "log_sha256": "bf8ef20ba00681b1268dfbea769eeb24066060f38aa9dcf8a08126fd3616d8a1",
+      "result_json": "test-main-combination-v1-8.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--lib",
+        "-E",
+        "test(/prompt_(delivery|pipeline)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:9": {
+      "log": "test-main-combination-v1-9.log",
+      "log_sha256": "dc820cadbc2e2c011235ca626c8b0be85abcf389d97d7ad47d1ecc153d151843",
+      "result_json": "test-main-combination-v1-9.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--test",
+        "cell_circuit_route",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:10": {
+      "log": "test-main-combination-v1-10.log",
+      "log_sha256": "bb5b8875576790a704b3e15acd8a3e394856c81b852f9cbf4539b260c374cef5",
+      "result_json": "test-main-combination-v1-10.json",
+      "exit_code": 100,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "--test",
+        "native_terminal_capture_durable_driver",
+        "--test",
+        "native_terminal_capture_durable_history",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v1:11": {
+      "log": "test-main-combination-v1-11.log",
+      "log_sha256": "cc02b63b5ccf949a657ac8daae0deeb1ad7d07c637263b03963177a4538b1922",
+      "result_json": "test-main-combination-v1-11.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-supervisor",
+        "--test",
+        "restart_budget",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v2:1": {
+      "log": "test-main-combination-v2-1.log",
+      "log_sha256": "318ed5cb79a699779432228ff5b2ae3d808f9ae3f712af9365d74003305769e2",
+      "result_json": "test-main-combination-v2-1.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(/(neuron_microbatch|sequence_reader|final_use)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "v2:2": {
+      "log": "test-main-combination-v2-2.log",
+      "log_sha256": "41e1300e1b7c34e35a40dccf4215d207c5e2b4a2de4cf8d263217da1c3c8b7ef",
+      "result_json": "test-main-combination-v2-2.json",
+      "exit_code": 0,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "--test",
+        "native_terminal_capture_durable_driver",
+        "--test",
+        "native_terminal_capture_durable_history",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding actual_replay_revision_scope_consumer_and_owner_are_exact",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 797
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding dataset_records_and_original_decision_support_cannot_be_substituted",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 805
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding incomplete_duplicate_extra_and_other_dataset_relations_are_rejected",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 813
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding real_owner_relation_preserves_distinct_commitments_and_canonical_order",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 821
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 829
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 837
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 845
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 853
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 861
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 869
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 877
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 889
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 897
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 905
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 913
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 921
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 929
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 937
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 945
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 953
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 961
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 969
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 977
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 985
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 993
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 1006
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding signatures_roles_and_validity_windows_are_checked_by_existing_verifier",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 1014
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 1022
+    },
+    {
+      "case": "codex-hepta-agentd::decision_replay_binding valid_signatures_cannot_borrow_a_changed_generator_identity",
+      "last_state": "PASS",
+      "source": "v1:10",
+      "line": 1030
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "last_state": "PASS",
+      "source": "v2:2",
+      "line": 792
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "last_state": "PASS",
+      "source": "v2:2",
+      "line": 804
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "last_state": "PASS",
+      "source": "v2:2",
+      "line": 816
+    },
+    {
+      "case": "codex-hepta-automation hcsn_job::tests::immutable_identity_uses_existing_taskflow_key_and_binds_exact_bytes",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 559
+    },
+    {
+      "case": "codex-hepta-automation hcsn_job::tests::legacy_taskflow_key_separator_cannot_alias_two_jobs",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 567
+    },
+    {
+      "case": "codex-hepta-automation hcsn_taskflow::tests::lost_or_foreign_receipt_stays_unknown_and_recovery_only_queries",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 575
+    },
+    {
+      "case": "codex-hepta-automation hcsn_taskflow::tests::partial_failure_and_cancellation_are_terminal_effects_not_absence",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 583
+    },
+    {
+      "case": "codex-hepta-automation hcsn_taskflow::tests::payload_scope_and_binding_mismatches_never_contact_supervisor",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 591
+    },
+    {
+      "case": "codex-hepta-automation hcsn_taskflow::tests::separately_authorized_cancel_keeps_both_dispatch_identities",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 599
+    },
+    {
+      "case": "codex-hepta-automation neural_circuit::tests::circuit_compiles_to_existing_taskflow_without_authority",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 607
+    },
+    {
+      "case": "codex-hepta-automation neural_circuit::tests::circuit_reuses_taskflow_cycle_and_terminal_rejection",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 615
+    },
+    {
+      "case": "codex-hepta-automation taskflow::history::tests::paged_history_keeps_one_verified_snapshot",
+      "last_state": "PASS",
+      "source": "v1:5",
+      "line": 623
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect async_provider_effect_binds_exact_wire_bytes_before_burning_grant",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 333
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_absent",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 341
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect compensation_crash_preserves_intent_identity_and_requires_reconciliation",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 349
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect crash_after_provider_contact_before_observation_requires_recovery_without_redispatch",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 361
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 369
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_open",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 377
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect indeterminate_effect_reopens_without_redispatch_then_reconciles_terminally",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 385
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect proven_pre_contact_failure_never_blindly_redispatches_same_attempt",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 393
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect revocation_race_is_fenced_across_the_physical_provider_call",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 401
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect successful_effect_is_at_most_once_for_one_durable_step_attempt",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 409
+    },
+    {
+      "case": "codex-hepta-automation::authorized_effect wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 417
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain allow_overlap_advances_recurrence_without_terminalizing_prior_occurrence",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 425
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain claim_freezes_schedule_revision_before_occurrence_materialization",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 433
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain expired_encoded_generation_recovers_after_cold_open",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 441
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain forbid_overlap_parks_recurrence_until_terminal_observation",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 449
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain observation_rotates_pending_occurrences_without_changing_execution_state",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 457
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain proven_absent_unknown_dispatch_reuses_same_occurrence_identity",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 465
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain queue_submission_is_not_occurrence_or_taskflow_success",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 473
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 481
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurrence",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 489
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain retired_stale_generation_before_uncertainty_closes_without_provider_contact",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 497
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_occurrence",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 505
+    },
+    {
+      "case": "codex-hepta-automation::durable_causal_chain terminal_observer_cursor_is_durable_bounded_progress",
+      "last_state": "PASS",
+      "source": "v1:6",
+      "line": 513
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::active_renewal_keeps_capacity_and_exact_replay",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 45
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::conserves_capacity_and_reuses_identical_grant",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 53
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::expired_renewal_preserves_state_when_any_axis_is_full",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 61
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::expired_renewal_readmits_at_and_after_expiry",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 69
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::expired_renewal_resource_addition_overflow_preserves_state",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 77
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::final_generation_revocation_keeps_replay_and_fences",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 85
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::generation_exhaustion_preserves_renew_and_revoke_state",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 93
+    },
+    {
+      "case": "codex-hepta-fleet lease_ledger::tests::renewal_and_revocation_are_generation_fenced",
+      "last_state": "PASS",
+      "source": "v1:7",
+      "line": 101
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::exact_retries_are_read_only_and_conflicting_attempts_are_rejected",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 28
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::identity_drift_and_nonterminal_records_cannot_start_capture",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 36
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::oversized_invalid_and_wrong_attempt_responses_never_append",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 44
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::pending_and_response_survive_reopen_without_mutating_physical_work",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 52
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::pending_captures_keep_space_for_their_own_responses",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 60
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::replay_rejects_changed_response_bytes_and_unknown_fields",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 68
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 76
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::cancellation_intent_and_terminal_failure_do_not_invent_zero_usage",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 84
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::codex_bound_terminal_requires_adapter_correlation_witness",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 92
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 100
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::completed_owner_ready_without_codex_witness_is_not_success",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 108
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::duplicate_reopen_preserves_exact_binding_and_reserves_only_once",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 116
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::explicit_dispatch_rejection_releases_without_claiming_provider_terminal",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 124
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::generic_dispatch_rejection_holds_slot_when_pre_admission_is_not_proven",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 132
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_success",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 140
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 148
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::late_completed_releases_slot_without_erasing_authority_loss",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 156
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::legacy_journal_completion_without_authority_cannot_be_replayed_as_success",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 164
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::lost_pre_effect_abort_token_becomes_reconcile_only_on_reopen",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 172
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::missing_terminal_usage_can_be_completed_without_changing_the_outcome",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 180
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::native_incremental_slot_counter_replays_across_many_released_records",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 188
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::one_shot_pre_effect_abort_releases_only_the_live_write_ahead",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 196
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::oversized_and_incomplete_lines_are_rejected_without_truncation",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 204
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 212
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::pre_dispatch_stop_releases_without_claiming_provider_terminal",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 220
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::native::tests::unknown_execution_holds_slot_and_late_terminal_settles_real_usage",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 228
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::cold_replay_rebuilds_the_receipt_and_rejects_a_changed_digest_or_partial_tail",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 236
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservation",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 244
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::failed_real_file_write_poison_fences_readback_until_reopen",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 252
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::mismatched_binding_or_actual_output_fails_before_append",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 260
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 268
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::neuron::tests::pending_reopen_and_changed_identity_cannot_create_a_second_intent",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 276
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::tests::cancellation_after_assignment_waits_for_observation_and_accounts_usage",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 284
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::tests::invalid_event_is_rejected_before_append",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 292
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::tests::missing_terminal_observation_becomes_indeterminate",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 300
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::tests::one_writer_is_held_until_owner_drop",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 308
+    },
+    {
+      "case": "codex-hepta-infer-core durable_control::tests::reopens_exact_committed_state",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 316
+    },
+    {
+      "case": "codex-hepta-infer-core neuron_feature::tests::borrowed_and_owned_receipts_are_bitwise_equivalent_for_terminal_states",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 324
+    },
+    {
+      "case": "codex-hepta-infer-core neuron_feature::tests::borrowed_q24_request_enforces_same_512_dimension_and_numeric_limits",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 332
+    },
+    {
+      "case": "codex-hepta-infer-core neuron_feature::tests::non_success_status_cannot_smuggle_numerical_output",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 340
+    },
+    {
+      "case": "codex-hepta-infer-core neuron_feature::tests::runtime_tuple_or_output_identity_drift_is_rejected",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 348
+    },
+    {
+      "case": "codex-hepta-infer-core neuron_feature::tests::successful_receipt_binds_request_runtime_output_and_denies_authority",
+      "last_state": "PASS",
+      "source": "v1:3",
+      "line": 356
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::complete_proposal_roundtrips_and_every_field_is_bound",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 665
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::mismatched_grant_or_response_is_rejected_before_claim",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 673
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unix_acquisition_leaves_nonce_unclaimed_and_preserves_exact_binding",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 681
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unsupported_denied_and_old_schema_never_fallback_or_claim",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 689
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 697
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 705
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 713
+    },
+    {
+      "case": "codex-hepta-infer-worker-host final_use_authorizer::tests::forged_grant_never_reaches_effect_entry",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 721
+    },
+    {
+      "case": "codex-hepta-infer-worker-host model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest",
+      "last_state": "PASS",
+      "source": "v1:4",
+      "line": 768
+    },
+    {
+      "case": "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_never_exposes_failed_driver_logits",
+      "last_state": "PASS",
+      "source": "v1:4",
+      "line": 776
+    },
+    {
+      "case": "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift",
+      "last_state": "PASS",
+      "source": "v1:4",
+      "line": 784
+    },
+    {
+      "case": "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch",
+      "last_state": "PASS",
+      "source": "v1:4",
+      "line": 792
+    },
+    {
+      "case": "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt",
+      "last_state": "PASS",
+      "source": "v1:4",
+      "line": 800
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 729
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 737
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 749
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 757
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 765
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 773
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::late_result_journal_failure_leaves_reconcile_only_without_repeating_completed_physical_work",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 781
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 789
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 797
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 805
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::acquired_grant_runs_reader_once_and_cold_recovery_never_reacquires",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 813
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::preexisting_worker_sees_acquired_revocation_and_never_enters_backend",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 821
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 829
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 837
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 845
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 853
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 861
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 869
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 877
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 885
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 893
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 901
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 909
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 917
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 925
+    },
+    {
+      "case": "codex-hepta-infer-worker-host neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 933
+    },
+    {
+      "case": "codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::artifact_bytes_and_semantic_parameters_have_distinct_stable_identities",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 941
+    },
+    {
+      "case": "codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 949
+    },
+    {
+      "case": "codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::selected_bytes_are_verified_and_loaded_parameters_do_not_reread_the_file",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 957
+    },
+    {
+      "case": "codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::strict_document_and_existing_numerical_head_validation_reject_invalid_artifacts",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 965
+    },
+    {
+      "case": "codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::unsupported_host_does_not_fall_back_to_a_source_fingerprint",
+      "last_state": "PASS",
+      "source": "v2:1",
+      "line": 973
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_delivery::tests::compiler_rejects_registry_and_context_model_drift",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 49
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_delivery::tests::exercised_registry_payload_is_the_exact_context_attachment_input",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 57
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_delivery::tests::prompt_compilation_diagnostics_use_stable_categories",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 65
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_delivery::tests::revocation_after_exercise_prevents_delivery_of_the_selected_realization",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 73
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::attachment_refresh_rejects_time_rollback_after_compilation",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 81
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::exercised_portfolio_counts_final_bytes_and_requires_provider_evidence",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 89
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::final_payload_framing_counts_against_the_real_budget",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 97
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::materialization_drift_after_compilation_blocks_attachment_preparation",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 105
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::prompt_pipeline_diagnostics_do_not_render_opaque_source_details",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 113
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::revocation_after_compilation_blocks_attachment_preparation",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 121
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::serialization_without_selected_prompt_bytes_fails_closed",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 129
+    },
+    {
+      "case": "codex-hepta-intelligence prompt_pipeline::tests::tokenizer_identity_and_registry_cost_drift_fail_closed",
+      "last_state": "PASS",
+      "source": "v1:8",
+      "line": 137
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route a_tie_or_uncertainty_selects_the_abstention_edge_without_a_child_call",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 31
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route equal_features_do_not_rebind_a_decision_to_a_different_cell_roster",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 39
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_uncertainty",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 47
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route learned_abstain::different_stop_mappings_bind_distinct_policy_and_candidate_identities",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 55
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route learned_abstain::invalid_stop_index_missing_branch_and_dummy_stop_child_are_rejected",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 63
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route learned_abstain::learned_constructor_preserves_unique_child_identity_and_margin_validation",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 71
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route learned_abstain::learned_stop_margin_rejection_and_native_uncertainty_are_distinct_and_call_no_child",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 79
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route learned_abstain::stop_at_first_middle_and_last_output_preserves_all_real_child_indices",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 87
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route native_logits_select_distinct_children_and_preserve_the_input_binding",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 95
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route route_definition_rejects_duplicate_ids_and_incompatible_children",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 103
+    },
+    {
+      "case": "codex-hepta-intelligence::cell_circuit_route unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved",
+      "last_state": "PASS",
+      "source": "v1:9",
+      "line": 111
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::duplicate_cells_or_cross_run_agent_principal_table_fail_before_journal_write",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 38
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::expired_admission_cannot_dispatch_or_invent_missing_queue_measurement",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 46
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::in_flight_run_uses_old_complete_table_and_new_run_consumes_successor",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 54
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::reopen_rejects_mixed_or_latest_table_then_resumes_original_without_reexecution",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 62
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::source_reset_preserves_versions_and_rejects_old_source_before_dispatch",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 70
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::staged::dropped_staged_token_keeps_missing_cost_pending_and_blocks_reset_or_new_work",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 78
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::staged::staged_preparation_rejects_changed_cohort_or_frontier_and_expired_dispatch",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 86
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::staged::staged_real_owner_preserves_exact_sample_and_original_recovery_commit",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 94
+    },
+    {
+      "case": "codex-hepta-neuron cell_population::tests::uncertain_dispatch_reopens_and_reads_original_receipt_only",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 102
+    },
+    {
+      "case": "codex-hepta-neuron metrics::recovery_tests::exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy_completion",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 110
+    },
+    {
+      "case": "codex-hepta-neuron metrics::recovery_tests::uncertain_real_file_write_fences_execution_readback_until_reopen",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 118
+    },
+    {
+      "case": "codex-hepta-neuron metrics::recovery_tests::unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 126
+    },
+    {
+      "case": "codex-hepta-neuron metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 134
+    },
+    {
+      "case": "codex-hepta-neuron metrics::tests::group_commit_and_reopen_preserve_sequence_chain",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 142
+    },
+    {
+      "case": "codex-hepta-neuron metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 150
+    },
+    {
+      "case": "codex-hepta-neuron metrics::tests::positioned_empty_file_initializes_a_recoverable_metrics_ledger",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 158
+    },
+    {
+      "case": "codex-hepta-neuron metrics::tests::scope_mismatch_and_competing_writer_fail_closed",
+      "last_state": "PASS",
+      "source": "v1:1",
+      "line": 166
+    },
+    {
+      "case": "codex-hepta-supervisor::restart_budget unexpected_agent_crashes_back_off_and_stop_after_three_restarts",
+      "last_state": "PASS",
+      "source": "v1:11",
+      "line": 439
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::child_generation_and_lineage_are_required",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 22
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::complete_split_validates_and_has_stable_digest",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 30
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::evaluation_subject_excludes_final_receipts",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 38
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::non_shared_cell_adapter_and_head_keep_distinct_digests",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 46
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::proposer_and_evaluator_must_be_distinct",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 54
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::shared_cell_adapter_and_head_validate_when_siblings_match",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 62
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::shared_cell_adapter_requires_one_child_digest",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 70
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::shared_components_must_have_one_digest_and_partitions_must_be_unique",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 78
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::shared_head_requires_one_child_digest",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 86
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::shared_organ_adapter_requires_one_child_digest",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 94
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::split_digest_binds_child_bundle_and_route_semantics",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 102
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::split_rejects_unbound_state_mapping_and_overlapping_routes",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 110
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::split_requires_two_children_and_exact_successor",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 118
+    },
+    {
+      "case": "codex-hepta-types cell_split_tests::typed_split_binds_to_generic_runtime_delta",
+      "last_state": "PASS",
+      "source": "v1:2",
+      "line": 126
+    }
+  ],
+  "worker_filter_old_only": [
+    "codex-hepta-infer-worker-host model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest",
+    "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_never_exposes_failed_driver_logits",
+    "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift",
+    "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch",
+    "codex-hepta-infer-worker-host model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt"
+  ],
+  "worker_filter_new_only": [
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::late_result_journal_failure_leaves_reconcile_only_without_repeating_completed_physical_work",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::acquired_grant_runs_reader_once_and_cold_recovery_never_reacquires",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::preexisting_worker_sees_acquired_revocation_and_never_enters_backend",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan",
+    "codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+    "codex-hepta-infer-worker-host neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries"
+  ],
+  "counting": "Qualified by last observed PASS in actual complete-name Nextest output; repeated attempts are one case. The 5 old-filter-only cases retain their real first-run PASS despite that command failing a different physical test. No source changed between rounds."
+}

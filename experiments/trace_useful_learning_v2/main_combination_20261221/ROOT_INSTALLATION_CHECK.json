@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.main-combination.root-independent-check.v1",
+  "parent": "8e68756161134c6bb2b37e9c1b11ed0c773a14a0",
+  "source_only_tree": "3d26105b6ac72cb7df4a90ba523f593b340e0936",
+  "codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+  "archive_sha256": "71db3d1faed6504e671a07cba93d1d788e7ef5c95ac78170c3bf996bfbfa850c",
+  "archive_members": 255,
+  "package_files_checked": 253,
+  "checksums_checked": 254,
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "all_codex_entries_checked": 10456,
+  "auxiliary_entries_checked": [
+    "AGENTS.md",
+    "justfile",
+    "scripts/run-nextest.py",
+    "scripts/just-shell.py",
+    "scripts/format.py",
+    "scripts/test_hepta_cell_population.py"
+  ],
+  "code_map_mismatches": 0,
+  "changed_source_paths": 69,
+  "new_paths": 42,
+  "prior26_unchanged": true,
+  "independent_nextest_log_parser_unique_pass": 213,
+  "preserved_failure_log_occurrences": [
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "source": "v1:4",
+      "line": 830,
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "source": "v1:4",
+      "line": 844,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "source": "v1:4",
+      "line": 903,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "v1:10",
+      "line": 1044,
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "v1:10",
+      "line": 1058,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "source": "v1:10",
+      "line": 1072,
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "source": "v1:10",
+      "line": 1086,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "source": "v1:10",
+      "line": 1100,
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "source": "v1:10",
+      "line": 1114,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "v1:10",
+      "line": 1117,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "source": "v1:10",
+      "line": 1118,
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "source": "v1:10",
+      "line": 1119,
+      "attempt": "2"
+    }
+  ],
+  "preserved_distinct_failure_cases": 4,
+  "preserved_failed_attempts": [
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "source": "v1:4",
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "source": "v1:4",
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "v1:10",
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "v1:10",
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "source": "v1:10",
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "source": "v1:10",
+      "attempt": "2"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "source": "v1:10",
+      "attempt": "1"
+    },
+    {
+      "case": "codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "source": "v1:10",
+      "attempt": "2"
+    }
+  ],
+  "prior_read_only_verifier_failures": [
+    {
+      "job": "1a29b99e539-d253-7544",
+      "exit_code": 1,
+      "reason": "Parser omitted Nextest TRY prefix"
+    },
+    {
+      "job": "1a29b9b4258-d253-7565",
+      "exit_code": 1,
+      "reason": "Replacement-string dollar expansion produced Python syntax error before execution"
+    }
+  ],
+  "functional_tests_repeated_by_verifier": false,
+  "commands": [
+    {
+      "source": "v1:1",
+      "status_lines": 17,
+      "exit_code": 0,
+      "log_sha256": "ad86fb6cf4d0cfbc01b524031e2596d001c839d9002df2f4f4eacad9234c0469"
+    },
+    {
+      "source": "v1:2",
+      "status_lines": 14,
+      "exit_code": 0,
+      "log_sha256": "06debf538bb2908e717a2305e2cd568e78d32c1b480a8dbda06fc631b8e8a54f"
+    },
+    {
+      "source": "v1:3",
+      "status_lines": 42,
+      "exit_code": 0,
+      "log_sha256": "ca42d50d2dacff6a7e3452a55eb459868f4abed5399ada24be98dd23d4af1848"
+    },
+    {
+      "source": "v1:4",
+      "status_lines": 25,
+      "exit_code": 100,
+      "log_sha256": "24788911e7de0e262e846288b44aa693bf71d893c88ea02bd65b5b4f5332a79c"
+    },
+    {
+      "source": "v1:5",
+      "status_lines": 9,
+      "exit_code": 0,
+      "log_sha256": "b085e97130f5aeeffb87b4ba35e89df4081ea12c585935f910ab0621274d27b0"
+    },
+    {
+      "source": "v1:6",
+      "status_lines": 23,
+      "exit_code": 0,
+      "log_sha256": "c82c4827086625e28e2e6dafb1abbb3ab2703a16c04822efa677f826a8d9e41c"
+    },
+    {
+      "source": "v1:7",
+      "status_lines": 8,
+      "exit_code": 0,
+      "log_sha256": "2edd01aa12b80585fb52502ef02f1234720185975d9c9f1e7a44431b5bbc61ab"
+    },
+    {
+      "source": "v1:8",
+      "status_lines": 12,
+      "exit_code": 0,
+      "log_sha256": "bf8ef20ba00681b1268dfbea769eeb24066060f38aa9dcf8a08126fd3616d8a1"
+    },
+    {
+      "source": "v1:9",
+      "status_lines": 11,
+      "exit_code": 0,
+      "log_sha256": "dc820cadbc2e2c011235ca626c8b0be85abcf389d97d7ad47d1ecc153d151843"
+    },
+    {
+      "source": "v1:10",
+      "status_lines": 38,
+      "exit_code": 100,
+      "log_sha256": "bb5b8875576790a704b3e15acd8a3e394856c81b852f9cbf4539b260c374cef5"
+    },
+    {
+      "source": "v1:11",
+      "status_lines": 1,
+      "exit_code": 0,
+      "log_sha256": "cc02b63b5ccf949a657ac8daae0deeb1ad7d07c637263b03963177a4538b1922"
+    },
+    {
+      "source": "v2:1",
+      "status_lines": 39,
+      "exit_code": 0,
+      "log_sha256": "318ed5cb79a699779432228ff5b2ae3d808f9ae3f712af9365d74003305769e2"
+    },
+    {
+      "source": "v2:2",
+      "status_lines": 3,
+      "exit_code": 0,
+      "log_sha256": "41e1300e1b7c34e35a40dccf4215d207c5e2b4a2de4cf8d263217da1c3c8b7ef"
+    }
+  ],
+  "ignored_helpers": 2,
+  "population_cli_real_tests": 4,
+  "source_after_tests_net_changes": 0,
+  "linux_success_path": "independent qualification pending",
+  "publisher_index_or_ref_mutated": false,
+  "public_reward_granted": false
+}

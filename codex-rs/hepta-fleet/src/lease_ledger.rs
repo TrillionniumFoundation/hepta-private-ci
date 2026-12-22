@@ -226,15 +226,16 @@ impl LeaseLedger {
                 Ok(receipt(&current, LeaseOutcome::Unchanged))
             }
             LeaseDisposition::Revoke => {
+                let next_generation = current
+                    .lease_generation
+                    .checked_add(1)
+                    .ok_or(Error::ArithmeticOverflow)?;
                 let grant = self
                     .grants
                     .get_mut(allocation_id)
                     .ok_or(Error::AllocationNotFound)?;
                 grant.revoked = true;
-                grant.lease_generation = grant
-                    .lease_generation
-                    .checked_add(1)
-                    .ok_or(Error::ArithmeticOverflow)?;
+                grant.lease_generation = next_generation;
                 Ok(receipt(grant, LeaseOutcome::Revoked))
             }
             LeaseDisposition::Renew { .. } if current.revoked => Err(Error::Revoked),
@@ -252,15 +253,27 @@ impl LeaseLedger {
                 if expires_at_ms == current.expires_at_ms {
                     return Ok(receipt(&current, LeaseOutcome::Unchanged));
                 }
+                let next_generation = current
+                    .lease_generation
+                    .checked_add(1)
+                    .ok_or(Error::ArithmeticOverflow)?;
+                if current.expires_at_ms <= now_ms {
+                    // Expired grants are excluded from current commitments.
+                    // Re-admit their resources before reactivating the lease.
+                    let committed = self.committed_resources(&current.host_id, now_ms)?;
+                    if !committed
+                        .checked_add(current.resources)?
+                        .fits(host.capacity)
+                    {
+                        return Err(Error::CapacityExceeded);
+                    }
+                }
                 let grant = self
                     .grants
                     .get_mut(allocation_id)
                     .ok_or(Error::AllocationNotFound)?;
                 grant.expires_at_ms = expires_at_ms;
-                grant.lease_generation = grant
-                    .lease_generation
-                    .checked_add(1)
-                    .ok_or(Error::ArithmeticOverflow)?;
+                grant.lease_generation = next_generation;
                 Ok(receipt(grant, LeaseOutcome::Renewed))
             }
         }
