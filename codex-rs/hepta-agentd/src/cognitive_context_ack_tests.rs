@@ -663,11 +663,13 @@ async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() 
 
 #[tokio::test]
 async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples() {
-    let fixture = AcknowledgmentFixture::new(161, 128).await;
+    let mut fixture = AcknowledgmentFixture::new(161, 128).await;
+    fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
     let expired = fixture.read("lemon", 41).await;
-    for registered in fixture.plans.leases.lock().unwrap().values_mut() {
-        registered.lease.expires_at = Instant::now();
-    }
+    fixture
+        .plans
+        .clock
+        .advance(crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION);
     assert!(fixture.acknowledge(&expired).await.is_err());
     let evicted = fixture.read("lemon", 42).await;
     // Exercise the bounded registry with unrelated, non-learning publications;
@@ -682,6 +684,12 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         .unwrap()
         .lease
         .clone();
+    // The original read is strictly oldest but remains live during capacity
+    // eviction. Registry population must not race the one-second expiry case.
+    fixture.plans.clock.advance(Duration::from_nanos(1));
+    let eviction_now = fixture.plans.clock.now();
+    let other_expires_at = eviction_now + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
+    assert!(base_lease.expires_at < other_expires_at);
     for index in 0..crate::cognitive_context::CONTEXT_PLAN_LEASE_CAPACITY {
         let mut other = evicted.clone();
         let receipt = Digest32::of_bytes(&index.to_be_bytes()).to_string();
@@ -691,7 +699,7 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         lease.wire_receipt_digest = receipt.clone();
         lease.authenticated_receipt_digest = receipt.parse().unwrap();
         lease.publication_id = Digest32::of_bytes(&index.to_be_bytes());
-        lease.expires_at = Instant::now() + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
+        lease.expires_at = other_expires_at;
         crate::cognitive_context::register_plan_lease(
             &fixture.plans,
             &fixture.owner,
@@ -706,6 +714,17 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
     assert_eq!(
         fixture.plans.leases.lock().unwrap().len(),
         crate::cognitive_context::CONTEXT_PLAN_LEASE_CAPACITY
+    );
+    assert_eq!(fixture.plans.clock.now(), eviction_now);
+    assert!(base_lease.expires_at > eviction_now);
+    assert!(
+        !fixture
+            .plans
+            .leases
+            .lock()
+            .unwrap()
+            .values()
+            .any(|registered| registered.lease.publication_id == base_lease.publication_id)
     );
     assert!(fixture.acknowledge(&evicted).await.is_err());
     fixture.assert_no_append();
