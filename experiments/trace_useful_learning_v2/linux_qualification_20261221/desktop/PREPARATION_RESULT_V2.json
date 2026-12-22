@@ -1,0 +1,191 @@
+{
+  "completed": true,
+  "source": {
+    "verified_entries": 13585,
+    "actual_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "actual_codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "path_type_mode_blob_sha256_all_equal": true,
+    "mode_semantics": "Git tracked mode (100644/100755/120000), exactly as manifest. Git archive POSIX group-write bits are observed separately and do not change Git blob/tree.",
+    "posix_regular_mode_counts": {
+      "0o664": 13494,
+      "0o775": 90
+    },
+    "preparation_v1_failure": "v1 required physical 0644/0755 beyond Git tracked mode; Git archive exported .bazelignore as 0664. All extracted source bytes were retained, no chmod/source edit performed for this correction."
+  },
+  "environment": {
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "-Vv"
+        ],
+        "exit_code": 0,
+        "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "component",
+          "list",
+          "--toolchain",
+          "1.96.0-x86_64-unknown-linux-gnu",
+          "--installed"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo-x86_64-unknown-linux-gnu\nclippy-x86_64-unknown-linux-gnu\nllvm-tools-x86_64-unknown-linux-gnu\nrust-src\nrust-std-wasm32-unknown-unknown\nrust-std-x86_64-pc-windows-gnu\nrust-std-x86_64-pc-windows-msvc\nrust-std-x86_64-unknown-linux-gnu\nrust-std-x86_64-unknown-linux-musl\nrustc-x86_64-unknown-linux-gnu\nrustfmt-x86_64-unknown-linux-gnu\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "just 1.51.0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo-nextest",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/pkg-config",
+          "--modversion",
+          "openssl"
+        ],
+        "exit_code": 0,
+        "stdout": "3.0.13\n",
+        "stderr": ""
+      }
+    ],
+    "control_files": {
+      ".cargo/config.toml": {
+        "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "bytes": 347
+      },
+      "scripts/run-nextest.py": {
+        "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "bytes": 10206
+      },
+      "scripts/just-shell.py": {
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+        "bytes": 2030
+      },
+      "codex-rs/Cargo.toml": {
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "bytes": 23519
+      }
+    },
+    "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c"
+  },
+  "cache": {
+    "registry_count": 1305,
+    "archive_present": 1220,
+    "missing_archives": [
+      "android_system_properties-0.1.5",
+      "apple-native-keyring-store-1.0.2",
+      "async-io-2.6.0",
+      "block2-0.6.2",
+      "clipboard-win-5.4.1",
+      "combine-4.6.7",
+      "core-foundation-0.9.4",
+      "core-foundation-0.10.1",
+      "crossterm_winapi-0.9.1",
+      "crunchy-0.2.4",
+      "dispatch2-0.3.0",
+      "encode_unicode-1.0.0",
+      "error-code-3.3.2",
+      "etcetera-0.11.0",
+      "fsevent-sys-4.1.0",
+      "futures-lite-2.6.1",
+      "generator-0.8.8",
+      "gloo-timers-0.3.0",
+      "hermit-abi-0.5.2",
+      "ipconfig-0.3.2",
+      "jiff-tzdb-0.1.6",
+      "jiff-tzdb-platform-0.1.3",
+      "jni-0.22.4",
+      "jni-macros-0.22.4",
+      "jni-sys-0.4.1",
+      "jni-sys-macros-0.4.1",
+      "kqueue-1.1.1",
+      "kqueue-sys-1.0.4",
+      "libredox-0.1.12",
+      "loom-0.7.3",
+      "ndk-context-0.1.1",
+      "objc2-0.6.3",
+      "objc2-app-kit-0.3.2",
+      "objc2-cloud-kit-0.3.2",
+      "objc2-core-data-0.3.2",
+      "objc2-core-foundation-0.3.2",
+      "objc2-core-graphics-0.3.2",
+      "objc2-core-image-0.3.2",
+      "objc2-core-location-0.3.2",
+      "objc2-core-text-0.3.2",
+      "objc2-encode-4.1.0",
+      "objc2-foundation-0.3.2",
+      "objc2-io-surface-0.3.2",
+      "objc2-quartz-core-0.3.2",
+      "objc2-ui-kit-0.3.2",
+      "objc2-user-notifications-0.3.2",
+      "polling-3.11.0",
+      "portable-atomic-util-0.2.5",
+      "r-efi-5.3.0",
+      "redox_syscall-0.7.0",
+      "redox_users-0.4.6",
+      "redox_users-0.5.2",
+      "rustls-platform-verifier-android-0.1.1",
+      "schannel-0.1.28",
+      "scoped-tls-1.0.1",
+      "security-framework-2.11.1",
+      "security-framework-3.7.0",
+      "security-framework-sys-2.17.0",
+      "shared_library-0.1.9",
+      "simd_cesu8-1.2.0",
+      "socket2-0.5.10",
+      "system-configuration-0.7.0",
+      "system-configuration-sys-0.6.0",
+      "uds_windows-1.1.0",
+      "valuable-0.1.1",
+      "wasite-0.1.0",
+      "wasm-streams-0.4.2",
+      "wasm-streams-0.5.0",
+      "widestring-1.2.1",
+      "windows-native-keyring-store-1.1.0",
+      "windows-registry-0.6.1",
+      "windows-sys-0.48.0",
+      "windows-sys-0.59.0",
+      "windows-targets-0.48.5",
+      "windows_aarch64_gnullvm-0.48.5",
+      "windows_aarch64_msvc-0.48.5",
+      "windows_i686_gnu-0.48.5",
+      "windows_i686_msvc-0.48.5",
+      "windows_x86_64_gnu-0.48.5",
+      "windows_x86_64_gnullvm-0.48.5",
+      "windows_x86_64_msvc-0.48.5",
+      "winreg-0.10.1",
+      "winreg-0.50.0",
+      "winsafe-0.0.19",
+      "winsplit-0.1.0"
+    ],
+    "git_package_count": 6,
+    "git_revisions_present": 6
+  },
+  "wall_seconds": 11.560786962509155
+}

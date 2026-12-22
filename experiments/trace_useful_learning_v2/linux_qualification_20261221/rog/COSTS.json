@@ -1,0 +1,38 @@
+{
+  "desktop_cli": {
+    "job": "1a29b89855f-d253-73d2",
+    "wall_seconds": 1623.7422376,
+    "user_cpu_seconds": 2347.619867,
+    "system_cpu_seconds": 317.239166,
+    "exit_code": 0
+  },
+  "desktop_cancelled_worker": {
+    "job": "1a29ba3e518-d253-75f6",
+    "supervisor_wall_seconds": 908.335,
+    "journal_cpu_seconds": 1596.978127,
+    "exit_code": -15,
+    "memory_peak_bytes": 8685993984
+  },
+  "rog_cancelled_worker": {
+    "job": "1a29be4cebb-d253-7a46",
+    "supervisor_wall_seconds": 642.556,
+    "journal_cpu_seconds": 1056.48139,
+    "exit_code": -15,
+    "memory_peak_bytes": 10642923520,
+    "swap_peak_bytes": 0,
+    "cargo_compile_display": "7m 40s",
+    "nextest_summary_seconds": 178.701,
+    "note": "Compile and Nextest display durations are included within supervisor wall; do not add them again."
+  },
+  "sum_of_three_stage_wall_seconds": 3174.6332376,
+  "sum_of_observed_cpu_seconds": 5318.31855,
+  "cpu_accounting_caveat": "CLI reports child rusage, cancelled workers report full systemd unit CPU; their sum is a recorded-cost sum, not a homogeneous benchmark.",
+  "auxiliary_reported_wall_seconds": {
+    "desktop_binary_archive": 34.5911555,
+    "rog_source_preparation": 2.929276943,
+    "rog_tool_cache_provisioning": 25.4460549,
+    "rog_readonly_inspection_v2": 4.040343523025513,
+    "rog_readonly_inspection_v3": 5.154681205749512
+  },
+  "scope": "Not model-training time, elapsed conversation time or a twenty-hour continuous run; transfers/other auxiliaries are separate from the three-stage sum."
+}

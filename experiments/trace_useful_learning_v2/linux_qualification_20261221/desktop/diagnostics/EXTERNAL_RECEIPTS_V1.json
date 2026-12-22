@@ -1,0 +1,572 @@
+{
+  "schema": "linux_cancelled_attempt_external_receipts_v1",
+  "preserved_after_environment_resume": true,
+  "status": {
+    "cli_build": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797907440688,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29b89855f-d253-73d2\",\n  \"launch_nonce\": \"184a578e30f138cf61de2715e64b6ad6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 537,\n      \"stored\": 537\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "worker": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797908450228,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": true,\n  \"exit_code\": -15,\n  \"job_id\": \"1a29ba3e518-d253-75f6\",\n  \"launch_nonce\": \"f77b3abd0911dd3d2f04506f38f86569\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 365,\n      \"stored\": 365\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"cancelled\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "diagnostic_v1": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a29bc651ee-d253-77ea\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a29bc651ee-d253-77ea 30c7a8af07d471b40921bc26e5158d94\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"3120142\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"e11f8580c11747f092ee43c2201d5423\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "diagnostic_v1_output": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29bc651ee-d253-77ea\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f68657074612d6c696e75782d636f6d62696e6174696f6e2d6430316165386335313862632d76312f646961676e6f73746963732f63616e63656c6c6174696f6e5f726573756d655f76312e7079222c206c696e65203231372c20696e203c6d6f64756c653e0a2020202063616368653d63616368655f6f62736572766174696f6e28290a202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f68657074612d6c696e75782d636f6d62696e6174696f6e2d6430316165386335313862632d76312f646961676e6f73746963732f63616e63656c6c6174696f6e5f726573756d655f76312e7079222c206c696e65203139332c20696e2063616368655f6f62736572766174696f6e0a202020202266696e6765727072696e745f6469726563746f72696573223a73756d283120666f72207020696e20285441524745542f2264656275672f2e66696e6765727072696e7422292e69746572646972282920696620702e69735f6469722829292c0a2020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f68657074612d6c696e75782d636f6d62696e6174696f6e2d6430316165386335313862632d76312f646961676e6f73746963732f63616e63656c6c6174696f6e5f726573756d655f76312e7079222c206c696e65203139332c20696e203c67656e657870723e0a202020202266696e6765727072696e745f6469726563746f72696573223a73756d283120666f72207020696e20285441524745542f2264656275672f2e66696e6765727072696e7422292e69746572646972282920696620702e69735f6469722829292c0a2020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f706174686c69622e7079222c206c696e6520313035382c20696e20697465726469720a20202020666f72206e616d6520696e206f732e6c6973746469722873656c66293a0a202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a46696c654e6f74466f756e644572726f723a205b4572726e6f20325d204e6f20737563682066696c65206f72206469726563746f72793a20272f686f6d652f7169616e2d71692f68657074612d6c696e75782d636f6d62696e6174696f6e2d6430316165386335313862632d76312f7461726765742d6c696e75782d727573743139362f64656275672f2e66696e6765727072696e74270a\",\n    \"eof\": true,\n    \"next_offset\": 1161,\n    \"offset\": 0,\n    \"size\": 1161,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/diagnostics/cancellation_resume_v1.py\\\", line 217, in <module>\\n    cache=cache_observation()\\n          ^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/diagnostics/cancellation_resume_v1.py\\\", line 193, in cache_observation\\n    \\\"fingerprint_directories\\\":sum(1 for p in (TARGET/\\\"debug/.fingerprint\\\").iterdir() if p.is_dir()),\\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/diagnostics/cancellation_resume_v1.py\\\", line 193, in <genexpr>\\n    \\\"fingerprint_directories\\\":sum(1 for p in (TARGET/\\\"debug/.fingerprint\\\").iterdir() if p.is_dir()),\\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1058, in iterdir\\n    for name in os.listdir(self):\\n                ^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/.fingerprint'\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "diagnostic_v2": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797909970269,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bc8af2b-d253-7833\",\n  \"launch_nonce\": \"e84cb16c9ceb0e72550e4df878c4675b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 789,\n      \"stored\": 789\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "cargo_metadata": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797910161780,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bcbe2a2-d253-787f\",\n  \"launch_nonce\": \"fa7300a5828fc22a8f7e9d0d61bf959a\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1952,\n      \"stored\": 1952\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "available_resource_discovery": {
+    "tool_catalog_cloud_compute_matches": [],
+    "configured_hosts": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"hosts\": [\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"ai395\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"desktop\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"mac\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"main\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"pocket4\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"rog\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"x230\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    }\n  ]\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "plugin_search": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"plugins\":[]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "plugins": []
+        },
+        "isError": false
+      },
+      "isError": false
+    },
+    "probes": {
+      "main": {
+        "report": {
+          "schema": "authorized_existing_resource_probe_v1",
+          "observed_unix_s": 1797910605.286898,
+          "mode": "clients",
+          "home": "/Users/qianqi",
+          "hostname": "MacBook-Pro.local",
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "executables": {
+            "h": null,
+            "hepta": null,
+            "hepta-runtime": null,
+            "HeptaRuntime": null,
+            "kaggle": null,
+            "gcloud": null,
+            "colab": null,
+            "jupyter": null,
+            "uv": "/opt/homebrew/bin/uv",
+            "python3": "/opt/homebrew/bin/python3",
+            "rustc": null,
+            "cargo": null,
+            "rustup": "/opt/homebrew/bin/rustup",
+            "just": "/opt/homebrew/bin/just",
+            "cargo-nextest": "/Users/qianqi/.cargo/bin/cargo-nextest",
+            "rsync": "/usr/bin/rsync",
+            "scp": "/usr/bin/scp",
+            "cc": "/usr/bin/cc",
+            "pkg-config": null
+          },
+          "distributions_in_this_interpreter": {
+            "kaggle": null,
+            "google-colab": null,
+            "google-cloud-colab": null,
+            "google-cloud-aiplatform": null,
+            "hepta-runtime": null
+          },
+          "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+          "commands": []
+        },
+        "job_id": "1a29bd2acf9-d253-7911",
+        "status": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797910605351,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bd2acf9-d253-7911\",\n  \"launch_nonce\": \"bc01a8ab1aea8da7737754044a35eb34\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1280,\n      \"stored\": 1280\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "ai395": {
+        "report": {
+          "schema": "authorized_existing_resource_probe_v1",
+          "observed_unix_s": 1797910564.416711,
+          "mode": "linux",
+          "home": "/home/qq",
+          "hostname": "ai395",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+          "executable": "/usr/bin/python3",
+          "executables": {
+            "h": null,
+            "hepta": null,
+            "hepta-runtime": null,
+            "HeptaRuntime": null,
+            "kaggle": null,
+            "gcloud": null,
+            "colab": null,
+            "jupyter": null,
+            "uv": null,
+            "python3": "/usr/bin/python3",
+            "rustc": "/home/qq/.cargo/bin/rustc",
+            "cargo": "/home/qq/.cargo/bin/cargo",
+            "rustup": "/home/qq/.cargo/bin/rustup",
+            "just": null,
+            "cargo-nextest": "/home/qq/.cargo/bin/cargo-nextest",
+            "rsync": "/usr/bin/rsync",
+            "scp": "/usr/bin/scp",
+            "cc": "/usr/bin/cc",
+            "pkg-config": "/usr/bin/pkg-config"
+          },
+          "distributions_in_this_interpreter": {
+            "kaggle": null,
+            "google-colab": null,
+            "google-cloud-colab": null,
+            "google-cloud-aiplatform": null,
+            "hepta-runtime": null
+          },
+          "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+          "commands": [
+            {
+              "argv": [
+                "/home/qq/.cargo/bin/rustup",
+                "toolchain",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qq/.cargo/bin/rustc",
+                "-Vv"
+              ],
+              "exit_code": 0,
+              "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qq/.cargo/bin/cargo",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qq/.cargo/bin/cargo-nextest",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu\n",
+              "stderr": ""
+            }
+          ],
+          "cpu_count": 32,
+          "loadavg": [
+            2.765625,
+            5.36669921875,
+            4.7021484375
+          ],
+          "memory": {
+            "MemTotal": "128650956 kB",
+            "MemAvailable": "14788860 kB",
+            "SwapTotal": "8388604 kB",
+            "SwapFree": "7197664 kB"
+          },
+          "filesystems": [
+            {
+              "path": "/home/qq",
+              "available_bytes": 522509664256,
+              "free_inodes": 87931291
+            },
+            {
+              "path": "/tmp",
+              "available_bytes": 15292297216,
+              "free_inodes": 94528
+            }
+          ],
+          "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+          "boot_id": "b1620269-aaef-43e7-bf47-bc6eb1c1a447",
+          "cargo_cache_roots": {
+            "registry_cache": [
+              "/home/qq/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"
+            ],
+            "git_db": [
+              "/home/qq/.cargo/git/db/crossterm-ce0318b92aca4e8d",
+              "/home/qq/.cargo/git/db/nucleo-425d994cd74b3654",
+              "/home/qq/.cargo/git/db/rules_rust-7226a686fb7656c8",
+              "/home/qq/.cargo/git/db/tokio-tungstenite-ea4445d9acecae62",
+              "/home/qq/.cargo/git/db/tungstenite-rs-006aed970da0a0a9"
+            ]
+          }
+        },
+        "job_id": "1a29bd20b11-d253-7900",
+        "status": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797910564668,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bd20b11-d253-7900\",\n  \"launch_nonce\": \"37b5a447419acabf83cbb38e4d77d48b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3470,\n      \"stored\": 3470\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "pocket4": {
+        "report": {
+          "schema": "authorized_existing_resource_probe_v1",
+          "observed_unix_s": 1797910669.7651043,
+          "mode": "linux",
+          "home": "/home/alex",
+          "hostname": "alex-G1628-04",
+          "platform": "Linux-7.0.14-p4cred1-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+          "executable": "/usr/bin/python3",
+          "executables": {
+            "h": null,
+            "hepta": null,
+            "hepta-runtime": null,
+            "HeptaRuntime": null,
+            "kaggle": null,
+            "gcloud": null,
+            "colab": null,
+            "jupyter": null,
+            "uv": null,
+            "python3": "/usr/bin/python3",
+            "rustc": "/home/alex/.cargo/bin/rustc",
+            "cargo": "/home/alex/.cargo/bin/cargo",
+            "rustup": "/home/alex/.cargo/bin/rustup",
+            "just": "/home/alex/.cargo/bin/just",
+            "cargo-nextest": null,
+            "rsync": "/usr/bin/rsync",
+            "scp": "/usr/bin/scp",
+            "cc": "/usr/bin/cc",
+            "pkg-config": "/usr/bin/pkg-config"
+          },
+          "distributions_in_this_interpreter": {
+            "kaggle": null,
+            "google-colab": null,
+            "google-cloud-colab": null,
+            "google-cloud-aiplatform": null,
+            "hepta-runtime": null
+          },
+          "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+          "commands": [
+            {
+              "argv": [
+                "/home/alex/.cargo/bin/rustup",
+                "toolchain",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\nnightly-x86_64-unknown-linux-gnu\n1.93.0-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.96.1-x86_64-unknown-linux-gnu\n1.98.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/alex/.cargo/bin/rustc",
+                "-Vv"
+              ],
+              "exit_code": 0,
+              "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/alex/.cargo/bin/cargo",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/alex/.cargo/bin/just",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "just 1.58.0\n",
+              "stderr": ""
+            }
+          ],
+          "cpu_count": 24,
+          "loadavg": [
+            5.56103515625,
+            4.92236328125,
+            5.13623046875
+          ],
+          "memory": {
+            "MemTotal": "31417076 kB",
+            "MemAvailable": "8353828 kB",
+            "SwapTotal": "58720244 kB",
+            "SwapFree": "8388996 kB"
+          },
+          "filesystems": [
+            {
+              "path": "/home/alex",
+              "available_bytes": 346055471104,
+              "free_inodes": 106788868
+            },
+            {
+              "path": "/tmp",
+              "available_bytes": 4240105472,
+              "free_inodes": 899263
+            }
+          ],
+          "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+          "boot_id": "35b00187-d384-4dc5-adbf-e74fa843b88c",
+          "cargo_cache_roots": {
+            "registry_cache": [
+              "/home/alex/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"
+            ],
+            "git_db": [
+              "/home/alex/.cargo/git/db/crossterm-ce0318b92aca4e8d",
+              "/home/alex/.cargo/git/db/nucleo-425d994cd74b3654",
+              "/home/alex/.cargo/git/db/rules_rust-7226a686fb7656c8",
+              "/home/alex/.cargo/git/db/tokio-tungstenite-ea4445d9acecae62",
+              "/home/alex/.cargo/git/db/tungstenite-rs-006aed970da0a0a9"
+            ]
+          }
+        },
+        "job_id": "1a29bd3a667-d253-7926",
+        "status": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797910669952,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bd3a667-d253-7926\",\n  \"launch_nonce\": \"c5ee61502f7197343e994e20c776aa18\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3466,\n      \"stored\": 3466\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "rog": {
+        "report": {
+          "schema": "authorized_existing_resource_probe_v1",
+          "observed_unix_s": 1797910696.6819046,
+          "mode": "linux",
+          "home": "/home/qian-qi",
+          "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+          "executable": "/usr/bin/python3",
+          "executables": {
+            "h": null,
+            "hepta": null,
+            "hepta-runtime": null,
+            "HeptaRuntime": null,
+            "kaggle": null,
+            "gcloud": null,
+            "colab": null,
+            "jupyter": null,
+            "uv": null,
+            "python3": "/usr/bin/python3",
+            "rustc": "/home/qian-qi/.cargo/bin/rustc",
+            "cargo": "/home/qian-qi/.cargo/bin/cargo",
+            "rustup": "/home/qian-qi/.cargo/bin/rustup",
+            "just": "/home/qian-qi/.cargo/bin/just",
+            "cargo-nextest": null,
+            "rsync": "/usr/bin/rsync",
+            "scp": "/usr/bin/scp",
+            "cc": "/usr/bin/cc",
+            "pkg-config": "/usr/bin/pkg-config"
+          },
+          "distributions_in_this_interpreter": {
+            "kaggle": null,
+            "google-colab": null,
+            "google-cloud-colab": null,
+            "google-cloud-aiplatform": null,
+            "hepta-runtime": null
+          },
+          "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+          "commands": [
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/rustup",
+                "toolchain",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\nnightly-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/rustc",
+                "-Vv"
+              ],
+              "exit_code": 0,
+              "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/cargo",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "cargo 1.100.0 (3acc79c0c 2026-11-05)\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/just",
+                "--version"
+              ],
+              "exit_code": 0,
+              "stdout": "just 1.58.0\n",
+              "stderr": ""
+            }
+          ],
+          "cpu_count": 32,
+          "loadavg": [
+            4.0439453125,
+            3.6708984375,
+            4.03857421875
+          ],
+          "memory": {
+            "MemTotal": "128651320 kB",
+            "MemAvailable": "49046372 kB",
+            "SwapTotal": "8388604 kB",
+            "SwapFree": "67584 kB"
+          },
+          "filesystems": [
+            {
+              "path": "/home/qian-qi",
+              "available_bytes": 260143849472,
+              "free_inodes": 50624140
+            },
+            {
+              "path": "/tmp",
+              "available_bytes": 40576233472,
+              "free_inodes": 438648
+            }
+          ],
+          "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cargo_cache_roots": {
+            "registry_cache": [
+              "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"
+            ],
+            "git_db": [
+              "/home/qian-qi/.cargo/git/db/cargo-i18n-5bfd156bbe03f088",
+              "/home/qian-qi/.cargo/git/db/crossterm-ce0318b92aca4e8d",
+              "/home/qian-qi/.cargo/git/db/nucleo-425d994cd74b3654",
+              "/home/qian-qi/.cargo/git/db/rules_rust-7226a686fb7656c8",
+              "/home/qian-qi/.cargo/git/db/rust-clippy-780b684d4f709d82",
+              "/home/qian-qi/.cargo/git/db/rustcrypto-hashes-baa2d9049225a06b",
+              "/home/qian-qi/.cargo/git/db/servo-e53a6e7b994a25fe",
+              "/home/qian-qi/.cargo/git/db/tokio-tungstenite-ea4445d9acecae62",
+              "/home/qian-qi/.cargo/git/db/tungstenite-rs-006aed970da0a0a9"
+            ]
+          }
+        },
+        "job_id": "1a29bd40eda-d253-792c",
+        "status": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797910697112,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bd40eda-d253-792c\",\n  \"launch_nonce\": \"32459dc9de7fe0632a2084a49e683688\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3704,\n      \"stored\": 3704\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    "rejected_main_initial_probe": {
+      "content": [
+        {
+          "type": "text",
+          "text": "macOS detached job backend cannot enforce requested CPU/memory limits;              no new job identity allocated or remote launch submitted"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "conclusion": {
+    "worker_status": "cancelled with exit -15 before a Nextest result; never qualified as PASS",
+    "cancellation_initiator": "not present in available cancel-request or unit journal evidence",
+    "new_test_not_yet_started": true,
+    "decision": "ROG has an independent Linux boot, Rust 1.96 installed and sufficient observed RAM/disk; exact desktop just/nextest and actual exact-source CLI may be transferred privately under explicit root authorization. This is a new cold Linux build/test attempt, not reused missing compiled cache.",
+    "cloud_discovery_scope": "No Colab/Kaggle callable tool or matching plugin returned; selected PATH and Python distributions on probed hosts did not contain corresponding clients. No credential content was inspected. This does not assert every virtual environment/account is unavailable."
+  }
+}

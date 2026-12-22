@@ -1,0 +1,78 @@
+{
+  "alias": "rog-ts",
+  "archive_bytes": 3298388,
+  "archive_sha256": "8c4320681a241ae7dbf856e23d25dfb695ecca48f9fd3ebefe9614001e68ebc2",
+  "completed": true,
+  "receiver_receipt": {
+    "archive": "/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1/input/HEPTA_9AB_LINUX_OVERLAY_PORTABLE_20261221.tar.gz",
+    "archive_bytes": 3298388,
+    "archive_sha256": "8c4320681a241ae7dbf856e23d25dfb695ecca48f9fd3ebefe9614001e68ebc2",
+    "manifest_sha256": "3650b116e94f4d25913b1a1bdbd7df08755209cb0d5e62234545fd0cdc51da56",
+    "package": "/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1/input/overlay-9ab-v1",
+    "rust_test_executed": false,
+    "schema": "hepta.9ab.overlay.receiver.v1",
+    "source_assembly_executed": false,
+    "source_output_absent": true,
+    "verified_members": 17
+  },
+  "remote_base": "/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1",
+  "rog_source_assembly_executed": false,
+  "rust_tests_executed": false,
+  "schema": "hepta.9ab.overlay.transfer.v1",
+  "steps": [
+    {
+      "argv": [
+        "/usr/bin/ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "rog-ts",
+        "/usr/bin/python3",
+        "-"
+      ],
+      "name": "create",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"created_new_base\": \"/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1\", \"input_empty\": true, \"no_baseline_path_modified\": true}\n",
+      "wall_seconds": 0.42886091698892415
+    },
+    {
+      "argv": [
+        "/usr/bin/scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "/private/tmp/hepta-linux-9ab-overlay-d01ae8c518bc/HEPTA_9AB_LINUX_OVERLAY_PORTABLE_20261221.tar.gz",
+        "/private/tmp/hepta-linux-9ab-overlay-d01ae8c518bc/PORTABLE_SEAL_RECEIPT.json",
+        "rog-ts:/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1/input/"
+      ],
+      "name": "scp",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 0.43341804202646017
+    },
+    {
+      "argv": [
+        "/usr/bin/ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "rog-ts",
+        "/usr/bin/python3",
+        "-"
+      ],
+      "name": "verify_extract",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"archive\": \"/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1/input/HEPTA_9AB_LINUX_OVERLAY_PORTABLE_20261221.tar.gz\",\n  \"archive_bytes\": 3298388,\n  \"archive_sha256\": \"8c4320681a241ae7dbf856e23d25dfb695ecca48f9fd3ebefe9614001e68ebc2\",\n  \"manifest_sha256\": \"3650b116e94f4d25913b1a1bdbd7df08755209cb0d5e62234545fd0cdc51da56\",\n  \"package\": \"/home/qian-qi/hepta-linux-9ab-d01ae8c518bc-v1/input/overlay-9ab-v1\",\n  \"rust_test_executed\": false,\n  \"schema\": \"hepta.9ab.overlay.receiver.v1\",\n  \"source_assembly_executed\": false,\n  \"source_output_absent\": true,\n  \"verified_members\": 17\n}\n",
+      "wall_seconds": 0.2398264170042239
+    }
+  ],
+  "wall_seconds": 1.1051677080104128
+}

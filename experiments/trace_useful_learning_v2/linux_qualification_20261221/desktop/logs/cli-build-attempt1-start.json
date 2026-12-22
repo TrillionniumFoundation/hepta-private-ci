@@ -1,0 +1,46 @@
+{
+  "schema": "hepta_linux_combination_gate_stage_v1",
+  "stage": "cli-build",
+  "attempt": 1,
+  "kind": "build",
+  "argv": [
+    "cargo",
+    "build",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs",
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "cargo_lock_sha256_before": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+  "gate_plan_sha256": "4668967a60f909533875b58d4b5c9708d0d324f86a08e86dccddcb5253ef0e68",
+  "runner_sha256": "9d50130df750c79d262eff7c6d6d3fb782fec61b0b68cdf25c868898897333a2",
+  "parent_pid": 2844460,
+  "started_unix_s": 1797905811.7998676,
+  "log_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/logs/cli-build-attempt1.log",
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-unknown-linux-gnu",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/tmp/hlc-d01ae8c518bc-v1"
+  },
+  "inherited_build_overrides": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_HOME": null,
+    "RUSTUP_HOME": null
+  },
+  "sandbox_marker_presence": {
+    "CODEX_SANDBOX_NETWORK_DISABLED": false,
+    "CODEX_SANDBOX": false
+  },
+  "cli_binding": null,
+  "normal_entry": "cargo build for the real CLI; repository just test for all tests; no cargo test"
+}

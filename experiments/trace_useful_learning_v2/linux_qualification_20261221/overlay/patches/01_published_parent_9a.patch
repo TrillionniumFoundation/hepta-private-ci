@@ -1,0 +1,1765 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 3ecba560d446e7d64886d3f36179e792e0aecbdd..8ea02c4205b4165ad88a49c3eff67489694c8f6e 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -58,12 +58,15 @@ mod shared_ridge_circuit_binding;
+ mod shared_ridge_circuit_error;
+ mod shared_ridge_circuit_execution;
+ mod shared_ridge_circuit_receipt;
++mod shared_ridge_continuation_sources;
+ mod shared_ridge_error;
++mod shared_ridge_parent;
+ mod shared_ridge_profile;
+ mod shared_ridge_publication;
+ mod shared_ridge_restore;
+ mod shared_ridge_restore_codec;
+ mod shared_ridge_restore_types;
++mod shared_ridge_rows;
+ mod shared_ridge_source;
+ mod shared_terminal_cell;
+ mod shared_terminal_clock;
+@@ -96,7 +99,12 @@ pub use shared_ridge_circuit_error::SharedRidgeCircuitErrorV1;
+ pub use shared_ridge_circuit_execution::CommittedSharedRidgeCircuitV1;
+ pub use shared_ridge_circuit_execution::SharedRidgeCircuitAdvisoryV1;
+ pub use shared_ridge_circuit_receipt::SharedRidgeCircuitDecisionAttemptV1;
++pub use shared_ridge_continuation_sources::PreparedSharedRidgeContinuationV2;
++pub use shared_ridge_continuation_sources::SharedRidgeContinuationOutcomeV2;
++pub use shared_ridge_continuation_sources::SharedRidgeContinuationSummaryV2;
++pub use shared_ridge_continuation_sources::SharedRidgeSourceBatchV2;
+ pub use shared_ridge_error::SharedRidgeCellErrorV1;
++pub use shared_ridge_parent::CurrentPublishedRidgeParent;
+ pub use shared_ridge_profile::NumericObservationRidgeProfileV1;
+ pub use shared_ridge_profile::SHARED_RIDGE_OBSERVATION_SCHEMA_V1;
+ pub use shared_ridge_publication::LoadedSharedRidgeModelV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b321906e7f6b1349890adfc9fbffe2485280910
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+@@ -0,0 +1,323 @@
++//! Bounded source closure and unique-row compilation, with no fit entry point.
++//! Original Replay targets remain exact. These previews do not extend a V1 grant
++//! to descendant training, and do not attest to a currently installed head.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::ridge_prior_digest_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::AgentdSharedReplayHostV1;
++use crate::CurrentPublishedRidgeParent;
++use crate::SharedRidgeCellErrorV1;
++use crate::SignedDecisionReplayBindingV1;
++use crate::shared_ridge_rows::AuthenticatedRidgeRowV1;
++use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
++use crate::shared_ridge_source::SharedRidgeSourceV1;
++
++const MAX_SOURCES: usize = 64;
++const MAX_ROWS: usize = 65_536;
++const MAX_SOURCE_BYTES: usize = 64 << 20;
++
++/// Untrusted requests, all reread through the parent's exact original profile
++/// and the same actual Memory/consumer and Ledger owner/scope.
++#[derive(Clone)]
++pub struct SharedRidgeSourceBatchV2 {
++    pub policy_id: Sha256Digest,
++    pub dataset: DatasetSnapshotReceiptV3,
++    pub relations: Vec<SignedDecisionReplayBindingV1>,
++}
++
++/// Diagnostic metadata only; it cannot authorize fitting or adoption.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SharedRidgeContinuationSummaryV2 {
++    pub parent_artifact_id: StableId,
++    pub parent_manifest_digest: Digest32,
++    pub parent_head_digest: Digest32,
++    pub historical_rows: usize,
++    pub new_rows: usize,
++    pub total_rows: usize,
++    pub retained_sources: usize,
++    pub source_dataset_digests: Vec<Digest32>,
++    pub row_index_digest: Digest32,
++    pub closure_digest: Digest32,
++    pub delta_snapshot_digest: Digest32,
++}
++
++struct RidgeSourceClosureV2 {
++    sources: BTreeMap<Digest32, SharedRidgeSourceV1>,
++    rows: BTreeMap<RidgeRowInstanceKeyV2, AuthenticatedRidgeRowV1>,
++    statistics: HeadStatisticsV1,
++}
++
++/// Immutable admitted rows, not a renewable permission. Revalidation failure
++/// permanently closes this value; metadata remains available for reconciliation.
++pub struct PreparedSharedRidgeContinuationV2 {
++    summary: SharedRidgeContinuationSummaryV2,
++    closure: Option<RidgeSourceClosureV2>,
++}
++
++impl PreparedSharedRidgeContinuationV2 {
++    pub fn summary(&self) -> &SharedRidgeContinuationSummaryV2 {
++        &self.summary
++    }
++}
++
++pub enum SharedRidgeContinuationOutcomeV2 {
++    /// All requested rows already belong to the published parent. No empty
++    /// statistics, new generation, publication or pointer update is created.
++    NoUpdate,
++    Prepared(Box<PreparedSharedRidgeContinuationV2>),
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Compile exact new unique rows against a real published g2 parent.
++    /// Same member/different values rejects the whole batch; different Decisions
++    /// with equal values remain distinct. Both old and new sources are rechecked.
++    pub async fn prepare_ridge_continuation_sources_v2(
++        &self,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<SharedRidgeContinuationOutcomeV2, SharedRidgeCellErrorV1> {
++        // Take before any await or request validation. Errors cannot leave a
++        // retained consumer that a stale clock or unrelated source could revive.
++        let mut loaded = parent
++            .loaded
++            .take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("published parent closed"))?;
++        if batches.len() >= MAX_SOURCES
++            || batches.iter().any(|batch| {
++                !(1..=4096).contains(&batch.relations.len())
++                    || !(1..=4096).contains(&batch.dataset.snapshot.source_record_digests.len())
++            })
++        {
++            return Err(SharedRidgeCellErrorV1::Binding(
++                "continuation source bounds",
++            ));
++        }
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now)
++            .await?;
++        let mut rows: BTreeMap<_, _> = parent
++            .source
++            .rows
++            .iter()
++            .map(|row| (row.member.clone(), row.clone()))
++            .collect();
++        let historical: BTreeSet<_> = rows.keys().cloned().collect();
++        let mut sources =
++            BTreeMap::from([(parent.source.row_sources.digest(), parent.source.clone())]);
++        let mut observed = Vec::new();
++        let mut total_bytes = parent.source.original.memory().content.len();
++        let mut admitted_rows = rows.len();
++        for batch in batches {
++            let prepared = self
++                .prepare_ridge(
++                    &batch.policy_id,
++                    ledger,
++                    &batch.dataset,
++                    parent.source.profile.clone(),
++                    batch.relations.clone(),
++                    now,
++                )
++                .await?;
++            let source = prepared.source;
++            if source.original.consumer() != parent.source.original.consumer() {
++                return Err(SharedRidgeCellErrorV1::Binding("continuation consumer"));
++            }
++            total_bytes += source.original.memory().content.len();
++            admitted_rows += source.rows.len();
++            if total_bytes > MAX_SOURCE_BYTES || admitted_rows > MAX_ROWS {
++                return Err(SharedRidgeCellErrorV1::Binding(
++                    "continuation aggregate bounds",
++                ));
++            }
++            let mut contributes = false;
++            for row in &source.rows {
++                contributes |= !historical.contains(&row.member);
++                if let Some(previous) = rows.get(&row.member) {
++                    if previous != row {
++                        return Err(SharedRidgeCellErrorV1::Binding("conflicting Decision row"));
++                    }
++                } else {
++                    rows.insert(row.member.clone(), row.clone());
++                }
++            }
++            // Retain every batch source that supplies a new member relative to
++            // the parent, even if another batch wrapper supplied it as well.
++            // This conservative union is independent of batch order.
++            if contributes {
++                sources.insert(source.row_sources.digest(), source.clone());
++            }
++            observed.push(source);
++        }
++        let delta: Vec<_> = rows
++            .values()
++            .filter(|row| !historical.contains(&row.member))
++            .map(AuthenticatedRidgeRowV1::training_row)
++            .collect();
++        let outcome = if delta.is_empty() {
++            SharedRidgeContinuationOutcomeV2::NoUpdate
++        } else {
++            // This is the moving-prior input contract, not cumulative ridge.
++            // No learner or update owner is invoked, and V1 fit remains closed
++            // to this type and to trained parents.
++            let mut contract = parent.source.profile.contract()?;
++            contract.generation = parent.head.generation();
++            contract.prior_digest =
++                ridge_prior_digest_v1(&parent.head, parent.source.profile.action_ids())?;
++            let statistics = HeadStatisticsV1::from_rows(contract, &delta)?;
++            let (delta_snapshot_digest, _) = statistics.snapshot_binding()?;
++            let mut dependencies: BTreeSet<_> =
++                parent.source_dataset_digests().iter().copied().collect();
++            for source in sources.values() {
++                dependencies.extend(source.row_sources.source_dataset_digests());
++            }
++            dependencies.insert(delta_snapshot_digest);
++            if dependencies.len() > MAX_SOURCES {
++                return Err(SharedRidgeCellErrorV1::Binding(
++                    "continuation 64-source union",
++                ));
++            }
++            let row_index_digest = row_index_digest(parent, &rows);
++            let mut closure_bytes = Vec::new();
++            for source in sources.keys().chain(dependencies.iter()) {
++                closure_bytes.extend_from_slice(source.as_array());
++            }
++            let closure_digest = Digest32::of_parts(&[
++                b"hepta.shared-ridge.source-closure.preview.v2",
++                parent.manifest.manifest_digest.as_array(),
++                row_index_digest.as_array(),
++                delta_snapshot_digest.as_array(),
++                &(sources.len() as u64).to_be_bytes(),
++                &(dependencies.len() as u64).to_be_bytes(),
++                &closure_bytes,
++            ]);
++            let summary = SharedRidgeContinuationSummaryV2 {
++                parent_artifact_id: parent.artifact_id().clone(),
++                parent_manifest_digest: parent.manifest.manifest_digest,
++                parent_head_digest: parent.head_digest(),
++                historical_rows: historical.len(),
++                new_rows: delta.len(),
++                total_rows: rows.len(),
++                retained_sources: sources.len(),
++                source_dataset_digests: dependencies.into_iter().collect(),
++                row_index_digest,
++                closure_digest,
++                delta_snapshot_digest,
++            };
++            SharedRidgeContinuationOutcomeV2::Prepared(Box::new(
++                PreparedSharedRidgeContinuationV2 {
++                    summary,
++                    closure: Some(RidgeSourceClosureV2 {
++                        sources,
++                        rows,
++                        statistics,
++                    }),
++                },
++            ))
++        };
++        for source in &observed {
++            self.revalidate_ridge_source(source, ledger, now).await?;
++        }
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now)
++            .await?;
++        parent.loaded = Some(loaded);
++        Ok(outcome)
++    }
++
++    /// Refresh every retained dependency, including the published parent's
++    /// original grant. A newer wrapper cannot replace a revoked old dependency.
++    pub async fn revalidate_ridge_continuation_sources_v2(
++        &self,
++        prepared: &mut PreparedSharedRidgeContinuationV2,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        let closure = prepared
++            .closure
++            .take()
++            .ok_or(SharedRidgeCellErrorV1::Binding(
++                "continuation sources closed",
++            ))?;
++        let mut loaded = parent
++            .loaded
++            .take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("published parent closed"))?;
++        let summary = &prepared.summary;
++        if &summary.parent_artifact_id != parent.artifact_id()
++            || summary.parent_manifest_digest != parent.manifest.manifest_digest
++            || summary.parent_head_digest != parent.head_digest()
++            || summary.row_index_digest != row_index_digest(parent, &closure.rows)
++            || summary.delta_snapshot_digest != closure.statistics.snapshot_binding()?.0
++        {
++            return Err(SharedRidgeCellErrorV1::Binding("continuation parent/index"));
++        }
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now)
++            .await?;
++        for source in closure.sources.values() {
++            self.revalidate_ridge_source(source, ledger, now).await?;
++        }
++        self.check_ridge_parent_current(parent, &mut loaded, ledger, owner, now)
++            .await?;
++        parent.loaded = Some(loaded);
++        prepared.closure = Some(closure);
++        Ok(())
++    }
++}
++
++fn row_index_digest(
++    parent: &CurrentPublishedRidgeParent,
++    rows: &BTreeMap<RidgeRowInstanceKeyV2, AuthenticatedRidgeRowV1>,
++) -> Digest32 {
++    let mut bytes = Vec::new();
++    bytes.extend_from_slice(&(rows.len() as u64).to_be_bytes());
++    for row in rows.values() {
++        let record = row.member.record_id.as_str().as_bytes();
++        bytes.extend_from_slice(&(record.len() as u64).to_be_bytes());
++        bytes.extend_from_slice(record);
++        bytes.extend_from_slice(row.member.event_digest.as_array());
++        bytes.extend_from_slice(row.sample_id.as_array());
++        for values in [&row.features_q24, &row.targets_q24] {
++            bytes.extend_from_slice(&(values.len() as u64).to_be_bytes());
++            for value in values {
++                bytes.extend_from_slice(&value.to_be_bytes());
++            }
++        }
++    }
++    Digest32::of_parts(&[
++        b"hepta.shared-ridge.authenticated-row-index.v2",
++        parent.ledger.digest().as_array(),
++        parent.principal.as_array(),
++        parent.source.profile.feature_schema_digest().as_array(),
++        parent.source.profile.action_schema_digest().as_array(),
++        parent
++            .source
++            .original
++            .consumer()
++            .agent_id()
++            .as_str()
++            .as_bytes(),
++        parent
++            .source
++            .original
++            .consumer()
++            .workspace_sha256()
++            .as_str()
++            .as_bytes(),
++        &(parent.source.profile.cell_id().as_str().len() as u64).to_be_bytes(),
++        parent.source.profile.cell_id().as_str().as_bytes(),
++        &bytes,
++    ])
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_parent.rs b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8e61120ad544d4283c84aa13e143b257ba7bfec
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_parent.rs
+@@ -0,0 +1,138 @@
++//! Cold, current published-parent identity. This module never proves installation.
++//! V1's actual g1 genesis and complete g2 source are still the only accepted chain.
++
++use std::fs::File;
++
++use codex_hepta_intelligence::LoadedCellRidgeArtifactV2;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
++use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::AgentdSharedReplayHostV1;
++use crate::SharedRidgeCellErrorV1;
++use crate::SharedRidgeRestorePinV1;
++use crate::shared_ridge_source::SharedRidgeSourceV1;
++
++/// Identity from the actual durable Ledger and activated trust, never a sidecar.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) struct RidgeLedgerIdentityV2 {
++    binding: Digest32,
++    scope: Digest32,
++    distribution: Digest32,
++}
++
++impl RidgeLedgerIdentityV2 {
++    pub(crate) fn current(ledger: &LedgerWriter) -> Self {
++        Self {
++            binding: ledger.binding_digest(),
++            scope: ledger.verifier().scope_digest(),
++            distribution: ledger.trust_distribution_digest(),
++        }
++    }
++
++    pub(crate) fn digest(&self) -> Digest32 {
++        Digest32::of_parts(&[
++            b"hepta.shared-ridge.ledger-identity.v2",
++            self.binding.as_array(),
++            self.scope.as_array(),
++            self.distribution.as_array(),
++        ])
++    }
++}
++
++/// An actual owner-published g2 payload, loaded through the original V1 source
++/// checks. Private fields cannot be minted from an ACK or an installed flag.
++/// Retained identity is historical metadata: every continuation compilation
++/// rechecks the real owners. This is not an installed-parent or fit capability.
++pub struct CurrentPublishedRidgeParent {
++    pub(crate) source: SharedRidgeSourceV1,
++    pub(crate) loaded: Option<LoadedCellRidgeArtifactV2>,
++    pub(crate) head: CellHeadV1,
++    pub(crate) manifest: ValidatedArtifactManifestV2,
++    pub(crate) ledger: RidgeLedgerIdentityV2,
++    pub(crate) principal: Digest32,
++}
++
++impl CurrentPublishedRidgeParent {
++    pub fn artifact_id(&self) -> &StableId {
++        &self.manifest.manifest.artifact_id
++    }
++
++    pub fn head_digest(&self) -> Digest32 {
++        self.head.head_digest()
++    }
++
++    pub fn generation(&self) -> Generation {
++        self.head.generation()
++    }
++
++    pub fn source_dataset_digests(&self) -> &[Digest32] {
++        &self.manifest.manifest.source_dataset_digests
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Read the actual published payload and all supported ancestry through
++    /// load_ridge. Its g1 zero-prior, dataset-independent genesis checks remain
++    /// mandatory; trained ancestors are not admitted by weakening that gate.
++    /// Uses fixed-time direct-owner semantics, not a cross-store atomic fence.
++    #[allow(
++        clippy::too_many_arguments,
++        reason = "retain independent current owners and actual file handles"
++    )]
++    pub async fn read_current_published_ridge_parent(
++        &self,
++        pin: &SharedRidgeRestorePinV1,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        request: &LearningArtifactPublishRequestV1,
++        snapshot: File,
++        payload: File,
++        now: u64,
++    ) -> Result<CurrentPublishedRidgeParent, SharedRidgeCellErrorV1> {
++        let identity = RidgeLedgerIdentityV2::current(ledger);
++        let model = self
++            .load_ridge(pin, ledger, owner, request, snapshot, payload, now)
++            .await?;
++        let (source, mut loaded, _) = model.into_circuit_parts()?;
++        let head = loaded.with_head(owner, now, CellHeadV1::clone)?;
++        self.revalidate_ridge_source(&source, ledger, now).await?;
++        if identity != RidgeLedgerIdentityV2::current(ledger) {
++            return Err(SharedRidgeCellErrorV1::Binding("parent Ledger changed"));
++        }
++        Ok(CurrentPublishedRidgeParent {
++            source,
++            loaded: Some(loaded),
++            head,
++            manifest: request.admission.validated_manifest.clone(),
++            ledger: identity,
++            principal: pin.artifact.numerical.update.scope.principal_digest,
++        })
++    }
++
++    pub(crate) async fn check_ridge_parent_current(
++        &self,
++        parent: &CurrentPublishedRidgeParent,
++        loaded: &mut LoadedCellRidgeArtifactV2,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        if parent.ledger != RidgeLedgerIdentityV2::current(ledger) {
++            return Err(SharedRidgeCellErrorV1::Binding("parent Ledger owner/scope"));
++        }
++        self.revalidate_ridge_source(&parent.source, ledger, now)
++            .await?;
++        loaded.with_head(owner, now, |head| {
++            if head != &parent.head {
++                return Err(SharedRidgeCellErrorV1::Binding("published parent payload"));
++            }
++            Ok(())
++        })?
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_rows.rs b/codex-rs/hepta-agentd/src/shared_ridge_rows.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b6d295f7e6dc6c170bc9416247fd3d43a072d663
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_rows.rs
+@@ -0,0 +1,206 @@
++//! Shared authenticated row construction. Memory wrappers never define row identity.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++
++use codex_hepta_intelligence::CellRidgeRowSourcesV1;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::LedgerEvent;
++use codex_hepta_learning_ledger::LedgerRecord;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::HeadTrainingRowV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++
++use crate::NumericObservationRidgeProfileV1;
++use crate::SHARED_RIDGE_OBSERVATION_SCHEMA_V1;
++use crate::SharedRidgeCellErrorV1;
++
++/// Meaningful only inside the explicitly bound Ledger/principal/Cell row index.
++#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
++pub(crate) struct RidgeRowInstanceKeyV2 {
++    pub(crate) record_id: StableId,
++    pub(crate) event_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) struct AuthenticatedRidgeRowV1 {
++    pub(crate) member: RidgeRowInstanceKeyV2,
++    pub(crate) sample_id: Digest32,
++    pub(crate) features_q24: Vec<i64>,
++    pub(crate) targets_q24: Vec<i64>,
++}
++
++impl AuthenticatedRidgeRowV1 {
++    pub(crate) fn training_row(&self) -> HeadTrainingRowV1 {
++        HeadTrainingRowV1 {
++            sample_id: self.sample_id,
++            features_q24: self.features_q24.clone(),
++            targets_q24: self.targets_q24.clone(),
++        }
++    }
++}
++
++pub(crate) struct CompiledRidgeRowsV1 {
++    pub(crate) statistics: HeadStatisticsV1,
++    pub(crate) row_sources: CellRidgeRowSourcesV1,
++    pub(crate) rows: Vec<AuthenticatedRidgeRowV1>,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct NumericSourceV1 {
++    schema: String,
++    feature_ids: Vec<String>,
++    action_ids: Vec<String>,
++    observations: Vec<NumericObservationV1>,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct NumericObservationV1 {
++    decision_record_id: String,
++    features_q24: Vec<i64>,
++}
++
++pub(crate) fn compile_rows(
++    source: &SharedExperienceUseV1,
++    dataset: &DatasetSnapshotReceiptV3,
++    profile: &NumericObservationRidgeProfileV1,
++    records: &[&LedgerRecord],
++    relation_digest: Digest32,
++) -> Result<CompiledRidgeRowsV1, SharedRidgeCellErrorV1> {
++    let content = &source.memory().content;
++    if content.len() > 1 << 20 {
++        return Err(SharedRidgeCellErrorV1::Binding("numeric source byte limit"));
++    }
++    let parsed: NumericSourceV1 = serde_json::from_str(content)?;
++    if parsed.schema != SHARED_RIDGE_OBSERVATION_SCHEMA_V1
++        || parsed
++            .feature_ids
++            .iter()
++            .map(String::as_str)
++            .collect::<Vec<_>>()
++            != profile
++                .feature_ids()
++                .iter()
++                .map(StableId::as_str)
++                .collect::<Vec<_>>()
++        || parsed
++            .action_ids
++            .iter()
++            .map(String::as_str)
++            .collect::<Vec<_>>()
++            != profile
++                .action_ids()
++                .iter()
++                .map(StableId::as_str)
++                .collect::<Vec<_>>()
++        || parsed.observations.is_empty()
++        || parsed.observations.len() > 4096
++    {
++        return Err(SharedRidgeCellErrorV1::Binding("numeric source schema"));
++    }
++    let mut observations = BTreeMap::new();
++    for observation in parsed.observations {
++        let id = StableId::new(observation.decision_record_id)
++            .map_err(|_| SharedRidgeCellErrorV1::Binding("observation Decision id"))?;
++        if observations.insert(id, observation.features_q24).is_some() {
++            return Err(SharedRidgeCellErrorV1::Binding("duplicate observation"));
++        }
++    }
++    let mut by_decision = BTreeMap::new();
++    let declared_actions: BTreeSet<_> = profile.action_ids().iter().collect();
++    for record in records {
++        if let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event {
++            // Ledger canonicalizes candidate membership by ID. Model output
++            // positions instead follow the fixed profile, matched below by ID.
++            // Require the complete same set without accepting duplicate members.
++            if decision.candidate_ids.len() != declared_actions.len()
++                || decision.candidate_ids.iter().collect::<BTreeSet<_>>() != declared_actions
++            {
++                return Err(SharedRidgeCellErrorV1::Binding("Decision action schema"));
++            }
++            let features_q24 = observations
++                .remove(&decision.record_id)
++                .ok_or(SharedRidgeCellErrorV1::Binding("missing observation"))?;
++            let action = profile
++                .action_ids()
++                .iter()
++                .position(|id| id == &decision.selected_candidate_id)
++                .ok_or(SharedRidgeCellErrorV1::Binding("selected action"))?;
++            let mut targets_q24 = vec![0; profile.action_ids().len()];
++            targets_q24[action] = 1 << 24;
++            let id = decision.record_id.as_str().as_bytes();
++            let sample_id = Digest32::of_parts(&[
++                b"hepta.authenticated-decision.sample.v1",
++                &(id.len() as u64).to_be_bytes(),
++                id,
++                record.event_digest.as_array(),
++            ]);
++            if by_decision
++                .insert(
++                    decision.record_id.clone(),
++                    AuthenticatedRidgeRowV1 {
++                        member: RidgeRowInstanceKeyV2 {
++                            record_id: decision.record_id.clone(),
++                            event_digest: record.event_digest,
++                        },
++                        sample_id,
++                        features_q24,
++                        targets_q24,
++                    },
++                )
++                .is_some()
++            {
++                return Err(SharedRidgeCellErrorV1::Binding("duplicate Decision"));
++            }
++        }
++    }
++    if !observations.is_empty() {
++        return Err(SharedRidgeCellErrorV1::Binding("extra observation"));
++    }
++    let rows: Vec<_> = by_decision.into_values().collect();
++    let numerical_rows: Vec<_> = rows
++        .iter()
++        .map(AuthenticatedRidgeRowV1::training_row)
++        .collect();
++    let statistics = HeadStatisticsV1::from_rows(profile.contract()?, &numerical_rows)?;
++    let (snapshot, _) = statistics.snapshot_binding()?;
++    let support: Digest32 = source
++        .source_support_digest()
++        .as_str()
++        .parse()
++        .map_err(|_| SharedRidgeCellErrorV1::Binding("source support digest"))?;
++    let mut bytes = b"hepta.numeric-observation.row-manifest.v1\0".to_vec();
++    for digest in [
++        relation_digest,
++        support,
++        dataset.snapshot.dataset_digest,
++        statistics.contract().digest()?,
++        snapshot,
++    ] {
++        bytes.extend_from_slice(digest.as_array());
++    }
++    bytes.extend_from_slice(&(rows.len() as u64).to_be_bytes());
++    for row in &rows {
++        bytes.extend_from_slice(row.sample_id.as_array());
++        for values in [&row.features_q24, &row.targets_q24] {
++            bytes.extend_from_slice(&(values.len() as u64).to_be_bytes());
++            for value in values {
++                bytes.extend_from_slice(&value.to_be_bytes());
++            }
++        }
++    }
++    let mut sources = vec![support, dataset.snapshot.dataset_digest];
++    sources.sort_unstable();
++    sources.dedup();
++    let row_sources = CellRidgeRowSourcesV1::new(snapshot, Digest32::of_bytes(&bytes), sources)?;
++    Ok(CompiledRidgeRowsV1 {
++        statistics,
++        row_sources,
++        rows,
++    })
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_source.rs b/codex-rs/hepta-agentd/src/shared_ridge_source.rs
+index bf6612c6a9b94c0bb8c607378ab439aed76fb36a..705a1d0f5ebc2774a6a4261bad137efec118b640 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_source.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_source.rs
+@@ -1,13 +1,8 @@
+ //! Actual Memory bytes and authenticated frozen Decisions become bounded rows.
+ 
+-use std::collections::BTreeMap;
+-use std::collections::BTreeSet;
+-
+ use codex_hepta_contracts::Sha256Digest;
+ use codex_hepta_intelligence::CellRidgeRowSourcesV1;
+ use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
+-use codex_hepta_learning_ledger::LedgerEvent;
+-use codex_hepta_learning_ledger::LedgerRecord;
+ use codex_hepta_learning_ledger::LedgerWriter;
+ use codex_hepta_memory::SharedExperiencePurposeV1;
+ use codex_hepta_memory::SharedExperienceUseV1;
+@@ -16,16 +11,14 @@ use codex_hepta_neuron::CellHeadRidgeLearnerV1;
+ use codex_hepta_neuron::CellHeadV1;
+ use codex_hepta_neuron::CellRidgeInputBindingV1;
+ use codex_hepta_neuron::HeadStatisticsV1;
+-use codex_hepta_neuron::HeadTrainingRowV1;
+ use codex_hepta_types::Digest32;
+-use codex_hepta_types::StableId;
+-use serde::Deserialize;
+ 
+ use crate::AgentdSharedReplayHostV1;
+ use crate::NumericObservationRidgeProfileV1;
+-use crate::SHARED_RIDGE_OBSERVATION_SCHEMA_V1;
+ use crate::SharedRidgeCellErrorV1;
+ use crate::SignedDecisionReplayBindingV1;
++use crate::shared_ridge_rows::AuthenticatedRidgeRowV1;
++use crate::shared_ridge_rows::compile_rows;
+ use crate::verify_decision_replay_bindings_v1;
+ 
+ /// Immutable numeric inputs captured through actual owners. This retained value
+@@ -60,6 +53,7 @@ impl PreparedSharedRidgeInputV1 {
+     }
+ }
+ 
++#[derive(Clone)]
+ pub(crate) struct SharedRidgeSourceV1 {
+     pub(crate) original: SharedExperienceUseV1,
+     pub(crate) dataset: DatasetSnapshotReceiptV3,
+@@ -67,6 +61,7 @@ pub(crate) struct SharedRidgeSourceV1 {
+     pub(crate) relations: Vec<SignedDecisionReplayBindingV1>,
+     pub(crate) row_sources: CellRidgeRowSourcesV1,
+     relation_digest: Digest32,
++    pub(crate) rows: Vec<AuthenticatedRidgeRowV1>,
+ }
+ 
+ impl SharedRidgeSourceV1 {
+@@ -103,8 +98,7 @@ impl SharedRidgeSourceV1 {
+             &relations,
+             now,
+         )?;
+-        let (statistics, row_sources) =
+-            compile_rows(&original, dataset, &profile, &records, relation_digest)?;
++        let compiled = compile_rows(&original, dataset, &profile, &records, relation_digest)?;
+         let prior = profile.prior_head()?;
+         Ok(PreparedSharedRidgeInputV1 {
+             source: Self {
+@@ -112,10 +106,11 @@ impl SharedRidgeSourceV1 {
+                 dataset: dataset.clone(),
+                 profile,
+                 relations,
+-                row_sources,
++                row_sources: compiled.row_sources,
+                 relation_digest,
++                rows: compiled.rows,
+             },
+-            statistics,
++            statistics: compiled.statistics,
+             prior,
+         })
+     }
+@@ -181,147 +176,3 @@ impl AgentdSharedReplayHostV1 {
+         source.revalidate_ledger(ledger, now)
+     }
+ }
+-
+-#[derive(Deserialize)]
+-#[serde(deny_unknown_fields)]
+-struct NumericSourceV1 {
+-    schema: String,
+-    feature_ids: Vec<String>,
+-    action_ids: Vec<String>,
+-    observations: Vec<NumericObservationV1>,
+-}
+-
+-#[derive(Deserialize)]
+-#[serde(deny_unknown_fields)]
+-struct NumericObservationV1 {
+-    decision_record_id: String,
+-    features_q24: Vec<i64>,
+-}
+-
+-fn compile_rows(
+-    source: &SharedExperienceUseV1,
+-    dataset: &DatasetSnapshotReceiptV3,
+-    profile: &NumericObservationRidgeProfileV1,
+-    records: &[&LedgerRecord],
+-    relation_digest: Digest32,
+-) -> Result<(HeadStatisticsV1, CellRidgeRowSourcesV1), SharedRidgeCellErrorV1> {
+-    let content = &source.memory().content;
+-    if content.len() > 1 << 20 {
+-        return Err(SharedRidgeCellErrorV1::Binding("numeric source byte limit"));
+-    }
+-    let parsed: NumericSourceV1 = serde_json::from_str(content)?;
+-    if parsed.schema != SHARED_RIDGE_OBSERVATION_SCHEMA_V1
+-        || parsed
+-            .feature_ids
+-            .iter()
+-            .map(String::as_str)
+-            .collect::<Vec<_>>()
+-            != profile
+-                .feature_ids()
+-                .iter()
+-                .map(StableId::as_str)
+-                .collect::<Vec<_>>()
+-        || parsed
+-            .action_ids
+-            .iter()
+-            .map(String::as_str)
+-            .collect::<Vec<_>>()
+-            != profile
+-                .action_ids()
+-                .iter()
+-                .map(StableId::as_str)
+-                .collect::<Vec<_>>()
+-        || parsed.observations.is_empty()
+-        || parsed.observations.len() > 4096
+-    {
+-        return Err(SharedRidgeCellErrorV1::Binding("numeric source schema"));
+-    }
+-    let mut observations = BTreeMap::new();
+-    for observation in parsed.observations {
+-        let id = StableId::new(observation.decision_record_id)
+-            .map_err(|_| SharedRidgeCellErrorV1::Binding("observation Decision id"))?;
+-        if observations.insert(id, observation.features_q24).is_some() {
+-            return Err(SharedRidgeCellErrorV1::Binding("duplicate observation"));
+-        }
+-    }
+-    let mut by_decision = BTreeMap::new();
+-    let declared_actions: BTreeSet<_> = profile.action_ids().iter().collect();
+-    for record in records {
+-        if let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event {
+-            // Ledger canonicalizes candidate membership by ID. Model output
+-            // positions instead follow the fixed profile, matched below by ID.
+-            // Require the complete same set without accepting duplicate members.
+-            if decision.candidate_ids.len() != declared_actions.len()
+-                || decision.candidate_ids.iter().collect::<BTreeSet<_>>() != declared_actions
+-            {
+-                return Err(SharedRidgeCellErrorV1::Binding("Decision action schema"));
+-            }
+-            let features_q24 = observations
+-                .remove(&decision.record_id)
+-                .ok_or(SharedRidgeCellErrorV1::Binding("missing observation"))?;
+-            let action = profile
+-                .action_ids()
+-                .iter()
+-                .position(|id| id == &decision.selected_candidate_id)
+-                .ok_or(SharedRidgeCellErrorV1::Binding("selected action"))?;
+-            let mut targets_q24 = vec![0; profile.action_ids().len()];
+-            targets_q24[action] = 1 << 24;
+-            let id = decision.record_id.as_str().as_bytes();
+-            let sample_id = Digest32::of_parts(&[
+-                b"hepta.authenticated-decision.sample.v1",
+-                &(id.len() as u64).to_be_bytes(),
+-                id,
+-                record.event_digest.as_array(),
+-            ]);
+-            if by_decision
+-                .insert(
+-                    decision.record_id.clone(),
+-                    HeadTrainingRowV1 {
+-                        sample_id,
+-                        features_q24,
+-                        targets_q24,
+-                    },
+-                )
+-                .is_some()
+-            {
+-                return Err(SharedRidgeCellErrorV1::Binding("duplicate Decision"));
+-            }
+-        }
+-    }
+-    if !observations.is_empty() {
+-        return Err(SharedRidgeCellErrorV1::Binding("extra observation"));
+-    }
+-    let rows: Vec<_> = by_decision.into_values().collect();
+-    let statistics = HeadStatisticsV1::from_rows(profile.contract()?, &rows)?;
+-    let (snapshot, _) = statistics.snapshot_binding()?;
+-    let support: Digest32 = source
+-        .source_support_digest()
+-        .as_str()
+-        .parse()
+-        .map_err(|_| SharedRidgeCellErrorV1::Binding("source support digest"))?;
+-    let mut bytes = b"hepta.numeric-observation.row-manifest.v1\0".to_vec();
+-    for digest in [
+-        relation_digest,
+-        support,
+-        dataset.snapshot.dataset_digest,
+-        statistics.contract().digest()?,
+-        snapshot,
+-    ] {
+-        bytes.extend_from_slice(digest.as_array());
+-    }
+-    bytes.extend_from_slice(&(rows.len() as u64).to_be_bytes());
+-    for row in &rows {
+-        bytes.extend_from_slice(row.sample_id.as_array());
+-        for values in [&row.features_q24, &row.targets_q24] {
+-            bytes.extend_from_slice(&(values.len() as u64).to_be_bytes());
+-            for value in values {
+-                bytes.extend_from_slice(&value.to_be_bytes());
+-            }
+-        }
+-    }
+-    let mut sources = vec![support, dataset.snapshot.dataset_digest];
+-    sources.sort_unstable();
+-    sources.dedup();
+-    let row_sources = CellRidgeRowSourcesV1::new(snapshot, Digest32::of_bytes(&bytes), sources)?;
+-    Ok((statistics, row_sources))
+-}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..61097c8a10b7bafb7bdd52426f2391ccb2c4b9f1
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+@@ -0,0 +1,531 @@
++//! Published-parent identity and source closure through actual durable owners.
++use super::*;
++use codex_hepta_agentd::SharedRidgeContinuationOutcomeV2;
++use codex_hepta_intelligence::CellRidgeRowSourcesV1;
++
++#[path = "shared_ridge_parent_fixture.rs"]
++mod parent_fixture;
++use parent_fixture::Ready;
++
++#[tokio::test]
++async fn cold_published_payload_and_original_ancestry_are_required() {
++    let ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let parent = ready.parent().await;
++    assert_eq!(
++        (
++            parent.artifact_id(),
++            parent.head_digest(),
++            parent.generation().get(),
++            parent.source_dataset_digests()
++        ),
++        (
++            &ready.pin.artifact.numerical.update.proposal_id,
++            ready.pin.artifact.numerical.head_digest,
++            2,
++            ready
++                .request
++                .admission
++                .validated_manifest
++                .manifest
++                .source_dataset_digests
++                .as_slice()
++        )
++    );
++    let (_, mut actual_payload) = ready
++        .publication
++        .parameter_files(&ready.owner, &ready.request);
++    let mut bytes = Vec::new();
++    std::io::Read::read_to_end(&mut actual_payload, &mut bytes).unwrap();
++    assert_eq!(bytes, ready.request.payload);
++    let before = ready.owner.registry().snapshot();
++    let (snapshot, payload) = ready
++        .publication
++        .parameter_files(&ready.owner, &ready.request);
++    drop(payload);
++    let wrong_payload = snapshot.try_clone().unwrap();
++    assert!(
++        ready
++            .host
++            .read_current_published_ridge_parent(
++                &ready.pin,
++                &ready.experiment.owner,
++                &ready.owner,
++                &ready.request,
++                snapshot,
++                wrong_payload,
++                /*now*/ 50,
++            )
++            .await
++            .is_err()
++    );
++    let mut omitted = ready.pin.clone();
++    omitted.artifact.row_sources = CellRidgeRowSourcesV1::new(
++        omitted.artifact.row_sources.numerical_snapshot_digest(),
++        omitted.artifact.row_sources.row_manifest_digest(),
++        vec![ready.experiment.dataset.snapshot.dataset_digest],
++    )
++    .unwrap();
++    let (snapshot, payload) = ready
++        .publication
++        .parameter_files(&ready.owner, &ready.request);
++    assert!(matches!(
++        ready
++            .host
++            .read_current_published_ridge_parent(
++                &omitted,
++                &ready.experiment.owner,
++                &ready.owner,
++                &ready.request,
++                snapshot,
++                payload,
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding(
++            "cold source/row/Cell binding"
++        ))
++    ));
++    let prepared = prepare(&ready.host, &ready.experiment, &ready.current).await;
++    let (state, mut plan) = fixture::plan(&prepared, &fixture::profile(), &ready.current);
++    plan.parent_manifest = ready.request.admission.validated_manifest.clone();
++    assert!(matches!(
++        ready
++            .host
++            .fit_ridge(
++                prepared,
++                &ready.experiment.owner,
++                &state,
++                plan,
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding("fixed initial parent"))
++    ));
++    assert_eq!(ready.owner.registry().snapshot(), before);
++}
++
++#[tokio::test]
++async fn overlapping_snapshot_and_renewed_wrapper_do_not_create_rows() {
++    let ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut parent = ready.parent().await;
++    let (wrapper, mut grant) = ready.wrapper("overlap", &fixture::content()).await;
++    let dataset = freeze(&ready.experiment.owner, "overlapping.snapshot");
++    let before = ready.owner.registry().snapshot();
++    let batch = ready.batch(&wrapper, dataset.clone());
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                &[batch],
++                /*now*/ 50,
++            )
++            .await
++            .unwrap(),
++        SharedRidgeContinuationOutcomeV2::NoUpdate
++    ));
++    grant.expires_at_unix_seconds -= 10;
++    let renewed = ready
++        .store
++        .grant_shared_experience(&ready.memory_owner, &grant, wrapper.policy_revision())
++        .await
++        .unwrap();
++    let batch = ready.batch(&renewed, dataset);
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                &[batch],
++                /*now*/ 50,
++            )
++            .await
++            .unwrap(),
++        SharedRidgeContinuationOutcomeV2::NoUpdate
++    ));
++    assert_eq!(ready.owner.registry().snapshot(), before);
++}
++
++#[tokio::test]
++async fn equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut body = fixture::content();
++    ready.append_equal_decision("third", &mut body);
++    ready.append_equal_decision("fourth", &mut body);
++    let dataset = freeze(&ready.experiment.owner, "extended.snapshot");
++    let (first, _) = ready.wrapper("first-wrapper", &body).await;
++    let (second, _) = ready.wrapper("second-wrapper", &body).await;
++    let mut batches = vec![
++        ready.batch(&first, dataset.clone()),
++        ready.batch(&second, dataset),
++    ];
++    let mut parent = ready.parent().await;
++    let SharedRidgeContinuationOutcomeV2::Prepared(mut compiled) = ready
++        .host
++        .prepare_ridge_continuation_sources_v2(
++            &mut parent,
++            &ready.experiment.owner,
++            &ready.owner,
++            &batches,
++            /*now*/ 50,
++        )
++        .await
++        .unwrap()
++    else {
++        panic!("two new Decision instances required")
++    };
++    let summary = compiled.summary().clone();
++    assert_eq!(
++        (
++            summary.historical_rows,
++            summary.new_rows,
++            summary.total_rows,
++            summary.retained_sources
++        ),
++        (2, 2, 4, 3)
++    );
++    batches.reverse();
++    let SharedRidgeContinuationOutcomeV2::Prepared(reversed) = ready
++        .host
++        .prepare_ridge_continuation_sources_v2(
++            &mut parent,
++            &ready.experiment.owner,
++            &ready.owner,
++            &batches,
++            /*now*/ 50,
++        )
++        .await
++        .unwrap()
++    else {
++        panic!("reordered batches remain nonempty")
++    };
++    assert_eq!(reversed.summary(), &summary);
++    ready
++        .host
++        .revalidate_ridge_continuation_sources_v2(
++            &mut compiled,
++            &mut parent,
++            &ready.experiment.owner,
++            &ready.owner,
++            /*now*/ 50,
++        )
++        .await
++        .unwrap();
++    ready
++        .store
++        .revoke_shared_experience(&ready.memory_owner, &second)
++        .await
++        .unwrap();
++    assert!(
++        ready
++            .host
++            .revalidate_ridge_continuation_sources_v2(
++                &mut compiled,
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                /*now*/ 50,
++            )
++            .await
++            .is_err()
++    );
++    assert!(matches!(
++        ready
++            .host
++            .revalidate_ridge_continuation_sources_v2(
++                &mut compiled,
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding(
++            "continuation sources closed"
++        ))
++    ));
++}
++
++#[tokio::test]
++async fn conflicting_same_member_rejects_and_cannot_reuse_parent_consumer() {
++    let ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut parent = ready.parent().await;
++    let mut body = fixture::content();
++    body["observations"][0]["features_q24"][0] = serde_json::json!(fixture::Q);
++    let (source, _) = ready.wrapper("conflicting-wrapper", &body).await;
++    let batch = ready.batch(
++        &source,
++        freeze(&ready.experiment.owner, "conflicting.snapshot"),
++    );
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                &[batch],
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding("conflicting Decision row"))
++    ));
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                &[],
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding("published parent closed"))
++    ));
++}
++
++#[tokio::test]
++async fn old_memory_ledger_and_artifact_revocation_propagate_to_the_parent() {
++    for scenario in ["memory", "correction", "unlearning", "artifact"] {
++        let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++        let mut body = fixture::content();
++        ready.append_equal_decision("third", &mut body);
++        let (source, _) = ready.wrapper("still-current-new-source", &body).await;
++        let batch = ready.batch(&source, freeze(&ready.experiment.owner, "new-rows"));
++        let mut parent = ready.parent().await;
++        let ack = ready
++            .owner
++            .acknowledged_publication_receipt(&ready.request)
++            .unwrap();
++        match scenario {
++            "memory" => {
++                ready
++                    .store
++                    .revoke_shared_experience(&ready.memory_owner, &ready.current)
++                    .await
++                    .unwrap();
++            }
++            "correction" => {
++                let mut correction = outcome(
++                    "first.corrected",
++                    "first.corrected.outcome",
++                    Some("first.outcome"),
++                    /*value*/ 1,
++                );
++                correction.episode_id = id("first.episode");
++                let owner = &mut ready.experiment.owner;
++                let evidence = sign(
++                    owner.verifier(),
++                    "observer",
++                    LearningEvidenceRoleV1::Observer,
++                    &outcome_signing_payload_v2(&correction),
++                );
++                let head = owner.witness_frontier().unwrap().anchor.chain_digest;
++                owner
++                    .append_outcome(head, correction, &evidence, /*now*/ 50)
++                    .unwrap();
++            }
++            "unlearning" => {
++                let request = UnlearningLineageRequestV1 {
++                    record_id: id("withdraw-first"),
++                    lineage_id: id("parent-unlearning"),
++                    source_record_id: id("first.decision"),
++                    dataset_snapshot_id: ready.experiment.dataset.snapshot.snapshot_id.clone(),
++                    dataset_digest: ready.experiment.dataset.snapshot.dataset_digest,
++                    artifact_id: parent.artifact_id().clone(),
++                    reason_digest: digest("withdrawal"),
++                };
++                let owner = &mut ready.experiment.owner;
++                let evidence = sign(
++                    owner.verifier(),
++                    "privacy-owner",
++                    LearningEvidenceRoleV1::UnlearningAuthority,
++                    &unlearning_signing_payload_v1(&request),
++                );
++                let head = owner.witness_frontier().unwrap().anchor.chain_digest;
++                owner
++                    .append_unlearning(
++                        head,
++                        request,
++                        &ready.experiment.dataset,
++                        &evidence,
++                        /*now*/ 50,
++                    )
++                    .unwrap();
++            }
++            "artifact" => {
++                let mut withdrawals = ready.owner.withdrawal_registry().clone();
++                withdrawals
++                    .append(DatasetWithdrawalNoticeV1 {
++                        notice_id: id("withdraw-parent-source"),
++                        dataset_digest: ready.experiment.dataset.snapshot.dataset_digest,
++                        source_tombstone_digest: digest("source-withdrawal"),
++                        authority_id: id("dataset-authority"),
++                        credential_chain_digest: digest("withdrawal-credential"),
++                        signing_key_digest: digest("withdrawal-key"),
++                        authority_epoch: 1,
++                        issued_at: 50,
++                    })
++                    .unwrap();
++                ready
++                    .owner
++                    .install_withdrawal_frontier(withdrawals)
++                    .unwrap();
++            }
++            _ => unreachable!("fixed test scenarios"),
++        }
++        assert!(
++            ready
++                .host
++                .prepare_ridge_continuation_sources_v2(
++                    &mut parent,
++                    &ready.experiment.owner,
++                    &ready.owner,
++                    &[batch],
++                    /*now*/ 50,
++                )
++                .await
++                .is_err(),
++            "{scenario}"
++        );
++        assert_eq!(
++            ready
++                .owner
++                .acknowledged_publication_receipt(&ready.request)
++                .unwrap(),
++            ack
++        );
++    }
++}
++
++#[tokio::test]
++async fn ancestor_expiry_is_checked_even_when_child_manifest_remains_current() {
++    let ready = Ready::new(/*parent_expires_at*/ 60).await;
++    assert_eq!(
++        ready
++            .request
++            .admission
++            .validated_manifest
++            .manifest
++            .expires_at,
++        500
++    );
++    let (snapshot, payload) = ready
++        .publication
++        .parameter_files(&ready.owner, &ready.request);
++    assert!(matches!(
++        ready
++            .host
++            .read_current_published_ridge_parent(
++                &ready.pin,
++                &ready.experiment.owner,
++                &ready.owner,
++                &ready.request,
++                snapshot,
++                payload,
++                /*now*/ 70,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Manifest(_))
++    ));
++}
++
++#[tokio::test]
++async fn other_real_ledger_storage_binding_cannot_reuse_a_parent() {
++    let ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut parent = ready.parent().await;
++    let files = Fixture::new();
++    let binding = digest("different-durable-ledger");
++    let backend = DurableLedger::create(files.file("ledger"), binding, /*limit*/ 64).unwrap();
++    let witness = LedgerWitnessStore::create(files.file("witness"), binding).unwrap();
++    let (root, signed) = support::signed_trust_fixture();
++    let previous = None;
++    let trust = activate_learning_trust(&root, signed, previous, /*now*/ 50).unwrap();
++    let other = LedgerWriter::from_durable(
++        backend,
++        witness,
++        trust,
++        &files.directory(),
++        &files.directory(),
++    )
++    .unwrap();
++    assert_ne!(
++        ready.experiment.owner.binding_digest(),
++        other.binding_digest()
++    );
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &other,
++                &ready.owner,
++                &[],
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding("parent Ledger owner/scope"))
++    ));
++}
++
++#[tokio::test]
++async fn exact_64_dependency_boundary_retains_every_old_source() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut body = fixture::content();
++    ready.append_equal_decision("third", &mut body);
++    let mut batches = Vec::new();
++    for index in 0..31 {
++        let name = format!("source-{index}");
++        let (source, _) = ready.wrapper(&name, &body).await;
++        batches.push(ready.batch(&source, freeze(&ready.experiment.owner, &name)));
++    }
++    let mut parent = ready.parent().await;
++    let SharedRidgeContinuationOutcomeV2::Prepared(compiled) = ready
++        .host
++        .prepare_ridge_continuation_sources_v2(
++            &mut parent,
++            &ready.experiment.owner,
++            &ready.owner,
++            &batches[..30],
++            /*now*/ 50,
++        )
++        .await
++        .unwrap()
++    else {
++        panic!("one new row required")
++    };
++    assert_eq!(
++        (
++            compiled.summary().new_rows,
++            compiled.summary().retained_sources,
++            compiled.summary().source_dataset_digests.len()
++        ),
++        (1, 31, 64)
++    );
++    assert!(
++        parent
++            .source_dataset_digests()
++            .iter()
++            .all(|source| compiled.summary().source_dataset_digests.contains(source))
++    );
++    assert!(matches!(
++        ready
++            .host
++            .prepare_ridge_continuation_sources_v2(
++                &mut parent,
++                &ready.experiment.owner,
++                &ready.owner,
++                &batches,
++                /*now*/ 50,
++            )
++            .await,
++        Err(SharedRidgeCellErrorV1::Binding(
++            "continuation 64-source union"
++        ))
++    ));
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..75df71a67ec4b3684184b3685db2adb98b99a5d3
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs
+@@ -0,0 +1,250 @@
++//! Real-owner fixtures for the published-parent input compiler.
++use super::*;
++use codex_hepta_agentd::CurrentPublishedRidgeParent;
++use codex_hepta_agentd::SharedRidgeRestorePinV1;
++use codex_hepta_agentd::SharedRidgeSourceBatchV2;
++
++pub(super) struct Ready {
++    pub(super) _root: tempfile::TempDir,
++    pub(super) store: Arc<CognitiveStore>,
++    pub(super) memory_owner: CognitiveAccess,
++    pub(super) current: SharedExperienceUseV1,
++    pub(super) experiment: Experiment,
++    pub(super) host: AgentdSharedReplayHostV1,
++    pub(super) publication: publication::PublicationFixture,
++    pub(super) owner: LearningArtifactOwnerService,
++    pub(super) request: LearningArtifactPublishRequestV1,
++    pub(super) pin: SharedRidgeRestorePinV1,
++}
++
++impl Ready {
++    pub(super) async fn new(parent_expires_at: u64) -> Self {
++        let Source {
++            _root,
++            store,
++            owner: memory_owner,
++            current,
++            ..
++        } = ridge_source(&fixture::content()).await;
++        let experiment = Experiment::new_with_actions(&current, ["read", "abstain"]);
++        let store = Arc::new(store);
++        let host = host(store.clone(), &current);
++        let prepared = prepare(&host, &experiment, &current).await;
++        let (state, mut plan) = fixture::plan(&prepared, &fixture::profile(), &current);
++        plan.parent_manifest.manifest.expires_at = parent_expires_at;
++        plan.parent_manifest =
++            validate_artifact_manifest_v2(plan.parent_manifest.manifest, /*now*/ 50).unwrap();
++        let candidate = host
++            .fit_ridge(prepared, &experiment.owner, &state, plan, /*now*/ 50)
++            .await
++            .unwrap();
++        let pin = candidate.restore_pin();
++        let publication = publication::PublicationFixture::new(id("ridge-trainer"));
++        let mut owner = LearningArtifactOwnerService::open(publication.config.clone()).unwrap();
++        let request = publication.parameter_request(
++            &owner,
++            candidate.pin().numerical.parent_manifest.manifest.clone(),
++            encode_cell_head_payload_v1(&fixture::profile().prior_head().unwrap()),
++            /*sequence*/ 1,
++        );
++        owner.publish(request).unwrap();
++        let mut manifest = fixture::child_manifest(&candidate);
++        manifest.expires_at = 500;
++        let request = publication.parameter_request(
++            &owner,
++            manifest,
++            candidate.payload().to_vec(),
++            /*sequence*/ 2,
++        );
++        host.publish_ridge(&candidate, &experiment.owner, &mut owner, request.clone())
++            .await
++            .unwrap();
++        // Reopen all three actual owners; retained claims cannot supply their bytes.
++        drop(owner);
++        drop(host);
++        drop(store);
++        let store = reopen(&_root, &current).await;
++        let host = super::host(store.clone(), &current);
++        let owner = LearningArtifactOwnerService::open(publication.config.clone()).unwrap();
++        let Experiment {
++            _files,
++            owner: ledger,
++            dataset,
++            records,
++            signed,
++        } = experiment;
++        let frontier = ledger.witness_frontier().unwrap();
++        drop(ledger);
++        let experiment = Experiment {
++            owner: _files.recover_writer(/*limit*/ 64, frontier),
++            _files,
++            dataset,
++            records,
++            signed,
++        };
++        Self {
++            _root,
++            store,
++            memory_owner,
++            current,
++            experiment,
++            host,
++            publication,
++            owner,
++            request,
++            pin,
++        }
++    }
++
++    pub(super) async fn parent(&self) -> CurrentPublishedRidgeParent {
++        let (snapshot, payload) = self.publication.parameter_files(&self.owner, &self.request);
++        self.host
++            .read_current_published_ridge_parent(
++                &self.pin,
++                &self.experiment.owner,
++                &self.owner,
++                &self.request,
++                snapshot,
++                payload,
++                /*now*/ 50,
++            )
++            .await
++            .unwrap()
++    }
++
++    pub(super) async fn wrapper(
++        &self,
++        tag: &str,
++        body: &serde_json::Value,
++    ) -> (SharedExperienceUseV1, SharedExperienceGrantV1) {
++        let content = body.to_string();
++        let citation = self
++            .store
++            .append_source(
++                &self.memory_owner,
++                &SourceDraft {
++                    scope: CognitiveScope::AgentPrivate,
++                    kind: LedgerSourceKind::PersistedToolResult,
++                    event_key: format!("{tag}.source"),
++                    content: content.as_bytes().to_vec(),
++                    observed_at_unix_seconds: 100,
++                },
++            )
++            .await
++            .unwrap();
++        let memory = self
++            .store
++            .remember_memory(
++                &self.memory_owner,
++                &MemoryDraft {
++                    stable_key: format!("{tag}.memory"),
++                    revision: MemoryRevisionDraft {
++                        scope: CognitiveScope::AgentPrivate,
++                        content,
++                        verification: MemoryVerification::Verified,
++                        lifecycle: MemoryLifecycleState::Active,
++                        valid_from_unix_seconds: 100,
++                        valid_to_unix_seconds: None,
++                        citations: vec![citation],
++                    },
++                },
++            )
++            .await
++            .unwrap();
++        let now = std::time::SystemTime::now()
++            .duration_since(std::time::UNIX_EPOCH)
++            .unwrap()
++            .as_secs() as i64;
++        let grant = SharedExperienceGrantV1 {
++            memory_id: memory.id.memory_id,
++            memory_revision: memory.id.revision,
++            consumer: self.current.consumer().clone(),
++            purpose: self.current.purpose().clone(),
++            expires_at_unix_seconds: now + 3600,
++        };
++        let initial_revision = 0;
++        let source = self
++            .store
++            .grant_shared_experience(&self.memory_owner, &grant, initial_revision)
++            .await
++            .unwrap();
++        (source, grant)
++    }
++
++    pub(super) fn batch(
++        &self,
++        source: &SharedExperienceUseV1,
++        dataset: DatasetSnapshotReceiptV3,
++    ) -> SharedRidgeSourceBatchV2 {
++        let records = self
++            .experiment
++            .owner
++            .read_dataset_records(&dataset, /*now*/ 50)
++            .unwrap();
++        let relations = records
++            .into_iter()
++            .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)))
++            .map(|record| {
++                let binding = DecisionReplayBindingV1::for_decision(
++                    source,
++                    dataset.snapshot.dataset_digest,
++                    record,
++                )
++                .unwrap();
++                let evidence = sign(
++                    self.experiment.owner.verifier(),
++                    "generator",
++                    LearningEvidenceRoleV1::Generator,
++                    &decision_replay_binding_payload_v1(&binding).unwrap(),
++                );
++                SignedDecisionReplayBindingV1 { binding, evidence }
++            })
++            .collect();
++        SharedRidgeSourceBatchV2 {
++            policy_id: source.policy_id().clone(),
++            dataset,
++            relations,
++        }
++    }
++
++    pub(super) fn append_equal_decision(&mut self, tag: &str, body: &mut serde_json::Value) {
++        let owner = &mut self.experiment.owner;
++        let mut request = decision();
++        request.record_id = id(&format!("{tag}.decision"));
++        request.episode_id = id(&format!("{tag}.episode"));
++        let evidence = sign(
++            owner.verifier(),
++            "generator",
++            LearningEvidenceRoleV1::Generator,
++            &decision_signing_payload_v2(&request).unwrap(),
++        );
++        let head = owner.witness_frontier().unwrap().anchor.chain_digest;
++        let receipt = owner
++            .append_decision(head, request, &evidence, /*now*/ 50)
++            .unwrap();
++        let no_predecessor = None;
++        let mut result = outcome(
++            &format!("{tag}.result"),
++            &format!("{tag}.outcome"),
++            no_predecessor,
++            /*value*/ 0,
++        );
++        result.episode_id = id(&format!("{tag}.episode"));
++        let evidence = sign(
++            owner.verifier(),
++            "observer",
++            LearningEvidenceRoleV1::Observer,
++            &outcome_signing_payload_v2(&result),
++        );
++        owner
++            .append_outcome(receipt.chain_digest, result, &evidence, /*now*/ 50)
++            .unwrap();
++        body["observations"]
++            .as_array_mut()
++            .unwrap()
++            .push(serde_json::json!({
++                "decision_record_id": format!("{tag}.decision"),
++                "features_q24": [-fixture::Q, 0, 0],
++            }));
++    }
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs
+index 6b25cd32d624cf1f05e2c5abf5faf830993dde62..497346d5615df825e58fc6257b79d99af16fafb4 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs
+@@ -718,3 +718,6 @@ async fn shared_features_keep_action_contracts_and_replay_targets_distinct() {
+         3
+     );
+ }
++
++#[path = "shared_ridge_parent.rs"]
++mod published_parent;
+diff --git a/codex-rs/hepta-learning-ledger/src/production.rs b/codex-rs/hepta-learning-ledger/src/production.rs
+index 9b45e099134fb06df367fd13eac87f06f26f4980..4ec38b4e92b85ef5f931f742c3b9053e3781f3e6 100644
+--- a/codex-rs/hepta-learning-ledger/src/production.rs
++++ b/codex-rs/hepta-learning-ledger/src/production.rs
+@@ -235,6 +235,13 @@ impl LedgerWriter {
+         Ok(digest)
+     }
+ 
++    /// Stable storage identity already checked against the durable witness.
++    /// This identifier is not a permission or a substitute for current admission.
++    #[must_use]
++    pub fn binding_digest(&self) -> Digest32 {
++        self.backend.binding()
++    }
++
+     #[must_use]
+     pub fn verifier(&self) -> &LearningEvidenceVerifierV1 {
+         self.trust.verifier()

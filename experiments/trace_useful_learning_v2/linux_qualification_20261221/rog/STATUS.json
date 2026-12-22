@@ -1,0 +1,354 @@
+{
+  "schema": "linux_combination_rog_cancelled_capsule_v1",
+  "sealed_unix_s": 1797913903.861053,
+  "overall_qualification_pass": false,
+  "source": {
+    "verified_entries": 13585,
+    "actual_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "actual_codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "path_type_mode_blob_sha256_all_equal": true,
+    "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    "tracked_manifest_entries_all_equal": true,
+    "known_generated_extra_path": "codex-rs/target/nextest/local/junit.xml",
+    "full_filesystem_identical_to_export": false,
+    "scope": "Every original manifest entry/type/Git-mode/blob/SHA256 and reconstructed Git tree is unchanged. One exact generated JUnit file is recorded separately; it is not silently omitted or deleted.",
+    "unchanged_lock": true
+  },
+  "worker": {
+    "job_id": "1a29be4cebb-d253-7a46",
+    "terminal": {
+      "at_unix_ms": 1797912438919,
+      "cancelled": true,
+      "exit_code": -15,
+      "job_id": "1a29be4cebb-d253-7a46",
+      "launch_nonce": "8f4f00ff7c30673872e6a9b5fddbb0d4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 370,
+          "stored": 370
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "cancel_request": {
+      "at_unix_ms": 1797912438834,
+      "job_id": "1a29be4cebb-d253-7a46",
+      "launch_nonce": "8f4f00ff7c30673872e6a9b5fddbb0d4"
+    },
+    "request_budget_seconds": 7200,
+    "supervisor_start_unix_ms": 1797911796363,
+    "supervisor_wall_seconds": 642.556,
+    "selected": 57,
+    "actual_pass": 49,
+    "actual_term": 1,
+    "not_started_source_reconstructed": 7,
+    "filtered_by_selection": 121,
+    "junit_case_count": 49,
+    "junit_equals_pass_log": true,
+    "junit": {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/source/codex-rs/target/nextest/local/junit.xml",
+      "snapshot": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/actual-nextest-junit.xml",
+      "bytes": 12992,
+      "sha256": "c73b76d087e4b734f1ebdd8668f20b7f974f91843c7332ece78cae56981a16b6"
+    },
+    "log": {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/logs/worker-linux-attempt1.log",
+      "snapshot": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/worker-linux-attempt1.log",
+      "bytes": 122176,
+      "sha256": "fca79b5c9de6a32eb419fecc155fc3d22e884555b915ce0aac95c6a39db16680"
+    },
+    "final_wrapper_receipt_exists": false,
+    "required_success_tests": [
+      {
+        "test": "actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+        "pass_observed": true,
+        "terminated_observed": false
+      },
+      {
+        "test": "actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals",
+        "pass_observed": true,
+        "terminated_observed": false
+      },
+      {
+        "test": "actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write",
+        "pass_observed": true,
+        "terminated_observed": false
+      },
+      {
+        "test": "real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts",
+        "pass_observed": false,
+        "terminated_observed": false
+      }
+    ]
+  },
+  "uncompleted": [
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution",
+      "status": "TERM_OBSERVED",
+      "basis": "actual Nextest START/TRY 1 TERM; not PASS",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
+        "source_line": 259,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
+        "source_line": 3,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
+        "source_line": 346,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "source_line": 123,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+        "source_line": 226,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+        "source_line": 272,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+        "source_line": 263,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans",
+      "status": "NOT_STARTED_SOURCE_RECONSTRUCTED",
+      "basis": "fixed-source Linux declaration + unchanged regex selector, absent from START/PASS; not an observed runner listing",
+      "declaration": {
+        "name": "sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans",
+        "source_file": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+        "source_line": 158,
+        "basis": "fixed Linux module declaration; no inner cfg/ignore"
+      }
+    }
+  ],
+  "following_stages": {
+    "native_route": "not_started",
+    "agentd_restore_circuit": "not_started",
+    "9ab_linux_source_assembly": "not_started",
+    "9ab_linux_rust_gates": "not_started"
+  },
+  "cli": {
+    "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex",
+    "exists": true,
+    "origin_host": "desktop",
+    "origin_job": "1a29b89855f-d253-73d2",
+    "rog_build_claim": false,
+    "bytes": 1456902288,
+    "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+    "matches_original": true
+  },
+  "provider_numerical_facts": [
+    {
+      "artifact_sha256": "964754623229d58fbf421c18c2d6bfeab0477478d2703ae5734131c936a064fd",
+      "drive_q24": [
+        10485760
+      ],
+      "executable_sha256": "fadb4b7ea7d05ea07377c938e050c7853c7599ffd942dcb02ef3316929ec8294",
+      "head_digest": "a78f79b6e7a4bf5f265ef59e698d3db868009f1fdb61c6103f0475060e9c9417",
+      "runtime_digest": "983ec9a9fafe42954eb456721e577e2c8f1f66fcdd94bea4aed5c02ec3375c33",
+      "sampled_process_rss_bytes": 71725056,
+      "scratch_logical_bytes": 64,
+      "source_binding": "a695e88273b1a562be62ae75e014234594ab29477918f5d3b493998c3f89bba5",
+      "source_fingerprint": "10339625c8a4b51dd14555dae64edd880d1c5096fab6dd3b698576a76e0d6fdd"
+    },
+    {
+      "artifact_sha256": "964754623229d58fbf421c18c2d6bfeab0477478d2703ae5734131c936a064fd",
+      "drive_q24": [
+        5592405
+      ],
+      "executable_sha256": "fadb4b7ea7d05ea07377c938e050c7853c7599ffd942dcb02ef3316929ec8294",
+      "head_digest": "a78f79b6e7a4bf5f265ef59e698d3db868009f1fdb61c6103f0475060e9c9417",
+      "runtime_digest": "983ec9a9fafe42954eb456721e577e2c8f1f66fcdd94bea4aed5c02ec3375c33",
+      "sampled_process_rss_bytes": 73093120,
+      "scratch_logical_bytes": 64,
+      "source_binding": "b40caeba69290bbd7d769adafe5a9d4509c0cccf90a9c345a147931f191f19b5",
+      "source_fingerprint": "10339625c8a4b51dd14555dae64edd880d1c5096fab6dd3b698576a76e0d6fdd"
+    }
+  ],
+  "journal": [
+    {
+      "__REALTIME_TIMESTAMP": "1797911796318105",
+      "MESSAGE": "Started hepta-runtime-job-1a29be4cebb-d253-7a46.service - Hepta Runtime job 1a29be4cebb-d253-7a46 8f4f00ff7c30673872e6a9b5fddbb0d4.",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438928599",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Main process exited, code=exited, status=1/FAILURE",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438929015",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Failed with result 'exit-code'.",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438929074",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Consumed 17min 36.481s CPU time over 10min 42.610s wall clock time, 9.9G memory peak.",
+      "CPU_USAGE_NSEC": "1056481390000",
+      "MEMORY_PEAK": "10642923520",
+      "MEMORY_SWAP_PEAK": "0",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    }
+  ],
+  "retirement": {
+    "marker": {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/GENERATED_BUILD_RETIRED_795c.json",
+      "snapshot": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/GENERATED_BUILD_RETIRED_795c.json",
+      "bytes": 667,
+      "sha256": "490e5cd01d11cb1a338e7cc9cc2f2794f7b29bfb19bc2800e6934166df16ff7f",
+      "record": {
+        "schema": "generated-cargo-retirement/795c",
+        "time": 1797912467.586523,
+        "retired_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/debug",
+        "reason": "User directed disk cleanup; reproducible compiler outputs retired. This is not a passing validation result.",
+        "independent_job_terminal_proof": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/independent-validations344-terminal.json",
+        "source_inputs_drivers_and_reports": "Preserved in original parent workspace; no source or Git modification.",
+        "manifest": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/closed-independent-validations344-manifest.json"
+      }
+    },
+    "debug_directory_exists_at_inspection": false,
+    "selected_terminal_record": "diagnostics/RETIREMENT_METADATA_EXTRACT_V2.json",
+    "external_terminal_sha256": "f71311441c74540ff2a44b7131126cc46ab3a5c5ff377d41b203ad32388e2c48",
+    "external_retirement_manifest_sha256": "859c74f11ed522a9adc5140f14caf1a2ae22fb21defaee3f79990925eac68949",
+    "original_external_files_copied_in_full": false,
+    "attribution": "Explicit cancel request, cancelled -15, and temporally adjacent marker/cleanup ledger are preserved. The marker/ledger assert cleanup context; no authenticated initiator or explicit cancelling-action call is established by these files alone.",
+    "respect_cleanup": "No target recovery, replacement build path, third gate attempt, or cancellation/permission bypass."
+  },
+  "desktop_previous_capsule": {
+    "main_path": "/private/tmp/hepta-linux-combination-evidence-d01ae8c518bc/v1/linux-combination-desktop-cancelled-v1.tar.gz",
+    "bytes": 1720964,
+    "sha256": "b55924e876e137af6a388bb3c91b3fc36c6e83da4bd5d1139eb31a8dbcc74381",
+    "root_verified_members": 81
+  },
+  "large_inputs_not_duplicated": [
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/combined-source-ee850c3f.tar.gz",
+      "bytes": 89845216,
+      "sha256": "48df64144d0e5d1796778794c5f2c672e536cb67df48d93228eea3ca3b76bdc7"
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/linux-qualification-binaries-v1.tar.gz",
+      "bytes": 369171941,
+      "sha256": "6c03f716e63457e56bbbd13d817550c6f6f36e2f2d727c8bcad5df93b6673558"
+    },
+    {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/locked-serde230-supplement-v1.tar.gz",
+      "bytes": 247781,
+      "sha256": "c07364852bdafbbdaad33981b4435301d1dc5af6bb23542bade3eec32dfb004b"
+    }
+  ],
+  "auxiliary_failures_preserved": [
+    "Read-only diagnostic v1 exited 1 because generated source/codex-rs/target/nextest/local/junit.xml was an extra path; no original source mutation was found.",
+    "Read-only diagnostic v2 exited 0 but explicit selection checks were false: its regex missed space-padded counters 1 through 9. Do not use v2's 40/48 counts.",
+    "Read-only diagnostic v3 records the one generated JUnit separately, fixes only counter whitespace, and asserts all thirteen checks including 49 exact JUnit/PASS names. All original logs and v1/v2 outputs remain.",
+    "SSH connection/session errors affected some observation calls; they are not Rust test failures."
+  ],
+  "cloud_resource_scope": "RESOURCE_DISCOVERY_ADDENDUM_V1.md corrects the initial limited PATH probe using fixed historical hepta-colab-account evidence; it is not current Rust-resource qualification or authorization to restart this cancelled gate.",
+  "costs": {
+    "desktop_cli": {
+      "job": "1a29b89855f-d253-73d2",
+      "wall_seconds": 1623.7422376,
+      "user_cpu_seconds": 2347.619867,
+      "system_cpu_seconds": 317.239166,
+      "exit_code": 0
+    },
+    "desktop_cancelled_worker": {
+      "job": "1a29ba3e518-d253-75f6",
+      "supervisor_wall_seconds": 908.335,
+      "journal_cpu_seconds": 1596.978127,
+      "exit_code": -15,
+      "memory_peak_bytes": 8685993984
+    },
+    "rog_cancelled_worker": {
+      "job": "1a29be4cebb-d253-7a46",
+      "supervisor_wall_seconds": 642.556,
+      "journal_cpu_seconds": 1056.48139,
+      "exit_code": -15,
+      "memory_peak_bytes": 10642923520,
+      "swap_peak_bytes": 0,
+      "cargo_compile_display": "7m 40s",
+      "nextest_summary_seconds": 178.701,
+      "note": "Compile and Nextest display durations are included within supervisor wall; do not add them again."
+    },
+    "sum_of_three_stage_wall_seconds": 3174.6332376,
+    "sum_of_observed_cpu_seconds": 5318.31855,
+    "cpu_accounting_caveat": "CLI reports child rusage, cancelled workers report full systemd unit CPU; their sum is a recorded-cost sum, not a homogeneous benchmark.",
+    "auxiliary_reported_wall_seconds": {
+      "desktop_binary_archive": 34.5911555,
+      "rog_source_preparation": 2.929276943,
+      "rog_tool_cache_provisioning": 25.4460549,
+      "rog_readonly_inspection_v2": 4.040343523025513,
+      "rog_readonly_inspection_v3": 5.154681205749512
+    },
+    "scope": "Not model-training time, elapsed conversation time or a twenty-hour continuous run; transfers/other auxiliaries are separate from the three-stage sum."
+  }
+}

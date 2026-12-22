@@ -1,0 +1,60 @@
+{
+  "schema": "rog_linux_cancelled_terminal_observations_v1",
+  "job_id": "1a29be4cebb-d253-7a46",
+  "authoritative_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797912438919,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": true,\n  \"exit_code\": -15,\n  \"job_id\": \"1a29be4cebb-d253-7a46\",\n  \"launch_nonce\": \"8f4f00ff7c30673872e6a9b5fddbb0d4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 370,\n      \"stored\": 370\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"cancelled\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "process_output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29be4cebb-d253-7a46\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226576656e74223a202273746167655f7374617274222c2022686f7374223a2022726f67222c20227374616765223a2022776f726b65722d6c696e7578222c202261726776223a205b226a757374222c202274657374222c20222d70222c2022636f6465782d68657074612d696e6665722d776f726b65722d686f7374222c20222d2d6c6962222c20222d45222c202274657374282f286e6575726f6e5f6d6963726f62617463687c73657175656e63655f7265616465727c66696e616c5f757365292f29222c20222d2d6c6f636b6564222c20222d2d6f66666c696e65222c20222d2d746573742d74687265616473222c202232222c20222d2d222c20222d2d6e6f63617074757265225d2c20226c6f67223a20222f686f6d652f7169616e2d71692f68657074612d6c696e75782d636f6d62696e6174696f6e2d6430316165386335313862632d726f672d76312f6c6f67732f776f726b65722d6c696e75782d617474656d7074312e6c6f67227d0a\",\n    \"eof\": true,\n    \"next_offset\": 370,\n    \"offset\": 0,\n    \"size\": 370,\n    \"text\": \"{\\\"event\\\": \\\"stage_start\\\", \\\"host\\\": \\\"rog\\\", \\\"stage\\\": \\\"worker-linux\\\", \\\"argv\\\": [\\\"just\\\", \\\"test\\\", \\\"-p\\\", \\\"codex-hepta-infer-worker-host\\\", \\\"--lib\\\", \\\"-E\\\", \\\"test(/(neuron_microbatch|sequence_reader|final_use)/)\\\", \\\"--locked\\\", \\\"--offline\\\", \\\"--test-threads\\\", \\\"2\\\", \\\"--\\\", \\\"--nocapture\\\"], \\\"log\\\": \\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/logs/worker-linux-attempt1.log\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read_cancel_records": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46/request.json\",\"sha256\":\"09827c3b8df6d46fd2c1d3c9ae43738cff0818b951cbaf4f186b6d5f31095251\",\"size\":903,\"text\":\"{\\\"allow_detached_fallback\\\": true, \\\"allow_job_network\\\": true, \\\"args\\\": [\\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/run_gate_stage_v1.py\\\", \\\"worker-linux\\\"], \\\"cpu_quota_percent\\\": 400, \\\"cwd\\\": \\\"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1\\\", \\\"default_cwd\\\": \\\"/home/qian-qi\\\", \\\"env\\\": {}, \\\"executable\\\": \\\"/usr/bin/python3\\\", \\\"execution_mode\\\": \\\"operator\\\", \\\"job_dir\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46\\\", \\\"job_id\\\": \\\"1a29be4cebb-d253-7a46\\\", \\\"launch_nonce\\\": \\\"8f4f00ff7c30673872e6a9b5fddbb0d4\\\", \\\"memory_max_bytes\\\": 25769803776, \\\"nice\\\": 5, \\\"platform\\\": \\\"linux\\\", \\\"request_digest\\\": \\\"20867e227b90da1bc079c858ef44d03afe1847b952084f76a5526b9fcfa406af\\\", \\\"request_fingerprint\\\": \\\"20867e227b90da1bc079c858ef44d03afe1847b952084f76a5526b9fcfa406af\\\", \\\"terminal_publication_protocol\\\": 1, \\\"timeout_seconds\\\": 7200, \\\"unit\\\": \\\"hepta-runtime-job-1a29be4cebb-d253-7a46\\\"}\",\"version\":\"66306:43262255:903:1797911796309475520:1797911796309475520\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46/cancel-request.json\",\"sha256\":\"f808a39225f31c216eaf94500facc5a5b45dc4a016fc5cff5ef28dc7f1b02558\",\"size\":117,\"text\":\"{\\\"at_unix_ms\\\": 1797912438834, \\\"job_id\\\": \\\"1a29be4cebb-d253-7a46\\\", \\\"launch_nonce\\\": \\\"8f4f00ff7c30673872e6a9b5fddbb0d4\\\"}\\n\",\"version\":\"66306:43262754:117:1797912438834184604:1797912438839184620\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46/exit.json\",\"sha256\":\"2034d59bb43a7b44722c5712f404fadbac6bfd5cdc0858222d9e7124d7740adc\",\"size\":499,\"text\":\"{\\\"at_unix_ms\\\": 1797912438919, \\\"cancelled\\\": true, \\\"exit_code\\\": -15, \\\"job_id\\\": \\\"1a29be4cebb-d253-7a46\\\", \\\"launch_nonce\\\": \\\"8f4f00ff7c30673872e6a9b5fddbb0d4\\\", \\\"log_bytes\\\": {\\\"stderr\\\": {\\\"seen\\\": 0, \\\"stored\\\": 0}, \\\"stdout\\\": {\\\"seen\\\": 370, \\\"stored\\\": 370}}, \\\"log_errors\\\": {\\\"stderr\\\": null, \\\"stdout\\\": null}, \\\"log_synced\\\": {\\\"stderr\\\": true, \\\"stdout\\\": true}, \\\"log_truncated\\\": {\\\"stderr\\\": false, \\\"stdout\\\": false}, \\\"output_complete\\\": true, \\\"output_durable\\\": true, \\\"terminal_publication_protocol\\\": 1, \\\"timed_out\\\": false}\\n\",\"version\":\"66306:43262755:499:1797912438919819744:1797912438919819744\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46/exit.witness.json\",\"sha256\":\"25899194c18992a5f408dbe81a2694f634dc8614a01bb9f2bc0532628c503f6d\",\"size\":207,\"text\":\"{\\\"exit_sha256\\\": \\\"2034d59bb43a7b44722c5712f404fadbac6bfd5cdc0858222d9e7124d7740adc\\\", \\\"job_id\\\": \\\"1a29be4cebb-d253-7a46\\\", \\\"launch_nonce\\\": \\\"8f4f00ff7c30673872e6a9b5fddbb0d4\\\", \\\"terminal_publication_protocol\\\": 1}\\n\",\"version\":\"66306:43262756:207:1797912438921571527:1797912438921571527\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46/started.json\",\"sha256\":\"3e26e348787306e4109c2097650d73650b2c32256336beb90b5777c3594105ac\",\"size\":332,\"text\":\"{\\\"at_unix_ms\\\": 1797911796363, \\\"invocation_id\\\": \\\"00d570734d14472b871a16b164d7b9bd\\\", \\\"job_id\\\": \\\"1a29be4cebb-d253-7a46\\\", \\\"launch_nonce\\\": \\\"8f4f00ff7c30673872e6a9b5fddbb0d4\\\", \\\"supervisor_identity\\\": {\\\"kind\\\": \\\"proc_start_ticks\\\", \\\"value\\\": \\\"bbdfab8d-1977-47aa-825b-bd46958f1f60:143851753\\\"}, \\\"supervisor_pid\\\": 1092737, \\\"supervisor_uid\\\": 1000}\",\"version\":\"66306:43262260:332:1797911796365217685:1797911796365217685\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "last_log_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "2039:01|HEPTA_CELL_ASYNC_CANCEL observed_issuer_request=1 numerical_facts=0 queue=None status=UnmeasuredQueueCost\n2040:21|test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket ... ok\n2041:c5|\n2042:9a|test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 177 filtered out; finished in 17.57s\n2043:c5|\n2044:46|        PASS [  17.582s] (48/57) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket\n2045:46|       START [         ] (49/57) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic\n2046:c5|\n2047:e2|running 1 test\n2048:b0|test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic ... ok\n2049:c5|\n2050:f4|test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 177 filtered out; finished in 17.44s\n2051:c5|\n2052:e3|        PASS [  17.450s] (49/57) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic\n2053:f5|       START [         ] (50/57) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution\n2054:c5|\n2055:e2|running 1 test\n2056:4c|  Cancelling due to signal: 1 test still running\n2057:3a|  TRY 1 TERM [   6.385s] (─────) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution\n2058:da|error: recipe `────────────\n2059:95|     Summary [ 178.701s] 49/57 tests run: 49 passed, 121 skipped\n2060:0e|warning: 8/57 tests were not run due to signal\n2061:35|test` was terminated on line 89 by signal 15\n2062:9a|error: test run failed\n[end of file, 2062 lines total]"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "worker_started": true,
+  "native_route_started": false,
+  "agentd_restore_circuit_started": false,
+  "overlay_9ab_test_started": false,
+  "decision": "Second independent-host worker attempt cancelled/-15. Stop blind reruns, preserve full evidence. No restart or changed timeout/permission/production check.",
+  "partial_scope": "49/57 completed PASS, 8/57 incomplete, 121 outside selected scope; overall qualification not PASS.",
+  "cancellation_cause": "Unknown in retained records. Budget 7200 seconds not exhausted."
+}

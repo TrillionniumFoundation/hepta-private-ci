@@ -1,0 +1,450 @@
+{
+  "schema": "rog_linux_execution_start_observations_v1",
+  "phase": "worker normal just test started; not a final qualification result",
+  "prior_desktop_cancellation_capsule": {
+    "archive_sha256": "b55924e876e137af6a388bb3c91b3fc36c6e83da4bd5d1139eb31a8dbcc74381",
+    "manifest_sha256": "79789ec1636a53d55fe33d59a969e063fa99de4e37852ca462d2b03d8ef9842b"
+  },
+  "host_resource_probe": {
+    "schema": "authorized_existing_resource_probe_v1",
+    "observed_unix_s": 1797910696.6819046,
+    "mode": "linux",
+    "home": "/home/qian-qi",
+    "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "/usr/bin/python3",
+    "executables": {
+      "h": null,
+      "hepta": null,
+      "hepta-runtime": null,
+      "HeptaRuntime": null,
+      "kaggle": null,
+      "gcloud": null,
+      "colab": null,
+      "jupyter": null,
+      "uv": null,
+      "python3": "/usr/bin/python3",
+      "rustc": "/home/qian-qi/.cargo/bin/rustc",
+      "cargo": "/home/qian-qi/.cargo/bin/cargo",
+      "rustup": "/home/qian-qi/.cargo/bin/rustup",
+      "just": "/home/qian-qi/.cargo/bin/just",
+      "cargo-nextest": null,
+      "rsync": "/usr/bin/rsync",
+      "scp": "/usr/bin/scp",
+      "cc": "/usr/bin/cc",
+      "pkg-config": "/usr/bin/pkg-config"
+    },
+    "distributions_in_this_interpreter": {
+      "kaggle": null,
+      "google-colab": null,
+      "google-cloud-colab": null,
+      "google-cloud-aiplatform": null,
+      "hepta-runtime": null
+    },
+    "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "toolchain",
+          "list"
+        ],
+        "exit_code": 0,
+        "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\nnightly-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "-Vv"
+        ],
+        "exit_code": 0,
+        "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo 1.100.0 (3acc79c0c 2026-11-05)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "just 1.58.0\n",
+        "stderr": ""
+      }
+    ],
+    "cpu_count": 32,
+    "loadavg": [
+      4.0439453125,
+      3.6708984375,
+      4.03857421875
+    ],
+    "memory": {
+      "MemTotal": "128651320 kB",
+      "MemAvailable": "49046372 kB",
+      "SwapTotal": "8388604 kB",
+      "SwapFree": "67584 kB"
+    },
+    "filesystems": [
+      {
+        "path": "/home/qian-qi",
+        "available_bytes": 260143849472,
+        "free_inodes": 50624140
+      },
+      {
+        "path": "/tmp",
+        "available_bytes": 40576233472,
+        "free_inodes": 438648
+      }
+    ],
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+    "cargo_cache_roots": {
+      "registry_cache": [
+        "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"
+      ],
+      "git_db": [
+        "/home/qian-qi/.cargo/git/db/cargo-i18n-5bfd156bbe03f088",
+        "/home/qian-qi/.cargo/git/db/crossterm-ce0318b92aca4e8d",
+        "/home/qian-qi/.cargo/git/db/nucleo-425d994cd74b3654",
+        "/home/qian-qi/.cargo/git/db/rules_rust-7226a686fb7656c8",
+        "/home/qian-qi/.cargo/git/db/rust-clippy-780b684d4f709d82",
+        "/home/qian-qi/.cargo/git/db/rustcrypto-hashes-baa2d9049225a06b",
+        "/home/qian-qi/.cargo/git/db/servo-e53a6e7b994a25fe",
+        "/home/qian-qi/.cargo/git/db/tokio-tungstenite-ea4445d9acecae62",
+        "/home/qian-qi/.cargo/git/db/tungstenite-rs-006aed970da0a0a9"
+      ]
+    }
+  },
+  "source_transfer": {
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-p\",\n      \"/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/combined-source-ee850c3f.tar.gz\",\n      \"/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/combined-source-manifest.json\",\n      \"/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/locked-dependency-inventory.json\",\n      \"/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/handoff.json\",\n      \"/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/README.md\",\n      \"rog-ts:/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/\"\n    ],\n    \"created_unix_ms\": 1797911170222,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/scp\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29bdb4cae-d253-79b6\",\n    \"idempotency_key\": \"joint-linux-exact-source-to-rog-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29bdb4cae-d253-79b6\",\n    \"request_digest\": \"8fd72d73ce839b83ee41081c77afb63fb8a0326e7d24468b6d3d61c8463df05b\",\n    \"request_fingerprint\": 10364803042825706371,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29bdb4cae-d253-79b6\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 45312,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29bdb4cae-d253-79b6\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797911170958,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bdb4cae-d253-79b6\",\n  \"launch_nonce\": \"b07ab24d5f0f52dae226d3c08b3706d1\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  },
+  "source_prepare": {
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/prepare_source_v1.py\"\n    ],\n    \"created_unix_ms\": 1797911199857,\n    \"cwd\": \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29bdbc071-d253-79bd\",\n    \"idempotency_key\": \"joint-linux-rog-prepare-ee850c3f-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29bdbc071-d253-79bd\",\n    \"request_digest\": \"1e7ee642c0a242608433f61d5f0fb2906cdfb06dd63ee3b767441598c0428c26\",\n    \"request_fingerprint\": 2197446842577470048,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29bdbc071-d253-79bd\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29bdbc071-d253-79bd\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797911203632,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bdbc071-d253-79bd\",\n  \"launch_nonce\": \"44bd4745f0cd2593ce4b944b35cc0ead\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 946,\n      \"stored\": 946\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "result": {
+      "schema": "rog_exact_source_preparation_v1",
+      "completed": true,
+      "source": {
+        "verified_entries": 13585,
+        "actual_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+        "actual_codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+        "path_type_mode_blob_sha256_all_equal": true,
+        "mode_semantics": "Exact Git tracked modes 100644/100755/120000, not an added physical 0644/0755 requirement.",
+        "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c"
+      },
+      "cache": {
+        "registry_count": 1305,
+        "archive_present": 1302,
+        "missing_archives": [
+          "serde-1.0.230",
+          "serde_core-1.0.230",
+          "serde_derive-1.0.230"
+        ],
+        "git_package_count": 6,
+        "git_revisions_present": 6
+      },
+      "wall_seconds": 2.929276943206787,
+      "scope": "Source extraction + full tree integrity and existing locked package cache audit only. No Rust compile/test and no global cache mutation."
+    }
+  },
+  "tools_transfer": {
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-3\",\n      \"-p\",\n      \"desktop-ts:/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/linux-qualification-binaries-v1.tar.gz\",\n      \"rog-ts:/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/linux-qualification-binaries-v1.tar.gz\"\n    ],\n    \"created_unix_ms\": 1797911298148,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/scp\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29bdd4064-d253-79d3\",\n    \"idempotency_key\": \"joint-linux-cli-tools-desktop-to-rog-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29bdd4064-d253-79d3\",\n    \"request_digest\": \"e8af5ae34bf839109bd76d8a01b2d16455d03b6b710c2cd2595b2eecef5cac35\",\n    \"request_fingerprint\": 16766719870002280720,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29bdd4064-d253-79d3\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 47069,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29bdd4064-d253-79d3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797911325248,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29bdd4064-d253-79d3\",\n  \"launch_nonce\": \"3f6882ef2b22cf722fde3f572deeb70a\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  },
+  "serde_supplement": {
+    "result": {
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/locked-serde230-supplement-v1.tar.gz",
+      "bytes": 247781,
+      "sha256": "c07364852bdafbbdaad33981b4435301d1dc5af6bb23542bade3eec32dfb004b",
+      "items": [
+        {
+          "path": "registry/cache/index.crates.io-1949cf8c6b5b557f/serde-1.0.230.crate",
+          "bytes": 83171,
+          "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "locked_checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+        },
+        {
+          "path": "registry/index/index.crates.io-1949cf8c6b5b557f/.cache/se/rd/serde",
+          "bytes": 167852,
+          "sha256": "cb4c7eec2e4f132236268c9ba6a674b9076527d8aacf4717d4c6f278896201be",
+          "kind": "Cargo sparse index cache"
+        },
+        {
+          "path": "registry/cache/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.230.crate",
+          "bytes": 62430,
+          "sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "locked_checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+        },
+        {
+          "path": "registry/index/index.crates.io-1949cf8c6b5b557f/.cache/se/rd/serde_core",
+          "bytes": 7261,
+          "sha256": "d2ab19634fce97003073be1cb5100ca71371fe23e45a1ac30b7980d46a181367",
+          "kind": "Cargo sparse index cache"
+        },
+        {
+          "path": "registry/cache/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.230.crate",
+          "bytes": 59724,
+          "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "locked_checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+        },
+        {
+          "path": "registry/index/index.crates.io-1949cf8c6b5b557f/.cache/se/rd/serde_derive",
+          "bytes": 199432,
+          "sha256": "9b727ca7f56278b015e2faddad4e0d132dd8a0a98eee2aabe92b87e6c1980e5e",
+          "kind": "Cargo sparse index cache"
+        }
+      ]
+    },
+    "transfer_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-3\",\n      \"-p\",\n      \"desktop-ts:/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/locked-serde230-supplement-v1.tar.gz\",\n      \"rog-ts:/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/input/locked-serde230-supplement-v1.tar.gz\"\n    ],\n    \"created_unix_ms\": 1797911417401,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/scp\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29bdf1239-d253-79eb\",\n    \"idempotency_key\": \"joint-linux-serde230-desktop-to-rog-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29bdf1239-d253-79eb\",\n    \"request_digest\": \"ec0c9234506bd72453b5dd5d60396c9dd33b15a0dee944df3c2a15a7db5140f7\",\n    \"request_fingerprint\": 17009130646056720164,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29bdf1239-d253-79eb\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 48673,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29bdf1239-d253-79eb\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "provision": {
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/provision_tools_and_private_cache_v1.py\"\n    ],\n    \"created_unix_ms\": 1797911537412,\n    \"cwd\": \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29be0e704-d253-7a0d\",\n    \"idempotency_key\": \"joint-linux-rog-pinned-provision-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be0e704-d253-7a0d\",\n    \"request_digest\": \"83f0d98c3b22cb4527005638d1e618c2802bd005c41e4d373eda531f318720e9\",\n    \"request_fingerprint\": 9507338009689901893,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29be0e704-d253-7a0d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29be0e704-d253-7a0d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797911563896,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29be0e704-d253-7a0d\",\n  \"launch_nonce\": \"24478b62efcb54746aa37bed3efc3d5e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3514,\n      \"stored\": 3514\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "result": {
+      "schema": "rog_tools_dependency_ready_v1",
+      "completed": true,
+      "registry_locked_packages": 1305,
+      "all_registry_checksums_match": true,
+      "git_locked_packages": 6,
+      "all_git_revisions_present": true,
+      "index_files": 1918,
+      "private_cargo_home": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home",
+      "full_offline_metadata_exit_code": 0,
+      "workspace_packages": 196,
+      "full_metadata_sha256": "80f2699844922aa0fd0e2d698630e8c879fb8eb1bab887ef8994e7ea23ec314d",
+      "cli_reused_from_desktop": true,
+      "cli_sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+      "no_rog_rust_build_or_test_yet": true,
+      "compiled_target_exists": false,
+      "lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+      "wall_seconds": 25.446054935455322,
+      "checks": [
+        {
+          "argv": [
+            "/home/qian-qi/.cargo/bin/rustc",
+            "-Vv"
+          ],
+          "exit_code": 0,
+          "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.cargo/bin/cargo",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/just",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "just 1.51.0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/cargo-nextest",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stdout": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/pkg-config",
+            "--modversion",
+            "openssl"
+          ],
+          "exit_code": 0,
+          "stdout": "3.5.5\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/file",
+            "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+          ],
+          "exit_code": 0,
+          "stdout": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=fe2a62684078a305b26307ce8a1df711489e3bcc, with debug_info, not stripped\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/ldd",
+            "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+          ],
+          "exit_code": 0,
+          "stdout": "\tlinux-vdso.so.1 (0x00007aaab773f000)\n\tlibssl.so.3 => /usr/lib/x86_64-linux-gnu/libssl.so.3 (0x00007aaab7601000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007aaa9fe00000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007aaab75d3000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007aaaa04da000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007aaa9fa00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007aaab7741000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007aaaa04bc000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007aaa9fd3d000)\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "plan_create_observation_failure": {
+    "isError": true,
+    "error_code": "INVALID_ARGUMENT",
+    "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22",
+    "operation": "h_text_editor create GATE_PLAN_V1.json; outcome unknown until readback"
+  },
+  "plan_absence_readback": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'GATE_PLAN_V1.json'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "plan_create_after_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "File created successfully with 5425 bytes"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "worker_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/run_gate_stage_v1.py\",\n      \"worker-linux\"\n    ],\n    \"created_unix_ms\": 1797911793339,\n    \"cwd\": \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29be4cebb-d253-7a46\",\n    \"idempotency_key\": \"joint-linux-rog-worker-ee850c3f-d01ae8c518bc-attempt1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46\",\n    \"request_digest\": \"20867e227b90da1bc079c858ef44d03afe1847b952084f76a5526b9fcfa406af\",\n    \"request_fingerprint\": 2343699342660000283,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29be4cebb-d253-7a46\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29be4cebb-d253-7a46\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "worker_initial_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a29be4cebb-d253-7a46\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a29be4cebb-d253-7a46 8f4f00ff7c30673872e6a9b5fddbb0d4\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"1092737\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"00d570734d14472b871a16b164d7b9bd\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "no_other_rust_gate_started": true,
+  "execution_policy": "One explicitly authorized new independent-host attempt. No scheduling, no changes to permissions or production checks, no claimed missing target-cache reuse. Nextest default per-test retries remain unchanged and must be preserved in final logs."
+}

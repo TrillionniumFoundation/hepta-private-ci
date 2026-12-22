@@ -1,0 +1,228 @@
+{
+  "baseline_archive_members_verified": 15313,
+  "baseline_source_paths_verified": 13585,
+  "children_cpu_seconds": 8.535322,
+  "completed": true,
+  "git_commands": [
+    {
+      "args": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "git version 2.54.0 (Apple Git-157)\n"
+    },
+    {
+      "args": [
+        "init",
+        "--quiet",
+        "--template=",
+        "--object-format=sha1",
+        "--initial-branch=overlay-baseline"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "add",
+        "--force",
+        "--pathspec-from-file=-",
+        "--pathspec-file-nul"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8\n"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "ee850c3f8d29da5bac7260d9399b173acfb3f6f8:codex-rs"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "0040786aab89b22d17cdd5331437fe5abdd838ad\n"
+    },
+    {
+      "args": [
+        "commit-tree",
+        "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+        "-m",
+        "Local immutable input snapshot; no upstream ancestry claim"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "6f79615c292f8b4d14a08ce9fef936804d74b5fd\n"
+    },
+    {
+      "args": [
+        "update-ref",
+        "refs/heads/overlay-baseline",
+        "6f79615c292f8b4d14a08ce9fef936804d74b5fd"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "apply",
+        "--check",
+        "--index",
+        "--binary",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "apply",
+        "--index",
+        "--binary",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "5729c54b10935e7030c2d6b58b2fa47c6c72dc8b\n"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "5729c54b10935e7030c2d6b58b2fa47c6c72dc8b:codex-rs"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c08390009d692f44e1f194abfd721649198aba5d\n"
+    },
+    {
+      "args": [
+        "apply",
+        "--check",
+        "--index",
+        "--binary",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "apply",
+        "--index",
+        "--binary",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "8a93482db2f40823ed85ddbdb7a16adedb122411\n"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "8a93482db2f40823ed85ddbdb7a16adedb122411:codex-rs"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "0c6ac7368da92e1b0d6964357a185526cdf1ad88\n"
+    }
+  ],
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "input_archive": {
+    "bytes": 89845216,
+    "path": "/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/combined-source-ee850c3f.tar.gz",
+    "sha256": "48df64144d0e5d1796778794c5f2c672e536cb67df48d93228eea3ca3b76bdc7"
+  },
+  "input_manifests": [
+    {
+      "bytes": 4207075,
+      "path": "manifests/00_baseline_ee850.json",
+      "sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3"
+    },
+    {
+      "bytes": 4085994,
+      "path": "manifests/01_after_9a_5729.json",
+      "sha256": "228ed3829f223e6ba63c590d6cf69fb7e6385e97f19aea488caae00158d25201"
+    },
+    {
+      "bytes": 4087202,
+      "path": "manifests/02_after_9b_8a93.json",
+      "sha256": "11a9356ee2254a8b445de2142329eebde4c285c76e77bc8605bfed14ee793a94"
+    }
+  ],
+  "input_patches": [
+    {
+      "bytes": 67754,
+      "path": "patches/01_published_parent_9a.patch",
+      "sha256": "ab8a714f2c0b955c5385b8b1241fbc16446730c4b215f3e1d76f228ad0f5295b"
+    },
+    {
+      "bytes": 46380,
+      "path": "patches/02_fixed_anchor_state_9b.patch",
+      "sha256": "f82744d62bc2d2af1be09a6f2e6210801766714e8262739b8343170eb274c8a3"
+    }
+  ],
+  "local_snapshot_commit": "6f79615c292f8b4d14a08ce9fef936804d74b5fd",
+  "local_snapshot_is_not_upstream_commit": true,
+  "mode": "source-assembly",
+  "output_source": "/private/tmp/hepta-linux-9ab-overlay-d01ae8c518bc/main-assembly-validation-v1/source",
+  "published_or_installed_parent_claim": false,
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "rust_builds_or_tests_executed": false,
+  "schema": "hepta.9ab.overlay.assembly.v1",
+  "script_sha256": "c7dece371f559afadcb9b56fa52b7b7d3b38fe98cb5dc6c2cd0045ad9019c842",
+  "self_cpu_seconds": 3.710509,
+  "source_qualification_only": true,
+  "verified_stages": [
+    {
+      "codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+      "full_worktree_bytes_modes_blobs_verified": true,
+      "name": "baseline",
+      "paths": 13585,
+      "tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8"
+    },
+    {
+      "codex_tree": "c08390009d692f44e1f194abfd721649198aba5d",
+      "full_worktree_bytes_modes_blobs_verified": true,
+      "name": "after_9a",
+      "paths": 13590,
+      "tree": "5729c54b10935e7030c2d6b58b2fa47c6c72dc8b"
+    },
+    {
+      "codex_tree": "0c6ac7368da92e1b0d6964357a185526cdf1ad88",
+      "full_worktree_bytes_modes_blobs_verified": true,
+      "name": "after_9b",
+      "paths": 13594,
+      "tree": "8a93482db2f40823ed85ddbdb7a16adedb122411"
+    }
+  ],
+  "wall_seconds": 13.118273750005756
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "rog_tools_dependency_ready_v1",
+  "completed": true,
+  "registry_locked_packages": 1305,
+  "all_registry_checksums_match": true,
+  "git_locked_packages": 6,
+  "all_git_revisions_present": true,
+  "index_files": 1918,
+  "private_cargo_home": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home",
+  "full_offline_metadata_exit_code": 0,
+  "workspace_packages": 196,
+  "full_metadata_sha256": "80f2699844922aa0fd0e2d698630e8c879fb8eb1bab887ef8994e7ea23ec314d",
+  "cli_reused_from_desktop": true,
+  "cli_sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+  "no_rog_rust_build_or_test_yet": true,
+  "compiled_target_exists": false,
+  "lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+  "wall_seconds": 25.446054935455322,
+  "checks": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "just 1.51.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/cargo-nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pkg-config",
+        "--modversion",
+        "openssl"
+      ],
+      "exit_code": 0,
+      "stdout": "3.5.5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=fe2a62684078a305b26307ce8a1df711489e3bcc, with debug_info, not stripped\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007aaab773f000)\n\tlibssl.so.3 => /usr/lib/x86_64-linux-gnu/libssl.so.3 (0x00007aaab7601000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007aaa9fe00000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007aaab75d3000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007aaaa04da000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007aaa9fa00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007aaab7741000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007aaaa04bc000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007aaa9fd3d000)\n",
+      "stderr": ""
+    }
+  ]
+}

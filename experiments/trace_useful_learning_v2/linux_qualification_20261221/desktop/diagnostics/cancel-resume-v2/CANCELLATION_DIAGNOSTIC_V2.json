@@ -1,0 +1,573 @@
+{
+  "schema": "linux_cancel_readonly_diagnostic_v2",
+  "observed_unix_s": 1797909970.199289,
+  "worker": {
+    "job_id": "1a29ba3e518-d253-75f6",
+    "files": [
+      {
+        "name": "request.json",
+        "exists": true,
+        "bytes": 963,
+        "sha256": "56398e34549cfa9b095d983fb0b3f1815396098966175ee57035b7e1f098a388"
+      },
+      {
+        "name": "launch.json",
+        "exists": true,
+        "bytes": 96,
+        "sha256": "b79850d7790fa13abed5314f38af60fa6664e9f0c190ec170e52f4cab87a60f3"
+      },
+      {
+        "name": "owner-intent.json",
+        "exists": true,
+        "bytes": 332,
+        "sha256": "29bdae378b49a64c7cf22fcf94925bf7b5ca25dec9a133e07071a08066644536"
+      },
+      {
+        "name": "started.json",
+        "exists": true,
+        "bytes": 332,
+        "sha256": "29bdae378b49a64c7cf22fcf94925bf7b5ca25dec9a133e07071a08066644536"
+      },
+      {
+        "name": "child.json",
+        "exists": true,
+        "bytes": 118,
+        "sha256": "d2684ebd09ed41dd2252c81c98fb2ef7e30e2e81c7ead86855ea6a187b16340e"
+      },
+      {
+        "name": "cancel-request.json",
+        "exists": true,
+        "bytes": 117,
+        "sha256": "b37d7f4a771bbfbb1ceefcaa8ce15ec667349166be9ada56011c27fcb78d50fd"
+      },
+      {
+        "name": "exit.json",
+        "exists": true,
+        "bytes": 499,
+        "sha256": "644d8b5bd174ba9171de32e775d2bc1fe4c835fa1e7f3592372f384695329cf3"
+      },
+      {
+        "name": "exit.witness.json",
+        "exists": true,
+        "bytes": 207,
+        "sha256": "679859e49ec16d11c3edc9fd961dde8634bbf99985f8fea9d43cb33b12d97f68"
+      },
+      {
+        "name": "stdout.log",
+        "exists": true,
+        "bytes": 365,
+        "sha256": "50077eb2ecaeda9787e9122b88a63e5b7243fcb62d3fa8a379ff700312fa975c"
+      },
+      {
+        "name": "stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "records": {
+      "request.json": {
+        "allow_detached_fallback": true,
+        "allow_job_network": true,
+        "args": [
+          "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/run_gate_stage_v2.py",
+          "worker-linux",
+          "1"
+        ],
+        "cpu_quota_percent": 400,
+        "cwd": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1",
+        "default_cwd": "/home/qian-qi",
+        "env": {
+          "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+        },
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ba3e518-d253-75f6",
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569",
+        "memory_max_bytes": 25769803776,
+        "nice": 5,
+        "platform": "linux",
+        "request_digest": "2c6a8ace5b68b4c50be3ba378f2e6d71dd01b3301457330c5c9a8c173f58ba5e",
+        "request_fingerprint": "2c6a8ace5b68b4c50be3ba378f2e6d71dd01b3301457330c5c9a8c173f58ba5e",
+        "terminal_publication_protocol": 1,
+        "timeout_seconds": 7200,
+        "unit": "hepta-runtime-job-1a29ba3e518-d253-75f6"
+      },
+      "launch.json": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "unit": "hepta-runtime-job-1a29ba3e518-d253-75f6"
+      },
+      "owner-intent.json": {
+        "at_unix_ms": 1797907541893,
+        "invocation_id": "4d90bd60b1264a1cb796164cf7ea98ae",
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325763652"
+        },
+        "supervisor_pid": 2989199,
+        "supervisor_uid": 1000
+      },
+      "started.json": {
+        "at_unix_ms": 1797907541893,
+        "invocation_id": "4d90bd60b1264a1cb796164cf7ea98ae",
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325763652"
+        },
+        "supervisor_pid": 2989199,
+        "supervisor_uid": 1000
+      },
+      "child.json": {
+        "identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325763666"
+        },
+        "pid": 2989205
+      },
+      "cancel-request.json": {
+        "at_unix_ms": 1797908449310,
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569"
+      },
+      "exit.json": {
+        "at_unix_ms": 1797908450228,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 365,
+            "stored": 365
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "exit.witness.json": {
+        "exit_sha256": "644d8b5bd174ba9171de32e775d2bc1fe4c835fa1e7f3592372f384695329cf3",
+        "job_id": "1a29ba3e518-d253-75f6",
+        "launch_nonce": "f77b3abd0911dd3d2f04506f38f86569",
+        "terminal_publication_protocol": 1
+      }
+    }
+  },
+  "cli_job": {
+    "job_id": "1a29b89855f-d253-73d2",
+    "files": [
+      {
+        "name": "request.json",
+        "exists": true,
+        "bytes": 960,
+        "sha256": "0b231ac46ed9f8288367d7c59e150900695a1aa5a53bb9c9fd56fad85c42d2b4"
+      },
+      {
+        "name": "launch.json",
+        "exists": true,
+        "bytes": 96,
+        "sha256": "63bb5d5f4b5f11013a262518e72e9e501f3babdf0030b5d5b0701209710c7782"
+      },
+      {
+        "name": "owner-intent.json",
+        "exists": true,
+        "bytes": 332,
+        "sha256": "ead4847d8cf64dfca777ce432865e15a8adfcf78bcd86a12675419f790f368ef"
+      },
+      {
+        "name": "started.json",
+        "exists": true,
+        "bytes": 332,
+        "sha256": "ead4847d8cf64dfca777ce432865e15a8adfcf78bcd86a12675419f790f368ef"
+      },
+      {
+        "name": "child.json",
+        "exists": true,
+        "bytes": 118,
+        "sha256": "ba0d0a2bc4530ee1dd25eb05d3681269bbd735e61583be04b02a5192ebc1d003"
+      },
+      {
+        "name": "cancel-request.json",
+        "exists": false
+      },
+      {
+        "name": "exit.json",
+        "exists": true,
+        "bytes": 498,
+        "sha256": "b91267293784a8ea89fa302cf435769c91a3c6b80fd013cb364a6ea8dca4492c"
+      },
+      {
+        "name": "exit.witness.json",
+        "exists": true,
+        "bytes": 207,
+        "sha256": "bb69c6aa179e32c00355f76e4fa7cc12e899d026ed316cec9f4a83064df5706e"
+      },
+      {
+        "name": "stdout.log",
+        "exists": true,
+        "bytes": 537,
+        "sha256": "f37a6b575b9584812c523ae8a1430e89a7601e15d24c8feeea1e13084377812b"
+      },
+      {
+        "name": "stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "records": {
+      "request.json": {
+        "allow_detached_fallback": true,
+        "allow_job_network": true,
+        "args": [
+          "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/run_gate_stage_v1.py",
+          "cli-build",
+          "1"
+        ],
+        "cpu_quota_percent": 400,
+        "cwd": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1",
+        "default_cwd": "/home/qian-qi",
+        "env": {
+          "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+        },
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29b89855f-d253-73d2",
+        "job_id": "1a29b89855f-d253-73d2",
+        "launch_nonce": "184a578e30f138cf61de2715e64b6ad6",
+        "memory_max_bytes": 25769803776,
+        "nice": 5,
+        "platform": "linux",
+        "request_digest": "d13e8395443dec511896f4ffd1a77e2d78e6b1e8e2c8d359a7b0165aa189b37e",
+        "request_fingerprint": "d13e8395443dec511896f4ffd1a77e2d78e6b1e8e2c8d359a7b0165aa189b37e",
+        "terminal_publication_protocol": 1,
+        "timeout_seconds": 7200,
+        "unit": "hepta-runtime-job-1a29b89855f-d253-73d2"
+      },
+      "launch.json": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "unit": "hepta-runtime-job-1a29b89855f-d253-73d2"
+      },
+      "owner-intent.json": {
+        "at_unix_ms": 1797905811706,
+        "invocation_id": "00fa5b166f1f4f2a97c20870d25dccda",
+        "job_id": "1a29b89855f-d253-73d2",
+        "launch_nonce": "184a578e30f138cf61de2715e64b6ad6",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325590636"
+        },
+        "supervisor_pid": 2844449,
+        "supervisor_uid": 1000
+      },
+      "started.json": {
+        "at_unix_ms": 1797905811706,
+        "invocation_id": "00fa5b166f1f4f2a97c20870d25dccda",
+        "job_id": "1a29b89855f-d253-73d2",
+        "launch_nonce": "184a578e30f138cf61de2715e64b6ad6",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325590636"
+        },
+        "supervisor_pid": 2844449,
+        "supervisor_uid": 1000
+      },
+      "child.json": {
+        "identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:325590646"
+        },
+        "pid": 2844460
+      },
+      "exit.json": {
+        "at_unix_ms": 1797907440688,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b89855f-d253-73d2",
+        "launch_nonce": "184a578e30f138cf61de2715e64b6ad6",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 537,
+            "stored": 537
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "exit.witness.json": {
+        "exit_sha256": "b91267293784a8ea89fa302cf435769c91a3c6b80fd013cb364a6ea8dca4492c",
+        "job_id": "1a29b89855f-d253-73d2",
+        "launch_nonce": "184a578e30f138cf61de2715e64b6ad6",
+        "terminal_publication_protocol": 1
+      }
+    }
+  },
+  "systemd_show": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a29ba3e518-d253-75f6",
+      "--no-pager",
+      "--property=LoadState,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,ExecMainStartTimestamp,ExecMainExitTimestamp,CPUUsageNSec,MemoryCurrent,MemoryPeak,MemoryMax,TasksCurrent,OOMPolicy,ControlGroup,InvocationID"
+    ],
+    "exit_code": 0,
+    "stdout": "Result=success\nOOMPolicy=\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nMemoryCurrent=[not set]\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\nTasksCurrent=[not set]\nMemoryMax=infinity\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+    "stderr": "",
+    "timed_out": false
+  },
+  "journal_by_unit": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "-u",
+      "hepta-runtime-job-1a29ba3e518-d253-75f6",
+      "--no-pager",
+      "-n",
+      "100",
+      "--since",
+      "@1797907530",
+      "--until",
+      "@1797908480",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"PRIORITY\":\"6\",\"SYSLOG_FACILITY\":\"3\",\"_SYSTEMD_SLICE\":\"user-1000.slice\",\"USER_UNIT\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service\",\"_CAP_EFFECTIVE\":\"800000000\",\"__SEQNUM\":\"150928394\",\"MESSAGE\":\"Started hepta-runtime-job-1a29ba3e518-d253-75f6.service - Hepta Runtime job 1a29ba3e518-d253-75f6 f77b3abd0911dd3d2f04506f38f86569.\",\"_SYSTEMD_USER_UNIT\":\"init.scope\",\"_GID\":\"1000\",\"CODE_LINE\":\"796\",\"_COMM\":\"systemd\",\"SYSLOG_IDENTIFIER\":\"systemd\",\"_BOOT_ID\":\"8c55b477233a4771995a6f666f6299b3\",\"_SELINUX_CONTEXT\":\"unconfined\\n\",\"_TRANSPORT\":\"journal\",\"JOB_ID\":\"52921870\",\"_SYSTEMD_UNIT\":\"user@1000.service\",\"USER_INVOCATION_ID\":\"4d90bd60b1264a1cb796164cf7ea98ae\",\"_EXE\":\"/usr/lib/systemd/systemd\",\"__CURSOR\":\"s=df7f1fb5c79b4c609100ea8eda941b75;i=8fefc0a;b=8c55b477233a4771995a6f666f6299b3;m=2f67a44d492;t=6632ff85e2797;x=f6a3c6a18f4315cf\",\"CODE_FILE\":\"src/core/job.c\",\"_PID\":\"2356\",\"_AUDIT_SESSION\":\"1\",\"_MACHINE_ID\":\"621d78d9f08d450bb85e979799f8ced8\",\"_UID\":\"1000\",\"_SYSTEMD_CGROUP\":\"/user.slice/user-1000.slice/user@1000.service/init.scope\",\"_SOURCE_REALTIME_TIMESTAMP\":\"1797907541796734\",\"_HOSTNAME\":\"qian-qi\",\"JOB_RESULT\":\"done\",\"MESSAGE_ID\":\"39f53479d3a045ac8e11786248231fbf\",\"TID\":\"2356\",\"_RUNTIME_SCOPE\":\"system\",\"_AUDIT_LOGINUID\":\"1000\",\"__MONOTONIC_TIMESTAMP\":\"3257636541586\",\"CODE_FUNC\":\"job_emit_done_message\",\"__REALTIME_TIMESTAMP\":\"1797907541796759\",\"JOB_TYPE\":\"start\",\"__SEQNUM_ID\":\"df7f1fb5c79b4c609100ea8eda941b75\",\"_SYSTEMD_OWNER_UID\":\"1000\",\"_CMDLINE\":\"/usr/lib/systemd/systemd --user\",\"_SYSTEMD_USER_SLICE\":\"-.slice\"}\n{\"USER_UNIT\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service\",\"MESSAGE\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service: Main process exited, code=exited, status=1/FAILURE\",\"_SYSTEMD_OWNER_UID\":\"1000\",\"_UID\":\"1000\",\"_GID\":\"1000\",\"MESSAGE_ID\":\"98e322203f7a4ed290d09fe03c09fe15\",\"SYSLOG_FACILITY\":\"3\",\"__CURSOR\":\"s=df7f1fb5c79b4c609100ea8eda941b75;i=8ff2619;b=8c55b477233a4771995a6f666f6299b3;m=2f6b090bce0;t=663302eaa0fe5;x=3e29874ab9fcc5f8\",\"CODE_FILE\":\"src/core/unit.c\",\"_SELINUX_CONTEXT\":\"unconfined\\n\",\"_SYSTEMD_CGROUP\":\"/user.slice/user-1000.slice/user@1000.service/init.scope\",\"_PID\":\"2356\",\"TID\":\"2356\",\"_BOOT_ID\":\"8c55b477233a4771995a6f666f6299b3\",\"_CMDLINE\":\"/usr/lib/systemd/systemd --user\",\"_SYSTEMD_SLICE\":\"user-1000.slice\",\"CODE_FUNC\":\"unit_log_process_exit\",\"_RUNTIME_SCOPE\":\"system\",\"__MONOTONIC_TIMESTAMP\":\"3258547485920\",\"_SYSTEMD_USER_SLICE\":\"-.slice\",\"_TRANSPORT\":\"journal\",\"__REALTIME_TIMESTAMP\":\"1797908452741093\",\"EXIT_STATUS\":\"1\",\"EXIT_CODE\":\"exited\",\"PRIORITY\":\"5\",\"__SEQNUM_ID\":\"df7f1fb5c79b4c609100ea8eda941b75\",\"SYSLOG_IDENTIFIER\":\"systemd\",\"_EXE\":\"/usr/lib/systemd/systemd\",\"USER_INVOCATION_ID\":\"4d90bd60b1264a1cb796164cf7ea98ae\",\"_HOSTNAME\":\"qian-qi\",\"_SOURCE_REALTIME_TIMESTAMP\":\"1797908452741041\",\"_SYSTEMD_UNIT\":\"user@1000.service\",\"__SEQNUM\":\"150939161\",\"_COMM\":\"systemd\",\"_CAP_EFFECTIVE\":\"800000000\",\"_SYSTEMD_USER_UNIT\":\"init.scope\",\"_AUDIT_SESSION\":\"1\",\"_AUDIT_LOGINUID\":\"1000\",\"CODE_LINE\":\"6066\",\"_MACHINE_ID\":\"621d78d9f08d450bb85e979799f8ced8\",\"COMMAND\":\"ExecStart\"}\n{\"__SEQNUM\":\"150939162\",\"_SYSTEMD_CGROUP\":\"/user.slice/user-1000.slice/user@1000.service/init.scope\",\"USER_UNIT\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service\",\"_GID\":\"1000\",\"_SELINUX_CONTEXT\":\"unconfined\\n\",\"_SYSTEMD_UNIT\":\"user@1000.service\",\"CODE_FILE\":\"src/core/unit.c\",\"TID\":\"2356\",\"CODE_FUNC\":\"unit_log_failure\",\"__REALTIME_TIMESTAMP\":\"1797908452741755\",\"_CMDLINE\":\"/usr/lib/systemd/systemd --user\",\"__MONOTONIC_TIMESTAMP\":\"3258547486583\",\"_COMM\":\"systemd\",\"_UID\":\"1000\",\"UNIT_RESULT\":\"exit-code\",\"SYSLOG_IDENTIFIER\":\"systemd\",\"_SYSTEMD_OWNER_UID\":\"1000\",\"_SYSTEMD_SLICE\":\"user-1000.slice\",\"SYSLOG_FACILITY\":\"3\",\"_PID\":\"2356\",\"MESSAGE_ID\":\"d9b373ed55a64feb8242e02dbe79a49c\",\"__CURSOR\":\"s=df7f1fb5c79b4c609100ea8eda941b75;i=8ff261a;b=8c55b477233a4771995a6f666f6299b3;m=2f6b090bf77;t=663302eaa127b;x=fecaf822ef31e7b5\",\"_BOOT_ID\":\"8c55b477233a4771995a6f666f6299b3\",\"_CAP_EFFECTIVE\":\"800000000\",\"_EXE\":\"/usr/lib/systemd/systemd\",\"_MACHINE_ID\":\"621d78d9f08d450bb85e979799f8ced8\",\"_HOSTNAME\":\"qian-qi\",\"_RUNTIME_SCOPE\":\"system\",\"CODE_LINE\":\"6024\",\"_SOURCE_REALTIME_TIMESTAMP\":\"1797908452741459\",\"_SYSTEMD_USER_UNIT\":\"init.scope\",\"PRIORITY\":\"4\",\"_AUDIT_LOGINUID\":\"1000\",\"MESSAGE\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service: Failed with result 'exit-code'.\",\"_AUDIT_SESSION\":\"1\",\"USER_INVOCATION_ID\":\"4d90bd60b1264a1cb796164cf7ea98ae\",\"_SYSTEMD_USER_SLICE\":\"-.slice\",\"__SEQNUM_ID\":\"df7f1fb5c79b4c609100ea8eda941b75\",\"_TRANSPORT\":\"journal\"}\n{\"CODE_FUNC\":\"unit_log_resources\",\"_GID\":\"1000\",\"CPU_USAGE_NSEC\":\"1596978127000\",\"_SYSTEMD_OWNER_UID\":\"1000\",\"__REALTIME_TIMESTAMP\":\"1797908452742227\",\"_RUNTIME_SCOPE\":\"system\",\"__SEQNUM\":\"150939163\",\"_AUDIT_LOGINUID\":\"1000\",\"_EXE\":\"/usr/lib/systemd/systemd\",\"_SYSTEMD_USER_SLICE\":\"-.slice\",\"MEMORY_PEAK\":\"8685993984\",\"MEMORY_SWAP_PEAK\":\"0\",\"__MONOTONIC_TIMESTAMP\":\"3258547487054\",\"_CMDLINE\":\"/usr/lib/systemd/systemd --user\",\"MESSAGE\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service: Consumed 26min 36.978s CPU time, 8.0G memory peak, 0B memory swap peak.\",\"_AUDIT_SESSION\":\"1\",\"__SEQNUM_ID\":\"df7f1fb5c79b4c609100ea8eda941b75\",\"_SOURCE_REALTIME_TIMESTAMP\":\"1797908452742210\",\"_SYSTEMD_USER_UNIT\":\"init.scope\",\"CODE_FILE\":\"src/core/unit.c\",\"_COMM\":\"systemd\",\"PRIORITY\":\"5\",\"_SYSTEMD_SLICE\":\"user-1000.slice\",\"SYSLOG_FACILITY\":\"3\",\"_SYSTEMD_CGROUP\":\"/user.slice/user-1000.slice/user@1000.service/init.scope\",\"USER_INVOCATION_ID\":\"4d90bd60b1264a1cb796164cf7ea98ae\",\"SYSLOG_IDENTIFIER\":\"systemd\",\"_CAP_EFFECTIVE\":\"800000000\",\"_SELINUX_CONTEXT\":\"unconfined\\n\",\"_SYSTEMD_UNIT\":\"user@1000.service\",\"_UID\":\"1000\",\"_TRANSPORT\":\"journal\",\"MESSAGE_ID\":\"ae8f7b866b0347b9af31fe1c80b127c0\",\"_BOOT_ID\":\"8c55b477233a4771995a6f666f6299b3\",\"__CURSOR\":\"s=df7f1fb5c79b4c609100ea8eda941b75;i=8ff261b;b=8c55b477233a4771995a6f666f6299b3;m=2f6b090c14e;t=663302eaa1453;x=145e8b7ff975c781\",\"CODE_LINE\":\"2577\",\"USER_UNIT\":\"hepta-runtime-job-1a29ba3e518-d253-75f6.service\",\"_PID\":\"2356\",\"TID\":\"2356\",\"_HOSTNAME\":\"qian-qi\",\"_MACHINE_ID\":\"621d78d9f08d450bb85e979799f8ced8\"}\n",
+    "stderr": "",
+    "timed_out": false
+  },
+  "journal_by_invocation": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "_SYSTEMD_INVOCATION_ID=4d90bd60b1264a1cb796164cf7ea98ae",
+      "--no-pager",
+      "-n",
+      "100",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "timed_out": false
+  },
+  "source_verification": {
+    "manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+    "expected_entries": 13585,
+    "actual_paths": 13585,
+    "verified_entries": 13585,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "actual_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "actual_codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    "path_type_mode_blob_sha256_all_equal": true,
+    "expected_tree_equal": true,
+    "expected_codex_tree_equal": true,
+    "expected_lock_equal": true,
+    "posix_regular_mode_counts": {
+      "0o664": 13494,
+      "0o775": 90
+    },
+    "scope": "No source mutation. Git tracked mode is checked; POSIX group-write bits are reported separately."
+  },
+  "cache": {
+    "target": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196",
+    "deps_entries": 0,
+    "file_suffix_counts": {},
+    "fingerprint_directory_exists": false,
+    "fingerprint_directories": null,
+    "target_exists": true,
+    "debug_exists": true,
+    "target_root_entries": [
+      ".rustc_info.json",
+      "debug"
+    ],
+    "debug_root_entries": [
+      ".cargo-artifact-lock",
+      ".cargo-build-lock",
+      ".cargo-lock",
+      "codex",
+      "codex.d"
+    ],
+    "selected_test_prefix_candidates": [],
+    "cli": {
+      "exists": true,
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/codex",
+      "bytes": 1456902288,
+      "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+      "elf_magic": "7f454c46"
+    },
+    "junit": {
+      "exists": false,
+      "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/nextest/local/junit.xml"
+    },
+    "note": "File existence/cache inventory is not test execution. No Cargo/Nextest command invoked."
+  },
+  "matching_live_processes": [],
+  "resources": {
+    "available_disk_bytes": 226201346048,
+    "free_inodes": 47715442,
+    "loadavg": [
+      18.0537109375,
+      17.15673828125,
+      17.47998046875
+    ],
+    "memory": {
+      "MemTotal": "131760784 kB",
+      "MemAvailable": "52538544 kB",
+      "SwapTotal": "8388604 kB",
+      "SwapFree": "76 kB"
+    }
+  },
+  "logs": {
+    "cli-build-attempt1.log": {
+      "bytes": 77645,
+      "sha256": "fc6d87e96f0509b3eec3d1a6f8743cd3cf050805d3ce648e833072a583d5f8a6",
+      "line_count": 1597,
+      "last_lines": [
+        "   Compiling ctor-proc-macro v0.0.7",
+        "   Compiling codex-utils-build-identity v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/utils/build-identity)",
+        "   Compiling codex-utils-elapsed v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/utils/elapsed)",
+        "   Compiling pathdiff v0.2.3",
+        "   Compiling codex-tui v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/tui)",
+        "   Compiling codex-cli v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/cli)",
+        "   Compiling ctor v0.6.3",
+        "   Compiling codex-hepta-runtime v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/hepta-runtime)",
+        "   Compiling codex-cloud-tasks-mock-client v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/cloud-tasks-mock-client)",
+        "warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead",
+        "  --> tui/src/dynamic_tools_mcp.rs:33:18",
+        "   |",
+        "33 | use rmcp::model::ServerInfo;",
+        "   |                  ^^^^^^^^^^",
+        "   |",
+        "   = note: `#[warn(deprecated)]` on by default",
+        "",
+        "warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead",
+        "   --> tui/src/dynamic_tools_mcp.rs:188:27",
+        "    |",
+        "188 |     fn get_info(&self) -> ServerInfo {",
+        "    |                           ^^^^^^^^^^",
+        "",
+        "warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead",
+        "   --> tui/src/dynamic_tools_mcp.rs:189:9",
+        "    |",
+        "189 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())",
+        "    |         ^^^^^^^^^^",
+        "",
+        "   Compiling codex-hepta-native-gateway v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/hepta-native-gateway)",
+        "   Compiling codex-responses-api-proxy v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/responses-api-proxy)",
+        "   Compiling codex-exec v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/exec)",
+        "   Compiling codex-mcp-server v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/mcp-server)",
+        "   Compiling codex-app-server-daemon v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/app-server-daemon)",
+        "   Compiling codex-app-server-test-client v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/app-server-test-client)",
+        "   Compiling codex-cloud-tasks v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/cloud-tasks)",
+        "   Compiling codex-stdio-to-uds v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/stdio-to-uds)",
+        "   Compiling clap_complete v4.5.65",
+        "warning: `codex-tui` (lib) generated 3 warnings",
+        "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27m 01s"
+      ],
+      "nextest_start_or_summary_lines": [],
+      "required_evidence_lines": []
+    },
+    "worker-linux-attempt1.log": {
+      "bytes": 65321,
+      "sha256": "6f3be5d6303439662c92af4b7d538fa35924b9f2db90571f102c7f77e8185bf7",
+      "line_count": 962,
+      "last_lines": [
+        "   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/hepta-cognitive-store)",
+        "   Compiling codex-hepta-compact-engine v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/hepta-compact-engine)",
+        "   Compiling core_test_support v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/core/tests/common)",
+        "   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source/codex-rs/hepta-agentd)",
+        "warning: field `handle` is never read",
+        "  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5",
+        "   |",
+        "23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {",
+        "   |                   ---------------------------------- field in this struct",
+        "24 |     handle: PlasticityRuntimeHandleV1,",
+        "   |     ^^^^^^",
+        "   |",
+        "   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis",
+        "   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+        "",
+        "warning: methods `submit_parameter` and `submit_topology` are never used",
+        "  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25",
+        "   |",
+        "27 | impl AgentdLearningPlasticityProducerV1 {",
+        "   | --------------------------------------- methods in this implementation",
+        "...",
+        "32 |     pub(crate) async fn submit_parameter(",
+        "   |                         ^^^^^^^^^^^^^^^^",
+        "...",
+        "40 |     pub(crate) async fn submit_topology(",
+        "   |                         ^^^^^^^^^^^^^^^",
+        "",
+        "warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used",
+        "   --> hepta-agentd/src/state.rs:245:25",
+        "    |",
+        " 79 | impl AgentdState {",
+        "    | ---------------- methods in this implementation",
+        "...",
+        "245 |     pub(crate) async fn submit_parameter_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "...",
+        "262 |     pub(crate) async fn submit_topology_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "",
+        "error: recipe `test` was terminated on line 89 by signal 15"
+      ],
+      "nextest_start_or_summary_lines": [],
+      "required_evidence_lines": []
+    }
+  },
+  "wall_seconds": 18.940749406814575,
+  "mutations": "Only new diagnostic outputs below this independent diagnostics directory; no source, target, runtime job records, services or old evidence changed.",
+  "rust_commands_executed": [],
+  "rust_jobs_started_or_cancelled": [],
+  "interpretation": "Observe explicit cancel request and terminal state. Do not infer requester or reason absent supporting records. No cancelled gate qualifies as PASS."
+}

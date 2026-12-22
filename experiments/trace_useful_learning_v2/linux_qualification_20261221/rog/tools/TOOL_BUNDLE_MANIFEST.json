@@ -1,0 +1,96 @@
+{
+  "schema": "exact_source_desktop_cli_and_test_tools_transfer_v1",
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "build_origin_host": "desktop",
+  "cli_build_job": "1a29b89855f-d253-73d2",
+  "cli_is_real_source_binary_not_harness": true,
+  "cli_rebuild_on_destination_claim": false,
+  "items": [
+    {
+      "path": "bin/codex",
+      "origin": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/codex",
+      "bytes": 1456902288,
+      "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+      "mode": "0o700"
+    },
+    {
+      "path": "bin/just",
+      "origin": "/home/qian-qi/.cargo/bin/just",
+      "bytes": 5347728,
+      "sha256": "b73359690704c2aaa0cdfb5b262e6fbf819a8be8cdea2d87565dd441dc7b3f8d",
+      "mode": "0o775"
+    },
+    {
+      "path": "bin/cargo-nextest",
+      "origin": "/home/qian-qi/.cargo/bin/cargo-nextest",
+      "bytes": 27799800,
+      "sha256": "c30eb94a67e43308fafce4c755fe65f23798e0a4182111013dd5274ef1150b7a",
+      "mode": "0o775"
+    },
+    {
+      "path": "CLI_BUILD_RECEIPT.json",
+      "origin": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/logs/cli-build-attempt1.json",
+      "bytes": 2418,
+      "sha256": "29f0b59edd834585725466e57aa7705235de45c0e549c4990cf60d9d659312a5",
+      "mode": "0o600"
+    }
+  ],
+  "source_host_abi_checks": [
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/codex: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=fe2a62684078a305b26307ce8a1df711489e3bcc, with debug_info, not stripped\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196/debug/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x000077776984b000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x0000777752756000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000777752200000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007777697ea000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000777752117000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000777751e00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000077776984d000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/home/qian-qi/.cargo/bin/just"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/qian-qi/.cargo/bin/just: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=5222df398937638c135ebcf6bfb7b1706f93e4b7, not stripped\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/.cargo/bin/just"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x000074523fb6c000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074523fb0b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074523f200000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000074523fb6e000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/home/qian-qi/.cargo/bin/cargo-nextest"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/qian-qi/.cargo/bin/cargo-nextest: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=ffa1876dd0ea33b8a19ef24b6349ad45b9fecf5a, not stripped\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/.cargo/bin/cargo-nextest"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007fede26d4000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fede0c00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fede26d6000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fede2673000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fede258a000)\n",
+      "stderr": ""
+    }
+  ],
+  "created_unix_s": 1797911156.801548
+}

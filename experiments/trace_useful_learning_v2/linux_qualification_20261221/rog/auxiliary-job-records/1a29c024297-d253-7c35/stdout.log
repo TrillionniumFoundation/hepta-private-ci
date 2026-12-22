@@ -1,0 +1,127 @@
+{
+  "output": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/CANCELLATION_DIAGNOSTIC_V3.json",
+  "bytes": 10271,
+  "sha256": "2969b3e76db69082a45f04efd792989b7a16c28cf1946e41ff9ec9384870beca",
+  "source": {
+    "verified_entries": 13585,
+    "actual_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "actual_codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "path_type_mode_blob_sha256_all_equal": true,
+    "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    "tracked_manifest_entries_all_equal": true,
+    "known_generated_extra_path": "codex-rs/target/nextest/local/junit.xml",
+    "full_filesystem_identical_to_export": false,
+    "scope": "Every original manifest entry/type/Git-mode/blob/SHA256 and reconstructed Git tree is unchanged. One exact generated JUnit file is recorded separately; it is not silently omitted or deleted.",
+    "unchanged_lock": true
+  },
+  "cli": {
+    "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex",
+    "exists": true,
+    "origin_host": "desktop",
+    "origin_job": "1a29b89855f-d253-73d2",
+    "rog_build_claim": false,
+    "bytes": 1456902288,
+    "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+    "matches_original": true
+  },
+  "actual_junit": {
+    "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/source/codex-rs/target/nextest/local/junit.xml",
+    "snapshot": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/actual-nextest-junit.xml",
+    "bytes": 12992,
+    "sha256": "c73b76d087e4b734f1ebdd8668f20b7f974f91843c7332ece78cae56981a16b6"
+  },
+  "junit_case_count": 49,
+  "junit_nonpass_cases": [],
+  "selection_checks": {
+    "actual_pass_count_is_49": true,
+    "actual_start_count_is_50": true,
+    "one_terminated_test": true,
+    "source_host_declarations_are_17": true,
+    "observed_non_host_passes_are_40": true,
+    "reconstructed_selected_count_is_57": true,
+    "all_started_within_selection": true,
+    "all_declarations_match_selector": true,
+    "all_module_edges_verified": true,
+    "actual_junit_49_names_equal_pass_lines": true,
+    "actual_junit_all_pass": true,
+    "actual_pass_ordinals_1_through_49": true,
+    "actual_start_ordinals_1_through_50": true
+  },
+  "pass": 49,
+  "term": 1,
+  "unstarted": 7,
+  "uncompleted": [
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect",
+    "sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant",
+    "sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans"
+  ],
+  "required_success_tests": [
+    {
+      "test": "actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+      "pass_observed": true,
+      "terminated_observed": false
+    },
+    {
+      "test": "actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals",
+      "pass_observed": true,
+      "terminated_observed": false
+    },
+    {
+      "test": "actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write",
+      "pass_observed": true,
+      "terminated_observed": false
+    },
+    {
+      "test": "real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts",
+      "pass_observed": false,
+      "terminated_observed": false
+    }
+  ],
+  "journal": [
+    {
+      "__REALTIME_TIMESTAMP": "1797911796318105",
+      "MESSAGE": "Started hepta-runtime-job-1a29be4cebb-d253-7a46.service - Hepta Runtime job 1a29be4cebb-d253-7a46 8f4f00ff7c30673872e6a9b5fddbb0d4.",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438928599",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Main process exited, code=exited, status=1/FAILURE",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438929015",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Failed with result 'exit-code'.",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1797912438929074",
+      "MESSAGE": "hepta-runtime-job-1a29be4cebb-d253-7a46.service: Consumed 17min 36.481s CPU time over 10min 42.610s wall clock time, 9.9G memory peak.",
+      "CPU_USAGE_NSEC": "1056481390000",
+      "MEMORY_PEAK": "10642923520",
+      "MEMORY_SWAP_PEAK": "0",
+      "USER_UNIT": "hepta-runtime-job-1a29be4cebb-d253-7a46.service"
+    }
+  ],
+  "supervisor_wall_seconds": 642.556,
+  "retirement_marker": {
+    "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/GENERATED_BUILD_RETIRED_795c.json",
+    "snapshot": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/cancelled-v3/GENERATED_BUILD_RETIRED_795c.json",
+    "bytes": 667,
+    "sha256": "490e5cd01d11cb1a338e7cc9cc2f2794f7b29bfb19bc2800e6934166df16ff7f",
+    "record": {
+      "schema": "generated-cargo-retirement/795c",
+      "time": 1797912467.586523,
+      "retired_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/debug",
+      "reason": "User directed disk cleanup; reproducible compiler outputs retired. This is not a passing validation result.",
+      "independent_job_terminal_proof": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/independent-validations344-terminal.json",
+      "source_inputs_drivers_and_reports": "Preserved in original parent workspace; no source or Git modification.",
+      "manifest": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/closed-independent-validations344-manifest.json"
+    }
+  },
+  "inspection_wall_seconds": 5.154681205749512
+}

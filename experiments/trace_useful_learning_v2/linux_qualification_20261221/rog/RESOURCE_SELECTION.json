@@ -1,0 +1,132 @@
+{
+  "schema": "linux_combination_independent_resource_selection_v1",
+  "host": "rog",
+  "base": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1",
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "probe": {
+    "schema": "authorized_existing_resource_probe_v1",
+    "observed_unix_s": 1797910696.6819046,
+    "mode": "linux",
+    "home": "/home/qian-qi",
+    "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "/usr/bin/python3",
+    "executables": {
+      "h": null,
+      "hepta": null,
+      "hepta-runtime": null,
+      "HeptaRuntime": null,
+      "kaggle": null,
+      "gcloud": null,
+      "colab": null,
+      "jupyter": null,
+      "uv": null,
+      "python3": "/usr/bin/python3",
+      "rustc": "/home/qian-qi/.cargo/bin/rustc",
+      "cargo": "/home/qian-qi/.cargo/bin/cargo",
+      "rustup": "/home/qian-qi/.cargo/bin/rustup",
+      "just": "/home/qian-qi/.cargo/bin/just",
+      "cargo-nextest": null,
+      "rsync": "/usr/bin/rsync",
+      "scp": "/usr/bin/scp",
+      "cc": "/usr/bin/cc",
+      "pkg-config": "/usr/bin/pkg-config"
+    },
+    "distributions_in_this_interpreter": {
+      "kaggle": null,
+      "google-colab": null,
+      "google-cloud-colab": null,
+      "google-cloud-aiplatform": null,
+      "hepta-runtime": null
+    },
+    "credential_check": "No credential content inspected or printed. This probes existing clients only.",
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "toolchain",
+          "list"
+        ],
+        "exit_code": 0,
+        "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\nnightly-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "-Vv"
+        ],
+        "exit_code": 0,
+        "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo 1.100.0 (3acc79c0c 2026-11-05)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "just 1.58.0\n",
+        "stderr": ""
+      }
+    ],
+    "cpu_count": 32,
+    "loadavg": [
+      4.0439453125,
+      3.6708984375,
+      4.03857421875
+    ],
+    "memory": {
+      "MemTotal": "128651320 kB",
+      "MemAvailable": "49046372 kB",
+      "SwapTotal": "8388604 kB",
+      "SwapFree": "67584 kB"
+    },
+    "filesystems": [
+      {
+        "path": "/home/qian-qi",
+        "available_bytes": 260143849472,
+        "free_inodes": 50624140
+      },
+      {
+        "path": "/tmp",
+        "available_bytes": 40576233472,
+        "free_inodes": 438648
+      }
+    ],
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+    "cargo_cache_roots": {
+      "registry_cache": [
+        "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"
+      ],
+      "git_db": [
+        "/home/qian-qi/.cargo/git/db/cargo-i18n-5bfd156bbe03f088",
+        "/home/qian-qi/.cargo/git/db/crossterm-ce0318b92aca4e8d",
+        "/home/qian-qi/.cargo/git/db/nucleo-425d994cd74b3654",
+        "/home/qian-qi/.cargo/git/db/rules_rust-7226a686fb7656c8",
+        "/home/qian-qi/.cargo/git/db/rust-clippy-780b684d4f709d82",
+        "/home/qian-qi/.cargo/git/db/rustcrypto-hashes-baa2d9049225a06b",
+        "/home/qian-qi/.cargo/git/db/servo-e53a6e7b994a25fe",
+        "/home/qian-qi/.cargo/git/db/tokio-tungstenite-ea4445d9acecae62",
+        "/home/qian-qi/.cargo/git/db/tungstenite-rs-006aed970da0a0a9"
+      ]
+    }
+  },
+  "scope": "New explicit independent Linux test qualification. Source/lock frozen; private target/toolbin. No changes to other tasks or global caches.",
+  "cli_origin": "Root permits verified same-source desktop-built real CLI reuse, with explicit transfer/ABI/hash record. It will not be called ROG-built.",
+  "preceding_attempt": "desktop worker job 1a29ba3e518-d253-75f6 cancelled/-15 before Nextest; no test PASS; cost and cancelled capsule retained",
+  "rust_tests_started": false
+}

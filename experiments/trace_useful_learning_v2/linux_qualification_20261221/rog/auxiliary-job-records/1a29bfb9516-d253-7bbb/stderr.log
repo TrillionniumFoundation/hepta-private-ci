@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/inspect_cancelled_worker_v1.py", line 136, in <module>
+    source_check=verify_source(json.loads(manifest.read_text()))
+  File "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/diagnostics/inspect_cancelled_worker_v1.py", line 65, in verify_source
+    raise RuntimeError("source path set mismatch " + repr({"missing": sorted(expected_paths-actual_paths), "extra": sorted(actual_paths-expected_paths)}))
+RuntimeError: source path set mismatch {'missing': [], 'extra': ['codex-rs/target/nextest/local/junit.xml']}

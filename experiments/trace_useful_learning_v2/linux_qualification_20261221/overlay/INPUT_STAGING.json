@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.9ab.overlay.input-staging.v1",
+  "copied_originals": [
+    {
+      "source": "/private/tmp/hepta-published-parent-d01ae8c518bc/published-parent-9a.patch",
+      "package_path": "patches/01_published_parent_9a.patch",
+      "bytes": 67754,
+      "sha256": "ab8a714f2c0b955c5385b8b1241fbc16446730c4b215f3e1d76f228ad0f5295b"
+    },
+    {
+      "source": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/final-source-v1/fixed-anchor-state-9b.patch",
+      "package_path": "patches/02_fixed_anchor_state_9b.patch",
+      "bytes": 46380,
+      "sha256": "f82744d62bc2d2af1be09a6f2e6210801766714e8262739b8343170eb274c8a3"
+    },
+    {
+      "source": "/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/main-integration-v2/linux-handoff/combined-source-manifest.json",
+      "package_path": "manifests/00_baseline_ee850.json",
+      "bytes": 4207075,
+      "sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3"
+    },
+    {
+      "source": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/BASE_SOURCE_MANIFEST.json",
+      "package_path": "manifests/01_after_9a_5729.json",
+      "bytes": 4085994,
+      "sha256": "228ed3829f223e6ba63c590d6cf69fb7e6385e97f19aea488caae00158d25201"
+    },
+    {
+      "source": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/final-source-v1/FULL_SOURCE_MANIFEST.json",
+      "package_path": "manifests/02_after_9b_8a93.json",
+      "bytes": 4087202,
+      "sha256": "11a9356ee2254a8b445de2142329eebde4c285c76e77bc8605bfed14ee793a94"
+    }
+  ],
+  "source_test_names": {
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs": [
+      "cold_published_payload_and_original_ancestry_are_required",
+      "overlapping_snapshot_and_renewed_wrapper_do_not_create_rows",
+      "equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical",
+      "conflicting_same_member_rejects_and_cannot_reuse_parent_consumer",
+      "old_memory_ledger_and_artifact_revocation_propagate_to_the_parent",
+      "ancestor_expiry_is_checked_even_when_child_manifest_remains_current",
+      "other_real_ledger_storage_binding_cannot_reuse_a_parent",
+      "exact_64_dependency_boundary_retains_every_old_source"
+    ],
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs": [
+      "cumulative_unique_rows_match_whole_batch_under_original_anchor",
+      "checkpoint_reopens_real_owners_and_restores_exact_members_and_moments",
+      "changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected",
+      "correction_of_only_new_source_closes_state_while_g2_parent_remains_current",
+      "original_parent_withdrawal_blocks_checkpoint_append_and_restore",
+      "conflicting_existing_member_cannot_replace_cumulative_state",
+      "fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state"
+    ],
+    "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs": [
+      "exact_i128_moments_exceeding_u64_survive_staged_file_roundtrip",
+      "short_huge_count_and_nonempty_staging_fail_without_overwrite"
+    ]
+  },
+  "repository_guidance_identities": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+    }
+  ],
+  "no_tests_compilation_or_science": true
+}

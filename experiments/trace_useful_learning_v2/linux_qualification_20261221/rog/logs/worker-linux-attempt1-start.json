@@ -1,0 +1,74 @@
+{
+  "schema": "rog_independent_linux_gate_stage_v1",
+  "host": "rog",
+  "stage": "worker-linux",
+  "attempt": 1,
+  "argv": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "-E",
+    "test(/(neuron_microbatch|sequence_reader|final_use)/)",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "2",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/source/codex-rs",
+  "parent_pid": 1092744,
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "verified_source_entries_before": 13585,
+  "cargo_lock_sha256_before": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+  "gate_plan_sha256": "a862764fa8975bc029db63223902b537ac2fe3f9a8f58fa6ea93bd34adad2fed",
+  "runner_sha256": "3d14340396ac1946df896d74bd0e5cafe86d8ae8c95aee7136a89561bfb92f91",
+  "preflight_wall_seconds": 3.241961717605591,
+  "target_existed_before_stage": false,
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-unknown-linux-gnu",
+    "CARGO_HOME": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/tmp/hrg-d01ae8c518bc-v1",
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+  },
+  "inherited_build_overrides": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "RUSTUP_HOME": null
+  },
+  "sandbox_marker_presence": {
+    "CODEX_SANDBOX_NETWORK_DISABLED": false,
+    "CODEX_SANDBOX": false
+  },
+  "cli_binding": {
+    "path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex",
+    "bytes": 1456902288,
+    "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+    "origin": {
+      "host": "desktop",
+      "job": "1a29b89855f-d253-73d2",
+      "build_exit_code": 0,
+      "bytes": 1456902288,
+      "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+      "rog_build_claim": false
+    }
+  },
+  "normal_entry": "Unchanged repository just test. Desktop-built exact-source real CLI explicitly bound, not a harness. No cargo test.",
+  "previous_cancelled_attempt": {
+    "host": "desktop",
+    "worker_job": "1a29ba3e518-d253-75f6",
+    "state": "cancelled",
+    "exit_code": -15,
+    "cancelled_capsule_sha256": "b55924e876e137af6a388bb3c91b3fc36c6e83da4bd5d1139eb31a8dbcc74381"
+  },
+  "started_unix_s": 1797911799.6291692,
+  "log_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/logs/worker-linux-attempt1.log"
+}

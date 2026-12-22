@@ -1,0 +1,110 @@
+{
+  "schema": "hepta_linux_combination_gate_plan_v1",
+  "date": "2026-12-21",
+  "host": "desktop",
+  "source": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/source",
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "cargo_target": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/target-linux-rust196",
+  "temporary_root": "/tmp/hlc-d01ae8c518bc-v1",
+  "cargo_build_jobs": 2,
+  "profile": "repository default dev/test; Nextest local via unchanged just test",
+  "rust_toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "scope": "Actual Linux SequenceReaderRuntimeV1 executable/provider/host/Cell-bridge success paths and source-aware restore/Circuit combination regressions. No full workspace or scientific experiment.",
+  "required_success_tests": [
+    "actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+    "actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals",
+    "actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write",
+    "real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts"
+  ],
+  "commands": [
+    {
+      "id": "cli-build",
+      "kind": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--locked",
+        "--offline"
+      ],
+      "purpose": "Build actual exact-source Codex CLI for physical Agentd/App Server test; not a test harness"
+    },
+    {
+      "id": "worker-linux",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(/(neuron_microbatch|sequence_reader|final_use)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Full selected Linux provider/host/bridge, numerical reader and actual FinalUse behavior"
+    },
+    {
+      "id": "native-route",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--test",
+        "cell_circuit_route",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Preserve old and learned-abstain route contract in this Linux combination"
+    },
+    {
+      "id": "agentd-restore-circuit",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "--test",
+        "native_terminal_capture_durable_driver",
+        "--test",
+        "native_terminal_capture_durable_history",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Actual capture/replay, original five restore scenarios and new restore-to-new-Circuit-run end-to-end on Linux"
+    }
+  ],
+  "execution_rules": [
+    "Sequential stage dependencies; no manual PID termination of Rust",
+    "No new stage after a failed stage until concrete failure inspected",
+    "Source/lock frozen; preserve complete logs and all attempts",
+    "Requested test threads2 with nocapture; report actual Nextest scheduling",
+    "Native route expected11 and ignored helpers counted accurately; actual outcomes determine results",
+    "No fresh authority from sidecar, no platform check weakening, no source or package changes",
+    "No fix/fmt is run because this task makes no repository code changes; qualification source remains exactly frozen"
+  ]
+}

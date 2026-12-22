@@ -1,0 +1,94 @@
+{
+  "schema": "rog_pinned_tools_and_desktop_cli_abi_v1",
+  "checks": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "just 1.51.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/cargo-nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pkg-config",
+        "--modversion",
+        "openssl"
+      ],
+      "exit_code": 0,
+      "stdout": "3.5.5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=fe2a62684078a305b26307ce8a1df711489e3bcc, with debug_info, not stripped\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007aaab773f000)\n\tlibssl.so.3 => /usr/lib/x86_64-linux-gnu/libssl.so.3 (0x00007aaab7601000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007aaa9fe00000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007aaab75d3000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007aaaa04da000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007aaa9fa00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007aaab7741000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007aaaa04bc000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007aaa9fd3d000)\n",
+      "stderr": ""
+    }
+  ],
+  "tool_bundle_sha256": "6c03f716e63457e56bbbd13d817550c6f6f36e2f2d727c8bcad5df93b6673558",
+  "cli_origin_host": "desktop",
+  "cli_origin_job": "1a29b89855f-d253-73d2",
+  "cli_sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+  "cli_is_rog_build": false,
+  "cli_startup_smoke_not_run": "Loader dependency check only; real native app-server integration gate will exercise execution.",
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-unknown-linux-gnu",
+    "CARGO_HOME": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/tmp/hrg-d01ae8c518bc-v1"
+  },
+  "inherited_build_overrides": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "RUSTUP_HOME": null
+  },
+  "sandbox_markers": {
+    "CODEX_SANDBOX_NETWORK_DISABLED": false,
+    "CODEX_SANDBOX": false
+  }
+}

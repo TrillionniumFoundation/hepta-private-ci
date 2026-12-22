@@ -1,0 +1,95 @@
+{
+  "schema": "linux_combination_desktop_cancelled_capsule_v1",
+  "observed_unix_s": 1797911078.057115,
+  "source": {
+    "full_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+    "verified_entries": 13585,
+    "cargo_lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    "source_archive_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1/input/combined-source-ee850c3f.tar.gz",
+    "source_archive_bytes": 89845216,
+    "source_archive_sha256": "48df64144d0e5d1796778794c5f2c672e536cb67df48d93228eea3ca3b76bdc7"
+  },
+  "stages": [
+    {
+      "stage": "cli-build",
+      "job_id": "1a29b89855f-d253-73d2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "wall_seconds": 1623.7422376,
+      "child_user_cpu_seconds": 2347.619867,
+      "child_system_cpu_seconds": 317.239166,
+      "cli_sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+      "cli_bytes": 1456902288
+    },
+    {
+      "stage": "worker-linux",
+      "job_id": "1a29ba3e518-d253-75f6",
+      "state": "cancelled",
+      "exit_code": -15,
+      "timed_out": false,
+      "requested_timeout_seconds": 7200,
+      "supervisor_start_unix_ms": 1797907541893,
+      "cancel_request_unix_ms": 1797908449310,
+      "exit_unix_ms": 1797908450228,
+      "approx_supervisor_wall_seconds": 908.335,
+      "journal_cpu_usage_seconds": 1596.978127,
+      "journal_memory_peak_bytes": 8685993984,
+      "journal_swap_peak_bytes": 0,
+      "nextest_result_observed": false,
+      "wrapper_final_receipt_exists": false,
+      "required_marker_counts": {
+        "HEPTA_SEQUENCE_PROVIDER_EVIDENCE": 0,
+        "HEPTA_ASYNC_HOST_EVIDENCE": 0,
+        "HEPTA_CELL_ASYNC_INPUT": 0,
+        "RESTORE_PROCESS_EVIDENCE": 0,
+        "CIRCUIT_RESTORE_PROCESS_EVIDENCE": 0
+      },
+      "last_log_lines": [
+        "...",
+        "245 |     pub(crate) async fn submit_parameter_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "...",
+        "262 |     pub(crate) async fn submit_topology_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "",
+        "error: recipe `test` was terminated on line 89 by signal 15"
+      ]
+    },
+    {
+      "stage": "native-route",
+      "state": "not_started"
+    },
+    {
+      "stage": "agentd-restore-circuit",
+      "state": "not_started"
+    }
+  ],
+  "cancellation_cause": {
+    "initiator": "unknown in available records",
+    "observed": "Durable cancel-request followed by signal 15 before a test result.",
+    "not_established": [
+      "timeout exhaustion",
+      "OOM",
+      "initiator",
+      "whether absent cache shares cancellation cause"
+    ],
+    "later_unit_not_found": "Default systemctl Result=success does not supersede the durable cancelled exit."
+  },
+  "cache": {
+    "observed": "Declared target/debug retains actual CLI and Cargo locks, but no deps/.fingerprint/test ELF/JUnit.",
+    "current_cargo_metadata": "build_directory equals target_directory; original Nextest metadata is also preserved if present.",
+    "cache_reuse_claim": false,
+    "no_cache_delete_by_this_diagnostic": true
+  },
+  "auxiliary_failures": [
+    "Initial /var/tmp transfer failed before preparation.",
+    "Preparation v1 rejected archive physical 0664 beyond tracked Git mode; v2 checked Git mode without editing source.",
+    "Old archive inspection v1 used closed tar context; corrected inspection completed.",
+    "Cancellation diagnostic v1 assumed .fingerprint existed; v2 recorded absence and completed.",
+    "Main read-only probe first rejected unsupported detached resource controls before launch; valid probe omitted unsupported controls.",
+    "Transient observation errors are not test results."
+  ],
+  "scope": "No source, lockfile, production checks or cancelled job changed. No Rust test passed in this desktop attempt. Any next attempt has separate identity and costs."
+}

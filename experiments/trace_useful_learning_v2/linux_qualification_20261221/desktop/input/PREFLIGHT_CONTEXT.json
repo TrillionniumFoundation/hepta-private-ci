@@ -1,0 +1,186 @@
+{
+  "schema": "joint_linux_combination_preflight_context_v1",
+  "date": "2026-12-21",
+  "host": "desktop",
+  "base": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-v1",
+  "selection": {
+    "cpu_count": 48,
+    "observed_free_disk_bytes": 206232801280,
+    "observed_available_inodes": 47413611,
+    "observed_mem_available_kib": 51030328,
+    "rust_toolchain": "1.96.0-x86_64-unknown-linux-gnu installed",
+    "normal_just": "1.51.0",
+    "nextest": "0.9.137",
+    "reason": "Existing exact toolchain/cache, sufficient disk/inodes; independent source/target. ROG not selected."
+  },
+  "source": {
+    "tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+    "codex_tree": "0040786aab89b22d17cdd5331437fe5abdd838ad",
+    "archive_sha256": "48df64144d0e5d1796778794c5f2c672e536cb67df48d93228eea3ca3b76bdc7",
+    "manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+    "lock_sha256": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c"
+  },
+  "old_cancelled_attempts": [
+    {
+      "at_unix_ms": 1797871054120,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": true,
+      "exit_code": -15,
+      "job_id": "1a2996c5994-d253-46e4",
+      "launch_nonce": "a96a9f2d18caba35507adc2681484219",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "cancelled",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    {
+      "at_unix_ms": 1797871676984,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": true,
+      "exit_code": -15,
+      "job_id": "1a2997b4cd1-d253-4807",
+      "launch_nonce": "9a9e2f8cf8ecb8301ae18b6b9d51ae31",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "cancelled",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    {
+      "at_unix_ms": 1797872136679,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": true,
+      "exit_code": -15,
+      "job_id": "1a299829114-d253-48bc",
+      "launch_nonce": "dc0aae9a56938beebbf902c3bb705fcd",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "cancelled",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    {
+      "at_unix_ms": 1797873074969,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": true,
+      "exit_code": -15,
+      "job_id": "1a29989ff4b-d253-497e",
+      "launch_nonce": "0d221c0957fdcf41db4e375f583a3c24",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 418,
+          "stored": 418
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "cancelled",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  ],
+  "old_cancel_scope": "Four old R2 attempts cancelled/-15, not timed out; current authoritative metadata re-read. Cause remains unknown. New manifest/scope must complete its own run.",
+  "initial_transfer_failure": {
+    "job_id": "1a29b7fa23f-d253-72d2",
+    "exit_code": 255,
+    "reason": "Remote directory create /var/tmp failed; subsequent scp failed because destination absent. No permissions changed; new independent destination under account home."
+  },
+  "rules": [
+    "Do not change publisher, production checks or frozen 26 package",
+    "Use repository normal just test, never cargo test",
+    "Explicit Rust1.96.0; real source-built Codex CLI",
+    "No automatic retry after cancellation or unknown outcome",
+    "Preserve lock and full source identity"
+  ]
+}

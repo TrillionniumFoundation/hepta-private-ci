@@ -1,0 +1,132 @@
+{
+  "schema": "hepta_linux_combination_independent_rog_plan_v1",
+  "date": "2026-12-21",
+  "host": "rog",
+  "source": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/source",
+  "source_tree": "ee850c3f8d29da5bac7260d9399b173acfb3f6f8",
+  "source_manifest_sha256": "c3c21cd72e3373f4ef8e5b105f0eb38f9e226a0afba47446757b3e3f9716ecf3",
+  "cargo_target": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196",
+  "temporary_root": "/tmp/hrg-d01ae8c518bc-v1",
+  "cargo_build_jobs": 2,
+  "profile": "repository default dev/test; Nextest local via unchanged just test",
+  "rust_toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "scope": "Actual Linux SequenceReaderRuntimeV1 executable/provider/host/Cell-bridge success paths and source-aware restore/Circuit combination regressions. No full workspace or scientific experiment.",
+  "required_success_tests": [
+    "actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+    "actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals",
+    "actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write",
+    "real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts"
+  ],
+  "commands": [
+    {
+      "id": "worker-linux",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(/(neuron_microbatch|sequence_reader|final_use)/)",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Full selected Linux provider/host/bridge, numerical reader and actual FinalUse behavior"
+    },
+    {
+      "id": "native-route",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--test",
+        "cell_circuit_route",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Preserve old and learned-abstain route contract in this Linux combination"
+    },
+    {
+      "id": "agentd-restore-circuit",
+      "kind": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "--test",
+        "native_terminal_capture_durable_driver",
+        "--test",
+        "native_terminal_capture_durable_history",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "purpose": "Actual capture/replay, original five restore scenarios and new restore-to-new-Circuit-run end-to-end on Linux"
+    }
+  ],
+  "execution_rules": [
+    "Sequential stage dependencies; no manual PID termination of Rust",
+    "No new stage after a failed stage until concrete failure inspected",
+    "Source/lock frozen; preserve complete logs and all attempts",
+    "Requested test threads2 with nocapture; report actual Nextest scheduling",
+    "Native route expected11 and ignored helpers counted accurately; actual outcomes determine results",
+    "No fresh authority from sidecar, no platform check weakening, no source or package changes",
+    "No fix/fmt is run because this task makes no repository code changes; qualification source remains exactly frozen",
+    "Do not modify or terminate unknown prior jobs. No automatic retry after cancellation.",
+    "No further test stage unless its predecessor returned exit 0 with actual Nextest result."
+  ],
+  "cargo_home": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/cargo-home",
+  "tool_bin": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin",
+  "cli_path": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/tools/bin/codex",
+  "previous_attempt": {
+    "host": "desktop",
+    "worker_job": "1a29ba3e518-d253-75f6",
+    "state": "cancelled",
+    "exit_code": -15,
+    "cancelled_capsule_sha256": "b55924e876e137af6a388bb3c91b3fc36c6e83da4bd5d1139eb31a8dbcc74381"
+  },
+  "cli_origin": {
+    "host": "desktop",
+    "job": "1a29b89855f-d253-73d2",
+    "build_exit_code": 0,
+    "bytes": 1456902288,
+    "sha256": "eea066652ac0eafea2e681a1728ffcd7750ab3f1bfd9dd46477f85bfd192c97a",
+    "rog_build_claim": false
+  },
+  "tool_pins": {
+    "just": "1.51.0",
+    "just_sha256": "b73359690704c2aaa0cdfb5b262e6fbf819a8be8cdea2d87565dd441dc7b3f8d",
+    "nextest": "0.9.137",
+    "nextest_sha256": "c30eb94a67e43308fafce4c755fe65f23798e0a4182111013dd5274ef1150b7a",
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "dependency_scope": "Private Cargo home copied from existing locked public caches: 1305 registry SHA256 + 6 exact git revisions. Missing three serde 1.0.230 archives and their index rows copied from already verified desktop. No source/lock/global configuration or cache mutation.",
+  "resource_request": {
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 25769803776,
+    "cargo_build_jobs": 2,
+    "test_threads_requested": 2,
+    "timeout_seconds": 7200,
+    "nice": 5
+  },
+  "new_attempt_reason": "Explicit root-authorized independent Linux resource with adequate observed memory/disk. This is a cold test build, not recovery of a missing target cache; no cancellation cause is claimed fixed."
+}

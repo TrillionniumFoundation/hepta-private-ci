@@ -100,3 +100,5 @@
 [固定原始 anchor 的累积状态与 checkpoint](fixed_anchor_state_9b_20261221/README.md)：实际 7 文件源码、44 + 2 正常测试通过、真实 Ledger 域绑定修复、完整 198 文件证据及 root 独立核验。
 
 [HCSN 目标实现误差的保存行诊断](hcsn_target_error_20261221/README.md)：复用上游 KL/范围界，1,024 行中 915 行界更紧；四候选仍拒绝，零新完整模型/动力学调用，附逐行算术和独立审阅。
+
+[Linux 实际资格与源码交付](linux_qualification_20261221/README.md)：真实 CLI 构建、ROG 49 PASS/1 TERM/7 未启动、完整取消记录和 §9A/§9B 源码组装/传输；完整 Linux 门槛仍未通过。

@@ -1,0 +1,77 @@
+{
+  "schema": "job_scoped_retirement_metadata_extract_v1",
+  "job_id": "1a29be4cebb-d253-7a46",
+  "target": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196",
+  "manifest_identity": {
+    "path": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/closed-independent-validations344-manifest.json",
+    "bytes": 12631439,
+    "sha256": "859c74f11ed522a9adc5140f14caf1a2ae22fb21defaee3f79990925eac68949"
+  },
+  "terminal_identity": {
+    "path": "/home/qian-qi/.local/state/manual-cleanup-795c-rog/independent-validations344-terminal.json",
+    "bytes": 4662,
+    "sha256": "f71311441c74540ff2a44b7131126cc46ab3a5c5ff377d41b203ad32388e2c48"
+  },
+  "terminal_metadata": {
+    "time": 1797912463.1327553,
+    "reason": "Independent reproducible validation closed or normally cancelled per user disk cleanup. No passing result inferred from cancellation."
+  },
+  "related_terminal_jobs": [
+    {
+      "id": "1a29be4cebb-d253-7a46",
+      "source": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/source",
+      "head_at_proof": null,
+      "exit": {
+        "at_unix_ms": 1797912438919,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a29be4cebb-d253-7a46",
+        "launch_nonce": "8f4f00ff7c30673872e6a9b5fddbb0d4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 370,
+            "stored": 370
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "durable_logs": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29be4cebb-d253-7a46"
+    }
+  ],
+  "manifest_top_keys": null,
+  "manifest_top_metadata": null,
+  "matching_records": [
+    {
+      "json_path": "$[3]",
+      "fields": {
+        "root": "/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/debug",
+        "allocated_file_bytes_unique": 15602499584,
+        "file_count": 32146
+      },
+      "nested_field_names": [
+        "files"
+      ]
+    }
+  ],
+  "scope": "Only this job/target records are extracted. Raw other-job records are not copied. Author claims and temporal adjacency are distinguished from a verified cancelling-action record.",
+  "observed_unix_s": 1797913051.7493618
+}

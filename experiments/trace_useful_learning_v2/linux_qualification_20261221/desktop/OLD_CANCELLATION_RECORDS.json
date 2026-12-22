@@ -1,0 +1,105 @@
+{
+  "archive_sha256": "6d39e767101d84bc31569a34899bd101a1dbfad54756a06ae110bb7a6354ccee",
+  "archive_files": [
+    {
+      "path": "baseline.json",
+      "bytes": 234
+    },
+    {
+      "path": "test-r1.log",
+      "bytes": 91543
+    },
+    {
+      "path": "test-r1.json",
+      "bytes": 407
+    },
+    {
+      "path": "test-r2.log",
+      "bytes": 90347
+    },
+    {
+      "path": "test-r2.termination.json",
+      "bytes": 727
+    },
+    {
+      "path": "test-r2-resume1.log",
+      "bytes": 35977
+    },
+    {
+      "path": "test-r2-resume1.start.json",
+      "bytes": 2283
+    },
+    {
+      "path": "test-r2-resume1.termination.json",
+      "bytes": 727
+    },
+    {
+      "path": "cache-observation-r2-resume1.json",
+      "bytes": 11148
+    },
+    {
+      "path": "cache-and-cancel-diagnostic-r2-resume1.json",
+      "bytes": 13370
+    },
+    {
+      "path": "nextest-run-help.txt",
+      "bytes": 16707
+    },
+    {
+      "path": "nextest-reuse-and-resume2-observation.json",
+      "bytes": 19036
+    },
+    {
+      "path": "test-r2-resume2.log",
+      "bytes": 442413
+    },
+    {
+      "path": "test-r2-resume2.start.json",
+      "bytes": 2509
+    },
+    {
+      "path": "test-r2-resume2.termination.json",
+      "bytes": 727
+    },
+    {
+      "path": "test-r2-resume3.log",
+      "bytes": 2317059
+    },
+    {
+      "path": "test-r2-resume3.start.json",
+      "bytes": 2456
+    },
+    {
+      "path": "test-r2-resume3.termination.json",
+      "bytes": 731
+    },
+    {
+      "path": "resume3-phase2.json",
+      "bytes": 3809
+    },
+    {
+      "path": "resume3-seal-and-cache.json",
+      "bytes": 12223
+    },
+    {
+      "path": "initial-r2-binary-observation.json",
+      "bytes": 387
+    },
+    {
+      "path": "r2-source-before-resume2.tar.gz",
+      "bytes": 22664
+    },
+    {
+      "path": "interrupted-evidence-manifest-r2.json",
+      "bytes": 6792
+    }
+  ],
+  "selected_cancel_records": [
+    {
+      "path": "interrupted-evidence-manifest-r2.json",
+      "bytes": 6792,
+      "sha256": "54cf0c0a6bd2e7877beee9e94129dd99a1513d007b277920550562211344527e",
+      "text": "{\n  \"schema\": \"hepta-ridge-restore-interrupted-evidence-v1\",\n  \"revision\": \"R2\",\n  \"qualification\": \"not established\",\n  \"r2_nextest_test_execution\": false,\n  \"fix_fmt_executed\": false,\n  \"source_hashes\": [\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/shared_ridge_restore.rs\",\n      \"sha256\": \"744cfceb41d04d1851f78105f172dafa4f720d2b5e28a9bb34be04ffa2aeab27\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/shared_ridge_restore_codec.rs\",\n      \"sha256\": \"c4bf0f93dbcfed954440229497707e48e8220738a97c8ccae2b6e891f1bce66d\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/shared_ridge_restore_types.rs\",\n      \"sha256\": \"cb8f8f9cab443eca362f1e1887a51a9558accd7274151c4a8eef00c7f38f56ea\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs\",\n      \"sha256\": \"fa64d7b04c93d9ec6c3fec25fa3ea0b1bcc74d8b4b3cafbc1d0ef55b1a5b542e\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/lib.rs\",\n      \"sha256\": \"2308264b504299e977b51bb2d5200301b3d5194af8df9ee5f4adf9929af8a36e\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/shared_ridge_error.rs\",\n      \"sha256\": \"f38f09a76afb138c42bbef0c5b8d92a08b60fb6c65cf9b6399ccb6a0b9382b7a\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/tests/decision_replay_binding.rs\",\n      \"sha256\": \"b49d8bda154241c571281d74550ffa568638c92b204ed5dc1028582435ad799f\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/src/shared_ridge_publication.rs\",\n      \"sha256\": \"d3a7d3280f9d726a7fd424a54e6429af6191f711dde99a24db21755887a1d54b\"\n    },\n    {\n      \"path\": \"codex-rs/hepta-agentd/tests/support/shared_ridge_restore_publish.rs\",\n      \"sha256\": \"580f7372c5bde826ff0ed5ba1dfbc66f6a20aaad23c5db851612f23e2a8f8826\"\n    }\n  ],\n  \"rustc\": \"rustc 1.96.0 (ac68faa20 2026-05-25)\\nbinary: rustc\\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\\ncommit-date: 2026-05-25\\nhost: x86_64-unknown-linux-gnu\\nrelease: 1.96.0\\nLLVM version: 22.1.2\\n\",\n  \"manifest_sha256\": \"35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16\",\n  \"lock_sha256\": \"6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c\",\n  \"attempts\": [\n    {\n      \"revision\": \"R1\",\n      \"job_id\": \"1a2995f057e-d253-45ad\",\n      \"outcome\": \"test compile failed; unresolved pretty_assertions; source corrected in R2\",\n      \"exit_code\": 101\n    },\n    {\n      \"revision\": \"R2\",\n      \"job_id\": \"1a2996c5994-d253-46e4\",\n      \"outcome\": \"compile finished; service cancelled before Nextest test execution\",\n      \"exit_code\": -15\n    },\n    {\n      \"revision\": \"R2 resume1\",\n      \"job_id\": \"1a2997b4cd1-d253-4807\",\n      \"outcome\": \"service cancelled during compilation\",\n      \"exit_code\": -15\n    },\n    {\n      \"revision\": \"R2 resume2\",\n      \"job_id\": \"1a299829114-d253-48bc\",\n      \"outcome\": \"service cancelled during compilation\",\n      \"exit_code\": -15\n    },\n    {\n      \"revision\": \"R2 resume3\",\n      \"job_id\": \"1a29989ff4b-d253-497e\",\n      \"outcome\": \"service cancelled during compilation; 1173 Cargo artifacts, no target test artifact\",\n      \"exit_code\": -15\n    }\n  ],\n  \"cancellation_cause\": \"unknown; none classified as timeout\",\n  \"initial_binary_observation\": \"historical observation only; the original binary was subsequently absent, no reusable binary claimed\",\n  \"files\": [\n    {\n      \"path\": \"baseline.json\",\n      \"bytes\": 234,\n      \"sha256\": \"f7427909e557a4f83ee78034ac26f28a037e007df606908237102d9c4d4dae31\"\n    },\n    {\n      \"path\": \"test-r1.log\",\n      \"bytes\": 91543,\n      \"sha256\": \"5b883c1c7915d7e73bac69bde2674dd4489e102f66c5460b4395a555c539cdac\"\n    },\n    {\n      \"path\": \"test-r1.json\",\n      \"bytes\": 407,\n      \"sha256\": \"d95eb6bb6fc881e516197f8df2e57fed9476519acc4f0aeda3bfe5a9e3347560\"\n    },\n    {\n      \"path\": \"test-r2.log\",\n      \"bytes\": 90347,\n      \"sha256\": \"6046fafd1806250afc6a4bb9988251738793a553fa14260d7644d1abb25f32cb\"\n    },\n    {\n      \"path\": \"test-r2.termination.json\",\n      \"bytes\": 727,\n      \"sha256\": \"ca17c58ac7e743c33ecfabf648e0028bcc59089060a70eb8f21c469c771b8c42\"\n    },\n    {\n      \"path\": \"test-r2-resume1.log\",\n      \"bytes\": 35977,\n      \"sha256\": \"1f89b45930e846b601b963cd57c01ca2dbc9c01a9f2a55e16a88cd8c94e184da\"\n    },\n    {\n      \"path\": \"test-r2-resume1.start.json\",\n      \"bytes\": 2283,\n      \"sha256\": \"0b5f7681ae8eb65486dd5a0c3588985b751d2fd79867222271d47adc3d0bbecc\"\n    },\n    {\n      \"path\": \"test-r2-resume1.termination.json\",\n      \"bytes\": 727,\n      \"sha256\": \"85e09538b68bed315346d8dc5f3a11ce91ce60d65fe98690ceca757ecf213fe9\"\n    },\n    {\n      \"path\": \"cache-observation-r2-resume1.json\",\n      \"bytes\": 11148,\n      \"sha256\": \"3ef999ff2a0c6cdceae7607feaea6bb1420fb1800ac72f78d2a9bec5778ce92c\"\n    },\n    {\n      \"path\": \"cache-and-cancel-diagnostic-r2-resume1.json\",\n      \"bytes\": 13370,\n      \"sha256\": \"cbb17d57d6a6a397fe28068da2c43f1c31bb90762e81562dca1315de6e1d8962\"\n    },\n    {\n      \"path\": \"nextest-run-help.txt\",\n      \"bytes\": 16707,\n      \"sha256\": \"adfed8642f211f2af9813fd6e2f8e0025dd979c246708ba558cdf9102ad2b5d1\"\n    },\n    {\n      \"path\": \"nextest-reuse-and-resume2-observation.json\",\n      \"bytes\": 19036,\n      \"sha256\": \"2a692ca54c8f27694408f93896c77eadf26f8106cf3a090b9d551ee63aaa4034\"\n    },\n    {\n      \"path\": \"test-r2-resume2.log\",\n      \"bytes\": 442413,\n      \"sha256\": \"85320af429e9a07d1f359ca5ea1cd88b83c275a08f986569506ac18cb57cc5c1\"\n    },\n    {\n      \"path\": \"test-r2-resume2.start.json\",\n      \"bytes\": 2509,\n      \"sha256\": \"123aa9196745600e6cc34d0cdf89c7a583cc7ee9589faea843c36e8089da0189\"\n    },\n    {\n      \"path\": \"test-r2-resume2.termination.json\",\n      \"bytes\": 727,\n      \"sha256\": \"c490eae4e895804ee8866f84332fa3ea6e1afbe6ef7b2cb28e03db1aec8ab9fd\"\n    },\n    {\n      \"path\": \"test-r2-resume3.log\",\n      \"bytes\": 2317059,\n      \"sha256\": \"54520b4f2c8e0d802c5df5f23b399a47802c4b69d6a6e3af4aad1c9c22d293ba\"\n    },\n    {\n      \"path\": \"test-r2-resume3.start.json\",\n      \"bytes\": 2456,\n      \"sha256\": \"05d2d5776ee55d34dd62ddf66e9b7c6ff644a525094d06a894160cd64dea4795\"\n    },\n    {\n      \"path\": \"test-r2-resume3.termination.json\",\n      \"bytes\": 731,\n      \"sha256\": \"7d9e31a887546b8811b93fd3a007d1904b8b3fad68af8548d87bb156ee2e9ade\"\n    },\n    {\n      \"path\": \"resume3-phase2.json\",\n      \"bytes\": 3809,\n      \"sha256\": \"06c56888918dff148e406b3bb8e6d6feca911378d2df2291655dfaaa36e95d96\"\n    },\n    {\n      \"path\": \"resume3-seal-and-cache.json\",\n      \"bytes\": 12223,\n      \"sha256\": \"eab343874a0da60c6872850a80727fd6f86b10210d2f3d61bf0c1ad7c6bd9b13\"\n    },\n    {\n      \"path\": \"initial-r2-binary-observation.json\",\n      \"bytes\": 387,\n      \"sha256\": \"5540d006665697c8f913a30164fd869fa3fdbd9f0af9005405fba9d693a5912f\"\n    },\n    {\n      \"path\": \"r2-source-before-resume2.tar.gz\",\n      \"bytes\": 22664,\n      \"sha256\": \"2dfd6d6598ac9d3bc903635bc59b30c270c03dccfa03672b39fdccedf931eee4\"\n    }\n  ]\n}\n"
+    }
+  ]
+}
