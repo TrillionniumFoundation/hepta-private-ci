@@ -1,0 +1,224 @@
+{
+  "schema": "hepta.B67.check_bounds_only.delivery.v1",
+  "status": "SOURCE_REVIEWED_NATIVE11_AND_REQUIRED_FMT_PENDING",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author": "/root/native_review_r20",
+  "source_scope": "B67-04 input normalization only, applied on the independently actual-qualified R19+capture01 postimages. B67-06 and05 remain open.",
+  "precondition": {
+    "qualified_capture_result": {
+      "bytes": 122056,
+      "sha256": "6bf3e4c8565d9219b5755fd38b29adf87025ebc1cbc8f3546c676f63556cf490",
+      "git_blob": "85471294517ddb9eb0ce263c36ab280569f01cfc"
+    },
+    "qualified_capture_manifest": {
+      "bytes": 9973,
+      "sha256": "e4d05b101cbfbee768737acf6e7d90b67bcb8ade252486affee085127f74c253",
+      "git_blob": "525c1f710f25f71d0c8f62819d128ca0c2c4f60e"
+    },
+    "qualified_capture_review": {
+      "bytes": 14196,
+      "sha256": "f493efffdcb19191303e43471e64b0530f0365d7f6214f063adb74d09b540d51",
+      "git_blob": "e69f386c726f3e2fb9cd5d508bf18d68f2b8f488",
+      "normal_fullfetch": true
+    },
+    "base_research_commit": "f6d5c02486119978e146d2bfaa59567c45fba503",
+    "base_candidate": "edbd99b594a7fe724644e07802a4f64a35b9e5ed",
+    "baseline_file_count": 26,
+    "scope_not_live_branch_audit": true
+  },
+  "product_and_test_postimages": [
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "new": false,
+      "before": {
+        "bytes": 50922,
+        "sha256": "da576339448a0a9ac68b85e2e3365982e0eda1dd70d283d7b7950506531d63c7",
+        "git_blob": "edbd99b594a7fe724644e07802a4f64a35b9e5ed"
+      },
+      "bytes": 51303,
+      "sha256": "4800a8680bcfcad1332f157223a85c9c4abe9e3701081928a3cce058f156ccbf",
+      "git_blob": "212d8680220853f129a6568edecc569c81fb5fa7"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "new": false,
+      "before": {
+        "bytes": 7814,
+        "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24",
+        "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8"
+      },
+      "bytes": 7844,
+      "sha256": "e76beba4e8b883341f348d4b22e2be202829118d043594a6d847e95d4c3ac4dd",
+      "git_blob": "eb40da9047f5c3fb8d57a4f5d3e3bbec24399976"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "new": false,
+      "before": {
+        "bytes": 7615,
+        "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4",
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702"
+      },
+      "bytes": 7547,
+      "sha256": "1e763426b24e029225970284c744e65c87b2958ced12999d50ceadec3177ffca",
+      "git_blob": "bb04023ee9055f1eac85216a5c536d221e4dd328"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_check_input_bounds.py",
+      "new": true,
+      "before": null,
+      "bytes": 10696,
+      "sha256": "78be291f2fc102a0571c55e7cd6b551a7e3f1bd86ee038437668bb9be8c0b2b2",
+      "git_blob": "50a8d3bed9bda3534055b57879d98a519d8ae5d4"
+    }
+  ],
+  "patch": {
+    "bytes": 16554,
+    "sha256": "b472eaf6ee200ae1e360e2f1007db6315bd4d39b47418b4f0eaa9c1832ed9c5f",
+    "git_blob": "77239af3a67b731534015adb4b48d8b52f96e0e3",
+    "normal_fullfetch": true
+  },
+  "static_review": {
+    "bytes": 7430,
+    "sha256": "564f434c8d7ad1aa340c66da8905a4b14982d25c4908451e6267062dbd5364bf",
+    "git_blob": "4a29a6393b84086bdb8aa191a4429a30b22f3d79",
+    "normal_fullfetch": true
+  },
+  "carrier": {
+    "source": {
+      "bytes": 19354,
+      "sha256": "8ed7caf9a2abd007e79ced8d0590a165219e8c43b622b8df50ea8b64eba15b29",
+      "git_blob": "4a1f22523d2262f2c7332f20d32ea60ee62d5f42",
+      "normal_fullfetch": true
+    },
+    "worker": {
+      "bytes": 7327,
+      "sha256": "eb50dc0d982b3a8c632a052565ef273ea5cc58821c46f63d0494a8e74fc2b16c",
+      "git_blob": "8746267fac4275e622859e622881ef08f1468965",
+      "normal_fullfetch": true
+    },
+    "input": {
+      "bytes": 125838,
+      "sha256": "fb40a9dc8de5e0552ee3ef25acc33c149439646c1d607045e41c4d958b3df49f",
+      "git_blob": "fffc6e3c1c985a89941c6683add6f3a8ff6aec4e",
+      "normal_fullfetch": true
+    },
+    "request": {
+      "bytes": 154986,
+      "sha256": "f3650532863668ebbac83cb754c14a404ec143af1533fa4ff205cfce23573332",
+      "git_blob": "bc408a8cc748af3ab5e7d8cfc6c0cdd6e153d31a",
+      "normal_fullfetch": true
+    },
+    "idempotency_key": "ndu-b67-check-bounds-only-native-v1-8ed7caf9a2ab-fb40a9dc8de5",
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1",
+    "readonly_original_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-b67-capture-only-native-v1",
+    "only_ROOT_may_execute": true,
+    "native_executed_by_author": false
+  },
+  "gates": {
+    "old_positive": [
+      "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary",
+      "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution"
+    ],
+    "old_negative": [
+      {
+        "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+        "required_exception": "AssertionError",
+        "required_message": "input consumed beyond its bounded sentinel",
+        "actual_counter_expected": {
+          "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+          "kind": "outer",
+          "reads": 66,
+          "maximum_reads": 65
+        }
+      },
+      {
+        "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+        "required_exception": "AssertionError",
+        "required_message": "input consumed beyond its bounded sentinel",
+        "actual_counter_expected": {
+          "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+          "kind": "outer",
+          "reads": 66,
+          "maximum_reads": 65
+        }
+      },
+      {
+        "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+        "required_exception": "AssertionError",
+        "required_message": "inner sequence consumed beyond its bounded sentinel",
+        "actual_counter_expected": {
+          "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+          "kind": "inner",
+          "reads": 258,
+          "maximum_reads": 257,
+          "reported_size": 1
+        }
+      }
+    ],
+    "after_tests": [
+      "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+      "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary",
+      "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository",
+      "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+      "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order",
+      "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution",
+      "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+      "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+      "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+      "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+    ],
+    "required_counts": {
+      "old_positive_pass": 2,
+      "old_negative_required_failure": 3,
+      "after_pass": 11,
+      "allowed_skips": 0,
+      "after_counter_records": 8,
+      "unexpected_process_or_sandbox_entry": 0
+    },
+    "order": [
+      "Pinned original capture01 evidence,26 source and4 support identities; four actual tools",
+      "Two private27-file source fixtures; compile Python sources and worker",
+      "Old2 true positive boundary checks; old3 exact finite counterexample assertions",
+      "After11 exact selected/started/succeeded/stopped tests, zero errors/skips/xfails",
+      "Actual required codex-rs/just fmt in private Git fixture with exact four changed paths",
+      "Require every formatted byte equal the tested postimage; no test rerun",
+      "Original source/tools evidence unchanged; complete stdout/stderr and durable RESULT/MANIFEST"
+    ],
+    "budgets": {
+      "work_seconds": 180,
+      "publication_seconds": 200,
+      "H_timeout_seconds": 210,
+      "child_wall_seconds": 30,
+      "child_cpu_soft": 60,
+      "child_cpu_hard": 61,
+      "memory_bytes": 536870912,
+      "child_file_size": 16777216,
+      "child_open_files": 256,
+      "H_cpu_quota_percent": 100,
+      "H_nice": 15
+    },
+    "output_boundary": "Complete worker/formatter/bootstrap stdout and stderr. Actual finite ReadCounter/MeasuredSequence observations retained from unchanged constructors; tests forbid sandbox/Popen entry and never simulate successful strong isolation."
+  },
+  "decomposition": {
+    "candidate_new_normalizer_matches_original_review": true,
+    "candidate_direct_check_snapshot_replaced": true,
+    "candidate_run_bounded_and_resource_limiter_unchanged": true,
+    "candidate_bubblewrap_admission_unchanged": true,
+    "candidate_git_capture_remains_actual_qualified01": true,
+    "mutation_receipt_verifier_unchanged": true,
+    "sandbox_and_mutation_wrapper_deltas_are_original04_only": true,
+    "original_resource_limit_and_process_start_tests_not_relabelled_or_run": true,
+    "failed_0406_old_gate_remains_failed": true,
+    "after37_remains_unexecuted": true
+  },
+  "limits_of_claim": [
+    "Native behavior and required formatter have not run for this04 delivery.32 pure-JS source/identity/diff checks pass; seventeen carrier helper bodies are byte-identical to the just-qualified01 carrier.",
+    "The test module preserves original seven04 tests and adds four direct-entry/finite compatibility tests. Counter constructors are transparently observed; their actual next/getitem implementations are unchanged.",
+    "Positive cases intentionally stop at explicit admission/repository boundaries with typed errors. The worker fails on any Popen or Bubblewrap admission attempt, so no successful sandbox evidence can be fabricated.",
+    "A passing gate qualifies finite input-call and accepted-shape bounds only. Arbitrary Python iterator,Sequence or encoding methods can still block within one call; whole-controller time control remains05.",
+    "Actual default just fmt must run; existing formatter routing excludes these tools paths. No full-tree/Python formatting coverage claim.",
+    "No limit increase, permission change, namespace setting modification, dependency install, H launch or Git ref change is included."
+  ]
+}

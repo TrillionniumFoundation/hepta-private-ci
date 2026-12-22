@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.CE01.ROOT-native-preflight.v2",
+  "final_delivery": {
+    "bytes": 3737,
+    "sha256": "f6fa66929ded479fb348208325cb0ae8f7ed6d35614a91089fdbc83ee4adf13e",
+    "git_blob": "c7b5c82a6ca52758e1f0b4eae95509520cc86c12"
+  },
+  "final_request": {
+    "bytes": 390421,
+    "sha256": "ea12b052bef3591d6eb0f74607e15f533da5277adeeafb0d679b1fa2b99941da",
+    "git_blob": "11fe87c9f861f93d2bac18ab9d8377ebf8d04db3",
+    "normal_fullfetch": true
+  },
+  "exact_original_stdin": {
+    "bytes": 342429,
+    "sha256": "e5df3bb64122673ed04595342c8524a2c2f800f3546971773f09d4df33f5d122",
+    "git_blob": "36b41597d58c7f3a56a7c8c47f0389aff49b7439",
+    "normal_fullfetch": true
+  },
+  "source_carrier": {
+    "bytes": 26086,
+    "sha256": "a6668e9d58091f10a6c5d7caf81ed1787934e82e0e48cb2ca1c007c5a27a1dce",
+    "git_blob": "4d1cab1884aece10498d2c1fede0ff04c5b378f9",
+    "normal_fullfetch": true
+  },
+  "source_worker": {
+    "bytes": 6613,
+    "sha256": "20a4ff91a7bdedb2d91a285eec3bd02044ea7152031400a85b5144c1968d9768",
+    "git_blob": "4372f33e778329a3506c2b81866fad0d211f7ad1",
+    "normal_fullfetch": true
+  },
+  "source_peer": "9344bd9ebce47b1c2c3d51bae1c89fb69b9e297e",
+  "native_peer": {
+    "bytes": 19356,
+    "sha256": "857c0bce82646489d54923f6833b6fdaa0f9f0d27f3b616ce1a27fd115f4ac3f",
+    "git_blob": "6893f412438cf043ff4fac745fe5b7eb25f10c93"
+  },
+  "ROOT_whole_carrier_worker_and_patch_review": true,
+  "ROOT_actual_static_reexecution": {
+    "schema": "hepta.R21.CE01.native-static-check.v2",
+    "checks": 231,
+    "source_counts": {
+      "baseline": 19,
+      "support": 5,
+      "payloads": 8,
+      "control": 23,
+      "after": 23
+    },
+    "rust_closures": {
+      "control_data": [
+        "tools/hcsn/reflected_network_20261221/data.rs",
+        "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+      ],
+      "control_direct": [
+        "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+        "tools/hcsn/reflected_comparison_20261221/batch.rs",
+        "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+        "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+        "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+        "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+        "tools/hcsn/reflected_comparison_20261221/records.rs",
+        "tools/hcsn/reflected_comparison_20261221/training.rs",
+        "tools/hcsn/reflected_network_20261221/data.rs",
+        "tools/hcsn/reflected_network_20261221/network.rs",
+        "tools/hcsn/reflected_network_20261221/reverse.rs",
+        "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+        "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+      ],
+      "after_data": [
+        "tools/hcsn/reflected_network_20261221/data.rs",
+        "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+      ],
+      "after_direct": [
+        "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+        "tools/hcsn/reflected_comparison_20261221/batch.rs",
+        "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+        "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+        "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+        "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+        "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+        "tools/hcsn/reflected_comparison_20261221/records.rs",
+        "tools/hcsn/reflected_comparison_20261221/training.rs",
+        "tools/hcsn/reflected_network_20261221/data.rs",
+        "tools/hcsn/reflected_network_20261221/network.rs",
+        "tools/hcsn/reflected_network_20261221/reverse.rs",
+        "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+        "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+      ]
+    },
+    "changed_Rust_formatter_paths": [
+      "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+      "tools/hcsn/reflected_network_20261221/data.rs",
+      "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+    ],
+    "old_positive_test_methods": 4,
+    "old_negative_semantic_methods": 6,
+    "after_test_methods": 10,
+    "expected_old_feedback_subtest_errors": 4,
+    "H_request_dispatched": false,
+    "Python_or_Rust_native_executions": 0,
+    "scope": "Pure JS identity, graph, plan, and source-text consistency checks. Not Python syntax compilation or native execution."
+  },
+  "old_rounded_JSON_input_rejected": true,
+  "exact_raw_shift_integer_tokens": [
+    "1073741824",
+    "18014398509481984",
+    "36028797018963968",
+    "-36028797018963968"
+  ],
+  "stdin_preserved_as_exact_string": true,
+  "installed_rustc": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 448,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 448,
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+    "size": 646032,
+    "version": "66306:31890823:646032:1793860989303423920:1793860992367549940"
+  },
+  "installed_rustfmt": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 448,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 448,
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "sha256": "342c3d56e8958da0b108108a39e37ceac64ebdd42e6eefafa237d219e5b7eb0c",
+    "size": 5288720,
+    "version": "66306:31732033:5288720:1793860537607614192:1793860537710219652"
+  },
+  "actual_native_compile_tests_fmt_pending": true,
+  "old_native_request_dispatched": false,
+  "source_native_root_freshness_checked_by_carrier": true
+}

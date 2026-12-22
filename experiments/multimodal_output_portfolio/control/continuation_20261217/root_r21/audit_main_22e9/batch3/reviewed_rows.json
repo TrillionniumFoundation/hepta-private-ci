@@ -1,0 +1,442 @@
+[
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_bootstrap.py.in",
+    "git_blob": "7338a5430dab0dba2a9d6c82cb1d3e4f31b40d03",
+    "bytes": 6067,
+    "mode": "100644",
+    "category": "python_source_template",
+    "review_note": "Full template read. Bounds the base64/zlib payload before execution, verifies complete file manifest and fixed protocol, creates a fresh private output directory, writes/fsyncs owner-only files, then execs the pinned runner in the same process. Separates bootstrap and remaining runner CPU/wall budgets. Packaging and bounded bootstrap are not model-quality evidence.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_twig_replication_20261221_0b80/transformer/cloud_bootstrap.py.in",
+    "git_blob": "8f39f27f8f2a81da949426a2bf24ed0f75216f9c",
+    "bytes": 6085,
+    "mode": "100644",
+    "category": "python_source_template",
+    "review_note": "Full template read. Same bounded unpack/manifest mechanism under the larger Twig fixed resource envelope; the monotonic bootstrap start is retained for the remaining total budget. No new model operation occurs in the template. Runtime/native qualification of a freshly rendered template was not performed.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/build_cloud_source.py",
+    "git_blob": "fe7f3956e6821a6dc5edf33e10de7ac96218f7bf",
+    "bytes": 3235,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full builder read. Packages the exact CoreTab fixture source and inputs, replaces four exact template placeholders, bounds generated source and payload, and uses AST parse when actually run. It prepares a replay artifact, not a training procedure or a fresh test-set result.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_twig_replication_20261221_0b80/transformer/build_cloud_source.py",
+    "git_blob": "624cb66952e75c31a2e5b328b63336ee5c8a7fce",
+    "bytes": 6763,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full builder read. Packages the Twig source, 71 inputs and fixed protocol, including the published 51 parameter identities/46 edits. The builder enforces payload/source sizes and substitution counts. Declared edit counts and parameter identities do not establish neural quality or compatibility with the Hepta forward process.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/source/corewsp/__init__.py",
+    "git_blob": "2d8fea45863f38d49fa4e9285553149051ba661f",
+    "bytes": 94,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full four-line package initializer read; exposes the concrete local CoreWSP components. No hidden model training or evaluator selection is present in this initializer.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/source/corewsp/contract.py",
+    "git_blob": "3ddc55af285c416d34d126622f3c08dc3225009a",
+    "bytes": 3902,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full contract read. AST import/name checks constrain the fixture's submitted builder before exec; they are not a complete semantic no-fitting proof or a process sandbox. The fixed actual fixture is reviewed separately and wrapper qualification relies on pinned bytes and actual resource limits.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/source/corewsp/network.py",
+    "git_blob": "bcc22b76d505f7c90f57683bf6e1bad0cfe7aebe",
+    "bytes": 8243,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full network codec/forward read. Five declared preprocessing kinds, ReLU layers, one final logit, shape/finite checks, and parameter counting map saved networks to actual NumPy execution. These bounded tabular formats do not implement text/audio/image/video encoders or an all-modal shared policy.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/source/corewsp/rounds.py",
+    "git_blob": "6d46574fabd54df8ee64c0610f77e5de5c7120da",
+    "bytes": 3644,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full rounds evaluator read. Five folds use other-fold builders and held-out scoring, followed by the full-data build; soft AUC excludes self-pairs and handles ties. Builder elapsed-time rejection is post-call, while the actual replay wrapper supplies the external limit. The fixed wrapper validates labels.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/fixture/program.py",
+    "git_blob": "9766d14e3686706a5f7b45828f1d2b6c4931eb70",
+    "bytes": 4933,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full fixture program read. Four fixed churn rules use feature gaps and smoothed class log-odds, producing three ReLU hidden units, 34 weights and 19 nonzeros. The implementation consumes labels and explicit feature semantics; it is not an information-free parameter discovery claim.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/inputs/official/tests/test_rounds.py",
+    "git_blob": "d5aa63fea8ece0872a71ebde24e5c4df33148a0a",
+    "bytes": 3521,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full official rounds tests read. Distinguishes pinned official inputs from fixture-compatible behavior. Original missing-fixture skip branches do not count as native acceptance here; the concrete replay wrapper binds and validates all required inputs.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/run_fixture_once.py",
+    "git_blob": "881b46417127b148513d420b323a2d1c78a3bb08",
+    "bytes": 27538,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 548-line actual CoreTab replay read. Verifies protocol/source/input/profile identities, invokes the original rounds evaluator once with six builds/five forwards, records original arrays and predictions, and retains actual operation counts. It reproduces fixed fixture/development evidence, not fresh holdout performance or a global NDU controller. Output budget is charged before writes; the wall alarm remains through archive/publication.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_twig_replication_20261221_0b80/transformer/run_transformer_once.py",
+    "git_blob": "b09ae36ad74981f8eeda059438c68fa1f666d73e",
+    "bytes": 17523,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 359-line actual Twig replay read. Pins 71 inputs and existing Python/NumPy, observes original replay functions, and verifies exact float32 word-level restoration for 51 identities, 46 edited programs and 38,011 nonzero words. Graph tensors remain opaque and no inference-quality check is claimed. An upstream StringIO is capped after capture; this is not a general pre-allocation output-bound helper.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-rea-and-exploring-contracts-20261221-0b80-r1/rea/source/src__model__ModelHeaderReader.ts",
+    "git_blob": "7a3a2c94b6961cbd29997ff03eb778bd658f29d0",
+    "bytes": 6619,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full streaming ModelHeaderReader read. Validates safe offsets/bigint lengths and bounded header/prefetch use, streams whole-file identity, enforces cancellation/read coverage, and rejects unconsumed prefetched bytes. It reads artifact structure, not weight meaning.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-rea-and-exploring-contracts-20261221-0b80-r1/rea/source/src__model__SafetensorsHeader.ts",
+    "git_blob": "52e1e45c3cd5af28e0dd6ea4420db71017035c3e",
+    "bytes": 13666,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 411-line SafetensorsHeader read. Strict UTF-8 and JSON duplicate/surrogate/depth checks, bounded reports, bigint dimensions/offset arithmetic, typed storage sizes and contiguous extent validation. Unknown dtypes are explicitly not interpreted. Header correctness does not prove inference-runtime compatibility.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/hepta-wsp-rea-and-exploring-contracts-20261221-0b80-r1/rea/source/src__model__ModelArtifactProvider.ts",
+    "git_blob": "ff98164b31a339b1c7050cd8c779fcd31d5598a0",
+    "bytes": 19583,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 567-line ModelArtifactProvider read. One active inspection, file identity snapshots, typed primary/cleanup failures with partial observations, bounded tensor/report metadata, and full/header identity accounting. Explicit tensor_data=not-interpreted and no model-behavior/compatibility claim; this cannot close the encoder/runtime bridge.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/cloud_body.py",
+    "git_blob": "51144107d861e9f915a226ddb2d943ab87afdf1b",
+    "bytes": 21364,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 388-line CUDA driver read. Actual pinned source and original Torch/NumPy implementations are used; gradients/Adam and checkpoint artifacts are instrumented, restored, and scored. Candidate selection includes the unchanged parent and uses only the frozen tuple (training CE, bitwise changed count, grid index). Only four support families are run; this is not all imported LoRA/rule-generated references. Whole archive member capture and late publication limits are not generic bounded-loader guarantees. Nonatomic final-name save participates in SCAN-PUBLISH-01.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/cpu_body.py",
+    "git_blob": "84956df001310f3e88718b7b41a3fa161624e3cd",
+    "bytes": 21087,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Complete 7-add/12-delete body diff read and exact replay against the fully read CUDA body. Changes are the fixed CPU device/thread settings and no-op CUDA synchronization/metadata. Selection/evaluation semantics and the final-name publication issue are retained.",
+    "method": "complete exact-replayed source diff against fully reviewed predecessor",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/reduced_cpu_body.py",
+    "git_blob": "c4954354fcc63b1741dc6b88e1573189a078e64b",
+    "bytes": 20838,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Complete 34-add/35-delete body diff read and exact replay against the CPU body. Cached public sources are reverified; live counters use atomic temp replacement. Training uses explicit denormal flush while NumPy scoring restores ordinary mode. The reduced run has only two ten-step candidates per family. The final family-selection JSON still uses the original nonatomic save.",
+    "method": "complete exact-replayed source diff against fully reviewed predecessor",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp.py",
+    "git_blob": "f0ff6a716272b65b69496127e9291442961229d9",
+    "bytes": 105192,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "All three generated literal configurations parsed with a strict Python-literal parser; full executable suffix is byte-identical to the reviewed CUDA body. The embedded 558-row source manifest and frozen protocol are compared in full with their saved pinned artifacts. This verifies the actual generated entry source without crediting 558 upstream semantic reviews.",
+    "method": "all literal configurations parsed and reviewed; full body byte-identical to fully reviewed source",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp_cpu.py",
+    "git_blob": "c24637c3f164d1d6ab9d58b2c49a06a441ffa0f8",
+    "bytes": 105687,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "All three literal configurations parsed and full executable suffix exactly equals the reviewed CPU body. Full frozen protocol/source-manifest binding is checked. Actual runtime calls remain the same ones audited in the CPU body; no synthetic numerical execution is substituted.",
+    "method": "all literal configurations parsed and reviewed; full body byte-identical to fully reviewed source",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_reduced_scan_bp_cpu.py",
+    "git_blob": "e7582e97b738672cb58b6570e1f0fcac1423f4b2",
+    "bytes": 107117,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "All three literal configurations parsed and full executable suffix exactly equals the reviewed reduced CPU body. The explicit reduced grid, denormal numerical contract, input reuse and resource amendment are preserved. Full source/protocol identities are checked; no native execution was performed by this audit.",
+    "method": "all literal configurations parsed and reviewed; full body byte-identical to fully reviewed source",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/parallel_frozen_family_readout.py",
+    "git_blob": "56ad0b73628521974bb28c6082bd2e5b8860dcd5",
+    "bytes": 5411,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full concurrent family-readout source read. Each family is scored only after its own frozen selection appears, with no feedback into the fitter. However is_file() followed immediately by read_bytes()/json.loads() is not a completed-publication barrier when the producer creates the final name before writing: SCAN-PUBLISH-01. This is a source-proven possible reliability failure, not an assertion that the archived interruption was caused by it.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/verify_saved_candidates.py",
+    "git_blob": "d1aef9fccb33d7e2d7c9f35181f36b0776653c65",
+    "bytes": 4393,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full saved-candidate verifier read. Reloads saved parameter artifacts, checks identities and changed-coordinate counts, and binds historical test/cache identities. Official selected winners equal the parent and reuse its prior cache; it explicitly leaves the changed same257 test readout unmeasured at this stage.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/same257_readout/readout.py",
+    "git_blob": "ffca024ebdca66d96011dbfe2fa7d51c2091b075",
+    "bytes": 6762,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full actual same257 readout read. Pins restored 257-coordinate before/after values and original sealed/cache data; only child forward calls are allowed and recorded, while base inference is rejected. The actual saved result is reviewed separately. No parameter fitting or candidate selection occurs. Final result publication is outside the in-process alarm and depends on outer supervision.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/upstream/weightcode/common/identity.py",
+    "git_blob": "669fa9f965b6b36dd249dcfe10899f40f49e3f94",
+    "bytes": 3213,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full canonical-parameter persistence helper read for functional identity and interoperability. Includes dtype, shape and C-order bytes, allow_pickle=False loading, and temp write/reload/equality/rename. Numeric != changed counts differ from the driver's explicit bitwise count. No cryptographic strength or attack analysis was conducted.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/upstream/weightcode/baselines/fit/seqgrad.py",
+    "git_blob": "b10356ea66ca4a5a1cc49a8dcc8224431c9f42c3",
+    "bytes": 15834,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 308-line seqgrad read. Rebuilds the actual shared Transformer, checks Torch/NumPy parity on fit rows, applies full-batch Adam to named tensors/masks with weight_decay=0, exports real checkpoint parameters, and checks frozen entries. E5 optional norm rescaling is separate from the custom SCAN driver's lifted norm constraint. Finite fit-row parity does not establish all-input arithmetic equivalence.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/upstream/weightcode/models/transformer.py",
+    "git_blob": "058e42d1100bb67e9ddc0c444a80dd92428e5cb8",
+    "bytes": 13902,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 330-line Transformer read. Real pre-LN bidirectional encoder, pad-key masking, shared embedding/attention/MLP/head parameters, strict key loading, float32 export and public layer list. Head count/pad identity are external configuration, not inferable from shapes. This implements token-row outputs, not autoregressive all-modal generation or Hepta global output-portfolio control.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/upstream/weightcode/baselines/fit/scanrefs.py",
+    "git_blob": "ffdba0601512317c752447783af2c406c51ecc59",
+    "bytes": 42017,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 735-line scanrefs read. Concrete full/embedding/row, sparse, LoRA, LwF/L2SP and rule-generated implementations; deterministic GPU configuration and CPU/device fit-row parity. Sparse masks and replay penalties are tied to fit evidence. Grammar-generated overlap is disclosed and separately reported. The current custom driver executes only four named families, so availability of other implementations is not experimental coverage.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/upstream/weightcode/evalkit/scanskill.py",
+    "git_blob": "d62190ef41627f80cc77042bbd2095c0cabc492f",
+    "bytes": 46539,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full 842-line scanskill evaluator read. Reconstructs fixed instance/evidence, separate new/old splits, gated parent and headroom, recorded identities and active index. Original oracle selects by fixed-minus-broken counts on V_check; readout reports sums of per-part accuracy changes on V_select. The custom driver intentionally uses training CE instead. These distinct finite metrics do not constitute the requested dynamic global NDU objective.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_risk_hinge_compiler_20261221_0b80/bound.core.json",
+    "git_blob": "01b70574f197797c7639e8abc83f5d3362cf72b3",
+    "bytes": 5149,
+    "mode": "100644",
+    "category": "declarative_HIA_Core",
+    "review_note": "Full bound CoreJSON SSA read. Sanitizes out-of-domain u32 inputs, computes the hinge, widens to u64, applies exactly 30 doublings and a fixed bias, then selects the reserved invalid sentinel. Mathematical range and finite-case checks were previously archived; no actual bound candidate/emit/verify/evaluate chain is confirmed.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_risk_hinge_compiler_20261221_0b80/odd.core.json",
+    "git_blob": "2de85745b270bcd551fba84bd5223b747fe0a4a1",
+    "bytes": 3883,
+    "mode": "100644",
+    "category": "declarative_HIA_Core",
+    "review_note": "Full odd-v1 CoreJSON SSA read. Sanitizes invalid inputs and builds 35*loss_code and 55*hinge by exact u64 addition chains before the fixed bias. Saved base_program byte identity is checked against this exact file. The final machine-refinement proof remains UNKNOWN; no native/VM evaluation is credited.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_risk_hinge_compiler_20261221_0b80/odd_v2.core.json",
+    "git_blob": "bd1b5f30540f9519375053ba02ba3ccb82d80b03",
+    "bytes": 3427,
+    "mode": "100644",
+    "category": "declarative_HIA_Core",
+    "review_note": "Full odd-v2 CoreJSON SSA read. Uses 5*(7*loss_code+11*hinge) in u32 before widening; on the stated domain every nonnegative prefix is at most 246415360, below 2^32. Same workload and required final-image proof are retained. Base-program binding is checked; UNKNOWN does not satisfy the obligation.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_risk_hinge_compiler_20261221_0b80/odd_v3.core.json",
+    "git_blob": "1b47d452c48e7304b43af4ccae45bd2d6e859597",
+    "bytes": 3398,
+    "mode": "100644",
+    "category": "declarative_HIA_Core",
+    "review_note": "Full odd-v3 CoreJSON CFG read. The invalid block immediately returns the sentinel; the valid block receives exact block arguments and computes the same bounded factored value as v2. Exact raw file SHA matches the saved proof subject's base_program identity. The final return/abort/caller-byte refinement remains UNKNOWN.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_risk_hinge_compiler_20261221_0b80/Hepta_Risk_Hinge_Native_Proof_Status_20261221_0b80_ZH.md",
+    "git_blob": "57d6fa1aa45b9e937cac30ad2c1f3a73dd6d3c04",
+    "bytes": 8691,
+    "mode": "100644",
+    "category": "other_document_data_or_artifact_unclassified_by_semantics",
+    "review_note": "Full saved HIA status report read against actual odd-v3 receipt and later exact checks of all three receipt bindings. Correctly separates completed-but-UNKNOWN final proof obligations from the unresolved bound context request. Native/VM/model/DP counts remain zero. Saved binary/query bytes and any new execution require separate recovery and qualification.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_cpu_supervisor.py",
+    "git_blob": "870395dac78da493220950c2225226e43a90b185",
+    "bytes": 1898,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full fixed CPU supervisor read. Pins the generated source, preserves raw streams and real direct-child exit/time/resource receipt, allows TERM then KILL on timeout. It is a single direct-child wrapper with unbounded final wait and no process-tree/log-size guarantee; no generic B67 controller closure is inferred.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_reduced_cpu_supervisor.py",
+    "git_blob": "a82507467934b66ceffc98c4ee723eb029a15bd7",
+    "bytes": 2654,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full reduced supervisor read. Derives remaining original event budget from the first protocol file mtime, signals the child before the epoch deadline, then kills and records actual costs. Uses wall clock plus file mtime and direct-child ownership only; it does not implement a fresh monotonic whole-tree deadline service.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/same257_readout/supervise.py",
+    "git_blob": "d5b3152932982011a868050342c1e14df203273f",
+    "bytes": 1695,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full one-shot same257 supervisor read. Preserves source identity, direct-child exit and resource costs with 340-second alarm and 360-second nominal outer limit. It records CPU-cap metadata while the child implements its own limit. Not a universal process-tree/output-bound helper.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/diagnose_cpu_denormals.py",
+    "git_blob": "a901b77ffe68de7e0a1f916a43d0bebc16bbaa63",
+    "bytes": 2646,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full denormal diagnostic read. Uses only pinned 65-row fit evidence, two actual forward/backward passes and no optimizer or test arrays; records both gradients and their difference. This supports a disclosed numeric-mode decision, not model-quality evidence or full equivalence of training modes.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/prepare_assets.py",
+    "git_blob": "bd30418f77046735224a5ac7684d862577dad70b",
+    "bytes": 6947,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full asset preparer read. Copies all manifest-pinned upstream files and public checkpoint, reconstructs official splits, verifies split/content identities and original forward/checkpoint, and records archived/current-schema differences without rewriting task metadata. It is preparation only, with zero training or new forward calls.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/freeze_cloud_protocol.py",
+    "git_blob": "75d23c07120c7bb7ee42cc2cff2065834dafa738",
+    "bytes": 7069,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full original freezer read. Freezes four support families, eight checkpoints per family, train-CE selector, fixed retrospective test, resource profile and all information-budget limitations before producing the actual generated script. Explicitly records mismatch from original dev-selected CLI, previously exposed inputs, unmatched information budgets, and support discovery.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/freeze_reduced_cpu_protocol.py",
+    "git_blob": "8132fae66dc788dd2148fd2f6e41c8b0935c312a",
+    "bytes": 6352,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full reduced freezer read. Reduces to two ten-step candidates per family after retained resource failure, adds explicit denormal mode and before/after counters, reuses verified sources, and preserves the original full-grid interruption. The source rewrites are exactly compared with actual generated/body bytes; it does not claim a tuned upper bound on backpropagation.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/package_results.py",
+    "git_blob": "541d9c69fef833290c0473ddbb0377572033cc53",
+    "bytes": 7799,
+    "mode": "100644",
+    "category": "recognized_executable_source",
+    "review_note": "Full evidence packager read. Retains failed cloud plans, interrupted original grid and independent readout, actual reduced training and once-only changed-child scoring. Its final comparison explicitly disclaims full official-grid/CLI, matched information or norm budgets and general impossibility. Hardcoded completion counts are checked against the fixed saved result in this audit; this is not a general verifier.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/training_process/result.json",
+    "git_blob": "e1ab7117a7921f94380866a0c613e2e8aca3891f",
+    "bytes": 4521,
+    "mode": "100644",
+    "category": "other_document_data_or_artifact_unclassified_by_semantics",
+    "review_note": "Full actual reduced training result read. completed=false because a frozen-wall TimeoutError occurred at final_score/base. Saved started/completed optimizer and backward counts are each80; all90 Torch forwards completed, but the attempted base NumPy score did not. The interrupted scoring is not reported as a completed experiment or zero cost.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  },
+  {
+    "path": "research/wsp_scan_backprop_comparison_20261221_a467/same257_readout/RESULT.json",
+    "git_blob": "70bbe1140486425698b5bcbda1283be1d2a9a1be",
+    "bytes": 3055,
+    "mode": "100644",
+    "category": "other_document_data_or_artifact_unclassified_by_semantics",
+    "review_note": "Full actual once-only same257 result read. completed=true with15 child forwards/3568rows, zero base forwards, gradients and updates. New exact match remains0/2568 and old remains0.996/1000; joint exact-match gain is0 while new token accuracy falls. This is one fixed selected child on a retrospective set, not a claim that all gradient methods fail.",
+    "method": "entire source or artifact text read with actual caller/context reasoning",
+    "native_qualification": false
+  }
+]

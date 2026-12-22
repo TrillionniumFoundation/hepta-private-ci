@@ -1,0 +1,316 @@
+{
+  "schema": "hepta.N10.native-adapter-and-outer-independent-source-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "decision": "SOURCE_GATE_PASS_FOR_QUALIFIED_SYNTAX_AND_FUTURE_SINGLE_WARM_AFTER_ACTUAL_POSITIVE_PRIVATE_RETURN",
+  "blocking_source_findings": [],
+  "required_source_changes": [],
+  "current_DEL": "cf168d40796320b57c121a8c68d6a410e3aa29a7",
+  "supersession": {
+    "old_outer": "eab7e8a5c87bf3a9351a820674f41feb350eccd8",
+    "final_outer": "b28d8e3748931d9a1fc1d47afa2b35baaaabbeff",
+    "exact_delta": "Only adds actual sys.flags.isolated==1 and sys.dont_write_bytecode requirements, corresponding to -I -B. Independently compared complete old/new source.",
+    "final_template": "aa61e1a47448821eee4e4e4344d9931222c57a5b",
+    "final_plan": "a2d7c72c7d54088e923f4df011d22054fe31df94"
+  },
+  "readset": {
+    "adapter": {
+      "bytes": 30633,
+      "sha256": "d1c037dfd0079b796b503f6f9971244275fe5e288558cbbcb9af276688cb0115",
+      "git_blob": "91967c607774cb229d94992d963b133250d46896"
+    },
+    "outer_v2": {
+      "bytes": 11458,
+      "sha256": "368ab204b62fc902b46b32a7e0ffa9c56014478a758ca82be75a6139039c9d4a",
+      "git_blob": "b28d8e3748931d9a1fc1d47afa2b35baaaabbeff"
+    },
+    "template_v2": {
+      "bytes": 6557,
+      "sha256": "b7862a31debc8a5ffd8e7e7bb00dade551973aa91c79da8da525655a5536aace",
+      "git_blob": "aa61e1a47448821eee4e4e4344d9931222c57a5b"
+    },
+    "integration_v2": {
+      "bytes": 8087,
+      "sha256": "1ef7e85f8df1e95b3c06163067209f94e69771b91c264a3f19cfde1b76ec1dd5",
+      "git_blob": "a2d7c72c7d54088e923f4df011d22054fe31df94"
+    },
+    "DEL": {
+      "bytes": 5808,
+      "sha256": "fd7d4b8aae5c16e9bb1baaf087a808a27baca939f8221ea065c3c7ecfd85c4e3",
+      "git_blob": "cf168d40796320b57c121a8c68d6a410e3aa29a7"
+    },
+    "guard_checker": {
+      "bytes": 4732,
+      "sha256": "34b4ce4d6299d243db8a549502790f5bdcf6d062a5c93e4ce35cd11a83a71a98",
+      "git_blob": "c6bc43de715f583b64396a490be776a553fe98b5"
+    },
+    "guard_result": {
+      "bytes": 40699,
+      "sha256": "3ad529565a48fc1cc4669270c1d0c03057cb14fe888daa2c4579213dfb1a285a",
+      "git_blob": "e437ff738622356173d916773ddc0c39a3510c5e"
+    },
+    "stage": {
+      "bytes": 1964,
+      "sha256": "40cdd84f71fe2c78b4c144946a628ab0a5993ed3442a3c8a44e589c539e7b6e3",
+      "git_blob": "9d38feb4cac534dbb367abe8044bd22c48405052"
+    },
+    "n8_input": {
+      "bytes": 23302,
+      "sha256": "e2c4ac6f5bb44ac9e0995234b43ec2e40b1c25cf626e7996f0f2e3abea102c1d",
+      "git_blob": "6ffb85f328727b6389f2fa0d75082b80024d2782"
+    },
+    "n8_result": {
+      "bytes": 10223,
+      "sha256": "533ff6219c36878499d79708f595f7acec1cc536684ddcebf473ee5560884f7e",
+      "git_blob": "1c4dfc93dd9f033c428f5b3d43069e632e2471ac"
+    },
+    "n8_manifest": {
+      "bytes": 16262,
+      "sha256": "674b09b38d5d67d89047529402b857d81362af91f789414920695257a2f9e3bc",
+      "git_blob": "50eccd0d318f7391aa3c7cc78b13b9702c7e6681"
+    },
+    "n8_runner": {
+      "bytes": 45649,
+      "sha256": "0a17997807e60adec5aca8b0a275646e29ff225061004ba155fb9fad765dd053",
+      "git_blob": "1c147b8f767c7535b8a5eb64a1b8d9e67cc4e359"
+    },
+    "core": {
+      "bytes": 28275,
+      "sha256": "6ae7c4acf611cb07c0042fc02e143035b063e71257d60b943192d31c1ad45419",
+      "git_blob": "76bcbba8c8005233c99e9fa951f1c01b3b3845fd"
+    },
+    "path_api": {
+      "bytes": 10586,
+      "sha256": "978c9bdccda8f2c63d926663b2adb5460f37392c172c0e0603cb6c39d15e581a",
+      "git_blob": "ffe32fa413693cd58a51a855a6b2ca196ca908fe"
+    },
+    "original_runtime": {
+      "bytes": 36914,
+      "sha256": "1ba7eb6d194f7dda8b81bb7234ab5c4f4e6d960c3e68cd89ee0f4dc5836b0a22",
+      "git_blob": "9f8b919a392d5c6988f5ba4410a07c72064e3b77"
+    },
+    "common_actual_family.py": {
+      "bytes": 23859,
+      "sha256": "ab142aa7665a8c055edee18ab4fef54b4b7df992d3e4e7e16f9f54bff68cca3c",
+      "git_blob": "35384a095f39808457a898214500b093fe51d431"
+    },
+    "common_seed_admission.py": {
+      "bytes": 13684,
+      "sha256": "8999ef0001b58a2507b510adc2285c20a4290186bb0b3e443e422fb90581cb09",
+      "git_blob": "9ceb8b179ecad17e381749344f3f3d5d76789538"
+    },
+    "neural_media_model.py": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "actual_ndu_assessment.py": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "private_caller": {
+      "bytes": 9538,
+      "sha256": "9a01de6b988a4948cd4be0b3f9d038a8685e36210179d8380820a5908930aef2",
+      "git_blob": "9d8acaa3ed57a99f712e1ab4a99b54eefbb738f4"
+    },
+    "private_solver": {
+      "bytes": 31441,
+      "sha256": "76ef32f5a39d14a3eba23f777610cf5f5ac47c4b8e44e9351495e919e707bfb5",
+      "git_blob": "3455be95acf98f06ff1814f1c9246f6c37f17593"
+    },
+    "private_material": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    "private_target": {
+      "bytes": 292301,
+      "sha256": "8d8d4e065830de7727abbcb07a5777ba5a3460a3cd8d9a9301d833cc88e333b6",
+      "git_blob": "3211d148594d8a673e38296afcc299bc0f88cdb8"
+    },
+    "private_protocol": {
+      "bytes": 15695,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "git_blob": "e5653e658f56e6eacdb22a832d95342df09b687a"
+    }
+  },
+  "scope": {
+    "full_new_reads": [
+      "469-line adapter",
+      "203-line final outer",
+      "complete pending template and cold/integration plan",
+      "complete80-line JS checker and structured result"
+    ],
+    "inherited_semantic_sections": [
+      "runtime admission/read/write/postimages/CPU/wall/phase/private-tmp/bank-decode",
+      "N8 source loading/archive/path/cached-actor/fee/actual_endpoint",
+      "core full policy layout/norm/byte write/actual F32 law/full generator/96 quality and fees",
+      "whole target-free path API",
+      "family configure/Capture/archive",
+      "whole common seed admission",
+      "original model policy/from_checkpoint",
+      "assessment law reconstruction/snapshot/all96"
+    ],
+    "prior_numeric_peer": "64fa74ab64ad5bf89a2356ad1cbe38d5c772e4b8",
+    "old_evidence_metadata": "Full fixed N8 RESULT/MANIFEST,13 relevant artifact pins and8 inherited archive identity links verified; this peer did not newly fetch all old archive bytes or replay them.",
+    "H_calls": 0,
+    "native_jobs": 0,
+    "Python_compile_or_execution": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "Git_ref_mutations": 0
+  },
+  "executed_checks": {
+    "receipt": {
+      "bytes": 7006,
+      "sha256": "8a77cbe6823e451f82729c3aa7a2370a39cfb18fefa0180d3ee7b9d3f4f177d4",
+      "git_blob": "4068c4de3d5c4d7b640cd3e86ca2407e5a4a9b47",
+      "normal_fullfetch": true
+    },
+    "count": 63,
+    "all_passed": true,
+    "scope": "Fresh JS whole-byte identity, exact JSON cross-record relations and finite operation/guard arithmetic only. No Python,adapter,model,native or provider execution.",
+    "original_sources": 26,
+    "total_sources": 29,
+    "old_manifest_files": 122,
+    "full30_guard_rows": 33120,
+    "total_planned_model_calls": 1480,
+    "total_planned_codec_routines": 3648,
+    "total_planned_codec_decodes": 1056
+  },
+  "findings": [
+    {
+      "area": "Pending request and source closure",
+      "status": "pass",
+      "detail": "Outer and adapter require phase warm and frozen_actual_positive_private_return. Shipped template has null private-return pins and an explicitly nonexecutable pending state; it fails before Torch/bank decode. Original26 plus adapter,outer,private-protocol are29 unique syntax-qualified sources. No optimizer,baseline rerun,fallback candidate or nested native/provider dispatch is invoked."
+    },
+    {
+      "area": "Whole actual private return and double success",
+      "status": "pass",
+      "detail": "All eight roles result,attestation,resources,payload,router,manifest,provider_terminal,root_admission are wholly read and hashed. Top-level caller.success is True,status is F64_proposal_pending_original_native_gate,and final_phase is numerical_returned. Nested numerical_result separately requires successful status,true success,whole original metric/journal predicates and final parameter guard. A nested diagnostic retained after caller post-call timeout cannot pass. Exit0 or F32 diagnostic hex alone is insufficient."
+    },
+    {
+      "area": "Provider trust boundary",
+      "status": "pass_with_ROOT_obligation",
+      "detail": "ROOT admission must bind all seven received artifact byte/hash identities,actual_provider_terminal_success,provider_terminal_semantics_validated_by_ROOT and actual payload identity. Adapter then verifies fixed caller SHA,actual v17/router contract,four input identities,total385841,manifest hash,before/after input attestation and actual resource receipt. Provider terminal semantics are deliberately delegated to ROOT; only real full-return evidence may populate those booleans. A plan or fabricated admission is not qualified."
+    },
+    {
+      "area": "Independent parameter and target admission",
+      "status": "pass",
+      "detail": "Original fixed material,target,solver,caller,geometry identities remain pinned. Full5x23 finite bounded F64 policy is packed as110 weights then5 biases,once to F32,and independently matched to diagnostic bytes/hash. Both represented F64 and rounded F32 exact Fraction distances to origin fit remaining B; rounded bytes differ from current. The same root_8_child_4 target,root donor1->stop,child donor0->stop,and gamma1/4096 remain fixed."
+    },
+    {
+      "area": "Completed N8 zero evidence",
+      "status": "pass",
+      "detail": "Adapter requires fixed complete N8 RESULT/MANIFEST and its evaluated own-zero endpoint,exact manifest membership,original96 assessment and guard. At runtime it fully reads checkpoint/layout/assessment/guard/all8 stored ZIPs,validates each bounded78-member archive,CRC and all76 raw media identities,then reconstructs72 nodes. Original feature words,actor words,counts,public history/context/remaining match compact material and all72 new count targets are reconstructed. This reuses completed zero evidence; it does not rerun a zero model."
+    },
+    {
+      "area": "Original native environment and model loading",
+      "status": "pass",
+      "detail": "Fixed original CPython3.12.3 executable hash,Torch2.14.1+cpu,one numerical thread,deterministic algorithms,and original21-module load closure remain. Final outer enforces actual-I -B. Core is registered under dynamic_policy_event_core before path API import. Original qualified seed,theta0,floors and bank admission stay unchanged;64 bank decode calls are counted and the original codec function is restored. Source peer did not re-audit every line of all21 old modules."
+    },
+    {
+      "area": "One real candidate and exact original checkpoint",
+      "status": "pass",
+      "detail": "One core.write_policy_checkpoint call writes only115 allowed policy words. All827123 original/candidate words undergo exact2^-149-unit sphere calculation,global distance squared<=1/64,box4,and1..115 changed policy words. All827008 generator words are byte-identical including signed zeros. Policy bytes equal admitted once-rounded proposal. Original media.from_checkpoint performs a full byte/layout roundtrip and retains I100 inference wrapper/gradient flags; no substitute model or initializer is used."
+    },
+    {
+      "area": "72 actual F32 actors",
+      "status": "pass",
+      "detail": "Original cached_actor executes real model.policy exactly72 times on frozen F32 states under inference_mode,extracts actual raw F32 words,and requires72 entered and returned calls. Core independently normalizes exact represented words,computes Hamilton counts and checks public/feature aliases. The guard is not fed synthetic JS actorpoint outputs."
+    },
+    {
+      "area": "Full30 exact native mask union",
+      "status": "pass",
+      "detail": "Each actual20-byte actor vector is normalized and Hamilton-recomputed again. For each mask1..30, f_a=k_a-1-I_a and all floor/upper/cross residuals retain gamma1/4096. Every mask exact minimum/pass bit is recorded. Actual target counts plus a passing cell are required. There are460 residuals per node and33120 total;59 identical-feature groups require equal raw actors/counts/membership. No three-mask real pruning or unproved F32 roundoff bridge is applied."
+    },
+    {
+      "area": "Actual F32 rejection",
+      "status": "pass",
+      "detail": "A failed cached/full30 gate publishes actual_F32_count_union_rejected,scientific_eligible false and no original96 pass claim. It skips full endpoint and fallback candidates while preserving the actual guard and operation prefix. Outer complete/exit0 may mean a completed scientific rejection and cannot be accepted alone."
+    },
+    {
+      "area": "Full generator and media verification",
+      "status": "pass",
+      "detail": "Only passing actual actor union enters original actual_endpoint once. All8 real full trees,608 media outputs and584 leaves are rebuilt. Original generator record fields,public states,legal graph,all raw media,leaf payoff/quality/fee/Q32 are checked,allowing only intentional actor/law/count changes. All72 full-tree actors must exactly match cached F32 words,probabilities and counts. This is complete data comparison,not an early-state or single-hash approximation."
+    },
+    {
+      "area": "Original96 and fee gate",
+      "status": "pass",
+      "detail": "Original assessment reconstructs continuous_q,fine64_q,legacy_hamilton16 from actual F32 words,keeps32 original floors per law,domain/completeness,net payoff and fees,and independently recomputes96 exact inequalities. Exact expected fees under all three laws must not exceed original current-zero caps. Bounded counters require8 snapshots,72 node laws,one cohort,96 rows,<=240 inverse calls and80 comparisons per inverse. The old frozen-policy/count protocol is not relabelled as accepting changed counts."
+    },
+    {
+      "area": "Target-free paths",
+      "status": "pass",
+      "detail": "All72 selected paths follow the original nine deterministic routes/context. Path generation receives embedding,mask,external words and model/codec APIs,no targets/evaluator/payoff. Zero quality calls are required. All emitted bytes including subsequently overwritten outputs,actor words,heads,states,canonical leaf and fee match the independently generated full tree. This deterministic action coverage is not a Monte Carlo distribution,speed or generalization claim."
+    },
+    {
+      "area": "Operation bounds and failure prefixes",
+      "status": "pass",
+      "detail": "Transparent wrappers retain original real model/codec return values while limiting full/cache and path schedules separately. Independent counting gives1480 total model calls,3648 codec routines and1056 decodes including64 bank admissions. Additional full/cache/path operations are refused before body entry and recorded separately. Entered and returned counts remain distinct; complete=True requires all planned counts and72 completed paths. Partial failure prefixes remain eligible for evidence publication,not scientific acceptance."
+    },
+    {
+      "area": "Original runtime and output envelope",
+      "status": "pass",
+      "detail": "Fresh dedicated task,whole frozen request and actual same-unit ROOT bootstrap clock/source/cgroup receipt are required. Original runtime verifies CPU100%,2GiB memory,swap0,CPU5,nice15. Warm900CPU/1200wall,publish930CPU/1260wall,1GiB total output,8MiB single file,12GiB input-read work remain unchanged. No extra solver/model menu,dependency installation,clock reset or envelope enlargement appears. Full native H terminal and ROOT artifact reception are still external final gates."
+    },
+    {
+      "area": "Postimages precision",
+      "status": "pass_with_explicit_scope",
+      "detail": "Each created output has exclusive creation,flush/fsync and immediate full readback. runtime.postimages rereads remembered admitted inputs,and outputs only if they later entered read_pin. The outer phase label mentioning created evidence must not be treated as a second end-of-job reread of every output. ROOT must still fully receive every manifest artifact and verify its actual bytes; source-pass does not close that gate."
+    },
+    {
+      "area": "Objective and eligibility meanings",
+      "status": "pass_with_explicit_scope",
+      "detail": "Adapter records original objective intervals and certified lower gain under all three profiles. strict_gain is separate from scientific_eligible,which is original quality-plus-fee feasibility. Feasibility does not establish objective improvement or global optimality. There is no automatic adoption claim."
+    },
+    {
+      "area": "Independent cold sequence",
+      "status": "pending_by_design",
+      "detail": "Current source accepts warm only. Cold executable request and bindings are not supplied or executed. Plan requires a distinct clean native process only after fully received eligible warm;same checkpoint/115-word edit and source/input closure,no solver/baseline rerun,all72 actual actors/all30 masks/all8 full trees/all72 paths/all96/media/fees. Compare complete deterministic archives and scientific fields. Preserve actual timing observations and timing-dependent SUMMARY/endpoint pins rather than rewriting them for equality. A separately received actual cold closure remains necessary."
+    }
+  ],
+  "all_project_blockers_closed": false,
+  "native_execution_authorized_by_this_review_alone": false,
+  "author_guard_check": {
+    "source": {
+      "bytes": 4732,
+      "sha256": "34b4ce4d6299d243db8a549502790f5bdcf6d062a5c93e4ce35cd11a83a71a98",
+      "git_blob": "c6bc43de715f583b64396a490be776a553fe98b5"
+    },
+    "result": {
+      "bytes": 40699,
+      "sha256": "3ad529565a48fc1cc4669270c1d0c03057cb14fe888daa2c4579213dfb1a285a",
+      "git_blob": "e437ff738622356173d916773ddc0c39a3510c5e"
+    },
+    "reported_checks": 326,
+    "synthetic_F32_probability_witnesses": 90,
+    "inherited_actual_zero_rows": 72,
+    "exact_guard_rows": 74520,
+    "peer_actions": "Read full checker/result; independently checked fixed source/data pins,three30-mask menus,72 anchor/target binding rows and exact row arithmetic. Did not execute checker or Python adapter.",
+    "scope": "Pure JS probability-cell semantics; no real model actor,policy-ball reachability,native warm/cold or F32-roundoff-bridge evidence."
+  },
+  "latest_runtime_state": {
+    "stage_receipt": {
+      "bytes": 1964,
+      "sha256": "40cdd84f71fe2c78b4c144946a628ab0a5993ed3442a3c8a44e589c539e7b6e3",
+      "git_blob": "9d38feb4cac534dbb367abe8044bd22c48405052"
+    },
+    "direct_stage_read": "Four inputs plus caller/manifest staged mode0600; receipt records private3-source syntax compile and zero numerical/model/cloud allocations.",
+    "latest_ROOT_message": "Plan rejected PRIVATE_INPUT_ATTESTATION_NAME_RESERVED; not executed. ROOT checking CLI automatic artifact injection.",
+    "plan_terminal_independently_fetched_by_peer": false,
+    "actual_positive_private_return_received_by_peer": false,
+    "actual_native_warm_received": false,
+    "actual_native_cold_received": false
+  },
+  "remaining_gates": [
+    "ROOT resolves official CLI reserved-artifact injection contract; refused plan is not an executed numerical attempt.",
+    "Actual positive private result: caller.success AND nested success,complete payload/router/manifest/attestation/resources/provider terminal,and real ROOT complete-return admission.",
+    "Actual qualified syntax/required-format qualification of final native adapter/outer and whole29 closure. Private3-source compilation does not cover new native sources.",
+    "Frozen executable warm request,actual bootstrap/H plan and source/data pins under unchanged original native envelope.",
+    "One actual warm candidate with original ball/generator freeze,72 actualF32/full30,8 full trees,72 target-free paths,original96/media/three fee gates,and complete native terminal/full artifacts.",
+    "Only after eligible warm,freeze/review a concrete cold request and execute a distinct clean process with whole deterministic-byte/scientific-field comparison and preserved timing.",
+    "No source,compile,JS fixture,process exit0 or complete-but-rejected result may substitute for these actual gates."
+  ]
+}

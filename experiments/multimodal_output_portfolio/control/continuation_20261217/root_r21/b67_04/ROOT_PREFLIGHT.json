@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.B67-04.ROOT-native-admission.v1",
+  "source": {
+    "bytes": 19354,
+    "sha256": "8ed7caf9a2abd007e79ced8d0590a165219e8c43b622b8df50ea8b64eba15b29",
+    "git_blob": "4a1f22523d2262f2c7332f20d32ea60ee62d5f42",
+    "normal_fullfetch": true
+  },
+  "worker": {
+    "bytes": 7327,
+    "sha256": "eb50dc0d982b3a8c632a052565ef273ea5cc58821c46f63d0494a8e74fc2b16c",
+    "git_blob": "8746267fac4275e622859e622881ef08f1468965",
+    "normal_fullfetch": true
+  },
+  "input": {
+    "bytes": 125838,
+    "sha256": "fb40a9dc8de5e0552ee3ef25acc33c149439646c1d607045e41c4d958b3df49f",
+    "git_blob": "fffc6e3c1c985a89941c6683add6f3a8ff6aec4e",
+    "normal_fullfetch": true
+  },
+  "request": {
+    "bytes": 154986,
+    "sha256": "f3650532863668ebbac83cb754c14a404ec143af1533fa4ff205cfce23573332",
+    "git_blob": "bc408a8cc748af3ab5e7d8cfc6c0cdd6e153d31a",
+    "normal_fullfetch": true
+  },
+  "actual_qualified_predecessor": {
+    "bytes": 122056,
+    "sha256": "6bf3e4c8565d9219b5755fd38b29adf87025ebc1cbc8f3546c676f63556cf490",
+    "git_blob": "85471294517ddb9eb0ce263c36ab280569f01cfc"
+  },
+  "checks": [
+    "whole reviewed carrier identity",
+    "whole reviewed worker identity",
+    "whole exact UTF8 input, including non-ASCII byte count",
+    "request source and input digest",
+    "unchanged bounded native request",
+    "payload tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+    "payload tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+    "payload tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+    "payload tools/hepta-engineering-control/test_check_input_bounds.py",
+    "worker exact embedded bytes",
+    "fixed qualified source closure",
+    "actual predecessor qualification",
+    "original RESULT identity",
+    "old2/old3/after11",
+    "independent04 only"
+  ],
+  "all_checks_passed": true,
+  "scope": "finite input-call and accepted-shape bounds; arbitrary method blocking and sandbox startup remain separate",
+  "actual_native_tests_pending": true,
+  "required_formatter_pending": true
+}

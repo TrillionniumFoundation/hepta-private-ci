@@ -1,0 +1,107 @@
+{
+  "actual_input_counter_observations": [
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+      "kind": "outer",
+      "maximum_reads": 65,
+      "reads": 66
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+      "kind": "outer",
+      "maximum_reads": 65,
+      "reads": 66
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+      "kind": "inner",
+      "maximum_reads": 257,
+      "reads": 258,
+      "reported_size": 1
+    }
+  ],
+  "arm": "control",
+  "collected_test_ids": [
+    "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+    "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order",
+    "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+    "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+    "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission"
+    },
+    {
+      "event": "failure",
+      "exception_message": "input consumed beyond its bounded sentinel",
+      "exception_type": "AssertionError",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 88, in test_coordinator_rejects_outer_overflow_before_admission\n    self.reject_coordinator(checks, \"check_limit_exceeded\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 70, in reject_coordinator\n    self.coordinator.execute(\"/unused\", self.envelope, self.baseline, checks)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py\", line 173, in execute\n    checks_value = tuple(tuple(item) for item in checks)\n                   ^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py\", line 173, in <genexpr>\n    checks_value = tuple(tuple(item) for item in checks)\n                                                 ^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 29, in __next__\n    raise AssertionError(\"input consumed beyond its bounded sentinel\")\nAssertionError: input consumed beyond its bounded sentinel\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution"
+    },
+    {
+      "event": "failure",
+      "exception_message": "input consumed beyond its bounded sentinel",
+      "exception_type": "AssertionError",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 93, in test_mutation_rejects_outer_overflow_before_execution\n    self.reject_mutation(checks, \"check_limit_exceeded\")\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 79, in reject_mutation\n    run_mutation_testing(\n    ~~~~~~~~~~~~~~~~~~~~^\n        \"/unused\", self.envelope, self.baseline, (self.mutant,), checks,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.coordinator,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py\", line 126, in run_mutation_testing\n    checks_value = tuple(tuple(item) for item in checks)\n                   ^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py\", line 126, in <genexpr>\n    checks_value = tuple(tuple(item) for item in checks)\n                                                 ^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 29, in __next__\n    raise AssertionError(\"input consumed beyond its bounded sentinel\")\nAssertionError: input consumed beyond its bounded sentinel\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+    },
+    {
+      "event": "failure",
+      "exception_message": "inner sequence consumed beyond its bounded sentinel",
+      "exception_type": "AssertionError",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 187, in test_direct_candidate_rejects_underreported_sequence_before_repository\n    self.reject_direct_before_repository((arguments,), \"invalid_check\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 180, in reject_direct_before_repository\n    candidate.sandbox_candidate(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        \"/unused\", self.envelope, self.baseline, checks\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/candidate.py\", line 1270, in sandbox_candidate\n    or any(\n       ^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/control_engineering_v2/candidate.py\", line 1275, in <genexpr>\n    for item in check\n                ^^^^^\n  File \"<frozen _collections_abc>\", line 1015, in __iter__\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-b67-check-bounds-only-native-v1/control/tools/hepta-engineering-control/test_check_input_bounds.py\", line 45, in __getitem__\n    raise AssertionError(\"inner sequence consumed beyond its bounded sentinel\")\nAssertionError: inner sequence consumed beyond its bounded sentinel\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 3,
+  "input_sha256": "fb40a9dc8de5e0552ee3ef25acc33c149439646c1d607045e41c4d958b3df49f",
+  "label": "old_negative",
+  "no_strong_sandbox_claim": true,
+  "observer": "real finite iterator/Sequence counters retained after unchanged constructors; no iterator method replaced",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.B67.check-bounds-only.worker-result.v1",
+  "selected_test_ids": [
+    "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+    "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+  ],
+  "skips": 0,
+  "successes": 0,
+  "testsRun": 3,
+  "unexpected_process_start_attempts": [],
+  "unexpected_sandbox_admission_attempts": [],
+  "unexpected_successes": 0,
+  "wall_seconds": 0.08551591215655208,
+  "wasSuccessful": false,
+  "worker_exit_code": 1
+}

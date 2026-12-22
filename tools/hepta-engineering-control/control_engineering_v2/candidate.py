@@ -310,6 +310,35 @@ TreeManifest = dict[str, ManifestEntry]
 GitTreeEntry = tuple[str, str, str, str]
 
 
+def normalize_checks(checks: Iterable[Sequence[str]]) -> tuple[tuple[str, ...], ...]:
+    """Snapshot bounded check inputs before admission; iterator calls may still block."""
+    raw_checks = bounded_tuple(checks, MAX_CHECKS, "check_limit_exceeded")
+    if not raw_checks:
+        raise EngineeringError("invalid_check")
+    check_values: list[tuple[str, ...]] = []
+    for check in raw_checks:
+        if (
+            isinstance(check, (str, bytes))
+            or not isinstance(check, Sequence)
+            or not check
+            or len(check) > MAX_COMMAND_ARGUMENTS
+        ):
+            raise EngineeringError("invalid_check")
+        arguments = bounded_tuple(check, MAX_COMMAND_ARGUMENTS, "invalid_check")
+        if not arguments or any(
+            not isinstance(item, str)
+            or not item
+            or "\x00" in item
+            or len(item.encode("utf-8")) > MAX_COMMAND_ARGUMENT_BYTES
+            for item in arguments
+        ):
+            raise EngineeringError("invalid_check")
+        if sum(len(item.encode("utf-8")) for item in arguments) > MAX_COMMAND_BYTES:
+            raise EngineeringError("invalid_check")
+        check_values.append(arguments)
+    return tuple(check_values)
+
+
 def _resource_limiter(memory_bytes: int, processes: int, wall_time: int):
     # This callback runs before exec. Failure must prevent candidate entry,
     # never silently downgrade the requested resource envelope. These remain
@@ -1257,28 +1286,7 @@ def sandbox_candidate(
         )
     ):
         raise EngineeringError("candidate_envelope_mismatch")
-    raw_checks = bounded_tuple(checks, MAX_CHECKS, "check_limit_exceeded")
-    if not raw_checks:
-        raise EngineeringError("invalid_check")
-    check_values: list[tuple[str, ...]] = []
-    for check in raw_checks:
-        if (
-            isinstance(check, (str, bytes))
-            or not isinstance(check, Sequence)
-            or not check
-            or len(check) > MAX_COMMAND_ARGUMENTS
-            or any(
-                not isinstance(item, str)
-                or not item
-                or "\x00" in item
-                or len(item.encode("utf-8")) > MAX_COMMAND_ARGUMENT_BYTES
-                for item in check
-            )
-        ):
-            raise EngineeringError("invalid_check")
-        if sum(len(item.encode("utf-8")) for item in check) > MAX_COMMAND_BYTES:
-            raise EngineeringError("invalid_check")
-        check_values.append(tuple(check))
+    check_values = normalize_checks(checks)
     check_set_digest = semantic_digest(check_values)
     try:
         root = Path(repository).resolve(strict=True)

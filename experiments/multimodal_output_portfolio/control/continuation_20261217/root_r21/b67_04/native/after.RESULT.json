@@ -1,0 +1,344 @@
+{
+  "actual_input_counter_observations": [
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+      "kind": "outer",
+      "maximum_reads": 65,
+      "reads": 65
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository",
+      "kind": "outer",
+      "maximum_reads": 65,
+      "reads": 65
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+      "kind": "inner",
+      "maximum_reads": 257,
+      "reads": 257,
+      "reported_size": 1
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+      "kind": "outer",
+      "maximum_reads": 65,
+      "reads": 65
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+      "kind": "inner",
+      "maximum_reads": 0,
+      "reads": 0,
+      "reported_size": 257
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+      "kind": "inner",
+      "maximum_reads": 0,
+      "reads": 0,
+      "reported_size": 257
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying",
+      "kind": "inner",
+      "maximum_reads": 257,
+      "reads": 257,
+      "reported_size": 1
+    },
+    {
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying",
+      "kind": "inner",
+      "maximum_reads": 257,
+      "reads": 257,
+      "reported_size": 1
+    }
+  ],
+  "arm": "after",
+  "collected_test_ids": [
+    "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+    "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order",
+    "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+    "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+    "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact"
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=0, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=0, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=9, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=9, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact (arguments_size=1, wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption"
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption (wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption (wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution"
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying"
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying (wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying (wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying"
+    },
+    {
+      "event": "start",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying (wrapper='reject_coordinator')",
+      "successful": true
+    },
+    {
+      "event": "subtest",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying",
+      "subtest_id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying (wrapper='reject_mutation')",
+      "successful": true
+    },
+    {
+      "event": "success",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+    },
+    {
+      "event": "stop",
+      "id": "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 0,
+  "input_sha256": "fb40a9dc8de5e0552ee3ef25acc33c149439646c1d607045e41c4d958b3df49f",
+  "label": "after",
+  "no_strong_sandbox_claim": true,
+  "observer": "real finite iterator/Sequence counters retained after unchanged constructors; no iterator method replaced",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.B67.check-bounds-only.worker-result.v1",
+  "selected_test_ids": [
+    "test_check_input_bounds.CheckInputBoundTests.test_argument_byte_limits_remain_exact",
+    "test_check_input_bounds.CheckInputBoundTests.test_coordinator_rejects_outer_overflow_before_admission",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_exact_counts_reach_repository_boundary",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_outer_overflow_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_direct_candidate_rejects_underreported_sequence_before_repository",
+    "test_check_input_bounds.CheckInputBoundTests.test_exact_count_limits_reach_wrappers_without_changing_check_order",
+    "test_check_input_bounds.CheckInputBoundTests.test_finite_wrapper_inputs_preserve_order_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_inner_generator_is_rejected_without_consumption",
+    "test_check_input_bounds.CheckInputBoundTests.test_mutation_rejects_outer_overflow_before_execution",
+    "test_check_input_bounds.CheckInputBoundTests.test_oversized_inner_sequence_is_rejected_before_copying",
+    "test_check_input_bounds.CheckInputBoundTests.test_underreported_sequence_cannot_force_unbounded_copying"
+  ],
+  "skips": 0,
+  "successes": 11,
+  "testsRun": 11,
+  "unexpected_process_start_attempts": [],
+  "unexpected_sandbox_admission_attempts": [],
+  "unexpected_successes": 0,
+  "wall_seconds": 0.1075248271226883,
+  "wasSuccessful": true,
+  "worker_exit_code": 0
+}

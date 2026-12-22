@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.N10.actual-failure-independent-journal-review.v1",
+  "reviewer": "/root/native_review_r20",
+  "source": {
+    "bytes": 1112483,
+    "sha256": "7dbace00f141e8bb303a1cce83fd003b8260cf2d56f2d827d0c027bd7e6eccd2",
+    "git_blob": "d43e66756b29a438e529793634f06816d7561f5f"
+  },
+  "mode": "Complete fixed actual receipt read and pure JavaScript journal/rational arithmetic review; no solver rerun, H, F32 actor or native execution",
+  "top_level_success": false,
+  "nested_success": false,
+  "top_status": "numerical_rejection",
+  "nested_termination": "iteration_cap",
+  "observations": {
+    "journal": 2063,
+    "charts": 2063,
+    "allSequential": true,
+    "maskVectors": 1,
+    "nonzeroChanged": 0,
+    "maxMaskHexLength": 118,
+    "byPurpose": {
+      "gradient_center": 2,
+      "fixed_branch_plus": 8,
+      "fixed_branch_minus": 8,
+      "initial_union": 1,
+      "trial_pending": 2044
+    },
+    "byDecision": {
+      "gradient_center": 2,
+      "fixed_branch_plus": 8,
+      "fixed_branch_minus": 8,
+      "initial_union": 1,
+      "accepted_trial": 1024,
+      "rejected_trial": 1020
+    },
+    "best_eligible": {
+      "best_union_minimum_residual": -0.0002759670732397357,
+      "branch_loss": 1.891893311655079e-9,
+      "changed_groups_from_previous": 0,
+      "chart": 36,
+      "decision": "accepted_trial",
+      "exact_original_metric_approx": 0.008122370415515211,
+      "fixed_branch_for_derivative": false,
+      "purpose": "trial_pending",
+      "selected_branch_minimum_residual": -0.0002759670732397357,
+      "selected_masks_by59_group_hex": "1112181818181818111218181818181811121818181811121818181811121818181818181112181818181811121818181818181112181818181818",
+      "true_union_loss": 1.891893311655079e-9
+    },
+    "reported_best": {
+      "margin": -0.0002759670732397357,
+      "loss": 1.891893311655079e-9
+    },
+    "last": {
+      "best_union_minimum_residual": -0.00036262495029260045,
+      "branch_loss": 1.2154497799630189e-9,
+      "changed_groups_from_previous": 0,
+      "chart": 2063,
+      "decision": "accepted_trial",
+      "exact_original_metric_approx": 0.008122396956306168,
+      "fixed_branch_for_derivative": false,
+      "purpose": "trial_pending",
+      "selected_branch_minimum_residual": -0.00036262495029260045,
+      "selected_masks_by59_group_hex": "1112181818181818111218181818181811121818181811121818181811121818181818181112181818181811121818181818181112181818181818",
+      "true_union_loss": 1.2154497799630189e-9
+    },
+    "metric_max": [
+      "500774644978145770659240365807254325120699",
+      "61327049295959213639223225249782994141446144"
+    ],
+    "remaining_ball": [
+      "17723155763126315494070137648443874557",
+      "1361129467683753853853498429727072845824"
+    ],
+    "maximum_norm_strictly_below_B": true,
+    "hinge_final_over_best": 0.6424515444265252,
+    "final_margin_worse": true
+  },
+  "alias_multiplicities": {
+    "count": 59,
+    "sum": 72,
+    "minimum": 1,
+    "maximum": 2
+  },
+  "interpretation": [
+    "The complete journal numbers 1..2063 with no gaps, contains one common selected mask vector across all charts, and reports no mask changes.",
+    "1024 accepted and 1020 rejected actual trials plus18 derivative charts and one initial chart exactly account for every journal entry.",
+    "Among record-eligible union/initial and trial charts, the reported best is exactly chart36. Its best min-residual and its hinge loss both match the final report's selected-best fields.",
+    "Final accepted chart2063 lowers scalar hinge loss to approximately64.245% of chart36 while making the true union minimum residual more negative. This is actual evidence that descending this aggregate squared violation need not monotonically improve the minimum guard margin.",
+    "The receipt's exact maximum represented policy metric is strictly below its remaining original ball squared, checked by exact BigInt cross multiplication. This validates that recorded gate fields are consistent with nonbinding ball admission; it is not a new independent replay of every stored iterate.",
+    "No actual F32 actor invocation, no original96 acceptance, no policy output, and no global optimum or infeasibility certificate resulted."
+  ],
+  "not_independently_reconstructed_here": [
+    "51 active alias rows with multiplicity64",
+    "h[11] separating gap",
+    "original nonlinear Jacobian or candidate feasibility"
+  ],
+  "retained_runtime": {
+    "affinity": [
+      0
+    ],
+    "caller_wall_seconds": 12.500858176999941,
+    "limits": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "maxrss_native_units": 110244,
+    "nice": 15,
+    "total_process_CPU_seconds": 12.430753862
+  }
+}

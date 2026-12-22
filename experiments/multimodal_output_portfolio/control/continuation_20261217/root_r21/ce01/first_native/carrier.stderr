@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 362, in <module>
+    compiled = {arm: {s["name"]: compile_rust(arm, s) for s in cfg["rust_suites"]}
+                                 ~~~~~~~~~~~~^^^^^^^^
+  File "<string>", line 222, in compile_rust
+    need(rc == 0, "actual Rust test crate compile")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in need
+    raise ValueError(message)
+ValueError: actual Rust test crate compile

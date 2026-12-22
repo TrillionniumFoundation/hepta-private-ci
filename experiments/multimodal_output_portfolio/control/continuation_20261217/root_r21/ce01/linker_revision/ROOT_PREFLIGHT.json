@@ -1,0 +1,345 @@
+{
+  "schema": "hepta.CE01.ROOT-linker-single-thread-admission.v1",
+  "actual_first_failure": {
+    "bytes": 41486,
+    "sha256": "3161aae7fc4323b4a50537d69694ff6d1ac5080aa3a5a5e1e4e23efb2e1ce20e",
+    "git_blob": "3ffa8c797476ac3ecc41ed37ecbe61ab80995228"
+  },
+  "actual_installed_linker": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 448,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 448,
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+    "sha256": "d9e01686cf6c278090dd461f9f033e49252829e1388cfa88c9643579701d8c39",
+    "size": 11604688,
+    "version": "66306:31890828:11604688:1793860989435424509:1793860992367777067"
+  },
+  "actual_full_help": {
+    "bytes": 28894,
+    "sha256": "11fa5b79f3cdd92dd23948b7d7a94dda695cddfaa3c64d9e15a8858f5f699db2",
+    "git_blob": "6c0f263b6ffa46c5208a8d00da4f40c8e0ed06a8"
+  },
+  "final_delivery": {
+    "bytes": 5445,
+    "sha256": "59dc3f4836bd1bfaeeb7c98f08978744fe28ef7121be3f8a290a079b7e108399",
+    "git_blob": "92b231f296441070c71b22c8dd02a81072f91d58"
+  },
+  "exact_request": {
+    "bytes": 390472,
+    "sha256": "426b90aa807cdde8d760d64196635f2fc6756c4b523473313afd6559ed19a808",
+    "git_blob": "ceb9f4a8065a7f49ad8b48ce409a8588e8c5b56c",
+    "normal_fullfetch": true
+  },
+  "exact_input": {
+    "bytes": 342429,
+    "sha256": "a29158fc2371702bea9299711f603a333dc7a84a47d4bb2717f1678d6ad970e1",
+    "git_blob": "811c8c932e3883b72ec3664a87192d0eaab7629c",
+    "normal_fullfetch": true
+  },
+  "peer": {
+    "bytes": 8045,
+    "sha256": "adbaadd6bbc94228adc3ac9b6d4502375805fcd99f2565268a0c61d4ceb49971",
+    "git_blob": "77e0a750dd6fdb0e81d9cb157df37409a54c4936"
+  },
+  "ROOT_full_delta_reexecution": {
+    "schema": "hepta.R21.CE01.native-linker-delta-independent-checks.v1",
+    "mode": "source delta and complete supplied failure/help originals; no execution by reviewer",
+    "passed": true,
+    "checks": 65,
+    "failed": [],
+    "rows": [
+      {
+        "name": "old reviewed carrier identity",
+        "passed": true
+      },
+      {
+        "name": "old reviewed worker identity",
+        "passed": true
+      },
+      {
+        "name": "single added linker flag line",
+        "passed": true
+      },
+      {
+        "name": "carrier root changed exactly once",
+        "passed": true
+      },
+      {
+        "name": "carrier full inverse is old source",
+        "passed": true
+      },
+      {
+        "name": "worker full inverse is old source",
+        "passed": true
+      },
+      {
+        "name": "new embedded worker exact",
+        "passed": true
+      },
+      {
+        "name": "new carrier pin exact",
+        "passed": true
+      },
+      {
+        "name": "new native root exact",
+        "passed": true
+      },
+      {
+        "name": "raw input two root occurrences",
+        "passed": true
+      },
+      {
+        "name": "single input identity replacement f3d17ac9d5f674a6c42da695f576280ec65ed6d6f0ecef118fd139549f442116",
+        "passed": true
+      },
+      {
+        "name": "single input identity replacement 9df5d9ede9d23acf1c81c440aedd6b8f48b358c8",
+        "passed": true
+      },
+      {
+        "name": "single input identity replacement dd1abd1f298c481e1d708afefe5ab2f1e9d9cfcfe83155c0aa753a58f688580c",
+        "passed": true
+      },
+      {
+        "name": "single input identity replacement cdef25953b553b829b2874e84839869118f31c73",
+        "passed": true
+      },
+      {
+        "name": "single carrier byte count replacement",
+        "passed": true
+      },
+      {
+        "name": "entire raw input inverse reproduces reviewed v2",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field schema",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field source_commit",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field source_tree",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field source_delivery",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field source_peer",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field reference_accepted_profile",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field limits",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field fixed_tools",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field formatter_uv",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field compiler_policy",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field baseline_sources",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field support",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field payloads",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field control_test_hook",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field test_hook_suffix",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field expected_sources",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field scope",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field formatter_contract",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field rust_suites",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field rust_tests",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field python_modules",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field python_all_ids",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field python_plans",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field python_failure_sentinels",
+        "passed": true
+      },
+      {
+        "name": "unchanged exact input field shifts",
+        "passed": true
+      },
+      {
+        "name": "exact raw integer shifts preserved",
+        "passed": true,
+        "detail": [
+          "1073741824",
+          "18014398509481984",
+          "36028797018963968",
+          "-36028797018963968"
+        ]
+      },
+      {
+        "name": "request raw stdin preserved",
+        "passed": true
+      },
+      {
+        "name": "exact v3 interpreter args",
+        "passed": true
+      },
+      {
+        "name": "unique v3 request identity",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field host",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field executable",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field cwd",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field env",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field cpu_quota_percent",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field memory_max_bytes",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field nice",
+        "passed": true
+      },
+      {
+        "name": "unchanged request field timeout_seconds",
+        "passed": true
+      },
+      {
+        "name": "no unexpected request fields",
+        "passed": true
+      },
+      {
+        "name": "failure exact v2 input and actual gate evidence",
+        "passed": true
+      },
+      {
+        "name": "failed at first Rust compilation",
+        "passed": true
+      },
+      {
+        "name": "no semantic test or fmt launched",
+        "passed": true
+      },
+      {
+        "name": "failed child not timed out or truncated",
+        "passed": true
+      },
+      {
+        "name": "compiler stderr bound to actual command",
+        "passed": true
+      },
+      {
+        "name": "actual failure reached observed lld",
+        "passed": true
+      },
+      {
+        "name": "failed manifest retained114 originals",
+        "passed": true
+      },
+      {
+        "name": "actual complete linker help supports bounded flag",
+        "passed": true
+      },
+      {
+        "name": "linker help identity",
+        "passed": true
+      },
+      {
+        "name": "resource ceilings retained",
+        "passed": true
+      },
+      {
+        "name": "4 source functions and4 tests identical",
+        "passed": true
+      }
+    ],
+    "normalized_source_delta": {
+      "added": 3,
+      "removed": 2
+    },
+    "raw_shift_tokens": [
+      "1073741824",
+      "18014398509481984",
+      "36028797018963968",
+      "-36028797018963968"
+    ],
+    "new_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2",
+    "actual_tests_or_fmt_before_fix": 0,
+    "source_tests_and_resource_envelope_unchanged": true
+  },
+  "resource_limits_unchanged": true,
+  "source_and_tests_unchanged": true,
+  "only_new_thread_limit_and_fresh_root": true,
+  "request_stdin_preserved": true,
+  "actual_compilation_not_yet_succeeded": true
+}

@@ -1,0 +1,39 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import base64,hashlib,io,json,sys,zlib\nraw=sys.stdin.buffer.read(65537)\nif len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=sys.argv[1]:raise ValueError(\"whole private transport\")\na=json.loads(raw)\nif a[\"schema\"]!=\"hepta.N10.private-stage.deflate.v1\":raise ValueError(\"schema\")\npacked=base64.b64decode(a[\"deflate_base64\"],validate=True)\nif len(packed)>49152 or hashlib.sha256(packed).hexdigest()!=a[\"compressed_sha256\"]:raise ValueError(\"transport identity\")\nif not 0<a[\"original_bytes\"]<=1048576:raise ValueError(\"original bound\")\nd=zlib.decompressobj(-15);original=d.decompress(packed,a[\"original_bytes\"]+1)\nif len(original)!=a[\"original_bytes\"] or not d.eof or d.unused_data or d.unconsumed_tail or hashlib.sha256(original).hexdigest()!=a[\"original_sha256\"]:raise ValueError(\"whole lossless private input\")\nsys.stdin=io.TextIOWrapper(io.BytesIO(original),encoding=\"utf-8\")\nsys.argv=[\"N10_STAGER\",a[\"original_sha256\"]]\nsource=\"\\\"\\\"\\\"Stage frozen N10 private inputs and compile sources; no numerical or cloud call.\\\"\\\"\\\"\\nimport hashlib,json,os,resource,stat,sys,time\\nfrom pathlib import Path\\nstart=time.monotonic()\\nraw=sys.stdin.buffer.read(1048577)\\nif len(raw)>1048576 or hashlib.sha256(raw).hexdigest()!=sys.argv[1]:raise ValueError(\\\"whole fixed staging input\\\")\\ncfg=json.loads(raw)\\nroot=Path(\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-n10-private-colab-union-v1\\\")\\nif cfg[\\\"schema\\\"]!=\\\"hepta.N10.private-colab-staging.v1\\\" or cfg[\\\"root\\\"]!=str(root):raise ValueError(\\\"fixed scope\\\")\\nif not root.parent.is_dir() or root.parent.resolve()!=root.parent or root.exists() or root.is_symlink():raise ValueError(\\\"fresh private root\\\")\\ndef read_exact(path,size,digest):\\n fd=os.open(path,os.O_RDONLY|getattr(os,\\\"O_NOFOLLOW\\\",0))\\n try:\\n  before=os.fstat(fd)\\n  if not stat.S_ISREG(before.st_mode) or before.st_size!=size:raise ValueError(\\\"bounded ordinary input\\\")\\n  with os.fdopen(fd,\\\"rb\\\",closefd=False) as handle:body=handle.read(size+1)\\n  after=os.fstat(fd)\\n  if len(body)!=size or hashlib.sha256(body).hexdigest()!=digest or (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):raise ValueError(\\\"stable whole input\\\")\\n  return body\\n finally:os.close(fd)\\nfor spec in (cfg[\\\"cli\\\"],cfg[\\\"protocol\\\"]):read_exact(spec[\\\"path\\\"],spec[\\\"bytes\\\"],spec[\\\"sha256\\\"])\\nnames={\\\"private_policy_material.json\\\",\\\"guarded_count_union_target.json\\\",\\\"original_exact_geometry.py\\\",\\\"projected_count_union.py\\\"}\\nif len(cfg[\\\"files\\\"])!=4 or {r[\\\"name\\\"] for r in cfg[\\\"files\\\"]}!=names:raise ValueError(\\\"four inputs\\\")\\nif cfg[\\\"caller\\\"][\\\"name\\\"]!=\\\"n10_private_caller.py\\\" or cfg[\\\"declaration\\\"][\\\"name\\\"]!=\\\"PRIVATE_INPUTS.json\\\":raise ValueError(\\\"fixed route names\\\")\\ndecl=json.loads(cfg[\\\"declaration\\\"][\\\"content\\\"])\\nif decl[\\\"owning_task\\\"]!=cfg[\\\"request_id\\\"] or decl[\\\"is_private\\\"] is not True or decl[\\\"total_bytes\\\"]!=385841:raise ValueError(\\\"manifest binding\\\")\\nfor row in cfg[\\\"files\\\"]:\\n if not any(d[\\\"name\\\"]==row[\\\"name\\\"] and d[\\\"path\\\"]==str(root/\\\"inputs\\\"/row[\\\"name\\\"]) and d[\\\"bytes\\\"]==row[\\\"bytes\\\"] and d[\\\"sha256\\\"]==row[\\\"sha256\\\"] for d in decl[\\\"files\\\"]):raise ValueError(\\\"manifest rows\\\")\\nos.umask(0o077);root.mkdir(mode=0o700);(root/\\\"inputs\\\").mkdir(mode=0o700)\\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\\nrecords=[];compiled=[]\\ndef create(path,body,spec):\\n if len(body)!=spec[\\\"bytes\\\"] or hashlib.sha256(body).hexdigest()!=spec[\\\"sha256\\\"]:raise ValueError(\\\"whole prepared bytes\\\")\\n with path.open(\\\"xb\\\") as handle:handle.write(body);handle.flush();os.fsync(handle.fileno())\\n info=path.lstat()\\n if stat.S_IMODE(info.st_mode)!=0o600 or info.st_nlink!=1 or info.st_uid!=os.geteuid() or read_exact(path,spec[\\\"bytes\\\"],spec[\\\"sha256\\\"])!=body:raise ValueError(\\\"private readback\\\")\\n records.append(dict(path=str(path),bytes=len(body),sha256=spec[\\\"sha256\\\"],mode=stat.S_IMODE(info.st_mode)))\\nfor row in cfg[\\\"files\\\"]+[cfg[\\\"caller\\\"],cfg[\\\"declaration\\\"]]:\\n body=row[\\\"content\\\"].encode(\\\"utf-8\\\")\\n if row[\\\"name\\\"].endswith(\\\".py\\\"):compile(body,row[\\\"name\\\"],\\\"exec\\\",dont_inherit=True);compiled.append(row[\\\"name\\\"])\\n create((root/\\\"inputs\\\" if row[\\\"name\\\"] in names else root)/row[\\\"name\\\"],body,row)\\nif len(compiled)!=3 or time.monotonic()-start>20:raise ValueError(\\\"bounded syntax staging\\\")\\nreport=dict(schema=\\\"hepta.N10.private-colab-staged-result.v1\\\",request_id=cfg[\\\"request_id\\\"],root=str(root),files=records,source_syntax_compiled=compiled,numerical_calls=0,model_calls=0,cloud_allocations=0,inputs_private_0600=True,wall_seconds=time.monotonic()-start)\\nb=(json.dumps(report,sort_keys=True,indent=2)+\\\"\\\\n\\\").encode()\\nwith (root/\\\"STAGED.json\\\").open(\\\"xb\\\") as handle:handle.write(b);handle.flush();os.fsync(handle.fileno())\\nprint(json.dumps(dict(root=str(root),request_id=cfg[\\\"request_id\\\"],staged=dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest()),source_syntax_compiled=3,cloud_allocations=0),sort_keys=True))\\n\"\nexec(compile(source,\"N10_STAGER\",\"exec\"),{\"__name__\":\"__main__\"})\n",
+      "20b70151ab41054360f044234654c662641d5c09db0ce2274af8ec7c994ed2b8"
+    ],
+    "created_unix_ms": 1797916018563,
+    "cwd": "/",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONNOUSERSITE"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29c254783-d253-7e6e",
+    "idempotency_key": "ndu-n10-private-stage-v1-a2ad610ed252-20b70151ab41",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29c254783-d253-7e6e",
+    "request_digest": "3f07f16e16cd08595f3c53c94fc733dca7a448c35e6a80620ec9e62c8210b2ab",
+    "request_fingerprint": 4541864204357667000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29c254783-d253-7e6e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29c254783-d253-7e6e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

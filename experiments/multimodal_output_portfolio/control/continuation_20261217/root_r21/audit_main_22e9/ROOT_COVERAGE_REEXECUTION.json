@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.R21.ROOT-fixed-main-coverage-reexecution.v1",
+  "fixed_main": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "prior3404": {
+    "bytes": 1699442,
+    "sha256": "904b841cd6ec0aada6d099ef6b72ce87bdef3aac00abde6dd507af86b0084cb5",
+    "git_blob": "2a2418d17488ce1c1db4172266a4cedfb74ece23"
+  },
+  "prior3412": {
+    "bytes": 1204504,
+    "sha256": "2c4f0b84672f9bce27ae39a0167bb67e06986fd4590e3d8597709de0d7ab6f0a",
+    "git_blob": "09912659d655cf2c5ff4fdc6aeac4f19bb3dd578"
+  },
+  "current3417": {
+    "bytes": 1209815,
+    "sha256": "5765a922d227c8eef086d856e2322fbff3589fd8c1ba09deaf410a3551e30db2",
+    "git_blob": "46c6adf6979a59d514c175e7d3e86163eb47539b"
+  },
+  "increment_checker": {
+    "bytes": 2261,
+    "sha256": "4d1f138011add407f75e86b87a601a33b755f28af183920243ebcf42491b97f3",
+    "git_blob": "9eb78fcbfa0cfdd050382f7766e052cddb12bc23"
+  },
+  "root_reexecuted_increment": {
+    "schema": "hepta.R21.semantic-batch2.increment-check.v1",
+    "checks": 10262,
+    "prior_count": 3412,
+    "inherited_identical": 3412,
+    "added_semantic_rows": 5,
+    "current_count": 3417,
+    "denominator": 15206,
+    "remaining": 11789,
+    "changed_recognized_source_total": 156,
+    "changed_recognized_source_reviewed": 44,
+    "changed_recognized_source_pending": 112,
+    "templates_pending": 2,
+    "source_only": true,
+    "native_runs": 0,
+    "refs_changed": false
+  },
+  "cumulative_direct_checks": 3444,
+  "cumulative_new_rows": [
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+      "git_blob": "1efa73cf2115eae239ef30688a6836631148bd87",
+      "bytes": 9002,
+      "review_note": "Eight fixed signed taus use actual free-forward scoring; strict fit CE decrease plus correct-count nonregression; frozen134 and first-in-order tie retained. Acceptance inherits CE01 numeric defect.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+      "git_blob": "d28cccc73b509960e69287c7fef79337eaf71d58",
+      "bytes": 4787,
+      "review_note": "Shared upper32 mapping, softplus/inverse, zero-edit raw-bit preservation, frozen134 mask, effective-gradient chain rule and uniform finite direction cap checked.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/training.rs",
+      "git_blob": "c0a316f224ffd94b1a7d929ec2adcc628ccd283d",
+      "bytes": 8945,
+      "review_note": "Fixed24 rounds/32 samples; Direct vs full166 BP VJP projected to effective32; shared search, explicitly separate plain BP; development first read after final checkpoint.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+      "git_blob": "a0525195c0ec9043ee1cf572418792a0f19edb0a",
+      "bytes": 4391,
+      "review_note": "Three-arm CLI and separate preflight/initial/arm stages bind shared original fixture/initializer and research profile; ledger preserves incomplete stages.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/batch.rs",
+      "git_blob": "5f30d4054b96e2a7ef34b5eabde5af0485939775",
+      "bytes": 5350,
+      "review_note": "Current-batch primal reuse by BP, full166/input VJP work counted, Direct retained primal without VJP; deterministic panel/schedule and candidate full sample loops.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/records.rs",
+      "git_blob": "21d2c4472c0a51b737f44c3fcc30fb60bb51fcda",
+      "bytes": 11046,
+      "review_note": "Actual work counters, in-flight snapshots, finite probability-law guards, per-example receipts and preflight initializer binding; finite CE guard does not catch CE01 finite cancellation.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/network.rs",
+      "git_blob": "87842c632d39636dae586b65e5390762f425f607",
+      "bytes": 8906,
+      "review_note": "Actual shared166 parameters and same-old-state coupled controllers; lower4→upper4, reflected law, bounded sequence, average/terminal8 features and affine10 head; no prior-profile byte compatibility claim.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/data.rs",
+      "git_blob": "62d2d1cead87d4ac74412d9096ba42755c2daf64",
+      "bytes": 3086,
+      "review_note": "Exact fixture/header/domain and finite166 import checked. Found CE01: uniform finite large logits produce wrong loss due max+logsum-minus-label cancellation, shared by saved-head auditor.",
+      "review": "f8250fdff844086ab69ae508accf4ab26b749057"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "git_blob": "abe185b5ad4bcf2e3cbdd3cf3887650ee399e54e",
+      "bytes": 15184,
+      "review_note": "Head direction uses an 8x8 (WW^T+I) system, finite residual check, whole-vector feature cap, then all320 strict q constraints per example before replay. Shared beta is min(1, half the smallest directional bound), never floored; zero beta stays visible. Binary64 diagnostic CE contains CE01 third copy; it does not generate the analytic e_y-softmax proposal.",
+      "review": "801968aea9cc5e552569f9f7455d5c1bf211d0af"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+      "git_blob": "b26383ca632f057dacf21995c7a6b70ad0f3012b",
+      "bytes": 11241,
+      "review_note": "Full four-face enumeration for two constrained gain coordinates, normalized ridge objective anchored to current coefficients, RMS scaling floor1e-8, finite symmetric SPD Cholesky, and separate free-gradient / active-gradient KKT checks. Candidate objective compared across all valid faces; no posthoc clipping substituted for the constrained solve. No additional concrete defect established by this read.",
+      "review": "801968aea9cc5e552569f9f7455d5c1bf211d0af"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct.rs",
+      "git_blob": "fbdce893fdfbf4a276a0a543b590652a612e86fa",
+      "bytes": 15875,
+      "review_note": "Actual proposal consumes32 cached80-step primals, validates current effective coordinates bitwise, solves reachability before forced population laws, records finite prefix evidence, checks lower-state invariance and mean/final features, then fits four cell regressions. Invariant failures save partial diagnostics and propagate; infeasible proposals remain unusable. Verified real private-target module path for regression integration.",
+      "review": "801968aea9cc5e552569f9f7455d5c1bf211d0af"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/audit_comparison_values.py",
+      "git_blob": "00f73943ccf8140a5f02b2f05cf1c8a29ba98cb9",
+      "bytes": 5980,
+      "review_note": "Saved-only evaluator binds labels/sample order, frozen-head reconstruction, per-row CE through Audit.ce, argmax, law diagnostics and selected-coordinate bits. Softplus gain cross-libm comparisons are tolerance-scoped. Does not independently fix CE01 because it calls the affected shared Audit.ce; no new model or derivative evaluation.",
+      "review": "801968aea9cc5e552569f9f7455d5c1bf211d0af"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "git_blob": "0c6592579be755503ec727a3df11d520ab8fd89d",
+      "bytes": 20392,
+      "review_note": "Pinned saved-v3 archive/member/parameter support verification, fixed256 fit panel and reconstructed affine head, parent no-acceptance and no-development-selection assertions, partial failure timing preserved as unknown. _saved_metrics has CE01 fourth copy, which can falsely reject a correct common-offset table. Archive and file reads are whole-buffer before identity/size checks; this batch does not claim a general bounded-loader repair.",
+      "review": "801968aea9cc5e552569f9f7455d5c1bf211d0af"
+    }
+  ],
+  "recognized_sources_remaining": 112,
+  "total_reviewed": 3417,
+  "total_inferred_paths": 15206,
+  "total_semantic_remaining": 11789,
+  "denominator_is_chain_derived": true,
+  "all_repository_semantic_closed": false
+}

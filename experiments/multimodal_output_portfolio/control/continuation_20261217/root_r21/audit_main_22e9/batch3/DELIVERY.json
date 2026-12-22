@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.R21.fixed22e9-semantic-batch3-delivery.v1",
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "prior_delivery": "0cd8893dfe36e42f0985092a1bad08d180727ac2",
+  "prior_index": {
+    "bytes": 1209815,
+    "sha256": "5765a922d227c8eef086d856e2322fbff3589fd8c1ba09deaf410a3551e30db2",
+    "git_blob": "46c6adf6979a59d514c175e7d3e86163eb47539b",
+    "normal_fullfetch": true
+  },
+  "artifacts": {
+    "review": {
+      "bytes": 11470,
+      "sha256": "1a1015140633767af60ba43f39034d65acca22bef2d385b7662efe0620f9eae1",
+      "git_blob": "d4b9236f114365b78e282ab2d8911afa8a312cbc",
+      "normal_fullfetch": true
+    },
+    "reviewed_rows": {
+      "bytes": 32910,
+      "sha256": "403dd5f0cdb44159a5150b0b9b9b9282fce0190d72b31a4172c34b14da7c6f88",
+      "git_blob": "ea161912a55636a6654766a85e497d5a988ca762",
+      "normal_fullfetch": true
+    },
+    "full_coverage_index": {
+      "bytes": 1248408,
+      "sha256": "57a5fb55da67393f831e3b597e51d90ec4ea60660ce874423a998edbb42755b0",
+      "git_blob": "edb1ae731b25248ebd87e174bfbbd37f9fe65c3f",
+      "normal_fullfetch": true
+    },
+    "coverage_checker": {
+      "bytes": 2754,
+      "sha256": "5a8bc0130d9fd47c1eee34e16d0d210940e912c769a7fd4ac33235ff41686234",
+      "git_blob": "7a01b97f5a7f837179ac9323cbc9f5d29c001df6",
+      "normal_fullfetch": true
+    },
+    "coverage_result": {
+      "bytes": 713,
+      "sha256": "826eb05d1374148e3f51c42a683bd86b959faeca0b84067615f7d924a414f747",
+      "git_blob": "6fc3b2111f494998ff4913d1f4aaa4c55ebfeaf6",
+      "normal_fullfetch": true
+    },
+    "complete_updated_changed_inventory": {
+      "bytes": 493433,
+      "sha256": "878502648c09c2038dfa114443d5b4e9dca355718d3f94e969bc7db514603f95",
+      "git_blob": "213c6a5a6ad6952623aa7112b62fb5fb0eca9dd2",
+      "normal_fullfetch": true
+    },
+    "complete_pending_inventory": {
+      "bytes": 208717,
+      "sha256": "e7e730aadfe84321bbbeb08de95ec2f919d4c8909b6eece2565c37b41f9d4b99",
+      "git_blob": "e3b55a4f5d66e859b0109dfab2b94602c8aff2da",
+      "normal_fullfetch": true
+    },
+    "artifact_binding_checker": {
+      "bytes": 6971,
+      "sha256": "49ee8378d8f9fb130cfcb08eb92e60c5a24a7ee238166a331bdfbb33ea8a951f",
+      "git_blob": "803c43ea73a3573e03a66f44127f45a1bd2fc8cb",
+      "normal_fullfetch": true
+    },
+    "artifact_binding_result": {
+      "bytes": 13504,
+      "sha256": "06e83c34ba2eeb62045cae940704ad2344304993a174c632eb7aa0b6cd3a947d",
+      "git_blob": "81c56b2e1ff83b46f4719c6b60af3667ab99eb73",
+      "normal_fullfetch": true
+    },
+    "strict_literal_parser": {
+      "bytes": 1921,
+      "sha256": "032a4d04398658e8082c3de36fe3cee94bba37f9c81e2432a31a614bba360c08",
+      "git_blob": "2f39f4d0ddaf5ba3faec22715ce4ec4c60d6d499",
+      "normal_fullfetch": true
+    },
+    "exact_body_diffs": {
+      "bytes": 10121,
+      "sha256": "d805d8b6a373301e76e0705db5130dcb66722cdd18827156ba41b057f1aa38f0",
+      "git_blob": "3f9f86d6fdaff9d111a08aac947cdb573e81382e",
+      "normal_fullfetch": true
+    }
+  },
+  "artifact_count": 11,
+  "total_artifact_bytes": 2030922,
+  "prior_semantic_count": 3417,
+  "new_complete_semantic_paths": 44,
+  "new_categories": {
+    "recognized_source": 35,
+    "python_templates": 2,
+    "CoreJSON": 4,
+    "saved_results_status": 3
+  },
+  "current_semantic_count": 3461,
+  "denominator": 15206,
+  "denominator_chain_derived": true,
+  "remaining_paths": 11745,
+  "changed_inventory_total": 782,
+  "changed_semantic_reviewed": 99,
+  "changed_semantic_remaining": 683,
+  "changed_recognized_source_total": 156,
+  "changed_recognized_source_reviewed": 79,
+  "changed_recognized_source_pending": 77,
+  "templates_semantic_pending": 0,
+  "CoreJSON_semantic_pending": 0,
+  "CoreJSON_native_integration_open": 4,
+  "coverage_checks": 13853,
+  "artifact_binding_checks": 2105,
+  "source_patch_replayer": "118bd234fe7e51ec5559f4d08123c035af96b70b",
+  "new_concrete_defects": [
+    {
+      "id": "SCAN-PUBLISH-01",
+      "status": "source-proven possible partial-JSON read during concurrent family publication; minimum atomic-create replacement and deterministic native regression design in review; not applied or natively qualified"
+    }
+  ],
+  "CE01_latest_separate_native_carrier": {
+    "bytes": 5445,
+    "sha256": "59dc3f4836bd1bfaeeb7c98f08978744fe28ef7121be3f8a290a079b7e108399",
+    "git_blob": "92b231f296441070c71b22c8dd02a81072f91d58",
+    "normal_fullfetch": true
+  },
+  "CE01_latest_carrier_peer": "77e0a750dd6fdb0e81d9cb157df37409a54c4936",
+  "native_calls_by_this_batch": 0,
+  "model_calls_by_this_batch": 0,
+  "training_calls_by_this_batch": 0,
+  "solver_calls_by_this_batch": 0,
+  "H_calls_by_this_batch": 0,
+  "refs_changed": false,
+  "all_repository_audit_complete": false,
+  "scope": "Semantic audit at one fixed snapshot. Identical prior blobs only inherit via exact index-row links. Complete source reads, exact generated-body reuse and all configuration parsing are separately recorded; no full multimodal/NDU implementation or universal baseline result is claimed."
+}

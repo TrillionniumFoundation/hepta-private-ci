@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass
 
-from .candidate import Candidate, CandidateEnvelope
+from .candidate import Candidate, CandidateEnvelope, normalize_checks
 from .control_plane import (
     EngineeringError,
     bounded_tuple,
@@ -123,9 +123,7 @@ def run_mutation_testing(
     )
     if not mutant_values:
         raise EngineeringError("mutation_test_empty")
-    checks_value = tuple(tuple(item) for item in checks)
-    if not checks_value:
-        raise EngineeringError("invalid_check")
+    checks_value = normalize_checks(checks)
     check_set_digest = semantic_digest(checks_value)
 
     if (

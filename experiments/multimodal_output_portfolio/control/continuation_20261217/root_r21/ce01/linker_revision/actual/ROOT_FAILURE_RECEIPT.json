@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.R21.ROOT.CE01-second-native-failure.v1",
+  "job_id": "1a29c48897a-d253-80e2",
+  "status": {
+    "at_unix_ms": 1797918334748,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a29c48897a-d253-80e2",
+    "launch_nonce": "aff7fa68f23c81468fd3a7a1560eeb6b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 489,
+        "stored": 489
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "result": {
+    "bytes": 43676,
+    "sha256": "2b3234913bd9429930299c44ae8300c30bfd91ce2151877cd9bc69cee900f373",
+    "git_blob": "ad173efb93fb08600ae08ab1f73c7cd1c68bd646"
+  },
+  "manifest": {
+    "bytes": 31073,
+    "sha256": "1c032b4ed3dad2ee5876d40ca2f07a3bbef5ce8bda7a22788a14dcb476ef9df6",
+    "git_blob": "4d5bc908e202b7bedf796507631442b5b320928e"
+  },
+  "originals_count": 128,
+  "originals_total_bytes": 21811804,
+  "actual_compile_results": [
+    {
+      "label": "compile_control_data",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "linker=/usr/bin/cc",
+        "-C",
+        "link-arg=-Wl,--threads=1",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/control/tools/hcsn/reflected_network_20261221/test_data_ce.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/bin/control-data"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_control_data.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_control_data.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile_control_direct",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "linker=/usr/bin/cc",
+        "-C",
+        "link-arg=-Wl,--threads=1",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/control/tools/hcsn/reflected_comparison_20261221/comparison.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/bin/control-direct"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_control_direct.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_control_direct.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile_after_data",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "linker=/usr/bin/cc",
+        "-C",
+        "link-arg=-Wl,--threads=1",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/after/tools/hcsn/reflected_network_20261221/test_data_ce.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/bin/after-data"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_after_data.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_after_data.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile_after_direct",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "linker=/usr/bin/cc",
+        "-C",
+        "link-arg=-Wl,--threads=1",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/after/tools/hcsn/reflected_comparison_20261221/comparison.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2/bin/after-direct"
+      ],
+      "returncode": -6,
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "compile_after_direct.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 50,
+        "git_blob": "6cf876fe870f155b32b6ae4abec6b1fa07ce3d54",
+        "path": "compile_after_direct.stderr",
+        "sha256": "3580b60da0555e40077a6dae46165fe6d29cb919316849be0a192bad4b76edde"
+      }
+    }
+  ],
+  "last_stderr": {
+    "bytes": 50,
+    "sha256": "3580b60da0555e40077a6dae46165fe6d29cb919316849be0a192bad4b76edde",
+    "git_blob": "6cf876fe870f155b32b6ae4abec6b1fa07ce3d54"
+  },
+  "actual_semantic_test_methods_executed": 0,
+  "actual_fmt_commands": 0,
+  "product_qualified": false,
+  "bounded_linker_revision_allowed_three_actual_compiles": true,
+  "current_blocker": "Fourth actual Rust crate abort -6: rustc-LLVM out of memory under unchanged original child address-space profile. No semantic tests or formatting completed.",
+  "native_archive": {
+    "bytes": 42214,
+    "sha256": "10d9c2895bdc6832d9cf20edb64f136e79937339393f1b06e4c8b56aae95852f",
+    "git_blob": "a5d8069ac0a2a96afaaf2b945c19db9ecbb83e8d"
+  },
+  "whole_archive_ROOT_receive": "in_progress; native archive standard zipfile whole member read succeeded; ROOT has not yet claimed complete compressed-byte reception",
+  "new_model_calls": 0
+}

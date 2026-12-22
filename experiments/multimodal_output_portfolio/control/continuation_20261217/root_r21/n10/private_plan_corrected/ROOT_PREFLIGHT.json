@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.N10.private-plan-corrected-artifacts.v1",
+  "request": {
+    "bytes": 850,
+    "sha256": "715d1104b3204791e0f6ba928af3935bc0e15484ea01ed1bdb9546ced80a5cc4",
+    "git_blob": "c1fcb53f5721a805275fcb21b925aadbbf73ee9e"
+  },
+  "original_request_id": "ndu-n10-output-portfolio-private-union-v1",
+  "prior_job": "1a29c268f5f-d253-7e85",
+  "prior_exit": 2,
+  "prior_error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED",
+  "source_review": "hepta_compute_adoption.Router.plan rejects before request lock, source freeze, account evaluation, or durable row creation",
+  "correction": "Only N10_RESULT.json is caller-declared. The unchanged private protocol appends both required attestations.",
+  "private_inputs_unchanged": {
+    "bytes": 1323,
+    "sha256": "8e655303d9da29024fa19bf35c577b643dc99d7f0db0af9d6e655c236c9842e1",
+    "git_blob": "d5b989959bd6178dbbbbf48f3d4cb6d3b3da2e00"
+  },
+  "staging_pass": {
+    "bytes": 1964,
+    "sha256": "40cdd84f71fe2c78b4c144946a628ab0a5993ed3442a3c8a44e589c539e7b6e3",
+    "git_blob": "9d38feb4cac534dbb367abe8044bd22c48405052"
+  },
+  "expected_final_artifacts": [
+    "N10_RESULT.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "scientific_limits_unchanged": true,
+  "original_request_id_preserved": true,
+  "execute_not_issued": true
+}

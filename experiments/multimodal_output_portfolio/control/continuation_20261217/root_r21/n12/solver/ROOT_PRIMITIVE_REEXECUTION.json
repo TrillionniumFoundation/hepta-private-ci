@@ -1,0 +1,735 @@
+{
+  "schema": "hepta.R21.ROOT.minimax-primitive-reexecution.v1",
+  "checker": {
+    "bytes": 8025,
+    "sha256": "1c19f242bfd41e61aa7fdf0093523b1304e2533005934713373c0eb2e1362b92",
+    "git_blob": "43e3c28bfe49b6f99551f25dd89c438dfc311c2e"
+  },
+  "expected": {
+    "bytes": 13182,
+    "sha256": "d8e525c492dd7b7f5e0af280fb91bd38f0cb3a2f7566acaaecae3e8fc2fa26af",
+    "git_blob": "8cc16fa82d32f0bab6dda9dcd0129d3309217d4d"
+  },
+  "returned_fields": [
+    "schema",
+    "checks",
+    "projection_cases",
+    "exact_rational_trust_and_gap_cases",
+    "normalization_counterexample_L",
+    "numerical_trust_responses",
+    "dual_gradient_FD",
+    "maximum_dual_gradient_FD_error",
+    "maximum_tested_dual_gradient_Lipschitz_ratio",
+    "whole945_simplex_projection_checked",
+    "zero_radius_branch_checked",
+    "active_trust_rho_delta_term_checked",
+    "inexact_response_naive_gap_counterexample_checked",
+    "independent_proof_source",
+    "limitations",
+    "new_actual_target_optimizer_trajectories",
+    "new_model_calls",
+    "new_native_runs",
+    "new_cloud_runs"
+  ],
+  "all_returned_fields_match": true,
+  "checks": 3903,
+  "scope": "3903 pure JavaScript primitive checks, no full target optimizer rerun or native/model/cloud execution",
+  "result": {
+    "schema": "hepta-n12-independent-minimax-primitive-check-v1",
+    "checks": 3903,
+    "projection_cases": [
+      {
+        "mode": "uniform",
+        "coordinates": 945,
+        "maximum_error": 1.1926223897340549e-17
+      },
+      {
+        "mode": "vertex",
+        "coordinates": 945,
+        "maximum_error": 0
+      },
+      {
+        "mode": "two_support",
+        "coordinates": 945,
+        "maximum_error": 0
+      },
+      {
+        "mode": "three_support",
+        "coordinates": 945,
+        "maximum_error": 5.551115123125783e-17
+      }
+    ],
+    "exact_rational_trust_and_gap_cases": [
+      {
+        "name": "active_trust_exact_solution",
+        "primal": [
+          "11",
+          "32"
+        ],
+        "dual_lower": [
+          "11",
+          "32"
+        ],
+        "gap": [
+          "0",
+          "1"
+        ],
+        "linear_solve_residual_squared": [
+          "0",
+          "1"
+        ],
+        "max_minus_lambda_slack": [
+          "0",
+          "1"
+        ],
+        "d": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rho": [
+          "1",
+          "1"
+        ],
+        "delta": [
+          "1",
+          "4"
+        ]
+      },
+      {
+        "name": "inactive_trust_exact_solution",
+        "primal": [
+          "1",
+          "3"
+        ],
+        "dual_lower": [
+          "1",
+          "3"
+        ],
+        "gap": [
+          "0",
+          "1"
+        ],
+        "linear_solve_residual_squared": [
+          "0",
+          "1"
+        ],
+        "max_minus_lambda_slack": [
+          "0",
+          "1"
+        ],
+        "d": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rho": [
+          "0",
+          "1"
+        ],
+        "delta": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "name": "inexact_response_zero_naive_gap_is_not_certificate",
+        "primal": [
+          "9",
+          "25"
+        ],
+        "dual_lower": [
+          "247",
+          "800"
+        ],
+        "gap": [
+          "41",
+          "800"
+        ],
+        "linear_solve_residual_squared": [
+          "1",
+          "25"
+        ],
+        "max_minus_lambda_slack": [
+          "0",
+          "1"
+        ],
+        "d": [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rho": [
+          "1",
+          "1"
+        ],
+        "delta": [
+          "1",
+          "4"
+        ]
+      }
+    ],
+    "normalization_counterexample_L": [
+      "9437184",
+      "8201"
+    ],
+    "numerical_trust_responses": [
+      {
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "delta": 0,
+        "d": [
+          0,
+          0
+        ],
+        "rho": null,
+        "D": 0.2875,
+        "gradient": [
+          0.5,
+          0.25,
+          0
+        ],
+        "length": 0
+      },
+      {
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "delta": 0,
+        "d": [
+          0,
+          0
+        ],
+        "rho": null,
+        "D": 0.375,
+        "gradient": [
+          0.5,
+          0.25,
+          0
+        ],
+        "length": 0
+      },
+      {
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "delta": 0,
+        "d": [
+          0,
+          0
+        ],
+        "rho": null,
+        "D": 0.22499999999999998,
+        "gradient": [
+          0.5,
+          0.25,
+          0
+        ],
+        "length": 0
+      },
+      {
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "delta": 0,
+        "d": [
+          0,
+          0
+        ],
+        "rho": null,
+        "D": 0.375,
+        "gradient": [
+          0.5,
+          0.25,
+          0
+        ],
+        "length": 0
+      },
+      {
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "delta": 0.05,
+        "d": [
+          0.03909893980021333,
+          0.03116525158612559
+        ],
+        "rho": 7.230456427818986,
+        "D": 0.2651882224776116,
+        "gradient": [
+          0.46090106019978666,
+          0.2188347484138744,
+          0
+        ],
+        "length": 0.0499999999992721,
+        "bracket": [
+          7.23045642781891,
+          7.230456427818986
+        ]
+      },
+      {
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "delta": 0.05,
+        "d": [
+          0.04956088774236228,
+          0.0066119895732069285
+        ],
+        "rho": 11.124040788754343,
+        "D": 0.3434180388255699,
+        "gradient": [
+          0.4504391122576377,
+          0.24338801042679306,
+          0
+        ],
+        "length": 0.04999999999927233,
+        "bracket": [
+          11.124040788754243,
+          11.124040788754343
+        ]
+      },
+      {
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "delta": 0.05,
+        "d": [
+          0.007596233164901944,
+          0.04941960381904793
+        ],
+        "rho": 10.164419499660113,
+        "D": 0.19461780263051295,
+        "gradient": [
+          0.49240376683509807,
+          0.20058039618095208,
+          0
+        ],
+        "length": 0.049999999999272134,
+        "bracket": [
+          10.164419499660013,
+          10.164419499660113
+        ]
+      },
+      {
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "delta": 0.05,
+        "d": [
+          0.049999999999272404,
+          0
+        ],
+        "rho": 12.000000000218279,
+        "D": 0.34125,
+        "gradient": [
+          0.4500000000007276,
+          0.25,
+          0
+        ],
+        "length": 0.049999999999272404,
+        "bracket": [
+          12.000000000218172,
+          12.000000000218279
+        ]
+      },
+      {
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "delta": 0.25,
+        "d": [
+          0.13333333333333333,
+          0.0875
+        ],
+        "rho": 0,
+        "D": 0.2455208333333333,
+        "gradient": [
+          0.3666666666666667,
+          0.1625,
+          0
+        ],
+        "length": 0.15948049340837198,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "delta": 0.25,
+        "d": [
+          0.2333333333333333,
+          0.025
+        ],
+        "rho": 0,
+        "D": 0.29208333333333336,
+        "gradient": [
+          0.2666666666666667,
+          0.225,
+          0
+        ],
+        "length": 0.23466879733881205,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "delta": 0.25,
+        "d": [
+          0.03333333333333333,
+          0.175
+        ],
+        "rho": 0,
+        "D": 0.1620833333333333,
+        "gradient": [
+          0.4666666666666667,
+          0.07500000000000001,
+          0
+        ],
+        "length": 0.17814631938693293,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "delta": 0.25,
+        "d": [
+          0.24999999999636202,
+          0
+        ],
+        "rho": 4.365574568573583e-11,
+        "D": 0.28125,
+        "gradient": [
+          0.250000000003638,
+          0.25,
+          0
+        ],
+        "length": 0.24999999999636202,
+        "bracket": [
+          4.363442940366272e-11,
+          4.365574568573583e-11
+        ]
+      },
+      {
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "delta": 1,
+        "d": [
+          0.13333333333333333,
+          0.0875
+        ],
+        "rho": 0,
+        "D": 0.2455208333333333,
+        "gradient": [
+          0.3666666666666667,
+          0.1625,
+          0
+        ],
+        "length": 0.15948049340837198,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "delta": 1,
+        "d": [
+          0.2333333333333333,
+          0.025
+        ],
+        "rho": 0,
+        "D": 0.29208333333333336,
+        "gradient": [
+          0.2666666666666667,
+          0.225,
+          0
+        ],
+        "length": 0.23466879733881205,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "delta": 1,
+        "d": [
+          0.03333333333333333,
+          0.175
+        ],
+        "rho": 0,
+        "D": 0.1620833333333333,
+        "gradient": [
+          0.4666666666666667,
+          0.07500000000000001,
+          0
+        ],
+        "length": 0.17814631938693293,
+        "bracket": null
+      },
+      {
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "delta": 1,
+        "d": [
+          0.25,
+          0
+        ],
+        "rho": 0,
+        "D": 0.28125,
+        "gradient": [
+          0.25,
+          0.25,
+          0
+        ],
+        "length": 0.25,
+        "bracket": null
+      }
+    ],
+    "dual_gradient_FD": [
+      {
+        "delta": 0,
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "central": 0.5,
+        "analytic": 0.5,
+        "error": 0
+      },
+      {
+        "delta": 0,
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "central": 0.5,
+        "analytic": 0.5,
+        "error": 0
+      },
+      {
+        "delta": 0,
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "central": 0.5,
+        "analytic": 0.5,
+        "error": 0
+      },
+      {
+        "delta": 0,
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "central": 0.5,
+        "analytic": 0.5,
+        "error": 0
+      },
+      {
+        "delta": 0.05,
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "central": 0.4609010601998307,
+        "analytic": 0.46090106019978666,
+        "error": 4.4020342926387457e-14
+      },
+      {
+        "delta": 0.05,
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "central": 0.4504391122609377,
+        "analytic": 0.4504391122576377,
+        "error": 3.299971407244584e-12
+      },
+      {
+        "delta": 0.05,
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "central": 0.4924037668388337,
+        "analytic": 0.49240376683509807,
+        "error": 3.7356229221074955e-12
+      },
+      {
+        "delta": 0.05,
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "central": 0.45000000001164153,
+        "analytic": 0.4500000000007276,
+        "error": 1.0913936421275139e-11
+      },
+      {
+        "delta": 0.25,
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "central": 0.3666666666686069,
+        "analytic": 0.3666666666666667,
+        "error": 1.9402257578349236e-12
+      },
+      {
+        "delta": 0.25,
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "central": 0.26666666666278616,
+        "analytic": 0.2666666666666667,
+        "error": 3.88056253797231e-12
+      },
+      {
+        "delta": 0.25,
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "central": 0.4666666666598758,
+        "analytic": 0.4666666666666667,
+        "error": 6.790901174724695e-12
+      },
+      {
+        "delta": 0.25,
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "central": 0.250000079482561,
+        "analytic": 0.250000000003638,
+        "error": 7.947892299853265e-8
+      },
+      {
+        "delta": 1,
+        "lambda": [
+          0.4,
+          0.35,
+          0.25
+        ],
+        "central": 0.3666666666686069,
+        "analytic": 0.3666666666666667,
+        "error": 1.9402257578349236e-12
+      },
+      {
+        "delta": 1,
+        "lambda": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "central": 0.26666666666278616,
+        "analytic": 0.2666666666666667,
+        "error": 3.88056253797231e-12
+      },
+      {
+        "delta": 1,
+        "lambda": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "central": 0.4666666666598758,
+        "analytic": 0.4666666666666667,
+        "error": 6.790901174724695e-12
+      },
+      {
+        "delta": 1,
+        "lambda": [
+          0.75,
+          0,
+          0.25
+        ],
+        "central": 0.25,
+        "analytic": 0.25,
+        "error": 0
+      }
+    ],
+    "maximum_dual_gradient_FD_error": 7.947892299853265e-8,
+    "maximum_tested_dual_gradient_Lipschitz_ratio": 0.2995292004721474,
+    "whole945_simplex_projection_checked": true,
+    "zero_radius_branch_checked": true,
+    "active_trust_rho_delta_term_checked": true,
+    "inexact_response_naive_gap_counterexample_checked": true,
+    "independent_proof_source": "04723a4bf4e48943b5dd392e31edaf4bb317ec95",
+    "limitations": [
+      "These are closed-form and finite-difference functional checks of numerical primitives, not an N12 trajectory or a new candidate on the private actual target.",
+      "General real-arithmetic validity follows from the separate convex-duality proof. Floating-point gaps remain estimates.",
+      "No native success, original96 acceptance, model reachability or nonlinear infeasibility follows."
+    ],
+    "new_actual_target_optimizer_trajectories": 0,
+    "new_model_calls": 0,
+    "new_native_runs": 0,
+    "new_cloud_runs": 0
+  }
+}

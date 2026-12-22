@@ -1,0 +1,122 @@
+{
+  "schema": "N12.independent-minimax-caller-source-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "decision": "No blocking source defect found for one ROOT-controlled bounded private numerical continuation. This is source qualification only; it is not an actual solver, F32 actor, native quality/fee, optimality, or infeasibility result.",
+  "sources": {
+    "solver": {
+      "bytes": 60513,
+      "sha256": "8f6195b707cb8f7a9a5ea80c6146742bdf11370bd3c015b3f95cfe922396e9d5",
+      "git_blob": "cccb9daf9dbc53cfff5662aab22bcf3d8d1991e5"
+    },
+    "caller": {
+      "bytes": 10248,
+      "sha256": "c3f7be92be7ba2d4d0f1b6b4d5bc178bdda894aec561baa816deea1b3f087bcc",
+      "git_blob": "caf34ec61be4d0ae0ff163c69904305cf550e82a"
+    },
+    "retained_N10_solver": "3455be95acf98f06ff1814f1c9246f6c37f17593",
+    "prior_actual_result": "d43e66756b29a438e529793634f06816d7561f5f",
+    "compact_material": "88247b730979be5a951a7754806184d31cb22616",
+    "target": "3211d148594d8a673e38296afcc299bc0f88cdb8",
+    "geometry": "4caf88b18e7bb1019ee3bb5270567f69ebf0b192"
+  },
+  "scope": {
+    "complete_final_solver_read": true,
+    "complete_final_caller_read": true,
+    "prior_N10_helper_bytes_exactly_retained": true,
+    "v2_delta_independently_checked": true,
+    "source_identity_and_delta_checks": 20,
+    "python_or_rust_executed_by_this_reviewer": false,
+    "optimizer_executed_by_this_reviewer": false,
+    "provider_or_H_actions": false,
+    "ref_mutations": false,
+    "prior_published_primitive_execution_not_relabelled_as_this_reviewers_native_run": true
+  },
+  "lineage": {
+    "prior_whole_bytes": 1112483,
+    "prior_sha256": "7dbace00f141e8bb303a1cce83fd003b8260cf2d56f2d827d0c027bd7e6eccd2",
+    "saved_chart": 36,
+    "prior_actual_failure_status": "numerical_rejection",
+    "prior_journal_entries": 2063,
+    "original_target": "root_8_child_4",
+    "original_count_margin": "1/4096",
+    "extra_numerical_margin": "2^-24",
+    "new_target_selection": false,
+    "old_optimizer_called": false
+  },
+  "findings": [
+    {
+      "id": "N12-S01",
+      "finding": "The 60,513-byte solver retains the entire previously reviewed 31,441-byte N10 helper source, including exact original geometry, 59 aliases covering all 72 actual states, all eight whole-array pins and the real-only 30-to-3 mask pruning hypotheses. New caller invokes solve_count_union_minimax exactly once and never invokes the old optimizer.",
+      "boundary": "The analytical pruning is not transferred to the actual F32 actor. All 30 legal masks remain mandatory in a newly bound actual native gate."
+    },
+    {
+      "id": "N12-S02",
+      "finding": "Each normal new chart chooses the largest minimum original residual across the complete retained finite mask union for each alias, with smallest-mask tie breaking. The hinge argmin remains a diagnostic. The selected 944 rows include all 16 rows per alias; padded rows have zero A/J and zero local b. A further dummy zero row makes the local max nonnegative.",
+      "boundary": "A frozen mask is used only for unprojected derivative probes and one local smooth model. Every nonlinear trial recomputes the complete retained union; this is not optimization of a permanently fixed mask."
+    },
+    {
+      "id": "N12-S03",
+      "finding": "The analytic Jacobian uses residual r=A p-b with z=X theta and p=softmax(1.5*tanh(z)). Its action factor is 1.5*(1-tanh(z)^2)*p*(A-A dot p), followed by the exact source's white feature map. The saved-point check compares all 944 rows in four nonprojected directions, yielding 3,776 finite-difference comparisons at runtime, and admits both probes through the original metric.",
+      "boundary": "This peer derives the Jacobian from the source; it does not assert that N12's runtime finite-difference checks have already run."
+    },
+    {
+      "id": "N12-S04",
+      "finding": "The local convex problem is min_{||d||<=delta} [0.5*d^T*M*d + max(0,max_i(extra-r_i-J_i*d))], with M=J^T*W*J+mu*I, W the unnormalized integer alias multiplicities and mu=max(2^-32,2^-20*trace(J^T*W*J)/90). The worst residual is not multiplied by duplicate count; W is used only in the positive metric.",
+      "mathematical_check": "Because W>=I and mu>0, M-J^T*J is positive definite in exact arithmetic. Hence J*M^-1*J^T <= I; no normalization by 1152 is inserted in this metric."
+    },
+    {
+      "id": "N12-S05",
+      "finding": "The dual uses a 945-simplex including the dummy row. Its response has the positive sign d=(M+rho*I)^-1*J^T*lambda, rho>=0, with the trust constraint enforced. The concave dual gradient is b-J*d without positive-part clipping. The extrapolated FISTA point may leave the simplex because the exact response and gradient extend to all lambda; reported lower values are computed only for projected simplex points.",
+      "mathematical_check": "For two exact trust responses, the variational inequalities give delta_d^T*M*delta_d <= delta_lambda^T*J*delta_d. Since ||J*delta_d||^2 <= delta_d^T*M*delta_d, the fixed-subproblem dual gradient is globally 1-Lipschitz, including active/inactive trust transitions. This statement does not assert uniform convergence of the changing nonconvex outer problem."
+    },
+    {
+      "id": "N12-S06",
+      "finding": "The secular solve uses an inward radius delta*(1-2^-36), 48 bounded bisections, positive eigenvalues, and final actual norm checks. V2 changes exactly one source block: it doubles the initial upper bracket to 2*||J^T*lambda||/radius_inner and explicitly verifies that the represented bracket reaches the inner radius. The caller changes only the whole solver byte length/digest.",
+      "boundary": "Failure of the bracket, eigensystem qualification, actual norm, or other finite checks is a numerical rejection, not a licence to widen the trust region."
+    },
+    {
+      "id": "N12-S07",
+      "finding": "The reported estimated dual lower value uses the residual correction: lambda^T*b + 0.5*d^T*(M+rho*I)*d - v^T*d - 0.5*rho*delta^2 - ||v-(M+rho*I)*d||^2/(2*beta), beta=mu/2. This is the correct completion-of-squares correction when beta is a valid lower eigenvalue bound; it avoids the incorrect zero-gap claim possible from max(slack)-lambda^T*slack with an approximate response.",
+      "boundary": "The code labels all such gaps estimated, explicitly sets finite_precision_certificate_claimed=False, and uses finite eigensystem tolerances rather than outward arithmetic. This peer therefore does not turn the numerical gap or beta check into a rigorous finite-precision certificate. Primal and dual bests may come from different iterations, which is valid for a bound."
+    },
+    {
+      "id": "N12-S08",
+      "finding": "The outer trust radius is at most 0.9 times the remaining white radial slack and at most 2^-5. Original projection then uses exact rational original-115-coordinate geometry; the actual projected step is checked again against the local delta and the local prediction is recomputed. Acceptance compares true complete-union worst-residual reduction with that prediction, or accepts exact zero extra violation. Best points are selected by actual union margin, then hinge diagnostic.",
+      "boundary": "A rejected outer step may still be the best feasible proposal seen, but every evaluated trial has already passed the original exact metric. Failure, iteration exhaustion or positive residual is explicitly not an infeasibility proof."
+    },
+    {
+      "id": "N12-S09",
+      "finding": "The continuation admits the complete preserved N10 rejection by full byte length and SHA256, checks the original array pins/ball/target/history and the saved chart-36 provenance, then replays its margin and hinge. It records complete q/mask data for every returned chart, QP entries, dual data, outer attempts and all counters.",
+      "boundary": "The journal coverage flag means every entered chart has an entry; a chart interrupted before return can retain an entered_not_returned placeholder without a completed q/mask evaluation. This is explicit failure accounting, not a successful-evaluation claim."
+    },
+    {
+      "id": "N12-S10",
+      "finding": "Hard source caps are 48 outer iterations, 128 dual iterations per local problem, 8 backtracks, 512 entered charts, and 48 secular bisections per active trust response. Caller owns an absolute process CPU work deadline of 38 seconds and wall deadline of 48 seconds, checks after the solver returns before copying nested success, and reserves the remainder of the exact private profile for publication.",
+      "boundary": "The actual private profile must be CPU 45/46, AS 1GiB, FSIZE 4MiB, NOFILE 64, CORE 0, one CPU and nice>=15. The solver's periodic checks cannot interrupt an individual BLAS/eigensolver operation, so the unchanged provider limits and postcall check remain required. No promise of successful completion within these bounds is made."
+    },
+    {
+      "id": "N12-S11",
+      "finding": "Caller reads five complete owner-0600 regular inputs using O_NOFOLLOW and exact size/digest checks; NumPy must be absent before thread variables are fixed to 1. Existing float64/matrix/exp/eigensystem APIs are qualified without installation. Result publication is O_EXCL, mode0600, fsynced and fully read back with a hard 3MiB cap.",
+      "boundary": "The zero-argv v17 launch is an outer-protocol condition: this source does not independently reject extra argv. Actual provider attestation, process-resources receipts, empty launch arguments, all raw output completeness and fresh binding are ROOT admission obligations. Oversize output or publication failure must remain failure, not truncated evidence."
+    },
+    {
+      "id": "N12-S12",
+      "finding": "Inherited finalize rechecks the represented original-115 F64 lift and whole original metric, maximizes residual over the retained real union, rounds the 115 policy words and checks the exact rounded parameter ball. Policy bytes retain the 110 row-major weights followed by 5 biases layout; the 827008 generator words are not modified.",
+      "boundary": "F32 parameter quantization is not an actual F32 actor execution. Even top-level and nested numerical success together are only a proposal. Actual all-30-mask checks on 72 actor states, original 96 quality/fee conditions, unchanged full generator bytes, full media accounting and cold replay remain mandatory under a new N12 result binding."
+    }
+  ],
+  "admission_conclusion": {
+    "source_blocker_found": false,
+    "eligible_next_step": "One bounded ROOT-controlled private numerical continuation after the exact source-stage compile and provider-plan admission.",
+    "actual_result_gate": "Require top-level caller success AND nested numerical success, actual provider receipts, exact five inputs/source binding, complete untruncated private result, exact counters and original metric evidence. A top-level budget failure cannot be overridden by nested success.",
+    "adoption_gate": "No native/model acceptance or product adoption is authorized by this source peer alone.",
+    "root_execution_state": "ROOT reported stage/compile-only started; this reviewer has not read or claimed an actual N12 optimizer outcome."
+  },
+  "supporting_prior_independent_reviews": {
+    "trust_dual_math": "04723a4bf4e48943b5dd392e31edaf4bb317ec95",
+    "actual_N10_journal": "515f0dbd45865d9f054e5db6ec99f32c66e4501e",
+    "actual_N10_diagnostic": "89cae27d52626af2e42ba551d601572de9a27d55",
+    "original_solver": "64fa74ab64ad5bf89a2356ad1cbe38d5c772e4b8",
+    "whole_array_reconstruction": "3ab7bc2d32aaee7be549becdeb1101a92192757c"
+  }
+}

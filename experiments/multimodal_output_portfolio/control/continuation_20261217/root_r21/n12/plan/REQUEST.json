@@ -1,0 +1,33 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "tomas",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--request-id",
+    "ndu-n12-output-portfolio-private-minimax-v1",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-n12-private-colab-minimax-v1/n12_private_caller.py",
+    "--artifact",
+    "N12_RESULT.json",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-n12-private-colab-minimax-v1/PRIVATE_INPUTS.json",
+    "--colab-private-inputs-v1"
+  ],
+  "cwd": "/",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 120,
+  "idempotency_key": "ndu-n12-private-minimax-plan-v1-cccb9daf9dbc"
+}

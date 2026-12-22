@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.R21.CE01.native-carrier-v3-linker-independent-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "decision": "PASS_MINIMAL_SOURCE_DELTA_FOR_ROOT_SINGLE_NATIVE_V3_QUALIFICATION",
+  "qualified_delivery": {
+    "bytes": 5445,
+    "sha256": "59dc3f4836bd1bfaeeb7c98f08978744fe28ef7121be3f8a290a079b7e108399",
+    "git_blob": "92b231f296441070c71b22c8dd02a81072f91d58"
+  },
+  "qualified_request": {
+    "bytes": 390472,
+    "sha256": "426b90aa807cdde8d760d64196635f2fc6756c4b523473313afd6559ed19a808",
+    "git_blob": "ceb9f4a8065a7f49ad8b48ce409a8588e8c5b56c"
+  },
+  "qualified_input": {
+    "bytes": 342429,
+    "sha256": "a29158fc2371702bea9299711f603a333dc7a84a47d4bb2717f1678d6ad970e1",
+    "git_blob": "811c8c932e3883b72ec3664a87192d0eaab7629c"
+  },
+  "qualified_carrier": {
+    "bytes": 26132,
+    "sha256": "dd1abd1f298c481e1d708afefe5ab2f1e9d9cfcfe83155c0aa753a58f688580c",
+    "git_blob": "cdef25953b553b829b2874e84839869118f31c73"
+  },
+  "qualified_worker": {
+    "bytes": 6613,
+    "sha256": "f3d17ac9d5f674a6c42da695f576280ec65ed6d6f0ecef118fd139549f442116",
+    "git_blob": "9df5d9ede9d23acf1c81c440aedd6b8f48b358c8"
+  },
+  "idempotency_key": "ndu-r21-ce01-native-v3-dd1abd1f298c-a29158fc2371",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2",
+  "inherits_unchanged_source_peer": "6893f412438cf043ff4fac745fe5b7eb25f10c93",
+  "inherits_product_test_peer": "9344bd9ebce47b1c2c3d51bae1c89fb69b9e297e",
+  "independent_delta_checker": {
+    "bytes": 5937,
+    "sha256": "33395a3c7afd8a85abd8f0ef41e4e62f7fab810a91a61caf54ceb91aeb600ccb",
+    "git_blob": "521b72bd8d529af1babbf093dc70dd3b2a46527a",
+    "normal_fullfetch": true
+  },
+  "independent_delta_result": {
+    "bytes": 6642,
+    "sha256": "437d430387eb450678aae6d7ce1a4d9477819a1e098207a947216936120136da",
+    "git_blob": "ad77562b61d7bc2756f1ef2bd0f3f819a74a65bb",
+    "normal_fullfetch": true
+  },
+  "checks": {
+    "passed": 65,
+    "total": 65,
+    "failed": []
+  },
+  "source_delta": {
+    "files": 2,
+    "added": 3,
+    "removed": 2,
+    "patch": {
+      "bytes": 1376,
+      "sha256": "b3175689fd13e999e0da0233b4f2b06237e8d1b7fa397194d8aa7c2201325586",
+      "git_blob": "32226267e7c7cbf42a9b29840d5925677dab09c5"
+    },
+    "functional_change": "Add one rustc argv pair \"-C\", \"link-arg=-Wl,--threads=1\" in compile_rust.",
+    "identity_change": "Only one ROOT constant changes in each of carrier and worker, to a fresh private native-v2 directory.",
+    "proof": "Removing the single added flag line and reversing the single root replacement reproduces the complete v2 carrier exactly. Reversing the worker root reproduces its complete v2 source exactly. Reversing only root and embedded worker/carrier pins reproduces the whole raw v2 INPUT byte-for-byte."
+  },
+  "preserved": {
+    "all_four_product_sites": true,
+    "all_four_new_regression_modules": true,
+    "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+    "source_DEL": "3e7c2c5ed0d39bc7a9a0cc11cb37cff15a7cb2d4",
+    "old_positive_methods": 4,
+    "old_negative_semantic_methods": 6,
+    "after_methods": 10,
+    "old_feedback_exact_subtest_errors": 4,
+    "resource_envelope": {
+      "work_seconds": 180,
+      "publication_seconds": 200,
+      "H_timeout_seconds": 210,
+      "child_wall_seconds": 30,
+      "child_cpu_soft": 60,
+      "child_cpu_hard": 61,
+      "memory_bytes": 536870912,
+      "child_file_size": 16777216,
+      "child_open_files": 256,
+      "H_cpu_quota_percent": 100,
+      "H_nice": 15
+    },
+    "exact_Rust_collection_and_single_test_exit_gates": true,
+    "all_Python_module_origin_and_event_gates": true,
+    "actual_formatter_and_full_evidence_gates": true,
+    "tests_after_formatter": 0,
+    "raw_shift_tokens": [
+      "1073741824",
+      "18014398509481984",
+      "36028797018963968",
+      "-36028797018963968"
+    ]
+  },
+  "previous_actual_attempt": {
+    "job": "1a29c3ec410-d253-8014",
+    "result": {
+      "bytes": 35155,
+      "sha256": "bb71bac63a66b018194fd176b08be1b265e249f28280c76b1a93ed6bfd4e7533",
+      "git_blob": "6046f26065cde642ec24a9a95e12ac585975e61b"
+    },
+    "manifest": {
+      "bytes": 28038,
+      "sha256": "94a0b287de6c73478e94285e3bc40b264ededba9c8f7ee22af114f90926cbf60",
+      "git_blob": "14e71d8c1710c64fb3df2cb9dc2f06bd7472e2e0"
+    },
+    "complete_compiler_stderr": {
+      "bytes": 3187,
+      "sha256": "8949a97751093959450c185ea6ebc93cce4b93627de45a9b175dcec3f9b4b218",
+      "git_blob": "4d62e7fa9fc59d56bf05d60b816b3e9cb2c5d277"
+    },
+    "reviewed_original_scope": "This reviewer fully read RESULT, MANIFEST and complete compiler stderr. This is not a new claim to have independently fetched all114 failed-attempt originals.",
+    "manifest_files": 114,
+    "manifest_total_bytes": 1134996,
+    "actual_carrier_exit": 1,
+    "failed_phase": "compile_control_data",
+    "actual_compile_exit": 1,
+    "work_seconds": 1.573704790091142,
+    "old4_confirmed": false,
+    "old6_semantic_confirmed": false,
+    "after10_confirmed": false,
+    "formatter_started": false,
+    "semantic_counterexample_count": 0,
+    "classification": "The first real Rust compile reached the cc/lld link command and failed with std::system_error / Resource temporarily unavailable; collect2 reported ld signal6. This is an infrastructure/compilation failure. No named Rust/Python test or formatting gate began.",
+    "tool_state_correction": "The previous actual attempt did successfully run the seven tool-version commands and attempted the first compile. Earlier pre-dispatch statements that versions/compile had not run are historical; no v3 actual run has yet been reviewed."
+  },
+  "linker_admission": {
+    "help": {
+      "bytes": 28894,
+      "sha256": "11fa5b79f3cdd92dd23948b7d7a94dda695cddfaa3c64d9e15a8858f5f699db2",
+      "git_blob": "6c0f263b6ffa46c5208a8d00da4f40c8e0ed06a8"
+    },
+    "root_reported_help_job": "1a29c42efb0-d253-806d",
+    "root_reported_help_exit": 0,
+    "root_reported_linker": {
+      "bytes": 11604688,
+      "sha256": "d9e01686cf6c278090dd461f9f033e49252829e1388cfa88c9643579701d8c39"
+    },
+    "observation": "The complete actual installed lld help says --threads=1 disables multithreading and the default uses all available hardware threads. The prior actual cc command included -fuse-ld=lld. Passing -Wl,--threads=1 through the fixed cc driver is a supported narrowing of linker thread usage.",
+    "causal_limit": "The old evidence does not uniquely identify the exhausted operating-system resource. This supported narrowing does not prove the next compilation will succeed.",
+    "no_limits_widened": true,
+    "no_installs_or_namespace_changes": true
+  },
+  "dispatch_boundary": "ROOT alone owns dispatch. Use the final REQUEST object and its original stdin string exactly; do not regenerate nested INPUT through JavaScript numeric serialization. The fresh output directory and new idempotency key preserve the prior failed attempt.",
+  "reviewer_actions": {
+    "ordinary_Git_full_blob_reads": true,
+    "ordinary_Git_review_blobs_created_with_complete_readback": true,
+    "H_calls": 0,
+    "native_executions": 0,
+    "ref_changes": 0,
+    "new_optimizer_or_model_calls": 0
+  },
+  "remaining_actual_gates": [
+    "Actual v3 supervisor final exit0/durable/full output; failure or timeout never counts as a CE semantic witness.",
+    "All four actual Rust test crates compile; old4 positive, old6 required semantic methods and after10 zero-skip methods pass their respective gates.",
+    "Actual just fmt after testing; all tested source bytes remain identical, no retest after formatter.",
+    "Complete final original evidence and manifest identities are received and independently checked before product qualification."
+  ],
+  "blocking_source_findings_remaining": [],
+  "scope": "Only the minimal linker/directory repair is newly source-qualified. Mathematical four-site CE peer and unchanged carrier gates are inherited by exact byte reconstruction. No actual v3 success, prior-data corruption, or broad repository completion is claimed."
+}
