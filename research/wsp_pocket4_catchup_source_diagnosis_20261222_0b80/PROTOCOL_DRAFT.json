@@ -77,3 +77,56 @@
     "first_failure_original_order": true,
     "unreached_branches_not_false": true,
     "exact_native_Replay_equivalence_claimed": false,
+    "normal_binary64_input_subset": true,
+    "partial_changed_or_unsupported_is_UNKNOWN": true,
+    "duplicate_keys_and_torn_line_rejected": true,
+    "zero_cancel_conflict_index_is_existentially_equivalent": true,
+    "projection_complete_does_not_mean_runtime_admissible": true
+  },
+  "privacy": {
+    "raw_account_cash_order_id_or_journal_export": false,
+    "per_value_hashes_export": false,
+    "whole_file_sha256_and_stat_export": true,
+    "auth_fence_token_reads": false,
+    "baseline_cash_only_in_local_memory": true,
+    "exception_text_export": false
+  },
+  "prohibitions": {
+    "production_writes": 0,
+    "Replay_Init_calls": 0,
+    "subprocess_calls": 0,
+    "service_IPC_calls": 0,
+    "network_broker_quote_calls": 0,
+    "target_module_imports": 0,
+    "models_or_training": 0,
+    "new_baseline_or_cancel_evidence": 0
+  },
+  "resources": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 21,
+    "acceptance_cpu_seconds_lt": 19,
+    "alarm_wall_seconds": 25,
+    "acceptance_wall_seconds_lt": 24,
+    "H_timeout_seconds": 30,
+    "H_cpu_quota_percent": 25,
+    "affinity_cpus": 1,
+    "nice": 19,
+    "address_space_bytes": 402653184,
+    "H_memory_max_bytes": 536870912,
+    "nofile": 64,
+    "nproc": 1,
+    "output_bytes_cap": 65536,
+    "output_only_stdout": true,
+    "postflush_and_durable_exit0_required": true
+  },
+  "one_event": {
+    "idempotency_key": "wsp0b80-pocket4-current-catchup-predicates-once-v1",
+    "automatic_retry": false,
+    "unknown_recovery": "same original H identity only"
+  },
+  "preexecution_work": {
+    "source_ast_parse_only": true,
+    "payloads_opened": false,
+    "qualification_or_predicate_execution": false
+  }
+}
