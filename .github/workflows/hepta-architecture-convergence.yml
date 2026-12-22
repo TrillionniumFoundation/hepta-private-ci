@@ -285,13 +285,17 @@ jobs:
           # Run the complete group serially through the repository test recipe.
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/control-ndu-atomic-owner.json" --minimum-tests 30 -- just test --locked -p codex-hepta-control-plane --lib ndu_publication --retries 0 --test-threads 1 --status-level pass --success-output immediate
       - name: Original CellSplit execution owner continuity regressions
-        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.lifecycle == 'true' || steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         run: |
           set -euo pipefail
-          # Preserve the strongest original floor and the independently
-          # counted negative-readback case in both existing candidate lanes.
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-owner.json" --minimum-tests 57 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operator-acceptance --lib cell_split_execution_owner -- --nocapture
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-negative-double-collect.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operator-acceptance --lib verified_incomplete_status_double_checks_original_after_live_prefix_readback -- --nocapture
+          # Run all 67 current Unix owner cases, retaining the original 60/58
+          # identities, and independently require all four named regressions.
+          # Keep these guards on lifecycle-only changes and both candidate lanes.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-owner.json" --minimum-tests 67 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(cell_split_execution_owner::tests::)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-posteffect-invalid-ack.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::original_effect_with_invalid_ack_is_ambiguous_until_signed_cold_reconcile)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-negative-double-collect.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::verified_incomplete_status_double_checks_original_after_live_prefix_readback)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-final-negative-local-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::final_negative_rpc_cannot_return_healthy_incomplete_after_local_frame_mutation)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-final-selector-local-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(=cell_split_execution_owner::tests::final_admission_callback_cannot_mutate_frozen_or_committed_state_before_prepare)' --retries 0 --test-threads 1 --status-level pass --success-output immediate
       - name: Original CellSplit post-effect readback ambiguity
         if: matrix.suite == 'boundaries' && steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.lifecycle == 'true' || steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         run: |
