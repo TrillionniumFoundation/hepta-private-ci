@@ -1,0 +1,990 @@
+{
+  "threadDump": {
+    "processId": "41244",
+    "time": "2026-12-22T06:18:27.726039Z",
+    "runtimeVersion": "25+36-LTS",
+    "threadContainers": [
+      {
+        "container": "<root>",
+        "parent": null,
+        "owner": null,
+        "threads": [
+          {
+            "tid": "3",
+            "time": "2026-12-22T06:18:27.727804Z",
+            "name": "main",
+            "state": "WAITING",
+            "waitingOn": "java.lang.Object@51c929ae",
+            "stack": [
+              "java.base\/java.lang.Object.wait0(Native Method)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "io.grpc.internal.ServerImpl.awaitTermination(ServerImpl.java:322)",
+              "com.google.devtools.build.lib.server.GrpcServerImpl.serve(GrpcServerImpl.java:492)",
+              "com.google.devtools.build.lib.runtime.BlazeRuntime.serverMain(BlazeRuntime.java:1246)",
+              "com.google.devtools.build.lib.runtime.BlazeRuntime.main(BlazeRuntime.java:924)",
+              "com.google.devtools.build.lib.bazel.Bazel.main(Bazel.java:110)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 3,
+                "locks": [
+                  "java.lang.Object@51c929ae"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "11",
+            "time": "2026-12-22T06:18:27.728939Z",
+            "name": "Reference Handler",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/java.lang.ref.Reference.waitForReferencePendingList(Native Method)",
+              "java.base\/java.lang.ref.Reference.processPendingReferences(Unknown Source)",
+              "java.base\/java.lang.ref.Reference$ReferenceHandler.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "12",
+            "time": "2026-12-22T06:18:27.728992Z",
+            "name": "Finalizer",
+            "state": "WAITING",
+            "waitingOn": "java.lang.ref.ReferenceQueue$Lock@77af0de5",
+            "stack": [
+              "java.base\/java.lang.Object.wait0(Native Method)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "java.base\/java.lang.ref.ReferenceQueue.remove0(Unknown Source)",
+              "java.base\/java.lang.ref.ReferenceQueue.remove(Unknown Source)",
+              "java.base\/java.lang.ref.Finalizer$FinalizerThread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 4,
+                "locks": [
+                  "java.lang.ref.ReferenceQueue$Lock@77af0de5"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "13",
+            "time": "2026-12-22T06:18:27.729084Z",
+            "name": "Signal Dispatcher",
+            "state": "RUNNABLE",
+            "stack": [
+            ]
+          },
+          {
+            "tid": "20",
+            "time": "2026-12-22T06:18:27.729106Z",
+            "name": "Notification Thread",
+            "state": "RUNNABLE",
+            "stack": [
+            ]
+          },
+          {
+            "tid": "21",
+            "time": "2026-12-22T06:18:27.729125Z",
+            "name": "Common-Cleaner",
+            "state": "TIMED_WAITING",
+            "waitingOn": "java.lang.ref.ReferenceQueue$Lock@191d88d1",
+            "stack": [
+              "java.base\/java.lang.Object.wait0(Native Method)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "java.base\/java.lang.ref.ReferenceQueue.remove0(Unknown Source)",
+              "java.base\/java.lang.ref.ReferenceQueue.remove(Unknown Source)",
+              "java.base\/jdk.internal.ref.CleanerImpl.run(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)",
+              "java.base\/jdk.internal.misc.InnocuousThread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 3,
+                "locks": [
+                  "java.lang.ref.ReferenceQueue$Lock@191d88d1"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "37",
+            "time": "2026-12-22T06:18:27.729224Z",
+            "name": "grpc-nio-boss-ELG-1-1",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/sun.nio.ch.KQueue.poll(Native Method)",
+              "java.base\/sun.nio.ch.KQueueSelectorImpl.doSelect(Unknown Source)",
+              "java.base\/sun.nio.ch.SelectorImpl.lockAndDoSelect(Unknown Source)",
+              "java.base\/sun.nio.ch.SelectorImpl.select(Unknown Source)",
+              "io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)",
+              "io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:887)",
+              "io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)",
+              "io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)",
+              "io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)",
+              "io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 2,
+                "locks": [
+                  "io.netty.channel.nio.SelectedSelectionKeySet@77dfb9f6",
+                  "sun.nio.ch.KQueueSelectorImpl@263cb124"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "38",
+            "time": "2026-12-22T06:18:27.729348Z",
+            "name": "grpc-timeout-and-memory",
+            "state": "WAITING",
+            "waitingOn": "java.util.HashMap@5c781ba8",
+            "stack": [
+              "java.base\/java.lang.Object.wait0(Native Method)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "java.base\/java.lang.Object.wait(Unknown Source)",
+              "com.google.devtools.build.lib.server.CommandManager.waitForChange(CommandManager.java:123)",
+              "com.google.devtools.build.lib.server.ServerWatcherRunnable.run(ServerWatcherRunnable.java:190)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 3,
+                "locks": [
+                  "java.util.HashMap@5c781ba8"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "39",
+            "time": "2026-12-22T06:18:27.729420Z",
+            "name": "grpc-nio-worker-ELG-3-1",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/sun.nio.ch.KQueue.poll(Native Method)",
+              "java.base\/sun.nio.ch.KQueueSelectorImpl.doSelect(Unknown Source)",
+              "java.base\/sun.nio.ch.SelectorImpl.lockAndDoSelect(Unknown Source)",
+              "java.base\/sun.nio.ch.SelectorImpl.select(Unknown Source)",
+              "io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:62)",
+              "io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:891)",
+              "io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)",
+              "io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)",
+              "io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)",
+              "io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 2,
+                "locks": [
+                  "io.netty.channel.nio.SelectedSelectionKeySet@7b6d4cbe",
+                  "sun.nio.ch.KQueueSelectorImpl@4b6b533d"
+                ]
+              }
+            ]
+          },
+          {
+            "tid": "41",
+            "time": "2026-12-22T06:18:27.729520Z",
+            "name": "collect-local-resources",
+            "state": "TIMED_WAITING",
+            "stack": [
+              "java.base\/java.lang.Thread.sleepNanos0(Native Method)",
+              "java.base\/java.lang.Thread.sleepNanos(Unknown Source)",
+              "java.base\/java.lang.Thread.sleep(Unknown Source)",
+              "com.google.devtools.build.lib.profiler.CollectLocalResourceUsage$Collector.run(CollectLocalResourceUsage.java:189)"
+            ]
+          },
+          {
+            "tid": "77",
+            "time": "2026-12-22T06:18:27.729599Z",
+            "name": "VirtualThread-unblocker",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/java.lang.VirtualThread.takeVirtualThreadListToUnblock(Native Method)",
+              "java.base\/java.lang.VirtualThread.unblockVirtualThreads(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)",
+              "java.base\/jdk.internal.misc.InnocuousThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "95",
+            "time": "2026-12-22T06:18:27.729635Z",
+            "name": "cli-update-thread",
+            "state": "TIMED_WAITING",
+            "stack": [
+              "java.base\/java.lang.Thread.sleepNanos0(Native Method)",
+              "java.base\/java.lang.Thread.sleepNanos(Unknown Source)",
+              "java.base\/java.lang.Thread.sleep(Unknown Source)",
+              "com.google.devtools.build.lib.runtime.UiEventHandler.lambda$startUpdateThread$0(UiEventHandler.java:1012)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "171",
+            "time": "2026-12-22T06:18:27.729670Z",
+            "name": "Read-Poller",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/sun.nio.ch.KQueue.poll(Native Method)",
+              "java.base\/sun.nio.ch.KQueuePoller.poll(Unknown Source)",
+              "java.base\/sun.nio.ch.Poller.pollerLoop(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)",
+              "java.base\/jdk.internal.misc.InnocuousThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "172",
+            "time": "2026-12-22T06:18:27.729702Z",
+            "name": "Write-Poller",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/sun.nio.ch.KQueue.poll(Native Method)",
+              "java.base\/sun.nio.ch.KQueuePoller.poll(Unknown Source)",
+              "java.base\/sun.nio.ch.Poller.pollerLoop(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)",
+              "java.base\/jdk.internal.misc.InnocuousThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "175",
+            "time": "2026-12-22T06:18:27.729731Z",
+            "name": "Attach Listener",
+            "state": "RUNNABLE",
+            "stack": [
+              "java.base\/jdk.internal.vm.ThreadSnapshot.create(Native Method)",
+              "java.base\/jdk.internal.vm.ThreadSnapshot.of(Unknown Source)",
+              "java.base\/jdk.internal.vm.ThreadDumper.dumpThread(Unknown Source)",
+              "java.base\/jdk.internal.vm.ThreadDumper.dumpThreads(Unknown Source)",
+              "java.base\/jdk.internal.vm.ThreadDumper.dumpThreadsToJson(Unknown Source)",
+              "java.base\/jdk.internal.vm.ThreadDumper.dumpThreadsToFile(Unknown Source)",
+              "java.base\/jdk.internal.vm.ThreadDumper.dumpThreadsToJson(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "15"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@14bf4c5d",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ScheduledThreadPoolExecutor@1c98290c",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "35",
+            "time": "2026-12-22T06:18:27.730075Z",
+            "name": "pid-file-watcher-0",
+            "state": "TIMED_WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@153dcf06"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)",
+              "java.base\/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)",
+              "java.base\/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "java.util.concurrent.ScheduledThreadPoolExecutor@42c50cf0",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPerTaskExecutor@7b2a3cba",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "170",
+            "time": "2026-12-22T06:18:27.730249Z",
+            "virtual": true,
+            "name": "downloads[repository @@rules_rs++toolchains+cargo_macos_aarch64_1_96_0]-0",
+            "state": "TIMED_WAITING",
+            "stack": [
+              "java.base\/java.lang.VirtualThread.parkNanos(Unknown Source)",
+              "java.base\/java.lang.System$1.parkVirtualThread(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)",
+              "java.base\/sun.nio.ch.Poller.poll(Unknown Source)",
+              "java.base\/sun.nio.ch.Poller.poll(Unknown Source)",
+              "java.base\/sun.nio.ch.NioSocketImpl.park(Unknown Source)",
+              "java.base\/sun.nio.ch.NioSocketImpl.timedRead(Unknown Source)",
+              "java.base\/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)",
+              "java.base\/sun.nio.ch.NioSocketImpl.read(Unknown Source)",
+              "java.base\/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)",
+              "java.base\/java.net.Socket$SocketInputStream.implRead(Unknown Source)",
+              "java.base\/java.net.Socket$SocketInputStream.read(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketInputRecord.read(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketInputRecord.readFully(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketInputRecord.decodeInputRecord(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketInputRecord.decode(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLTransport.decode(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketImpl.decode(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketImpl.readApplicationRecord(Unknown Source)",
+              "java.base\/sun.security.ssl.SSLSocketImpl$AppInputStream.read(Unknown Source)",
+              "java.base\/java.io.BufferedInputStream.read1(Unknown Source)",
+              "java.base\/java.io.BufferedInputStream.read(Unknown Source)",
+              "java.base\/sun.net.www.MeteredStream.read(Unknown Source)",
+              "java.base\/java.io.FilterInputStream.read(Unknown Source)",
+              "java.base\/sun.net.www.protocol.http.HttpURLConnection$HttpInputStream.read(Unknown Source)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.InterruptibleInputStream.read(InterruptibleInputStream.java:53)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.RetryingInputStream.read(RetryingInputStream.java:76)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.CheckContentLengthInputStream.read(CheckContentLengthInputStream.java:49)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.ProgressInputStream.read(ProgressInputStream.java:115)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.HashInputStream.read(HashInputStream.java:62)",
+              "java.base\/java.io.SequenceInputStream.read(Unknown Source)",
+              "java.base\/java.io.FilterInputStream.read(Unknown Source)",
+              "java.base\/java.io.InputStream.transferTo(Unknown Source)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.HttpDownloader.download(HttpDownloader.java:101)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.DelegatingDownloader.download(DelegatingDownloader.java:64)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.DownloadManager.downloadInExecutor(DownloadManager.java:335)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.DownloadManager.lambda$startDownload$0(DownloadManager.java:145)",
+              "java.base\/java.util.concurrent.FutureTask.run(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(Unknown Source)",
+              "java.base\/java.lang.VirtualThread.run(Unknown Source)"
+            ],
+            "monitorsOwned": [
+              {
+                "depth": 21,
+                "locks": [
+                  "java.io.BufferedInputStream@7bab163d"
+                ]
+              }
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPerTaskExecutor@95a3b1",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@b60ad65",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPerTaskExecutor@2af080f5",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "168",
+            "time": "2026-12-22T06:18:27.730893Z",
+            "virtual": true,
+            "name": "module-extension-@@rules_rs+\/\/rs:extensions.bzl%crate",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@406f347f"
+            },
+            "stack": [
+              "java.base\/java.lang.VirtualThread.park(Unknown Source)",
+              "java.base\/java.lang.System$1.parkVirtualThread(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)",
+              "java.base\/java.util.concurrent.ArrayBlockingQueue.take(Unknown Source)",
+              "com.google.devtools.build.skyframe.WorkerSkyKeyComputeState.signalForFreshEnv(WorkerSkyKeyComputeState.java:184)",
+              "com.google.devtools.build.skyframe.WorkerSkyFunctionEnvironment.getValuesAndExceptions(WorkerSkyFunctionEnvironment.java:68)",
+              "com.google.devtools.build.skyframe.WorkerSkyFunctionEnvironment.getValue(WorkerSkyFunctionEnvironment.java:88)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryUtils.getRootedPathFromLabel(RepositoryUtils.java:48)",
+              "com.google.devtools.build.lib.bazel.repository.starlark.StarlarkBaseExternalContext.getPathFromLabel(StarlarkBaseExternalContext.java:2313)",
+              "com.google.devtools.build.lib.bazel.repository.starlark.StarlarkBaseExternalContext.getPath(StarlarkBaseExternalContext.java:1531)",
+              "java.base\/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)",
+              "java.base\/java.lang.reflect.Method.invoke(Unknown Source)",
+              "net.starlark.java.eval.MethodDescriptor.call(MethodDescriptor.java:261)",
+              "net.starlark.java.eval.BuiltinFunction.positionalOnlyCall(BuiltinFunction.java:74)",
+              "net.starlark.java.eval.Starlark.positionalOnlyCall(Starlark.java:878)",
+              "net.starlark.java.eval.Eval.evalPositionalOnlyCall(Eval.java:789)",
+              "net.starlark.java.eval.Eval.evalCall(Eval.java:706)",
+              "net.starlark.java.eval.Eval.eval(Eval.java:566)",
+              "net.starlark.java.eval.Eval.execAssignment(Eval.java:120)",
+              "net.starlark.java.eval.Eval.exec(Eval.java:300)",
+              "net.starlark.java.eval.Eval.execStatements(Eval.java:82)",
+              "net.starlark.java.eval.Eval.execFunctionBody(Eval.java:66)",
+              "net.starlark.java.eval.StarlarkFunction$ArgumentProcessor.call(StarlarkFunction.java:577)",
+              "net.starlark.java.eval.StarlarkCallable.positionalOnlyCall(StarlarkCallable.java:112)",
+              "net.starlark.java.eval.Starlark.positionalOnlyCall(Starlark.java:878)",
+              "com.google.devtools.build.lib.bazel.bzlmod.RegularRunnableExtension.runInternal(RegularRunnableExtension.java:287)",
+              "com.google.devtools.build.lib.bazel.bzlmod.RegularRunnableExtension.lambda$run$0(RegularRunnableExtension.java:230)",
+              "com.google.devtools.build.skyframe.WorkerSkyKeyComputeState.lambda$getOrStartWorker$0(WorkerSkyKeyComputeState.java:172)",
+              "com.google.common.util.concurrent.TrustedListenableFutureTask$TrustedFutureInterruptibleTask.runInterruptibly(TrustedListenableFutureTask.java:128)",
+              "com.google.common.util.concurrent.InterruptibleTask.run(InterruptibleTask.java:74)",
+              "com.google.common.util.concurrent.TrustedListenableFutureTask.run(TrustedListenableFutureTask.java:80)",
+              "java.base\/java.util.concurrent.ThreadPerTaskExecutor$TaskRunner.run(Unknown Source)",
+              "java.base\/java.lang.VirtualThread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@501edcf1",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "34",
+            "time": "2026-12-22T06:18:27.731055Z",
+            "name": "memory-pressure-listener-0",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@6356c8b1"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)",
+              "java.base\/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@376b4233",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@5f3b9c57",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "40",
+            "time": "2026-12-22T06:18:27.731186Z",
+            "name": "grpc-command-0",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4e737741"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)",
+              "com.google.devtools.build.lib.concurrent.AbstractQueueVisitor.awaitQuiescence(AbstractQueueVisitor.java:271)",
+              "com.google.devtools.build.skyframe.NodeEntryVisitor.waitForCompletion(NodeEntryVisitor.java:130)",
+              "com.google.devtools.build.skyframe.ParallelEvaluator.waitForCompletionAndConstructResult(ParallelEvaluator.java:199)",
+              "com.google.devtools.build.skyframe.ParallelEvaluator.doMutatingEvaluation(ParallelEvaluator.java:173)",
+              "com.google.devtools.build.skyframe.ParallelEvaluator.eval(ParallelEvaluator.java:672)",
+              "com.google.devtools.build.skyframe.AbstractInMemoryMemoizingEvaluator.evaluate(AbstractInMemoryMemoizingEvaluator.java:182)",
+              "com.google.devtools.build.lib.skyframe.SkyframeExecutor.prepareAndGet(SkyframeExecutor.java:2655)",
+              "com.google.devtools.build.lib.bazel.commands.ModCommand.execInternal(ModCommand.java:293)",
+              "com.google.devtools.build.lib.bazel.commands.ModCommand.exec(ModCommand.java:133)",
+              "com.google.devtools.build.lib.runtime.BlazeCommandDispatcher.execExclusively(BlazeCommandDispatcher.java:783)",
+              "com.google.devtools.build.lib.runtime.BlazeCommandDispatcher.exec(BlazeCommandDispatcher.java:266)",
+              "com.google.devtools.build.lib.server.GrpcServerImpl.executeCommand(GrpcServerImpl.java:608)",
+              "com.google.devtools.build.lib.server.GrpcServerImpl.lambda$run$0(GrpcServerImpl.java:679)",
+              "io.grpc.Context$1.run(Context.java:566)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)",
+              "java.base\/java.lang.Thread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "ForkJoinPool-7\/jdk.internal.vm.SharedThreadContainer@60aaa152",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "79",
+            "time": "2026-12-22T06:18:27.731323Z",
+            "name": "ForkJoinPool-7-worker-1",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "80",
+            "time": "2026-12-22T06:18:27.731352Z",
+            "name": "ForkJoinPool-7-worker-2",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "81",
+            "time": "2026-12-22T06:18:27.731376Z",
+            "name": "ForkJoinPool-7-worker-3",
+            "state": "TIMED_WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "87",
+            "time": "2026-12-22T06:18:27.731403Z",
+            "name": "ForkJoinPool-7-worker-4",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "88",
+            "time": "2026-12-22T06:18:27.731423Z",
+            "name": "ForkJoinPool-7-worker-5",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "90",
+            "time": "2026-12-22T06:18:27.731471Z",
+            "name": "ForkJoinPool-7-worker-7",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "89",
+            "time": "2026-12-22T06:18:27.731491Z",
+            "name": "ForkJoinPool-7-worker-6",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "91",
+            "time": "2026-12-22T06:18:27.731546Z",
+            "name": "ForkJoinPool-7-worker-8",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "96",
+            "time": "2026-12-22T06:18:27.731567Z",
+            "name": "ForkJoinPool-7-worker-9",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "135",
+            "time": "2026-12-22T06:18:27.731587Z",
+            "name": "ForkJoinPool-7-worker-10",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ForkJoinPool@59dfadf4"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "173",
+            "time": "2026-12-22T06:18:27.731606Z",
+            "name": "ForkJoinPool-7-delayScheduler",
+            "state": "TIMED_WAITING",
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.DelayScheduler.loop(Unknown Source)",
+              "java.base\/java.util.concurrent.DelayScheduler.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "11"
+      },
+      {
+        "container": "ForkJoinPool-1\/jdk.internal.vm.SharedThreadContainer@c99e53e",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "ForkJoinPool.commonPool\/jdk.internal.vm.SharedThreadContainer@59854293",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPerTaskExecutor@6c10d8c0",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "169",
+            "time": "2026-12-22T06:18:27.731720Z",
+            "virtual": true,
+            "name": "starlark-repository-rules_rs++toolchains+cargo_macos_aarch64_1_96_0",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture@488468bb"
+            },
+            "stack": [
+              "java.base\/java.lang.VirtualThread.park(Unknown Source)",
+              "java.base\/java.lang.System$1.parkVirtualThread(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(Unknown Source)",
+              "java.base\/java.util.concurrent.FutureTask.awaitDone(Unknown Source)",
+              "java.base\/java.util.concurrent.FutureTask.get(Unknown Source)",
+              "com.google.devtools.build.lib.bazel.repository.downloader.DownloadManager.finalizeDownload(DownloadManager.java:164)",
+              "com.google.devtools.build.lib.bazel.repository.starlark.StarlarkBaseExternalContext.downloadAndExtract(StarlarkBaseExternalContext.java:1125)",
+              "java.base\/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)",
+              "java.base\/java.lang.reflect.Method.invoke(Unknown Source)",
+              "net.starlark.java.eval.MethodDescriptor.call(MethodDescriptor.java:261)",
+              "net.starlark.java.eval.BuiltinFunction$ArgumentProcessor.call(BuiltinFunction.java:446)",
+              "net.starlark.java.eval.Starlark.callViaArgumentProcessor(Starlark.java:844)",
+              "net.starlark.java.eval.Eval.evalCall(Eval.java:764)",
+              "net.starlark.java.eval.Eval.eval(Eval.java:566)",
+              "net.starlark.java.eval.Eval.exec(Eval.java:303)",
+              "net.starlark.java.eval.Eval.execStatements(Eval.java:82)",
+              "net.starlark.java.eval.Eval.execFunctionBody(Eval.java:66)",
+              "net.starlark.java.eval.StarlarkFunction$ArgumentProcessor.call(StarlarkFunction.java:577)",
+              "net.starlark.java.eval.StarlarkCallable.positionalOnlyCall(StarlarkCallable.java:112)",
+              "net.starlark.java.eval.Starlark.positionalOnlyCall(Starlark.java:878)",
+              "net.starlark.java.eval.Eval.evalPositionalOnlyCall(Eval.java:789)",
+              "net.starlark.java.eval.Eval.evalCall(Eval.java:706)",
+              "net.starlark.java.eval.Eval.eval(Eval.java:566)",
+              "net.starlark.java.eval.Eval.exec(Eval.java:303)",
+              "net.starlark.java.eval.Eval.execStatements(Eval.java:82)",
+              "net.starlark.java.eval.Eval.execFunctionBody(Eval.java:66)",
+              "net.starlark.java.eval.StarlarkFunction$ArgumentProcessor.call(StarlarkFunction.java:577)",
+              "net.starlark.java.eval.StarlarkCallable.positionalOnlyCall(StarlarkCallable.java:112)",
+              "net.starlark.java.eval.Starlark.positionalOnlyCall(Starlark.java:878)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryFetchFunction.fetch(RepositoryFetchFunction.java:646)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryFetchFunction.fetchAndHandleEvents(RepositoryFetchFunction.java:508)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryFetchFunction.computeInternal(RepositoryFetchFunction.java:306)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryFetchFunction.lambda$compute$0(RepositoryFetchFunction.java:185)",
+              "com.google.devtools.build.skyframe.WorkerSkyKeyComputeState.lambda$getOrStartWorker$0(WorkerSkyKeyComputeState.java:172)",
+              "com.google.common.util.concurrent.TrustedListenableFutureTask$TrustedFutureInterruptibleTask.runInterruptibly(TrustedListenableFutureTask.java:128)",
+              "com.google.common.util.concurrent.InterruptibleTask.run(InterruptibleTask.java:74)",
+              "com.google.common.util.concurrent.TrustedListenableFutureTask.run(TrustedListenableFutureTask.java:80)",
+              "java.base\/java.util.concurrent.ThreadPerTaskExecutor$TaskRunner.run(Unknown Source)",
+              "java.base\/java.lang.VirtualThread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "1"
+      },
+      {
+        "container": "java.util.concurrent.ScheduledThreadPoolExecutor@50b472aa",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "ForkJoinPool-6\/jdk.internal.vm.SharedThreadContainer@b77c480",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+          {
+            "tid": "67",
+            "time": "2026-12-22T06:18:27.732164Z",
+            "name": "skyframe-evaluator-memoizing-0",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "68",
+            "time": "2026-12-22T06:18:27.732279Z",
+            "name": "skyframe-evaluator-memoizing-1",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "69",
+            "time": "2026-12-22T06:18:27.732326Z",
+            "name": "skyframe-evaluator-memoizing-2",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "70",
+            "time": "2026-12-22T06:18:27.732348Z",
+            "name": "skyframe-evaluator-memoizing-3",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.Semaphore$NonfairSync@12a98fad"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(Unknown Source)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(Unknown Source)",
+              "java.base\/java.util.concurrent.Semaphore.acquire(Unknown Source)",
+              "com.google.devtools.build.skyframe.WorkerSkyKeyComputeState.startOrContinueWork(WorkerSkyKeyComputeState.java:122)",
+              "com.google.devtools.build.lib.bazel.repository.RepositoryFetchFunction.compute(RepositoryFetchFunction.java:181)",
+              "com.google.devtools.build.skyframe.AbstractParallelEvaluator$Evaluate.run(AbstractParallelEvaluator.java:471)",
+              "com.google.devtools.build.lib.concurrent.AbstractQueueVisitor$WrappedRunnable.run(AbstractQueueVisitor.java:435)",
+              "java.base\/java.util.concurrent.ForkJoinTask$AdaptedRunnableAction.exec(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinTask.doExec(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "71",
+            "time": "2026-12-22T06:18:27.732412Z",
+            "name": "skyframe-evaluator-memoizing-4",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "72",
+            "time": "2026-12-22T06:18:27.732432Z",
+            "name": "skyframe-evaluator-memoizing-5",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "73",
+            "time": "2026-12-22T06:18:27.732451Z",
+            "name": "skyframe-evaluator-memoizing-6",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "75",
+            "time": "2026-12-22T06:18:27.732469Z",
+            "name": "skyframe-evaluator-memoizing-8",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "74",
+            "time": "2026-12-22T06:18:27.732488Z",
+            "name": "skyframe-evaluator-memoizing-7",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          },
+          {
+            "tid": "76",
+            "time": "2026-12-22T06:18:27.732549Z",
+            "name": "skyframe-evaluator-memoizing-9",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "com.google.devtools.build.lib.concurrent.NamedForkJoinPool@78958ea7"
+            },
+            "stack": [
+              "java.base\/jdk.internal.misc.Unsafe.park(Native Method)",
+              "java.base\/java.util.concurrent.ForkJoinPool.awaitWork(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.deactivate(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)",
+              "java.base\/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)"
+            ]
+          }
+        ],
+        "threadCount": "10"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@1e3e1666",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      },
+      {
+        "container": "java.util.concurrent.ThreadPoolExecutor@12201b43",
+        "parent": "<root>",
+        "owner": null,
+        "threads": [
+        ],
+        "threadCount": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.230
+   Compiling num-traits v0.2.19
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling syn v3.0.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.230` which wasn't produced by cargo metadata
+   Compiling arraydeque v0.5.1
+   Compiling serde v1.0.230
+   Compiling anstyle v1.0.13
+   Compiling unicode-width v0.2.2
+   Compiling smallvec v1.15.1
+   Compiling granit-parser v2.2.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19` which wasn't produced by cargo metadata
+   Compiling annotate-snippets v0.12.18
+   Compiling serde_derive v1.0.230
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.230` which wasn't produced by cargo metadata
+   Compiling encoding_rs_io v0.1.8
+   Compiling base64 v0.23.1
+   Compiling nohash-hasher v0.2.0
+   Compiling serde-saphyr v2.0.0 (/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/source/codex-rs/third_party/serde-saphyr-2.0.0)
+   Compiling codex-utils-yaml v0.0.0 (/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/source/codex-rs/utils/yaml)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.82s
+────────────
+ Nextest run ID be45c46d-5b00-48c7-a198-68c190701b98 with nextest profile: local
+    Starting 6 tests across 1 binary
+        PASS [   0.018s] (1/6) codex-utils-yaml tests::application_tags_survive_until_scalar_selection
+        PASS [   0.018s] (2/6) codex-utils-yaml tests::anchors_work_without_implicitly_expanding_merge_keys
+        PASS [   0.013s] (3/6) codex-utils-yaml tests::arbitrary_mapping_keys_do_not_hide_string_fields
+        PASS [   0.013s] (4/6) codex-utils-yaml tests::malformed_and_duplicate_nested_values_fail_the_whole_document
+        PASS [   0.010s] (5/6) codex-utils-yaml tests::scalar_resolution_keeps_yaml12_and_number_rendering
+        PASS [   0.010s] (6/6) codex-utils-yaml tests::typed_manifests_and_utf8_slices_share_the_same_parser
+────────────
+     Summary [   0.042s] 6 tests run: 6 passed, 0 skipped

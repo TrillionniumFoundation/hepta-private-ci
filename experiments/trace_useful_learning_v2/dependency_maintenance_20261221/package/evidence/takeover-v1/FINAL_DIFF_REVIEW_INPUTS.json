@@ -1,0 +1,689 @@
+{
+  "apply_base": "f30c1bcddb5184c645f02368e242c5a51bbd174f",
+  "patch_bytes": 188745,
+  "patch_sha256": "aed932c8abde887f1b2584812f4ac83918e2e1972677b54f641975378307d0a3",
+  "added_packages": [
+    [
+      "faster-hex",
+      "2.1.0"
+    ],
+    [
+      "gix",
+      "0.90.0"
+    ],
+    [
+      "gix-actor",
+      "0.44.1"
+    ],
+    [
+      "gix-attributes",
+      "0.37.1"
+    ],
+    [
+      "gix-chunk",
+      "0.10.2"
+    ],
+    [
+      "gix-command",
+      "0.12.2"
+    ],
+    [
+      "gix-commitgraph",
+      "0.42.0"
+    ],
+    [
+      "gix-config",
+      "0.62.2"
+    ],
+    [
+      "gix-config-value",
+      "0.21.2"
+    ],
+    [
+      "gix-date",
+      "0.18.1"
+    ],
+    [
+      "gix-diff",
+      "0.70.0"
+    ],
+    [
+      "gix-discover",
+      "0.57.1"
+    ],
+    [
+      "gix-error",
+      "0.5.3"
+    ],
+    [
+      "gix-filter",
+      "0.36.1"
+    ],
+    [
+      "gix-fs",
+      "0.24.1"
+    ],
+    [
+      "gix-glob",
+      "0.29.1"
+    ],
+    [
+      "gix-hash",
+      "0.28.1"
+    ],
+    [
+      "gix-hashtable",
+      "0.18.1"
+    ],
+    [
+      "gix-lock",
+      "26.0.1"
+    ],
+    [
+      "gix-macros",
+      "0.2.1"
+    ],
+    [
+      "gix-note",
+      "0.3.1"
+    ],
+    [
+      "gix-object",
+      "0.66.1"
+    ],
+    [
+      "gix-odb",
+      "0.87.0"
+    ],
+    [
+      "gix-pack",
+      "0.77.0"
+    ],
+    [
+      "gix-packetline",
+      "0.24.2"
+    ],
+    [
+      "gix-parallel",
+      "0.50.1"
+    ],
+    [
+      "gix-path",
+      "0.14.2"
+    ],
+    [
+      "gix-protocol",
+      "0.68.0"
+    ],
+    [
+      "gix-quote",
+      "0.10.2"
+    ],
+    [
+      "gix-ref",
+      "0.69.1"
+    ],
+    [
+      "gix-refspec",
+      "0.47.1"
+    ],
+    [
+      "gix-revision",
+      "0.52.0"
+    ],
+    [
+      "gix-revwalk",
+      "0.38.0"
+    ],
+    [
+      "gix-sec",
+      "0.16.1"
+    ],
+    [
+      "gix-shallow",
+      "0.15.1"
+    ],
+    [
+      "gix-tempfile",
+      "26.0.1"
+    ],
+    [
+      "gix-trace",
+      "0.3.2"
+    ],
+    [
+      "gix-transport",
+      "0.62.0"
+    ],
+    [
+      "gix-traverse",
+      "0.64.0"
+    ],
+    [
+      "gix-url",
+      "0.40.1"
+    ],
+    [
+      "gix-utils",
+      "0.5.3"
+    ],
+    [
+      "gix-validate",
+      "0.13.2"
+    ],
+    [
+      "gix-worktree-stream",
+      "0.39.0"
+    ],
+    [
+      "gix-zlib",
+      "0.4.1"
+    ],
+    [
+      "prodash",
+      "31.0.1"
+    ],
+    [
+      "sha1dc",
+      "0.1.5"
+    ],
+    [
+      "winreg",
+      "0.56.0"
+    ]
+  ],
+  "removed_packages": [
+    [
+      "gix",
+      "0.83.0"
+    ],
+    [
+      "gix-actor",
+      "0.41.2"
+    ],
+    [
+      "gix-archive",
+      "0.32.0"
+    ],
+    [
+      "gix-attributes",
+      "0.33.2"
+    ],
+    [
+      "gix-bitmap",
+      "0.3.3"
+    ],
+    [
+      "gix-blame",
+      "0.13.0"
+    ],
+    [
+      "gix-chunk",
+      "0.7.3"
+    ],
+    [
+      "gix-command",
+      "0.9.2"
+    ],
+    [
+      "gix-commitgraph",
+      "0.37.1"
+    ],
+    [
+      "gix-config",
+      "0.56.0"
+    ],
+    [
+      "gix-config-value",
+      "0.18.1"
+    ],
+    [
+      "gix-date",
+      "0.15.6"
+    ],
+    [
+      "gix-diff",
+      "0.63.0"
+    ],
+    [
+      "gix-dir",
+      "0.25.0"
+    ],
+    [
+      "gix-discover",
+      "0.51.0"
+    ],
+    [
+      "gix-error",
+      "0.2.5"
+    ],
+    [
+      "gix-features",
+      "0.48.1"
+    ],
+    [
+      "gix-filter",
+      "0.30.0"
+    ],
+    [
+      "gix-fs",
+      "0.21.2"
+    ],
+    [
+      "gix-glob",
+      "0.26.1"
+    ],
+    [
+      "gix-hash",
+      "0.25.1"
+    ],
+    [
+      "gix-hashtable",
+      "0.15.2"
+    ],
+    [
+      "gix-ignore",
+      "0.21.1"
+    ],
+    [
+      "gix-imara-diff",
+      "0.2.5"
+    ],
+    [
+      "gix-index",
+      "0.51.0"
+    ],
+    [
+      "gix-lock",
+      "23.0.1"
+    ],
+    [
+      "gix-merge",
+      "0.16.0"
+    ],
+    [
+      "gix-negotiate",
+      "0.31.0"
+    ],
+    [
+      "gix-object",
+      "0.60.0"
+    ],
+    [
+      "gix-odb",
+      "0.80.0"
+    ],
+    [
+      "gix-pack",
+      "0.70.0"
+    ],
+    [
+      "gix-packetline",
+      "0.21.5"
+    ],
+    [
+      "gix-path",
+      "0.12.6"
+    ],
+    [
+      "gix-pathspec",
+      "0.18.1"
+    ],
+    [
+      "gix-protocol",
+      "0.61.0"
+    ],
+    [
+      "gix-quote",
+      "0.7.2"
+    ],
+    [
+      "gix-ref",
+      "0.63.0"
+    ],
+    [
+      "gix-refspec",
+      "0.41.0"
+    ],
+    [
+      "gix-revision",
+      "0.45.0"
+    ],
+    [
+      "gix-revwalk",
+      "0.31.0"
+    ],
+    [
+      "gix-sec",
+      "0.14.2"
+    ],
+    [
+      "gix-shallow",
+      "0.12.1"
+    ],
+    [
+      "gix-status",
+      "0.30.0"
+    ],
+    [
+      "gix-submodule",
+      "0.30.0"
+    ],
+    [
+      "gix-tempfile",
+      "23.0.2"
+    ],
+    [
+      "gix-trace",
+      "0.1.21"
+    ],
+    [
+      "gix-transport",
+      "0.57.2"
+    ],
+    [
+      "gix-traverse",
+      "0.57.0"
+    ],
+    [
+      "gix-url",
+      "0.36.2"
+    ],
+    [
+      "gix-utils",
+      "0.3.6"
+    ],
+    [
+      "gix-validate",
+      "0.11.4"
+    ],
+    [
+      "gix-worktree",
+      "0.52.0"
+    ],
+    [
+      "gix-worktree-state",
+      "0.30.0"
+    ],
+    [
+      "gix-worktree-stream",
+      "0.32.0"
+    ],
+    [
+      "io-close",
+      "0.3.7"
+    ],
+    [
+      "kstring",
+      "2.0.2"
+    ],
+    [
+      "maybe-async",
+      "0.2.10"
+    ],
+    [
+      "prodash",
+      "31.0.0"
+    ],
+    [
+      "sha1-checked",
+      "0.10.0"
+    ]
+  ],
+  "relevant_versions": [
+    [
+      "gix",
+      "0.90.0"
+    ],
+    [
+      "os_pipe",
+      "1.2.3"
+    ],
+    [
+      "tracing-subscriber",
+      "0.3.23"
+    ]
+  ],
+  "available_evidence": [
+    {
+      "path": "BASELINE.json",
+      "bytes": 1587
+    },
+    {
+      "path": "CARGO_RETAIN_OS_PIPE.json",
+      "bytes": 244
+    },
+    {
+      "path": "CARGO_UPDATE_OFFLINE.json",
+      "bytes": 468
+    },
+    {
+      "path": "GIT_UTILS_GATE_V1.json",
+      "bytes": 832
+    },
+    {
+      "path": "PNPM_FROZEN.json",
+      "bytes": 598
+    },
+    {
+      "path": "PNPM_TOOL_INSTALL.json",
+      "bytes": 281
+    },
+    {
+      "path": "PNPM_UPDATE.json",
+      "bytes": 996
+    },
+    {
+      "path": "cargo-fetch-locked-v1.log",
+      "bytes": 1974
+    },
+    {
+      "path": "cargo-retain-os-pipe.stderr.log",
+      "bytes": 597
+    },
+    {
+      "path": "cargo-retain-os-pipe.stdout.log",
+      "bytes": 0
+    },
+    {
+      "path": "cargo-update-offline.stderr.log",
+      "bytes": 3184
+    },
+    {
+      "path": "cargo-update-offline.stdout.log",
+      "bytes": 0
+    },
+    {
+      "path": "cargo-update.stderr.log",
+      "bytes": 110
+    },
+    {
+      "path": "cargo-update.stdout.log",
+      "bytes": 0
+    },
+    {
+      "path": "git-utils-gate-v1.log",
+      "bytes": 1079
+    },
+    {
+      "path": "package.json.patch",
+      "bytes": 282
+    },
+    {
+      "path": "pnpm-frozen.stderr.log",
+      "bytes": 0
+    },
+    {
+      "path": "pnpm-frozen.stdout.log",
+      "bytes": 66
+    },
+    {
+      "path": "pnpm-lock.yaml.patch",
+      "bytes": 2331
+    },
+    {
+      "path": "pnpm-tool-install.stderr.log",
+      "bytes": 212
+    },
+    {
+      "path": "pnpm-tool-install.stdout.log",
+      "bytes": 24
+    },
+    {
+      "path": "pnpm-update.stderr.log",
+      "bytes": 0
+    },
+    {
+      "path": "pnpm-update.stdout.log",
+      "bytes": 6579
+    },
+    {
+      "path": "takeover-v1/BAZEL_INPUT_RESTORATION.json",
+      "bytes": 19195
+    },
+    {
+      "path": "takeover-v1/BAZEL_LOCK_UPDATE_V1.json",
+      "bytes": 2166
+    },
+    {
+      "path": "takeover-v1/BAZEL_LOCK_UPDATE_V1_START.json",
+      "bytes": 1113
+    },
+    {
+      "path": "takeover-v1/BAZEL_LOCK_UPDATE_V2.json",
+      "bytes": 3921
+    },
+    {
+      "path": "takeover-v1/BAZEL_LOCK_UPDATE_V2_START.json",
+      "bytes": 2268
+    },
+    {
+      "path": "takeover-v1/BAZEL_THREAD_DIAGNOSTIC_V1.json",
+      "bytes": 9363
+    },
+    {
+      "path": "takeover-v1/BAZEL_THREAD_DIAGNOSTIC_V1.txt",
+      "bytes": 33423
+    },
+    {
+      "path": "takeover-v1/BAZEL_VIRTUAL_THREADS_V1.json",
+      "bytes": 50577
+    },
+    {
+      "path": "takeover-v1/FINAL_COMBINED_DEPENDENCY_INPUTS_V1.json",
+      "bytes": 89006
+    },
+    {
+      "path": "takeover-v1/FINAL_DEPENDENCY_DIFF_FROM_F30.patch",
+      "bytes": 188745
+    },
+    {
+      "path": "takeover-v1/FINAL_FORMAT_AND_DIFF_CHECK_V1.json",
+      "bytes": 2910
+    },
+    {
+      "path": "takeover-v1/FORMAT_V1.json",
+      "bytes": 394
+    },
+    {
+      "path": "takeover-v1/FORMAT_V2.json",
+      "bytes": 2181
+    },
+    {
+      "path": "takeover-v1/GIT_UTILS_FIX_V1.json",
+      "bytes": 4922
+    },
+    {
+      "path": "takeover-v1/GIT_UTILS_FIX_V1_START.json",
+      "bytes": 2506
+    },
+    {
+      "path": "takeover-v1/GIT_UTILS_GATE_V2.json",
+      "bytes": 7770
+    },
+    {
+      "path": "takeover-v1/GIT_UTILS_GATE_V2_START.json",
+      "bytes": 4177
+    },
+    {
+      "path": "takeover-v1/ISOLATED_INDEX_SETUP.json",
+      "bytes": 585
+    },
+    {
+      "path": "takeover-v1/RELEVANT_SAVED_ALERTS.json",
+      "bytes": 20452
+    },
+    {
+      "path": "takeover-v1/bazel-lock-update-v1.log",
+      "bytes": 14874
+    },
+    {
+      "path": "takeover-v1/bazel-lock-update-v2.log",
+      "bytes": 1874
+    },
+    {
+      "path": "takeover-v1/c1-graph-merge-v1/C1_DEPENDENCY_EDGE.patch",
+      "bytes": 450
+    },
+    {
+      "path": "takeover-v1/c1-graph-merge-v1/C1_DEPENDENCY_GRAPH_MERGE_V1.json",
+      "bytes": 1064
+    },
+    {
+      "path": "takeover-v1/format-v1.log",
+      "bytes": 73
+    },
+    {
+      "path": "takeover-v1/format-v2.log",
+      "bytes": 73
+    },
+    {
+      "path": "takeover-v1/git-utils-fix-v1.log",
+      "bytes": 17739
+    },
+    {
+      "path": "takeover-v1/git-utils-gate-v2.log",
+      "bytes": 33953
+    },
+    {
+      "path": "takeover-v1/h-receipts/MANIFEST.json",
+      "bytes": 1582
+    },
+    {
+      "path": "takeover-v1/h-receipts/cargo-retain-os-pipe.status.json",
+      "bytes": 729
+    },
+    {
+      "path": "takeover-v1/h-receipts/cargo-update-offline.status.json",
+      "bytes": 731
+    },
+    {
+      "path": "takeover-v1/h-receipts/format-v1.status.json",
+      "bytes": 729
+    },
+    {
+      "path": "takeover-v1/h-receipts/git-utils-fix-v1.status.json",
+      "bytes": 729
+    },
+    {
+      "path": "takeover-v1/h-receipts/git-utils-gate-v2.status.json",
+      "bytes": 729
+    },
+    {
+      "path": "takeover-v1/h-receipts/locked-fetch-v1.read.json",
+      "bytes": 4281
+    },
+    {
+      "path": "takeover-v1/h-receipts/locked-fetch-v1.status.json",
+      "bytes": 728
+    },
+    {
+      "path": "takeover-v1/h-receipts/original-git-utils-gate-v1.status.json",
+      "bytes": 730
+    },
+    {
+      "path": "takeover-v1/h-receipts/pnpm-frozen.status.json",
+      "bytes": 729
+    }
+  ]
+}

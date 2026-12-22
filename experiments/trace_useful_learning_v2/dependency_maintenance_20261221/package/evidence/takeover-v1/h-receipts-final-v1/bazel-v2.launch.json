@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "/usr/bin/python3 -u <<'PY'\nimport hashlib, json, os, pathlib, resource, stat, subprocess, time\nroot=pathlib.Path('/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1')\nsrc=root/'source'\nout=root/'takeover-v1'\nbase='f30c1bcddb5184c645f02368e242c5a51bbd174f'\ndef digest(data): return hashlib.sha256(data).hexdigest()\ndef pin(path):\n    data=path.read_bytes()\n    return {'path':str(path.relative_to(src)), 'bytes':len(data), 'sha256':digest(data)}\ndef write_new(path,obj):\n    with path.open('x',encoding='utf-8') as f: json.dump(obj,f,ensure_ascii=False,indent=2); f.write('\\n')\nraw=subprocess.check_output(['git','ls-tree','-rz',base],cwd=src)\nentries=[]\nfor record in raw.split(b'\\x00'):\n    if not record: continue\n    meta, path=record.split(b'\\t',1)\n    mode, kind, blob=meta.decode('ascii').split()\n    name=path.decode('utf-8')\n    selected=((name.startswith('codex-rs/') or name.startswith('tools/argument-comment-lint/')) and pathlib.PurePosixPath(name).name in ('Cargo.toml','Cargo.lock')) or name in ('.cargo/config.toml','codex-rs/.cargo/config.toml','MODULE.bazel','.bazelrc','.bazelversion') or (name.startswith('bazel/modules/') and name.endswith('.MODULE.bazel'))\n    if not selected: continue\n    p=src/name\n    st=p.lstat()\n    if kind!='blob' or mode not in ('100644','100755') or not stat.S_ISREG(st.st_mode):\n        raise RuntimeError('nonregular dependency input: '+name)\n    expected_mode=0o755 if mode=='100755' else 0o644\n    if (stat.S_IMODE(st.st_mode)&0o111)!=(expected_mode&0o111):\n        raise RuntimeError('mode mismatch: '+name)\n    data=p.read_bytes()\n    actual_blob=hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+b'\\x00'+data).hexdigest()\n    same=actual_blob==blob\n    if not same and name not in ('codex-rs/Cargo.toml','codex-rs/Cargo.lock'):\n        raise RuntimeError('unexpected dependency difference: '+name)\n    entries.append({'path':name,'mode':mode,'expected_git_blob':blob,'actual_git_blob':actual_blob,'bytes':len(data),'sha256':digest(data),'same_as_published_c1':same})\nif not entries: raise RuntimeError('empty dependency map')\nlock=pin(src/'codex-rs/Cargo.lock')\nif lock['sha256']!='99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852':\n    raise RuntimeError('combined Cargo.lock changed')\nif pin(src/'codex-rs/hepta-agentd/Cargo.toml')['sha256']!='6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb':\n    raise RuntimeError('C1 dev edge manifest changed')\nmapping={'schema':'dependency-input-map-v1','published_c1_ref':base,'scope':'Cargo manifests/locks in codex-rs and argument-comment-lint, Cargo configuration, root Bazel configuration and bazel/modules inputs; not a full C1 source-tree identity','intentional_differences':['codex-rs/Cargo.toml','codex-rs/Cargo.lock'],'entries':entries}\nmapfile=out/'FINAL_COMBINED_DEPENDENCY_INPUTS_V1.json'\nwrite_new(mapfile,mapping)\nnames=['codex-rs/Cargo.toml','codex-rs/Cargo.lock','codex-rs/hepta-agentd/Cargo.toml','MODULE.bazel','MODULE.bazel.lock','package.json','pnpm-lock.yaml']\nbefore={n:pin(src/n) for n in names}\ncmd=['/usr/bin/nice','-n','15','/opt/homebrew/bin/just','bazel-lock-update']\nstart={'schema':'normal-bazel-lock-update-v2','phase':'started','host':'main','platform':'aarch64-apple-darwin','command':cmd,'cwd':str(src),'source_before':before,'dependency_input_manifest':{'path':str(mapfile),'sha256':digest(mapfile.read_bytes())},'env':{k:os.environ.get(k) for k in ['PATH','RUSTUP_TOOLCHAIN','CARGO_BUILD_JOBS','CARGO_TARGET_DIR','TMPDIR','GIT_NO_LAZY_FETCH']}}\nwrite_new(out/'BAZEL_LOCK_UPDATE_V2_START.json',start)\nprint(json.dumps({'phase':'starting-combined-c1-bazel-lock-update','dependency_input_count':len(entries),'mapping_sha256':digest(mapfile.read_bytes())}),flush=True)\nt0=time.monotonic(); u0=resource.getrusage(resource.RUSAGE_CHILDREN)\nlog=out/'bazel-lock-update-v2.log'\nwith log.open('xb') as f:\n    proc=subprocess.run(cmd,cwd=src,stdout=f,stderr=subprocess.STDOUT)\nu1=resource.getrusage(resource.RUSAGE_CHILDREN)\nafter={n:pin(src/n) for n in names}\nunchanged=all(before[n]==after[n] for n in names if n!='MODULE.bazel.lock')\nresult=dict(start)\nresult.update({'phase':'finished','exit_code':proc.returncode,'wall_seconds':time.monotonic()-t0,'child_user_seconds':u1.ru_utime-u0.ru_utime,'child_system_seconds':u1.ru_stime-u0.ru_stime,'source_after':after,'non_output_inputs_unchanged':unchanged,'log':{'path':str(log),'bytes':log.stat().st_size,'sha256':digest(log.read_bytes())}})\nwrite_new(out/'BAZEL_LOCK_UPDATE_V2.json',result)\nprint(json.dumps({'phase':'finished','exit_code':proc.returncode,'wall_seconds':result['wall_seconds'],'non_output_inputs_unchanged':unchanged,'module_lock':after['MODULE.bazel.lock']}),flush=True)\nraise SystemExit(proc.returncode if proc.returncode else (0 if unchanged else 3))\nPY"
+    ],
+    "created_unix_ms": 1797920872336,
+    "cwd": "/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/source",
+    "env_keys": [
+      "CARGO_BUILD_JOBS",
+      "CARGO_TARGET_DIR",
+      "GIT_NO_LAZY_FETCH",
+      "PATH",
+      "RUSTUP_TOOLCHAIN",
+      "TMPDIR"
+    ],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "main",
+    "id": "1a29c6f5790-d253-84d7",
+    "idempotency_key": "dep-bazel-lock-update-combined-c1-d01ae8c518bc-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c6f5790-d253-84d7",
+    "request_digest": "96ac137e44660e407a1597a6995734958216d9cfbbfec9f78152132490e8e7f3",
+    "request_fingerprint": 10857074234717769280,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29c6f5790-d253-84d7"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 19078,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a29c6f5790-d253-84d7"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

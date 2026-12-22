@@ -1,0 +1,76 @@
+{
+  "published_apply_base": "f30c1bcddb5184c645f02368e242c5a51bbd174f",
+  "normal_fmt": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "15",
+      "/opt/homebrew/bin/just",
+      "fmt",
+      "--base",
+      "977127b4ab46f1f40ad40424b572e95c884d941f"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.21488675,
+    "source_before": {
+      "codex-rs/Cargo.toml": {
+        "bytes": 23519,
+        "sha256": "8f527776f976a4fea14e7f597dae70f0149479e5f9ebbe514f5940bfc4891197"
+      },
+      "codex-rs/Cargo.lock": {
+        "bytes": 415046,
+        "sha256": "99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852"
+      },
+      "codex-rs/hepta-agentd/Cargo.toml": {
+        "bytes": 4898,
+        "sha256": "6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb"
+      },
+      "MODULE.bazel.lock": {
+        "bytes": 1745834,
+        "sha256": "3f2d35b1903f1a03e7b86ccc8262fe09703afc0a08daf353f6e8695079dd4dc3"
+      },
+      "package.json": {
+        "bytes": 2282,
+        "sha256": "b8182141035397db452c67ac943997059c3f1487e20d1f4723c95fabdb1a65b6"
+      },
+      "pnpm-lock.yaml": {
+        "bytes": 183892,
+        "sha256": "338cf7049b2f7529c66a4d568574ccb1d513135e503243259e0a853f55017764"
+      }
+    },
+    "source_after": {
+      "codex-rs/Cargo.toml": {
+        "bytes": 23519,
+        "sha256": "8f527776f976a4fea14e7f597dae70f0149479e5f9ebbe514f5940bfc4891197"
+      },
+      "codex-rs/Cargo.lock": {
+        "bytes": 415046,
+        "sha256": "99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852"
+      },
+      "codex-rs/hepta-agentd/Cargo.toml": {
+        "bytes": 4898,
+        "sha256": "6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb"
+      },
+      "MODULE.bazel.lock": {
+        "bytes": 1745834,
+        "sha256": "3f2d35b1903f1a03e7b86ccc8262fe09703afc0a08daf353f6e8695079dd4dc3"
+      },
+      "package.json": {
+        "bytes": 2282,
+        "sha256": "b8182141035397db452c67ac943997059c3f1487e20d1f4723c95fabdb1a65b6"
+      },
+      "pnpm-lock.yaml": {
+        "bytes": 183892,
+        "sha256": "338cf7049b2f7529c66a4d568574ccb1d513135e503243259e0a853f55017764"
+      }
+    },
+    "source_unchanged": true,
+    "log_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+    "scope": "normal just fmt on isolated original archive base; dependency files only; no functional tests repeated"
+  },
+  "diff_check_exit": 0,
+  "diff_check_stdout": "",
+  "diff_check_stderr": "",
+  "stat": " MODULE.bazel.lock   | 106 ++++-----\n codex-rs/Cargo.lock | 657 +++++++++++++++++-----------------------------------\n codex-rs/Cargo.toml |   2 +-\n package.json        |   2 +-\n pnpm-lock.yaml      |  22 +-\n 5 files changed, 272 insertions(+), 517 deletions(-)\n",
+  "numstat": "47\t59\tMODULE.bazel.lock\n212\t445\tcodex-rs/Cargo.lock\n1\t1\tcodex-rs/Cargo.toml\n1\t1\tpackage.json\n11\t11\tpnpm-lock.yaml\n"
+}

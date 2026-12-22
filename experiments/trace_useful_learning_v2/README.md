@@ -110,3 +110,5 @@
 [显式后代授权与真实持久 readout](runtime_owner_9c12_20261221/README.md)：§9C.1/§9C.2 的17路径实际源码、62/62正常测试、完整252成员原始包及root独立全源/格式/归档核验；g3拟合与采用另行推进。
 
 [真实 g2→g3 readout 与固定锚后代训练](runtime_descendant_c345_20261221/README.md)：C3/C4/C5 的41条实际源码变化、429项库测试和79项Agentd测试、438成员证据；固定g1、真实g2、g3发布/采用/原文件冷恢复。
+
+[依赖维护与消费方验证](dependency_maintenance_20261221/README.md)：gix/semver 与 Cargo/Bazel/pnpm 锁文件，40 项 git-utils、6 项 YAML 正常测试及五路径独立安装核验。

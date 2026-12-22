@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/hepta-stage-dependency-maintenance-d01ae8c518bc-v1.py", line 72, in <module>
+    files[PREFIX + 'root/' + name] = pinned(Path(path), digest)
+  File "/private/tmp/hepta-stage-dependency-maintenance-d01ae8c518bc-v1.py", line 24, in pinned
+    need(path.is_file() and not path.is_symlink(), 'nonregular input: ' + str(path))
+  File "/private/tmp/hepta-stage-dependency-maintenance-d01ae8c518bc-v1.py", line 18, in need
+    raise RuntimeError(message)
+RuntimeError: nonregular input: /private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/FINAL_DELIVERY_RECEIPT.json

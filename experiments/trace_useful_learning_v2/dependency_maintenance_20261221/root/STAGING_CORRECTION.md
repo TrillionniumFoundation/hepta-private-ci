@@ -1,0 +1,1 @@
+Root staging V1 exit 1 before index/worktree mutations: the delivery receipt has suffix _V1. The verified bytes and original source were unchanged. V2 corrects only this input path and retains the failed staging script and authoritative job. No tests or scientific computations were repeated.

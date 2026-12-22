@@ -1,0 +1,85 @@
+{
+  "scope": "static actual manifest/features and direct wrapper consumer search; no parser runtime or Windows test",
+  "files": [
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "8f527776f976a4fea14e7f597dae70f0149479e5f9ebbe514f5940bfc4891197"
+    },
+    {
+      "path": "codex-rs/utils/yaml/Cargo.toml",
+      "bytes": 418,
+      "sha256": "c8afe9db3266267d3a5e2448550a1c408026d8951b1d06733707c3c0cae182f2"
+    },
+    {
+      "path": "codex-rs/utils/yaml/src/lib.rs",
+      "bytes": 6244,
+      "sha256": "d45f22ca7e681d92e0372b65caa5f4916f9a47f0a045724e1225cc196060413c"
+    },
+    {
+      "path": "codex-rs/third_party/serde-saphyr-2.0.0/Cargo.toml",
+      "bytes": 23164,
+      "sha256": "62648065b3e58b5e6bb7783220300f409c1a2ed03ebb81eff1ea1359d7380e9d"
+    }
+  ],
+  "serde_saphyr_features_and_base64": [
+    "[features]\n# Explicit legacy manifest scalar compatibility; upstream defaults remain unchanged.\nhepta-legacy-scalars = []\ncomments = [\"granit-parser?/comments\"]\ndefault = [\n    \"serialize\",\n    \"deserialize\",\n    \"comments\",\n]\ndeserialize = [\n    \"dep:num-traits\",\n    \"dep:annotate-snippets\",\n    \"dep:granit-parser\",\n    \"dep:smallvec\",\n    \"dep:encoding_rs_io\",\n]\nfigment = [\n    \"dep:figment\",\n    \"deserialize\",\n]\nfigment2 = [\n    \"dep:figment2\",\n    \"deserialize\",\n]\ngarde = [\n    \"dep:garde\",\n    \"deserialize\",\n]\nhuge_documents = [\"deserialize\"]\ninclude = [\"deserialize\"]\ninclude_fs = [\"include\"]\nmiette = [\n    \"dep:miette\",\n    \"deserialize\",\n]\nproperties = [\"deserialize\"]\nrobotics = [\"deserialize\"]\nserde_derived_types = [\n    \"dep:serde\",\n    \"deserialize\",\n]\nserialize = [\n    \"dep:base64\",\n    \"dep:num-traits\",\n    \"dep:zmij\",\n    \"dep:nohash-hasher\",\n]\nvalidator = [\n    \"dep:validator\",\n    \"deserialize\",\n]\n\n",
+    "[dependencies.base64]\nversion = \">=0.21, <0.24\"\noptional = true\n\n"
+  ],
+  "searches": [
+    {
+      "command": [
+        "/opt/homebrew/bin/rg",
+        "-n",
+        "--glob",
+        "Cargo.toml",
+        "serde-saphyr|serde_saphyr",
+        "."
+      ],
+      "exit": 0,
+      "stdout": "./Cargo.toml:501:serde-saphyr = \"2.0.0\"\n./Cargo.toml:676:serde-saphyr = { path = \"third_party/serde-saphyr-2.0.0\" }\n./utils/yaml/Cargo.toml:16:serde-saphyr = { workspace = true, features = [\"hepta-legacy-scalars\"] }\n./third_party/serde-saphyr-2.0.0/Cargo.toml:15:name = \"serde-saphyr\"\n./third_party/serde-saphyr-2.0.0/Cargo.toml:29:documentation = \"https://docs.rs/serde-saphyr/latest/serde-saphyr/\"\n./third_party/serde-saphyr-2.0.0/Cargo.toml:45:repository = \"https://github.com/bourumir-wyngs/serde-saphyr\"\n./third_party/serde-saphyr-2.0.0/Cargo.toml:103:name = \"serde_saphyr\"\n./third_party/serde-saphyr-2.0.0/Cargo.toml:107:name = \"serde-saphyr\"\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/rg",
+        "-n",
+        "--glob",
+        "Cargo.toml",
+        "codex-utils-yaml|codex_utils_yaml",
+        "."
+      ],
+      "exit": 0,
+      "stdout": "./external-agent-migration/Cargo.toml:33:codex-utils-yaml = { workspace = true }\n./Cargo.toml:208:codex-utils-yaml = { path = \"utils/yaml\" }\n./core-plugins/Cargo.toml:49:codex-utils-yaml = { workspace = true }\n./utils/yaml/Cargo.toml:2:name = \"codex-utils-yaml\"\n./skills/Cargo.toml:23:codex-utils-yaml = { workspace = true }\n./ext/skills/Cargo.toml:34:codex-utils-yaml = { workspace = true }\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "--glob",
+        "!third_party/**",
+        "codex_utils_yaml|serde_saphyr",
+        "."
+      ],
+      "exit": 0,
+      "stdout": "./utils/yaml/src/lib.rs:12:use serde_saphyr::MergeKeyPolicy;\n./utils/yaml/src/lib.rs:13:use serde_saphyr::NonFiniteFloatPolicy;\n./utils/yaml/src/lib.rs:14:use serde_saphyr::Options;\n./utils/yaml/src/lib.rs:15:use serde_saphyr::Tagged;\n./utils/yaml/src/lib.rs:21:pub use serde_saphyr::Error;\n./utils/yaml/src/lib.rs:38:    serde_saphyr::from_str_with_options(input, options())\n./utils/yaml/src/lib.rs:43:    serde_saphyr::from_slice_with_options(input, options())\n./utils/yaml/tests/legacy_projection.rs:3:use codex_utils_yaml::from_str;\n./utils/yaml/tests/legacy_projection.rs:4:use codex_utils_yaml::scalar_mapping;\n./external-agent-migration/src/subagents.rs:166:    let mapping = match codex_utils_yaml::scalar_mapping(raw_frontmatter) {\n./core-plugins/src/command_migration.rs:316:    let mapping = codex_utils_yaml::scalar_mapping(raw_frontmatter).ok()??;\n./core-plugins/src/plugin_metrics.rs:79:    codex_utils_yaml::validate(std::str::from_utf8(&contents).ok()?).ok()?;\n./core-plugins/src/plugin_metrics.rs:80:    let manifest: AnalyticsManifest = codex_utils_yaml::from_slice(&contents).ok()?;\n./skills/src/parser.rs:36:    InvalidYaml(#[source] codex_utils_yaml::Error),\n./skills/src/parser.rs:50:    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str(&frontmatter) {\n./skills/src/parser.rs:57:                codex_utils_yaml::from_str(&repaired_frontmatter).map_err(|_| original_error)\n./skills/src/parser.rs:168:            && codex_utils_yaml::validate(scalar).is_err();\n./ext/skills/src/loader/environment.rs:271:                codex_utils_yaml::from_str::<SkillMetadataFile>(&metadata.contents)\n./ext/skills/src/loader/environment.rs:381:    let parsed: SkillMetadataFile = match codex_utils_yaml::from_str(&contents) {\n./ext/skills/src/loader/metadata.rs:130:    let parsed: SkillMetadataFile = match codex_utils_yaml::from_str(&contents) {\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "base64|feature = \"binary\"",
+        "third_party/serde-saphyr-2.0.0/src"
+      ],
+      "exit": 0,
+      "stdout": "third_party/serde-saphyr-2.0.0/src/de/base64.rs:4:/// Lookup table translating ASCII bytes to their base64 sextet value.\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:21:pub(crate) fn decode_base64_yaml(s: &str) -> Result<Vec<u8>, Error> {\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:22:    // YAML allows ASCII whitespace inside the base64 text.\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:128:    fn decodes_valid_base64() {\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:129:        assert_eq!(decode_base64_yaml(\"AQID\").unwrap(), vec![1, 2, 3]);\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:133:            decode_base64_yaml(with_whitespace).unwrap(),\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:139:    fn rejects_invalid_base64_inputs() {\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:141:        assert!(decode_base64_yaml(\"AQI\").is_err());\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:143:        // Character outside the base64 alphabet\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:144:        assert!(decode_base64_yaml(\"AQ?=\").is_err());\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:147:        assert!(decode_base64_yaml(\"AB==\").is_err());\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:150:        assert!(decode_base64_yaml(\"AAB=\").is_err());\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:153:        assert!(decode_base64_yaml(\"TQ==TQ==\").is_err());\nthird_party/serde-saphyr-2.0.0/src/de/base64.rs:156:        assert!(decode_base64_yaml(\"A===\").is_err());\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:15:use base64::Engine as _;\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:16:use base64::engine::general_purpose::STANDARD as B64;\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:1581:        // - A captured root !!binary tag must keep the bytes on a base64 scalar;\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:1584:        //   base64 scalar inline after \"key: \". The latter ends up calling serialize_bytes in\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:1589:        // tag makes this a tagged scalar node, so the base64 branch below both keeps a\nthird_party/serde-saphyr-2.0.0/src/ser/serializer.rs:1602:        // emit !!binary with base64.\nthird_party/serde-saphyr-2.0.0/src/de/mod.rs:5://! - Bytes: `!!binary` (base64) or sequences of 0..=255.\nthird_party/serde-saphyr-2.0.0/src/de/mod.rs:19:pub(crate) mod base64;\nthird_party/serde-saphyr-2.0.0/src/de/options.rs:302:    /// `serde-saphyr` normally expects the value to be base64-encoded UTF-8.\nthird_party/serde-saphyr-2.0.0/src/de/snippet.rs:214:        // very large lines (e.g., base64 blobs / huge scalars), to reduce memory retention.\nthird_party/serde-saphyr-2.0.0/src/de/message_formatters.rs:150:        Error::InvalidBinaryBase64 { .. } => Cow::Borrowed(\"invalid !!binary base64\"),\nthird_party/serde-saphyr-2.0.0/src/de/message_formatters.rs:645:    #[case::invalid_binary_base64(\nthird_party/serde-saphyr-2.0.0/src/de/message_formatters.rs:647:        \"invalid !!binary base64\"\nthird_party/serde-saphyr-2.0.0/src/de/error.rs:932:    /// `!!binary` scalar could not be decoded as base64.\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:12:use super::base64::decode_base64_yaml;\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:566:        // Special-case binary: decode base64 and require valid UTF-8.\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:568:            let data = decode_base64_yaml(&value).map_err(|err| err.with_location(location))?;\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:1258:    /// **From/To:** scalar text (or base64-decoded bytes) \u2192 `Visitor::visit_string`.\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:1309:    /// - Tagged scalar \u2192 base64-decoded `Vec<u8>` into `Visitor::visit_byte_buf`.\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:1326:                    decode_base64_yaml(&value).map_err(|err| err.with_location(data_location))?;\nthird_party/serde-saphyr-2.0.0/src/de/deserializer.rs:1585:                    decode_base64_yaml(&scalar).map_err(|err| err.with_location(data_location))?;\n",
+      "stderr": ""
+    }
+  ]
+}

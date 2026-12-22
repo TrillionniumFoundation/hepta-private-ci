@@ -1,0 +1,162 @@
+{
+  "scope": "read actual cached/package path Cargo.toml dependency requirements including aliases for every same-version edge change; no source edit or compile",
+  "records": [
+    {
+      "name": "arboard",
+      "version": "3.6.1",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arboard-3.6.1/Cargo.toml",
+      "sha256": "dd7b94a86ce676ccb7e949d2b3658caa94688db56f094a1a62d7251865b347fe",
+      "bytes": 4245,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52.0, <0.61.0\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Storage_FileSystem\",\n    \"Win32_System_DataExchange\",\n    \"Win32_System_Memory\",\n    \"Win32_System_Ole\",\n    \"Win32_UI_Shell\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -13,7 +13,7 @@\n  \"objc2-foundation\",\n  \"parking_lot\",\n  \"percent-encoding\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.60.2\",\n  \"wl-clipboard-rs\",\n  \"x11rb\",\n ]\n"
+    },
+    {
+      "name": "dirs-sys",
+      "version": "0.5.0",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dirs-sys-0.5.0/Cargo.toml",
+      "sha256": "7085f746e45a405e7861e7ab3335cb92ecdf836863bd1baa350f961a5f06b04c",
+      "bytes": 1300,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">= 0.59.0\"\nfeatures = [\n    \"Win32_UI_Shell\",\n    \"Win32_Foundation\",\n    \"Win32_Globalization\",\n    \"Win32_System_Com\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -6,6 +6,6 @@\n  \"libc\",\n  \"option-ext\",\n  \"redox_users 0.5.2\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "errno",
+      "version": "0.3.14",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/errno-0.3.14/Cargo.toml",
+      "sha256": "a25f16ccaa127602fc0cc9d1c80186619a0b8f42331a27b6f04b6bfa4aa29de2",
+      "bytes": 1632,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <0.62\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_System_Diagnostics_Debug\",\n]\n\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -4,6 +4,6 @@\n checksum = \"39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb\"\n dependencies = [\n  \"libc\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "fd-lock",
+      "version": "4.0.4",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fd-lock-4.0.4/Cargo.toml",
+      "sha256": "53accaa6c0c563b9c920484b7e43b1d2700e89ac82b524bb9fc40bf57cdd70e2",
+      "bytes": 1538,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52.0, <0.60.0\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Storage_FileSystem\",\n    \"Win32_System_IO\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -5,6 +5,6 @@\n dependencies = [\n  \"cfg-if\",\n  \"rustix 1.1.6\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.52.0\",\n ]\n \n"
+    },
+    {
+      "name": "is-terminal",
+      "version": "0.4.17",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/is-terminal-0.4.17/Cargo.toml",
+      "sha256": "ee36c11ce1686a91e4866dfde2efc390947dbf1f4eb7e334da9fd0fbae3e4a19",
+      "bytes": 1995,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <0.62\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Storage_FileSystem\",\n    \"Win32_System_Console\",\n]\n\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -5,6 +5,6 @@\n dependencies = [\n  \"hermit-abi\",\n  \"libc\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "nu-ansi-term",
+      "version": "0.50.3",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nu-ansi-term-0.50.3/Cargo.toml",
+      "sha256": "0ef2805c051ffdb2842c99422d583a5724653d78b42ed927dfb02095923168ee",
+      "bytes": 1993,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows]\nversion = \">=0.59, <=0.61\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_System_Console\",\n    \"Win32_Storage_FileSystem\",\n    \"Win32_Security\",\n]\npackage = \"windows-sys\"\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -3,6 +3,6 @@\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5\"\n dependencies = [\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "quinn-udp",
+      "version": "0.5.16",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/quinn-udp-0.5.16/Cargo.toml",
+      "sha256": "9d69f5f0c3781f22d1e4287ea1427875bea2a119ff0de668d982dd8ead87b967",
+      "bytes": 2097,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <=0.61\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_System_IO\",\n    \"Win32_Networking_WinSock\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -8,6 +8,6 @@\n  \"once_cell\",\n  \"socket2 0.6.5\",\n  \"tracing\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "rustix",
+      "version": "0.38.44",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-0.38.44/Cargo.toml",
+      "sha256": "a3ef392e8b5aa8f4662a38db0f78ea353982e51b010dd8040df07bad7c63f59c",
+      "bytes": 10058,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <=0.59\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Networking_WinSock\",\n    \"Win32_NetworkManagement_IpHelper\",\n    \"Win32_System_Threading\",\n]\n\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -7,6 +7,6 @@\n  \"errno\",\n  \"libc\",\n  \"linux-raw-sys 0.4.15\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.52.0\",\n ]\n \n"
+    },
+    {
+      "name": "rustix",
+      "version": "1.1.6",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/Cargo.toml",
+      "sha256": "43d4bcaf19bf857aaa17ada056e7561a50abdcb3201a1722770948ce050c77cb",
+      "bytes": 10263,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <0.62\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Networking_WinSock\",\n]\n\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -7,6 +7,6 @@\n  \"errno\",\n  \"libc\",\n  \"linux-raw-sys 0.12.1\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "version": "0.7.0",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-platform-verifier-0.7.0/Cargo.toml",
+      "sha256": "3032a2b58429a8786207a229216b5ea0cdf04a33f5f545660b83218f3322d1b0",
+      "bytes": 3499,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52.0, <0.62.0\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Security_Cryptography\",\n]\ndefault-features = false\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -15,6 +15,6 @@\n  \"security-framework 3.7.0\",\n  \"security-framework-sys\",\n  \"webpki-root-certs\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "serde-saphyr",
+      "version": "2.0.0",
+      "path": "/private/tmp/hepta-dependency-maintenance-d01ae8c518bc-v1/source/codex-rs/third_party/serde-saphyr-2.0.0/Cargo.toml",
+      "sha256": "62648065b3e58b5e6bb7783220300f409c1a2ed03ebb81eff1ea1359d7380e9d",
+      "bytes": 23164,
+      "dependency": "base64",
+      "sections": [
+        "[dependencies.base64]\nversion = \">=0.21, <0.24\"\noptional = true\n\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -2,7 +2,7 @@\n version = \"2.0.0\"\n dependencies = [\n  \"annotate-snippets 0.12.18\",\n- \"base64 0.21.7\",\n+ \"base64 0.23.1\",\n  \"encoding_rs_io\",\n  \"granit-parser\",\n  \"nohash-hasher\",\n"
+    },
+    {
+      "name": "tempfile",
+      "version": "3.27.0",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/Cargo.toml",
+      "sha256": "4ffd8ce684ce8f34075633101c8e627761387b5e66e5efe95010b0aa1414bf1b",
+      "bytes": 2321,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.52, <0.62\"\nfeatures = [\n    \"Win32_Storage_FileSystem\",\n    \"Win32_Foundation\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -7,6 +7,6 @@\n  \"getrandom 0.4.3\",\n  \"once_cell\",\n  \"rustix 1.1.6\",\n- \"windows-sys 0.59.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    },
+    {
+      "name": "winapi-util",
+      "version": "0.1.11",
+      "path": "/Users/qianqi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-util-0.1.11/Cargo.toml",
+      "sha256": "90ba2d06ba1317a8807c94508ecf576a2c10ebc6b2445f3d842ba734415a6a68",
+      "bytes": 1450,
+      "dependency": "windows-sys",
+      "sections": [
+        "[target.\"cfg(windows)\".dependencies.windows-sys]\nversion = \">=0.48.0, <=0.61.*\"\nfeatures = [\n    \"Win32_Foundation\",\n    \"Win32_Storage_FileSystem\",\n    \"Win32_System_Console\",\n    \"Win32_System_SystemInformation\",\n]\n"
+      ],
+      "lock_diff": "--- before\n+++ after\n@@ -3,6 +3,6 @@\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22\"\n dependencies = [\n- \"windows-sys 0.48.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n"
+    }
+  ],
+  "missing_sections": []
+}
