@@ -72,9 +72,9 @@ fn request_body(request: &wiremock::Request) -> Option<Value> {
 
 fn has_output(body: &Value, call_id: &str) -> bool {
     body["input"].as_array().is_some_and(|input| {
-        input.iter().any(|item| {
-            item["type"] == "function_call_output" && item["call_id"] == call_id
-        })
+        input
+            .iter()
+            .any(|item| item["type"] == "function_call_output" && item["call_id"] == call_id)
     })
 }
 
@@ -198,7 +198,9 @@ pub(super) async fn spawn_child(
     let output = finish_tool_turn(parent, &observed, call_id).await?;
     let output: Value = serde_json::from_str(&output)?;
     let child_id = ThreadId::from_string(
-        output["agent_id"].as_str().context("spawn_agent must return its actual child id")?,
+        output["agent_id"]
+            .as_str()
+            .context("spawn_agent must return its actual child id")?,
     )?;
     let child = manager.get_thread(child_id).await?;
     completed_turn(&child).await;
@@ -232,4 +234,3 @@ pub(super) async fn ordinary_turn(
     completed_turn(thread).await;
     Ok(())
 }
-

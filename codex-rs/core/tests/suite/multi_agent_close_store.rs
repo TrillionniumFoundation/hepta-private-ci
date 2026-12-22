@@ -52,12 +52,12 @@ use codex_thread_store::ThreadMetadataPatch;
 use codex_thread_store::ThreadOccurrenceSearchPage;
 use codex_thread_store::ThreadPage;
 use codex_thread_store::ThreadSearchPage;
+use codex_thread_store::ThreadStore;
+use codex_thread_store::ThreadStoreFuture;
 use codex_thread_store::TurnPage;
 use codex_thread_store::UpdateProjectParams;
 use codex_thread_store::UpdateThreadMetadataParams;
 use codex_thread_store::UpdatedProject;
-use codex_thread_store::ThreadStore;
-use codex_thread_store::ThreadStoreFuture;
 use tokio::sync::Notify;
 
 pub(super) const STORE_FAILURE: &str = "fixture refused the persisted close";
@@ -97,7 +97,11 @@ impl ThreadStore for GatedThreadStore {
         self.inner.create_thread(params)
     }
 
-    fn stage_pending_thread_metadata(&self, thread_id: ThreadId, patch: ThreadMetadataPatch) -> ThreadStoreFuture<'_, ()> {
+    fn stage_pending_thread_metadata(
+        &self,
+        thread_id: ThreadId,
+        patch: ThreadMetadataPatch,
+    ) -> ThreadStoreFuture<'_, ()> {
         self.inner.stage_pending_thread_metadata(thread_id, patch)
     }
 
@@ -121,7 +125,11 @@ impl ThreadStore for GatedThreadStore {
         self.inner.append_items(params)
     }
 
-    fn persist_thread(&self, thread_id: ThreadId, context: PersistContext) -> ThreadStoreFuture<'_, ()> {
+    fn persist_thread(
+        &self,
+        thread_id: ThreadId,
+        context: PersistContext,
+    ) -> ThreadStoreFuture<'_, ()> {
         self.inner.persist_thread(thread_id, context)
     }
 
@@ -146,11 +154,17 @@ impl ThreadStore for GatedThreadStore {
         self.inner.discard_thread(thread_id)
     }
 
-    fn load_history(&self, params: LoadThreadHistoryParams) -> ThreadStoreFuture<'_, StoredThreadHistory> {
+    fn load_history(
+        &self,
+        params: LoadThreadHistoryParams,
+    ) -> ThreadStoreFuture<'_, StoredThreadHistory> {
         self.inner.load_history(params)
     }
 
-    fn load_latest_model_context(&self, params: LoadThreadHistoryParams) -> ThreadStoreFuture<'_, StoredModelContext> {
+    fn load_latest_model_context(
+        &self,
+        params: LoadThreadHistoryParams,
+    ) -> ThreadStoreFuture<'_, StoredModelContext> {
         self.inner.load_latest_model_context(params)
     }
 
@@ -166,7 +180,10 @@ impl ThreadStore for GatedThreadStore {
         self.inner.read_thread(params)
     }
 
-    fn read_thread_by_rollout_path(&self, params: ReadThreadByRolloutPathParams) -> ThreadStoreFuture<'_, StoredThread> {
+    fn read_thread_by_rollout_path(
+        &self,
+        params: ReadThreadByRolloutPathParams,
+    ) -> ThreadStoreFuture<'_, StoredThread> {
         self.inner.read_thread_by_rollout_path(params)
     }
 
@@ -178,19 +195,31 @@ impl ThreadStore for GatedThreadStore {
         self.inner.supports_thread_sections()
     }
 
-    fn list_thread_sections(&self, params: ListThreadSectionsParams) -> ThreadStoreFuture<'_, StoredThreadSectionsPage> {
+    fn list_thread_sections(
+        &self,
+        params: ListThreadSectionsParams,
+    ) -> ThreadStoreFuture<'_, StoredThreadSectionsPage> {
         self.inner.list_thread_sections(params)
     }
 
-    fn create_thread_section(&self, params: CreateThreadSectionParams) -> ThreadStoreFuture<'_, StoredThreadSection> {
+    fn create_thread_section(
+        &self,
+        params: CreateThreadSectionParams,
+    ) -> ThreadStoreFuture<'_, StoredThreadSection> {
         self.inner.create_thread_section(params)
     }
 
-    fn rename_thread_section(&self, params: RenameThreadSectionParams) -> ThreadStoreFuture<'_, Option<StoredThreadSection>> {
+    fn rename_thread_section(
+        &self,
+        params: RenameThreadSectionParams,
+    ) -> ThreadStoreFuture<'_, Option<StoredThreadSection>> {
         self.inner.rename_thread_section(params)
     }
 
-    fn delete_thread_section(&self, params: DeleteThreadSectionParams) -> ThreadStoreFuture<'_, bool> {
+    fn delete_thread_section(
+        &self,
+        params: DeleteThreadSectionParams,
+    ) -> ThreadStoreFuture<'_, bool> {
         self.inner.delete_thread_section(params)
     }
 
@@ -198,7 +227,10 @@ impl ThreadStore for GatedThreadStore {
         self.inner.supports_projects()
     }
 
-    fn list_projects(&self, params: ListProjectsParams) -> ThreadStoreFuture<'_, StoredProjectsPage> {
+    fn list_projects(
+        &self,
+        params: ListProjectsParams,
+    ) -> ThreadStoreFuture<'_, StoredProjectsPage> {
         self.inner.list_projects(params)
     }
 
@@ -210,11 +242,17 @@ impl ThreadStore for GatedThreadStore {
         self.inner.create_project(params)
     }
 
-    fn update_project(&self, params: UpdateProjectParams) -> ThreadStoreFuture<'_, Option<UpdatedProject>> {
+    fn update_project(
+        &self,
+        params: UpdateProjectParams,
+    ) -> ThreadStoreFuture<'_, Option<UpdatedProject>> {
         self.inner.update_project(params)
     }
 
-    fn move_project(&self, params: MoveProjectParams) -> ThreadStoreFuture<'_, Option<ProjectMoveOutcome>> {
+    fn move_project(
+        &self,
+        params: MoveProjectParams,
+    ) -> ThreadStoreFuture<'_, Option<ProjectMoveOutcome>> {
         self.inner.move_project(params)
     }
 
@@ -226,11 +264,17 @@ impl ThreadStore for GatedThreadStore {
         self.inner.supports_paginated_history_lists()
     }
 
-    fn search_threads(&self, params: SearchThreadsParams) -> ThreadStoreFuture<'_, ThreadSearchPage> {
+    fn search_threads(
+        &self,
+        params: SearchThreadsParams,
+    ) -> ThreadStoreFuture<'_, ThreadSearchPage> {
         self.inner.search_threads(params)
     }
 
-    fn search_thread_occurrences(&self, params: SearchThreadOccurrencesParams) -> ThreadStoreFuture<'_, ThreadOccurrenceSearchPage> {
+    fn search_thread_occurrences(
+        &self,
+        params: SearchThreadOccurrencesParams,
+    ) -> ThreadStoreFuture<'_, ThreadOccurrenceSearchPage> {
         self.inner.search_thread_occurrences(params)
     }
 
@@ -242,11 +286,17 @@ impl ThreadStore for GatedThreadStore {
         self.inner.list_items(params)
     }
 
-    fn update_thread_metadata(&self, params: UpdateThreadMetadataParams) -> ThreadStoreFuture<'_, Option<StoredThread>> {
+    fn update_thread_metadata(
+        &self,
+        params: UpdateThreadMetadataParams,
+    ) -> ThreadStoreFuture<'_, Option<StoredThread>> {
         self.inner.update_thread_metadata(params)
     }
 
-    fn move_thread_to_section(&self, params: MoveThreadToSectionParams) -> ThreadStoreFuture<'_, ()> {
+    fn move_thread_to_section(
+        &self,
+        params: MoveThreadToSectionParams,
+    ) -> ThreadStoreFuture<'_, ()> {
         self.inner.move_thread_to_section(params)
     }
 
@@ -254,7 +304,10 @@ impl ThreadStore for GatedThreadStore {
         self.inner.archive_thread(params)
     }
 
-    fn archive_threads(&self, params: ArchiveThreadsParams) -> ThreadStoreFuture<'_, Vec<ThreadId>> {
+    fn archive_threads(
+        &self,
+        params: ArchiveThreadsParams,
+    ) -> ThreadStoreFuture<'_, Vec<ThreadId>> {
         self.inner.archive_threads(params)
     }
 
@@ -283,7 +336,8 @@ impl AgentGraphStore for FailingCloseGraph {
         child_thread_id: ThreadId,
         status: ThreadSpawnEdgeStatus,
     ) -> AgentGraphStoreFuture<'_, ()> {
-        self.inner.upsert_thread_spawn_edge(parent_thread_id, child_thread_id, status)
+        self.inner
+            .upsert_thread_spawn_edge(parent_thread_id, child_thread_id, status)
     }
 
     fn set_thread_spawn_edge_status(
@@ -298,7 +352,8 @@ impl AgentGraphStore for FailingCloseGraph {
                 })
             });
         }
-        self.inner.set_thread_spawn_edge_status(child_thread_id, status)
+        self.inner
+            .set_thread_spawn_edge_status(child_thread_id, status)
     }
 
     fn list_thread_spawn_children(
@@ -306,7 +361,8 @@ impl AgentGraphStore for FailingCloseGraph {
         parent_thread_id: ThreadId,
         status_filter: Option<ThreadSpawnEdgeStatus>,
     ) -> AgentGraphStoreFuture<'_, Vec<ThreadId>> {
-        self.inner.list_thread_spawn_children(parent_thread_id, status_filter)
+        self.inner
+            .list_thread_spawn_children(parent_thread_id, status_filter)
     }
 
     fn list_thread_spawn_descendants(
@@ -314,6 +370,7 @@ impl AgentGraphStore for FailingCloseGraph {
         root_thread_id: ThreadId,
         status_filter: Option<ThreadSpawnEdgeStatus>,
     ) -> AgentGraphStoreFuture<'_, Vec<ThreadId>> {
-        self.inner.list_thread_spawn_descendants(root_thread_id, status_filter)
+        self.inner
+            .list_thread_spawn_descendants(root_thread_id, status_filter)
     }
 }

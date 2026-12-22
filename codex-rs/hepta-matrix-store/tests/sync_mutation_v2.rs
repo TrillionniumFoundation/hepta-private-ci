@@ -2236,10 +2236,12 @@ async fn queued_and_completed_redaction_stops_scope_sends_while_other_rooms_prog
         .fetch_optional(&evidence)
         .await;
         evidence.close().await;
-        let pending_state: OutboxState = serde_json::from_value(serde_json::Value::String(
-            pending_state?.ok_or("pending")?,
-        ))?;
-        assert_eq!(pending_state, codex_hepta_matrix_store::OutboxState::Pending);
+        let pending_state: OutboxState =
+            serde_json::from_value(serde_json::Value::String(pending_state?.ok_or("pending")?))?;
+        assert_eq!(
+            pending_state,
+            codex_hepta_matrix_store::OutboxState::Pending
+        );
         let healthy_claim = store
             .claim_outbox(/*now_ms*/ 22, /*lease_ms*/ 100, /*limit*/ 10)
             .await?;

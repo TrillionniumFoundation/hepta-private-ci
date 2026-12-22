@@ -849,7 +849,8 @@ impl TestCodexBuilder {
             codex_core::local_agent_graph_store_from_state_db(state_db.as_ref());
         let agent_graph_store = match &self.agent_graph_store_wrapper {
             Some(wrapper) => Some(wrapper(
-                agent_graph_store.context("graph store wrapper requires the actual SQLite store")?,
+                agent_graph_store
+                    .context("graph store wrapper requires the actual SQLite store")?,
             )),
             None => agent_graph_store,
         };

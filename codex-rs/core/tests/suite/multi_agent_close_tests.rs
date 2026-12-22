@@ -42,30 +42,48 @@ async fn close_agent_tool_preserves_a_runtime_replaced_during_shutdown() -> Resu
         let store_gate = Arc::clone(&stop);
         let test = agent_builder()
             .with_thread_store_wrapper(move |inner| {
-                Arc::new(GatedThreadStore { inner, gate: Arc::clone(&store_gate) })
+                Arc::new(GatedThreadStore {
+                    inner,
+                    gate: Arc::clone(&store_gate),
+                })
             })
             .build_with_auto_env(&server)
             .await?;
-        let (child_id, original) =
-            spawn_child(&server, &test.thread_manager, &test.codex, "replacement-spawn").await?;
+        let (child_id, original) = spawn_child(
+            &server,
+            &test.thread_manager,
+            &test.codex,
+            "replacement-spawn",
+        )
+        .await?;
         assert!(stop.target.set(child_id).is_ok());
         let _release_on_error = ReleaseStoreGate(Arc::clone(&stop));
         let observed = start_tool_turn(
-            &server, &test.codex, "replacement-close", "close_agent", json!({"target": child_id}),
+            &server,
+            &test.codex,
+            "replacement-close",
+            "close_agent",
+            json!({"target": child_id}),
         )
         .await?;
         stop.entered.notified().await;
-        let removed = test.thread_manager.remove_thread_if_matches(&child_id, &original)
-            .await.context("remove the exact stopped runtime")?;
+        let removed = test
+            .thread_manager
+            .remove_thread_if_matches(&child_id, &original)
+            .await
+            .context("remove the exact stopped runtime")?;
         assert!(Arc::ptr_eq(&removed, &original));
         let config = original.config().await.as_ref().clone();
         let auth = auth_manager_from_auth_with_home(
-            CodexAuth::from_api_key("dummy"), config.codex_home.to_path_buf(),
+            CodexAuth::from_api_key("dummy"),
+            config.codex_home.to_path_buf(),
         );
         let replacement = resume_thread_from_rollout_with_environments(
             &test.thread_manager,
             config,
-            original.rollout_path().context("materialized child rollout")?,
+            original
+                .rollout_path()
+                .context("materialized child rollout")?,
             auth,
             ClientMcpExtensions::default(),
             original.environment_selections().await,
@@ -81,7 +99,11 @@ async fn close_agent_tool_preserves_a_runtime_replaced_during_shutdown() -> Resu
         assert!(current.wait_until_terminated().now_or_never().is_none());
         ordinary_turn(&server, &current, "replacement-still-runs").await?;
         let retry = start_tool_turn(
-            &server, &test.codex, "replacement-retry", "close_agent", json!({"target": child_id}),
+            &server,
+            &test.codex,
+            "replacement-retry",
+            "close_agent",
+            json!({"target": child_id}),
         )
         .await?;
         let output = finish_tool_turn(&test.codex, &retry, "replacement-retry").await?;
@@ -108,7 +130,10 @@ async fn close_agent_tool_storage_failure_preserves_the_live_tree_until_retry() 
         let test = agent_builder()
             .with_agent_graph_store_wrapper(move |inner| {
                 assert!(graph_slot.set(Arc::clone(&inner)).is_ok());
-                Arc::new(FailingCloseGraph { inner, fail_close: Arc::clone(&failure_flag) })
+                Arc::new(FailingCloseGraph {
+                    inner,
+                    fail_close: Arc::clone(&failure_flag),
+                })
             })
             .build_with_auto_env(&server)
             .await?;
@@ -118,19 +143,26 @@ async fn close_agent_tool_storage_failure_preserves_the_live_tree_until_retry() 
         let (grandchild_id, grandchild) =
             spawn_child(&server, &test.thread_manager, &child, "failure-grandchild").await?;
         let graph = recorded.get().context("retain the actual SQLite graph")?;
-        let open_before = graph.list_thread_spawn_descendants(
-            root_id, Some(ThreadSpawnEdgeStatus::Open),
-        ).await?;
+        let open_before = graph
+            .list_thread_spawn_descendants(root_id, Some(ThreadSpawnEdgeStatus::Open))
+            .await?;
         assert_eq!(open_before, vec![child_id, grandchild_id]);
         fail_close.store(/*val*/ true, Ordering::Release);
         let failed = start_tool_turn(
-            &server, &test.codex, "storage-failure-close", "close_agent", json!({"target": child_id}),
-        ).await?;
+            &server,
+            &test.codex,
+            "storage-failure-close",
+            "close_agent",
+            json!({"target": child_id}),
+        )
+        .await?;
         let output = finish_tool_turn(&test.codex, &failed, "storage-failure-close").await?;
         assert!(output.contains("failed to persist thread-spawn edge status"));
         assert!(output.contains(STORE_FAILURE));
         assert_eq!(
-            graph.list_thread_spawn_descendants(root_id, Some(ThreadSpawnEdgeStatus::Open)).await?,
+            graph
+                .list_thread_spawn_descendants(root_id, Some(ThreadSpawnEdgeStatus::Open))
+                .await?,
             open_before,
         );
         for (id, expected) in [(child_id, &child), (grandchild_id, &grandchild)] {
@@ -142,15 +174,22 @@ async fn close_agent_tool_storage_failure_preserves_the_live_tree_until_retry() 
         ordinary_turn(&server, &grandchild, "grandchild-survives-storage-failure").await?;
         fail_close.store(/*val*/ false, Ordering::Release);
         let retry = start_tool_turn(
-            &server, &test.codex, "storage-retry-close", "close_agent", json!({"target": child_id}),
-        ).await?;
+            &server,
+            &test.codex,
+            "storage-retry-close",
+            "close_agent",
+            json!({"target": child_id}),
+        )
+        .await?;
         let output = finish_tool_turn(&test.codex, &retry, "storage-retry-close").await?;
         let output: Value = serde_json::from_str(&output)?;
         assert!(output.get("previous_status").is_some());
         assert!(test.thread_manager.get_thread(child_id).await.is_err());
         assert!(test.thread_manager.get_thread(grandchild_id).await.is_err());
         assert_eq!(
-            graph.list_thread_spawn_children(root_id, Some(ThreadSpawnEdgeStatus::Closed)).await?,
+            graph
+                .list_thread_spawn_children(root_id, Some(ThreadSpawnEdgeStatus::Closed))
+                .await?,
             vec![child_id],
         );
         test.codex.shutdown_and_wait().await?;

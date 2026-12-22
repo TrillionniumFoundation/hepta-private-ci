@@ -380,6 +380,8 @@ def inspect_locked_metadata(raw, source, policy):
             if name == "codex-utils-windows-private-state"
             else "codex-rs/" + name.removeprefix("codex-") + "/Cargo.toml"
         )
+        if name == "core_test_support":
+            relative = "codex-rs/core/tests/common/Cargo.toml"
         assert Path(package["manifest_path"]) == source / relative
         assert {d["name"] for d in package["dependencies"]} == {
             x[0] for x in row["afterTargets"]

@@ -261,7 +261,7 @@ fn durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes()
     assert_eq!(decision.selected_propensity, ProbabilityQ32::ONE);
     let original_bytes = locked_bytes(&mut reader);
     let anchor = LedgerAnchor {
-        sequence: 1,
+        sequence: append.sequence.get(),
         chain_digest: append.chain_digest,
     };
     let snapshot = ledger.snapshot().unwrap();
@@ -288,6 +288,8 @@ fn durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes()
     replay_append.disposition = AppendDisposition::Appended;
     assert_eq!(replay_append, append);
     assert_eq!(replay.pipeline, receipt.pipeline);
+    let replay_records = reopened.records().unwrap();
+    assert_eq!(replay_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), original_bytes);
     drop(reader);
     drop(reopened);
@@ -295,6 +297,7 @@ fn durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes()
     let (mut reopened, mut reader) =
         recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Acknowledged(anchor));
     assert_eq!(reopened.snapshot().unwrap(), snapshot);
+    assert_eq!(reopened.records().unwrap(), replay_records);
     let mut drift = fixture.request();
     drift.intuition.sequence += 1;
     drift.decision_evidence =
@@ -306,6 +309,8 @@ fn durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes()
             ProductionLedgerError::Durable(DurableLedgerError::Semantic(_))
         ))
     ));
+    let drift_records = reopened.records().unwrap();
+    assert_eq!(drift_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), original_bytes);
     drop(reader);
     drop(reopened);
@@ -336,6 +341,7 @@ fn invalid_authentication_artifact_or_dataset_never_calls_any_port() {
         let temp = tempfile::tempdir().unwrap();
         let path = temp.path().join("ledger");
         let (ledger, mut reader) = ledger_at(&path, &fixture);
+        let expected_records = ledger.records().unwrap();
         let before = locked_bytes(&mut reader);
         let snapshot = ledger.snapshot().unwrap();
         drop(reader);
@@ -344,12 +350,15 @@ fn invalid_authentication_artifact_or_dataset_never_calls_any_port() {
         let (mut ledger, mut reader) =
             recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Unacknowledged);
         assert_eq!(ledger.snapshot().unwrap(), snapshot);
+        assert_eq!(ledger.records().unwrap(), expected_records);
         assert!(
             run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50)
                 .is_err()
         );
         assert!(ports.calls.is_empty());
         assert!(ledger.records().unwrap().is_empty());
+        let after_records = ledger.records().unwrap();
+        assert_eq!(after_records, expected_records);
         assert_eq!(locked_bytes(&mut reader), before);
         assert_eq!(ledger.snapshot().unwrap(), snapshot);
         drop(reader);
@@ -369,6 +378,7 @@ fn old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch() {
     let temp = tempfile::tempdir().unwrap();
     let path = temp.path().join("ledger");
     let (ledger, mut reader) = ledger_at(&path, &fixture);
+    let expected_records = ledger.records().unwrap();
     let before = locked_bytes(&mut reader);
     let snapshot = ledger.snapshot().unwrap();
     drop(reader);
@@ -377,12 +387,15 @@ fn old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch() {
     let (mut ledger, mut reader) =
         recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Unacknowledged);
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    assert_eq!(ledger.records().unwrap(), expected_records);
     assert!(matches!(
         run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50,),
         Err(EvaluatedShadowError::Binding("authority epoch"))
     ));
     assert!(ports.calls.is_empty());
     assert!(ledger.records().unwrap().is_empty());
+    let after_records = ledger.records().unwrap();
+    assert_eq!(after_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), before);
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
     drop(reader);
@@ -463,6 +476,7 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     assert!(ledger.records().unwrap().is_empty());
     let receipt =
         run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50).unwrap();
+    let expected_records = ledger.records().unwrap();
     let before = locked_bytes(&mut reader);
     let snapshot = ledger.snapshot().unwrap();
     let anchor = ledger.witness_frontier().unwrap().anchor;
@@ -472,6 +486,7 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     let (mut ledger, mut reader) =
         recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Acknowledged(anchor));
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    assert_eq!(ledger.records().unwrap(), expected_records);
     let mut second = fixture.request();
     second.run.run_id = id("second-run");
     second.intuition.decision_id = id("second-run");
@@ -486,6 +501,8 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
             ProductionLedgerError::Durable(DurableLedgerError::Capacity)
         ))
     ));
+    let after_records = ledger.records().unwrap();
+    assert_eq!(after_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), before);
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
     drop(reader);

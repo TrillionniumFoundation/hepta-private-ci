@@ -31,7 +31,7 @@ async fn reports_refresh_failure_after_setup_completed() {
     let version = codex_windows_sandbox::SETUP_VERSION;
     for (path, contents) in [
         (
-            codex_windows_sandbox::sandbox_dir(home.path()).join("setup_marker.json"),
+            codex_windows_sandbox::setup_marker_path(home.path()),
             serde_json::json!({
                 "version": version,
                 "offline_username": codex_windows_sandbox::OFFLINE_USERNAME,
@@ -39,7 +39,7 @@ async fn reports_refresh_failure_after_setup_completed() {
             }),
         ),
         (
-            codex_windows_sandbox::sandbox_secrets_dir(home.path()).join("sandbox_users.json"),
+            codex_windows_sandbox::sandbox_users_path(home.path()),
             serde_json::json!({
                 "version": version,
                 "offline": {

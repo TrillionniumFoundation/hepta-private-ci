@@ -294,7 +294,7 @@ impl Surface {
             );
         }))
     }
-    fn widget_dispatch(&mut self, event: &Event) -> Actions {
+    fn widget_dispatch(&mut self, event: &Event) -> ActionsBuf {
         self.cx.capture_actions(|cx| {
             self.router.dispatch(
                 cx,
