@@ -152,6 +152,8 @@ K_H'(b)=-a_H[1-e^{-r\tau}h_b(R_{\rm reset})]<0,\quad
 
 因此在reset以下的紧阈值区间中，像区间内每个成本对应唯一可微边界，并有明确的区间相关导数界。还有 \(\partial_KV=-h_b(x)/[1-e^{-r\tau}h_b(R_{\rm reset})]\)，恰为折现干预次数期望的负值。这提供了可验证的隐式边界学习方向；当前native保持L固定，其normalization及几何导数不同，尚未执行这个固定H新参数化。[形状导数与完整证明](../../tools/hcsn/reflected_network_20261221/BOUNDARY_COST_SENSITIVITY.md)
 
+进一步求出两个端点的解析极限后，已把兼容成本的范围扩展到整个阈值半轴：\(K_H:(-\infty,R)\to(K_{\min},\infty)\) 是严格递减的光滑双射，其中 \(R=R_{\rm reset}\)、\(K_{\min}=(e^{-r\tau}-1)I_H(R)\)。若重置点 \(R\ge0\)，则每个正成本都对应唯一的 \(b<R\)。高成本时 \(b(K)=-(r/Q)K+O(1)\)，并由独立导数公式得到 \(db/dK\to-r/Q\)。该结果支持“学习正成本，再以一维单调方程求边界”的固定H参数化；逆函数存在不等于它有初等闭式表达，也不等于当前固定L网络已采用该参数化。[全局范围及渐近证明](../../tools/hcsn/reflected_network_20261221/GLOBAL_COST_RANGE.md)
+
 ## 6. 本轮数值与训练证据
 
 | 项目 | 实际结果 | 支持的结论 |
