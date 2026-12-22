@@ -39,7 +39,9 @@ fn compiled_context_rejects_relabelled_provider_model_without_owner_writes() {
     with_prompt_pipeline_fixture(
         |pipeline, portfolio, exercise, request, now, payload, runtime_directory| {
             let compiled = compile_fixture_context(pipeline, portfolio, exercise, request);
-            compiled.validate().expect("complete original compiled source");
+            compiled
+                .validate()
+                .expect("complete original compiled source");
             assert_eq!(
                 compiled.model_profile.provider_model_digest,
                 Digest32::of_bytes(b"gpt-test")

@@ -313,7 +313,10 @@ fn current_evaluation_keeps_original_policy_and_retires_with_exact_owner() {
     // A weak result cannot retain the writer lock, and a new owner over the
     // same files/context must not revive an earlier incarnation's result.
     let reopened = must(NduAuthenticatedOwnerV1::open(
-        fixture._store_dir.path(), fixture.authority, context, policy(),
+        fixture._store_dir.path(),
+        fixture.authority,
+        context,
+        policy(),
     ));
     assert_eq!(must(reopened.evaluate(contributions())), expected);
     assert!(matches!(
