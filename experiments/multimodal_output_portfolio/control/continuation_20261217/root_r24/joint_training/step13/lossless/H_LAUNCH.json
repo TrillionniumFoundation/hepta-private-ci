@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import base64,hashlib,json,os,stat,sys,time,zlib\nfrom pathlib import Path\nSTART=time.monotonic()\nraw=sys.stdin.buffer.read(32769);assert len(sys.argv)==2 and 0<len(raw)<=32768 and hashlib.sha256(raw).hexdigest()==sys.argv[1]\nc=json.loads(raw);i=c[\"slot_index\"];assert c[\"schema\"]==\"hepta.lossless-j1-reception.v1\" and type(i) is int and 0<=i<24\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-j1-rog-train-slot-v1-\"+str(i).zfill(2));assert c[\"root\"]==str(root) and root.resolve(strict=True)==root\nallowed={\"ROG_RESULT.json\",\"ROG_MANIFEST.json\",\"work/hepta-input-attestation.json\",\"work/hepta-process-resources.json\",\"work/J1_BASELINE.json.gz\",\"work/J1_AUDIT.json.gz\",\"work/J1_RESULT.json\",\"J1_TRAIN_CHILD.stdout\",\"J1_TRAIN_CHILD.stderr\",\"work/J1_CANDIDATE.f32\"}\nassert 2<=len(c[\"files\"])<=10 and len({r[\"path\"] for r in c[\"files\"]})==len(c[\"files\"]) and {r[\"path\"] for r in c[\"files\"]}<=allowed\ndef pin(b):\n return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"git_blob\":hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()}\ndef read(p,expected):\n assert p.parent.resolve(strict=True)==p.parent\n fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n with os.fdopen(fd,\"rb\") as f:\n  s=os.fstat(f.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==os.geteuid() and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==expected[\"bytes\"]<=4194304\n  b=f.read(4194305);t=os.fstat(f.fileno());z=p.lstat()\n  ident=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_mode,x.st_uid,x.st_nlink)\n  assert ident(s)==ident(t)==ident(z) and pin(b)=={k:expected[k] for k in (\"bytes\",\"sha256\",\"git_blob\")}\n return b\nassert c[\"base\"][\"bytes\"]==3308492\nbase=read(root/\"inputs\"/\"CURRENT.f32\",c[\"base\"])\noriginals={r[\"path\"]:read(root/r[\"path\"],r) for r in c[\"files\"]}\nm=json.loads(originals[\"ROG_MANIFEST.json\"])\nassert set(originals)=={r[\"path\"] for r in m[\"files\"]}|{\"ROG_RESULT.json\",\"ROG_MANIFEST.json\"}\nfor row in m[\"files\"]:assert pin(originals[row[\"path\"]])=={k:row[k] for k in (\"bytes\",\"sha256\",\"git_blob\")}\nheader={\"schema\":c[\"schema\"],\"slot_index\":i,\"base\":pin(base),\"files\":[]}\nparts=[]\nfor row in c[\"files\"]:\n body=originals[row[\"path\"]];transform=\"raw\"\n if row[\"path\"]==\"work/J1_CANDIDATE.f32\":\n  assert len(body)==len(base) and len(body)%4==0\n  delta=bytes(a^b for a,b in zip(body,base));body=b\"\".join(delta[j::4] for j in range(4));transform=\"xor-current-byte-planes\"\n header[\"files\"].append({\"path\":row[\"path\"],**pin(originals[row[\"path\"]]),\"transform\":transform})\n parts.append(body)\nhead=(json.dumps(header,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"ascii\")\nframe=b\"HEPTA-J1-ORIGINALS-V1\\n\"+len(head).to_bytes(8,\"little\")+head+b\"\".join(parts)\nassert len(frame)<=16777216\npacked=zlib.compress(frame,9);assert zlib.decompress(packed)==frame\nencoded=base64.b64encode(packed)\nout=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-r24-lossless-slot\"+str(i).zfill(2)+\"-\"+sys.argv[1][:16]);assert out.parent.resolve(strict=True)==out.parent and not out.exists()\nos.umask(0o077);out.mkdir(mode=0o700)\ndef write(name,b):\n p=out/name;fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n with os.fdopen(fd,\"wb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n assert p.read_bytes()==b\n return {\"path\":str(p),**pin(b)}\nchunks=[write(\"chunk-\"+str(j//60000).zfill(4)+\".b64\",encoded[j:j+60000]) for j in range(0,len(encoded),60000)]\nfor row in c[\"files\"]:assert read(root/row[\"path\"],row)==originals[row[\"path\"]]\nassert read(root/\"inputs\"/\"CURRENT.f32\",c[\"base\"])==base\nr={\"schema\":c[\"schema\"],\"status\":\"LOSSLESS_TRANSPORT_READY\",\"slot_index\":i,\"source_files\":header[\"files\"],\"base\":pin(base),\"frame\":pin(frame),\"zlib\":pin(packed),\"base64\":pin(encoded),\"chunks\":chunks,\"all_original_sources_unchanged\":True,\"native_zlib_roundtrip_equal\":True,\"scientific_runs\":0,\"source_or_registration_changes\":0,\"git_ref_changes\":0,\"wall_seconds\":time.monotonic()-START}\nreceipt=(json.dumps(r,sort_keys=True,indent=2)+\"\\n\").encode(\"ascii\");meta=write(\"RECEIPT.json\",receipt)\nprint(json.dumps({\"status\":r[\"status\"],\"slot_index\":i,\"root\":str(out),\"receipt\":meta,\"packed_bytes\":len(packed),\"chunks\":len(chunks)},sort_keys=True),flush=True)\n",
+      "b0f959d9b818c0b4182180f9da17c6485a57b93bb7e7a6c55997e10ec3b3b7f0"
+    ],
+    "created_unix_ms": 1797958910312,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29eb3c168-d253-bb0c",
+    "idempotency_key": "ndu-j1-lossless-originals-v1-b0f959d9b818c0b4182180f9",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29eb3c168-d253-bb0c",
+    "request_digest": "361d2c492d680ab4c05cb34607f46c5b9d70270edc0953063249d60077fb3bd1",
+    "request_fingerprint": 3899321545178745300,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29eb3c168-d253-bb0c"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29eb3c168-d253-bb0c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,27 @@
+# R2 lossless transport: independent source and reversible-delta review
+
+Decision: PASS for the frozen three-component source adaptation. This is not an actual R2 reception or scientific qualification.
+
+Reviewed the complete packer 2aa539c4c61268d4d151a9a4619d1cdbe75bb505, restore 0fd8d6011a986b7dcb56fe781abe15ed9733e9b1, builder ad14610424031059117c0e26ff69bf765c8b7873, full delta ca052e9bfc97c1b834dd5fb5830c6ddd8a1ab01e, contract eb5dcbd0e94180ecc1e7c2b7bb29a92f1b29f74b, and the original R1 bodies. The decoder remains 1f7fd883c99822917f67fd5785273376147ba699.
+
+The author's checker a376bbac3875be5beba1fa1e870d4ba759ecd56f was independently rerun from all eight complete pinned inputs. All 146 checks passed, and the entire 13,447-byte result was reproduced byte-for-byte as da903057e939d75d01fa35b92a30fe3052e8bacd. Forward and inverse edits reconstruct all three complete source bodies. This counts source and synthetic metadata checks, not Python execution.
+
+## Mapping and admission
+
+Index 0 through 11 selects probe_train; index 12 through 23 selects pool_train. Both derive the original probe id j = index mod 12. Probe family is floor(j / 6), while pool family is its opposite. The pool directory is indexed by original probe id, not by the receiving family. All 24 directories are distinct. Price and source arm agree with the already-reviewed actual R2 request builder cb53ab07e1841395f22fa409b287ccd862731cfd. The lossless builder's arm metadata denotes the source probe arm; the scientific pool request itself has arm null.
+
+The complete actual manifest, its owning task, phase, allocation family, and original outer result pin must agree before collection. The finite allowlist prevents unrelated paths. Missing, rejected, or partial scientific phases are not turned into successful phases by this collector; only their manifest-declared originals can be transported.
+
+## Byte and resource boundaries
+
+The three original pin/read/write helper bodies are byte-identical. Regular-file, no-symlink, owner, mode 0600, single-link, bounded-size, whole-byte hash, and stable before/after identities remain. The original CURRENT is read whole, pinned, and reread after packing. Every original is reread after packing. Only a new exclusive transport directory is written.
+
+Limits remain: 32 KiB stdin, 4 MiB per original, 16 MiB uncompressed frame, zlib level 9, native full compression/decompression equality, and 60,000-character chunks. Candidate-only XOR with the exact CURRENT and four byte planes is reversible. The restore requires the fixed decoder, all complete chunks, joined-base64/zlib/frame pins, explicit R2 magic and phase, exact manifest inventory, each restored original pin, and exact frame EOF.
+
+The restore's text helper is ASCII-only; this is a deliberate inherited fail-closed scope, not a general UTF-8 decoder. Binary outputs are returned as complete base64. The scientific receiver should receive all eight outputs in its explicit base64 form, including empty streams, to avoid ambiguous accounting.
+
+## Qualification boundary
+
+No blocking source defect was found in this minimal adaptation. ROOT must bind the eventual H request to the actually received R2 manifest, result, CURRENT, and unchanged qualified read-only transport profile. No final H request was supplied here, no actual R2 bytes were replayed, and no Python, model, H, or Git-ref operation was performed.
+
+Independent receipt: dcc9734ee5086bcfb69baf567f1895b6d96971df.

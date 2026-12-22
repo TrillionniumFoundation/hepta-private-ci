@@ -1,0 +1,57 @@
+[
+  {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec.rs",
+    "git_blob": "f6a5bfa5423af952bca4b1f8788fd25760882ad7",
+    "bytes": 4730,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "b24db657af4239701653ceb135725e5b8aecd52c",
+    "input_map": "ac137b5a573606c7eff76a04f9982050baf7230b",
+    "reason": "Whole selected-environment shell/login resolution, typed args and hook-origin bridge.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs",
+    "git_blob": "2ef9c0f6baae48748cb2cb22e93202952759fbce",
+    "bytes": 18907,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "b24db657af4239701653ceb135725e5b8aecd52c",
+    "input_map": "ac137b5a573606c7eff76a04f9982050baf7230b",
+    "reason": "Whole command dispatch and explicit reservation leak; minimal source-only move proposed.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec/write_stdin.rs",
+    "git_blob": "7f1709b0450f63d662289be04270fcba970cfac6",
+    "bytes": 3854,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "b24db657af4239701653ceb135725e5b8aecd52c",
+    "input_map": "ac137b5a573606c7eff76a04f9982050baf7230b",
+    "reason": "Whole actual process continuation and original-call post-hook mapping.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec_tests.rs",
+    "git_blob": "775d78cc1f77093f27a67b683db63f5a9833c452",
+    "bytes": 17899,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "b24db657af4239701653ceb135725e5b8aecd52c",
+    "input_map": "ac137b5a573606c7eff76a04f9982050baf7230b",
+    "reason": "Fifteen real handler/helper unit methods wholly read; one real test extension, no execution.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/process_manager.rs",
+    "git_blob": "59bd75e4ab181aa9fe5a5c2fecb492f65b6f8146",
+    "bytes": 62198,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "b24db657af4239701653ceb135725e5b8aecd52c",
+    "input_map": "ac137b5a573606c7eff76a04f9982050baf7230b",
+    "reason": "Whole allocator/store, interaction ownership, pruning, denial, terminal output and cleanup.",
+    "native_executed_in_review": false
+  }
+]

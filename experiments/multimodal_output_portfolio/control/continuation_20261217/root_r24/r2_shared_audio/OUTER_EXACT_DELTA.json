@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.r2.phase-outer-exact-delta.v1",
+  "before": {
+    "git_blob": "f9d86f78d5f070648dabe18edc6e0cae009050ad"
+  },
+  "after": {
+    "bytes": 62133,
+    "sha256": "2b0b9be02968fb39e12239ead030a7cf2bb133e210a2985ac7987b0d0b81e0c8",
+    "git_blob": "33c5eecace8403a02e7833c093b70a10f8895e25",
+    "normal_fullfetch": true
+  },
+  "edits": [
+    {
+      "all": true,
+      "before": "Independent R1 finite-step",
+      "after": "Independent R2 finite-probe",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "whole bounded independent R1 envelope",
+      "after": "whole bounded independent R2 envelope",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "_R1_REG",
+      "after": "_R2_REG",
+      "count": 5
+    },
+    {
+      "all": true,
+      "before": "R1_byte_anchor_shared_restoration_v1",
+      "after": "R2_shared_audio_constraint_probe_v1",
+      "count": 2
+    },
+    {
+      "all": true,
+      "before": "hepta.R1.rog-phase-envelope.v1",
+      "after": "hepta.R2.rog-phase-envelope.v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "hepta-r1-rog-phase-output-manifest-v1",
+      "after": "hepta-r2-rog-phase-output-manifest-v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "hepta-r1-rog-phase-run-v1",
+      "after": "hepta-r2-rog-phase-run-v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "hepta.r1.private-science.v1",
+      "after": "hepta.r2.private-science.v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "hepta.r1.full-audit.v1",
+      "after": "hepta.r2.full-audit.v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "hepta.r1.training-step.v1",
+      "after": "hepta.r2.shared-audio-constrained-probe.v1",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "\"R1_REQUEST.json\"",
+      "after": "\"R2_REQUEST.json\"",
+      "count": 3
+    },
+    {
+      "all": true,
+      "before": "\"R1_REGISTRATION.json\"",
+      "after": "\"R2_REGISTRATION.json\"",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "\"R1_BASELINE.json.gz\"",
+      "after": "\"R2_BASELINE.json.gz\"",
+      "count": 4
+    },
+    {
+      "all": true,
+      "before": "\"R1_CANDIDATE.f32\"",
+      "after": "\"R2_CANDIDATE.f32\"",
+      "count": 2
+    },
+    {
+      "all": true,
+      "before": "\"R1_COHORT.json.gz\"",
+      "after": "\"R2_COHORT.json.gz\"",
+      "count": 2
+    },
+    {
+      "all": true,
+      "before": "\"R1_AUDIT.json.gz\"",
+      "after": "\"R2_AUDIT.json.gz\"",
+      "count": 2
+    },
+    {
+      "all": true,
+      "before": "\"R1_RESULT.json\"",
+      "after": "\"R2_RESULT.json\"",
+      "count": 4
+    },
+    {
+      "all": true,
+      "before": "R1_PHASE_CHILD",
+      "after": "R2_PHASE_CHILD",
+      "count": 3
+    },
+    {
+      "all": true,
+      "before": "R1_PHASE_COMPLETE",
+      "after": "R2_PHASE_COMPLETE",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "\"step_train\"",
+      "after": "\"probe_train\"",
+      "count": 17
+    },
+    {
+      "all": true,
+      "before": "PROJECTED_F32_BALL_REJECT",
+      "after": "F32_BALL_REJECT",
+      "count": 2
+    },
+    {
+      "all": true,
+      "before": "inner[\"prior_receipts_independently_authenticated_here\"]",
+      "after": "inner[\"source_receipts_independently_authenticated_here\"]",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "same complete original R1 scientific registration",
+      "after": "same complete independent R2 scientific registration",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "only frozen finite training or counterfamily phase",
+      "after": "only finite R2 probe or counterfamily phase",
+      "count": 1
+    },
+    [
+      "_R2_REG=json.loads(\"{\\\"bytes\\\":4125,\\\"sha256\\\":\\\"5643c7e7f6579f90d97e1a24e453204e456d79d7c93f69aea1987134741323e5\\\",\\\"git_blob\\\":\\\"79571976de49bb5d90b82ecb5d411a772a52e9ca\\\"}\")",
+      "_R2_REG=json.loads(\"{\\\"bytes\\\":5142,\\\"sha256\\\":\\\"60322d89ff1d2221935720fbd83277b39e9a836d6f49aa8bea4e1b226f1a47c1\\\",\\\"git_blob\\\":\\\"1365d762e94c2320556405cad1b18b24b7ad926f\\\"}\")"
+    ],
+    [
+      "CALLER=(21718,\"0333be4905fcb92fdb2fc532e791215053797f7401ad6b9d993e5fa7916bc368\")",
+      "CALLER=(20677,\"4ceed29a81f1411e04fc7f40d858c00614eedfa268b2b398795639c4092406c4\")"
+    ],
+    [
+      "_ALL_INPUTS=json.loads(\"{\\\"neural_media_codecs.py\\\":[11489,\\\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\\\"],\\\"neural_media_model.py\\\":[42699,\\\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\\\"],\\\"actual_ndu_assessment.py\\\":[21617,\\\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\\\"],\\\"joint_core.py\\\":[34123,\\\"99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b\\\"],\\\"ENCODER_ACTUAL.json\\\":[51958,\\\"66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346\\\"],\\\"THETA0.f32\\\":[3308492,\\\"677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8\\\"],\\\"CURRENT.f32\\\":[3308492,\\\"730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2\\\"],\\\"BANK_ORIGINALS.tar.gz\\\":[1197506,\\\"dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52\\\"],\\\"J1_LOADER.py\\\":[29784,\\\"0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548\\\"],\\\"j4_allocation.py\\\":[10682,\\\"2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96\\\"],\\\"j4_seven_assessment.py\\\":[32310,\\\"52e440779971eebe429ba2c1ed061aa32237c9e1d1e316ff9fd9c06467bee4dd\\\"],\\\"r1_native_residual.py\\\":[7673,\\\"a1e927a2f0c2054c963259d4bf1f6f2d4f881a275c254cb458d70ed71512a48d\\\"],\\\"r1_core.py\\\":[47395,\\\"d0748e90f508789228d274cdd2d247b9bd90cd372e2fbc12645d8daf1bf6e9a8\\\"],\\\"R1_REGISTRATION.json\\\":[4125,\\\"5643c7e7f6579f90d97e1a24e453204e456d79d7c93f69aea1987134741323e5\\\"]}\")",
+      "_ALL_INPUTS=json.loads(\"{\\\"neural_media_codecs.py\\\":[11489,\\\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\\\"],\\\"neural_media_model.py\\\":[42699,\\\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\\\"],\\\"actual_ndu_assessment.py\\\":[21617,\\\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\\\"],\\\"joint_core.py\\\":[34123,\\\"99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b\\\"],\\\"ENCODER_ACTUAL.json\\\":[51958,\\\"66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346\\\"],\\\"THETA0.f32\\\":[3308492,\\\"677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8\\\"],\\\"CURRENT.f32\\\":[3308492,\\\"730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2\\\"],\\\"BANK_ORIGINALS.tar.gz\\\":[1197506,\\\"dc4935329d560550f84865584f2474f75160c94b5a806ea7875ad3126f861c52\\\"],\\\"J1_LOADER.py\\\":[29784,\\\"0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548\\\"],\\\"j4_allocation.py\\\":[10682,\\\"2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96\\\"],\\\"j4_seven_assessment.py\\\":[32310,\\\"52e440779971eebe429ba2c1ed061aa32237c9e1d1e316ff9fd9c06467bee4dd\\\"],\\\"r1_native_residual.py\\\":[7673,\\\"a1e927a2f0c2054c963259d4bf1f6f2d4f881a275c254cb458d70ed71512a48d\\\"],\\\"r1_core.py\\\":[71983,\\\"b20ac3ad7059118974705e0fdfe45cf441af43636ca343f0594a085afae27e16\\\"],\\\"R2_REGISTRATION.json\\\":[5142,\\\"60322d89ff1d2221935720fbd83277b39e9a836d6f49aa8bea4e1b226f1a47c1\\\"]}\")"
+    ],
+    [
+      "def phase_root(phase,family,scale,arm,step):\n    f=_FAMILIES.index(family);p=_PRICES.index(scale);a=_ARMS.index(arm)\n    prefix=\"ndu-r1-train-v1-\" if phase==\"probe_train\" else \"ndu-r1-pool-v1-\"\n    return _TASK_ROOT+\"/\"+prefix+str(f)+\"-\"+str(p)+\"-\"+str(a)+\"-\"+str(step)\n",
+      "def phase_root(phase,probe_id):\n    need(phase in (\"probe_train\",\"pool_train\") and type(probe_id) is int and 0<=probe_id<12,\n         \"one of twelve fixed R2 origins\")\n    return _TASK_ROOT+(\"/ndu-r2-probe-v1-\" if phase==\"probe_train\" else \"/ndu-r2-pool-v1-\")+str(probe_id).zfill(2)\n"
+    ],
+    [
+      "def expected_point_sources(r):\n    original=_ORIGINAL_INPUT_ROOT+\"/CURRENT.f32\"\n    if r[\"phase\"]==\"pool_train\":\n        x=r[\"pool_origin\"]\n        root=phase_root(\"probe_train\",x[\"family\"],x[\"scale\"],x[\"arm\"],x[\"step\"])\n        return {\"CURRENT.f32\":root+\"/work/R1_CANDIDATE.f32\"}\n    base=_TASK_ROOT+\"/ndu-r1-byte-anchor-baseline-v1-\"+str(_FAMILIES.index(r[\"allocation_family\"])).zfill(2)\n    checkpoint=original;cohort=base+\"/work/R1_COHORT.json.gz\"\n    for row in r[\"prior_steps\"]:\n        if row[\"status\"]==\"ACCEPT\":\n            root=phase_root(\"probe_train\",row[\"family\"],row[\"scale\"],row[\"arm\"],row[\"step\"])\n            checkpoint=root+\"/work/R1_CANDIDATE.f32\";cohort=root+\"/work/R1_COHORT.json.gz\"\n    return {\"CURRENT.f32\":checkpoint,\"R2_BASELINE.json.gz\":cohort}\n",
+      "def expected_point_sources(r):\n    if r[\"phase\"]==\"pool_train\":\n        return {\"CURRENT.f32\":phase_root(\"probe_train\",r[\"pool_origin\"][\"probe_id\"])+\"/work/R2_CANDIDATE.f32\"}\n    base=_TASK_ROOT+\"/ndu-r1-byte-anchor-baseline-v1-\"+str(_FAMILIES.index(r[\"allocation_family\"])).zfill(2)\n    return {\"CURRENT.f32\":_ORIGINAL_INPUT_ROOT+\"/CURRENT.f32\",\n            \"R2_BASELINE.json.gz\":base+\"/work/R1_COHORT.json.gz\"}\n"
+    ],
+    [
+      "    if r[\"phase\"]==\"probe_train\":arm,step=r[\"arm\"],r[\"step\"]\n    else:arm,step=r[\"pool_origin\"][\"arm\"],r[\"pool_origin\"][\"step\"]\n    ROOT=Path(phase_root(r[\"phase\"],r[\"allocation_family\"],r[\"scale\"],arm,step))",
+      "    ROOT=Path(phase_root(r[\"phase\"],r[\"probe_id\"]))"
+    ],
+    [
+      "        arm=r[\"arm\"],step=r[\"step\"],scale=r[\"scale\"],input_beta=r[\"beta\"],science_entry_attempts=0,",
+      "        arm=r[\"arm\"],probe_id=r[\"probe_id\"],scale=r[\"scale\"],input_beta=r[\"beta\"],science_entry_attempts=0,"
+    ],
+    {
+      "all": true,
+      "before": "R1_scientific_registration_sha256",
+      "after": "R2_scientific_registration_sha256",
+      "count": 1
+    },
+    {
+      "all": true,
+      "before": "original_J1_J2_J3_J4_scientific_registrations_changed",
+      "after": "original_J1_J2_J3_J4_R1_scientific_registrations_changed",
+      "count": 1
+    },
+    [
+      "         inner[\"arm\"]==r[\"arm\"] and inner[\"step\"]==r[\"step\"] and inner[\"same_theta_pool_origin\"]==r[\"pool_origin\"],",
+      "         inner[\"arm\"]==r[\"arm\"] and inner[\"probe_id\"]==r[\"probe_id\"] and inner[\"same_theta_pool_origin\"]==r[\"pool_origin\"],"
+    ],
+    {
+      "before": "def verify_science(stdout,stderr,ctx,report):",
+      "after": "def verify_audio_subspace(raw,current,proposal,before_ball):\n    need(len(raw)==len(current)==3308492,\"complete same shared parameter layout\")\n    shapes=[(\"adapter_w\",12288),(\"adapter_b\",16),(\"flow1_w\",1408),(\"flow1_b\",32),\n            (\"flow2_w\",512),(\"flow2_b\",16),(\"policy_w\",110),(\"policy_b\",5)]\n    shapes += [(f\"head{m}_{kind}\",d*(16 if kind==\"w\" else 1))\n               for m,d in enumerate((16448,3072,16000,12288)) for kind in (\"w\",\"b\")]\n    offset=0;changed={}\n    for name,count in shapes:\n        outer_check();end=offset+4*count\n        left=current[offset:end];right=raw[offset:end]\n        if name not in (\"head2_w\",\"head2_b\"):\n            need(left==right,\"all nonaudio parameter bytes remain frozen\")\n        else:\n            stride=16 if name.endswith(\"_w\") else 1\n            need(left[:4*4000*stride]==right[:4*4000*stride] and\n                 left[4*12000*stride:]==right[4*12000*stride:],\n                 \"all audio coordinates outside the declared common subspace remain frozen\")\n        changed[name]=sum(a[0]!=b[0] for a,b in zip(struct.iter_unpack(\"<I\",left),struct.iter_unpack(\"<I\",right)))\n        offset=end\n    radius=min(1/256,max(0.0,1/8-1/(1<<20)-math.sqrt(float(qfrac(before_ball[\"squared_distance\"])))))\n    need(offset==3308492 and proposal[\"changed_words_by_parameter\"]==changed and\n         proposal[\"checkpoint_sha256\"]==sha(raw) and proposal[\"proposal_created\"]==(raw!=current) and\n         proposal[\"all827123_shared_words_included\"] is True and proposal[\"new_parameters\"]==0 and\n         proposal[\"trust_radius\"]==radius and radius>0 and\n         math.isfinite(proposal[\"F64_direction_l2\"]) and\n         0<=proposal[\"F64_direction_l2\"]<=radius*(1+2**-48) and\n         proposal[\"F32_only_after_subspace_update\"] is True and\n         proposal[\"all_nonaudio_and_outside_support_parameters_frozen\"] is True and\n         proposal[\"radial_whole_parameter_projection_performed\"] is False,\n         \"exact common audio-only point difference and bounded proposed F64 direction\")\n    return {\"shared_subspace_words\":136000,\"changed_words_by_parameter\":changed,\n            \"all_other_parameter_bytes_frozen\":True,\"full_F32_sphere_checked_separately\":True}\n\ndef exact_gross_quality(items,family):\n    result={name:_F(0) for name in (\"continuous_q\",\"fine64_q\",\"legacy_hamilton16\")}\n    need(len(items)==8,\"complete TRAIN8 gross quality\")\n    for item in items:\n        outer_check();laws,_=exact_seven_laws(item[\"nodes\"],family)\n        values=[]\n        for row in item[\"leaf_quality\"]:\n            q=[qfrac(v) for v in row]\n            need(len(q)==4 and min(q)>=0 and max(q)<=1,\"same four actual modal qualities\")\n            values.append(sum(q,_F(0))/8+min(q)/2)\n        need(len(values)==7,\"all physical terminal gross values\")\n        for name,masses in laws.items():\n            result[name]+=sum((p*v for p,v in zip(masses,values)),_F(0))/8\n    return result\n\ndef verify_finite_dual_scope(step,r):\n    lin=step[\"linearization\"];dual=step[\"dual\"]\n    need(lin[\"schema\"]==step[\"schema\"] and lin[\"arm\"]==r[\"arm\"] and\n         lin[\"family\"]==r[\"allocation_family\"] and lin[\"scale\"]==r[\"scale\"] and\n         lin[\"candidate_beta\"]==[\"1\",\"64\"] and lin[\"subspace_words\"]==136000 and\n         lin[\"shared_across_all_contexts_and_innovations\"] is True and\n         lin[\"policy_parameters_frozen\"] is True and lin[\"target_visible_only_to_training_loss\"] is True and\n         lin[\"new_encoder_calls\"]==lin[\"encoder_VJP_calls\"]==0 and lin[\"old_R1_registration_modified\"] is False and\n         len(lin[\"context_records\"])==8 and\n         [x[\"video_id\"] for x in lin[\"context_records\"]]==TRAIN_IDS,\n         \"whole shared TRAIN-only linearization with explicit surrogate scope\")\n    need(dual[\"schema\"]==\"hepta.r2.projected-dual-proposal.v1\" and\n         type(dual[\"iterations\"]) is int and 1<=dual[\"iterations\"]<=dual[\"iteration_cap\"]==512 and\n         type(dual[\"chosen_iteration\"]) is int and 0<=dual[\"chosen_iteration\"]<dual[\"iterations\"] and\n         dual[\"trust_radius\"]==step[\"proposal\"][\"trust_radius\"] and\n         dual[\"strict_infeasibility_proved\"] is False and dual[\"actual_feasibility_proved\"] is False and\n         dual[\"floating_gap_is_estimated_only\"] is True and\n         type(dual[\"proxy_affine_feasible_estimated\"]) is bool and\n         len(dual[\"normalized_Gram\"])==24 and all(len(row)==24 for row in dual[\"normalized_Gram\"]) and\n         all(math.isfinite(x) for row in dual[\"normalized_Gram\"] for x in row) and\n         all(len(dual[key])==24 and all(math.isfinite(x) for x in dual[key]) for key in\n             (\"native_MSE_row_scales\",\"normalized_constraint_offsets\",\"normalized_objective_cross\",\n              \"native_MSE_affine_residuals\",\"scaled_affine_residuals\",\"multipliers\")),\n         \"finite estimated dual records, never an exact feasibility or optimality claim\")\n    need(sum(len(x[\"conditional_root_rounding_bounds\"]) for x in lin[\"context_records\"])==16 and\n         all(x[\"actual_integer_or_new_public_history_derivative_claimed\"] is False for x in lin[\"context_records\"]),\n         \"sixteen explicitly conditional observed-head rounding analyses only\")\n\ndef verify_science(stdout,stderr,ctx,report):"
+    },
+    {
+      "before": "        beta=reg[\"gate_grid\"][r[\"step\"]+1];candidate=data[\"R2_CANDIDATE.f32\"];candidate_ball=exact_whole_sphere(candidate,origin)\n        need(step[\"schema\"]==\"hepta.r2.shared-audio-constrained-probe.v1\" and step[\"family\"]==family and step[\"arm\"]==r[\"arm\"] and\n             step[\"step\"]==r[\"step\"] and step[\"scale\"]==r[\"scale\"] and step[\"input_beta\"]==r[\"beta\"] and\n             step[\"candidate_beta\"]==beta and inner[\"candidate_checkpoint_sha256\"]==step[\"candidate_checkpoint_sha256\"]==sha(candidate) and\n             step[\"proposal\"][\"ball\"]==candidate_ball and inner[\"new_optimization_proposals\"]==1 and inner[\"new_backward_attempts\"]==8,\n             \"one original whole projected proposal and its actual gate\")\n        proxy={\"initial\":8,\"policy\":24,\"pre_flow\":24,\"post_flow\":16,\"head\":144,\"decode\":24,\"backward\":8}\n        need(attempts[\"proxy\"]==proxy and step[\"gradient\"][\"calls\"]==proxy and\n             step[\"gradient\"][\"family\"]==family and step[\"gradient\"][\"profile\"]==r[\"arm\"] and\n             step[\"gradient\"][\"candidate_beta\"]==beta and step[\"gradient\"][\"scale\"]==r[\"scale\"] and\n             step[\"gradient\"][\"proxy_only\"] is True and step[\"gradient\"][\"unbiased_actual_objective_gradient_claimed\"] is False,\n             \"complete same-budget proposal-only gradient, including every actual backward\")",
+      "after": "        beta=reg[\"probe_beta\"];candidate=data[\"R2_CANDIDATE.f32\"];candidate_ball=exact_whole_sphere(candidate,origin)\n        need(step[\"schema\"]==\"hepta.r2.shared-audio-constrained-probe.v1\" and step[\"family\"]==family and step[\"arm\"]==r[\"arm\"] and\n             step[\"scale\"]==r[\"scale\"] and step[\"input_beta\"]==r[\"beta\"] and\n             step[\"candidate_beta\"]==beta and inner[\"candidate_checkpoint_sha256\"]==step[\"candidate_checkpoint_sha256\"]==sha(candidate) and\n             step[\"proposal\"][\"whole_original_sphere\"]==candidate_ball and\n             inner[\"new_optimization_proposals\"]==1 and inner[\"new_backward_attempts\"]==32,\n             \"one independent common audio-head proposal and its actual whole-sphere gate\")\n        proxy={\"initial\":8,\"policy\":24,\"pre_flow\":24,\"post_flow\":16,\"head\":144,\"decode\":24,\"backward\":32}\n        need(attempts[\"proxy\"]==proxy and step[\"linearization\"][\"calls\"]==proxy and\n             step[\"actual_proxy_model_methods\"]==216 and step[\"actual_proxy_codec_decodes\"]==24 and\n             step[\"actual_backward_calls\"]==32 and step[\"conditional_root_rounding_analyses\"]==16,\n             \"complete equal-budget objective and 24 training constraint gradients\")\n        report[\"verified_shared_parameter_subspace\"]=verify_audio_subspace(candidate,current,step[\"proposal\"],before_ball)\n        verify_finite_dual_scope(step,r)"
+    },
+    {
+      "before": "completed_actual_model_methods=0,completed_proxy_model_methods=216,completed_backward_calls=8,",
+      "after": "completed_actual_model_methods=0,completed_proxy_model_methods=216,completed_backward_calls=32,"
+    },
+    {
+      "before": "    need(inner[\"logical_eligible\"]==after[\"eligible\"],\"candidate qualification is the observed requested-price gate\")",
+      "after": "    all_prices_eligible=all(x[\"eligible\"] for x in assessments)\n    need(inner[\"logical_eligible\"]==all_prices_eligible,\"candidate qualification includes every registered price\")"
+    },
+    {
+      "before": "        accepted=after[\"eligible\"] and strict and (candidate!=current or beta!=r[\"beta\"])\n        expected_status=\"ACCEPT\" if accepted else \"HOLD\"",
+      "after": "        old_gross=exact_gross_quality(before_bundle[\"items\"],family)\n        new_gross=exact_gross_quality(bundle[\"items\"],family)\n        gross_delta={name:new_gross[name]-old_gross[name] for name in old_gross}\n        changed=sum(x[\"changed_integer_coordinates\"] for x in stats)\n        media_improved=changed>0 and gross_delta[\"fine64_q\"]>0\n        accepted=all_prices_eligible and strict and media_improved\n        expected_status=\"ACCEPT\" if accepted else \"HOLD\""
+    },
+    {
+      "before": "             step[\"baseline_was_eligible\"] is True and step[\"candidate_eligible\"]==after[\"eligible\"] and\n             step[\"strict_margin\"]==[\"1\",\"4294967296\"] and",
+      "after": "             step[\"actual_all_three_prices_eligible\"]==all_prices_eligible and\n             step[\"strict_objective_margin\"]==[\"1\",\"4294967296\"] and\n             step[\"strict_gross_margin\"]==[\"0\",\"1\"] and\n             step[\"gross_improvement_required_in_this_new_study\"] is True and\n             step[\"gross_joint_quality_change\"]=={name:qpair(value) for name,value in gross_delta.items()} and\n             step[\"actual_changed_integer_coordinate_occurrences\"]==changed and\n             step[\"actual_media_improved\"]==media_improved and"
+    },
+    {
+      "before": "        need(step[\"actual_proxy_model_methods\"]==216 and step[\"actual_proxy_codec_decodes\"]==24 and\n             step[\"actual_backward_calls\"]==8 and step[\"new_encoder_calls\"]==step[\"new_encoder_VJP_calls\"]==0 and\n             step[\"inference_target_free\"] is True and step[\"heldout_used_for_proposal_or_acceptance\"] is False and\n             step[\"zero_beta_numeric_training_claimed\"] is False and step[\"first_generation_supported\"] is False and\n             step[\"nonzero_integer_changes_by_context\"]==[x[\"changed_integer_coordinates\"] for x in stats],\n             \"actual attempts and coordinate changes remain separate from method or gate claims\")",
+      "after": "        need(step[\"new_encoder_calls\"]==step[\"new_encoder_VJP_calls\"]==0 and\n             step[\"inference_target_free\"] is True and step[\"EVAL_used_for_proposal_or_acceptance\"] is False and\n             step[\"targets_only_in_training_loss_and_separate_scoring\"] is True and\n             step[\"zero_beta_numeric_training_claimed\"] is False and step[\"first_generation_supported\"] is False and\n             step[\"additional_gross_attribution_actor_law_reconstructions\"]==48 and\n             step[\"actual_stopping_fee_change_not_equated_to_media_improvement\"] is True and\n             step[\"original_R1_registration_changed\"] is False,\n             \"actual attempts and coordinates remain separate from proxy, fee and media-improvement claims\")\n        report[\"actual_gross_quality_change\"]={name:qpair(value) for name,value in gross_delta.items()}\n        report[\"actual_changed_integer_coordinate_occurrences\"]=changed\n        report[\"actual_media_improved\"]=media_improved"
+    },
+    {
+      "before": "logical_eligible=after[\"eligible\"],accepted=accepted,candidate_assessment_completed=True,",
+      "after": "logical_eligible=all_prices_eligible,accepted=accepted,candidate_assessment_completed=True,"
+    },
+    {
+      "before": "completed_backward_calls=8 if phase==\"probe_train\" else 0,",
+      "after": "completed_backward_calls=32 if phase==\"probe_train\" else 0,"
+    },
+    {
+      "before": "\"work/R1_CANDIDATE.f32\",\"work/R1_COHORT.json.gz\",\"work/R1_AUDIT.json.gz\",\"work/R1_RESULT.json\"",
+      "after": "\"work/R2_CANDIDATE.f32\",\"work/R2_COHORT.json.gz\",\"work/R2_AUDIT.json.gz\",\"work/R2_RESULT.json\""
+    },
+    {
+      "before": "count_scope=\"One fixed registered TRAIN8 step or counterfamily slot. Complete positive-gate evaluation uses344 model methods; a training step additionally attempts216 proxy methods,24 proxy decodes and8 backwards. No new encoder; failure counters are attempts, not completed work. Counterfamily has no gradient or update.\"",
+      "after": "count_scope=\"One of twelve independent registered TRAIN8 probes or its counterfamily slot. Complete positive-gate evaluation uses344 model methods; a probe additionally attempts216 proxy methods,24 proxy decodes and32 reverse calls including24 constraint gradients. No new encoder; failure counters are attempts, not completed work. Counterfamily has no gradient or update.\""
+    },
+    {
+      "before": "module=types.ModuleType(\"_r1_frozen_request_validation\");module.__file__=\"<frozen-R1-request-validation>\"",
+      "after": "module=types.ModuleType(\"_r2_frozen_request_validation\");module.__file__=\"<frozen-R2-request-validation>\""
+    },
+    {
+      "before": "\"one bounded independent R1 phase\"",
+      "after": "\"one bounded independent R2 phase\""
+    },
+    {
+      "before": "\"same original finite scientific family\"",
+      "after": "\"same independent finite scientific family\""
+    },
+    {
+      "before": "\"actual same-arm accepted point or complete counterfamily candidate source\"",
+      "after": "\"actual common initializer or complete counterfamily candidate source\""
+    }
+  ]
+}

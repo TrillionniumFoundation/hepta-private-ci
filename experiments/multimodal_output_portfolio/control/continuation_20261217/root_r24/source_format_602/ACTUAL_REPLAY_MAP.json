@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.r25.actual-source-format-replay.v1",
+  "receiver": "5b80fb36f2310eb5dded97074e579131cdd139b0",
+  "binding": {
+    "bytes": 995,
+    "sha256": "075bc76ff4f97456a04ac9970445637457fc263422656c805b315b0d9e2293f9",
+    "git_blob": "4bc585b7ce4c0ec2d30d115ada6927cf642e0b6d"
+  },
+  "expectedJob": "1a29ec3cb3b-d253-bc82",
+  "request": {
+    "bytes": 790246,
+    "sha256": "f0170dd98a0af2e0e57dfab6472e5d536d0a173d79aafe683934641c19c0453c",
+    "git_blob": "d5b99016bc7b1c61667d2bd06b44450c6054d23e"
+  },
+  "launch": {
+    "bytes": 28935,
+    "sha256": "bab8828f02a4b8f29cacb65828dadf2a58f3b23dbda4640e221f485dc71f748f",
+    "git_blob": "26b4fe219f0c3f4a705830d43eb292872a3f7f1b"
+  },
+  "status": {
+    "bytes": 730,
+    "sha256": "698e345f4b31960cf05dd126b48f574bd6e8106522f8b3139d0b87d4d09a0689",
+    "git_blob": "2e400a9364164dfc0732b34c2f064fb885ed33fb"
+  },
+  "output": {
+    "bytes": 2045,
+    "sha256": "3f7b802d5ba4e4f6ad2da58c0b4244915c4f3e3e61f2afe4f7aa3e574f2528f4",
+    "git_blob": "152d7a500cac0a8a1ba4ec11ff9c048ae88f3c17"
+  },
+  "result": {
+    "bytes": 82773,
+    "sha256": "22399169931877ae0a8205fe87f14512260b99cce8ae97c706a08513c0ee2c84",
+    "git_blob": "cc70cc5171a32e0bf01433e321c31ff0e5cadf4a"
+  },
+  "manifest": {
+    "bytes": 32222,
+    "sha256": "ea6d9c97b0de1c2cad6c8d1d7b779b2e56b7b125849e06bf3d329d5ea2eb339b",
+    "git_blob": "5c33c0ee160ebe1cca6a5c4d388ded0f5370b92b"
+  },
+  "actual_missing_unique": [
+    {
+      "path": "FORMAT_SELECTION.json",
+      "bytes": 5231,
+      "sha256": "59bdf37f05fb120ddd60293f98119b1049cf2271261a93b4e710d9e37133fcf5",
+      "git_blob": "5b43dca08f6a2e7ecbaf5b98fc15aab580b3cb6e"
+    },
+    {
+      "path": "git_003.stdout",
+      "bytes": 41,
+      "sha256": "9f6ecd1461ceff11eac1139d2a32c394142f845e3bed492675c55aba8ef731e1",
+      "git_blob": "66338a1a3b1a7d38cc6fe55ad79fd2a57f0f1b39"
+    },
+    {
+      "path": "git_004.stdout",
+      "bytes": 41,
+      "sha256": "544349a76ff31fd9e30bab04eab17faf81a84cb1bb2452c250bba16490c172a7",
+      "git_blob": "e57599a65dda6a2208bf1fa755238c78227bb404"
+    },
+    {
+      "path": "git_007.stdout",
+      "bytes": 4589,
+      "sha256": "b4f2a8418557b88bd147553e85cb0ab29d66989405c9a05c460b5ece710bf06a",
+      "git_blob": "3118a0d5027ea7ff63a0f4561c19155f777d53da"
+    },
+    {
+      "path": "git_010.stdout",
+      "bytes": 4589,
+      "sha256": "b4f2a8418557b88bd147553e85cb0ab29d66989405c9a05c460b5ece710bf06a",
+      "git_blob": "3118a0d5027ea7ff63a0f4561c19155f777d53da"
+    },
+    {
+      "path": "required_fmt.stdout",
+      "bytes": 73,
+      "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+      "git_blob": "3c392c1e9260334291874d1c0eaad4cb4d7c054e"
+    }
+  ],
+  "actual_unique_contents": 5,
+  "known_full_input_or_empty_contents": 47,
+  "manifest_entries": 107,
+  "manifest_total_bytes": 2089641,
+  "complete_result": {
+    "bytes": 2819,
+    "sha256": "dc46fe87de96a16fc62f494a3cbdeea010e5c3c5608414d1b11846a836b89e35",
+    "git_blob": "7532d6399e61f8983691179a85525413d7655da0"
+  },
+  "invocation": "R=new Function(receiver+';return makeR24SupplementFmtReceiver;')()(I,JSON.parse(binding)); R.verifyBatch([{request,result,manifest,blobs,launch,status,output,expectedJob}]); blobs maps actual_missing_unique Git hashes to full ordinary UTF8 file strings; 47 known full input/empty contents are reconstructed by the unchanged receiver.",
+  "scope": "Actual just fmt completed, zero selected Rust paths;37 JS/research Python paths excluded and unchanged. Exact known-copy reconstruction is distinct from separately retrieving every copied file. No model/test rerun."
+}

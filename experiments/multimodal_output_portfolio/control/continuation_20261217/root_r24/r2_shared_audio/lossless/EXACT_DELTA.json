@@ -1,0 +1,229 @@
+{
+  "schema": "hepta.r2.lossless-phase-delta.v1",
+  "before": {
+    "packer": "47fcf2b753198999bb0948552c4aeab02a92f9bc",
+    "restore": "33f5ce5ab2f47bc05f21248827aaa70dd19dea22",
+    "builder": "fc9e044160d42a055386f152a3ab575470f7f48e"
+  },
+  "after": {
+    "packer": {
+      "bytes": 4682,
+      "sha256": "61810456da16dd60130b4decc7c0e9595aa653574e5b547a1519122494a15655",
+      "git_blob": "2aa539c4c61268d4d151a9a4619d1cdbe75bb505",
+      "normal_fullfetch": true
+    },
+    "restore": {
+      "bytes": 4519,
+      "sha256": "772248daf054ac8f376177343f1c9cf8ed6b14fd956d50b1093b955e8e37a9fd",
+      "git_blob": "0fd8d6011a986b7dcb56fe781abe15ed9733e9b1",
+      "normal_fullfetch": true
+    },
+    "builder": {
+      "bytes": 2296,
+      "sha256": "266b690615492cb87025e60f861b3e66302fa20c16eaf0c23e33afd12f56af51",
+      "git_blob": "ad14610424031059117c0e26ff69bf765c8b7873",
+      "normal_fullfetch": true
+    }
+  },
+  "edits": {
+    "packer": [
+      {
+        "before": "hepta.lossless-r1-phase-reception.v1",
+        "after": "hepta.lossless-r2-phase-reception.v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "hepta-r1-rog-phase-output-manifest-v1",
+        "after": "hepta-r2-rog-phase-output-manifest-v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_COHORT.json.gz",
+        "after": "R2_COHORT.json.gz",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_AUDIT.json.gz",
+        "after": "R2_AUDIT.json.gz",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_RESULT.json",
+        "after": "R2_RESULT.json",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_CANDIDATE.f32",
+        "after": "R2_CANDIDATE.f32",
+        "count": 2,
+        "all": true
+      },
+      {
+        "before": "R1_PHASE_CHILD",
+        "after": "R2_PHASE_CHILD",
+        "count": 2,
+        "all": true
+      },
+      {
+        "before": "0<=i<96",
+        "after": "0<=i<24",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "j=i%48;family_index=j//24;price_index=(j//8)%3;arm_index=(j//4)%2;step=j%4\nphase=\"step_train\" if i<48 else \"pool_train\"\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/\"+(\"ndu-r1-train-v1-\" if i<48 else \"ndu-r1-pool-v1-\")+\"-\".join(map(str,(family_index,price_index,arm_index,step))));assert c[\"root\"]==str(root) and root.resolve(strict=True)==root",
+        "after": "j=i%12;family_index=j//6 if i<12 else 1-j//6\nphase=\"probe_train\" if i<12 else \"pool_train\"\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/\"+(\"ndu-r2-probe-v1-\" if i<12 else \"ndu-r2-pool-v1-\")+str(j).zfill(2));assert c[\"root\"]==str(root) and root.resolve(strict=True)==root",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "HEPTA-R1-PHASE-ORIGINALS-V1",
+        "after": "HEPTA-R2-PHASE-ORIGINALS-V1",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "ndu-r24-lossless-r1-slot",
+        "after": "ndu-r24-lossless-r2-slot",
+        "count": 1,
+        "all": false
+      }
+    ],
+    "restore": [
+      {
+        "before": "hepta.lossless-r1-phase-reception.v1",
+        "after": "hepta.lossless-r2-phase-reception.v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "hepta-r1-rog-phase-output-manifest-v1",
+        "after": "hepta-r2-rog-phase-output-manifest-v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_CANDIDATE.f32",
+        "after": "R2_CANDIDATE.f32",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "restoreR1PhaseLossless",
+        "after": "restoreR2PhaseLossless",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "r.slot_index<96",
+        "after": "r.slot_index<24",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "const slot=r.slot_index%48,familyIndex=Math.floor(slot/24),priceIndex=Math.floor(slot/8)%3,armIndex=Math.floor(slot/4)%2,step=slot%4,phase=r.slot_index<48?\"step_train\":\"pool_train\";\n const sourceRoot=\"/home/qian-qi/HeptaRuntimeTasks/\"+(r.slot_index<48?\"ndu-r1-train-v1-\":\"ndu-r1-pool-v1-\")+[familyIndex,priceIndex,armIndex,step].join(\"-\");",
+        "after": "const slot=r.slot_index%12,familyIndex=r.slot_index<12?Math.floor(slot/6):1-Math.floor(slot/6),phase=r.slot_index<12?\"probe_train\":\"pool_train\";\n const sourceRoot=\"/home/qian-qi/HeptaRuntimeTasks/\"+(r.slot_index<12?\"ndu-r2-probe-v1-\":\"ndu-r2-pool-v1-\")+String(slot).padStart(2,\"0\");",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "HEPTA-R1-PHASE-ORIGINALS-V1",
+        "after": "HEPTA-R2-PHASE-ORIGINALS-V1",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "same exact R1 phase/root/original result",
+        "after": "same exact R2 phase/root/original result",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "same whole original current and R1 phase",
+        "after": "same whole original current and R2 phase",
+        "count": 1,
+        "all": false
+      }
+    ],
+    "builder": [
+      {
+        "before": "hepta.lossless-r1-phase-reception.v1",
+        "after": "hepta.lossless-r2-phase-reception.v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "hepta-r1-rog-phase-output-manifest-v1",
+        "after": "hepta-r2-rog-phase-output-manifest-v1",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_COHORT.json.gz",
+        "after": "R2_COHORT.json.gz",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_AUDIT.json.gz",
+        "after": "R2_AUDIT.json.gz",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_RESULT.json",
+        "after": "R2_RESULT.json",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_CANDIDATE.f32",
+        "after": "R2_CANDIDATE.f32",
+        "count": 1,
+        "all": true
+      },
+      {
+        "before": "R1_PHASE_CHILD",
+        "after": "R2_PHASE_CHILD",
+        "count": 2,
+        "all": true
+      },
+      {
+        "before": "buildR1PhaseLosslessInput",
+        "after": "buildR2PhaseLosslessInput",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "R1 lossless input: ",
+        "after": "R2 lossless input: ",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "slotIndex<96,\"fixed 96 slots\"",
+        "after": "slotIndex<24,\"fixed 24 slots\"",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "const j=slotIndex%48,f=Math.floor(j/24),p=Math.floor(j/8)%3,a=Math.floor(j/4)%2,s=j%4,phase=slotIndex<48?\"step_train\":\"pool_train\";\nconst root=\"/home/qian-qi/HeptaRuntimeTasks/\"+(slotIndex<48?\"ndu-r1-train-v1-\":\"ndu-r1-pool-v1-\")+[f,p,a,s].join(\"-\");",
+        "after": "const j=slotIndex%12,f=slotIndex<12?Math.floor(j/6):1-Math.floor(j/6),p=Math.floor(j/2)%3,a=j%2,phase=slotIndex<12?\"probe_train\":\"pool_train\";\nconst root=\"/home/qian-qi/HeptaRuntimeTasks/\"+(slotIndex<12?\"ndu-r2-probe-v1-\":\"ndu-r2-pool-v1-\")+String(j).padStart(2,\"0\");",
+        "count": 1,
+        "all": false
+      },
+      {
+        "before": "indices:{family:f,price:p,arm:a,step:s}",
+        "after": "indices:{family:f,price:p,arm:a,probe_id:j}",
+        "count": 1,
+        "all": false
+      }
+    ]
+  },
+  "decoder_unchanged": "1f7fd883c99822917f67fd5785273376147ba699"
+}

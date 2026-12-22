@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.r2.actual-audio-independent-diagnosis-peer.v1",
+  "decision": "PASS_FIXED_RESULT_DIAGNOSIS_FULL_REPLAY",
+  "source": {
+    "bytes": 7435,
+    "sha256": "27ef762c8caa825929dd23cc48b8ea8afea5dfc5c869169c29e40d5fe76a310f",
+    "git_blob": "73e71c88fa70f413c70c1412f8be726542957982"
+  },
+  "input_map": {
+    "bytes": 1879,
+    "sha256": "d3f1fc2da5cc78346ce567ad33aebe3f3f383c12f7f20643c83f4873e729931e",
+    "git_blob": "18edc55b84d6dc49a4e397756521ae00a8cce987"
+  },
+  "result": {
+    "bytes": 73372,
+    "sha256": "144abb5b9f72f22825b5c719d8b70f50e4ec979564e85bdbcab24088a904863c",
+    "git_blob": "1ae0f9e9400630763c88c68d42dd37ff469fde44"
+  },
+  "independently_computed_whole_result_byte_equal": true,
+  "checks": 64,
+  "primitive_work": {
+    "checks": 3235,
+    "inverse_calls": 0,
+    "inverse_comparisons": 0,
+    "local_evaluations": 0
+  },
+  "native_job": "1a29e91473e-d253-b80a",
+  "status": "HOLD",
+  "certificate": {
+    "required_margin": [
+      "1",
+      "4294967296"
+    ],
+    "actual_mean_gain": [
+      [
+        "5323834475807149550516043834662796729777",
+        "23384026197294446691258957323460528314494920687616"
+      ],
+      [
+        "5323834475807149550516043834662796729777",
+        "23384026197294446691258957323460528314494920687616"
+      ]
+    ],
+    "positive_but_below_required": true,
+    "positive_fixed_tree_SSE_bound": [
+      "25811",
+      "8"
+    ],
+    "quality_deficit_bound": [
+      "25811",
+      "549739036800000"
+    ],
+    "all_nine_fees_exactly_zero": true
+  },
+  "proof_review": [
+    "For the fixed seven-leaf output tree raw root STOP has deltaSSE=0; private branches each have weight1/2. Expected deltaSSE is separately affine in root/left/right STOP probabilities.",
+    "A separately affine function on [1/16,3/4]^3 attains a minimum at a vertex. All eight corners give a valid relaxation lower bound even if shared policy parameters cannot realize every corner.",
+    "Only context2 has positive minimum25811/8. Changing STOP probabilities alone cannot make that unchanged tree meet the raw audio floor. This is not infeasibility of changed allocation, decoder, generator or shared theta.",
+    "The denominator16000*65535^2 matches full decoded PCM SSE. Training SSE/8000 numbers are expressly proxy coordinates, not actual normalized quality.",
+    "All nine fee differences are exactly zero. Fine64 original-price mean gain is positive but below1/2^32. Mean/NDU gains do not replace the hard quality constraint.",
+    "The Q32 difference uses a two-endpoint1/2^32 rounding budget. NDU differences retain the qualified rational inverse intervals.",
+    "Reported finite64 Gram/multiplier arithmetic has no outward Jacobian/Gram error bound, hence no strict infeasibility certificate. Preproposal root rounding records do not certify updated feedback paths."
+  ],
+  "scope": "Full diagnostic source, pinned decoded cohort, original inner, ROOT qualification and original baseline received. Complete output is byte-equal. Independent end-to-end H/eight-raw-output admission is separate and awaits its actual map here.",
+  "new_model_or_optimizer_calls": 0,
+  "H_calls": 0,
+  "ref_mutations": 0,
+  "full_media_cold_qualified": false
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.r1.audio-diagnosis-input-map.v1",
+  "signature": "diagnoseR1Audio(x,I,B)",
+  "checker": {
+    "bytes": 10371,
+    "sha256": "7252334e0a9ad4693bb81ee213dc329daddcbc40d0a94f5ff5d3f5a382169933",
+    "git_blob": "770c512959f15de8f0e7bffe8bbf96d645b05419",
+    "normal_fullfetch": true
+  },
+  "integrity_helper": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+  "binary_helper": "eb086125e40e7045467358b97ab12c443529d975",
+  "whole_utf8_inputs": {
+    "qualification": {
+      "bytes": 434446,
+      "sha256": "411bdd49f6e2893e7fe7a93f7cfeea493d95547ed1097aebf5d26523c60947d9",
+      "git_blob": "48ee790d1e4b163057b5389836378051b9356a04"
+    },
+    "before": {
+      "bytes": 111897,
+      "sha256": "cf8cea7951c308ed261f9f7eec3806d54f0e914012bd8501a1202f8db6887458",
+      "git_blob": "f6369df72af75df37b546231dcde1adfcc1a4321"
+    },
+    "inner": {
+      "bytes": 159455,
+      "sha256": "2501163ac7451c93a8fd2f38ec6a13cf4e5b6f0b7b286c2a0f50885811950238",
+      "git_blob": "e645722656cc3ed9fdcc6eb51c2969558106a67c"
+    },
+    "cohort": {
+      "bytes": 153713,
+      "sha256": "4cec0a5a9f0516df0880712ef288b073868f3442426194307f28c5ef21fbba65",
+      "git_blob": "01ca415e1e909d41e4de7d105ad4b3842818e3b3"
+    },
+    "codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "model": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "adapter": {
+      "bytes": 19479,
+      "sha256": "e3b0b5cfa0423d04dae8c2441af38bcda92f1e3fa491b1cb6d6e7f495cddcaa4",
+      "git_blob": "e21913fd7b3bda0849385da1a3660c43765e6242"
+    },
+    "math": {
+      "bytes": 13234,
+      "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+      "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+    }
+  },
+  "whole_binary_inputs": {
+    "currentBase64": {
+      "bytes": 3308492,
+      "sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "git_blob": "6e23126d078e4eadb22154bd8598bcd25d83f877"
+    },
+    "candidateBase64": {
+      "bytes": 3308492,
+      "sha256": "c7381a1d3e3254d96dd3684d69a04593323b0a27aed171a673d8a89ad6551204",
+      "git_blob": "de5179263ed908011dc9c267ef7d3680c75bce90"
+    }
+  },
+  "binary_recipe": {
+    "receipt": "61f7cba862d2473c80a79a68f4ac817ab3cda6f1",
+    "restore": "33f5ce5ab2f47bc05f21248827aaa70dd19dea22",
+    "decoder": "1f7fd883c99822917f67fd5785273376147ba699",
+    "manifest": "e7d12a3361e93f85373db513c4ebf7a151fbb7f2",
+    "outer": "38e81e538724f9efd40cd002ac11d4532f09609e",
+    "restored_originals": 10,
+    "restored_total_bytes": 3703834
+  },
+  "expected_result": {
+    "bytes": 68056,
+    "sha256": "0750376bac98fd9c8cd8bf3076b28174ff6a91e0fc5b3c42c548b15ded28ebb8",
+    "git_blob": "14579d5c81bfcd286420d28e3e8e390088d7e54c",
+    "normal_fullfetch": true
+  },
+  "notes": "All eight original scientific outputs plus outer/manifest restored byte-identically. The exact diagnosis uses the actual compact and complete F32 deltas; no new forward, gradient, optimizer or full-media cold inference."
+}

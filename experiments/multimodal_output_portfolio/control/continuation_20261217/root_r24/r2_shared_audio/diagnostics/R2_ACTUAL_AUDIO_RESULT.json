@@ -1,0 +1,2836 @@
+{
+  "schema": "hepta.r2.actual-audio-diagnosis.v1",
+  "passed": true,
+  "checks": 64,
+  "primitive_work": {
+    "checks": 3235,
+    "inverse_calls": 0,
+    "inverse_comparisons": 0,
+    "local_evaluations": 0
+  },
+  "inputs": {
+    "cohort": {
+      "bytes": 153703,
+      "sha256": "c071668d1c896414ccf4047e9d044cd97c7e32330f6d933fb53d2be4030eb45f",
+      "git_blob": "b76cdb9a469a97763c26b0762f63ad609bbd3b9e"
+    },
+    "qualification": {
+      "bytes": 439731,
+      "sha256": "f28bc32262f8a748a3447f9cd8bb75e101722f6c87f9514f78a8d55db2f9660c",
+      "git_blob": "32475a1c0551f634fb09fe9963f13c3f11706acf"
+    },
+    "inner": {
+      "bytes": 200856,
+      "sha256": "d0574f3f4ea69f8e1321399f6637e05092e09265fd1d99233a8182163f0a6c0a",
+      "git_blob": "c6f71a6c0cdc5fdb4da7669ccf9d5f5c9b72ec41"
+    },
+    "before": {
+      "bytes": 111897,
+      "sha256": "cf8cea7951c308ed261f9f7eec3806d54f0e914012bd8501a1202f8db6887458",
+      "git_blob": "f6369df72af75df37b546231dcde1adfcc1a4321"
+    },
+    "adapter": {
+      "bytes": 19479,
+      "sha256": "e3b0b5cfa0423d04dae8c2441af38bcda92f1e3fa491b1cb6d6e7f495cddcaa4",
+      "git_blob": "e21913fd7b3bda0849385da1a3660c43765e6242"
+    },
+    "math": {
+      "bytes": 13234,
+      "sha256": "b9b7d38c363240758c8c1037c9e82421653d1e63caeadc717d8fdf3622750e51",
+      "git_blob": "bbbcfba3a3f4e0b3f968ccdda30fc125b4e3061f"
+    }
+  },
+  "native_job": "1a29e91473e-d253-b80a",
+  "probe_id": 0,
+  "status": "HOLD",
+  "accepted": false,
+  "actual_eligible": false,
+  "actual_audio_failures": [
+    {
+      "context": 2,
+      "law": "continuous_q"
+    },
+    {
+      "context": 2,
+      "law": "fine64_q"
+    },
+    {
+      "context": 2,
+      "law": "legacy_hamilton16"
+    }
+  ],
+  "audio_rows": [
+    {
+      "context": 0,
+      "video_id": "P06_02",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "158818809",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-5481",
+          "1"
+        ],
+        [
+          "31682",
+          "1"
+        ],
+        [
+          "-47434",
+          "1"
+        ],
+        [
+          "-13488",
+          "1"
+        ],
+        [
+          "-54867",
+          "1"
+        ],
+        [
+          "29827",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-2065647414909510461813",
+        "329406134356315648"
+      ],
+      "actual_margin_MSE": [
+        "2065647414909510461813",
+        "2635249074850525184000"
+      ],
+      "actual_quality_delta": [
+        "2065647414909510461813",
+        "22635926377131544041035980800000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.8187537549249828,
+      "reported_affine_margin_MSE": 0.6785508998398395,
+      "reported_scaled_affine_margin": 0.0004071566122953467,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 0,
+      "video_id": "P06_02",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "158818809",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-5481",
+          "1"
+        ],
+        [
+          "31682",
+          "1"
+        ],
+        [
+          "-47434",
+          "1"
+        ],
+        [
+          "-13488",
+          "1"
+        ],
+        [
+          "-54867",
+          "1"
+        ],
+        [
+          "29827",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-533462584829402255062057978702275441680659",
+        "85070591730234615865843651857942052864"
+      ],
+      "actual_margin_MSE": [
+        "533462584829402255062057978702275441680659",
+        "680564733841876926926749214863536422912000"
+      ],
+      "actual_quality_delta": [
+        "533462584829402255062057978702275441680659",
+        "5845828144723152895513360898972449321458755174400000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.8187537549249828,
+      "reported_affine_margin_MSE": 0.6785508998398395,
+      "reported_scaled_affine_margin": 0.0004071566122953467,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 0,
+      "video_id": "P06_02",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "158818809",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-5481",
+          "1"
+        ],
+        [
+          "31682",
+          "1"
+        ],
+        [
+          "-47434",
+          "1"
+        ],
+        [
+          "-13488",
+          "1"
+        ],
+        [
+          "-54867",
+          "1"
+        ],
+        [
+          "29827",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-794435",
+        "128"
+      ],
+      "actual_margin_MSE": [
+        "158887",
+        "204800"
+      ],
+      "actual_quality_delta": [
+        "158887",
+        "1759164917760000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.8110447880141437,
+      "reported_affine_margin_MSE": 0.6727630402992415,
+      "reported_scaled_affine_margin": 0.0004092927537627996,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 1,
+      "video_id": "P09_01",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "2759137814",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-361607",
+          "1"
+        ],
+        [
+          "-660784",
+          "1"
+        ],
+        [
+          "-175867",
+          "1"
+        ],
+        [
+          "210227",
+          "1"
+        ],
+        [
+          "-170978",
+          "1"
+        ],
+        [
+          "478871",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-162083363768458058117791",
+        "2305843077933171200"
+      ],
+      "actual_margin_MSE": [
+        "162083363768458058117791",
+        "18446744623465369600000"
+      ],
+      "actual_quality_delta": [
+        "162083363768458058117791",
+        "158451494084366108782187520000000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 3.0240177153348924,
+      "reported_affine_margin_MSE": 6.9958340759956155,
+      "reported_scaled_affine_margin": 0.0010081932428138386,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 1,
+      "video_id": "P09_01",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "2759137814",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-361607",
+          "1"
+        ],
+        [
+          "-660784",
+          "1"
+        ],
+        [
+          "-175867",
+          "1"
+        ],
+        [
+          "210227",
+          "1"
+        ],
+        [
+          "-170978",
+          "1"
+        ],
+        [
+          "478871",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-11959640963745774264840562285670365501877247",
+        "170141183460469231731687303715884105728"
+      ],
+      "actual_margin_MSE": [
+        "11959640963745774264840562285670365501877247",
+        "1361129467683753853853498429727072845824000"
+      ],
+      "actual_quality_delta": [
+        "1328848995971752696093395809518929500208583",
+        "1299072921049589532336302421993877626990834483200000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 3.0240177153348924,
+      "reported_affine_margin_MSE": 6.9958340759956155,
+      "reported_scaled_affine_margin": 0.0010081932428138386,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 1,
+      "video_id": "P09_01",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "2759137814",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-361607",
+          "1"
+        ],
+        [
+          "-660784",
+          "1"
+        ],
+        [
+          "-175867",
+          "1"
+        ],
+        [
+          "210227",
+          "1"
+        ],
+        [
+          "-170978",
+          "1"
+        ],
+        [
+          "478871",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-8880175",
+        "128"
+      ],
+      "actual_margin_MSE": [
+        "355207",
+        "40960"
+      ],
+      "actual_quality_delta": [
+        "355207",
+        "351832983552000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 2.984429325222969,
+      "reported_affine_margin_MSE": 6.901808120706033,
+      "reported_scaled_affine_margin": 0.0010084648625501783,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 2,
+      "video_id": "P14_03",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "532655994",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "90275",
+          "1"
+        ],
+        [
+          "232741",
+          "1"
+        ],
+        [
+          "-22731",
+          "1"
+        ],
+        [
+          "-72265",
+          "1"
+        ],
+        [
+          "-10291",
+          "1"
+        ],
+        [
+          "-101291",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "1575084447124246493",
+        "132337187020928"
+      ],
+      "actual_margin_MSE": [
+        "-1575084447124246493",
+        "1058697496167424000"
+      ],
+      "actual_quality_delta": [
+        "-1575084447124246493",
+        "9093864715713302520268800000"
+      ],
+      "actual_pass": false,
+      "unrounded_preproposal_margin_MSE": -1.0392182468026876,
+      "reported_affine_margin_MSE": -0.001223612011982238,
+      "reported_scaled_affine_margin": -4.0098156738944436e-7,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 2,
+      "video_id": "P14_03",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "532655994",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "90275",
+          "1"
+        ],
+        [
+          "232741",
+          "1"
+        ],
+        [
+          "-22731",
+          "1"
+        ],
+        [
+          "-72265",
+          "1"
+        ],
+        [
+          "-10291",
+          "1"
+        ],
+        [
+          "-101291",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "31641088797087127334159687297559155213025",
+        "2658455991569831745807614120560689152"
+      ],
+      "actual_margin_MSE": [
+        "-1265643551883485093366387491902366208521",
+        "850705917302346158658436518579420528640"
+      ],
+      "actual_quality_delta": [
+        "-24816540233009511634635048860830709971",
+        "143280101586351786654739237719912973565165568000"
+      ],
+      "actual_pass": false,
+      "unrounded_preproposal_margin_MSE": -1.0392182468026876,
+      "reported_affine_margin_MSE": -0.001223612011982238,
+      "reported_scaled_affine_margin": -4.0098156738944436e-7,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 2,
+      "video_id": "P14_03",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "532655994",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "90275",
+          "1"
+        ],
+        [
+          "232741",
+          "1"
+        ],
+        [
+          "-22731",
+          "1"
+        ],
+        [
+          "-72265",
+          "1"
+        ],
+        [
+          "-10291",
+          "1"
+        ],
+        [
+          "-101291",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "375125",
+        "32"
+      ],
+      "actual_margin_MSE": [
+        "-3001",
+        "2048"
+      ],
+      "actual_quality_delta": [
+        "-3001",
+        "17591649177600"
+      ],
+      "actual_pass": false,
+      "unrounded_preproposal_margin_MSE": -1.0213545559495687,
+      "reported_affine_margin_MSE": 0.002413684446035515,
+      "reported_scaled_affine_margin": 8.019631316830578e-7,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 3,
+      "video_id": "P08_25",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "421146198",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-24892",
+          "1"
+        ],
+        [
+          "1505",
+          "1"
+        ],
+        [
+          "-71758",
+          "1"
+        ],
+        [
+          "-19362",
+          "1"
+        ],
+        [
+          "-77451",
+          "1"
+        ],
+        [
+          "13628",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-27782009334479484603",
+        "1501199920529392"
+      ],
+      "actual_margin_MSE": [
+        "27782009334479484603",
+        "12009599364235136000"
+      ],
+      "actual_quality_delta": [
+        "3086889926053276067",
+        "11462058310500895891244800000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.5056404366344214,
+      "reported_affine_margin_MSE": 1.5505622239211794,
+      "reported_scaled_affine_margin": 0.0005718481836971469,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 3,
+      "video_id": "P08_25",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "421146198",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-24892",
+          "1"
+        ],
+        [
+          "1505",
+          "1"
+        ],
+        [
+          "-71758",
+          "1"
+        ],
+        [
+          "-19362",
+          "1"
+        ],
+        [
+          "-77451",
+          "1"
+        ],
+        [
+          "13628",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-12299702418557703381897673561619274540631",
+        "664613997892457936451903530140172288"
+      ],
+      "actual_margin_MSE": [
+        "12299702418557703381897673561619274540631",
+        "5316911983139663491615228241121378304000"
+      ],
+      "actual_quality_delta": [
+        "12299702418557703381897673561619274540631",
+        "45670532380649631996198132023222260323896524800000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.5056404366344214,
+      "reported_affine_margin_MSE": 1.5505622239211794,
+      "reported_scaled_affine_margin": 0.0005718481836971469,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 3,
+      "video_id": "P08_25",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "421146198",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-24892",
+          "1"
+        ],
+        [
+          "1505",
+          "1"
+        ],
+        [
+          "-71758",
+          "1"
+        ],
+        [
+          "-19362",
+          "1"
+        ],
+        [
+          "-77451",
+          "1"
+        ],
+        [
+          "13628",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-146235",
+        "8"
+      ],
+      "actual_margin_MSE": [
+        "29247",
+        "12800"
+      ],
+      "actual_quality_delta": [
+        "9749",
+        "36649269120000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 0.5012264340072871,
+      "reported_affine_margin_MSE": 1.5318258115516417,
+      "reported_scaled_affine_margin": 0.0005727886860014377,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 4,
+      "video_id": "P15_11",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "8015599412",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-290996",
+          "1"
+        ],
+        [
+          "-544315",
+          "1"
+        ],
+        [
+          "-44425",
+          "1"
+        ],
+        [
+          "261050",
+          "1"
+        ],
+        [
+          "-73911",
+          "1"
+        ],
+        [
+          "590669",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-4913904994578376774725",
+        "461168629330529792"
+      ],
+      "actual_margin_MSE": [
+        "196556199783135070989",
+        "147573961385769533440"
+      ],
+      "actual_quality_delta": [
+        "65518733261045023663",
+        "422537330150902794479640576000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -4.799469390869141,
+      "reported_affine_margin_MSE": 5.225150487340058,
+      "reported_scaled_affine_margin": 0.0004412167020583145,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 4,
+      "video_id": "P15_11",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "8015599412",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-290996",
+          "1"
+        ],
+        [
+          "-544315",
+          "1"
+        ],
+        [
+          "-44425",
+          "1"
+        ],
+        [
+          "261050",
+          "1"
+        ],
+        [
+          "-73911",
+          "1"
+        ],
+        [
+          "590669",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-3625821697384600816972571513629384424018535",
+        "340282366920938463463374607431768211456"
+      ],
+      "actual_margin_MSE": [
+        "725164339476920163394514302725876884803707",
+        "544451787073501541541399371890829138329600"
+      ],
+      "actual_quality_delta": [
+        "80573815497435573710501589191764098311523",
+        "519629168419835812934520968797551050796333793280000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -4.799469390869141,
+      "reported_affine_margin_MSE": 5.225150487340058,
+      "reported_scaled_affine_margin": 0.0004412167020583145,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 4,
+      "video_id": "P15_11",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "8015599412",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-290996",
+          "1"
+        ],
+        [
+          "-544315",
+          "1"
+        ],
+        [
+          "-44425",
+          "1"
+        ],
+        [
+          "261050",
+          "1"
+        ],
+        [
+          "-73911",
+          "1"
+        ],
+        [
+          "590669",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-1348965",
+        "128"
+      ],
+      "actual_margin_MSE": [
+        "269793",
+        "204800"
+      ],
+      "actual_quality_delta": [
+        "29977",
+        "195462768640000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -4.731198760032654,
+      "reported_affine_margin_MSE": 5.15603863481535,
+      "reported_scaled_affine_margin": 0.0004414304550129799,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 5,
+      "video_id": "P16_02",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "15574959743",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "230697",
+          "1"
+        ],
+        [
+          "502812",
+          "1"
+        ],
+        [
+          "-240882",
+          "1"
+        ],
+        [
+          "-400220",
+          "1"
+        ],
+        [
+          "-207647",
+          "1"
+        ],
+        [
+          "-787575",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-106970519897256722904769",
+        "1152921590506192896"
+      ],
+      "actual_margin_MSE": [
+        "106970519897256722904769",
+        "9223372724049543168000"
+      ],
+      "actual_quality_delta": [
+        "106970519897256722904769",
+        "79225750583849813385255321600000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -20.160351911067963,
+      "reported_affine_margin_MSE": 7.659651806153236,
+      "reported_scaled_affine_margin": 0.0004639348844837081,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 5,
+      "video_id": "P16_02",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "15574959743",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "230697",
+          "1"
+        ],
+        [
+          "502812",
+          "1"
+        ],
+        [
+          "-240882",
+          "1"
+        ],
+        [
+          "-400220",
+          "1"
+        ],
+        [
+          "-207647",
+          "1"
+        ],
+        [
+          "-787575",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-459434850364271088043220562459513",
+        "4951760157141521099596496896"
+      ],
+      "actual_margin_MSE": [
+        "459434850364271088043220562459513",
+        "39614081257132168796771975168000"
+      ],
+      "actual_quality_delta": [
+        "153144950121423696014406854153171",
+        "113423994135483185440793961344217907200000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -20.160351911067963,
+      "reported_affine_margin_MSE": 7.659651806153236,
+      "reported_scaled_affine_margin": 0.0004639348844837081,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 5,
+      "video_id": "P16_02",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "15574959743",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "230697",
+          "1"
+        ],
+        [
+          "502812",
+          "1"
+        ],
+        [
+          "-240882",
+          "1"
+        ],
+        [
+          "-400220",
+          "1"
+        ],
+        [
+          "-207647",
+          "1"
+        ],
+        [
+          "-787575",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-11708995",
+        "128"
+      ],
+      "actual_margin_MSE": [
+        "2341799",
+        "204800"
+      ],
+      "actual_quality_delta": [
+        "2341799",
+        "1759164917760000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": -19.880244561195372,
+      "reported_affine_margin_MSE": 7.558494077155345,
+      "reported_scaled_affine_margin": 0.0004641692040430062,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 6,
+      "video_id": "P12_05",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "60123900909",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-2143413",
+          "1"
+        ],
+        [
+          "-4229894",
+          "1"
+        ],
+        [
+          "-1637093",
+          "1"
+        ],
+        [
+          "654888",
+          "1"
+        ],
+        [
+          "-1513991",
+          "1"
+        ],
+        [
+          "1243304",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-22617043560559473785291",
+        "28823040621648320"
+      ],
+      "actual_margin_MSE": [
+        "22617043560559473785291",
+        "230584324973186560000"
+      ],
+      "actual_quality_delta": [
+        "22617043560559473785291",
+        "1980643823624027583142272000000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 7.932788945198059,
+      "reported_affine_margin_MSE": 106.38880890504817,
+      "reported_scaled_affine_margin": 0.0032818832712079664,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 6,
+      "video_id": "P12_05",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "60123900909",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-2143413",
+          "1"
+        ],
+        [
+          "-4229894",
+          "1"
+        ],
+        [
+          "-1637093",
+          "1"
+        ],
+        [
+          "654888",
+          "1"
+        ],
+        [
+          "-1513991",
+          "1"
+        ],
+        [
+          "1243304",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-16688430829884242667008691510580821116966463",
+        "21267647932558653966460912964485513216"
+      ],
+      "actual_margin_MSE": [
+        "16688430829884242667008691510580821116966463",
+        "170141183460469231731687303715884105728000"
+      ],
+      "actual_quality_delta": [
+        "1854270092209360296334299056731202346329607",
+        "162384115131198691542037802749234703373854310400000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 7.932788945198059,
+      "reported_affine_margin_MSE": 106.38880890504817,
+      "reported_scaled_affine_margin": 0.0032818832712079664,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 6,
+      "video_id": "P12_05",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "60123900909",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-2143413",
+          "1"
+        ],
+        [
+          "-4229894",
+          "1"
+        ],
+        [
+          "-1637093",
+          "1"
+        ],
+        [
+          "654888",
+          "1"
+        ],
+        [
+          "-1513991",
+          "1"
+        ],
+        [
+          "1243304",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-3095275",
+        "4"
+      ],
+      "actual_margin_MSE": [
+        "123811",
+        "1280"
+      ],
+      "actual_quality_delta": [
+        "7283",
+        "646751808000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 7.829908960342407,
+      "reported_affine_margin_MSE": 104.93658216960667,
+      "reported_scaled_affine_margin": 0.003282065896720981,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 7,
+      "video_id": "P22_105",
+      "law": "continuous_q",
+      "raw_SSE": [
+        "3398829676",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "98249",
+          "1"
+        ],
+        [
+          "226668",
+          "1"
+        ],
+        [
+          "-96233",
+          "1"
+        ],
+        [
+          "-159064",
+          "1"
+        ],
+        [
+          "-113273",
+          "1"
+        ],
+        [
+          "-271516",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-239579610622007955749",
+        "7390522135046400"
+      ],
+      "actual_margin_MSE": [
+        "239579610622007955749",
+        "59124177080371200000"
+      ],
+      "actual_quality_delta": [
+        "239579610622007955749",
+        "507857314996185932413440000000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 3.4246315840482713,
+      "reported_affine_margin_MSE": 9.998289670169513,
+      "reported_scaled_affine_margin": 0.0012972272851500156,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 7,
+      "video_id": "P22_105",
+      "law": "fine64_q",
+      "raw_SSE": [
+        "3398829676",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "98249",
+          "1"
+        ],
+        [
+          "226668",
+          "1"
+        ],
+        [
+          "-96233",
+          "1"
+        ],
+        [
+          "-159064",
+          "1"
+        ],
+        [
+          "-113273",
+          "1"
+        ],
+        [
+          "-271516",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-172359094439555622304151791266648434120613",
+        "5316911983139663491615228241121378304"
+      ],
+      "actual_margin_MSE": [
+        "172359094439555622304151791266648434120613",
+        "42535295865117307932921825928971026432000"
+      ],
+      "actual_quality_delta": [
+        "57453031479851874101383930422216144706871",
+        "121788086348399018656528352061926027530390732800000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 3.4246315840482713,
+      "reported_affine_margin_MSE": 9.998289670169513,
+      "reported_scaled_affine_margin": 0.0012972272851500156,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    },
+    {
+      "context": 7,
+      "video_id": "P22_105",
+      "law": "legacy_hamilton16",
+      "raw_SSE": [
+        "3398829676",
+        "1"
+      ],
+      "leaf_delta_SSE": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "98249",
+          "1"
+        ],
+        [
+          "226668",
+          "1"
+        ],
+        [
+          "-96233",
+          "1"
+        ],
+        [
+          "-159064",
+          "1"
+        ],
+        [
+          "-113273",
+          "1"
+        ],
+        [
+          "-271516",
+          "1"
+        ]
+      ],
+      "actual_expected_delta_SSE": [
+        "-2045825",
+        "64"
+      ],
+      "actual_margin_MSE": [
+        "81833",
+        "20480"
+      ],
+      "actual_quality_delta": [
+        "81833",
+        "175916491776000"
+      ],
+      "actual_pass": true,
+      "unrounded_preproposal_margin_MSE": 3.3819478812813757,
+      "reported_affine_margin_MSE": 9.865511773711267,
+      "reported_scaled_affine_margin": 0.0012977864669471992,
+      "proxy_rows_are_not_actual_integer_gradients": true
+    }
+  ],
+  "fixed_actual_tree_stop_relaxation": [
+    {
+      "context": 0,
+      "video_id": "P06_02",
+      "minimum_expected_delta_SSE": [
+        "-5033355",
+        "512"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 1,
+      "video_id": "P09_01",
+      "minimum_expected_delta_SSE": [
+        "-61755975",
+        "512"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 2,
+      "video_id": "P14_03",
+      "minimum_expected_delta_SSE": [
+        "25811",
+        "8"
+      ],
+      "argmin_stop": [
+        [
+          "3",
+          "4"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "strictly_positive": true,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 3,
+      "video_id": "P08_25",
+      "minimum_expected_delta_SSE": [
+        "-492105",
+        "16"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 4,
+      "video_id": "P15_11",
+      "minimum_expected_delta_SSE": [
+        "-8547165",
+        "512"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 5,
+      "video_id": "P16_02",
+      "minimum_expected_delta_SSE": [
+        "-85038195",
+        "512"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 6,
+      "video_id": "P12_05",
+      "minimum_expected_delta_SSE": [
+        "-89102025",
+        "64"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    },
+    {
+      "context": 7,
+      "video_id": "P22_105",
+      "minimum_expected_delta_SSE": [
+        "-14763525",
+        "256"
+      ],
+      "argmin_stop": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "strictly_positive": false,
+      "scope": "Only STOP probabilities relaxed independently in[1/16,3/4]; actual allocation/output/state tree fixed. Not all policy or shared-generator feasibility."
+    }
+  ],
+  "quality_fee_objective_differences": [
+    {
+      "scale": [
+        "1",
+        "1"
+      ],
+      "law": "continuous_q",
+      "gross_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "mean_difference": [
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ],
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "235975061854491",
+          "1208925819614629174706176"
+        ],
+        [
+          "943900247417979",
+          "4835703278458516698824704"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-318767764074507721425877443563126130682703454027175195007545327209392760060566258263009286221577",
+        "575217597478868055247335425033534744881328267304551605846837674991684265776636182708891465719658577920000000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.276697105489525e-10,
+        "NDU_low": 1.9519399621203646e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "1"
+      ],
+      "law": "fine64_q",
+      "gross_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "mean_difference": [
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ],
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "943900247417967",
+          "4835703278458516698824704"
+        ],
+        [
+          "1887800494835953",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-463795876093002387049672931323758111674136310589",
+        "836921356654076555341253006404394328022758149563959214080000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.2766971054895252e-10,
+        "NDU_low": 1.9519399621203708e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "1"
+      ],
+      "law": "legacy_hamilton16",
+      "gross_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "mean_difference": [
+        [
+          "1975",
+          "8796093022208"
+        ],
+        [
+          "1975",
+          "8796093022208"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "465919363587527",
+          "2417851639229258349412352"
+        ],
+        [
+          "1863677454350135",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-530390531873",
+        "944444473756216197120000"
+      ],
+      "display_only": {
+        "gross": 2.2509309445768651e-10,
+        "fee": 0,
+        "mean": 2.2453150450019166e-10,
+        "NDU_low": 1.926997322863237e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "2"
+      ],
+      "law": "continuous_q",
+      "gross_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "mean_difference": [
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ],
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "1801920005264725",
+          "9671406556917033397649408"
+        ],
+        [
+          "1801920005264751",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-318767764074507721425877443563126130682703454027175195007545327209392760060566258263009286221577",
+        "575217597478868055247335425033534744881328267304551605846837674991684265776636182708891465719658577920000000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.276697105489525e-10,
+        "NDU_low": 1.8631416171580376e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "2"
+      ],
+      "law": "fine64_q",
+      "gross_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "mean_difference": [
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ],
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "1801920005264725",
+          "9671406556917033397649408"
+        ],
+        [
+          "1801920005264753",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-463795876093002387049672931323758111674136310589",
+        "836921356654076555341253006404394328022758149563959214080000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.2766971054895252e-10,
+        "NDU_low": 1.8631416171580376e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "2"
+      ],
+      "law": "legacy_hamilton16",
+      "gross_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "mean_difference": [
+        [
+          "1975",
+          "8796093022208"
+        ],
+        [
+          "1975",
+          "8796093022208"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "1778163445714531",
+          "9671406556917033397649408"
+        ],
+        [
+          "1778163445714555",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-530390531873",
+        "944444473756216197120000"
+      ],
+      "display_only": {
+        "gross": 2.2509309445768651e-10,
+        "fee": 0,
+        "mean": 2.2453150450019166e-10,
+        "NDU_low": 1.8385779103069352e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "4"
+      ],
+      "law": "continuous_q",
+      "gross_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "62598415224434031556159200625039921698211228448480491900795207710034494386456323613325899401",
+        "274285124530252483009021484867827770653404363300586512492579305168001301658933726648755772456960000000"
+      ],
+      "mean_difference": [
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ],
+        [
+          "1211656981602109838985067842767806593339622425046927429386249695358978075717811",
+          "5321994650410840638763986994796935855847824975701916175128984058605775802576250129612800"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "219512393826421",
+          "1208925819614629174706176"
+        ],
+        [
+          "1756099150611395",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-318767764074507721425877443563126130682703454027175195007545327209392760060566258263009286221577",
+        "575217597478868055247335425033534744881328267304551605846837674991684265776636182708891465719658577920000000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.276697105489525e-10,
+        "NDU_low": 1.8157639638832037e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "4"
+      ],
+      "law": "fine64_q",
+      "gross_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "22769622671337517390643291926936846006173583",
+        "99768800336608476083428026009129801752896088309760000"
+      ],
+      "mean_difference": [
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ],
+        [
+          "5323834475807149550516043834662796729777",
+          "23384026197294446691258957323460528314494920687616"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "878049575305685",
+          "4835703278458516698824704"
+        ],
+        [
+          "1756099150611393",
+          "9671406556917033397649408"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-463795876093002387049672931323758111674136310589",
+        "836921356654076555341253006404394328022758149563959214080000"
+      ],
+      "display_only": {
+        "gross": 2.2822387955468469e-10,
+        "fee": 0,
+        "mean": 2.2766971054895252e-10,
+        "NDU_low": 1.8157639638832058e-10
+      }
+    },
+    {
+      "scale": [
+        "1",
+        "4"
+      ],
+      "law": "legacy_hamilton16",
+      "gross_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "fee_change": [
+        "0",
+        "1"
+      ],
+      "unrounded_net_change": [
+        "3167807",
+        "14073319342080000"
+      ],
+      "mean_difference": [
+        [
+          "1975",
+          "8796093022208"
+        ],
+        [
+          "1975",
+          "8796093022208"
+        ]
+      ],
+      "NDU_difference": [
+        [
+          "1732619812086405",
+          "9671406556917033397649408"
+        ],
+        [
+          "866309906043217",
+          "4835703278458516698824704"
+        ]
+      ],
+      "Q32_mean_difference_error": [
+        "-530390531873",
+        "944444473756216197120000"
+      ],
+      "display_only": {
+        "gross": 2.2509309445768651e-10,
+        "fee": 0,
+        "mean": 2.2453150450019166e-10,
+        "NDU_low": 1.7914868968539302e-10
+      }
+    }
+  ],
+  "source_conditional_rounding_records": [
+    {
+      "context": 0,
+      "video_id": "P06_02",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "44534520248042790947",
+            "1152921504606846976"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6205,
+          "conditional_rounded_integer_SSE": 158808846,
+          "conditional_unrounded_SSE": [
+            "183094178209717299999940643",
+            "1152921504606846976"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "51e39557608e707fad4e5a2588bcc17a4edac95b00fbcf8cbd037c99a8bbba27",
+          "quality_error_bound": [
+            "955027417358423",
+            "73784724512204390400000"
+          ],
+          "rounding_SSE_bound": [
+            "955027417358423",
+            "1073741824"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "820583419405783174724889",
+            "295147905179352825856"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6277,
+          "conditional_rounded_integer_SSE": 158804417,
+          "conditional_unrounded_SSE": [
+            "46871611594197811730539330841",
+            "295147905179352825856"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "1b60c49c8b7889e272e82009b303059063b3880729a5c3726a9ddd7888aabc5b",
+          "quality_error_bound": [
+            "15283083985041509",
+            "1180555592195270246400000"
+          ],
+          "rounding_SSE_bound": [
+            "15283083985041509",
+            "17179869184"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 1,
+      "video_id": "P09_01",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "50573486897617439926333",
+            "2305843009213693952"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6183,
+          "conditional_rounded_integer_SSE": 2758811106,
+          "conditional_unrounded_SSE": [
+            "6361435875998096819502557245",
+            "2305843009213693952"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "d23eedee854b8c41979f59946bca377970142e2a4a17744a2a7c017d593e020f",
+          "quality_error_bound": [
+            "801813597940483",
+            "14756944902440878080000"
+          ],
+          "rounding_SSE_bound": [
+            "4009067989702415",
+            "1073741824"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "1905126148988743092187625",
+            "73786976294838206464"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6142,
+          "conditional_rounded_integer_SSE": 2759365117,
+          "conditional_unrounded_SSE": [
+            "203607113603031442818697703913",
+            "73786976294838206464"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "3b11d759cba848a5f6a9bde485fb17f8248bd3d3c851a4f2c2c346ff30ae842c",
+          "quality_error_bound": [
+            "32077183206979043",
+            "590277796097635123200000"
+          ],
+          "rounding_SSE_bound": [
+            "32077183206979043",
+            "8589934592"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 2,
+      "video_id": "P14_03",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "17585306670535845727803",
+            "4611686018427387904"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6197,
+          "conditional_rounded_integer_SSE": 532749612,
+          "conditional_unrounded_SSE": [
+            "2456891522289686291875221051",
+            "4611686018427387904"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "d6b195d9fc4763335cc4764a19def189c00dbbcede41b68ce9ec69e4e80cb593",
+          "quality_error_bound": [
+            "115687436233633",
+            "5902777960976351232000"
+          ],
+          "rounding_SSE_bound": [
+            "2892185905840825",
+            "2147483648"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "325248533378315887391939",
+            "18446744073709551616"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6233,
+          "conditional_rounded_integer_SSE": 532583254,
+          "conditional_unrounded_SSE": [
+            "9824101735948070534642846525",
+            "18446744073709551616"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "9e03d1fc33ec8bd714b4f3fefbf73e53f0a22e7b99cb100ed637349c0014fb09",
+          "quality_error_bound": [
+            "340184956069571",
+            "17361111649930444800000"
+          ],
+          "rounding_SSE_bound": [
+            "5783144253182707",
+            "4294967296"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 3,
+      "video_id": "P08_25",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "58816109392907091551747",
+            "2305843009213693952"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6215,
+          "conditional_rounded_integer_SSE": 421129024,
+          "conditional_unrounded_SSE": [
+            "971116232076778848532014595",
+            "2305843009213693952"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "c74d48b9e5a086caa51a22c9d3c5897a43ab7a5ea3e3a0d0d733d5cf0289cafc",
+          "quality_error_bound": [
+            "424127999810851",
+            "24594908170734796800000"
+          ],
+          "rounding_SSE_bound": [
+            "1272383999432553",
+            "1073741824"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "167000967026339028842815",
+            "18446744073709551616"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6098,
+          "conditional_rounded_integer_SSE": 421132746,
+          "conditional_unrounded_SSE": [
+            "7768360985553503539445974721",
+            "18446744073709551616"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "49124c100f449fcc06c11c681e800dd7acd3dc89b4a43c1ef175deba8207e8aa",
+          "quality_error_bound": [
+            "565443214013591",
+            "32793210894313062400000"
+          ],
+          "rounding_SSE_bound": [
+            "5088988926122319",
+            "4294967296"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 4,
+      "video_id": "P15_11",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "259607162866067933078631",
+            "9223372036854775808"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6226,
+          "conditional_rounded_integer_SSE": 8015382536,
+          "conditional_unrounded_SSE": [
+            "73928595540073652311705410457",
+            "9223372036854775808"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "b3b577022509d5fe8b930a4f9c07efb7a702e14ed052a69fe05f7d25ca9dd4ca",
+          "quality_error_bound": [
+            "13539193069771493",
+            "147569449024408780800000"
+          ],
+          "rounding_SSE_bound": [
+            "13539193069771493",
+            "2147483648"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "1232960329691791560294545",
+            "36893488147419103232"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6268,
+          "conditional_rounded_integer_SSE": 8015946165,
+          "conditional_unrounded_SSE": [
+            "295734981868447423408729210735",
+            "36893488147419103232"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "53fdbfe8ef20c8fa61dea27fc4cd09f97532df24a1561c833e2ca1d5c0441560",
+          "quality_error_bound": [
+            "27078439785467197",
+            "295138898048817561600000"
+          ],
+          "rounding_SSE_bound": [
+            "27078439785467197",
+            "4294967296"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 5,
+      "video_id": "P16_02",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "5741724197563363629006765",
+            "73786976294838206464"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6235,
+          "conditional_rounded_integer_SSE": 15575407842,
+          "conditional_unrounded_SSE": [
+            "1149267990944288668444229697453",
+            "73786976294838206464"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "8908dfd551714f27b645477a5d91d6355c166f48c89f4ac7f353f4388ae616e8",
+          "quality_error_bound": [
+            "8386232765309753",
+            "65586421788626124800000"
+          ],
+          "rounding_SSE_bound": [
+            "75476094887787777",
+            "8589934592"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "203230419141910496307167",
+            "4611686018427387904"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6281,
+          "conditional_rounded_integer_SSE": 15574781574,
+          "conditional_unrounded_SSE": [
+            "71825799194457163673673373729",
+            "4611686018427387904"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "dcfe674c2c599b63217803c66d95c3fdad02d5e3a6b85ed412fb83bd8666c2b3",
+          "quality_error_bound": [
+            "18868708891161439",
+            "147569449024408780800000"
+          ],
+          "rounding_SSE_bound": [
+            "18868708891161439",
+            "2147483648"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 6,
+      "video_id": "P12_05",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "308703998590877506321587",
+            "73786976294838206464"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6236,
+          "conditional_rounded_integer_SSE": 60122489319,
+          "conditional_unrounded_SSE": [
+            "4436256385463717672087450436429",
+            "73786976294838206464"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "746c119eb7797446a3402f0b0745a58d9795780fcfbbfc993f0190f8ea9f20c1",
+          "quality_error_bound": [
+            "112484733607481603",
+            "590277796097635123200000"
+          ],
+          "rounding_SSE_bound": [
+            "112484733607481603",
+            "8589934592"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "333612390482641928070011",
+            "9223372036854775808"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6206,
+          "conditional_rounded_integer_SSE": 60125142595,
+          "conditional_unrounded_SSE": [
+            "554556892535019473404684411771",
+            "9223372036854775808"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "21beb1d28c8d4e5bd7f46d2d69e6d292e6cd539a3c6c3a20be479b6007547879",
+          "quality_error_bound": [
+            "9374062683797939",
+            "49189816341469593600000"
+          ],
+          "rounding_SSE_bound": [
+            "28122188051393817",
+            "2147483648"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    },
+    {
+      "context": 7,
+      "video_id": "P22_105",
+      "analyses": [
+        {
+          "absolute_rounding_SSE_difference": [
+            "1482440212509100820354851",
+            "18446744073709551616"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6227,
+          "conditional_rounded_integer_SSE": 3398974330,
+          "conditional_unrounded_SSE": [
+            "62698527138405884717773662429",
+            "18446744073709551616"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "572989b13b5c84f97a45bcdf4a0b75a6f7807fa91cc21da55535fd4ced2edff9",
+          "quality_error_bound": [
+            "5197559443227151",
+            "98379632682939187200000"
+          ],
+          "rounding_SSE_bound": [
+            "15592678329681453",
+            "4294967296"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        },
+        {
+          "absolute_rounding_SSE_difference": [
+            "3037982560285625256115979",
+            "73786976294838206464"
+          ],
+          "beta": [
+            "1",
+            "64"
+          ],
+          "changed_integer_coordinates": 6200,
+          "conditional_rounded_integer_SSE": 3398742675,
+          "conditional_unrounded_SSE": [
+            "250779907209919708904401535221",
+            "73786976294838206464"
+          ],
+          "native_serializer_calls": 0,
+          "new_model_calls": 0,
+          "observed_head_sha256": "30a4e84e444265702e4c57d3e41670d59b8fe75b714ae535d5c613490824c8f5",
+          "quality_error_bound": [
+            "31185698066344733",
+            "590277796097635123200000"
+          ],
+          "rounding_SSE_bound": [
+            "31185698066344733",
+            "8589934592"
+          ],
+          "scope": "Only these frozen parent/target/observed head words. Bound does not include a changed hidden state, future feedback, alias branch, parameter derivative error or an independently decoded actual byte output."
+        }
+      ],
+      "scope": "These are the two observed original preproposal root heads, before the shared-head update. They do not bound candidate/new-feedback errors."
+    }
+  ],
+  "reported_dual": {
+    "iterations": 512,
+    "chosen_iteration": 511,
+    "stop_reason": "FIXED_ITERATION_CAP",
+    "proxy_affine_feasible_estimated": false,
+    "scaled_residuals": [
+      0.0004071566122953467,
+      0.0004071566122953467,
+      0.0004092927537627996,
+      0.0010081932428138386,
+      0.0010081932428138386,
+      0.0010084648625501783,
+      -4.0098156738944436e-7,
+      -4.0098156738944436e-7,
+      8.019631316830578e-7,
+      0.0005718481836971469,
+      0.0005718481836971469,
+      0.0005727886860014377,
+      0.0004412167020583145,
+      0.0004412167020583145,
+      0.0004414304550129799,
+      0.0004639348844837081,
+      0.0004639348844837081,
+      0.0004641692040430062,
+      0.0032818832712079664,
+      0.0032818832712079664,
+      0.003282065896720981,
+      0.0012972272851500156,
+      0.0012972272851500156,
+      0.0012977864669471992
+    ],
+    "estimated_primal": -0.000007467773866055042,
+    "estimated_dual": -0.000007467758460725312,
+    "estimated_gap": null,
+    "reported_data_necessary_score_estimate": 0.000002029798675591628,
+    "strict_infeasibility_proved": false,
+    "scope": "Simple arithmetic on reported finite64 offsets/Gram/multipliers only. No rerun solver, no qualified Jacobian/Gram error bound and no actual feasibility theorem."
+  },
+  "parameter_subspace": {
+    "shared_subspace_words": 136000,
+    "changed_words_by_parameter": {
+      "adapter_w": 0,
+      "adapter_b": 0,
+      "flow1_w": 0,
+      "flow1_b": 0,
+      "flow2_w": 0,
+      "flow2_b": 0,
+      "policy_w": 0,
+      "policy_b": 0,
+      "head0_w": 0,
+      "head0_b": 0,
+      "head1_w": 0,
+      "head1_b": 0,
+      "head2_w": 127800,
+      "head2_b": 8000,
+      "head3_w": 0,
+      "head3_b": 0
+    },
+    "all_other_parameter_bytes_frozen": true,
+    "full_F32_sphere_checked_separately": true
+  },
+  "proposal": {
+    "F32_only_after_subspace_update": true,
+    "F64_direction_l2": 0.0039062499999999974,
+    "all827123_shared_words_included": true,
+    "all_nonaudio_and_outside_support_parameters_frozen": true,
+    "changed_words_by_parameter": {
+      "adapter_b": 0,
+      "adapter_w": 0,
+      "flow1_b": 0,
+      "flow1_w": 0,
+      "flow2_b": 0,
+      "flow2_w": 0,
+      "head0_b": 0,
+      "head0_w": 0,
+      "head1_b": 0,
+      "head1_w": 0,
+      "head2_b": 8000,
+      "head2_w": 127800,
+      "head3_b": 0,
+      "head3_w": 0,
+      "policy_b": 0,
+      "policy_w": 0
+    },
+    "checkpoint_sha256": "ef31c76962e9fb60e2d1c752e510b5aaaefba32aaad3013d6107a529600dd6a0",
+    "new_parameters": 0,
+    "proposal_created": true,
+    "radial_whole_parameter_projection_performed": false,
+    "trust_radius": 0.00390625,
+    "whole_original_sphere": {
+      "all827123_shared_words_included": true,
+      "changed_from_origin_words": 528673,
+      "inside": true,
+      "radius_squared": [
+        "1",
+        "64"
+      ],
+      "squared_distance": [
+        "3573971175033036068094049004307292931",
+        "1361129467683753853853498429727072845824"
+      ]
+    }
+  },
+  "public_grouping": {
+    "root_classes": 8,
+    "child_classes": 16,
+    "physical_child_branches": 16,
+    "physical_leaves": 56,
+    "alias_branches_retained": 0,
+    "class_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "media_ledger": [
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334894,
+      "changed_integer_coordinates": 37460,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334922,
+      "changed_integer_coordinates": 36972,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334915,
+      "changed_integer_coordinates": 37246,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334887,
+      "changed_integer_coordinates": 36981,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334992,
+      "changed_integer_coordinates": 37436,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334971,
+      "changed_integer_coordinates": 37561,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334915,
+      "changed_integer_coordinates": 37305,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    },
+    {
+      "counters": {
+        "decode": 10,
+        "emit": 6,
+        "feedback": 28,
+        "head": 18,
+        "initial": 1,
+        "policy": 3,
+        "post_flow": 6,
+        "pre_flow": 3
+      },
+      "payload_instance_bytes": 334901,
+      "changed_integer_coordinates": 37285,
+      "changed_payload_instances": 6,
+      "reused_payload_instances": 18,
+      "positive_beta_integer_noop_head_calls": 12,
+      "zero_beta": false,
+      "actual_changed_byte_count_not_computed_here": true
+    }
+  ],
+  "all_preregistered_constraints_preserved": true,
+  "full_media_cold_qualified": false,
+  "new_native_model_or_optimizer_calls": 0
+}

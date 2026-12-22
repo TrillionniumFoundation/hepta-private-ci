@@ -1,0 +1,36 @@
+# EXEC-ID-RESERVATION-01 independent source peer
+
+**PASS: no blocking defect found in the minimal source repair or real-test design.** Rust compilation, the three actual native phases and publication remain pending.
+
+DEL e5b47e273fb4f952dde5261f33ba5f8d0745c043 was reviewed. Independent receipt514e3117a261231609b19cd075bd672158ea6159 binds 15 additional source checks and complete exact replay of the author's 85-check result fd86a9261db718d0b64fba072a4835fea301a5c9. The reconstructed row and ledger pins also agree. This adds no duplicate coverage credit.
+
+## Actual defect and repair
+
+The complete old/new handler and parent resolver show the old allocation before get_command(...).map_err(...)? . Disallowed explicit login returns from that resolver and exits the handler before a release or manager.exec_command. The real allocator inserts into reserved_process_ids and returns a plain i32, without a reservation guard. ProcessStore::remove releases the entry, but this resolver-error path never calls it. Prune/list traverse actual process entries; terminate_all_processes clears reservations. This is retained state within the manager/session, not beyond cleanup.
+
+I independently reconstructed after1a8a5f6bceca26c3dc9b9e1bbb6657773e91c7a7 by moving the sole allocation line immediately after successful resolver propagation. All other production bytes are identical. Both resolver Err branches occur before allocation; their error text and precedence stay the same. Success reserves once before the identical later permission/interception/manager logic. Existing explicit releases are untouched.
+
+ResolvedCommand contains owned Vec<String> and ShellType, with no borrowed resolver guard across the moved await; these values already survive later awaits on the old success path. General async cancellation after reservation remains outside this repair.
+
+## Genuine test witness
+
+Only the existing login-rejection unit method changes. Both full test files still contain 15 test declarations. The same real session, selected-environment mutation, actual ExecCommandHandler call and exact login-refusal assertion are retained. The additional Arc keeps access to that same manager; before and after probes use its real allocate/release APIs.
+
+Under the actual cfg!(test) branch, allocation chooses max(max(S),999)+1 for nonempty reserved set S, or 1000 for empty S. A completed probe/release restores S. The original rejected handler reserves the next ID and leaves it behind, so the following probe advances. The candidate rejects before reservation and the same ID remains available. This concerns the isolated private session fixture, without concurrent mutation of that manager. There is no allocator mock, substitute resolver or copied handler.
+
+The requested shell command cannot reach manager.exec_command after this refusal. No blanket claim is made that every dependency or fixture operation creates zero OS processes.
+
+## Native qualification remains necessary
+
+Use the actual codex-core library unit-test closure so cfg!(test) applies to its manager. Confirm the exact path from the real binary's full test list:
+tools::handlers::unified_exec::tests::exec_command_rejects_login_when_selected_environment_disallows_it
+
+Required phases remain old production/original test positive; old production/extended test negative at “rejected shell resolution must not reserve a process id” after the unchanged login-refusal assertion; candidate production/extended test positive, zero skips. Fifteen declarations in this file do not imply fifteen tests in the whole codex-core binary; derive filtering counts from its actual list and reject zero-test runs. Dependency, compile and fixture errors cannot count as the semantic negative.
+
+Actual just fmt follows tests, with full pre/postimages and diffs retained. No post-format retest or automatic relabeling of changed bytes is implied. Offline dependency availability is unobserved here.
+
+## Scope
+
+The immutable main8b7e735bfd83099a13fcdab8d4073e512aaf141f observation supports the current preimages, not a lease on future main. ROOT retains current-preimage integration and native/publication authority.
+
+Complete handler, resolver, test, continuation and ProcessStore sources were read. Selected manager allocator/release/open/prune/list/terminate and deterministic-mode paths were read; no new whole-manager or whole-fixture semantic coverage is claimed. No H, native/Rust/Python execution, ref write or dependency install occurred.

@@ -1,0 +1,79 @@
+[
+  {
+    "path": "codex-rs/core/src/unified_exec/mod.rs",
+    "git_blob": "3762b7f437b275bf558c5bcc47b994d928fd6b0f",
+    "bytes": 7646,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Whole process/store/request API, declared limits and orchestrator separation; enforcement outside this module not presumed.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/errors.rs",
+    "git_blob": "dd401046ae67ca756ef663cae744b5579a53078d",
+    "bytes": 2197,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Whole typed process/write/sandbox errors and omission-metadata propagation semantics.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/process_state.rs",
+    "git_blob": "65e11b6f3e204be5e5e06ef68953a6f1056965c6",
+    "bytes": 774,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Whole shared logical exit/failure state and preservation of failure/sandbox fields.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/head_tail_buffer.rs",
+    "git_blob": "0c9df7c1be3d43ef8effa98429fd7c748642f068",
+    "bytes": 5961,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Whole bounded prefix/suffix, omission accounting and concatenated-buffer merge semantics.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/head_tail_buffer_tests.rs",
+    "git_blob": "db1defb3c439b7b91d258dc336631a1c01a31416",
+    "bytes": 2597,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Six complete buffer source tests read; no native execution.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/process.rs",
+    "git_blob": "e7e997d83e6e1f28a81ce1c21203d9d67d2744e8",
+    "bytes": 25058,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Whole local/remote lifecycle, broadcast/read catch-up, bounded transcript, sandbox classification and termination semantics.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/process_tests.rs",
+    "git_blob": "e7f99e38ee731241e1b2a1cb6f590d4a560a5ad1",
+    "bytes": 5768,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "input_map": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "reason": "Five Unix-gated mock-remote source tests read; actual remote writer/OS reap not inferred.",
+    "native_executed_in_review": false
+  }
+]

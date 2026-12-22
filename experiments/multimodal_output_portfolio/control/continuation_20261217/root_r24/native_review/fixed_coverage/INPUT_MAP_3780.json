@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.fixed-unified-process-semantic-inputs.v1",
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "fixed_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "core_tree": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11",
+  "prior_ledger": {
+    "bytes": 1510348,
+    "sha256": "f440a34c450fee3a8366e3f239fef3151f5d5cde5f03179c829ca191e3211517",
+    "git_blob": "493bf74e6c8207d6788d7576447aab31ef972ae3"
+  },
+  "sources": [
+    {
+      "path": "codex-rs/core/src/unified_exec/mod.rs",
+      "mode": "100644",
+      "bytes": 7646,
+      "sha256": "1bc3da95aa9f484801c628adf575fc44e14162c8a1101b1f94df70c2ffdec9a7",
+      "git_blob": "3762b7f437b275bf558c5bcc47b994d928fd6b0f",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/errors.rs",
+      "mode": "100644",
+      "bytes": 2197,
+      "sha256": "214d3901dea35af250172ed1ce450652787f8939aec7d47749a04c44f616bb35",
+      "git_blob": "dd401046ae67ca756ef663cae744b5579a53078d",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/process_state.rs",
+      "mode": "100644",
+      "bytes": 774,
+      "sha256": "0a566e41449d8583c89ecbe5d45221150708b24b47348bcf0646edd91f141af3",
+      "git_blob": "65e11b6f3e204be5e5e06ef68953a6f1056965c6",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/head_tail_buffer.rs",
+      "mode": "100644",
+      "bytes": 5961,
+      "sha256": "d57aa4118842bee24a896e85af05f01e4ef44760ea2804bc015c8efd7ae89ad5",
+      "git_blob": "0c9df7c1be3d43ef8effa98429fd7c748642f068",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/head_tail_buffer_tests.rs",
+      "mode": "100644",
+      "bytes": 2597,
+      "sha256": "d4537e931d4c937c247ce34852844a3d9c32ae2e955f03cc3591df4f42ce10e2",
+      "git_blob": "db1defb3c439b7b91d258dc336631a1c01a31416",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/process.rs",
+      "mode": "100644",
+      "bytes": 25058,
+      "sha256": "3527bc9f253613e550551ee235e92d692d652b1c98abe34f30c859ecc3cafd1f",
+      "git_blob": "e7e997d83e6e1f28a81ce1c21203d9d67d2744e8",
+      "whole_source_read": true
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/process_tests.rs",
+      "mode": "100644",
+      "bytes": 5768,
+      "sha256": "dd8029f6f80a3b12ce047dc56c69fc0bd8c11e131ca0b01ca9f9c393d799be95",
+      "git_blob": "e7f99e38ee731241e1b2a1cb6f590d4a560a5ad1",
+      "whole_source_read": true
+    }
+  ],
+  "source_bytes": 50001,
+  "test_source_inventory": [
+    {
+      "path": "src/unified_exec/head_tail_buffer_tests.rs",
+      "tests": [
+        "keeps_prefix_and_suffix_when_over_budget",
+        "max_bytes_zero_drops_everything",
+        "head_budget_zero_keeps_only_last_byte_in_tail",
+        "chunk_larger_than_tail_budget_keeps_only_tail_end",
+        "fills_head_then_tail_across_multiple_chunks",
+        "empty_and_tiny_chunks_have_bounded_metadata"
+      ]
+    },
+    {
+      "path": "src/unified_exec/process_tests.rs",
+      "tests": [
+        "remote_write_unknown_process_marks_process_exited",
+        "remote_write_closed_stdin_marks_process_exited",
+        "fail_and_terminate_preserves_failure_message",
+        "remote_terminate_confirmed_updates_state_on_success_only",
+        "remote_process_preserves_executor_sandbox_type"
+      ]
+    }
+  ],
+  "declared_source_test_methods": 11,
+  "native_test_methods_executed": 0,
+  "not_yet_whole_read_dependencies": [
+    "codex-rs/core/src/unified_exec/process_manager.rs",
+    "codex-rs/core/src/unified_exec/async_watcher.rs",
+    "codex-rs/utils/pty producer implementation",
+    "codex-rs/exec-server writer contract"
+  ],
+  "scope": "Whole local/exec-server process wrapper, shared state, bounded buffer and embedded external test modules. Collection alone does not count; manager, backend producer and remote writer semantics are explicitly not inferred."
+}

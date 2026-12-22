@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.exec-id-reservation.source-delta.v1",
+  "base_main": "8b7e735bfd83099a13fcdab8d4073e512aaf141f",
+  "production": {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs",
+    "before": {
+      "bytes": 18907,
+      "sha256": "2ad70d101f22c8f0ac14e149043c3e2ecac70a3dc8d8a6cf389a415676500b44",
+      "git_blob": "2ef9c0f6baae48748cb2cb22e93202952759fbce"
+    },
+    "after": {
+      "bytes": 18907,
+      "sha256": "5eee441635cb6f70660b5f45d96a4fcd357d73143f29253f742eab909d0921aa",
+      "git_blob": "1a8a5f6bceca26c3dc9b9e1bbb6657773e91c7a7",
+      "normal_fullfetch": true
+    },
+    "operation": "Move the single allocate_process_id await after get_command and its error propagation; all other bytes unchanged."
+  },
+  "test": {
+    "path": "codex-rs/core/src/tools/handlers/unified_exec_tests.rs",
+    "before": {
+      "bytes": 17899,
+      "sha256": "1f9aae4be1b55a556e9a9d68bc9a3d74e8c1165419be0f09b7f952b20fd6c323",
+      "git_blob": "775d78cc1f77093f27a67b683db63f5a9833c452"
+    },
+    "after": {
+      "bytes": 18420,
+      "sha256": "9114d8d0b360b635a878bfa2f159daa47296f65df23281a54181d97d8544e067",
+      "git_blob": "6c46421c254cf68585b0f98902dd8133296551b0",
+      "normal_fullfetch": true
+    },
+    "before_method": "#[tokio::test]\nasync fn exec_command_rejects_login_when_selected_environment_disallows_it() {\n    let (session, mut turn) = make_session_and_context().await;\n    assert!(turn.config.permissions.allow_login_shell);\n    let TurnEnvironmentState::Ready(environment) = turn\n        .environments\n        .environments\n        .first_mut()\n        .expect(\"primary environment\")\n    else {\n        panic!(\"primary environment should be ready\");\n    };\n    environment.config_mut().allow_login_shell = false;\n\n    let turn = Arc::new(turn);\n    let invocation = ToolInvocation {\n        session: session.into(),\n        step_context: StepContext::for_test(Arc::clone(&turn)),\n        turn,\n        cancellation_token: tokio_util::sync::CancellationToken::new(),\n        tracker: Arc::new(Mutex::new(TurnDiffTracker::new())),\n        call_id: \"login-disallowed\".to_string(),\n        tool_name: codex_tools::ToolName::plain(\"exec_command\"),\n        source: ToolCallSource::Direct,\n        payload: ToolPayload::Function {\n            arguments: serde_json::json!({ \"cmd\": \"echo hello\", \"login\": true }).to_string(),\n        },\n    };\n\n    let Err(FunctionCallError::RespondToModel(message)) =\n        ExecCommandHandler::default().handle(invocation).await\n    else {\n        panic!(\"expected login-shell rejection\");\n    };\n    assert_eq!(\n        message,\n        \"login shell is disabled by config; omit `login` or set it to false.\"\n    );\n}\n\n",
+    "after_method": "#[tokio::test]\nasync fn exec_command_rejects_login_when_selected_environment_disallows_it() {\n    let (session, mut turn) = make_session_and_context().await;\n    assert!(turn.config.permissions.allow_login_shell);\n    let TurnEnvironmentState::Ready(environment) = turn\n        .environments\n        .environments\n        .first_mut()\n        .expect(\"primary environment\")\n    else {\n        panic!(\"primary environment should be ready\");\n    };\n    environment.config_mut().allow_login_shell = false;\n\n    let session: Arc<crate::session::session::Session> = session.into();\n    let manager = &session.services.unified_exec_manager;\n    let available_process_id = manager.allocate_process_id().await;\n    manager.release_process_id(available_process_id).await;\n\n    let turn = Arc::new(turn);\n    let invocation = ToolInvocation {\n        session: Arc::clone(&session),\n        step_context: StepContext::for_test(Arc::clone(&turn)),\n        turn,\n        cancellation_token: tokio_util::sync::CancellationToken::new(),\n        tracker: Arc::new(Mutex::new(TurnDiffTracker::new())),\n        call_id: \"login-disallowed\".to_string(),\n        tool_name: codex_tools::ToolName::plain(\"exec_command\"),\n        source: ToolCallSource::Direct,\n        payload: ToolPayload::Function {\n            arguments: serde_json::json!({ \"cmd\": \"echo hello\", \"login\": true }).to_string(),\n        },\n    };\n\n    let Err(FunctionCallError::RespondToModel(message)) =\n        ExecCommandHandler::default().handle(invocation).await\n    else {\n        panic!(\"expected login-shell rejection\");\n    };\n    assert_eq!(\n        message,\n        \"login shell is disabled by config; omit `login` or set it to false.\"\n    );\n\n    let next_process_id = manager.allocate_process_id().await;\n    manager.release_process_id(next_process_id).await;\n    assert_eq!(\n        next_process_id, available_process_id,\n        \"rejected shell resolution must not reserve a process id\"\n    );\n}\n\n",
+    "operation": "Extend the existing real handler login-rejection test with deterministic manager allocation/release observations before and after; no substitute allocator or shell execution."
+  },
+  "native_or_compile_performed": false
+}

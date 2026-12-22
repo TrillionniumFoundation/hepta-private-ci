@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.hia.reference-head.receiver-v2-exact-delta.v1",
+  "before": "f5c570977b7983337a21e4e92d4e4068c22e1e46",
+  "after": "4dbad9e6eb57fb7b701f8fd7f4719c60e8652217",
+  "actual_input_map": "5f85bdcdc4cac38bed732a312d9d77cad10b74a8",
+  "root_v1_failure": "a5adbf417feceeeb3dd27854cbb206aebcb6c17c",
+  "primary_sources": [
+    {
+      "path": "hepta/hia_opcodes.py",
+      "mode": "100644",
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "git_blob": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5"
+    },
+    {
+      "path": "hepta/hia_program.py",
+      "mode": "100644",
+      "bytes": 49107,
+      "sha256": "cc20b8547c7bad1cb32cd9517cd318377f47207e98c674fca50d9bb41df815cd",
+      "git_blob": "278790d0bf40a447228959418b972b19ac0d6aee"
+    },
+    {
+      "path": "hepta/hia_schema.py",
+      "mode": "100644",
+      "bytes": 5793,
+      "sha256": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+      "git_blob": "3454d218e6d7a6bf0e2c3819f0ff750a4e53f16b"
+    }
+  ],
+  "replacements": {
+    "beforeA": "need(verification.program_sha256===canonicalPin.sha256&&verification.input_sha256===submitted.sha256,\"official verification raw/canonical identities\");",
+    "afterA": "need(verification.program_sha256===canonicalPin.sha256&&verification.input_sha256===canonicalPin.sha256,\"official verification canonical identities\");\n const scalarTypes=new Set([\"i8\",\"i16\",\"i32\",\"i64\",\"u8\",\"u16\",\"u32\",\"u64\",\"isize\",\"usize\",\"bool\",\"unit\"]);\n const scalarEntries=originalCore.functions.filter(f=>f.params.every(p=>typeof p.type===\"string\"&&scalarTypes.has(p.type))&&f.returns.every(x=>typeof x===\"string\"&&scalarTypes.has(x))).map(f=>f.name).sort();\n need(originalCore.schema===\"hepta.hia.program.v6\"&&verification.profile===\"closed-ssa-integer-byte-resources-range-fill-64-v6\",\"fixed original primitive Core profile\");\n same(verification.normalization,{input_sha256:canonicalPin.sha256,core_sha256:canonicalPin.sha256,input_schema:originalCore.schema,input_profile:verification.profile,core_schema:originalCore.schema,core_profile:verification.profile,structured_elaboration_rechecked:false,primitive_core_rechecked:true,source_ast_required:false,public_scalar_entrypoints:scalarEntries},\"complete original primitive normalization and canonical identity\");",
+    "beforeB": "image.input_sha256===submitted.sha256",
+    "afterB": "image.input_sha256===canonicalPin.sha256"
+  },
+  "qualification_scope": "No native input/output/limits/source mutation. Correct two canonical-vs-raw identity assertions to the frozen official VerifiedProgram property and add complete normalization gate. Retain separate complete raw submitted identity."
+}

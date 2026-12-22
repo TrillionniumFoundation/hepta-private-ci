@@ -1,0 +1,40 @@
+# HIA reference head: independent actual acceptance and receiver correction
+
+Decision: PASS for the single frozen standalone portable-source native execution, job 1a29e845a99-d253-b6e1. No native rerun was performed for this review.
+
+## Original bytes and exact replay
+
+Starting only from ordinary Git input map 5f85bdcdc4cac38bed732a312d9d77cad10b74a8, I recovered all 64 required actual files, 981,966 bytes, including the full shared ELF, generated object and machine text, actual verification/build/call records, complete logs and all four actual response binaries. Every stored text/base64 identity and every decoded original byte identity was checked. The complete RESULT adds 250,386 bytes, giving the receiver's 65 separately received originals and 1,232,352 bytes. All six complete source packs and complete INPUT/CARRIER/REQUEST/H records were supplied unchanged.
+
+The original receiver f5c570977b7983337a21e4e92d4e4068c22e1e46 independently refused these same originals at “HIA actual receipt: official verification raw/canonical identities”. That refusal is retained; it did not mean a new native failure.
+
+The unique corrected receiver 4dbad9e6eb57fb7b701f8fd7f4719c60e8652217 passed all 17,464 checks. Its entire 146,109-byte result exactly matches 061a4acb4f1bc46b508ff21840c506c951472837, SHA256 c13a84651b688409a4c1e9954b3e14d79748025e38c6b575989c0e19bc785c3d. This is a complete execution of the acceptance checker against the original evidence, not an acceptance inferred from a successful exit alone.
+
+## Why the receiver correction is justified
+
+The frozen official hepta/hia_program.py 278790d0bf40a447228959418b972b19ac0d6aee defines VerifiedProgram.input_sha256 as the structured bytes hash when present and otherwise the canonical bytes hash. This primitive v6 input has no structured elaboration. The actual normalization report explicitly says structured_elaboration_rechecked=false and primitive_core_rechecked=true.
+
+I independently canonicalized the complete submitted document and compared every canonical byte. The 303,949-byte submission remains separately pinned as 0b05c7c2eb272111f51ee3f93513be530f6726ec, SHA256 c8fa9c50f023e1a0a72dfdbccb86f7da606e91268036a0f7f47405cb3c1e1a67. Its 95,852-byte canonical document is 8216ca4cfd63e525be28760780662154a326b0b4, SHA256 06ef94567c91f38c5767be8e99fbab18dfba1e0bc243c13a5e169251d964de9c. The complete submitted/canonical structures are identical and all numeric values were checked as exact safe integers in this JS replay.
+
+Delta 510a86d0cb68dd919417202e6760d453b02becd6 makes exactly two replacements and adds the complete normalization equality gate. Full forward and inverse application reproduces both complete receiver bodies. The scalar type set and v6 profile were checked against the frozen official opcode/schema sources. The new gate retains the separate raw submission pin, full document equality, canonical program/input identity, exact v6 profiles, no structured elaboration, primitive recheck, and complete scalar-entry inventory. Compiler, source, limits, model inputs and actual outputs were not changed.
+
+## Actual qualification
+
+The authoritative H record is terminal succeeded, exit 0, durable and complete, with no timeout or truncation. The receiver accounts for 22 parent commands, the real official verifier/emitter/compiler, two GNU linker commands, and all five native test methods with zero failures, errors or skips.
+
+There are 3,184 actual calls: 2,580 primitive rows, 583 activation rows, four complete heads, 13 normal error cases and four foreign-ABI cases. The 711 arithmetic error rows are a subset of the first two groups, not additional calls. I independently compared all complete call rows and all four actual response byte arrays to the already-qualified independent oracle: 49,168 response bytes, containing 12,288 output words.
+
+The full received library is the actual sealed/mapped borrowed-byte target, not a replacement implementation. The official compile receipt correctly retains native_emitted_not_executed; the separate real caller record supplies execution evidence.
+
+Real just fmt exited 0 after the tests. All three complete postimages equal their tested originals and all three actual diffs are empty. No post-format native test was performed. The receiver deliberately retains formatted_sources_qualified=false; this peer confirms byte identity of those same tested sources without claiming another test run or Python formatting by an excluding selector.
+
+## Accounting and limits
+
+All 410 manifest originals are accounted for: 65 separately received actual originals, including RESULT, and 345 explicit copies reconstructed from complete fixed input/source bytes. Reconstruction is not described as a separate H download. The complete shared ELF was received. EVIDENCE.zip remains runtime-only with actual full-stream hashing and every-entry readback plus the original H file-info record; its 14,671,821 bytes were not independently copied here.
+
+Actual worker limits remain RLIMIT_AS 512 MiB, CPU 60/61 seconds, file size 16 MiB, 256 descriptors, CORE 0, and the original 1-CPU/512-MiB/nice-15 H request. Worker-own CPU and wall time are not whole-process-tree CPU or independently observed cgroup measurements.
+
+This qualifies this fixed standalone integer reference-head component and explicit borrowed-byte interface. It does not qualify installed MCP owner profiles, old MKL uniform error bounds, a complete neural model, AD, GPU execution, allocation-failure injection, address-overflow injection, language soundness or backend refinement.
+
+Independent receipt: cea8400799cfc249b6f9421b8b057b2ff75d93aa.
+Canonical diagnosis: 510365e315a887dcbb7f9d85965d7dcd2543b720.

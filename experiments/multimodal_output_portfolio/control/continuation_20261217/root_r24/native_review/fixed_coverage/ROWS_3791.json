@@ -1,0 +1,68 @@
+[
+  {
+    "path": "codex-rs/core/src/unified_exec/async_watcher.rs",
+    "git_blob": "3fd99edd48a3736a5449e22a9bed1bf0a1ed6700",
+    "bytes": 15193,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Whole output streaming quota/UTF8 framing and terminal denial/drain classification.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/shell_snapshot.rs",
+    "git_blob": "ddd93ec8b54e03dd75c2877816116b824d6b5a98",
+    "bytes": 1275,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Whole selected-environment shell snapshot request eligibility and scope.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/exec_env.rs",
+    "git_blob": "4daa29eb0cff81a40a55da39a2e6bf16d3bb94a6",
+    "bytes": 4069,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Whole environment/profile injection boundary; policy delegated explicitly.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs",
+    "git_blob": "98ce732c69febc2ed20591bf7ac8df8a92f34501",
+    "bytes": 15712,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Eight whole terminal-source tests read, with synthetic producer pacing and no native run.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/exec_env_tests.rs",
+    "git_blob": "b5852325222449ed91ff03d6bcad7ae271268237",
+    "bytes": 10268,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Sixteen whole environment-policy tests read, including gated platforms; no native run.",
+    "native_executed_in_review": false
+  },
+  {
+    "path": "codex-rs/core/src/tools/runtimes/unified_exec.rs",
+    "git_blob": "84144f674d37cb4474c01cb4d25c4aa07b16f5a8",
+    "bytes": 30496,
+    "mode": "100644",
+    "evidence_kind": "whole_source_semantic_review",
+    "review": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "input_map": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "reason": "Whole real approval, environment/sandbox and local/remote/zsh-fork launch wiring plus six test methods.",
+    "native_executed_in_review": false
+  }
+]

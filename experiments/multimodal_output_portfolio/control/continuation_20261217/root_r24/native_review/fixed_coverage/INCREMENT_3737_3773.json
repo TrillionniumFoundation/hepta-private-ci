@@ -1,0 +1,1087 @@
+{
+  "schema": "hepta.R24.fixed-source-coverage-increment.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "denominator": 15206,
+  "denominator_origin": "Existing accepted baseline14428 Git leaves plus direct verified778 additions; no deletion. This is a chain-derived total, not a new uncapped census of unchanged subtrees.",
+  "base": {
+    "bytes": 1481570,
+    "sha256": "f98c4584386ad61626c3d1cb072cd888b3ceda10569a26d793e886c910ff1b35",
+    "git_blob": "c92489bb71c1ae9c40fce53ad66daa318b17b8b3"
+  },
+  "final": {
+    "bytes": 1510348,
+    "sha256": "f440a34c450fee3a8366e3f239fef3151f5d5cde5f03179c829ca191e3211517",
+    "git_blob": "493bf74e6c8207d6788d7576447aab31ef972ae3"
+  },
+  "trees": {
+    "root": {
+      "bytes": 13461,
+      "sha256": "cbec38eaefb6d816ed1595babab16d91263b4d3ca67ac6505317f0dd8a687fde",
+      "git_blob": "3e76678d36cc261d5e6fa431f79461c11edc49bb",
+      "tree_sha": "092e11e2f82905aa9703c3b098e97b69be7d5b0f"
+    },
+    "codex": {
+      "bytes": 38933,
+      "sha256": "5b2e59d39a27642dab1beae6594902ab7d8c64131e70012ed956962788cf74e4",
+      "git_blob": "8bad65d36c329595ba6b0f35d29906a7d21331fd",
+      "tree_sha": "72e4b67887554cc41f7750496b1edd9687cde22c"
+    },
+    "core": {
+      "bytes": 200428,
+      "sha256": "64b32f49d6822010c119ca1ff69ebb5791e02503cd66307bc674f664832c5465",
+      "git_blob": "1ff16cfc600ee70acc4824b332693021ddc20494",
+      "tree_sha": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11"
+    }
+  },
+  "append_entries": [
+    {
+      "path": "codex-rs/core/src/tools/router.rs",
+      "git_blob": "f8ff2cfcb8dc0daad9e88077de63a53bc18daa49",
+      "bytes": 9290,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole production typed-tool conversion, exact runtime/exposure lookup and one-attempt dispatch construction reviewed.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/router_tests.rs",
+      "git_blob": "9d80d39a0fc8e292d7777a081f3fbcc31c5e591a",
+      "bytes": 22437,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole nine source tests reviewed; namespace, exposure and extension dispatch semantics, no native claim.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "git_blob": "d428f961758c8a766cffa76b8281a5c43f37ed95",
+      "bytes": 40455,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole production registration, admission/rewrite/authorization, handler terminal persistence and accepted-result path reviewed.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry_terminal_material_tests.rs",
+      "git_blob": "9b4e58ad4ea822c22722df39d31255f526db72fa",
+      "bytes": 6363,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole real-registry synthetic-handler test and actual nested test-module linkage reviewed, no execution claim.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/terminal_material.rs",
+      "git_blob": "2301f1bec26e834067be12af3aab7bc524fba0d6",
+      "bytes": 5503,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole bounded canonical handler JSON projection and embedded tests reviewed; raw-media/utility boundary explicit.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/mod.rs",
+      "git_blob": "df6b5969a3fdc306b6ccaa64f76c8400dc1ed062",
+      "bytes": 4893,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole module and mode/timeout/truncation behavior reviewed; presentation output not archival/scientific evidence.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/lifecycle.rs",
+      "git_blob": "3d0de19eec8885057cadba63b3e72b7c36aafabe",
+      "bytes": 17750,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole local attempt-state and contributor gate/terminal forwarding implementation reviewed; concurrent caller proof not newly claimed.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry_tests.rs",
+      "git_blob": "adae863a2fb8e4124a19f64c5c552032aa8943b0",
+      "bytes": 50791,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+      "input_map": "924ffff1c732037e70944d4bf6994837e85dac20",
+      "reason": "Whole 21 source tests and helpers reviewed including rewritten-input authorization and terminal sink failure.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/executed_tool_calls.rs",
+      "git_blob": "7434728e7e96bdf7f0abf927b278c1859c886919",
+      "bytes": 12203,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "67457dacbd69405fbf52ad25fa0b7afcebabb745",
+      "input_map": "764ae592de49d0452b5b91b17faeeb2a27d2454b",
+      "reason": "Whole attempted-call recorder, pending/retained/overflow and attachment semantics reviewed; evidence completeness limits explicit.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
+      "git_blob": "c266d7c39056e632333bf30863a6c9f2dfcc2cb9",
+      "bytes": 7899,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "67457dacbd69405fbf52ad25fa0b7afcebabb745",
+      "input_map": "764ae592de49d0452b5b91b17faeeb2a27d2454b",
+      "reason": "Whole two source tests reviewed for pending overflow, cell drain, retry/compaction and retained-history omissions; no execution.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/tool_dispatch_trace.rs",
+      "git_blob": "deb5fa02bc22ca591bfc022d40b306713c53dfae",
+      "bytes": 4256,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "67457dacbd69405fbf52ad25fa0b7afcebabb745",
+      "input_map": "764ae592de49d0452b5b91b17faeeb2a27d2454b",
+      "reason": "Whole direct/code-cell trace mapping, actual output/error/status routing and optional-service boundary reviewed.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/tools/tool_dispatch_trace_tests.rs",
+      "git_blob": "fd5cff4fa2336dd69dfbc3144d79f63d506e3603",
+      "bytes": 12851,
+      "mode": "100644",
+      "evidence_kind": "whole_production_source_and_tests_semantic_review",
+      "review": "67457dacbd69405fbf52ad25fa0b7afcebabb745",
+      "input_map": "764ae592de49d0452b5b91b17faeeb2a27d2454b",
+      "reason": "Whole four async synthetic-handler/provider tests and helpers read; real registry/trace linkage, no native execution.",
+      "native_executed_in_review": false
+    },
+    {
+      "path": "codex-rs/core/src/user_message_admission.rs",
+      "git_blob": "40583f1077780fa240af55453aaa610ad812b6e8",
+      "bytes": 10550,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "09f758c3191c22a80b591c00dbf41a9d82ca5ae8",
+      "input_map": "e5e36ed8985830945c89d5bd99ad25e543db3753",
+      "reason": "Exact turn ownership, ordered admission/persistence states and cancellation lifecycle"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_openai_file.rs",
+      "git_blob": "1320519b0383fb7aac799059b1092df7b5a2350f",
+      "bytes": 25391,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "09f758c3191c22a80b591c00dbf41a9d82ca5ae8",
+      "input_map": "e5e36ed8985830945c89d5bd99ad25e543db3753",
+      "reason": "Declared local-file transport and six test bodies; mixed-array validation ordering finding"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/dynamic.rs",
+      "git_blob": "7995f170f370228b69c2a3eadd9ca075b1e2d655",
+      "bytes": 8189,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "09f758c3191c22a80b591c00dbf41a9d82ca5ae8",
+      "input_map": "e5e36ed8985830945c89d5bd99ad25e543db3753",
+      "reason": "Typed dynamic registration and terminal/cancellation handoff; scientific identity not inferred"
+    },
+    {
+      "path": "codex-rs/core/src/mcp.rs",
+      "git_blob": "9bb1678e71d4a90b2b8b8a638023c29af461de33",
+      "bytes": 13988,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "767725b669085427ef447124329eec0c5a6b022a",
+      "input_map": "a1ef83bf5e86e531c43737fc80656b5bf6008e42",
+      "reason": "Runtime MCP catalog contribution order, environment authority and distinct configured/runtime/auth-filtered projection"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp.rs",
+      "git_blob": "5cead01f3d14a85b8d9427752ea3a5f215736663",
+      "bytes": 28768,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "767725b669085427ef447124329eec0c5a6b022a",
+      "input_map": "a1ef83bf5e86e531c43737fc80656b5bf6008e42",
+      "reason": "Actual MCP handler delegation, hooks, code-mode schema exposure, parallel-call declaration and text/image-only review evidence"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_exposure.rs",
+      "git_blob": "43b490ecc204f9401c26a958a28a6878ea492829",
+      "bytes": 6125,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "767725b669085427ef447124329eec0c5a6b022a",
+      "input_map": "a1ef83bf5e86e531c43737fc80656b5bf6008e42",
+      "reason": "Binding-keyed handler cache, current Apps enablement/policy, model visibility and agent-plugin spec budget"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_exposure_test.rs",
+      "git_blob": "c94be8ce55f016f63babadbf8572cb1a94e69e26",
+      "bytes": 15847,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "767725b669085427ef447124329eec0c5a6b022a",
+      "input_map": "a1ef83bf5e86e531c43737fc80656b5bf6008e42",
+      "reason": "Eight complete source tests for exposure order, current policy, caching, visibility and budget; no execution"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_call.rs",
+      "git_blob": "12e51eeb5b816f5f1d7e42a0e2f01bb0af5f806c",
+      "bytes": 79155,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "af5ab356cb88acd3d9ca1d44405dd48345454f2b",
+      "input_map": "549a9db2e5481f1dee6241f5dc35dea706a78454",
+      "reason": "Complete actual prepared-call/approval/file-rewrite/result/sandbox-metadata/auth/persistence source; separate tests unread"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource.rs",
+      "git_blob": "deb7491e75369155e5b491d6a3c9c7f63a92d19a",
+      "bytes": 12047,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/list_mcp_resource_templates.rs",
+      "git_blob": "a988038decc4fd55054e501ea8edaefc3a681861",
+      "bytes": 3449,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/list_mcp_resources.rs",
+      "git_blob": "d0d0d0f564652d9dbf4918c281852c4b79f486fc",
+      "bytes": 3266,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/read_mcp_resource.rs",
+      "git_blob": "3049f391c9c183c9fe97b53b90e7165a33e9ccf6",
+      "bytes": 3070,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_spec.rs",
+      "git_blob": "526fb990c347db62fcf3a49968832d4b46df9d1b",
+      "bytes": 3597,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_spec_tests.rs",
+      "git_blob": "a50879d9df5e0f6963952fd33e8655d7fb01f41c",
+      "bytes": 4337,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete real Rust test source and fixture/skip/assertion review; no native execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_tests.rs",
+      "git_blob": "7f58175206a6b0ce837caaf45fe1d6c8bf0d9777",
+      "bytes": 5790,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete real Rust test source and fixture/skip/assertion review; no native execution"
+    },
+    {
+      "path": "codex-rs/core/src/hook_mcp_executor.rs",
+      "git_blob": "455e5117aff181eb5b441e8a77c7e1343784a24f",
+      "bytes": 3633,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete actual MCP resource/hook/specification semantics; no model or provider execution"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/openai_file_mcp.rs",
+      "git_blob": "ae7df9cc55903299198d2c53a798a5de5ff5980f",
+      "bytes": 15451,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+      "input_map": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+      "reason": "Complete real Rust test source and fixture/skip/assertion review; no native execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/delegate.rs",
+      "git_blob": "0be797e1c7afa1b04ef16e0a63cf6f03f52f49a5",
+      "bytes": 11157,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/execute_handler.rs",
+      "git_blob": "87d260be4e7fece993060e39cc887331ccdb37ac",
+      "bytes": 7283,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/execute_spec.rs",
+      "git_blob": "3b44117b91d8ad82d766da4ead9d3d7d979c409a",
+      "bytes": 3227,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/mod.rs",
+      "git_blob": "0ce1e66b9cf04fb4e3a255ae1cd1e044e25b1d2c",
+      "bytes": 17712,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/telemetry.rs",
+      "git_blob": "9d1b2584dbdd9a5bd2997e9e709a2b3015f22234",
+      "bytes": 1721,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/wait_handler.rs",
+      "git_blob": "4f65cef15e9d683466a88f0c07ed0598998aae7c",
+      "bytes": 7094,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/wait_spec.rs",
+      "git_blob": "72bb09084cab5ee8d184e777fa0432aaeee4af41",
+      "bytes": 3822,
+      "mode": "100644",
+      "evidence_kind": "whole_source_semantic_review",
+      "review": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+      "input_map": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+      "reason": "Complete code-mode execution/wait/nested-dispatch/content/telemetry source and embedded tests; no runtime execution"
+    }
+  ],
+  "metadata_patch": {
+    "reviewed_count": 3773,
+    "inferred_remaining_paths": 11433,
+    "additional_source_fix_proposals": [
+      {
+        "id": "CE05",
+        "delivery": {
+          "bytes": 8435,
+          "sha256": "6619cd92954aeed8fc687aa9583ae3d03eb5b01819c54eafd9ee2d6ce78d6e62",
+          "git_blob": "c4cf8c8db978de004c67fdf0d81d5748acbcedcc",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "applied": true,
+        "native_delivery": {
+          "bytes": 7839,
+          "sha256": "14a9f5358abe491baf2e7cc63a2bd0903fec10bf7bbcc06d163603e3dd072e12",
+          "git_blob": "bb06497278aeeda85841b607eaa13043c573e1ef",
+          "normal_fullfetch": true
+        },
+        "source_peer": "758ad879785f946f0d9b513448c206aaa83a569c",
+        "native_peer": "109a2a07b91129f94276975b762045459265c967",
+        "latest_formatted_source_delivery": {
+          "bytes": 2993,
+          "sha256": "fc1c9bde24868f660cd11e708c3b6441979f9993948c0c6231d25d08185990d9",
+          "git_blob": "fbbf741273deb2aaefd3483ba02105aca383c2b5",
+          "normal_fullfetch": true
+        },
+        "qualification_source": "ROOT publication/readback receipt fully read; actual qualification already accepted by independent peer.",
+        "canonical_main_commit": "d3388ca1c07434a7d2da34f0b9e2818cd25918d4",
+        "canonical_readback_receipt": "2edea0d6dff44ea993d466e8d7e3210051f4a251"
+      },
+      {
+        "id": "SCAN-PUBLISH-01",
+        "delivery": {
+          "bytes": 7076,
+          "sha256": "7dc81cb1c35e4f844ec596d1b094b79e8bb4880394013a2d6e3eae3fff9a26e4",
+          "git_blob": "9a4eabb6ef3aee6bc99c1cd8f95b1d9abbbbd175",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "archived_originals_preserved": true,
+        "applied": false,
+        "qualification_source": "parent and independent native peer reports",
+        "actual_native_qualification_by_this_agent": false,
+        "native_peer": "1c5e94d57f97348d11cfa23ddd90b6c7949fbd4f"
+      },
+      {
+        "id": "FIRSTHIT-ADMISSION-01",
+        "delivery": {
+          "bytes": 6192,
+          "sha256": "f5bcac76c046455d898ff7894bc0b6fe450ba95abcde4ccd6373705da0e28cda",
+          "git_blob": "c697476a9e377db87f4375e8b92050af5aebed59",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "applied": true,
+        "archived_originals_preserved": true,
+        "native_delivery": {
+          "bytes": 9893,
+          "sha256": "ce9ace0072c65f3f5d4bcabdd0f100191a0a293c17817f0cb766bd1e5f726047",
+          "git_blob": "0a15e5e19f0854f0b26d2b3268fbf04e5e1924dd",
+          "normal_fullfetch": true
+        },
+        "source_peer": "10e2d183a59eac6e9695872c96783317aa871331",
+        "carrier_peer": "b057307c7abb8235ed0e687cd73610c209939f2a",
+        "native_peer": "6cd60b353084d377dc0f7db98eb653b3b02f84fd",
+        "qualification_source": "Full ROOT actual acceptance/publication receipts read; this child did not execute native or update refs.",
+        "canonical_main_commit": "0ddf21584f78206eeadfb46951a8c6f8d38fa204",
+        "canonical_readback_receipt": "e01c95c8e5dccafc95cff3f32ecdcecd8d5f9d41"
+      },
+      {
+        "id": "CE06",
+        "delivery": {
+          "bytes": 4807,
+          "sha256": "4c8cea2b578917b435a83cafa4f788ea4f572c2ded380a9397c6899bd8895067",
+          "git_blob": "be7836dde24edcf09e388c262a4ece3d3f436c64",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "applied": true,
+        "archived_originals_preserved": true,
+        "native_delivery": {
+          "bytes": 8580,
+          "sha256": "ae57b9d694f39d3e01603af9de48d7193355c6cdc8b7ee5b2b3f10f24015f89f",
+          "git_blob": "043ed8806be4bad255de38bd073fade1551f5040",
+          "normal_fullfetch": true
+        },
+        "source_carrier_peer": "1cc2772134b46546b203fa473c89da065d24ccc6",
+        "native_peer": "a56738dd235aa83395f1528384ead3a39bc8415d",
+        "qualification_source": "Full ROOT actual acceptance/publication receipts read; this child did not execute native or update refs.",
+        "canonical_main_commit": "913e7386ba39c83161cd4b10f2422462fafe338b",
+        "canonical_readback_receipt": "8e2df80e5c22d33cf8667bac4789584a47ca3a0a"
+      },
+      {
+        "id": "AUDIT-OUTPUT-01",
+        "delivery": {
+          "bytes": 4807,
+          "sha256": "4c8cea2b578917b435a83cafa4f788ea4f572c2ded380a9397c6899bd8895067",
+          "git_blob": "be7836dde24edcf09e388c262a4ece3d3f436c64",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "applied": true,
+        "archived_originals_preserved": true,
+        "native_delivery": {
+          "bytes": 8580,
+          "sha256": "ae57b9d694f39d3e01603af9de48d7193355c6cdc8b7ee5b2b3f10f24015f89f",
+          "git_blob": "043ed8806be4bad255de38bd073fade1551f5040",
+          "normal_fullfetch": true
+        },
+        "source_carrier_peer": "1cc2772134b46546b203fa473c89da065d24ccc6",
+        "native_peer": "a56738dd235aa83395f1528384ead3a39bc8415d",
+        "qualification_source": "Full ROOT actual acceptance/publication receipts read; this child did not execute native or update refs.",
+        "canonical_main_commit": "913e7386ba39c83161cd4b10f2422462fafe338b",
+        "canonical_readback_receipt": "8e2df80e5c22d33cf8667bac4789584a47ca3a0a"
+      },
+      {
+        "id": "BUILD-PROCESS-OWNERSHIP-01",
+        "delivery": {
+          "bytes": 4048,
+          "sha256": "5e208b31f2bc09ae089a508c28d46ab65efc33dc43bc899959d7cc007b55c890",
+          "git_blob": "01bdb983281353c2cf256a746ca321db0fd8f131",
+          "normal_fullfetch": true
+        },
+        "native_qualified": true,
+        "applied": true,
+        "archived_originals_preserved": true,
+        "canonical_main_commit": "06d53edf672afa158735aa6060e3f31b3e71b426",
+        "canonical_readback_receipt": "96eadaec1d05a59d5e39bad2492e2073f0511d99",
+        "qualification_source": "Full ROOT actual acceptance/publication receipts read; this child did not execute native or update refs.",
+        "latest_native_delivery": {
+          "bytes": 7008,
+          "sha256": "83521f2a4a4453ff0ebebced3578a75c4bc1abf5c6af8c76421b08c1404ad85a",
+          "git_blob": "72508997c79a81fdbf5993dc2812a66d17fb3695",
+          "normal_fullfetch": true
+        },
+        "source_carrier_peer": "ea621a1eb13865bb139badd86a7b233b38a4e037",
+        "ROOT_actual_acceptance": "d6b9844f330fdd099b336354774b24d30e7a10c3"
+      },
+      {
+        "id": "PARAMETER-REQUEST-BOUNDS-01",
+        "delivery": {
+          "git_blob": "a8fba66e3c907a45698ccb72f9304ac293ddfd54"
+        },
+        "source_peer": "ab42234f60b6556b89c50b3d951946181bb837b0",
+        "source_checker": "2f383020228e3009da39884d8a84dd7bbe0a11aa",
+        "source_result": "1def795f88aa9522ce940af5b7ee6dfe71ab4fb2",
+        "checks": 371,
+        "native_qualified": false,
+        "applied": false,
+        "new_fixed_coverage_paths": 0,
+        "scope": "Five-line public API request-order guard. Existing generator already rejects inversion before call; no generator bypass claim. Real dependency native carrier being prepared by independent reviewer; no execution by this agent."
+      },
+      {
+        "id": "MCP-FILE-ARRAY-01",
+        "report": {
+          "bytes": 3153,
+          "sha256": "eb8ec5a88cdf7ca628a5f92def2fb87c226485a5644c5d34f2f7ed842b85f2d9",
+          "git_blob": "c96fab89773d654999eb7a98185c67f62f31d5b9",
+          "normal_fullfetch": true
+        },
+        "after": {
+          "bytes": 26915,
+          "sha256": "e88df32d8e6f3039d8af3f62f3126c4054e6a0a7eef4e3735046f8b037d19766",
+          "git_blob": "d09d83e27f64ad91b13ecef039324f0cdd73be28",
+          "normal_fullfetch": true
+        },
+        "patch": {
+          "bytes": 2168,
+          "sha256": "f05b07b0c928d5a3eb96eaef8886a700231d43e69680fe0a02951ca77ec63b19",
+          "git_blob": "aaa4b556b5a3ee01cb81a13effddd8cfc2909c5a",
+          "normal_fullfetch": true
+        },
+        "native_qualified": false,
+        "applied": false,
+        "scope": "Complete per-array type precheck before actual upload; one real-helper regression proposed, historical exposure unclaimed"
+      }
+    ],
+    "inherited_status_metadata_scope": "Earlier issue/publication statuses are retained from the prior index unless explicitly supplemented here; this batch refreshes fixed-snapshot coverage and fixture findings only. The later production-dispatch batch only appends eight source reviews and does not refresh previous issue/publication statuses. The production input-bridge batch appends three whole source reviews and one source-only proposal; older publication statuses are not globally refreshed.",
+    "additional_source_semantic_batches": [
+      {
+        "kind": "production tool dispatch and terminal-observation output boundary",
+        "prior_ledger": {
+          "bytes": 1481570,
+          "sha256": "f98c4584386ad61626c3d1cb072cd888b3ceda10569a26d793e886c910ff1b35",
+          "git_blob": "c92489bb71c1ae9c40fce53ad66daa318b17b8b3"
+        },
+        "review": {
+          "bytes": 10858,
+          "sha256": "4ffdc0bd8a723b1a7d18580fde9a52e1f970b33b6185f5f822dd7b19f80c8749",
+          "git_blob": "c959e2937dc04bbc4fdbfdec5809c9fa5eeb1521",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 7903,
+          "sha256": "9f5a8033c37e9cd4e49b5c3a9a2dc4691ac4ed598b29612e7f79c6c5659499e3",
+          "git_blob": "924ffff1c732037e70944d4bf6994837e85dac20",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 4259,
+          "sha256": "044c6140e5e6007b54c24bc6a30c0d6cba162729e5e2a986de5f44c787d89fff",
+          "git_blob": "497802350c26e9654aad52ba70497fad63c8b485",
+          "normal_fullfetch": true
+        },
+        "new_paths": 8,
+        "new_source_bytes": 157482,
+        "supporting_previously_reviewed_sources": 4,
+        "support_new_credit": 0,
+        "declared_source_test_methods": 34,
+        "native_test_methods_executed": 0,
+        "core_reviewed": 323,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "kind": "production attempted-tool metadata and execution trace mapping",
+        "prior_ledger": {
+          "bytes": 1487502,
+          "sha256": "df7b60e016eceb612234f58382b6e3ea9917a8709a691b5b5158c3c35b351103",
+          "git_blob": "1a073e0459e848f6342fe38d00691d3f92e4ad73"
+        },
+        "review": {
+          "bytes": 6915,
+          "sha256": "0da450f03a1297df3cd46016bbcb23e37b9b8ae88c1648c3c5e052e722b6609b",
+          "git_blob": "67457dacbd69405fbf52ad25fa0b7afcebabb745",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 3495,
+          "sha256": "e4037acf922bf570110e5bbc488904ca67b9c42e96ce0f3265b54c906765d22f",
+          "git_blob": "764ae592de49d0452b5b91b17faeeb2a27d2454b",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 2192,
+          "sha256": "b33736f11681877de167ae88169dbbb82fd97341ec3467a10eeae29c39530abc",
+          "git_blob": "d631e4205dbde1346b854bb69f27c5efb1af2a03",
+          "normal_fullfetch": true
+        },
+        "new_paths": 4,
+        "new_source_bytes": 37209,
+        "declared_source_test_methods": 6,
+        "native_test_methods_executed": 0,
+        "partially_read_supporting_path_not_counted": "codex-rs/core/src/tools/parallel.rs",
+        "core_reviewed": 327,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "kind": "production input persistence, declared-file upload and typed output bridge",
+        "prior_ledger": {
+          "bytes": 1491108,
+          "sha256": "8ae776e5787f9121bc7a79d5941f9f880c01a78effd745fbe4ced6f9048750af",
+          "git_blob": "3c40db3e2644d3885b519eaacdd4ee7584313ff8",
+          "normal_fullfetch": true
+        },
+        "review": {
+          "bytes": 6617,
+          "sha256": "9d2934ed0f3d292038177fea498763146ce6f03977ac1b41fe335bf3df87303f",
+          "git_blob": "09f758c3191c22a80b591c00dbf41a9d82ca5ae8",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 3036,
+          "sha256": "45ddae5fa4898df8d73b5a692f48b2f76458c2df71c407f2b9b2ce9ce7146d7d",
+          "git_blob": "e5e36ed8985830945c89d5bd99ad25e543db3753",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 1341,
+          "sha256": "fae0ce57e630f3b5e3c5039418a16eb995e3ed7959d9ad4672ab230a7f15240a",
+          "git_blob": "0411ac4eb55543b160d4b9372e0b8207deafd550",
+          "normal_fullfetch": true
+        },
+        "new_paths": 3,
+        "new_source_bytes": 44130,
+        "declared_source_test_methods": 6,
+        "native_test_methods_executed": 0,
+        "previously_covered_support_test_methods": 6,
+        "support_new_credit": 0,
+        "core_reviewed": 330,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "kind": "MCP runtime projection, exposure and actual handler boundary",
+        "prior_ledger": {
+          "bytes": 1494967,
+          "sha256": "8e91eeb8845c6e167d961c2a308d23b300db098f9de9f605273d825b7407a456",
+          "git_blob": "e8ed94e7845494d12f7778100d227fa1ea108722",
+          "normal_fullfetch": true
+        },
+        "review": {
+          "bytes": 7066,
+          "sha256": "853e8b18a0faf1a5701d1986e248dc2e74f0efa5ddcc787308e30da47884c74d",
+          "git_blob": "767725b669085427ef447124329eec0c5a6b022a",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 2845,
+          "sha256": "86e670c8b30b5cd860f85d8c1030420d76f3e5e63793c12283f12692f2ae4254",
+          "git_blob": "a1ef83bf5e86e531c43737fc80656b5bf6008e42",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 1868,
+          "sha256": "f7dee57a65590c5e9ac4b32752dc2d87cc695a922cb4dfe762d85d7ba9782e44",
+          "git_blob": "52efb0f90456d872fde37356593fa26707da6464",
+          "normal_fullfetch": true
+        },
+        "new_paths": 4,
+        "new_source_bytes": 64728,
+        "declared_source_test_methods": 15,
+        "native_test_methods_executed": 0,
+        "core_reviewed": 334,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "kind": "Production prepared MCP invocation, hosted-file rewrite and full-result/event-preview boundary",
+        "prior_ledger": {
+          "bytes": 1498183,
+          "sha256": "b4ff3cd2dfb1c4607e0a7fceaff4a84666c40cf6065d9ac812cf67893479f648",
+          "git_blob": "3ec9e0fe03536049a6eaa56f9edd09fdc2217c64"
+        },
+        "review": {
+          "bytes": 7571,
+          "sha256": "e917afe04e7ec935cf36edcb4629c2d3f6484a0becd16cfc02feb6d2204b7e0b",
+          "git_blob": "af5ab356cb88acd3d9ca1d44405dd48345454f2b",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 1490,
+          "sha256": "c1e6b224ae1863c005c1904bb22121a5d2ec8a6e9fe5cd556d8588eb8c856860",
+          "git_blob": "549a9db2e5481f1dee6241f5dc35dea706a78454",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 475,
+          "sha256": "d9d05ee399dce699550a39e522151126c37268ee0932bf5eb9adca8c27f7c3fd",
+          "git_blob": "e64901d336ab339d78fb3aee1dfabf0fde5a9d22",
+          "normal_fullfetch": true
+        },
+        "new_paths": 1,
+        "new_source_bytes": 79155,
+        "declared_source_test_methods": 0,
+        "separate_unread_test_file_bytes": 103734,
+        "native_test_methods_executed": 0,
+        "core_reviewed": 335,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "scope": "Actual resource runtime/text-completeness boundaries, governed-hook refusal and file-upload integration fixtures",
+        "prior_ledger": {
+          "bytes": 1499993,
+          "sha256": "223959bd511a83e3bec885ddf2082db0fec894644483ba3d72429a8c1d6da1e8",
+          "git_blob": "5bf4b73968015a95942457ef8ceaf0bea08d1285"
+        },
+        "review": {
+          "bytes": 8339,
+          "sha256": "e0f275b67cb9f35ec7554065810d75c08d820fdc68b36e0e95d3f84c37d1d691",
+          "git_blob": "bdec141acab71ea141d84b0f12ad1d04e1e6d435",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 3091,
+          "sha256": "9ba8666f902aa5cc1cdb00a8d14758659467d493decb0eafdd90714785eabbea",
+          "git_blob": "f01a45bf9fc34b07dcf0b1245336b36ba1af8256",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 4134,
+          "sha256": "1ecfbae9af4f117ac7b9fc30114363bd9ae0d8a8aff8c4f93f5431dd138ee727",
+          "git_blob": "5eb3318114b8ea04e1e6a9263bb0eaf243ec0a5d",
+          "normal_fullfetch": true
+        },
+        "new_paths": 9,
+        "new_source_bytes": 54640,
+        "declared_source_test_methods": 17,
+        "native_test_methods_executed": 0,
+        "core_reviewed": 344,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      },
+      {
+        "scope": "Actual code-mode nested dispatch, session cancellation and multimodal result/acceptance boundaries",
+        "prior_ledger": {
+          "bytes": 1505594,
+          "sha256": "921e04a0f3ddb1add6bd739fe4ab08d8cf01cd88b226dfeb5b9ecc74f0cf9813",
+          "git_blob": "2c341da6de978327708a19acba1709def3391fdf"
+        },
+        "review": {
+          "bytes": 7628,
+          "sha256": "35ffc7cffcb9add0f2a9980f068caa251bc37817e2278fff5c7bdc72ef4d2a57",
+          "git_blob": "052e6113c14e9e7ad92b5d5e26593d3c2190c1f1",
+          "normal_fullfetch": true
+        },
+        "input_map": {
+          "bytes": 2868,
+          "sha256": "1b214a65efffc0f6925d09d72cc953e189a3c1989f72648739b652dd0a77e7ca",
+          "git_blob": "18f7c4102b6ec3c8dd7508154b545ca0b08379dc",
+          "normal_fullfetch": true
+        },
+        "rows": {
+          "bytes": 3342,
+          "sha256": "6e4bad2b034bcad046ef4827a71d1ee89821d24eff60a5b6df0ae68acbfbbcdf",
+          "git_blob": "e02190a1d50f13c12e26d8f9d8283c928140b712",
+          "normal_fullfetch": true
+        },
+        "new_paths": 7,
+        "new_source_bytes": 52016,
+        "declared_source_test_methods": 6,
+        "native_test_methods_executed": 0,
+        "core_reviewed": 351,
+        "core_total": 704,
+        "whole_repository_audit_complete": false
+      }
+    ]
+  },
+  "batch_map_source_keys": [
+    "originals",
+    "originals",
+    "whole_new_sources",
+    "sources",
+    "sources",
+    "whole_read_sources",
+    "sources"
+  ],
+  "new_sources": [
+    {
+      "path": "codex-rs/core/src/tools/router.rs",
+      "bytes": 9290,
+      "sha256": "46a5552dd5a3588d052b81f119fc2846ae826c1a69048738815d3ff5eb5db5ca",
+      "git_blob": "f8ff2cfcb8dc0daad9e88077de63a53bc18daa49"
+    },
+    {
+      "path": "codex-rs/core/src/tools/router_tests.rs",
+      "bytes": 22437,
+      "sha256": "1d33f57ee188b8cd47524c205f37f5b7a090a3fd6f5b6056ae03d3a07aa34546",
+      "git_blob": "9d80d39a0fc8e292d7777a081f3fbcc31c5e591a"
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "bytes": 40455,
+      "sha256": "634bb4ea0153adc760a3fc5c5ceaed2c6d6ee1de5e9604367d52164f4b9b675f",
+      "git_blob": "d428f961758c8a766cffa76b8281a5c43f37ed95"
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry_terminal_material_tests.rs",
+      "bytes": 6363,
+      "sha256": "b8626d6d770b4385c6c980a5b420b4eeda77d70b8c3ea8108331a69165b27ed0",
+      "git_blob": "9b4e58ad4ea822c22722df39d31255f526db72fa"
+    },
+    {
+      "path": "codex-rs/core/src/tools/terminal_material.rs",
+      "bytes": 5503,
+      "sha256": "e00f40813a89e63f4f4a78644a4ab02bca5f7e87cd9feefc0b39f7f1430c484a",
+      "git_blob": "2301f1bec26e834067be12af3aab7bc524fba0d6"
+    },
+    {
+      "path": "codex-rs/core/src/tools/mod.rs",
+      "bytes": 4893,
+      "sha256": "6683795ab303474066199d26b08d037ca4375306c6e4ac1383af545233213965",
+      "git_blob": "df6b5969a3fdc306b6ccaa64f76c8400dc1ed062"
+    },
+    {
+      "path": "codex-rs/core/src/tools/lifecycle.rs",
+      "bytes": 17750,
+      "sha256": "35d0fa726c42c8acd6cbbff12c24d4c2d7550980122a77ed818e45ddd31fb8b5",
+      "git_blob": "3d0de19eec8885057cadba63b3e72b7c36aafabe"
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry_tests.rs",
+      "bytes": 50791,
+      "sha256": "00e8835cc377dff78c670261006c4cbfbbdc9dcd6bf6a32ce3362a0a2e9e83c4",
+      "git_blob": "adae863a2fb8e4124a19f64c5c552032aa8943b0"
+    },
+    {
+      "path": "codex-rs/core/src/tools/executed_tool_calls.rs",
+      "bytes": 12203,
+      "sha256": "16f0a77d23e2cfd4565228e978ab4e143c1eaafb09b567a231d4f9ef6a3f5a9a",
+      "git_blob": "7434728e7e96bdf7f0abf927b278c1859c886919"
+    },
+    {
+      "path": "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
+      "bytes": 7899,
+      "sha256": "47ccad022219a0e7259279d4618108c939703e7c75eedfeeb3c39aa62ac820fa",
+      "git_blob": "c266d7c39056e632333bf30863a6c9f2dfcc2cb9"
+    },
+    {
+      "path": "codex-rs/core/src/tools/tool_dispatch_trace.rs",
+      "bytes": 4256,
+      "sha256": "729f5b97c0b75bd569d1c9fb15fa15e01e88801c3256687fc6a50cbe1c24649c",
+      "git_blob": "deb5fa02bc22ca591bfc022d40b306713c53dfae"
+    },
+    {
+      "path": "codex-rs/core/src/tools/tool_dispatch_trace_tests.rs",
+      "bytes": 12851,
+      "sha256": "d9219e935b2b14c46b88543bcbdb113c542cd8d38c87a1256d9f4e3f761502f6",
+      "git_blob": "fd5cff4fa2336dd69dfbc3144d79f63d506e3603"
+    },
+    {
+      "path": "codex-rs/core/src/user_message_admission.rs",
+      "bytes": 10550,
+      "sha256": "18191490faef5ab2ef29f3bc17f17b4c23b0d27316fec2069c77d569c296c135",
+      "git_blob": "40583f1077780fa240af55453aaa610ad812b6e8"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_openai_file.rs",
+      "bytes": 25391,
+      "sha256": "02deb4d0139cbf51bf438303a071c7fc2a42c888939555f67aa12745ad6de04b",
+      "git_blob": "1320519b0383fb7aac799059b1092df7b5a2350f"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/dynamic.rs",
+      "bytes": 8189,
+      "sha256": "0e53212b1ceec225abc4e94238a3c4949b201d7f4efaf0d5fcc1f9971e54db50",
+      "git_blob": "7995f170f370228b69c2a3eadd9ca075b1e2d655"
+    },
+    {
+      "path": "codex-rs/core/src/mcp.rs",
+      "bytes": 13988,
+      "sha256": "c2d36c3ff8672f035cc7c55676424b258f42cc79d8c870c5347d22aeb07de630",
+      "git_blob": "9bb1678e71d4a90b2b8b8a638023c29af461de33"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp.rs",
+      "bytes": 28768,
+      "sha256": "da4f6b9f250aaac5adc7384517fa40145eb37f5b019a82fa1ba0e6cdcf662983",
+      "git_blob": "5cead01f3d14a85b8d9427752ea3a5f215736663"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_exposure.rs",
+      "bytes": 6125,
+      "sha256": "df733df1420391691cd861728ca8bd1c4bcc298b2c6e4c4169f886ed922c80a8",
+      "git_blob": "43b490ecc204f9401c26a958a28a6878ea492829"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_exposure_test.rs",
+      "bytes": 15847,
+      "sha256": "9326aa5c989231f3d187dfa9544f91dad723e133249d72f20aa6d47cd2f9c6e1",
+      "git_blob": "c94be8ce55f016f63babadbf8572cb1a94e69e26"
+    },
+    {
+      "path": "codex-rs/core/src/mcp_tool_call.rs",
+      "bytes": 79155,
+      "sha256": "740af11e5c8cc72dc0e6adec0741a99e2aa45be0e7d384335efbb2f5507aeb34",
+      "git_blob": "12e51eeb5b816f5f1d7e42a0e2f01bb0af5f806c"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource.rs",
+      "bytes": 12047,
+      "sha256": "e5a199e6b83ca48f02e3808a4e77a751a3a37182eccacb9303de9538f3646266",
+      "git_blob": "deb7491e75369155e5b491d6a3c9c7f63a92d19a"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/list_mcp_resource_templates.rs",
+      "bytes": 3449,
+      "sha256": "c9bb1780bffa9013b69d970298d2c7b92007a7711f404d7dcd5267c221cdc7a0",
+      "git_blob": "a988038decc4fd55054e501ea8edaefc3a681861"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/list_mcp_resources.rs",
+      "bytes": 3266,
+      "sha256": "cb22c637bc193d416d3447dfbcb6da5281a12d0819e97f7f7eeba68b2fdbc240",
+      "git_blob": "d0d0d0f564652d9dbf4918c281852c4b79f486fc"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource/read_mcp_resource.rs",
+      "bytes": 3070,
+      "sha256": "e8766a79ba2f18441c4123b8232d4616c64341b6d48ce536138968fe903f13f4",
+      "git_blob": "3049f391c9c183c9fe97b53b90e7165a33e9ccf6"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_spec.rs",
+      "bytes": 3597,
+      "sha256": "95587df9d87bb7abd30a506b01015efc89113fce5f25c2ef4281f6ffea29ae90",
+      "git_blob": "526fb990c347db62fcf3a49968832d4b46df9d1b"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_spec_tests.rs",
+      "bytes": 4337,
+      "sha256": "f177070e0141a53a7a8227c344a9d2b3404c0d916f11d9802e6740898d6653fb",
+      "git_blob": "a50879d9df5e0f6963952fd33e8655d7fb01f41c"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp_resource_tests.rs",
+      "bytes": 5790,
+      "sha256": "2021e7757a9c0ea04be475f0bcddb0e5f8a76f6aecc411b5b5148865ab250e71",
+      "git_blob": "7f58175206a6b0ce837caaf45fe1d6c8bf0d9777"
+    },
+    {
+      "path": "codex-rs/core/src/hook_mcp_executor.rs",
+      "bytes": 3633,
+      "sha256": "46aab51b2383fbe04d9eb6bbfca2683aaec6433154f27df0381b50b4ea95aace",
+      "git_blob": "455e5117aff181eb5b441e8a77c7e1343784a24f"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/openai_file_mcp.rs",
+      "bytes": 15451,
+      "sha256": "49b7b1fe6be13c313f06a03c801c3bd2830a1f6b3ee5aeb9f950171adecf2061",
+      "git_blob": "ae7df9cc55903299198d2c53a798a5de5ff5980f"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/delegate.rs",
+      "bytes": 11157,
+      "sha256": "94a6a56ba0ee93675e54b040aa40e583bac7c0d057160dd730eda914a683c23e",
+      "git_blob": "0be797e1c7afa1b04ef16e0a63cf6f03f52f49a5"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/execute_handler.rs",
+      "bytes": 7283,
+      "sha256": "3833a098b4b7f8506b18a65a943818ba7933cccce1765ffd1b5fecefdde0a9cc",
+      "git_blob": "87d260be4e7fece993060e39cc887331ccdb37ac"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/execute_spec.rs",
+      "bytes": 3227,
+      "sha256": "f9a083fa1766e5381eacd47055b71cbf954be7f78926fa472482aae6fc5f2b44",
+      "git_blob": "3b44117b91d8ad82d766da4ead9d3d7d979c409a"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/mod.rs",
+      "bytes": 17712,
+      "sha256": "a95017150fa201589f02450faa9c12d232f579536a967fdfc91ca74fb776e229",
+      "git_blob": "0ce1e66b9cf04fb4e3a255ae1cd1e044e25b1d2c"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/telemetry.rs",
+      "bytes": 1721,
+      "sha256": "d0a242ddfc16da69d8f7097a4344e6e2a3ea41df174bc9d2bf15a58063bfb52d",
+      "git_blob": "9d1b2584dbdd9a5bd2997e9e709a2b3015f22234"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/wait_handler.rs",
+      "bytes": 7094,
+      "sha256": "dc1e9be66b6df00baa39626a2c697c68e65afaac8db340f9f7916e9efb865b91",
+      "git_blob": "4f65cef15e9d683466a88f0c07ed0598998aae7c"
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/wait_spec.rs",
+      "bytes": 3822,
+      "sha256": "83f52d58d786d9365ed4ceb8b11902aeef3fddfaf0997ddf666a642fb8ad8617",
+      "git_blob": "72bb09084cab5ee8d184e777fa0432aaeee4af41"
+    }
+  ],
+  "expected": {
+    "inherited_paths": 3737,
+    "new_semantic_paths": 36,
+    "new_whole_source_bytes": 489360,
+    "reviewed_total": 3773,
+    "remaining": 11433,
+    "core_reviewed_before": 315,
+    "core_reviewed_after": 351,
+    "core_total": 704,
+    "new_declared_test_methods_read": 84,
+    "new_native_test_methods_executed": 0,
+    "source_collection_alone_coverage_credit": 0,
+    "external_HIA_source_files_collected": 298,
+    "external_HIA_source_bytes_collected": 4543566,
+    "external_HIA_fixed_repository_coverage_credit": 0,
+    "reused_response_adapter_coverage_credit": 0,
+    "all_repository_audit_complete": false
+  },
+  "scope": [
+    "The base3737 is inherited from the previously qualified ledger, not re-audited here.",
+    "New credit is limited to36 fixed path/blob pairs with prior whole-source semantic reports; collecting source bytes or tree metadata grants no credit.",
+    "The tree identity calculation authenticates membership under the already fixed root tree; it does not recount the full15206 denominator.",
+    "Intermediate ledger pins remain historical provenance; the checker reproduces the complete final ledger directly from base plus this exact increment.",
+    "Source assertions and test declarations are not native test or scientific execution evidence.",
+    "Current main may have later changes; this is exclusively the fixed22e9 snapshot."
+  ]
+}

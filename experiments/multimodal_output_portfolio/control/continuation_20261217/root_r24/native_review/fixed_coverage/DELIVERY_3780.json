@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.fixed-unified-process-semantic-delivery.v1",
+  "report": {
+    "bytes": 6295,
+    "sha256": "2df4ae5a8effe2c2a5a05c13bf7d368bf5418d0ce4738fc0cc5e6a2ffd62011e",
+    "git_blob": "141d4b94c419b6d0abdbbb51415415ad8c5bc7e0",
+    "normal_fullfetch": true
+  },
+  "inputs": {
+    "bytes": 3976,
+    "sha256": "32e3c7513908e7c89516a1589f5cacc7e93023b9d453cad1699efe018dbd3fe1",
+    "git_blob": "b7edda0575836a6c547948f3f1755b7177a28d5e",
+    "normal_fullfetch": true
+  },
+  "rows": {
+    "bytes": 3458,
+    "sha256": "c6a1391e8c6d55586464563f31558e42f5870f48ce686e7299c735d59cdf8d35",
+    "git_blob": "e12aedabfbe0ebce567a257193d9943dee5800fa",
+    "normal_fullfetch": true
+  },
+  "ledger": {
+    "bytes": 1515268,
+    "sha256": "73e40dbd2292617cf93549ff68208b254e6f2f5231de825fb87f6949edd8711c",
+    "git_blob": "9d2eb677f297687baa30ffe4bc73ef37c9565988",
+    "normal_fullfetch": true
+  },
+  "append_receipt": {
+    "bytes": 1586,
+    "sha256": "bfc3a0fed27b1c1be4c0100894028751fc233ab875eb280b2ed58d0ede2ae34a",
+    "git_blob": "f737e8badc0283407f80221ce0132c2aee1c6d5d",
+    "normal_fullfetch": true
+  },
+  "source_findings": "Local broadcast Lagged skips input chunks without adding a HeadTailBuffer omitted count. This is a source completeness limitation; producer reachability and manager contract remain unread, no actual lost-log incident claimed. Remote StdinClosed-to-exit behavior requires the actual backend writer contract before a defect determination.",
+  "H_calls": 0,
+  "refs_changed": 0,
+  "native_executed": false,
+  "coverage_credit": 7
+}

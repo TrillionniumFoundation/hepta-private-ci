@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.terminal-watch-semantic-delivery.v1",
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "prior_ledger": {
+    "bytes": 1521265,
+    "sha256": "8c7905629c57cc033c3033a61d507f46e169b479af0351c464726494ca658f7c",
+    "git_blob": "7775eb482c52fb8ff71a0e3bdd7dbcadf9655f54",
+    "normal_fullfetch": true
+  },
+  "input_map": {
+    "bytes": 4803,
+    "sha256": "e01859486a55dcf8c3d809b4c1fac09bb865aed1a3f6eecf9bc7cb7726da52e0",
+    "git_blob": "a72c4d4b55d0420d49f8057ea0010d74ee03d78a",
+    "normal_fullfetch": true
+  },
+  "review": {
+    "bytes": 7132,
+    "sha256": "fb4488ff082e075c88a7e0543b8fa616851f3b49d5df2fc088de99ace26f6db7",
+    "git_blob": "90a5f3a469aa0eea479d8a91852d1a3663120363",
+    "normal_fullfetch": true
+  },
+  "checker": {
+    "bytes": 4563,
+    "sha256": "654d3f87252f1eed8c6d03b3c6396671bc7bbce63813d8ba88342cb1fcb6692f",
+    "git_blob": "a676f506c8088041060f4a240841e4fab24dee55",
+    "normal_fullfetch": true
+  },
+  "result": {
+    "bytes": 5357,
+    "sha256": "7af969f5f3e34ff58e80dd7abfbe9cb549c09759a2605fb50c75cf581c7332d8",
+    "git_blob": "c64e31a8fad51fc152a4e1d5b74b0e5db47a694d",
+    "normal_fullfetch": true
+  },
+  "rows": {
+    "bytes": 2904,
+    "sha256": "fc419ee3a8006295297e3314e93a9338d22bfa4d20cd531f7918b997a9737b3d",
+    "git_blob": "d0b6eebf78038bbc4fc7e1864c0bb5d44825fe84",
+    "normal_fullfetch": true
+  },
+  "updated_ledger": {
+    "bytes": 1526113,
+    "sha256": "470c7a5b583d7e9a9d40699aacad5b177e0da534da120d102386b0beed899733",
+    "git_blob": "e4b898c81297970edffa82766bfad343eb36f1b5",
+    "normal_fullfetch": true
+  },
+  "integrity_helper": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6",
+  "replay": "x={prior,tree,map,report,sources,support}, each full text from complete pins in input_map/result; sources and support keyed by full path. I=new Function(integritySource)(); r=eval('('+checkerSource+')')(x,I). Entire pretty JSON summary plus LF, rowsText and ledgerText must match complete saved result/rows/ledger.",
+  "checks": 87,
+  "new_whole_sources": 6,
+  "new_source_bytes": 77013,
+  "previously_reviewed_support_whole_read": 4,
+  "support_bytes": 32295,
+  "support_new_credit": 0,
+  "before": 3785,
+  "after": 3791,
+  "denominator": 15206,
+  "remaining": 11415,
+  "core_after": 369,
+  "core_total": 704,
+  "declared_test_methods_read": 30,
+  "native_test_methods_executed": 0,
+  "new_product_patch": null,
+  "source_finding": "Actual local split mpsc output goes through a capacity256 broadcast before transcript capture; lag may discard pre-capture bytes without count. Conditional source boundary, no new runtime incident claim. Remote sequence recovery and accepted whole-file H receipts separate.",
+  "all_repository_audit_complete": false,
+  "H_calls": 0,
+  "refs_changed": 0
+}

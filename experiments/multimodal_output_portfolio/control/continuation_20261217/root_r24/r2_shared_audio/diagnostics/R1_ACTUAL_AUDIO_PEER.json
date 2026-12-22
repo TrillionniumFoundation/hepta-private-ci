@@ -1,0 +1,49 @@
+# R1 first-HOLD audio diagnosis: independent arithmetic and scope peer
+
+Verdict: source, exact replay and fixed-output-tree proof pass. No new model execution or parameter optimization was performed.
+
+Reviewed diagnosis source: 770c512959f15de8f0e7bffe8bbf96d645b05419.
+Reviewed whole report: 5b79a6046919534bc496cf244e066005e2439c4d.
+Complete source/input map: f02cfdbe451b730508854cc52980abdc797de010.
+Independent receipt: fc262787c6bc83f6fb142f2d642a7592946d9e96.
+Independent direct corner checker/result: 0c95d8b1d159dbfa077fb09370a45433772d7274 / 7130b4dc33a18db369357e9905fb79fcde87b098.
+
+The reviewer read the full 10,371-byte diagnosis and 13,667-byte report. The compact was independently decoded again from this reviewer's previously received actual R1_COHORT.json.gz, checking the original gzip CRC and ISIZE and complete decoded equality. Complete old and candidate F32 bytes came from the already qualified original reception, not a recreated model checkpoint. The author's 636 exact checks and the original 3,235 compact/mass checks were reexecuted. The entire 68,056-byte result is byte-identical to 14579d5c81bfcd286420d28e3e8e390088d7e54c, SHA-256 0750376bac98fd9c8cd8bf3076b28174ff6a91e0fc5b3c42c548b15ded28ebb8.
+
+## Units and fixed-tree certificate
+
+Audio quality is 1-SSE/D with D=16000*65535^2=68,717,379,600,000. The damaged support has 8,000 coordinates; using 8,000 as the full quality denominator would be wrong. All 56 actual leaf SSEs are exact integers under the true denominator.
+
+For one fixed seven-leaf output tree, fair innovation branches give
+E(delta SSE)=(1-s0)/2 * [sL*D1+(1-sL)*(D2+D3)/2+sR*D4+(1-sR)*(D5+D6)/2].
+This expression is affine in each STOP coordinate with the others held fixed. On the rectangular relaxation s0,sL,sR in [1/16,3/4], its global minimum is attained at one of the eight vertices. This remains a valid lower bound when the real policy has parameter sharing or public-history ties, since those restrictions only shrink the relaxed feasible set.
+
+The independent checker uses the actual leaf_quality arrays directly, converts them to integer losses, and evaluates all eight vertices using integer numerators over 1024. It does not reuse the diagnosis's branchwise minimization implementation. All 64 vertex evaluations across eight contexts match the diagnosis's minima.
+
+Four contexts have strictly positive minima:
+- P14_03: 62481/16.
+- P15_11: 669783/32.
+- P16_02: 1345707/32.
+- P22_105: 16343/2.
+
+Thus no change of these three STOP probabilities repairs the audio floors while retaining that particular actual output tree. This says nothing about another allocation, another shared-theta generator, a changed residual direction or global infeasibility of the original parameter ball. The observed three-law expected losses also lie above these relaxed bounds.
+
+## Local direction and attribution
+
+The 48 parent-child SSE identities and the recorded integer displacement norms recover the exact inner products using delta SSE=2<parent-target,delta>+||delta||^2. They yield 22 positive and 26 negative local inner products. The reported real-segment thresholds concern those fixed output displacements; they do not imply that a neural beta change follows that segment, and no missing cross term for a jointly rescaled depth-two path is invented.
+
+The complete files confirm 23,374 changed F32 parameter words and the exact dyadic L2 block sums. They also confirm 144 actual numerical heads, 96 positive-beta integer no-op heads, 48 changed payload instances and 298,275 changed-coordinate occurrences. Occurrences are not unique coordinates or changed byte counts; changed bytes remain unmeasured.
+
+Text is the strict minimum quality in every actual leaf. With the original joint-quality definition, the context-averaged gross change is exactly the sum of expected audio changes divided by 64. That gross change is negative. Under continuous/fine64 laws the positive net mean and NDU changes are driven by lower expected fees. Under legacy Hamilton16 the fee is unchanged and the mean/NDU change is negative. All three prices and laws remain in the result; no favorable law is selected away from the recorded family.
+
+The proxy gradient-energy ratios are floating observations from the native report, not exact derivative certificates for integer media. They support the narrower diagnosis that the normalized proposal is overwhelmingly policy-directed. They do not prove that every useful shared generator direction is absent.
+
+## Smooth reasoning and actual codec boundaries
+
+At beta=0 literal byte reuse removes actual numeric-head dependence by construction. At positive beta, strict inside-cell rounding regions can still be flat even when the head was called. The report correctly separates these cases and leaves ties/saturation to the original serializer.
+
+The continuous-law cost-only STOP-bias argument is valid under its stated exact-real conditions: non-STOP softmax ratios and conditional allocations stay fixed, all beta=0 media qualities stay fixed, and higher stopping shifts mass toward strictly higher fee-adjusted leaf values. For gap d in (0,1], the derivative of the local certainty equivalent with respect to the high-value probability is d-(1-2s)d^2/4>0; h inverse is increasing. This is neither a new native F32 result nor a media-improvement direction, and it need not be infinitesimally realizable under discrete Hamilton laws.
+
+The separate R2 cone/dual proposal retains the corrections in peer 0febea0d8e2ce2216f8defb3706014eb4a0a3fef. A linearized feasible cone need not equal the nonlinear feasible tangent cone; approximate floating dual iterates do not prove infeasibility; codec rounding and public alias changes require actual evaluation. Restricting a future proposal to common damaged-support audio-head rows is a plausible way to avoid policy-fee domination, but its usefulness remains an experiment. The shared head, original global ball and actual all-modality acceptance gates must remain explicit.
+
+This peer reuses actual warm observations and whole original identities. It is not an independent cold-media decode, an executed optimizer, a changed R1 registration or an authorization to reinterpret HOLD as acceptance. The old accepted theta/beta/cohort tuple remains unchanged.

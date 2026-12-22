@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.exec-id-reservation.independent-source-receipt.v1",
+  "decision": "PASS_SOURCE_AND_REAL_TEST_DESIGN_NATIVE_PENDING",
+  "checks": 15,
+  "author_full_checker_replayed": 85,
+  "author_result_exact": {
+    "bytes": 4637,
+    "sha256": "e22c0849cc05e34f5220f45485de4adcf28632fe23620c7ba0f48db127416fe1",
+    "git_blob": "fd86a9261db718d0b64fba072a4835fea301a5c9"
+  },
+  "whole_author_result_byte_equal": true,
+  "independent_line_move_exact": true,
+  "whole_test_forward_inverse_exact": true,
+  "inputs": {
+    "DEL": {
+      "bytes": 5107,
+      "sha256": "e9cfc605dbf0a8ba0f166166c4f659aeb3fd3fa89c62cbb6fb0216adf9cb9e9d",
+      "git_blob": "e5b47e273fb4f952dde5261f33ba5f8d0745c043"
+    },
+    "report": {
+      "bytes": 5960,
+      "sha256": "419a8c89b04cfb845165540157fdf3301441622b142ad1079e401cdc84f13542",
+      "git_blob": "e48e429f75ebbcbb3a1155f97f896d0b1245e7bc"
+    },
+    "before": {
+      "bytes": 18907,
+      "sha256": "2ad70d101f22c8f0ac14e149043c3e2ecac70a3dc8d8a6cf389a415676500b44",
+      "git_blob": "2ef9c0f6baae48748cb2cb22e93202952759fbce"
+    },
+    "after": {
+      "bytes": 18907,
+      "sha256": "5eee441635cb6f70660b5f45d96a4fcd357d73143f29253f742eab909d0921aa",
+      "git_blob": "1a8a5f6bceca26c3dc9b9e1bbb6657773e91c7a7"
+    },
+    "tests_before": {
+      "bytes": 17899,
+      "sha256": "1f9aae4be1b55a556e9a9d68bc9a3d74e8c1165419be0f09b7f952b20fd6c323",
+      "git_blob": "775d78cc1f77093f27a67b683db63f5a9833c452"
+    },
+    "tests_after": {
+      "bytes": 18420,
+      "sha256": "9114d8d0b360b635a878bfa2f159daa47296f65df23281a54181d97d8544e067",
+      "git_blob": "6c46421c254cf68585b0f98902dd8133296551b0"
+    },
+    "parent": {
+      "bytes": 4730,
+      "sha256": "acdd9d801500be041808a5c9fc356812512e3e1327801d37e65c0e554c962f8b",
+      "git_blob": "f6a5bfa5423af952bca4b1f8788fd25760882ad7"
+    },
+    "write": {
+      "bytes": 3854,
+      "sha256": "f9f65fee20f61b8273475c0158007cd2e9bce06a86f85fc48fd7f54e541dc9dc",
+      "git_blob": "7f1709b0450f63d662289be04270fcba970cfac6"
+    },
+    "manager": {
+      "bytes": 62198,
+      "sha256": "169f8fbcbdec1604d9699691ca0add3ee8f73b85f1d022197e164d59e21f0537",
+      "git_blob": "59bd75e4ab181aa9fe5a5c2fecb492f65b6f8146"
+    },
+    "mod": {
+      "bytes": 7646,
+      "sha256": "1bc3da95aa9f484801c628adf575fc44e14162c8a1101b1f94df70c2ffdec9a7",
+      "git_blob": "3762b7f437b275bf558c5bcc47b994d928fd6b0f"
+    },
+    "delta": {
+      "bytes": 5069,
+      "sha256": "c86767abca0ce29c5aab667aad33a42723fa16e2cf25f0c046e8fd33b4d68b52",
+      "git_blob": "302dbbbf7a992ae8f1490ba7f6f60a39fcacdab4"
+    },
+    "checker": {
+      "bytes": 7553,
+      "sha256": "979b26266776197e21bb3901456de97f9eba56cd772a197fd1c2587bd411a153",
+      "git_blob": "4422542b084f8b244f9ef6ee9142d362a7e7a18a"
+    }
+  },
+  "source_semantics": {
+    "scope": "Synchronous get_command rejection, before successful reservation; later async cancellation untouched",
+    "deterministic_example_not_native": {
+      "initial_reserved": [],
+      "probe": 1000,
+      "probe_released": true,
+      "old_rejected_handler_leaves": [
+        1000
+      ],
+      "old_next_probe": 1001,
+      "new_rejected_handler_leaves": [],
+      "new_next_probe": 1000
+    },
+    "source_methods_in_file": 15,
+    "new_test_methods": 0,
+    "actual_Rust_tests_run": 0,
+    "actual_compile": false,
+    "actual_H_calls": 0,
+    "refs_changed": false,
+    "added_fixed_semantic_coverage": 0
+  },
+  "review_scope": "Complete old/new handler, parent resolver, test file, continuation and ProcessStore sources read; selected actual manager allocator/release/open/prune/list/terminate paths read. No claim to newly audit every other manager path or fixture dependency."
+}
