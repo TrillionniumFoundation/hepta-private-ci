@@ -104,3 +104,5 @@
 [Linux 实际资格与源码交付](linux_qualification_20261221/README.md)：真实 CLI 构建、ROG 49 PASS/1 TERM/7 未启动、完整取消记录和 §9A/§9B 源码组装/传输；完整 Linux 门槛仍未通过。
 
 [dc6主线完整增量与专项审计](latest_main_dc6deeb_20261221/README.md)：88提交、597个变化blob的完整树；160份固定来源。涵盖反射166参数训练、第二64负结果、CoreTab/Twig/SCAN实际范围与HIA未通过项。
+
+[Circuit通信与稳定条件](circuit_message_bounds_20261221/README.md)：完整误差递推、共同收缩条件、DAG边精度预算与关键路径下界；推导已独立复核，当前系统资格另计。
