@@ -23,6 +23,10 @@ path = "src/lib.rs"
 doctest = false
 
 [[bin]]
+name = "hepta-neural-agentd"
+path = "src/bin/hepta-neural-agentd.rs"
+
+[[bin]]
 name = "test_final_use_issuer"
 path = "src/bin/test_final_use_issuer.rs"
 
@@ -34,6 +38,9 @@ path = "src/bin/hepta-granite-v3-shadow.rs"
 workspace = true
 
 [dependencies]
+anyhow = { workspace = true }
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
 codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }

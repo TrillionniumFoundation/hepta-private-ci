@@ -1,3 +1,4 @@
+use std::path::Path;
 use std::path::PathBuf;
 
 #[cfg(not(target_os = "linux"))]
@@ -8,6 +9,7 @@ use production_entry::ProductionStartup;
 use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::LeasedMemoryRetrievalProviderV1;
+use codex_hepta_agentd::load_intuition_policy_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_agentd::load_retrieval_learning_bootstrap_v1;
 use codex_hepta_types::Digest32;
@@ -18,8 +20,77 @@ use std::sync::Arc;
 #[cfg(target_os = "linux")]
 mod production_entry;
 
+const USAGE: &str = "\
+Usage: codex-hepta-agentd [OPTIONS]
+
+Options:
+  -h, --help                                     Show this help without opening daemon owners
+  --authbus-trust-file PATH                       AuthBus trust configuration
+  --authbus-checkpoint-file PATH                  External AuthBus replay checkpoint
+  --objective-profile-file PATH                  Objective admission profile
+  --dev-memory-owner-file PATH                   Development memory owner configuration
+  --automation-effect-host-file PATH             Automation effect host configuration
+  --evidence-trust-file PATH                      Kernel evidence trust configuration
+  --evidence-recovery-frontier-file PATH          Retained evidence recovery frontier
+  --evidence-recovery-frontier-trust-file PATH    Trust for the evidence recovery frontier
+  --intelligence-authority-file PATH              Current intelligence authority records
+  --intelligence-authority-signer ID              Expected intelligence authority signer
+  --intelligence-authority-verifying-key HEX      Intelligence authority verification key
+  --intelligence-authority-key-epoch N            Intelligence signer key epoch
+  --intelligence-authority-rollback-file PATH      Retained intelligence rollback checkpoint
+  --intelligence-authority-initial-epoch N         Independently retained rollback epoch
+  --intelligence-authority-initial-manifest-digest HEX
+                                                  Independently retained rollback manifest
+  --plasticity-bootstrap-descriptor PATH          Existing plasticity owner descriptor
+  --plasticity-bootstrap-descriptor-digest HEX    Expected plasticity descriptor digest
+  --intuition-policy-bootstrap-descriptor PATH    Existing intuition policy owner descriptor
+  --intuition-policy-bootstrap-descriptor-digest HEX
+                                                  Expected intuition policy descriptor digest
+  --retrieval-bootstrap-descriptor PATH           Existing retrieval owner descriptor
+  --retrieval-bootstrap-descriptor-digest HEX     Expected retrieval descriptor digest
+  --retrieval-learning-descriptor PATH            Existing retrieval learning descriptor
+  --retrieval-learning-descriptor-digest HEX      Expected retrieval learning digest
+
+Offline maintenance:
+  --prepare-evidence-recovery-image initialize|migrate --fleet-root PATH --agent-id ID --generation N
+
+Ordinary daemon environment:
+  HEPTA_FLEET_ROOT, HEPTA_AGENT_ID, HEPTA_AGENT_GENERATION,
+  HEPTA_AGENT_HOME, HEPTA_AGENT_RUN_ROOT, CODEX_HOME.
+  The current directory must match the registered agent workspace.
+
+AuthBus trust/checkpoint, evidence frontier/trust, and each descriptor/digest
+must be supplied together. The seven intelligence authority options form one group.
+Evidence frontier and signer trust are required before owner recovery.
+Explicit production profiles retain their profile-specific admission options.
+";
+
 fn main() -> anyhow::Result<()> {
     codex_arg0::dispatch_helper_mode();
+    // Only the daemon's bare help is environment-independent. Helper aliases
+    // and reserved argv1 dispatches must retain their existing arg0 path.
+    let mut help_args = std::env::args_os();
+    let argv0 = help_args.next().unwrap_or_default();
+    let daemon_name = Path::new(&argv0).file_name().is_some_and(|name| {
+        matches!(
+            name.to_str(),
+            Some(
+                "codex-hepta-agentd"
+                    | "codex-hepta-agentd.exe"
+                    | "hepta-agentd"
+                    | "hepta-agentd.exe"
+            )
+        )
+    });
+    if daemon_name
+        && help_args
+            .next()
+            .is_some_and(|arg| arg == "--help" || arg == "-h")
+        && help_args.next().is_none()
+    {
+        print!("{USAGE}");
+        return Ok(());
+    }
     let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
     if arguments
         .first()
@@ -53,6 +124,8 @@ fn main() -> anyhow::Result<()> {
             let mut intelligence_authority_initial_manifest_digest = None;
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+            let mut intuition_bootstrap_descriptor: Option<PathBuf> = None;
+            let mut intuition_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut retrieval_bootstrap_descriptor: Option<PathBuf> = None;
             let mut retrieval_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut retrieval_learning_descriptor: Option<PathBuf> = None;
@@ -94,6 +167,21 @@ fn main() -> anyhow::Result<()> {
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
                         })?);
+                } else if flag == "--intuition-policy-bootstrap-descriptor" {
+                    anyhow::ensure!(
+                        intuition_bootstrap_descriptor.is_none(),
+                        "duplicate --intuition-policy-bootstrap-descriptor"
+                    );
+                    intuition_bootstrap_descriptor = Some(path.into());
+                } else if flag == "--intuition-policy-bootstrap-descriptor-digest" {
+                    anyhow::ensure!(
+                        intuition_bootstrap_descriptor_digest.is_none(),
+                        "duplicate --intuition-policy-bootstrap-descriptor-digest"
+                    );
+                    let value = path.into_string().map_err(|_| {
+                        anyhow::anyhow!("intuition policy descriptor digest must be UTF-8")
+                    })?;
+                    intuition_bootstrap_descriptor_digest = Some(value.parse::<Digest32>()?);
                 } else if flag == "--retrieval-bootstrap-descriptor" {
                     anyhow::ensure!(
                         retrieval_bootstrap_descriptor.is_none(),
@@ -320,6 +408,24 @@ fn main() -> anyhow::Result<()> {
                 (None, None) => {}
                 _ => anyhow::bail!(
                     "--evidence-recovery-frontier-file and --evidence-recovery-frontier-trust-file must be supplied together"
+                ),
+            }
+
+            match (
+                intuition_bootstrap_descriptor,
+                intuition_bootstrap_descriptor_digest,
+            ) {
+                (Some(path), Some(expected_digest)) => {
+                    let bootstrap = load_intuition_policy_process_bootstrap_v1(
+                        &path,
+                        expected_digest,
+                        config.identity(),
+                    )?;
+                    config = config.with_intuition_policy_host(bootstrap.into_host())?;
+                }
+                (None, None) => {}
+                _ => anyhow::bail!(
+                    "--intuition-policy-bootstrap-descriptor and its digest must be supplied together"
                 ),
             }
 

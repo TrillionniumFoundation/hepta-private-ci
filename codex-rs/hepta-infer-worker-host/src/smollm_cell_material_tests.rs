@@ -19,7 +19,12 @@ fn measured_bytes_reproduce_independent_native_cell_and_release_vectors() {
         [1, 2, 3, 4, 5].map(|n| Digest32::from_array([n; 32])),
     )
     .unwrap();
-    let (size, sha, chunks) = wire::measure(Cursor::new(b"pinned-cell\n"), 12).unwrap();
+    let (size, sha, chunks) = wire::measure(
+        Cursor::new(b"pinned-cell\n"),
+        /*maximum*/ 12,
+        /*execution*/ None,
+    )
+    .unwrap();
     let cell = wire::manifest(&context, size, sha, &chunks);
     assert_eq!(hex(&cell), CELL);
     let id = wire::verify(wire::ManifestKind::Cell, CELL, &cell, CELL_ID).unwrap();
@@ -83,7 +88,12 @@ fn every_wire_byte_tail_truncation_context_and_chunk_change_rejects() {
 #[test]
 fn bounded_streaming_retains_chunk_boundaries_and_refuses_excess_or_empty() {
     let payload = vec![7; 1024 * 1024 + 13];
-    let (size, sha, chunks) = wire::measure(Cursor::new(&payload), payload.len() as u64).unwrap();
+    let (size, sha, chunks) = wire::measure(
+        Cursor::new(&payload),
+        payload.len() as u64,
+        /*execution*/ None,
+    )
+    .unwrap();
     assert_eq!(
         (size, sha, chunks),
         (
@@ -95,8 +105,22 @@ fn bounded_streaming_retains_chunk_boundaries_and_refuses_excess_or_empty() {
             ]
         )
     );
-    assert!(wire::measure(Cursor::new(&payload), payload.len() as u64 - 1).is_err());
-    assert!(wire::measure(Cursor::new([]), 12).is_err());
+    assert!(
+        wire::measure(
+            Cursor::new(&payload),
+            payload.len() as u64 - 1,
+            /*execution*/ None
+        )
+        .is_err()
+    );
+    assert!(
+        wire::measure(
+            Cursor::new([]),
+            /*maximum*/ 12,
+            /*execution*/ None
+        )
+        .is_err()
+    );
 }
 
 #[test]

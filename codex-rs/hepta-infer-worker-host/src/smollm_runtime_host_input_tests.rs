@@ -1,7 +1,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn protected(path: &Path, bytes: &[u8]) -> serde_json::Value {
+pub(super) fn protected(path: &Path, bytes: &[u8]) -> serde_json::Value {
     std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -13,7 +13,7 @@ fn protected(path: &Path, bytes: &[u8]) -> serde_json::Value {
     serde_json::json!({"path":path,"sha256":Digest32::of_bytes(bytes).to_string()})
 }
 
-fn host_fixture() -> (tempfile::TempDir, serde_json::Value) {
+pub(super) fn host_fixture() -> (tempfile::TempDir, serde_json::Value) {
     let directory = tempfile::tempdir().unwrap();
     let root = directory.path().canonicalize().unwrap();
     let target = protected(&root.join("target.json"), b"synthetic contract; no model");

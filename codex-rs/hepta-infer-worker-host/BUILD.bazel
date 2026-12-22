@@ -5,6 +5,7 @@ load(":joint_generation.bzl", "joint_generation_binary")
 codex_rust_crate(
     name = "hepta-infer-worker-host",
     compile_data = [
+        "fixtures/smollm-cell-tcd1-synthetic-v1.json",
         "//codex-rs/hepta-agentd:tests/support/recovery.rs",
         "src/cell_sequence_input_v1.rs",
         "src/cell_sequence_reader_v1.rs",
