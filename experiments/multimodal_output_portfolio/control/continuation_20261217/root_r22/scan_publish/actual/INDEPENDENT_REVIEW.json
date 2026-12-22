@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.SCAN_PUBLISH_01.independent-actual-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "verdict": "PASS_ACTUAL_FIXED_FUNCTION_QUALIFICATION",
+  "blocking_evidence_defect_found": false,
+  "requested_action": "ROOT may publish the independently qualified version with this actual evidence. Preserve original research archive paths, the original failed counterexamples, and raw output artifacts. This receipt does not mutate a ref.",
+  "execution": {
+    "owner": "ROOT",
+    "reported_provider_job": "1a29c8307c1-d253-86b5",
+    "provider_status_source": "ROOT reports actual H succeeded exit 0, durable complete; this reviewer makes no independent H request",
+    "native_result": {
+      "bytes": 87731,
+      "sha256": "041265d9acde6cba4dfb5d16eb36c1948f28fe6b711aead3d78d0e0a74980995",
+      "git_blob": "bd649962ded05976e439caf530ecf347a1b27c14"
+    },
+    "manifest": {
+      "bytes": 34432,
+      "sha256": "e3f50f780749226cb76f35e3e0f32a4131ec239aca771fc66ea54d9fa963f5ca",
+      "git_blob": "34eb01e9fd8008a29dc9ed33313dae897d6a1475"
+    },
+    "raw_input": {
+      "bytes": 882845,
+      "sha256": "f490be5b358bf8d55c233acff474bfbbeceb1d5923f5159e012a92424e6791e4",
+      "git_blob": "a51c6c1df16acc23bbb75f10b2ca2842ec612e07"
+    },
+    "submitted_request": {
+      "bytes": 937880,
+      "sha256": "c863628aa49fadabdaf714e2cc97d6a7b744b5f9bfe53584093dee45e8ee5297",
+      "git_blob": "19d62ca2fafb1af7436b24356725984ffd103081"
+    },
+    "work_wall_seconds": 6.9002517878543586,
+    "publication_wall_seconds": 6.90946379583329,
+    "parent_cpu_seconds": 0.278848797,
+    "reaped_children_cpu_seconds": 0.409504
+  },
+  "independent_evidence": {
+    "checker": {
+      "bytes": 11904,
+      "sha256": "e844ed2e6f6909485b5ee7a1e8d3f3de199f140fc8304e08dd2ff6314ed6db8d",
+      "git_blob": "a2e293b7ee150fded7393561edfa93d819987954",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 63791,
+      "sha256": "0168d15206724be48e5c23838dbc5ad59bff38ebe6f10292f57ede170fbeffdb",
+      "git_blob": "7ed2c8e8203c48034a31aeeccea3cf871aba8a12",
+      "normal_fullfetch": true
+    },
+    "checks": 517,
+    "all_passed": true,
+    "all_originals": 135,
+    "all_original_bytes": 2753446,
+    "all_originals_text": true,
+    "binary_exclusions": 0,
+    "complete_whole_bytes_verified": true,
+    "full_original_identity_fields": [
+      "UTF-8 byte length",
+      "SHA-256 content digest",
+      "Git blob identity"
+    ],
+    "received_by": "Full ordinary Git fetches of ROOT-preserved H originals",
+    "readback_of_new_peer_artifacts": "ordinary Git create plus complete readback",
+    "fixture_files": 42
+  },
+  "source_review": {
+    "peer": {
+      "git_blob": "6023fc41f28566d9210c4cf90430b752ce6d9788",
+      "bytes": 10831,
+      "sha256": "5dccd1dab8c7c1a671aa5bc71d16f1ff750f9d44939a59c378ba347801fc3ef2"
+    },
+    "package": {
+      "git_blob": "8f19577d7eec2938d37998a4aada61c26362de40",
+      "bytes": 12889,
+      "sha256": "d61db49b955a21448d2026d1042dd35799778f0316b48d46d5c276b8bfabad39"
+    },
+    "carrier": {
+      "bytes": 24807,
+      "sha256": "7ea791f6e776afdb9f7c3046f557e0dcb1867bdea875140bcca6358ae7fdf93a",
+      "git_blob": "8d03be7802581b1fc50ce3bc8fb347ec08689a3e"
+    },
+    "worker": {
+      "bytes": 7702,
+      "sha256": "691caf8d0d84c0f61f2b794fbfd2d1abcdfc2cd7c63a3122f5d8e42ebc52434d",
+      "git_blob": "5346b2536d9536a4b2ced59ca0bbbdeb1f107200"
+    },
+    "product_patch": {
+      "git_blob": "585916511c6fef1b93392f7ca6c1efa2ed9c5aff",
+      "paths": 7,
+      "additions": 257,
+      "deletions": 6
+    },
+    "source_payloads": [
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/cloud_body.py",
+        "bytes": 21485,
+        "sha256": "bfc00dc20429680cb1004c581a47f08cf039ce06cafc8b358b839c72eae93fb4",
+        "git_blob": "e9d4f5534b9ef2398806e25b37403e02c3f8b700"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp.py",
+        "bytes": 105313,
+        "sha256": "fc69be6f32843778881117d4247774d6f5177509693897b2d76cc8a1ff7b3f87",
+        "git_blob": "7cf9b4541e8dd979ef094a6cd7b55ead8e6b9827"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/cpu_body.py",
+        "bytes": 21208,
+        "sha256": "8af7e02b054135bf0e49055f2f26fe6f542c1785dc772a956d57323300cec97c",
+        "git_blob": "08608ccf74083f850a2b9fd5b454f28bb0133562"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp_cpu.py",
+        "bytes": 105808,
+        "sha256": "d471420c44c1e8cbadfe0864b2725e6799963647b2c51b2e4b61b1a0dd4b7848",
+        "git_blob": "e3a3033d124679e391b9cfaf23a01150d218c187"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/reduced_cpu_body.py",
+        "bytes": 20959,
+        "sha256": "1445fb72a5a0df39e773a27c40fec8b575ffc3f3ef29d6bb31329e689863002e",
+        "git_blob": "28c9bd445ac3f9add416690be365f137196afc75"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_reduced_scan_bp_cpu.py",
+        "bytes": 107238,
+        "sha256": "7276a78505df1f4a7c5296a2c725e15daa6d7d6ea9e75ee427dd3aed103bde66",
+        "git_blob": "45e430b51d34d236a7dc71de2fb71c17665bef76"
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/test_atomic_publication.py",
+        "bytes": 11030,
+        "sha256": "aa4fdc360971d0bbeed64664f1a868450fea7df813f398cdd7bb8e87caeae6c1",
+        "git_blob": "e4f3ee0cb4b950b08cf79e43ee713b144dfbe801"
+      }
+    ]
+  },
+  "actual_methods_and_subtests": [
+    {
+      "phase": "old_positive",
+      "methods": 2,
+      "successful_methods": 2,
+      "failed_subtests": 0,
+      "subtests": 12,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "phase": "old_negative",
+      "methods": 1,
+      "successful_methods": 0,
+      "failed_subtests": 6,
+      "subtests": 6,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "phase": "after",
+      "methods": 3,
+      "successful_methods": 3,
+      "failed_subtests": 0,
+      "subtests": 18,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "count_interpretation": {
+    "method_executions": 6,
+    "source_subtests": 36,
+    "old_positive": 12,
+    "old_negative": 6,
+    "after_positive": 18,
+    "independent_defects": 1,
+    "affected_writer_sites": 6,
+    "meaning": "The three methods are exercised across phase-specific selections. Six negative subtests instantiate the same final-name publication race across six source sites, not six distinct defects."
+  },
+  "old_semantic_counterexample": {
+    "methods": 1,
+    "subtests": 6,
+    "method_name": "test_reader_never_observes_unpublished_json",
+    "returncode": 1,
+    "each_exception_type": "AssertionError",
+    "each_exact_sentinel": "SCAN-PUBLISH-01 actual reader decoded empty final name before writer publication",
+    "actual_observation": {
+      "early_final_exists": true,
+      "early_final_bytes": 0,
+      "early_final_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_reader_waited_before_release": false,
+      "actual_reader_error": "JSONDecodeError",
+      "threads_joined": true
+    },
+    "causal_scope": "A bounded serialization barrier lets the original reader observe the final name after the original open('xb') and before the real write. Actual reader JSON parsing fails on the zero-byte snapshot. After release and join, the retained final fixture is complete, so the retained final file must not be described as an empty-file artifact.",
+    "complete_stderr": {
+      "git_blob": "a1b9e2313346ecbc3afd5ab073d52b180b37511a",
+      "bytes": 7128,
+      "sha256": "565fd022724f2f1be4617a30fffcc762ab10e4195e0b55b33883c5b5e0067490"
+    },
+    "unrelated_errors": 0,
+    "skips": 0,
+    "expected_failures": 0
+  },
+  "after_behavior": {
+    "methods": 3,
+    "source_subtests": 18,
+    "all_passed": true,
+    "skips": 0,
+    "concurrent": {
+      "early_final_exists": false,
+      "early_final_bytes": null,
+      "early_final_sha256": null,
+      "actual_reader_waited_before_release": true,
+      "actual_reader_error": null,
+      "threads_joined": true
+    },
+    "serial": "All six fixed functions publish the exact complete 96-byte JSON serialization, with expected pin/readback semantics.",
+    "existing_target": "All six fixed functions preserve the original 33-byte final file and reject replacement. The full 96-byte .publishing diagnostic file is retained for each rejected replacement.",
+    "fixture_count": {
+      "final_files": 36,
+      "retained_after_existing_target_temporaries": 6,
+      "total": 42
+    },
+    "publication_protocol": "Exclusive create of a sibling temporary, actual write/flush/fsync, hard-link installation of the final name with no overwrite, then unlink of the temporary. The observed filesystem supports the required hard link."
+  },
+  "execution_and_capture_bounds": {
+    "same_requested_profile": true,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "H_timeout_seconds": 100,
+    "work_seconds": 80,
+    "publication_seconds": 95,
+    "child_wall_seconds": 30,
+    "child_cpu_soft": 60,
+    "child_cpu_hard": 61,
+    "child_file_size": 16777216,
+    "child_open_files": 256,
+    "actual_commands": 20,
+    "command_capture_limit_per_stream": 1048576,
+    "whole_manifest_limit_bytes": 100663296,
+    "manifest_entry_limit": 256,
+    "all_actual_stdout_stderr_retained": true,
+    "timeouts": 0,
+    "output_limit_exceedances": 0,
+    "capture_issues": 0,
+    "returncodes": "Only the six expected old semantic subtests' worker returns 1; every other command returns 0.",
+    "total_resource_claim": "Recorded wall and process CPU times are observed. This receipt does not infer peak memory or claim a filesystem quota/strong sandbox."
+  },
+  "source_and_format": {
+    "raw_INPUT_exactly_same_as_REQUEST_stdin": true,
+    "actual_carrier_matches_requested_source": true,
+    "original_source_files": 7,
+    "original_support_files": 5,
+    "actual_control_code_files": 8,
+    "actual_after_code_files": 8,
+    "all16_code_views_after_tests_and_after_format_byte_unchanged": true,
+    "changed_paths": 7,
+    "formatted_payloads": 7,
+    "all_formatted_payload_bytes_equal_tested": true,
+    "real_formatter_argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "formatter_exit_code": 0,
+    "formatter_stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "Python_formatter_selected": false,
+    "explanation": "The actual repository format selector excludes these research Python files. The required entry was called and returned zero, with all seven payloads unchanged; this is not a claim that Python source was reformatted.",
+    "post_format_test_rerun": false,
+    "private_fixture_baseline_commit_and_tree": "Matched full actual Git command outputs; original support closure and all three changed-path sets matched."
+  },
+  "admission_scope": [
+    "The native worker executes three pinned writer function definitions and the original four reader statements through fixed AST extraction. It does not import the full model module or execute training.",
+    "The barrier wraps JSON serialization at the actual call site. It is not a neural encoder and is not evidence of shared-latent multimodal learning.",
+    "Observed atomicity covers final-name visibility during this publication protocol. Directory crash/power-loss durability, concurrent competing writers, every possible filesystem, and historical model-run failure attribution are not established.",
+    "The source has no automatic stale-temporary removal or silent retry. Existing target and retained temporary behavior remains explicit.",
+    "No historical scientific outputs or archived research sources are retroactively replaced by this qualification."
+  ],
+  "pending_scientific_goal": "Shared-latent two-arm actual training/inference remains a separate task; this product defect closure does not establish NDU portfolio feasibility or model improvement.",
+  "reviewer_actions": {
+    "H_calls": 0,
+    "provider_operations": 0,
+    "native_runs": 0,
+    "Python_or_Rust_execution": 0,
+    "model_calls": 0,
+    "dependency_installs": 0,
+    "ref_mutations": 0
+  }
+}

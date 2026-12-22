@@ -1,0 +1,171 @@
+{
+  "schema": "conditional-native-F32-bridge-budget.v1",
+  "checks": 17,
+  "status": "SUFFICIENT_CONDITIONS_ONLY_NO_KERNEL_CERTIFICATE",
+  "expanded_h_absolute_bound": [
+    "4097",
+    "4096"
+  ],
+  "feature_norm_squared_upper": [
+    "23076865",
+    "1048576"
+  ],
+  "logodds_drop_squared_upper": [
+    "207691785",
+    "134217728"
+  ],
+  "origin_and_dot_bounds": [
+    {
+      "a": 0,
+      "origin_lower": [
+        "-116575490819651",
+        "18014398509481984"
+      ],
+      "origin_upper": [
+        "-95983453059517",
+        "18014398509481984"
+      ],
+      "absolute_dot_sum_upper": [
+        "1336378426985696951",
+        "2251799813685248000"
+      ]
+    },
+    {
+      "a": 1,
+      "origin_lower": [
+        "-116581073617005",
+        "18014398509481984"
+      ],
+      "origin_upper": [
+        "-95988938243987",
+        "18014398509481984"
+      ],
+      "absolute_dot_sum_upper": [
+        "1336379124835366201",
+        "2251799813685248000"
+      ]
+    },
+    {
+      "a": 2,
+      "origin_lower": [
+        "-116578222203419",
+        "18014398509481984"
+      ],
+      "origin_upper": [
+        "-95986028781029",
+        "18014398509481984"
+      ],
+      "absolute_dot_sum_upper": [
+        "1336378768408667951",
+        "2251799813685248000"
+      ]
+    },
+    {
+      "a": 3,
+      "origin_lower": [
+        "-29144173294843",
+        "4503599627370496"
+      ],
+      "origin_upper": [
+        "-23996173208325",
+        "4503599627370496"
+      ],
+      "absolute_dot_sum_upper": [
+        "334094644320165519",
+        "562949953421312000"
+      ]
+    },
+    {
+      "a": 4,
+      "origin_lower": [
+        "1149896429323821",
+        "1125899906842624"
+      ],
+      "origin_upper": [
+        "1155044457724371",
+        "1125899906842624"
+      ],
+      "absolute_dot_sum_upper": [
+        "226993462880123911",
+        "140737488355328000"
+      ]
+    }
+  ],
+  "conditional_dot_error": [
+    "1589756682958759383992953244095485050351",
+    "356810944864685072566489035160377417762078720"
+  ],
+  "eps_dot": [
+    "1",
+    "65536"
+  ],
+  "eps_policy_tanh": [
+    "1",
+    "4096"
+  ],
+  "eps_scale": [
+    "1",
+    "4194304"
+  ],
+  "eps_raw_softmax": [
+    "1",
+    "65536"
+  ],
+  "logit_error_upper": [
+    "1633",
+    "4194304"
+  ],
+  "exact_normalization_error_upper": [
+    "6",
+    "65531"
+  ],
+  "normalized_softmax_total_error_upper": [
+    "157343771",
+    "549713870848"
+  ],
+  "total_error_approx": 0.0002862284896636831,
+  "strict_all_three_law_error_threshold": [
+    "27093655358260898623",
+    "6125471953976177983488"
+  ],
+  "threshold_approx": 0.004423113118765292,
+  "strict_slack": [
+    "1660579837085950911932357",
+    "401408302616012919435952128"
+  ],
+  "slack_approx": 0.004136884629101609,
+  "conditional_normalized_policy_upper": [
+    "95451353633521",
+    "265511799619584"
+  ],
+  "conditional_fine_physical_probability_upper": [
+    "180797739533829012468045883",
+    "583866621986927882815930368"
+  ],
+  "obligations": [
+    "Every accepted native initial/advance h coordinate has absolute value<=1+1/4096; original time coordinates are exactly(1,0) or(1/2,1/2), all four masks1.",
+    "Policy dot products obey binary32 round-to-nearest error with at most46 effective rounding steps, no reduced-precision accumulation/overflow, and total underflow error<=46*2^-126.",
+    "For |z|<=13/8+1/65536 the actual policy tanh differs from mathematical tanh by<=1/4096.",
+    "The1.5 scaling follows the stated binary32 error bound.",
+    "For every actual rounded logit vector |ell|<=3/2*(1+1/4096)+1/2^22, each finite positive raw softmax word differs from exact softmax on that same vector by<=1/65536.",
+    "Original law implementation exactly normalizes all five finite positive F32 output words. All original floors/fees/domain and output-update semantics stay fixed."
+  ],
+  "exclusions": [
+    "No actual Torch/BLAS/tanh/softmax backend/compiler is certified.",
+    "No new native/kernel/model/encoder/optimizer execution.",
+    "Finite saved72-node agreement proves no uniform kernel property; direct finite native actor bounds support only the corresponding candidate."
+  ],
+  "input_pins": {
+    "compact": {
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616",
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b"
+    },
+    "real_domain_result": {
+      "bytes": 15303,
+      "sha256": "3aa7aa1a5c483876d9c4736ecc85c557c71be5eb2a19eca6f885846c4436960e",
+      "git_blob": "c0c2ab44bee50f7d3960b1fc33e70e8356e75211",
+      "normal_fullfetch": true
+    },
+    "real_domain_peer": "6029df002c759a08c9845f0170c779375fce6a22"
+  }
+}

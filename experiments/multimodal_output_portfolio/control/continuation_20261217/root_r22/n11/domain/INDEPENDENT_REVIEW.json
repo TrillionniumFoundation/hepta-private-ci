@@ -1,0 +1,274 @@
+{
+  "schema": "hepta.N11.global-domain-independent-proof-peer.v1",
+  "status": "PASS_EXACT_REAL_PROOF_ONLY_NATIVE_F32_BRIDGE_REMAINS_OPEN",
+  "reviewer": "native_review_r20",
+  "scope": "Independent proof audit of the fixed original all-four-requested, two-refinement-event protocol; no new parameter candidate, optimizer, encoder, native or remote run.",
+  "result_reexecution": {
+    "source": {
+      "bytes": 7925,
+      "sha256": "e43d9e01c9e337040a9bafc465f11699ace696378743d6a3ce98af4d0044b1ed",
+      "git_blob": "fd3a0946a2425ac094ffdff0ffef6ca08914d63b"
+    },
+    "result": {
+      "bytes": 15303,
+      "sha256": "3aa7aa1a5c483876d9c4736ecc85c557c71be5eb2a19eca6f885846c4436960e",
+      "git_blob": "c0c2ab44bee50f7d3960b1fc33e70e8356e75211"
+    },
+    "checks": 179,
+    "all_computed_fields_exact": true,
+    "excluded_from_comparison": [
+      "externally added input_pins"
+    ]
+  },
+  "independent_algebra": {
+    "source": {
+      "bytes": 6031,
+      "sha256": "284473ee49e63b1ead44bcc1b3a118ae63691c083c672eb2cf99eccca289eb2e",
+      "git_blob": "1f39727c1b59dc621b70c79632639ad21d9dfc21",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 6550,
+      "sha256": "c5115122742084e6ad5590d2cf7ba77bd0dfc1365b786c7984848ab93944dfd7",
+      "git_blob": "52299ddac47b0d743310e27352c545ada5008ac9",
+      "normal_fullfetch": true
+    },
+    "checks": 49,
+    "method": "Separate little-endian F32 bit decoder, exact rational interval propagation with 40 Taylor terms and a 24-decimal outward grid, and separately reconstructed root bounds. This is JS exact algebra, not native policy execution."
+  },
+  "input_sources": [
+    {
+      "role": "admitted compact",
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    {
+      "role": "literal original quality floors",
+      "bytes": 1238576,
+      "sha256": "209c766d6319191f4168101390d9ff6cef47a77945c69edcec7102c140379a18",
+      "git_blob": "49520a8ef1aafd33d9cbbb77dcc064d007b6d1b7"
+    },
+    {
+      "role": "original model",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    {
+      "role": "selected-only output replacement",
+      "bytes": 10586,
+      "sha256": "978c9bdccda8f2c63d926663b2adb5460f37392c172c0e0603cb6c39d15e581a",
+      "git_blob": "ffe32fa413693cd58a51a855a6b2ca196ca908fe"
+    },
+    {
+      "role": "original codec, fee and Q32",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    {
+      "role": "original recursive NDU and all three laws",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    {
+      "role": "original exact physical action core",
+      "bytes": 28275,
+      "sha256": "6ae7c4acf611cb07c0042fc02e143035b063e71257d60b943192d31c1ad45419",
+      "git_blob": "76bcbba8c8005233c99e9fa951f1c01b3b3845fd"
+    },
+    {
+      "role": "original stop ceiling source",
+      "bytes": 10676,
+      "sha256": "5cbee021af85e469b2192cbdb3e789411a06c9e7f5895364dc9e5b7ecfa94556",
+      "git_blob": "b1161ace3c8e9a14c1d794c1d589dfafb5726ba0"
+    },
+    {
+      "role": "original stop ceiling result",
+      "bytes": 134474,
+      "sha256": "dc000200e0f6f21931a14e7cbb290746be47105bd308a9c4a5d8f9d8f8f2dbcd",
+      "git_blob": "38e29dad3927f402c112600aed0f70ad23023972"
+    }
+  ],
+  "proof_steps": [
+    {
+      "id": "feature-domain-and-center",
+      "claim": "For each candidate and each of its own reachable states, the augmented policy feature has squared norm at most 22.",
+      "proof": "The policy takes h16, t, 1-t, four requested-modality mask values equal to one, plus its bias coordinate. Initial h and every advanced h are tanh outputs, hence h_j is in [-1,1] in exact real arithmetic. Thus ||x_aug||^2 <= 16 + [t^2+(1-t)^2] + 4 + 1 <= 22. The final check compares the new policy and theta0 at the SAME candidate state h. Origin boxes cover every h in this domain, so the proof does not assume candidate and origin generators have equal h."
+    },
+    {
+      "id": "shared-parameter-metric",
+      "claim": "The full original radius 1/8 implies ||delta z||_2 <= sqrt(22)/8 for the five preactivations.",
+      "proof": "Flatten the five policy rows, each with its bias, into the original 115 coordinates. This is only a reordering of the admitted original Euclidean coordinates. Block-diagonal multiplication by x_aug has operator norm ||x_aug||_2. The policy subvector norm cannot exceed the full-parameter radius even if the generator also changes. No coordinatewise radius is substituted for the joint ball."
+    },
+    {
+      "id": "global-logodds-gradient",
+      "claim": "For any non-STOP action i, ||grad_z log(p_i/(1-p_i))||_2 <= (3/2)*sqrt(2) globally.",
+      "proof": "Let ell_j=(3/2)tanh(z_j), and w_j=exp(ell_j)/sum_{k != i}exp(ell_k) for j != i. Log odds are ell_i-logsumexp_{j != i}(ell_j). Their z-gradient has component ell'_i at i, and -w_j ell'_j elsewhere. Since 0<=ell'_j<=3/2, w_j>=0 and sum w_j=1, its squared norm is at most (9/4)(1+sum w_j^2) <=9/2. Integrating along the straight parameter segment at fixed x gives squared change at most 22*(1/64)*(9/2)=99/64, strictly below (311/250)^2."
+    },
+    {
+      "id": "origin-box-and-odds",
+      "claim": "Every exact-real non-STOP softmax probability is bounded above by 347/966 throughout the original full ball and state box.",
+      "proof": "Independent exact decoding reconstructs all five origin preactivation boxes. Non-STOP z is in [-0.006472,-0.005328] and STOP z >=1.021313. For the chosen non-STOP i, each of the three other non-STOP logits is bounded below and ell_i above; STOP has its own lower bound. Therefore D0=sum_{j != i}exp(ell_j-ell_i)>6.19. Independent outward rational Taylor enclosures prove exp(1.244)<3.47. The odds increase by at most this factor, so p/(1-p)<=347/619, hence p<=347/966<4/11. This is a global analytical bound, not a finite-node sample."
+    },
+    {
+      "id": "transcendental-enclosures",
+      "claim": "The 32-term source intervals and the independent 40-term peer intervals are outward rational enclosures.",
+      "proof": "For x in [0,3], after degree n the omitted positive tail starts at t_(n+1), and all subsequent term ratios are at most x/(n+2)<1. Thus tail<=t_(n+1)/(1-x/(n+2)). Negative arguments use reciprocal endpoints; tanh is the increasing map (e^(2x)-1)/(e^(2x)+1). Integer floor division for negative values is corrected before outward grid rounding. Every computed inequality uses BigInt rationals; Number conversion is used only for human-readable approximations."
+    },
+    {
+      "id": "three-original-laws",
+      "claim": "For every modality action under each original physical law, q_m<=5/16; every legal action, including STOP, still has probability at least 1/16.",
+      "proof": "The admitted original Python sources use exactly five legal actions. Hamilton16 has quota 11*p_m, its floor at most three under p_m<4/11, at most one remainder award, and one base count: total at most five. The continuous law is q_m=(1+11*p_m)/16. Fine64 Hamilton weights have |w_m-2^60*p_m|<=1, giving q_m<=(1+11*p_m)/16+11/2^64. Both resulting upper bounds are strictly below 5/16. Each law retains the literal base 1/16. No latent probability is confused with its physical action probability."
+    },
+    {
+      "id": "unrefined-event-probability",
+      "claim": "For each modality, its own root payload survives to the terminal output with probability at least 63/128.",
+      "proof": "Let p be its root action probability and s the root STOP probability. Conditioning on all other non-STOP root actions and innovations gives r=P(root STOP)+sum_other histories P(history)*(1-P(modality at child)). If root and child modality probabilities are <=u0,u1 and s>=s0, then r>=s+(1-u1)(1-p-s)>=(1-u1)(1-u0)+s0*u1. With u0=u1=5/16 and s0=1/16 this is 63/128. This uses neither independence of the child action from its history nor an assumption that the model always uses both events. The weaker coverage-only substitution u0=u1=3/4 gives 7/64."
+    },
+    {
+      "id": "quality-floor-backward-implication",
+      "claim": "Each original expected per-modality quality floor f_m requires q0_m>=max(0,1-(1-f_m)/(63/128)).",
+      "proof": "The actual path implementation replaces only current[action]; all unselected modes retain exactly that candidate's root bytes. Codec quality of one mode depends only on its own bytes and fixed target, and is in [0,1]. If its unchanged-event probability is r>=alpha and root quality is q0, then E[Q_m]<=r*q0+(1-r)<=1-alpha*(1-q0). Combining E[Q_m]>=f_m gives the lower bound. The argument is pointwise in the candidate: a different generator may have a different root payload, to which the same implication applies. It does not freeze the root across candidates."
+    },
+    {
+      "id": "joint-score-and-rounding",
+      "claim": "Every context's root Q32 net payoff exceeds the same original NDU continuation cap.",
+      "proof": "Joint quality is sum(q_m)/8+min(q_m)/2, increasing in each component. Substituting the four lower bounds and subtracting the original root fee 5/32 gives a lower bound on root reward. Ties-to-even nearest-grid rounding is monotone; applying the original 2^32 grid to this lower bound therefore gives a valid lower bound on root phi. The 32 literal floors are equal across all three assessed laws and remain in their original context/modality slots. The peer independently reconstructs all eight rounded lower bounds and positive gaps exactly."
+    },
+    {
+      "id": "continuation-cap",
+      "claim": "For the unchanged implicit-cubic NDU, every valid conditional continuation value is at most h^(-1)(12285/16384), approximately 0.6624659812527406.",
+      "proof": "Original codec quality is at most one, so depth-one and depth-two Q32 payoffs are at most 49/64 and 45/64. These ceilings lie exactly on the Q32 grid. Local RHS is mu-variance/4 and its derivative with respect to any leaf value v_i is p_i*[1-(v_i-mu)/2]>=p_i/2 on [0,1], so replacing leaves componentwise by these ceilings is valid. Each child's STOP probability is <=3/4 by the five original base probabilities. A public group is a positive mixture of such complete branch distributions, so its aggregate depth-one fraction p is also <=3/4. The ceiling law has mu=45/64+p/16 and variance=p*(1-p)/256. RHS derivative is (63+2*p)/1024>0, giving maximum 12285/16384. Since h(x)=9*x/8+x^3/64 is strictly increasing, the admitted exact 80-bit inverse interval is the corresponding cap."
+    },
+    {
+      "id": "precise-obstruction",
+      "claim": "The original eight floor slots cannot contain a valid candidate whose root STOP payoff is below the universal implicit-NDU continuation ceiling, under the exact-real assumptions.",
+      "proof": "The smallest reconstructed root lower bound is context 2, phi>=0.6747295302338898. Its exact gap above the cap's upper endpoint is 14825721003419973414911/1208925819614629174706176, about 0.012263548981149222. All other contexts have larger positive gaps. Thus merely changing raw inputs or generator outputs, while requiring the same literal floors, ball, two-event replacement protocol, fees and laws, cannot create the proposed hard-root region in this exact-real model. This is not a proof that no feasible candidate exists, nor a proof of a shared-parameter global optimum."
+    }
+  ],
+  "cases": [
+    {
+      "context": 0,
+      "root_phi_lower": [
+        "1682115063",
+        "2147483648"
+      ],
+      "gap": [
+        "146074367012358309507071",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 1,
+      "root_phi_lower": [
+        "3197182325",
+        "4294967296"
+      ],
+      "gap": [
+        "99054591116317011439615",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 2,
+      "root_phi_lower": [
+        "1448970633",
+        "2147483648"
+      ],
+      "gap": [
+        "14825721003419973414911",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 3,
+      "root_phi_lower": [
+        "3306949411",
+        "4294967296"
+      ],
+      "gap": [
+        "129951279091763585708031",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 4,
+      "root_phi_lower": [
+        "3061490141",
+        "4294967296"
+      ],
+      "gap": [
+        "60860636785098962726911",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 5,
+      "root_phi_lower": [
+        "3316000219",
+        "4294967296"
+      ],
+      "gap": [
+        "132498855062776204718079",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 6,
+      "root_phi_lower": [
+        "3301522865",
+        "4294967296"
+      ],
+      "gap": [
+        "128423842182794282233855",
+        "1208925819614629174706176"
+      ]
+    },
+    {
+      "context": 7,
+      "root_phi_lower": [
+        "3182235259",
+        "4294967296"
+      ],
+      "gap": [
+        "94847366062074373304319",
+        "1208925819614629174706176"
+      ]
+    }
+  ],
+  "limitations": [
+    "The uniform native F32 matmul/tanh/softmax and final exact normalization bridge is NOT proved. Finite checks on the saved 72 actor nodes do not establish the required universal bound.",
+    "The scalar margin to p=4/11 is 47/10626. To preserve all three physical-law bounds via a uniform additive normalized-softmax error, a sufficient STRICT bound is 47/10626-16/2^64, leaving room for the fine64 remainder. This is only a sufficient target; no kernel error certificate is claimed.",
+    "The recursive NDU proof applies only to candidates admitted to the original [0,1] terminal domain. Domain failures are not clipped, ignored or reclassified as successful candidates.",
+    "Root STOP dominance does not establish that a simultaneous maximum-STOP allocation is reachable within the shared 115-parameter ball or under the quality/cost constraints.",
+    "Other horizons, legal action menus, generation/update protocols, fees, quality floors or objective definitions require a fresh stated problem and fresh source/admission review. None is altered here.",
+    "This proof uses the previously admitted compact extraction of the original center and metric. The child did not rerun extraction, a model, an encoder, native tests or provider execution."
+  ],
+  "execution_record": {
+    "JS_author179": "exactly reproduced",
+    "JS_independent49": "all passed",
+    "exploratory_unrounded": {
+      "source": {
+        "bytes": 5741,
+        "sha256": "c74330dace93eb87b6fd58b732863235b5769f5c986c84f1c2ab2e69852dfd76",
+        "git_blob": "f35a148d7e240181e8509eed9310a8e231829ac8",
+        "normal_fullfetch": true
+      },
+      "status": "Terminated while running, after first 31-second yield and subsequent 1-second wait, to avoid unnecessarily growing exact rational denominators. No result or model claim was made. Superseded by outward 24-decimal intervals."
+    },
+    "earlier_peer_label_refinement": {
+      "source": "979b614d76ba378cbcb544cc299c4193eaca47f5",
+      "result": "f49803323d49ca4522a1de2e036d78d41556f83f",
+      "reason": "Renamed the raw softmax margin and added the tiny fine64 allowance so it is not mislabeled as a sufficient common three-law bridge."
+    },
+    "native_runs": 0,
+    "model_runs": 0,
+    "encoder_runs": 0,
+    "provider_actions": 0,
+    "H_calls": 0,
+    "ref_mutations": 0
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "CE_methods_counted": 0,
+  "all_passed": true,
+  "cases": 35,
+  "compiler_fit_proven": false,
+  "fixtures": {
+    "bytes": 37773,
+    "git_blob": "c74d1dee2189ed04891674e6187d4e0cc3263f49",
+    "sha256": "bd22bc745f7037729b41b27403a8260dccd71c50d96e477ed22a35242bebe939"
+  },
+  "negative_ValueError_rejections": 31,
+  "positive_passes": 4,
+  "rows": [
+    {
+      "expected_pass": true,
+      "input_kind": "ascii_text",
+      "name": "one_complete_fixed_block",
+      "passed": true,
+      "summary": {
+        "compiler_success_or_memory_fit_inferred": false,
+        "complete_startup_blocks": 1,
+        "every_environment_source_exact": true,
+        "every_later_source_explicitly_empty": true,
+        "option_records": 4,
+        "raw_stderr_bytes": 682,
+        "required_effective_options": {
+          "abort_conf": "true",
+          "confirm_conf": "true",
+          "narenas": "1",
+          "retain": "false"
+        },
+        "schema": "CE01.jemalloc-confirmation.v1",
+        "source_records": 5
+      }
+    },
+    {
+      "expected_pass": true,
+      "input_kind": "ascii_text",
+      "name": "compiler_diagnostics_outside_complete_block",
+      "passed": true,
+      "summary": {
+        "compiler_success_or_memory_fit_inferred": false,
+        "complete_startup_blocks": 1,
+        "every_environment_source_exact": true,
+        "every_later_source_explicitly_empty": true,
+        "option_records": 4,
+        "raw_stderr_bytes": 744,
+        "required_effective_options": {
+          "abort_conf": "true",
+          "confirm_conf": "true",
+          "narenas": "1",
+          "retain": "false"
+        },
+        "schema": "CE01.jemalloc-confirmation.v1",
+        "source_records": 5
+      }
+    },
+    {
+      "expected_pass": true,
+      "input_kind": "ascii_text",
+      "name": "two_complete_sequential_blocks",
+      "passed": true,
+      "summary": {
+        "compiler_success_or_memory_fit_inferred": false,
+        "complete_startup_blocks": 2,
+        "every_environment_source_exact": true,
+        "every_later_source_explicitly_empty": true,
+        "option_records": 8,
+        "raw_stderr_bytes": 1364,
+        "required_effective_options": {
+          "abort_conf": "true",
+          "confirm_conf": "true",
+          "narenas": "1",
+          "retain": "false"
+        },
+        "schema": "CE01.jemalloc-confirmation.v1",
+        "source_records": 10
+      }
+    },
+    {
+      "expected_pass": true,
+      "input_kind": "ascii_text",
+      "name": "earlier_settings_are_explicitly_overridden",
+      "passed": true,
+      "summary": {
+        "compiler_success_or_memory_fit_inferred": false,
+        "complete_startup_blocks": 1,
+        "every_environment_source_exact": true,
+        "every_later_source_explicitly_empty": true,
+        "option_records": 7,
+        "raw_stderr_bytes": 865,
+        "required_effective_options": {
+          "abort_conf": "true",
+          "confirm_conf": "true",
+          "narenas": "1",
+          "retain": "false"
+        },
+        "schema": "CE01.jemalloc-confirmation.v1",
+        "source_records": 5
+      }
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_missing_or_incomplete_startup",
+      "name": "no_block",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_missing_or_incomplete_startup",
+      "name": "only_compiler_diagnostics",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "missing_source1",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "missing_source2",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_missing_or_incomplete_startup",
+      "name": "missing_later_source5",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_malformed_or_truncated_line",
+      "name": "truncated_last_allocator_line",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_later_source_nonempty",
+      "name": "source5_nonempty_retain_override",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_later_source_nonempty",
+      "name": "source5_disables_logging_then_overrides",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_later_source_nonempty",
+      "name": "source5_whitespace_is_not_empty",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_source_mismatch",
+      "name": "different_environment_literal",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "wrong_environment_variable_label",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "missing_one_required_setting",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "wrong_required_setting",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "reordered_environment_settings",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "duplicate_environment_setting",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "extra_environment_setting",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "reordered_source_headers",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "duplicate_source1_before_completion",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_interrupted_startup",
+      "name": "interrupted_startup_with_warning",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_unknown_or_outside_option",
+      "name": "unknown_allocator_warning",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_unknown_or_outside_option",
+      "name": "option_after_closed_block",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_unknown_or_outside_option",
+      "name": "option_before_any_block",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_missing_or_incomplete_startup",
+      "name": "complete_then_incomplete_second_block",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_environment_option_sequence",
+      "name": "second_block_mismatched_setting",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_malformed_or_truncated_line",
+      "name": "misaligned_allocator_prefix",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "unknown_source6_after_completion",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_invalid_whole_log",
+      "name": "NUL_byte_in_whole_log",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "python_str",
+      "message": "jemalloc_confirmation_invalid_whole_log",
+      "name": "nonbytes_input",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "repeat_ascii",
+      "message": "jemalloc_confirmation_invalid_whole_log",
+      "name": "whole_log_over_1MiB",
+      "passed": true,
+      "rejected_with": "ValueError"
+    },
+    {
+      "expected_pass": false,
+      "input_kind": "ascii_text",
+      "message": "jemalloc_confirmation_source_order_or_label",
+      "name": "source5_missing_distinct_closing_quote",
+      "passed": true,
+      "rejected_with": "ValueError"
+    }
+  ],
+  "schema": "CE01.jemalloc-native-parser-fixture-qualification.v1",
+  "source": {
+    "bytes": 5253,
+    "git_blob": "0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1",
+    "sha256": "4cc43064f21be79be21363acb5d20f1af5338c064579e51aa161643f69e436c6"
+  }
+}

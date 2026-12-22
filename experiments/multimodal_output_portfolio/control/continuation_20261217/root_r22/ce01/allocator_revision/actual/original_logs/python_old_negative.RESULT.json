@@ -1,0 +1,146 @@
+{
+  "arm": "control",
+  "collected_ids": [
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate",
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved",
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets"
+  ],
+  "errors": 4,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets"
+    },
+    {
+      "event": "failure",
+      "exception_message": "\nNot equal to tolerance rtol=0, atol=1e-12\nCE01 common-offset invariance\nMismatched elements: 4 / 4 (100%)\nMax absolute difference among violations: 2.30258509\nMax relative difference among violations: 1.\n ACTUAL: array([2.302585, 4.      , 0.      , 4.      ])\n DESIRED: array(2.302585)",
+      "exception_type": "AssertionError",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py\", line 22, in test_uniform_loss_is_invariant_to_finite_common_offsets\n    np.testing.assert_allclose(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        values,\n        ^^^^^^^\n    ...<3 lines>...\n        err_msg=\"CE01 common-offset invariance\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3/dist-packages/numpy/testing/_private/utils.py\", line 1711, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         verbose=verbose, header=header, equal_nan=equal_nan,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         strict=strict)\n                         ^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/numpy/testing/_private/utils.py\", line 919, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=0, atol=1e-12\nCE01 common-offset invariance\nMismatched elements: 4 / 4 (100%)\nMax absolute difference among violations: 2.30258509\nMax relative difference among violations: 1.\n ACTUAL: array([2.302585, 4.      , 0.      , 4.      ])\n DESIRED: array(2.302585)\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets"
+    },
+    {
+      "event": "start",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate"
+    },
+    {
+      "event": "failure",
+      "exception_message": "np.True_ is not false : CE01 equal distributions passed the strict candidate CE gate",
+      "exception_type": "AssertionError",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 669, in run\n    self._callTestMethod(testMethod)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 615, in _callTestMethod\n    result = method()\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py\", line 34, in test_equal_distributions_do_not_pass_the_candidate_ce_gate\n    self.assertFalse(\n    ~~~~~~~~~~~~~~~~^\n        after < before - 1e-10,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n        \"CE01 equal distributions passed the strict candidate CE gate\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/unittest/case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: np.True_ is not false : CE01 equal distributions passed the strict candidate CE gate\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate"
+    },
+    {
+      "event": "start",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets"
+    },
+    {
+      "event": "subtest",
+      "exception_message": "saved CE mismatch",
+      "exception_type": "ValueError",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets",
+      "parameters": {
+        "shift": 1073741824.0
+      },
+      "subtest_id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets (shift=1073741824.0)",
+      "successful": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 565, in subTest\n    yield\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 50, in test_saved_metric_is_invariant_to_finite_common_offsets\n    self.verify_uniform_head(shift)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 37, in verify_uniform_head\n    actual = _saved_metrics(\n        table.getvalue().encode(\"utf-8\"), labels, parameters, reported, validation\n    )\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 74, in _saved_metrics\n    _require(math.isfinite(reported[\"mean_ce\"]) and\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             abs(mean_ce - reported[\"mean_ce\"]) <= validation[\"saved_ce_absolute_tolerance\"],\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"saved CE mismatch\")\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 26, in _require\n    raise ValueError(message)\nValueError: saved CE mismatch\n"
+    },
+    {
+      "event": "subtest",
+      "exception_message": "saved CE mismatch",
+      "exception_type": "ValueError",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets",
+      "parameters": {
+        "shift": 1.8014398509481984e+16
+      },
+      "subtest_id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets (shift=1.8014398509481984e+16)",
+      "successful": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 565, in subTest\n    yield\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 50, in test_saved_metric_is_invariant_to_finite_common_offsets\n    self.verify_uniform_head(shift)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 37, in verify_uniform_head\n    actual = _saved_metrics(\n        table.getvalue().encode(\"utf-8\"), labels, parameters, reported, validation\n    )\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 74, in _saved_metrics\n    _require(math.isfinite(reported[\"mean_ce\"]) and\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             abs(mean_ce - reported[\"mean_ce\"]) <= validation[\"saved_ce_absolute_tolerance\"],\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"saved CE mismatch\")\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 26, in _require\n    raise ValueError(message)\nValueError: saved CE mismatch\n"
+    },
+    {
+      "event": "subtest",
+      "exception_message": "saved CE mismatch",
+      "exception_type": "ValueError",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets",
+      "parameters": {
+        "shift": 3.602879701896397e+16
+      },
+      "subtest_id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets (shift=3.602879701896397e+16)",
+      "successful": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 565, in subTest\n    yield\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 50, in test_saved_metric_is_invariant_to_finite_common_offsets\n    self.verify_uniform_head(shift)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 37, in verify_uniform_head\n    actual = _saved_metrics(\n        table.getvalue().encode(\"utf-8\"), labels, parameters, reported, validation\n    )\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 74, in _saved_metrics\n    _require(math.isfinite(reported[\"mean_ce\"]) and\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             abs(mean_ce - reported[\"mean_ce\"]) <= validation[\"saved_ce_absolute_tolerance\"],\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"saved CE mismatch\")\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 26, in _require\n    raise ValueError(message)\nValueError: saved CE mismatch\n"
+    },
+    {
+      "event": "subtest",
+      "exception_message": "saved CE mismatch",
+      "exception_type": "ValueError",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets",
+      "parameters": {
+        "shift": -3.602879701896397e+16
+      },
+      "subtest_id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets (shift=-3.602879701896397e+16)",
+      "successful": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.14/unittest/case.py\", line 565, in subTest\n    yield\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 50, in test_saved_metric_is_invariant_to_finite_common_offsets\n    self.verify_uniform_head(shift)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py\", line 37, in verify_uniform_head\n    actual = _saved_metrics(\n        table.getvalue().encode(\"utf-8\"), labels, parameters, reported, validation\n    )\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 74, in _saved_metrics\n    _require(math.isfinite(reported[\"mean_ce\"]) and\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             abs(mean_ce - reported[\"mean_ce\"]) <= validation[\"saved_ce_absolute_tolerance\"],\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"saved CE mismatch\")\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py\", line 26, in _require\n    raise ValueError(message)\nValueError: saved CE mismatch\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 2,
+  "input_sha256": "4eab27acbf1b1bcd197bec3328a4d602e05edc0cf2f020396df99da2507cd552",
+  "module_origins": {
+    "audit_direct_common": {
+      "bytes": 6778,
+      "git_blob": "342e18c28ff8f2faae2867dce02587b7ab9abcb9",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/audit_direct_common.py",
+      "sha256": "5bdab4ecb5e466b47e078c45aa937bee5f7482c4420db31d7dc1a5e748c29adf"
+    },
+    "feedback_parent": {
+      "bytes": 20392,
+      "git_blob": "0c6592579be755503ec727a3df11d520ab8fd89d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "sha256": "4ea0886017372e3ab78385e1f9dc92b21fcbf4a8009413136ba16eb9ae722f23"
+    },
+    "test_audit_cross_entropy": {
+      "bytes": 1438,
+      "git_blob": "815038a9467c6f4004b1fdfd676720d8a4e35c9d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py",
+      "sha256": "3927b5bf9bc47574432b32fcd4ec8db1cf2e57fb51562bc16abf15edd7e91743"
+    },
+    "test_feedback_saved_metrics": {
+      "bytes": 1842,
+      "git_blob": "63a79c3be43f07737954c12d1fff89f3b1a8dbfc",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py",
+      "sha256": "17aad887840dd5eced04707fbb6fa4a45e9c4b216a637b99d724b441902ee57b"
+    }
+  },
+  "numpy_module": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+  "numpy_version": "2.3.5",
+  "phase": "old_negative",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "requested_ids": [
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets",
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets"
+  ],
+  "schema": "hepta.R21.CE01.python-worker.v1",
+  "scope": "Unmodified real test calls; no function monkeypatch, archive, model, or data-set execution.",
+  "skips": 0,
+  "successes": 0,
+  "testsRun": 3,
+  "unexpected_successes": 0,
+  "wall_seconds": 0.06201513693667948,
+  "wasSuccessful": false,
+  "worker_exit_code": 1
+}

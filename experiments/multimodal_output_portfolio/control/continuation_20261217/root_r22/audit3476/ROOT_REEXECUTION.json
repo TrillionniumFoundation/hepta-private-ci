@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.R22.fixed22e9.ROOT3476-audit-replay.v1",
+  "status": "PASS_FIXED_SNAPSHOT_SOURCE_AND_RETAINED_RECORDS_ONLY",
+  "delivery": {
+    "bytes": 9096,
+    "sha256": "fbcd90d580c8f3f33bfeddf1e0f92954e96730c0f89bd1428570944881fe97b7",
+    "git_blob": "9979e788f50de0b20f8bb2952149109c5d9218eb"
+  },
+  "prior_index": {
+    "bytes": 1248408,
+    "sha256": "57a5fb55da67393f831e3b597e51d90ec4ea60660ce874423a998edbb42755b0",
+    "git_blob": "edb1ae731b25248ebd87e174bfbbd37f9fe65c3f"
+  },
+  "current_index": {
+    "bytes": 1242224,
+    "sha256": "a9a610a573c7311b3088acee665bb4ae8ce313af3687353f490cc6181bd4971a",
+    "git_blob": "a8310754b25c49c32032ddc8bc40f38ad3908b9e"
+  },
+  "fixed_tree_replay": {
+    "schema": "hepta.R21.fixed-extra-dependency-binding.v1",
+    "source_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+    "source_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+    "checks": 174,
+    "trees_checked": 5,
+    "rows": [
+      {
+        "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+        "git_blob": "0010eba03114e207b19a000f76a13d50db6d73af",
+        "mode": "100644",
+        "bytes": 4953,
+        "steps": [
+          {
+            "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+            "entry": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+          },
+          {
+            "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+            "entry": "hcsn",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+          },
+          {
+            "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+            "entry": "qvi_sensitivity_20261221",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc"
+          },
+          {
+            "tree": "b9a4e1245ffc7a93e6e18a183c60a2c05f82adbc",
+            "entry": "training_common.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0010eba03114e207b19a000f76a13d50db6d73af"
+          }
+        ]
+      },
+      {
+        "path": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+        "git_blob": "212259254c0487adca24f95091c1f1bc14d95e67",
+        "mode": "100644",
+        "bytes": 6494,
+        "steps": [
+          {
+            "tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+            "entry": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6b375d00dd6383609cb9b15c96e03b35baabf374"
+          },
+          {
+            "tree": "6b375d00dd6383609cb9b15c96e03b35baabf374",
+            "entry": "hcsn",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "616e5c67b1b2426cc938b06a431b863232deb569"
+          },
+          {
+            "tree": "616e5c67b1b2426cc938b06a431b863232deb569",
+            "entry": "inverse_force_20261221",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "58191f6267f7ee31badaf9697a65d7771adde63e"
+          },
+          {
+            "tree": "58191f6267f7ee31badaf9697a65d7771adde63e",
+            "entry": "inverse_force.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "212259254c0487adca24f95091c1f1bc14d95e67"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage_replay": {
+    "schema": "hepta.R21.semantic-batch4.increment-check.v1",
+    "checks": 13932,
+    "prior_rows": 3461,
+    "inherited_identical": 3461,
+    "new_semantic_rows": 15,
+    "new_changed_rows": 13,
+    "new_unchanged_actual_dependencies": 2,
+    "current_rows": 3476,
+    "denominator": 15206,
+    "remaining": 11730,
+    "changed_total": 782,
+    "changed_reviewed": 112,
+    "changed_pending": 670,
+    "recognized_sources": 156,
+    "recognized_sources_reviewed": 89,
+    "recognized_sources_pending": 67,
+    "native_runs": 0,
+    "all_repository_audit_complete": false
+  },
+  "feedback_retained_record_replay": {
+    "schema": "hepta.R21.feedback-fixed-record-binding.v1",
+    "checks": 46,
+    "seal_entries": 7,
+    "current_matches": 6,
+    "current_mismatches": 1,
+    "archived_manifest_reports_all_original_seals": true,
+    "old_training_common_bytes": 5014,
+    "current_training_common_bytes": 4953,
+    "archived_source_bytes_independently_extracted": false,
+    "exact_new_forward_count": 2519,
+    "chosen_factor": -1,
+    "reported_fit_ce_decrease": 0.00016551064291736584,
+    "parent_end_to_end_duration_unknown": true,
+    "native_runs": 0,
+    "models_run": 0,
+    "scope": "Exact retained-record/source consistency; not fresh model or nested-archive execution."
+  },
+  "whole_new_sources": [
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+      "bytes": 4893,
+      "sha256": "6673c2afbdce386b1460c2aadfb2d1ef08aabe1af242bc2b155bc97e03eea30b",
+      "git_blob": "8a52571f27127d6399dc73ac3e2bc630b666da12"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse_phase.rs",
+      "bytes": 2554,
+      "sha256": "92db7a2965e58998db0013b5b50d5deacc46dffc684e56f4e1944fe2990ff537",
+      "git_blob": "0270f15988b93179bb38e8828689dd0c61c9c24f"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse.rs",
+      "bytes": 6663,
+      "sha256": "e538cec23cc2b3089c25af5b225c186661c477ae82dc9928a0ec505d55ec1a0f",
+      "git_blob": "0f21c4e3bef923ff8e7d4cd9d19b1d5c25625dec"
+    },
+    {
+      "path": "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+      "bytes": 10425,
+      "sha256": "8359cf5ee4edd65c6a9a2a56dfe85be061be1f75a1f47c2d2737f29f5e91f9cc",
+      "git_blob": "98e537bd1702fb16e005ab447e2636bba790432f"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/verify.rs",
+      "bytes": 10274,
+      "sha256": "7754b4e8377dc342b1b22145488a1a08bb7f0f83e45a8c1fb096d874c1fb0f5e",
+      "git_blob": "4b11bd5aaadbf4f1f83542ca951bd196bce82326"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/local_checks.rs",
+      "bytes": 14831,
+      "sha256": "f0ef0791831b5668b94058d04928309fa1ba82527be343fadded177685aaf0d9",
+      "git_blob": "15a354195ab2173aab0af8725769e7bfa23df7f7"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/pilot.rs",
+      "bytes": 8676,
+      "sha256": "01bdf3bddcfa14b53d66464dd7a44e7ad303a9de928ec10d09be895685b2b451",
+      "git_blob": "587b258d85d56c9c1b4d694ecf89fb3b22f9c109"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "bytes": 14107,
+      "sha256": "cfc51e4868a2346fbb2b00f597bbf9742fc8ac96810b10adc43bf1d2796b197b",
+      "git_blob": "5ca03daefe6851125dee5319d7920cbca1e9afd5"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/PROTOCOL.json",
+      "bytes": 8515,
+      "sha256": "cca9b1638d145d24ce8662fb6303526a1f61a60967dc3de1b40c3d64b04b53bd",
+      "git_blob": "b3246923385d5634bcc792d81531b58628c3c70a"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "bytes": 4953,
+      "sha256": "b23015a2ba27fd0059d65ed01a9ca943a4d3e277eb6eb9b41d0eaa0241225c97",
+      "git_blob": "0010eba03114e207b19a000f76a13d50db6d73af"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "bytes": 6494,
+      "sha256": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422",
+      "git_blob": "212259254c0487adca24f95091c1f1bc14d95e67"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/analysis/decompose.py",
+      "bytes": 13767,
+      "sha256": "31d95557c2565274e2e1ee60637ca22aaeb3522f1a9ff80a92d7f0a86e78f70f",
+      "git_blob": "63d7e38662645bae6d5edca51c68349a19dcf664"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/analysis/exact_gram.py",
+      "bytes": 7723,
+      "sha256": "4a049dfc3c6411b1dc9cff7e1664279268b0eda2248b2d31e8758703bfa07f4e",
+      "git_blob": "3daf48bc29eba0fab9158a30aeb5533dccd60cfe"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/EXECUTION.json",
+      "bytes": 5485,
+      "sha256": "625d2cd6c9089d023d767cc4427f790687888cbb8f637be0a05436e0ee8ca2ec",
+      "git_blob": "54339caf9547728e050624f8fa370a7423aabe29"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/RESULTS.json",
+      "bytes": 18191,
+      "sha256": "28ae0f4133c027f58ce67ceb6a7aeefcc29c68cf93856f8c579304c119cd5228",
+      "git_blob": "5e1c62a35541e291dc89a94fd4ae7c4981373d3b"
+    }
+  ],
+  "whole_repository_complete": false,
+  "new_model_runs": 0
+}

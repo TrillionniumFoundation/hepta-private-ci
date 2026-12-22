@@ -1,0 +1,127 @@
+{
+  "spec": {
+    "schema": "hepta.raw-preregistration.v1",
+    "study_id": "PENDING_NEW_RAW_STUDY",
+    "phase": "structural",
+    "old_results_unchanged": true,
+    "model": {
+      "origin_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "common_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "radius_squared": [
+        "1",
+        "64"
+      ],
+      "real_geometry_certificate_sha256": "3aa7aa1a5c483876d9c4736ecc85c557c71be5eb2a19eca6f885846c4436960e",
+      "source_sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "parameter_mask_sha256": null,
+      "source_review_sha256": null
+    },
+    "control": {
+      "kind": "legacy_two_single",
+      "horizon": 2,
+      "update_sets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        []
+      ],
+      "time_feature": "remaining/2",
+      "ndu_evaluation_epochs": 2,
+      "internal_forward_steps": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "pricing": {
+      "kind": "deterministic_depth_fees",
+      "depth_fees": [
+        [
+          "5",
+          "32"
+        ],
+        [
+          "15",
+          "64"
+        ],
+        [
+          "19",
+          "64"
+        ]
+      ],
+      "actual_resource_profile_sha256": null
+    },
+    "quality": {
+      "joint_definition": "sum4_over8_plus_half_min4",
+      "q32_rounding": "nearest_ties_even",
+      "floor_kind": "literal_original32",
+      "modal_scoring_sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    "ndu": {
+      "linear": [
+        "9",
+        "8"
+      ],
+      "cubic": [
+        "1",
+        "64"
+      ],
+      "variance_penalty": [
+        "1",
+        "4"
+      ]
+    },
+    "raw": {
+      "source_sha256": null,
+      "ground_truth_source_sha256": null,
+      "encoder_source_sha256": null,
+      "frozen_transform_and_seed_manifest_sha256": null,
+      "license_name": null
+    },
+    "inference_information": [
+      "raw_inputs",
+      "encoder_state",
+      "remaining_budget",
+      "public_decoded_feedback"
+    ],
+    "arms": [
+      {
+        "name": "NDU",
+        "objective": "recursive_NDU",
+        "trainer_source_sha256": null
+      },
+      {
+        "name": "mean",
+        "objective": "physical_mean",
+        "trainer_source_sha256": null
+      }
+    ],
+    "shared_search_budget": {
+      "cpu_seconds": null,
+      "gpu_seconds": null,
+      "model_calls": null,
+      "codec_calls": null,
+      "candidate_cap": null
+    },
+    "optimizer_search_space_sha256": null,
+    "checkpoint_selection_rule_sha256": null,
+    "root_band_margin": [
+      "1",
+      "4294967296"
+    ],
+    "case_manifest": [],
+    "calibration_grid": []
+  },
+  "observations": [],
+  "admission": {}
+}

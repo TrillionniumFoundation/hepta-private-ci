@@ -1,0 +1,412 @@
+{
+  "schema": "CE01.jemalloc-confirmation-fixtures.v1",
+  "source_only": true,
+  "source_pin": {
+    "bytes": 5253,
+    "sha256": "4cc43064f21be79be21363acb5d20f1af5338c064579e51aa161643f69e436c6",
+    "git_blob": "0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1"
+  },
+  "literal_MALLOC_CONF": "abort_conf:true,confirm_conf:true,narenas:1,retain:false",
+  "grammar_origin": {
+    "repository": "jemalloc/jemalloc",
+    "commit": "e13ca993e8ccb9ba9847cc330696e02839f328f7",
+    "path": "src/jemalloc.c",
+    "blob": "7655de4e2f3ae2ef6c97a21e666af013b7f32f0a"
+  },
+  "case_count": 35,
+  "positive_count": 4,
+  "negative_count": 31,
+  "cases": [
+    {
+      "name": "one_complete_fixed_block",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 682,
+        "sha256": "de5e736813e65ec5ddfec05f735a2719c195e0134fb4b6e1bd25c3d881245bbd",
+        "git_blob": "6c92b8293194dfb09ca227bd852526865c5cf1a0"
+      },
+      "expected_pass": true,
+      "expected_blocks": 1,
+      "expected_options": 4
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block",
+      "input_kind": "ascii_text",
+      "raw_text": "warning: ordinary compiler warning\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\nwarning: 1 warning emitted\n",
+      "input_pin": {
+        "bytes": 744,
+        "sha256": "dc1fce0d349cbf069a47f103c48dd65624f66aeafe3e3aba02f2f1b9e1bf47d1",
+        "git_blob": "f73328d1086d3799a233175094e9ecb7e062b9d8"
+      },
+      "expected_pass": true,
+      "expected_blocks": 1,
+      "expected_options": 4
+    },
+    {
+      "name": "two_complete_sequential_blocks",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 1364,
+        "sha256": "604db439cb180cf5d6a5900c502a7fd5f7fcd6210c8fa848a5825e3f5e016e31",
+        "git_blob": "cdf501f5454ddc4db79724dd5ea0715a08766e28"
+      },
+      "expected_pass": true,
+      "expected_blocks": 2,
+      "expected_options": 8
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"background_thread:false\"\n<jemalloc>: -- Set conf value: background_thread:false\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"narenas:2,retain:true\"\n<jemalloc>: -- Set conf value: narenas:2\n<jemalloc>: -- Set conf value: retain:true\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 865,
+        "sha256": "08725617a618c29fe1cdc9d913ea7569c6061a02d12a953436dbbf033199537b",
+        "git_blob": "572ffac63bc61185c96164fb61c918f81c8a9bb9"
+      },
+      "expected_pass": true,
+      "expected_blocks": 1,
+      "expected_options": 7
+    },
+    {
+      "name": "no_block",
+      "input_kind": "ascii_text",
+      "raw_text": "",
+      "input_pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "only_compiler_diagnostics",
+      "input_kind": "ascii_text",
+      "raw_text": "warning: no allocator confirmation\n",
+      "input_pin": {
+        "bytes": 35,
+        "sha256": "2f273a7aed6831c5d09ab8a1597ec7608218d82a3c81da9a338b63e2f334f5b2",
+        "git_blob": "e5d54958c319079fd0c53ef9be54672d7d8b3585"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "missing_source1",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 609,
+        "sha256": "ab5614e91fafd66c29dc84a4ea5bac6b0ddf0b4aeafe829c1a9dfd506001104a",
+        "git_blob": "cca5f6c4f3373dc587c136d3e52939d712eb9ef4"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "missing_source2",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 596,
+        "sha256": "dc65f098eb911a4722d0e48906fe9455f26de039a1a556143054ba76adde76ae",
+        "git_blob": "8365864131743e6b4ddf51bad669fce1791a0a0d"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "missing_later_source5",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n",
+      "input_pin": {
+        "bytes": 582,
+        "sha256": "f20f957513e414e632426eb772fe7556fd95bb46d652eb25807096a472d36ac1",
+        "git_blob": "113956a0b9426f7dad44eeb90c3bb9776d768902"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "truncated_last_allocator_line",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"",
+      "input_pin": {
+        "bytes": 681,
+        "sha256": "bd49bba0d144a686f286374a8e2da3fc42a67425fb26b0f531375f2f123ae833",
+        "git_blob": "a48471ed058b36d12e80ae6004af444e17ef4ba4"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "source5_nonempty_retain_override",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"retain:true\"\n",
+      "input_pin": {
+        "bytes": 693,
+        "sha256": "704843947343c746022f5409050ccb7285ca0a9fe772ae06409de1bfb4cd9e2c",
+        "git_blob": "819813f07cda9775a578ed12dae9871e644e2e45"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "source5_disables_logging_then_overrides",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"confirm_conf:false,narenas:9,retain:true\"\n",
+      "input_pin": {
+        "bytes": 722,
+        "sha256": "7e48c17758b589e11078931a514fe46936d754539e6b3d8f19fcc6b3aed39824",
+        "git_blob": "fa50f8c8914cd7d6f9069815017bd85036b1b19e"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "source5_whitespace_is_not_empty",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \" \"\n",
+      "input_pin": {
+        "bytes": 683,
+        "sha256": "5ed508bc597fe29de1c9c3d2a25406f74ffb5e11d8c6135e95811383a89587fb",
+        "git_blob": "4cc301592145319c7c68509d9c111ab4b350bda1"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "different_environment_literal",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false,\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 683,
+        "sha256": "b50a037cfcdcdb01f8c56c931c5ccc8100364510845dbb54971a0ebc6c90f76d",
+        "git_blob": "7bfa7c40bae4ab434f36d1be9713ff61b070ea60"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "wrong_environment_variable_label",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable _RJEM_MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 688,
+        "sha256": "cea819896fb44c16f8edbf2198ba9e8ee8c66a837fecdea198a36aeaba42a016",
+        "git_blob": "c386c97039b0ea96fc7160a5740c8a7264b00a1b"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "missing_one_required_setting",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 641,
+        "sha256": "da6165dcc979990a141b646d12eccdc6966743a6423308e6342b6e6b0da21888",
+        "git_blob": "8001d7aadcc697e93c81392d298c5fad2fb03797"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "wrong_required_setting",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:true\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 681,
+        "sha256": "098983d5e2ba41a439fe74e4d5f3bd9efa8fe8cf4c87d3c7a65f83bbce77c00c",
+        "git_blob": "b7cc77bff22c5aa1f0f0b33ee7fc25797de0e823"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "reordered_environment_settings",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 682,
+        "sha256": "2b541be26148ae4a47a94e783de36b1253dc64233005067e55bfc247e21356fd",
+        "git_blob": "dd235b02e57b28a58477b71444aefca7fdba3baa"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "duplicate_environment_setting",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 723,
+        "sha256": "6146a57788f2383f3b56a63819b1b3df35c978aeaf1df71c0d9b78e293415387",
+        "git_blob": "911c180af68ed8d565eb46cb73a02eacdbe9f9d5"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "extra_environment_setting",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: -- Set conf value: background_thread:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 737,
+        "sha256": "567c7470e533f7a7f96e36ee8afd27de0bf67fc96667d0f41f091650a4eec8b1",
+        "git_blob": "6134e8125bb576fd55fa3c4d6003fb0cb3a397cf"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "reordered_source_headers",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 682,
+        "sha256": "71041cc6cb4b44188334c883617efb1c7016d1f1e9c220772e53fb1b9d26af1e",
+        "git_blob": "7aabb5107cbab97312eb36f28359b4a1bc909ca3"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "duplicate_source1_before_completion",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 755,
+        "sha256": "5a3e1dabd94b4d2d713f84086cc8547a5182c531e931c27a9b1daef340ac6a25",
+        "git_blob": "f3121b455010794ab9056438b13265faaa325c7b"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "interrupted_startup_with_warning",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\nwarning: unexpected interleaving\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 715,
+        "sha256": "f29e7d363f56c19ee1482847b45295a5f7e4004e6c24df00d0769a8f59761c07",
+        "git_blob": "e6ce89b4d861ebd6f1f9ef6feeac48c8e2aef5e0"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "unknown_allocator_warning",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: Invalid conf value: retain:bogus\n",
+      "input_pin": {
+        "bytes": 727,
+        "sha256": "359f58470a75bf69055eacdb6a51cb9b59e3c3c3f08c35e5346dc7210eddaa46",
+        "git_blob": "75a3fa83d28342162e66a7fa9bf76e99011851c6"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "option_after_closed_block",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: -- Set conf value: retain:true\n",
+      "input_pin": {
+        "bytes": 725,
+        "sha256": "7e0839681550356f4b84a92b5e70efd4d7359a5048d66da923dda08591a2a2ef",
+        "git_blob": "fe4a5cea2cceba4be4fd1f6d2bbfe9435523ab38"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "option_before_any_block",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 723,
+        "sha256": "a4220d4aae8bc86aaf366fff2113b4faa11dfe9f514f3d4574f2d7fa4e814476",
+        "git_blob": "a34eaa0809c8d4577cb173cde309960ec55cc403"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "complete_then_incomplete_second_block",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n",
+      "input_pin": {
+        "bytes": 841,
+        "sha256": "9cb8bab696626d63d56eb07b7242af316ca8d09755aaf623f5c9d1dfe576de0c",
+        "git_blob": "5368c9403d5dfef73bb266fd44f89890daa13212"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "second_block_mismatched_setting",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:2\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "input_pin": {
+        "bytes": 1364,
+        "sha256": "d99e77cf0cce08a5bbfc96ba516b27a22515150812c7c842cdd508c64ffd78cd",
+        "git_blob": "4e0867fa9dee004c767fe40df663779838c5aa3b"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "misaligned_allocator_prefix",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n <jemalloc>: -- Set conf value: retain:true\n",
+      "input_pin": {
+        "bytes": 726,
+        "sha256": "1f421361049a313883c46def9879df0b14a3574ece90117c2a31c7d2a0d23ea5",
+        "git_blob": "c7f27d023f26de68375076a98f7b7b2db99c08ba"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "unknown_source6_after_completion",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n<jemalloc>: malloc_conf #6 (unknown): \"\"\n",
+      "input_pin": {
+        "bytes": 723,
+        "sha256": "44f81526fc3dc33d868a6d46a5a6c10551ff196b018e39771f205e2aef3bd670",
+        "git_blob": "1d6a266b03e446465d57127f46fd03823d202e1a"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\r\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\r\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\r\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\r\n<jemalloc>: -- Set conf value: abort_conf:true\r\n<jemalloc>: -- Set conf value: confirm_conf:true\r\n<jemalloc>: -- Set conf value: narenas:1\r\n<jemalloc>: -- Set conf value: retain:false\r\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\r\n",
+      "input_pin": {
+        "bytes": 691,
+        "sha256": "c6f54daae8c9f4a9f51b8270d234a1fbcead923591aee14d7819954425ca5d7e",
+        "git_blob": "27d0c4338489c3ab8e1733569f6d8785ebe65daf"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "NUL_byte_in_whole_log",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n\u0000",
+      "input_pin": {
+        "bytes": 683,
+        "sha256": "c8150606a1f9d49280722768ee400886e2a8a228f826e1bc6981d3c92414bf44",
+        "git_blob": "03563b5013b341d340d908ffb29c99baf57788c8"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "nonbytes_input",
+      "input_kind": "python_str",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\"\n",
+      "expected_pass": false
+    },
+    {
+      "name": "whole_log_over_1MiB",
+      "input_kind": "repeat_ascii",
+      "character": "x",
+      "repeat": 1048577,
+      "input_pin": {
+        "bytes": 1048577,
+        "sha256": "154b8ed3c2383ce429058768595935faf7851b5c38db2b1732594be1d88bc05a",
+        "git_blob": "ac5462351387e270a2042086c34a1ddbe11c0d19"
+      },
+      "expected_pass": false
+    },
+    {
+      "name": "source5_missing_distinct_closing_quote",
+      "input_kind": "ascii_text",
+      "raw_text": "<jemalloc>: malloc_conf #1 (string specified via --with-malloc-conf): \"\"\n<jemalloc>: malloc_conf #2 (string pointed to by the global variable malloc_conf): \"\"\n<jemalloc>: malloc_conf #3 (\"name\" of the file referenced by the symbolic link named /etc/malloc.conf): \"\"\n<jemalloc>: malloc_conf #4 (value of the environment variable MALLOC_CONF): \"abort_conf:true,confirm_conf:true,narenas:1,retain:false\"\n<jemalloc>: -- Set conf value: abort_conf:true\n<jemalloc>: -- Set conf value: confirm_conf:true\n<jemalloc>: -- Set conf value: narenas:1\n<jemalloc>: -- Set conf value: retain:false\n<jemalloc>: malloc_conf #5 (string pointed to by the global variable malloc_conf_2_conf_harder): \"\n",
+      "input_pin": {
+        "bytes": 681,
+        "sha256": "4d1739ab7f6a6671b0f9bdc75ddaf92da1a5246d3d47828d2abedb3cb572e31a",
+        "git_blob": "a296b8ebe5842bcf5532c0cd6095e6b40334ebd4"
+      },
+      "expected_pass": false
+    }
+  ],
+  "native_execution_claimed": false,
+  "instructions": "ascii_text raw_text must be ASCII-encoded and passed as bytes; python_str must remain a str; repeat_ascii is exactly the specified ASCII byte repeated repeat times. Require ValueError for rejection. Positive summaries must match expected block/option counts and the four exact settings. These fixture checks are allocator-parser admission checks, never CE old4/old6/after10 method results."
+}

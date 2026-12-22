@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.RAW_PREFLIGHT.independent-final-source-peer.v1",
+  "status": "NO_BLOCKING_SOURCE_DEFECT_WITH_EXPLICIT_METADATA_ONLY_SCOPE",
+  "reviewer": "native_review_r20",
+  "source": {
+    "bytes": 22760,
+    "sha256": "e24923e7fc0d1d343912e66a78e2525b5ecac40e26f240701e36828191edc496",
+    "git_blob": "453b12d2d37f4f3ba40fdae865639f950302158e"
+  },
+  "request_template": {
+    "bytes": 2892,
+    "sha256": "8cfe216cc5482c34363e9b01f4a89e984f5a33c37ccdff9453dd96ccb055896f",
+    "git_blob": "93fcbf226e250aae906a5c0acc6ef65874d43446"
+  },
+  "source_only": true,
+  "Python_compile_executed": false,
+  "native_executed": false,
+  "conclusion": "The final fixed preflight source implements a bounded structural/metadata interface with the reviewed scope. Its template remains a structural request with pending bindings; it is not an actual calibration result, an executable provider request, a trained model or proof of NDU superiority. No blocking interface defect remains after the identified domain/publication revisions.",
+  "verified_identity": {
+    "origin_matches_admitted_compact": true,
+    "common_checkpoint_matches_admitted_compact": true,
+    "all32_literal_floors_match_full_actual_assessment": true,
+    "geometry_certificate_result": "c0c2ab44bee50f7d3960b1fc33e70e8356e75211",
+    "independent_geometry_peer": "6029df002c759a08c9845f0170c779375fce6a22",
+    "last_delta_exactly_five_reviewed_replacements": true,
+    "last_delta": [
+      {
+        "before": "        band = phi+delta < cap\n        status = \"NECESSARY_BAND_OPEN_ONLY\" if possible and band else (\"QUALITY_UPPER_ENVELOPE_FAIL\" if not possible else \"NO_STRICT_ROOT_CONTINUE_BAND\")",
+        "after": "        domain = F(0) <= phi <= 1\n        band = phi+delta < cap\n        status = \"ROOT_NDU_DOMAIN_FAIL\" if not domain else (\"NECESSARY_BAND_OPEN_ONLY\" if possible and band else (\"QUALITY_UPPER_ENVELOPE_FAIL\" if not possible else \"NO_STRICT_ROOT_CONTINUE_BAND\"))"
+      },
+      {
+        "before": "\"quality_not_excluded\":possible,\"root_band_not_excluded\":band",
+        "after": "\"quality_not_excluded\":possible,\"root_NDU_domain_valid\":domain,\"root_band_not_excluded\":band"
+      },
+      {
+        "before": "        parts = []\n        while True:",
+        "after": "        parts, read_size = [], 0\n        while True:"
+      },
+      {
+        "before": "            parts.append(part)\n        check()\n        need(b\"\".join(parts) == output",
+        "after": "            read_size += len(part)\n            need(read_size <= len(output), \"bounded output readback\")\n            parts.append(part)\n        check()\n        outst2 = os.fstat(fd)\n        need((outst.st_ino,outst.st_size,outst.st_mtime_ns,outst.st_ctime_ns) == (outst2.st_ino,outst2.st_size,outst2.st_mtime_ns,outst2.st_ctime_ns), \"stable published output\")\n        need(b\"\".join(parts) == output"
+      },
+      {
+        "before": "\"whole_readback\":True,\"status\":result[\"status\"]},sort_keys=True),flush=True)\n",
+        "after": "\"whole_readback\":True,\"status\":result[\"status\"]},sort_keys=True),flush=True)\n    check()\n"
+      }
+    ]
+  },
+  "mathematical_review": [
+    {
+      "point": "Physical action/update envelope",
+      "analysis": "The all-state exact-real certificate supplies the per-forward-action5/16 bound only if the proposed source preserves its original five-action policy geometry, full115 metric, bounded state features and declared update semantics. For a modality contained in k forward choices, its total update probability is bounded by min(15/16,5*k/16), while STOP retains1/16. The recurrence r_(n+1)=1/16+(1-u-1/16)*r_n, r_0=1, is a valid lower bound on never updating that modality. It follows from conditioning on the first decision and using the uniform history-wise bound; its coefficient is nonnegative. It recovers63/128 for the old two-single protocol and1/16 when every forward choice replaces that modality."
+    },
+    {
+      "point": "General cumulative-fee continuation upper bound",
+      "analysis": "Every terminal quality is at most one. The correct Q32 utility upper endpoint is round32(1-fee_depth), including non-dyadic fees. At each earlier continuation node, replace the STOP terminal by its depth-specific upper endpoint and every deeper conditional value by the recursively obtained upper endpoint. Local NDU is increasing in every value on the admitted[0,1] domain. For fixed endpoints a,b, the RHS p*a+(1-p)*b-p*(1-p)*(a-b)^2/4 is convex in p, so its maximum over original coverage interval[1/16,3/4] occurs at an endpoint. The source checks both and applies the monotone80-bit inverse upper. This is conservative even when STOP and deeper endpoint order reverses."
+    },
+    {
+      "point": "Early floor envelope",
+      "analysis": "For a modality that retains its own root output with probability at least r, E[Q]<=1-r*(1-q0). The original or separately declared physical floor therefore requires q0>=max(0,1-(1-f)/r). The sum/8+min/2 joint-quality map and Q32 rounding are monotone, yielding a root-phi lower envelope. A negative structural lower bound does not imply the actual root is outside the NDU domain; the final source correctly leaves that as a necessary-envelope statement."
+    },
+    {
+      "point": "Known calibration root domain",
+      "analysis": "The final source computes actual received root phi and requires0<=phi<=1 before assigning NECESSARY_BAND_OPEN_ONLY. A failed row is retained as ROOT_NDU_DOMAIN_FAIL, and every registered calibration case remains required in the complete level. This closes the earlier metadata counterexample with all-zero new floors, all-zero received qualities, fee0=5/32 and phi=-5/32: the old positive floor/band tests alone would have selected an invalid NDU initializer. This was an interface counterexample, not an observed reachable model state."
+    },
+    {
+      "point": "Necessary-only interpretation",
+      "analysis": "An open root band, optimistic modality envelope and valid root domain are necessary filters, not a sufficient parameter-reachability or future-policy proof. They do not establish valid continuation leaves, all96 original tests, whole media/fee checks, native F32 error bounds, cold replay or a learned advantage. The final source states these limits."
+    }
+  ],
+  "interface_review": [
+    {
+      "point": "Protocol/source invariants",
+      "analysis": "Legacy mode fixes horizon2, remaining/2 time features, singleton update sets, all4 internal counts equal1, the literal original model source, original fees, scoring source, joint definition, ties-to-even Q32 and NDU coefficients. Other control kinds require normalized remaining/horizon, explicit update sets/physical epochs and external source/resource-profile pins; their structural statuses gain CONDITIONAL_. Geometry transfer is explicitly unproved by this program."
+    },
+    {
+      "point": "Structural request",
+      "analysis": "Structural mode requires no observations and an empty admission object. It lists pending model/data/license/encoder/optimizer/search-budget and case/grid bindings. Its result cannot authorize calibration or training. The saved template is intentionally incomplete and cannot pass the calibration admission gate."
+    },
+    {
+      "point": "Calibration selection",
+      "analysis": "Calibration requires all pending bindings, all four registered dataset splits, bounded unique case identities and raw tuples, no declared source group spanning splits, a canonical whole-spec and whole-observation identity, and all five external-admission pin fields. Only calibration/common-initialization observations are used; objective-arm and heldout rows are rejected. Every calibration case must be retained exactly once, and every ordered difficulty level must contain all eight distinct slots. The first entirely passing predeclared level is selected; there is no best-NDU or heldout-driven selection."
+    },
+    {
+      "point": "Authentication boundary",
+      "analysis": "A SHA256-shaped metadata field is not itself proof of an actual raw file, license, execution, source semantics, dataset-group disjointness or third-party receipt. The program does not fetch or verify those bodies and explicitly reports that boundary. ROOT's surrounding admission must verify the referenced originals, registration order, physical scoring and source semantics before accepting actual calibration evidence."
+    },
+    {
+      "point": "Private zero-argument entry",
+      "analysis": "The entry consumes only existing HEPTA_PRIVATE_INPUT_ROOT and HEPTA_PRIVATE_INPUT_ATTESTATION paths, preserves the existing attestation, reads owner0600/single-link regular input through O_NOFOLLOW with a2MiB cap, and rejects duplicate JSON keys/nonfinite constants. It has no encoder, optimizer, network or model import/call, and creates no alternative input root or provider allocation."
+    },
+    {
+      "point": "Bounded whole publication",
+      "analysis": "The unchanged38CPU/48wall checks now bracket calculation, serialization, each write/read iteration, fsync, complete readback and final flushed receipt. Output is capped at3MiB and created O_EXCL/O_NOFOLLOW mode0600 in the existing work directory. Readback validates owner/type/mode/expected size, cumulative bytes, stable inode/size/mtime/ctime, and exact whole bytes. A small stdout receipt binds artifact name, bytes, SHA256 and whole_readback. Timed-out or incomplete artifacts cannot be admitted solely by filename existence."
+    }
+  ],
+  "consumer_gate": [
+    "Require the actual surrounding provider/native invocation to finish with exit0, no timeout/truncation, and the complete final whole_readback receipt bound to the retrieved raw output.",
+    "Also inspect preflight_completed and status. The program may successfully publish PREFLIGHT_REJECTED with process exit0; transport/publication success is not scientific acceptance.",
+    "An EXCLUDED result is a negative structural conclusion in its stated exact-real domain. CONDITIONAL_ statuses retain the new-source transfer assumption. CALIBRATION_NECESSARY_GATES_ONLY remains a necessary-filter result and authorizes no NDU performance claim.",
+    "Do not treat this template, source peer, synthetic counterexample or pointer-only metadata as an actual raw encoder/model/provider run. The original N12 UNKNOWN task remains separate and is not replayed by this package."
+  ],
+  "revisions_preserved": {
+    "first_reviewed_source": "6fad9ad02216f7311f06fde801d6e8dd5020c7c1",
+    "first_correction_source": "319e37cc157c70ee4e2519a4afb1964b3ac6cc69",
+    "final_source": "453b12d2d37f4f3ba40fdae865639f950302158e",
+    "all_prior_versions_retained": true
+  },
+  "reviewer_actions": {
+    "full_source_and_template_reads": true,
+    "exact_literal_and_delta_checks_only": true,
+    "Python_execution": 0,
+    "model_execution": 0,
+    "encoder_execution": 0,
+    "H_calls": 0,
+    "ref_mutations": 0
+  }
+}

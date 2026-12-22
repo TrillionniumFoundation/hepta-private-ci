@@ -1,0 +1,556 @@
+{
+  "schema": "CE01.jemalloc-independent-JS-grammar-fixture-check.v1",
+  "scope": "Pure JavaScript independently tokenized confirmation grammar; not Python execution, compiler admission, CE method result or native success",
+  "python_source": {
+    "bytes": 5253,
+    "sha256": "4cc43064f21be79be21363acb5d20f1af5338c064579e51aa161643f69e436c6",
+    "git_blob": "0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1"
+  },
+  "fixture_payload": {
+    "bytes": 37773,
+    "sha256": "bd22bc745f7037729b41b27403a8260dccd71c50d96e477ed22a35242bebe939",
+    "git_blob": "c74d1dee2189ed04891674e6187d4e0cc3263f49"
+  },
+  "checks": 86,
+  "all_passed": true,
+  "case_count": 35,
+  "positive_cases": 4,
+  "negative_cases": 31,
+  "rows": [
+    {
+      "name": "whole Python parser source pin",
+      "pass": true
+    },
+    {
+      "name": "literal environment string",
+      "pass": true
+    },
+    {
+      "name": "one_complete_fixed_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "one_complete_fixed_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": true,
+        "parsed": {
+          "blocks": 1,
+          "sources": 5,
+          "options": 4
+        },
+        "rejection": null
+      }
+    },
+    {
+      "name": "one_complete_fixed_block: exact block count",
+      "pass": true
+    },
+    {
+      "name": "one_complete_fixed_block: exact option count",
+      "pass": true
+    },
+    {
+      "name": "one_complete_fixed_block: all five sources each block",
+      "pass": true
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": true,
+        "parsed": {
+          "blocks": 1,
+          "sources": 5,
+          "options": 4
+        },
+        "rejection": null
+      }
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block: exact block count",
+      "pass": true
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block: exact option count",
+      "pass": true
+    },
+    {
+      "name": "compiler_diagnostics_outside_complete_block: all five sources each block",
+      "pass": true
+    },
+    {
+      "name": "two_complete_sequential_blocks: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "two_complete_sequential_blocks: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": true,
+        "parsed": {
+          "blocks": 2,
+          "sources": 10,
+          "options": 8
+        },
+        "rejection": null
+      }
+    },
+    {
+      "name": "two_complete_sequential_blocks: exact block count",
+      "pass": true
+    },
+    {
+      "name": "two_complete_sequential_blocks: exact option count",
+      "pass": true
+    },
+    {
+      "name": "two_complete_sequential_blocks: all five sources each block",
+      "pass": true
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": true,
+        "parsed": {
+          "blocks": 1,
+          "sources": 5,
+          "options": 7
+        },
+        "rejection": null
+      }
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden: exact block count",
+      "pass": true
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden: exact option count",
+      "pass": true
+    },
+    {
+      "name": "earlier_settings_are_explicitly_overridden: all five sources each block",
+      "pass": true
+    },
+    {
+      "name": "no_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "no_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "complete nonempty block set"
+      }
+    },
+    {
+      "name": "only_compiler_diagnostics: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "only_compiler_diagnostics: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "complete nonempty block set"
+      }
+    },
+    {
+      "name": "missing_source1: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "missing_source1: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "five sequential sources"
+      }
+    },
+    {
+      "name": "missing_source2: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "missing_source2: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "five sequential sources"
+      }
+    },
+    {
+      "name": "missing_later_source5: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "missing_later_source5: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "complete nonempty block set"
+      }
+    },
+    {
+      "name": "truncated_last_allocator_line: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "truncated_last_allocator_line: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "fixed printable complete diagnostic line"
+      }
+    },
+    {
+      "name": "source5_nonempty_retain_override: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "source5_nonempty_retain_override: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "empty final source and four settings"
+      }
+    },
+    {
+      "name": "source5_disables_logging_then_overrides: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "source5_disables_logging_then_overrides: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "empty final source and four settings"
+      }
+    },
+    {
+      "name": "source5_whitespace_is_not_empty: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "source5_whitespace_is_not_empty: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "empty final source and four settings"
+      }
+    },
+    {
+      "name": "different_environment_literal: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "different_environment_literal: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "whole environment literal"
+      }
+    },
+    {
+      "name": "wrong_environment_variable_label: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "wrong_environment_variable_label: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "source label"
+      }
+    },
+    {
+      "name": "missing_one_required_setting: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "missing_one_required_setting: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "wrong_required_setting: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "wrong_required_setting: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "reordered_environment_settings: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "reordered_environment_settings: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "duplicate_environment_setting: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "duplicate_environment_setting: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "extra_environment_setting: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "extra_environment_setting: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "reordered_source_headers: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "reordered_source_headers: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "five sequential sources"
+      }
+    },
+    {
+      "name": "duplicate_source1_before_completion: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "duplicate_source1_before_completion: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "five sequential sources"
+      }
+    },
+    {
+      "name": "interrupted_startup_with_warning: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "interrupted_startup_with_warning: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "interrupted startup"
+      }
+    },
+    {
+      "name": "unknown_allocator_warning: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "unknown_allocator_warning: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "known in-block option line"
+      }
+    },
+    {
+      "name": "option_after_closed_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "option_after_closed_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "known in-block option line"
+      }
+    },
+    {
+      "name": "option_before_any_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "option_before_any_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "known in-block option line"
+      }
+    },
+    {
+      "name": "complete_then_incomplete_second_block: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "complete_then_incomplete_second_block: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "complete nonempty block set"
+      }
+    },
+    {
+      "name": "second_block_mismatched_setting: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "second_block_mismatched_setting: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "ordered fixed environment settings"
+      }
+    },
+    {
+      "name": "misaligned_allocator_prefix: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "misaligned_allocator_prefix: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "fixed printable complete diagnostic line"
+      }
+    },
+    {
+      "name": "unknown_source6_after_completion: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "unknown_source6_after_completion: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "five sequential sources"
+      }
+    },
+    {
+      "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "fixed printable complete diagnostic line"
+      }
+    },
+    {
+      "name": "NUL_byte_in_whole_log: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "NUL_byte_in_whole_log: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "whole log bound/type"
+      }
+    },
+    {
+      "name": "nonbytes_input: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "whole log bound/type"
+      }
+    },
+    {
+      "name": "whole_log_over_1MiB: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "whole_log_over_1MiB: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "whole log bound/type"
+      }
+    },
+    {
+      "name": "source5_missing_distinct_closing_quote: whole fixture identity",
+      "pass": true
+    },
+    {
+      "name": "source5_missing_distinct_closing_quote: grammar decision",
+      "pass": true,
+      "observed": {
+        "accepted": false,
+        "parsed": null,
+        "rejection": "source label"
+      }
+    },
+    {
+      "name": "declared case count",
+      "pass": true
+    },
+    {
+      "name": "declared positive count",
+      "pass": true
+    },
+    {
+      "name": "declared negative count",
+      "pass": true
+    }
+  ]
+}

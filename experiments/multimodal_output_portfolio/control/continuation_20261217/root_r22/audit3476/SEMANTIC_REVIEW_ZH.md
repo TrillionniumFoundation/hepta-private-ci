@@ -1,0 +1,49 @@
+# 固定22e9语义审阅：第四增量批
+
+固定 commit22e9f7df460818ba9aaeadd0e08961ca1e81abda，tree092e11e2f82905aa9703c3b098e97b69be7d5b0f。本批承接3461条完整索引，新增15个全文审阅路径：10个变化的可执行源码、3份变化的协议/执行/结果记录，以及2个此前未覆审但被真实调用的未变更依赖。新总数3476/15206，未覆盖11730。782变化叶中112已审、670待审；156个变化可执行源中89已审、67待审。两个模板和四CoreJSON的源码审阅维持完成，四个运行时接入义务没有因此关闭。
+
+15206仍是已接受14428基线叶加778真实新增叶的链式分母，不是本批重新清点全部未变更子树。既有3461行仅在同固定快照、同path/blob/mode/bytes时继承，保留逐行prior index指针；新增两个未变更依赖以完整浅tree祖先链和174项身份检查绑定，不把它们塞进782变化集。
+
+## 1. 已读的真实共享参数和反向调用链
+
+reflected_network 的 reverse_law、reverse_phase、reverse、verify、local_checks、pilot，以及 reflected_boundary/reflected_ops 均已全文读，并对照实际 forward 的控制流、共享状态和边界存取。其反向链处理全部166参数和T×5输入，包含各tick平均feature的cotangent、终端feature、softplus gain、初始边界deposit，以及FIFO/释放质量/上下边界处理。normalized B3 deposit的归一化项也参与导数。
+
+这是一条实际保留primal的有限网格VJP实现；private Linearization保存对应的输入/网络/轨迹。它没有变成任意连续过程的软件精确光滑性证明。phase中的有限项exp余项和既定research反射profile仍有原适用域；standalone law pullback也仍需正确匹配的retained transition。
+
+verify源码声明的750项有限差分/混合检查、local_checks的134项局部检查已审其真实入口、步长/计数/不变量门，但本代理没有执行这些native检查。pilot执行固定24×32次全166参数SGD更新、lr0.01和固定fit/development端点评估；没有借development做自适应checkpoint选择。其目标是10类CE，且旧CE helper属于仍待native闭合的CE01。本批不能把这些路径表述为已接入全模态encoder/codec/global NDU的训练系统。
+
+## 2. 新的真实CE依赖缺陷与历史封存来源分开处理
+
+沿 run_feedback_edit → inverse_force::features 的真实调用链，发现 qvi_sensitivity/training_common.rs 仍用maximum+ln(total)-target返回标量CE。此文件未在本次782变化叶中，也不在此前3461索引中。第五处CE05已独立封为DEL c4cf8c8db978de004c67fdf0d81d5748acbcedcc：一行最小中心化后像、真实模块3个测试、精确diff与229项JS算术/源门核验。旧有限共同偏移可把均匀分布ln(10)错误变成0；没有证明冻结模型到达此反例，亦没有证明历史数据受损。它没有混入四站点CE01的冻结native载体。
+
+同一真实runner在Worker导入之前检查七个sealed_sources。当前PROTOCOL与固定tree的六项匹配、一项training_common不匹配，故直接组合当前协议/当前源码会在此处拒绝。该拒绝门是正确行为，不能删除或放宽。
+
+本批继续全文读实际归档EXECUTION和RESULTS，得到更明确的来源区分：EXECUTION的原输入manifest记录training_common为5014字节、SHA701577d4…，恰与旧协议一致；当前Git文件为4953字节、SHAb23015a2…。相同runner和协议的摘要与记录相符。46项独立记录核验重现七封存引用、四候选选择及成本计数；但没有独立解包旧ZIP的那个5014字节源或重编译旧worker。因此固定tree重放不匹配不能推翻历史bundle，差异原因也不猜测为仅格式。未来重放需恢复可验证的原封存源或新建明确版本化协议。
+
+## 3. 反馈编辑实际做到的范围
+
+全文源与归档记录一致：v4是观察v3失败之后的四个固定负方向系数探测，继承已有方向，不重拟合方向；对非有限系数和gain下限直接拒绝。它调用真实patch/features，用CE严格下降1e-10且correct>=195选择，再保持134参数bitwise冻结，最后只对选择结果做一次development评估。
+
+归档报告四候选均接受，factor=-1被选，fit CE从0.8309538351994313到0.830788324556514，correct仍195/256；32个可变参数改变，134冻结参数无变化。新阶段2519个omitted forwards=4×256+1495、10个worker调用、零新增body derivative和regression solves；final development为1133/1495。父方向的输出CE导数、回归、失败编译和既有forward成本仍在记录中，未知累计墙钟时间保留null，不能当作零成本。已暴露的development不是独立测试。
+
+这些是归档记录及当前真实代码的一致性核验，不是本代理重新运行模型，也不是证明全局derivative-free、全网络credit assignment、强基线普适优势或大模型训练。
+
+## 4. Post-hoc数学诊断的有效边界
+
+decompose.py和exact_gram.py全文已审。前者对固定ZIP中的saved logits使用中心化log-softmax，验证target/free CE分解以及KL的range平方/8界，并把理想head-target下降和实际feature realization error分开。后者用精确有理LDL核实给定Gram的正移位，用diagonal moment界/entry与RHS积累误差界推导真实二元64行的回归残差及最优值区间。8×gradient-infinity平方/谱下界项的系数方向核验一致。
+
+这些界以声明的标准rounded binary64 accumulation、无overflow和逐行实际浮点量为条件；原始collocation行没有逐条保留，不能外推为未知理想实数轨迹或codec质量误差界。两gain的四active-set QP使用数值KKT容差，只作新的离线诊断；不是已部署、已forward验收的模型patch。额外NumPy OLS/QP/精确LDL成本有独立计数，没有包装成继承的免费工作。本代理未执行NumPy。
+
+## 5. SCAN发布竞争已给精确修复候选，历史证据不覆写
+
+DEL9a4eabb6ef3aee6bc99c1cd8f95b1d9abbbbd175封存六个save后像及真实函数并发测试。最小修复在同目录临时文件完成flush/fsync/close后，以不可覆盖的os.link发布最终名。三个生成入口的冻结字面量前缀逐字不变；没有运行其模型入口。旧源在open最终名后、写JSON前切换到实际reader的调度可导致空JSON读取。
+
+测试从六个整源抽取真实AST函数，并执行真实reader的等待/读取/解码语句；事件屏障提供可重复的旧反例，并保留既有目标不可替换检查。计划旧阳性12 source子测试、旧负例6、修复后18，零skip。现在只有46项源/字节核验和7路径补丁精确重放，native carrier与原生资格仍待完成。
+
+旧supervisor/protocol有其冻结摘要和历史语义，不能改旧摘要再声称旧实验已修复。后像应作为版本化修复材料保存；未来模型重放需另建协议/输出根。本批不把真实reduced训练的预算TimeoutError归因于该竞争。
+
+## 6. CE01当前资格状态与剩余分母
+
+原四站点v3实际已通过前三个compile/list，在第四个after_direct编译以LLVM out-of-memory退出-6；CE old4/old6/after10和fmt都尚未运行。v4来源DEL29f9cfef51b8d56581a40351fee4b868895dc3c3已交ROOT/peer：资源、17模块、8payload、原测试和Rust flags保持，使用编译器专属MALLOC_CONF及实际完整确认门；35个解析器fixture另计，不能充当CE测试。该载体尚无本代理native执行或内存可容纳保证。
+
+新增15路径并不关闭其余67个变化可执行源、670个变化叶、11730个全仓剩余路径。四CoreJSON runtime、shared allmodal/globalNDU接入、严格强基线比较、CE01/CE05 native与SCAN未来集成仍各自保留原状态。整个固定快照审计不追live main；没有H/refs操作，没有密码分析。

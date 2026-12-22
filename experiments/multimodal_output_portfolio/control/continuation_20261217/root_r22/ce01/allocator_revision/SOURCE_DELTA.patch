@@ -1,0 +1,275 @@
+diff --git a/NATIVE_CARRIER.py b/NATIVE_CARRIER.py
+--- a/NATIVE_CARRIER.py
++++ b/NATIVE_CARRIER.py
+@@ -2,12 +2,13 @@
+ import hashlib, json, os, re, stat, sys, time
+ from pathlib import Path
+ START = time.monotonic()
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3")
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2")
+ RUST_BIN = Path("/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin")
+ MAX_INPUT = 1024 * 1024
+ MAX_FILE = 2 * 1024 * 1024
+ LOG_LIMIT = 1024 * 1024
+ SPOOL_LIMIT = 16 * 1024 * 1024
++COMPILER_MALLOC_CONF = "abort_conf:true,confirm_conf:true,narenas:1,retain:false"
+ WORK_SECONDS, PUBLICATION_SECONDS = 180, 200
+ 
+ def need(condition, message):
+@@ -82,6 +83,11 @@
+      "child_wall_seconds": 30, "child_cpu_soft": 60, "child_cpu_hard": 61,
+      "memory_bytes": 536870912, "child_file_size": 16777216, "child_open_files": 256,
+      "H_cpu_quota_percent": 100, "H_nice": 15}, "fixed accepted resource profile")
++need(cfg["compiler_allocator"] == {"environment_name": "MALLOC_CONF",
++     "value": COMPILER_MALLOC_CONF, "remove_from_compiler_environment": ["_RJEM_MALLOC_CONF"],
++     "scope": "existing_rustc_version_and_four_compile_invocations_only",
++     "require_complete_confirmation_blocks": True,
++     "source_diagnosis": "7d1bd11e54e0817e217d69f69c25b7ff60795db5"}, "fixed compiler allocator contract")
+ need(not ROOT.exists() and not ROOT.is_symlink(), "fresh output root")
+ need(ROOT.parent.is_dir() and ROOT.parent.resolve() == ROOT.parent, "ordinary task parent")
+ space = os.statvfs(ROOT.parent)
+@@ -212,6 +218,182 @@
+         os.fsync(stream.fileno())
+     verify(path, row)
+ 
++def compiler_environment():
++    environment = dict(os.environ)
++    environment.pop("_RJEM_MALLOC_CONF", None)
++    environment["MALLOC_CONF"] = COMPILER_MALLOC_CONF
++    return environment
++
++# BEGIN EXACT JEMALLOC CONFIRMATION HELPER
++"""Strict bounded linear-scan parser for the fixed jemalloc e13ca startup confirmation grammar.
++Source-only helper. This module does not execute a compiler or establish native CE success.
++"""
++JEMALLOC_EXPECTED_CONF = "abort_conf:true,confirm_conf:true,narenas:1,retain:false"
++_JEMALLOC_REQUIRED = (("abort_conf", "true"), ("confirm_conf", "true"),
++                      ("narenas", "1"), ("retain", "false"))
++_JEMALLOC_LABELS = (
++    "string specified via --with-malloc-conf",
++    "string pointed to by the global variable malloc_conf",
++    '"name" of the file referenced by the symbolic link named /etc/malloc.conf',
++    "value of the environment variable MALLOC_CONF",
++    "string pointed to by the global variable malloc_conf_2_conf_harder",
++)
++_JEMALLOC_HEADER = b"<jemalloc>: malloc_conf #"
++_JEMALLOC_OPTION = b"<jemalloc>: -- Set conf value: "
++_JEMALLOC_KEY_FIRST = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
++_JEMALLOC_KEY_REST = _JEMALLOC_KEY_FIRST + b"0123456789"
++
++
++def parse_jemalloc_confirmation(raw):
++    """Accept only complete sequential five-source startup blocks with the fixed settings.
++
++    Other compiler diagnostics are allowed outside blocks. Every allocator-prefixed
++    line must match this grammar; unknown allocator warnings and partial/interleaved
++    blocks fail. Full original stderr remains the caller's evidence, never this summary.
++    """
++    if type(raw) is not bytes or len(raw) > 1024 * 1024 or b"\0" in raw:
++        raise ValueError("jemalloc_confirmation_invalid_whole_log")
++    required = dict(_JEMALLOC_REQUIRED)
++    effective = {}
++    environment_sets = []
++    source, next_source, blocks, sources, settings = 0, 1, 0, 0, 0
++    for line in raw.splitlines(keepends=True):
++        if b"<jemalloc>:" not in line:
++            if source != 0:
++                raise ValueError("jemalloc_confirmation_interrupted_startup")
++            continue
++        if not line.startswith(b"<jemalloc>:") or not line.endswith(b"\n"):
++            raise ValueError("jemalloc_confirmation_malformed_or_truncated_line")
++        body = line[:-1]
++        if body.startswith(_JEMALLOC_HEADER):
++            tail = body[len(_JEMALLOC_HEADER):]
++            if not tail or tail[0] not in b"12345":
++                raise ValueError("jemalloc_confirmation_source_order_or_label")
++            ordinal = tail[0] - ord("0")
++            prefix = (_JEMALLOC_HEADER + str(ordinal).encode("ascii") + b" (" +
++                      _JEMALLOC_LABELS[ordinal - 1].encode("ascii") + b'): "')
++            if (ordinal != next_source or not body.startswith(prefix) or len(body) <= len(prefix) or
++                    not body.endswith(b'"')):
++                raise ValueError("jemalloc_confirmation_source_order_or_label")
++            value_raw = body[len(prefix):-1]
++            if any(byte < 32 or byte > 126 for byte in value_raw):
++                raise ValueError("jemalloc_confirmation_nonprintable_source")
++            value = value_raw.decode("ascii")
++            if ordinal == 1:
++                effective = {}
++                environment_sets = []
++            if ordinal == 4 and value != JEMALLOC_EXPECTED_CONF:
++                raise ValueError("jemalloc_confirmation_environment_source_mismatch")
++            sources += 1
++            if ordinal == 5:
++                if value != "":
++                    raise ValueError("jemalloc_confirmation_later_source_nonempty")
++                if environment_sets != list(_JEMALLOC_REQUIRED) or effective != required:
++                    raise ValueError("jemalloc_confirmation_effective_options_mismatch")
++                blocks += 1
++                source, next_source = 0, 1
++            else:
++                source, next_source = ordinal, ordinal + 1
++            continue
++        if not body.startswith(_JEMALLOC_OPTION) or source == 0:
++            raise ValueError("jemalloc_confirmation_unknown_or_outside_option")
++        key_raw, separator, value_raw = body[len(_JEMALLOC_OPTION):].partition(b":")
++        if (not separator or not key_raw or key_raw[0] not in _JEMALLOC_KEY_FIRST or
++                any(byte not in _JEMALLOC_KEY_REST for byte in key_raw) or
++                any(byte < 32 or byte > 126 for byte in value_raw)):
++            raise ValueError("jemalloc_confirmation_option_grammar")
++        key, value = key_raw.decode("ascii"), value_raw.decode("ascii")
++        if source == 4:
++            index = len(environment_sets)
++            if index >= len(_JEMALLOC_REQUIRED) or (key, value) != _JEMALLOC_REQUIRED[index]:
++                raise ValueError("jemalloc_confirmation_environment_option_sequence")
++            environment_sets.append((key, value))
++        if key in required:
++            effective[key] = value
++        settings += 1
++    if source != 0 or blocks == 0:
++        raise ValueError("jemalloc_confirmation_missing_or_incomplete_startup")
++    return {
++        "schema": "CE01.jemalloc-confirmation.v1",
++        "complete_startup_blocks": blocks,
++        "source_records": sources,
++        "option_records": settings,
++        "required_effective_options": required,
++        "every_environment_source_exact": True,
++        "every_later_source_explicitly_empty": True,
++        "raw_stderr_bytes": len(raw),
++        "compiler_success_or_memory_fit_inferred": False,
++    }
++# END EXACT JEMALLOC CONFIRMATION HELPER
++
++def qualify_allocator_parser(actual_carrier):
++    helper = cfg["allocator_parser"]["content"].encode()
++    need(pin(helper) == expected(cfg["allocator_parser"]) and
++         pin(helper)["git_blob"] == "0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1" and
++         actual_carrier.count(helper) == 1, "exact inline allocator helper")
++    need(COMPILER_MALLOC_CONF == JEMALLOC_EXPECTED_CONF, "same fixed allocator literal")
++    write_new(ROOT / "JEMALLOC_CONFIRMATION.py", helper)
++    raw = cfg["allocator_fixtures"]["content"].encode()
++    need(pin(raw) == expected(cfg["allocator_fixtures"]) and
++         pin(raw)["git_blob"] == "c74d1dee2189ed04891674e6187d4e0cc3263f49",
++         "exact complete allocator fixtures")
++    write_new(ROOT / "JEMALLOC_CONFIRMATION_FIXTURES.json", raw)
++    fixture = json.loads(raw)
++    need(fixture["schema"] == "CE01.jemalloc-confirmation-fixtures.v1" and
++         fixture["source_pin"] == pin(helper) and fixture["literal_MALLOC_CONF"] == COMPILER_MALLOC_CONF,
++         "fixture source and literal binding")
++    cases = fixture["cases"]
++    need(len(cases) == fixture["case_count"] == 35 and
++         len({case["name"] for case in cases}) == 35 and
++         fixture["positive_count"] == 4 and fixture["negative_count"] == 31,
++         "all fixed allocator cases")
++    rows, accepted, rejected = [], 0, 0
++    for case in cases:
++        remaining()
++        kind = case["input_kind"]
++        if kind == "ascii_text":
++            value = case["raw_text"].encode("ascii")
++        elif kind == "python_str":
++            value = case["raw_text"]
++            need(type(value) is str, "actual str rejection input")
++        else:
++            need(kind == "repeat_ascii" and case["character"] == "x" and
++                 case["repeat"] == 1048577, "fixed over-limit fixture")
++            value = case["character"].encode("ascii") * case["repeat"]
++        if "input_pin" in case:
++            need(type(value) is bytes and pin(value) == case["input_pin"], "whole fixture input identity")
++        record = {"name": case["name"], "input_kind": kind, "expected_pass": case["expected_pass"]}
++        try:
++            observed = parse_jemalloc_confirmation(value)
++        except ValueError as error:
++            need(case["expected_pass"] is False, "positive allocator fixture rejected")
++            rejected += 1
++            record.update(passed=True, rejected_with="ValueError", message=str(error))
++        else:
++            need(case["expected_pass"] is True, "negative allocator fixture accepted")
++            required = {"abort_conf": "true", "confirm_conf": "true", "narenas": "1", "retain": "false"}
++            need(observed == {"schema": "CE01.jemalloc-confirmation.v1",
++                 "complete_startup_blocks": case["expected_blocks"],
++                 "source_records": 5 * case["expected_blocks"], "option_records": case["expected_options"],
++                 "required_effective_options": required, "every_environment_source_exact": True,
++                 "every_later_source_explicitly_empty": True, "raw_stderr_bytes": len(value),
++                 "compiler_success_or_memory_fit_inferred": False}, "complete positive parser summary")
++            accepted += 1
++            record.update(passed=True, summary=observed)
++        rows.append(record)
++    need((accepted, rejected) == (4, 31), "four positive and thirty-one negative allocator fixtures")
++    report = {"schema": "CE01.jemalloc-native-parser-fixture-qualification.v1",
++              "source": pin(helper), "fixtures": pin(raw), "cases": len(rows),
++              "positive_passes": accepted, "negative_ValueError_rejections": rejected,
++              "all_passed": True, "CE_methods_counted": 0, "compiler_fit_proven": False, "rows": rows}
++    result["allocator_parser_fixture_qualification"] = report
++    write_new(ROOT / "ALLOCATOR_PARSER_FIXTURES.RESULT.json", canonical(report))
++
++def record_compiler_configuration(label, stderr):
++    record = parse_jemalloc_confirmation(stderr)
++    result.setdefault("compiler_allocator_confirmations", []).append(
++        {"label": label, "stderr": {"path": label + ".stderr", **pin(stderr)}, **record})
++
+ def compile_rust(arm, suite):
+     binary = ROOT / "bin" / (arm + "-" + suite["name"])
+     binary.parent.mkdir(mode=0o700, exist_ok=True)
+@@ -219,7 +401,9 @@
+             "-C", "opt-level=0", "-C", "codegen-units=1", "-C", "linker=/usr/bin/cc",
+             "-C", "link-arg=-Wl,--threads=1",
+             str(ROOT / arm / suite["source"]), "-o", str(binary)]
++    label = "compile_" + arm + "_" + suite["name"]
++    rc, out, err = capture(label, argv, ROOT / arm, 30, compiler_environment())
++    record_compiler_configuration(label, err)
+-    rc, out, err = capture("compile_" + arm + "_" + suite["name"], argv, ROOT / arm, 30)
+     need(rc == 0, "actual Rust test crate compile")
+     before = file_pin(binary, SPOOL_LIMIT)
+     rc, out, err = capture("list_" + arm + "_" + suite["name"],
+@@ -317,16 +501,21 @@
+     result["compile_tools_before"] = {path: tool_state(path) for path in additional}
+     need(all(result["compile_tools_before"][str(RUST_BIN / name)]["resolved"] == str(RUST_BIN / name)
+              for name in ("rustc", "rustfmt")), "installed direct compiler and formatter, no rustup shim")
+-    for i, path in enumerate(list(cfg["fixed_tools"]) + additional):
+-        rc, out, err = capture("tool_version_" + str(i), [path, "--version"], ROOT, 10)
+-        need(rc == 0, "existing tool version; never install or auto-download")
+-        if path == str(RUST_BIN / "rustc"):
+-            need(out.startswith(b"rustc 1.96.0 "), "pinned repository compiler release")
+     original_argv = sys.orig_argv
+     need(original_argv.count("-c") == 1, "one actual carrier argument")
+     actual_carrier = original_argv[original_argv.index("-c") + 1].encode()
+     need(pin(actual_carrier) == expected(cfg["carrier_source"]), "actual carrier self identity")
+     write_new(ROOT / "CARRIER.py", actual_carrier)
++    qualify_allocator_parser(actual_carrier)
++    for i, path in enumerate(list(cfg["fixed_tools"]) + additional):
++        compiler = path == str(RUST_BIN / "rustc")
++        rc, out, err = capture("tool_version_" + str(i), [path, "--version"], ROOT, 10,
++                              compiler_environment() if compiler else None)
++        if compiler:
++            record_compiler_configuration("tool_version_" + str(i), err)
++        need(rc == 0, "existing tool version; never install or auto-download")
++        if path == str(RUST_BIN / "rustc"):
++            need(out.startswith(b"rustc 1.96.0 "), "pinned repository compiler release")
+     worker = cfg["worker"]["content"].encode()
+     need(pin(worker) == expected(cfg["worker"]), "worker source identity")
+     compile(worker, "WORKER.py", "exec", dont_inherit=True)
+@@ -362,6 +551,11 @@
+     need(result["changed_before_tests"] == sorted(r["path"] for r in cfg["payloads"]), "exact eight changes")
+     compiled = {arm: {s["name"]: compile_rust(arm, s) for s in cfg["rust_suites"]}
+                 for arm in ("control", "after")}
++    expected_confirmations = ["tool_version_" + str(len(cfg["fixed_tools"]))] + [
++        "compile_" + arm + "_" + suite["name"]
++        for arm in ("control", "after") for suite in cfg["rust_suites"]]
++    need([row["label"] for row in result["compiler_allocator_confirmations"]] == expected_confirmations
++         and len(expected_confirmations) == 5, "all five complete compiler allocator admissions")
+     positives = [s for s in cfg["rust_tests"] if not s["negative"]]
+     negatives = [s for s in cfg["rust_tests"] if s["negative"]]
+     need(len(positives) == 2 and len(negatives) == 3, "frozen Rust2/3 methods")
+diff --git a/PYTHON_WORKER.py b/PYTHON_WORKER.py
+--- a/PYTHON_WORKER.py
++++ b/PYTHON_WORKER.py
+@@ -10,7 +10,7 @@
+ import unittest
+ 
+ START = time.monotonic()
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3")
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v2")
+ 
+ 
+ def need(condition, message):

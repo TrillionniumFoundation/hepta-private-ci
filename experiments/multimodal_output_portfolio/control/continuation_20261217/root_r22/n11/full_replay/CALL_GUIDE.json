@@ -1,0 +1,140 @@
+{
+  "schema": "N11.exact-five-checker-call-contract.v1",
+  "loading": "For every N11 source, new Function(sourceText)() returns the callable because source already ends with return. Parse every JSON input. Seed trees ordered context0..7.",
+  "inputs": {
+    "actual_result": {
+      "bytes": 96741,
+      "sha256": "eee6818061882281daaa668404ef2837acd2bbdb725079d53dd5b91c63b4428f",
+      "git_blob": "af4e4449f19f503baf47426dabfe7cf7e4fff804"
+    },
+    "actual_assessment": {
+      "bytes": 1238576,
+      "sha256": "209c766d6319191f4168101390d9ff6cef47a77945c69edcec7102c140379a18",
+      "git_blob": "49520a8ef1aafd33d9cbbb77dcc064d007b6d1b7"
+    },
+    "actual_video_features": {
+      "bytes": 86857,
+      "sha256": "792b69220dbd5af1f33be0a43b996f7ca214ea93241fe28fc656ea0add880b48",
+      "git_blob": "6e629e83d9e37f50d5a2ceb43e2252ea3bd5726a"
+    },
+    "actual_event_selection": {
+      "bytes": 115059,
+      "sha256": "3ed93bc422009f03c5b5a836acb1ee8f0c86e194ebea01f0cab57c0d1ddbea77",
+      "git_blob": "3b6657dd34cb68de736e9603f9cff55dabf92316"
+    },
+    "actual_policy_compact": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    "original_full_seed_tree_0": {
+      "bytes": 108735,
+      "sha256": "7f7360e1cfc1991afbc60e078a2aec18b41b87528de67849497207d6562e3f06",
+      "git_blob": "0b390f88ead052ace43e9b45a92c46f5929c1689"
+    },
+    "original_full_seed_tree_1": {
+      "bytes": 108798,
+      "sha256": "0be9e2b022b52bb4d878cf9d28eacef6a1ab645c510eff30caff339f3a94dea7",
+      "git_blob": "acea0118e19546f46ab900d232acba1997e02219"
+    },
+    "original_full_seed_tree_2": {
+      "bytes": 108738,
+      "sha256": "a529775a3659825407dcc5485433a770181545822ea5f1e02a3ba6a190714520",
+      "git_blob": "a3745fc2bfd832ea82c20eb41b8b9172d0cd3011"
+    },
+    "original_full_seed_tree_3": {
+      "bytes": 108676,
+      "sha256": "f959f09e978cff7a0899253b2e7e0d20cdc53b3b4bd1eda3a45ff351ca695f0f",
+      "git_blob": "2283deeafa63fe0bfe964ae0348ece45649c52cc"
+    },
+    "original_full_seed_tree_4": {
+      "bytes": 108662,
+      "sha256": "1e1529c931d9e335d0216fff988c2ad40914487747abd50282cf31086bc83514",
+      "git_blob": "ddfa5bafb522cae3e62e2f1916470d96326d2f15"
+    },
+    "original_full_seed_tree_5": {
+      "bytes": 108428,
+      "sha256": "7b4b63cd53087adeb199a3de72251da2d1f8dc36e36df647bc438b9abd3e2ce8",
+      "git_blob": "ffeb193f0597daaceea28acce6269dea9a56c5eb"
+    },
+    "original_full_seed_tree_6": {
+      "bytes": 108709,
+      "sha256": "11780d61d05ee075d2808a297decdceb2bd33dafd6259a8bbf09ddb3b730915a",
+      "git_blob": "616ec6caa055b3152ba4907e7bdcbe15211dff5d"
+    },
+    "original_full_seed_tree_7": {
+      "bytes": 108656,
+      "sha256": "6822ac9031055714c75e27aaf6f0fd971bd2ca87bdbb704691fe8b289eacefa3",
+      "git_blob": "d98767f8ca8df983aa6b3a45ca3e659ccec840ea"
+    }
+  },
+  "additional_inputs": {
+    "material": "89d45fd1cd026ec7e79ab0a31f6a165ec74429f4",
+    "original_catalog": "5471e099ea8b6fd381d3ed31fa9971b608ba8337",
+    "screened_ranking": "c0ad26274fc1856681867b46685d40a3d6aa6e43",
+    "original_enumerator": "e2d6830e9c7244a6137cc0dc5cb86b40fd45a993",
+    "derivative_result": "d0cb7729c1073620326a6341ba23875dcfce33b1"
+  },
+  "calls": [
+    {
+      "source": "d825a51b8b41364a5f5b71456de4a9ad631ad6ed",
+      "name": "extractN7PreferenceMaterial",
+      "args": [
+        "actual_assessment",
+        "actual_result",
+        "ordered_seedTrees",
+        "actual_video_features",
+        "actual_event_selection",
+        "actual_policy_compact"
+      ],
+      "checks": 4487,
+      "result": "89d45fd1cd026ec7e79ab0a31f6a165ec74429f4",
+      "metadata": "Only this result has input_pins appended outside the pure function; use the exact inputs manifest above. All scientific fields are returned."
+    },
+    {
+      "source": "61b0a8db053077dcf7fa8a990112495cb028ceef",
+      "name": "verifyN11ActualCatalogue",
+      "args": [
+        "enumerate",
+        "material",
+        "ordered_seedTrees",
+        "actual_assessment",
+        "original_catalog",
+        "screened_ranking"
+      ],
+      "checks": 3808,
+      "result": "9401020a2e06b04fc5fc46dae5d391191e9ca12d",
+      "enumerate_loader": "new Function(originalEnumeratorSource+'\\nreturn frozenCatalogAudit;')()"
+    },
+    {
+      "source": "1f483ae43fec9ac8b28cab0d77be8e9bde3d2496",
+      "name": "certifyActualNduUtilityDerivatives",
+      "args": [
+        "material",
+        "actual_assessment"
+      ],
+      "checks": 3243,
+      "result": "d0cb7729c1073620326a6341ba23875dcfce33b1"
+    },
+    {
+      "source": "374e43513cde83bab8f589397e9cfd0aee5eb0fb",
+      "name": "certifyAliasAwareTailRatios",
+      "args": [
+        "material",
+        "derivative_result"
+      ],
+      "checks": 570,
+      "result": "b95acf86350bad2681fed5520e7848ed0cc1e03e"
+    },
+    {
+      "source": "83bb6f1989f09137f7eb3a2cbfb5b204961dbbcf",
+      "name": "rankActualHeadFeatures",
+      "args": [
+        "material"
+      ],
+      "checks": 8574,
+      "result": "97b5a0e8bb7fdfcf4c4d6a22408a930a36e93b00"
+    }
+  ],
+  "comparison": "The four other results have no external metadata decoration. Compare all returned fields. Stop-ceiling checker already replayed separately."
+}

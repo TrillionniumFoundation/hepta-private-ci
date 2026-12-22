@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.R22.SCAN_PUBLISH_01.ROOT-pre-dispatch.v1",
+  "status": "PASS_SOURCE_ONLY_NATIVE_PENDING",
+  "native_delivery": {
+    "bytes": 12889,
+    "sha256": "d61db49b955a21448d2026d1042dd35799778f0316b48d46d5c276b8bfabad39",
+    "git_blob": "8f19577d7eec2938d37998a4aada61c26362de40"
+  },
+  "independent_peer": {
+    "bytes": 10831,
+    "sha256": "5dccd1dab8c7c1a671aa5bc71d16f1ff750f9d44939a59c378ba347801fc3ef2",
+    "git_blob": "6023fc41f28566d9210c4cf90430b752ce6d9788"
+  },
+  "package_replay": {
+    "schema": "hepta.R22.SCAN_PUBLISH_01.native-package-static-check.v1",
+    "checks": 116,
+    "input": {
+      "bytes": 882845,
+      "sha256": "f490be5b358bf8d55c233acff474bfbbeceb1d5923f5159e012a92424e6791e4",
+      "git_blob": "a51c6c1df16acc23bbb75f10b2ca2842ec612e07"
+    },
+    "carrier": {
+      "bytes": 24807,
+      "sha256": "7ea791f6e776afdb9f7c3046f557e0dcb1867bdea875140bcca6358ae7fdf93a",
+      "git_blob": "8d03be7802581b1fc50ce3bc8fb347ec08689a3e"
+    },
+    "worker": {
+      "bytes": 7702,
+      "sha256": "691caf8d0d84c0f61f2b794fbfd2d1abcdfc2cd7c63a3122f5d8e42ebc52434d",
+      "git_blob": "5346b2536d9536a4b2ced59ca0bbbdeb1f107200"
+    },
+    "request": {
+      "bytes": 937880,
+      "sha256": "c863628aa49fadabdaf714e2cc97d6a7b744b5f9bfe53584093dee45e8ee5297",
+      "git_blob": "19d62ca2fafb1af7436b24356725984ffd103081"
+    },
+    "fixed_sources": 7,
+    "payloads": 7,
+    "source_views_per_arm": 8,
+    "old_positive_methods": 2,
+    "old_positive_subtests": 12,
+    "old_negative_methods": 1,
+    "old_negative_subtests": 6,
+    "after_methods": 3,
+    "after_subtests": 18,
+    "python_or_native_execution": false,
+    "source_byte_equality_checks_only": true
+  },
+  "source_replay": {
+    "schema": "hepta.R21.SCAN-PUBLISH-01.source-check.v1",
+    "checks": 46,
+    "changed_actual_sources": 6,
+    "unchanged_generated_prefixes": 3,
+    "behavior_test_methods": [
+      "test_serial_roundtrip",
+      "test_existing_target_is_never_replaced",
+      "test_reader_never_observes_unpublished_json"
+    ],
+    "native_tests": 0,
+    "Python_compile_executed": false,
+    "models_executed": 0,
+    "refs_changed": false,
+    "scope": "Source integrity and protocol ordering only; source tests await real native execution."
+  },
+  "request": {
+    "bytes": 937880,
+    "sha256": "c863628aa49fadabdaf714e2cc97d6a7b744b5f9bfe53584093dee45e8ee5297",
+    "git_blob": "19d62ca2fafb1af7436b24356725984ffd103081"
+  },
+  "no_native_execution_yet": true
+}

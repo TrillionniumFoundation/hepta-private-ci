@@ -1,0 +1,6717 @@
+{
+  "schema": "hepta.R22.ROOT.original-stop-ceilings-reexecution.v1",
+  "checker": {
+    "bytes": 10676,
+    "sha256": "5cbee021af85e469b2192cbdb3e789411a06c9e7f5895364dc9e5b7ecfa94556",
+    "git_blob": "b1161ace3c8e9a14c1d794c1d589dfafb5726ba0"
+  },
+  "expected": {
+    "bytes": 134474,
+    "sha256": "dc000200e0f6f21931a14e7cbb290746be47105bd308a9c4a5d8f9d8f8f2dbcd",
+    "git_blob": "38e29dad3927f402c112600aed0f70ad23023972"
+  },
+  "inputs": {
+    "whole_actual_N7_material": {
+      "bytes": 1027748,
+      "sha256": "65debb6823ae329f0852d812fbe83220a15fc12a4e5836ec0f7d703aff6271ad",
+      "git_blob": "89d45fd1cd026ec7e79ab0a31f6a165ec74429f4",
+      "normal_fullfetch": true
+    },
+    "actual_N7_assessment": {
+      "bytes": 1238576,
+      "sha256": "209c766d6319191f4168101390d9ff6cef47a77945c69edcec7102c140379a18",
+      "git_blob": "49520a8ef1aafd33d9cbbb77dcc064d007b6d1b7"
+    },
+    "actual_policy_compact": {
+      "bytes": 55519,
+      "sha256": "64a67587b841437fff644365943534b186b78437e7a88010bcd895aafebc6e9b",
+      "git_blob": "88247b730979be5a951a7754806184d31cb22616"
+    },
+    "original_codec_scoring_fee_source": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "original_NDU_source": {
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295"
+    },
+    "original_law_source": {
+      "bytes": 7893,
+      "sha256": "64600cb3e99db79e2b0905b16f044c579f2c9c2aa35dbb04c632e9a432cb3412",
+      "git_blob": "e2d6830e9c7244a6137cc0dc5cb86b40fd45a993"
+    },
+    "original_N7_actual_result": {
+      "bytes": 96741,
+      "sha256": "eee6818061882281daaa668404ef2837acd2bbdb725079d53dd5b91c63b4428f",
+      "git_blob": "af4e4449f19f503baf47426dabfe7cf7e4fff804"
+    }
+  },
+  "all_returned_fields_exactly_matched": true,
+  "checks": 3150,
+  "actual_result": {
+    "schema": "hepta-n11-original-fee-coverage-stop-ceiling-certificate-v1",
+    "checks": 3150,
+    "universal_bounds": {
+      "per_modality_quality_upper": [
+        "1",
+        "1"
+      ],
+      "joint_quality_formula": "sum(q_m)/8+min(q_m)/2",
+      "joint_quality_upper": [
+        "1",
+        "1"
+      ],
+      "original_depth0_fee": [
+        "5",
+        "32"
+      ],
+      "original_depth1_fee": [
+        "15",
+        "64"
+      ],
+      "original_depth2_fee": [
+        "19",
+        "64"
+      ],
+      "depth1_Q32_net_utility_upper": [
+        "49",
+        "64"
+      ],
+      "depth2_Q32_net_utility_upper": [
+        "45",
+        "64"
+      ],
+      "original_per_action_coverage_lower": [
+        "1",
+        "16"
+      ],
+      "child_STOP_probability_upper": [
+        "3",
+        "4"
+      ],
+      "any_continuation_physical_mean_upper": [
+        "3",
+        "4"
+      ],
+      "NDU_child_CE_strict_upper": [
+        "2",
+        "3"
+      ],
+      "tight_NDU_rhs_upper": [
+        "12285",
+        "16384"
+      ],
+      "tight_NDU_CE_upper_interval": [
+        [
+          "195525446619330808329",
+          "295147905179352825856"
+        ],
+        [
+          "800872229352778990915585",
+          "1208925819614629174706176"
+        ]
+      ],
+      "h_of_2over3": [
+        "163",
+        "216"
+      ],
+      "rounding_reason": "The exact upper rewards49/64 and45/64 are Q32-representable. Monotone ties-to-even Q32 rounding cannot exceed these ceilings.",
+      "coverage_reason": "Legacy counts give each of5 legal actions at least1/16. continuous_q=(1+11p_a)/16 and fine64_q=(2^60+11w_a)/2^64 give the same lower base; p lies in the simplex and nonnegative integer w sums to2^60. Hence child STOP share is at most12/16 for every original law.",
+      "tight_NDU_reason": "Local NDU is increasing in each eligible leaf utility. Replacing all depth1 leaves by49/64 and all depth2 leaves by45/64 yields mean45/64+p/16 and variance p(1-p)/256. Its rhs derivative is(63+2p)/1024>0, so p<=3/4 gives rhs<=12285/16384 and C<=h^-1(12285/16384).",
+      "NDU_reason": "variance>=0 and h(u)=9u/8+u^3/64>=u for u in[0,1] imply C=h^-1(mean-variance/4)<=mean<=3/4. Since h(2/3)=163/216>3/4, C<2/3. Conditional public groups are positive mixtures of these branch laws and retain the same mean ceiling."
+    },
+    "benchmark_necessary_thresholds": {
+      "strictly_nontrivial_mean_requires_root_phi_below": [
+        "3",
+        "4"
+      ],
+      "strictly_nontrivial_NDU_requires_root_phi_below_tight_ceiling": [
+        [
+          "195525446619330808329",
+          "295147905179352825856"
+        ],
+        [
+          "800872229352778990915585",
+          "1208925819614629174706176"
+        ]
+      ],
+      "early_joint_quality_mean_conservative_upper": [
+        "7784628225",
+        "8589934592"
+      ],
+      "early_joint_quality_NDU_conservative_upper": [
+        "989766888808302287818753",
+        "1208925819614629174706176"
+      ],
+      "necessary_not_sufficient": true,
+      "all_old_contexts_fail_both_root_conditions": true
+    },
+    "actual_roots": [
+      {
+        "context": 0,
+        "root_phi": [
+          "1748045563",
+          "2147483648"
+        ],
+        "mean_ceiling_gap": [
+          "137432827",
+          "2147483648"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "949169393",
+          "6442450944"
+        ]
+      },
+      {
+        "context": 1,
+        "root_phi": [
+          "1706933597",
+          "2147483648"
+        ],
+        "mean_ceiling_gap": [
+          "96320861",
+          "2147483648"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "825833495",
+          "6442450944"
+        ]
+      },
+      {
+        "context": 2,
+        "root_phi": [
+          "204161647",
+          "268435456"
+        ],
+        "mean_ceiling_gap": [
+          "2835055",
+          "268435456"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "75614029",
+          "805306368"
+        ]
+      },
+      {
+        "context": 3,
+        "root_phi": [
+          "1733949971",
+          "2147483648"
+        ],
+        "mean_ceiling_gap": [
+          "123337235",
+          "2147483648"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "906882617",
+          "6442450944"
+        ]
+      },
+      {
+        "context": 4,
+        "root_phi": [
+          "3347099675",
+          "4294967296"
+        ],
+        "mean_ceiling_gap": [
+          "125874203",
+          "4294967296"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "1451364433",
+          "12884901888"
+        ]
+      },
+      {
+        "context": 5,
+        "root_phi": [
+          "3472349567",
+          "4294967296"
+        ],
+        "mean_ceiling_gap": [
+          "251124095",
+          "4294967296"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "1827114109",
+          "12884901888"
+        ]
+      },
+      {
+        "context": 6,
+        "root_phi": [
+          "3465225603",
+          "4294967296"
+        ],
+        "mean_ceiling_gap": [
+          "244000131",
+          "4294967296"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "1805742217",
+          "12884901888"
+        ]
+      },
+      {
+        "context": 7,
+        "root_phi": [
+          "1703257837",
+          "2147483648"
+        ],
+        "mean_ceiling_gap": [
+          "92645101",
+          "2147483648"
+        ],
+        "NDU_2over3_ceiling_gap": [
+          "814806215",
+          "6442450944"
+        ]
+      }
+    ],
+    "minimum_actual_root_mean_ceiling_gap": [
+      "2835055",
+      "268435456"
+    ],
+    "minimum_actual_root_tight_NDU_ceiling_gap": [
+      "118590087999767751651327",
+      "1208925819614629174706176"
+    ],
+    "minimum_actual_root_NDU_2over3_ceiling_gap": [
+      "75614029",
+      "805306368"
+    ],
+    "all192_actual_law_branch_crosschecks": [
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1605806563887643007",
+          "2305842871774740480"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1605806563887643007",
+          "2305842871774740480"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6423213977499363493",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "3211615017523883131",
+          "4611686293305294848"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "401451481315689963",
+          "576460752303423488"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3211611667768733305",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "207200212441523933",
+          "297528121354092544"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 0,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "6423177940176982403",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13793774173372132383401143241",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13793774173372132383401143241",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13793746162113582917359591631",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "862111290339634341639498427",
+          "1237940039285380274899124224"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "401451481315689963",
+          "576460752303423488"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3211611667768733305",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "27587463043148993214492362157",
+          "39614081257132168796771975168"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 0,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "27587340011615584718197205517",
+          "39614081257132168796771975168"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47884427997",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47884427997",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47884355057",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "95768958733",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47884433001",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "11971107543",
+          "17179869184"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "95768630809",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 0,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "95768218969",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "624665772623712691",
+          "922337148709896192"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "624665772623712691",
+          "922337148709896192"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "1561652665759470761",
+          "2305843146652647424"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "1561667862891563841",
+          "2305843146652647424"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1561664321714417491",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3123328479577940685",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3123357657506711939",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 1,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "1561649666484601711",
+          "2305842940494217216"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "6707298060659663613359335671",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "6707298060659663613359335671",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13414493454730174630953583059",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13414623997093059241041555431",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1561664321714417491",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3123328479577940685",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "26829438784984577508253221649",
+          "39614081257132168796771975168"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 1,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "6707234445251834903633278759",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "23284435687",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "23284435687",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "93137134967",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "93138076159",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "93137866335",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46568930631",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46569349291",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 1,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "1455265961",
+          "2147483648"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1186072047926821931",
+          "1844674297419792384"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1186072047926821931",
+          "1844674297419792384"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "5930161503463460129",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "5930511548043704651",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1482589032956277711",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "5791363560778419",
+          "9007199254740992"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "5930367396948551829",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 2,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "5930359512199515749",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "12735352400449767905799691329",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "12735352400449767905799691329",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "12734924099626248793165357557",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "12735675814593589224401414685",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1482589032956277711",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "5791363560778419",
+          "9007199254740992"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "50941469564491459464597043693",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 2,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "50941401835010946706535568573",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "22106140423",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "22106140423",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88421592227",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88427011985",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88424598023",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88424600413",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88424765283",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 2,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "88424651923",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1272536467495007375",
+          "1844674297419792384"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1272536467495007375",
+          "1844674297419792384"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "3181336376650745667",
+          "4611686293305294848"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "1590679463342594325",
+          "2305843146652647424"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3181339916923409391",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "397667536435018955",
+          "576460752303423488"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3181308447873053931",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 3,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3181301381522758367",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13663757091569447037902509185",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13663757091569447037902509185",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13663734880868026774947423871",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13663831732522710252035809927",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3181339916923409391",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "397667536435018955",
+          "576460752303423488"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "54654464597243123427498399935",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 3,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "27327171599132909673391870657",
+          "39614081257132168796771975168"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94866711589",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94866711589",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94866545675",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47433621981",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47433332149",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94866675895",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47432881707",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 3,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47432780113",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "2034411663413543293",
+          "3074457162366320640"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "2034411663413543293",
+          "3074457162366320640"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6103079048323842961",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "3051613158780079151",
+          "4611686293305294848"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3051614582277856577",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1525807231411628129",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "196878331034076381",
+          "297528121354092544"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 4,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "6103213411240064075",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "3276649530664329391396348293",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "3276649530664329391396348293",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "819141354845798934064528113",
+          "1237940039285380274899124224"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13106577935790773126476768965",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3051614582277856577",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1525807231411628129",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "52426333133536516564374023391",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 4,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "52426205565992027855841722087",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "45500281793",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "45500281793",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "22749579019",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "91000596253",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "45500324389",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "11375080635",
+          "17179869184"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "91000640853",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 4,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "91000427341",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "531020621419665541",
+          "768614290591580160"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "531020621419665541",
+          "768614290591580160"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "65693158151305965",
+          "95086315325882368"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "3186135473301099413",
+          "4611686293305294848"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3186122451204908751",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1593061356191489067",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "199132520392698745",
+          "288230367561777152"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 5,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3186097628610129903",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "6842149015321043328269738061",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "6842149015321043328269738061",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13684272527148321569298053829",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "1710543355350383823948293623",
+          "2475880078570760549798248448"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3186122451204908751",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1593061356191489067",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "54737132041322083638884967421",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 5,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "13684185524564170483897005975",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47504602065",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47504602065",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "95009095689",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47504815747",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "23752308699",
+          "34359738368"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "95009242883",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "2969037077",
+          "4294967296"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 5,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47504266905",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "30271157916388169",
+          "43920816605233152"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "30271157916388169",
+          "43920816605233152"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6356923418340561147",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6356955394980017307",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1589235485149021373",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1589234974662106485",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "6356966472663455893",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 6,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "6356867502956722429",
+          "9223371761976868864"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13651432306297335563679517027",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13651432306297335563679517027",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "1706423534848558663828806257",
+          "2475880078570760549798248448"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "3412864237023681599059227373",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1589235485149021373",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1589234974662106485",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "54605927831099507651620200421",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 6,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "6825634710970842691025465637",
+          "9903520314283042199192993792"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47390571475",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47390571475",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47390459183",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "47390706731",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94781211723",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94781180111",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94781577743",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 6,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "94780154843",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 0,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1038478717359808027",
+          "1537228581183160320"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 1,
+        "stop_share": [
+          "197867249",
+          "536870880"
+        ],
+        "actual_conditional_mean": [
+          "1038478717359808027",
+          "1537228581183160320"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 2,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6230844666377634513",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 3,
+        "stop_share": [
+          "98933621",
+          "268435472"
+        ],
+        "actual_conditional_mean": [
+          "6230902816069318559",
+          "9223372586610589696"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3115434056136583151",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1557717048782817571",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 6,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3115423411224415459",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "continuous_q",
+        "context": 7,
+        "branch": 7,
+        "stop_share": [
+          "197867217",
+          "536870896"
+        ],
+        "actual_conditional_mean": [
+          "3115387963563872241",
+          "4611685880988434432"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 0,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13380697183508911292949854691",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 1,
+        "stop_share": [
+          "212458353514626867",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "13380697183508911292949854691",
+          "19807040628566084398385987584"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 2,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "3345159059181478937810468369",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 3,
+        "stop_share": [
+          "212458320671426675",
+          "576460752303423488"
+        ],
+        "actual_conditional_mean": [
+          "3345190278057625080379366875",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 4,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "3115434056136583151",
+          "4611686018427387904"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 5,
+        "stop_share": [
+          "197867251",
+          "536870912"
+        ],
+        "actual_conditional_mean": [
+          "1557717048782817571",
+          "2305843009213693952"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 6,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "3345160515793958058587496157",
+          "4951760157141521099596496896"
+        ]
+      },
+      {
+        "law": "fine64_q",
+        "context": 7,
+        "branch": 7,
+        "stop_share": [
+          "849833251292539763",
+          "2305843009213693952"
+        ],
+        "actual_conditional_mean": [
+          "53521959266514168411042497669",
+          "79228162514264337593543950336"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 0,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "92902521345",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 1,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "92902521345",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 2,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "92902209391",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 3,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46451554863",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 4,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46451292077",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 5,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "92902585437",
+          "137438953472"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 6,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46451142713",
+          "68719476736"
+        ]
+      },
+      {
+        "law": "legacy_hamilton16",
+        "context": 7,
+        "branch": 7,
+        "stop_share": [
+          "3",
+          "8"
+        ],
+        "actual_conditional_mean": [
+          "46450633077",
+          "68719476736"
+        ]
+      }
+    ],
+    "video_only_frozen_early_family": {
+      "all128_terminal_video_quality_replaced_by_upper1": true,
+      "rows": [
+        {
+          "context": 0,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "38385383",
+              "39951360"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12870505349994763",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2914677071",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "38385383",
+              "39951360"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12870505349994763",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2914677071",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191930219",
+              "199756800"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12870641741179763",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "1457360735",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191930219",
+              "199756800"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12870641741179763",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "1457360735",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68716855571263",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608825831762539",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "91084689",
+            "134217728"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68716855571263",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608825831762539",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "91084689",
+            "134217728"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "13743365932409",
+              "13743475920000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "321765150806977",
+            "329843422080000"
+          ],
+          "Q32_utility_cap": [
+            "1457354923",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "13743365932409",
+              "13743475920000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "321765150806977",
+            "329843422080000"
+          ],
+          "Q32_utility_cap": [
+            "1457354923",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "705623",
+              "734400"
+            ],
+            [
+              "68717005153037",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1608826280507861",
+            "1649217110400000"
+          ],
+          "Q32_utility_cap": [
+            "2914711217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93570419",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336410985726251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2850325049",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93570419",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336410985726251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2850325049",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "37430669",
+              "39951360"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12673338268229377",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2850493119",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "37430669",
+              "39951360"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12673338268229377",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2850493119",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356111876109",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336605669033491",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "356306475",
+            "536870912"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356111876109",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336605669033491",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "356306475",
+            "536870912"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "8589025064861",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336605390233531",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1425225809",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "8589025064861",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336605390233531",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1425225809",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 1,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93575179",
+              "99878400"
+            ],
+            [
+              "34356187395599",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6336607481501251",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "712613245",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "19724591",
+              "22195200"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4091935865153741",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360542327",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "19724591",
+              "22195200"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4091935865153741",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360542327",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "177535723",
+              "199756800"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12276402201583723",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2721278217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "177535723",
+              "199756800"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12276402201583723",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2721278217",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "1527016983673",
+              "1527052880000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "90934316548259",
+            "97731384320000"
+          ],
+          "Q32_utility_cap": [
+            "2721190497",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "1527016983673",
+              "1527052880000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "90934316548259",
+            "97731384320000"
+          ],
+          "Q32_utility_cap": [
+            "2721190497",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "7635086130763",
+              "7635264400000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "454671592440479",
+            "488656921600000"
+          ],
+          "Q32_utility_cap": [
+            "1360595291",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "7635086130763",
+              "7635264400000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "454671592440479",
+            "488656921600000"
+          ],
+          "Q32_utility_cap": [
+            "1360595291",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "6575159",
+              "7398400"
+            ],
+            [
+              "34357966156601",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4092045589054991",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "1360595905",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "31904849",
+              "33292800"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "41992961558183",
+            "43116787200000"
+          ],
+          "Q32_utility_cap": [
+            "1453975947",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "31904849",
+              "33292800"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "41992961558183",
+            "43116787200000"
+          ],
+          "Q32_utility_cap": [
+            "1453975947",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63812791",
+              "66585600"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1427803253302597",
+            "1465970764800000"
+          ],
+          "Q32_utility_cap": [
+            "1454038293",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63812791",
+              "66585600"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1427803253302597",
+            "1465970764800000"
+          ],
+          "Q32_utility_cap": [
+            "1454038293",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712284636651",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "133853392295569",
+            "137434759200000"
+          ],
+          "Q32_utility_cap": [
+            "2907977749",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712284636651",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "133853392295569",
+            "137434759200000"
+          ],
+          "Q32_utility_cap": [
+            "2907977749",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "6871233772961",
+              "6871737960000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "107082724455047",
+            "109947807360000"
+          ],
+          "Q32_utility_cap": [
+            "726994541",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "6871233772961",
+              "6871737960000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "107082724455047",
+            "109947807360000"
+          ],
+          "Q32_utility_cap": [
+            "726994541",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7976297",
+              "8323200"
+            ],
+            [
+              "68712473854177",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "29745208799989",
+            "30541057600000"
+          ],
+          "Q32_utility_cap": [
+            "2907979227",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "182550877",
+              "199756800"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12483068369341261",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2788554413",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "182550877",
+              "199756800"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12483068369341261",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2788554413",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "182556937",
+              "199756800"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12483318529928761",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "348579481",
+            "536870912"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "182556937",
+              "199756800"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12483318529928761",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "348579481",
+            "536870912"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "68700673154369",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241663051780553",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1394319157",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "68700673154369",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241663051780553",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1394319157",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "34350328120873",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241662848829077",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788638181",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "34350328120873",
+              "34358689800000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241662848829077",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788638181",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "18255721",
+              "19975680"
+            ],
+            [
+              "8587603394183",
+              "8589672450000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6241664899769693",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2788639517",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "31848467",
+              "33292800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "9507598846071",
+            "9773138432000"
+          ],
+          "Q32_utility_cap": [
+            "1451601559",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "31848467",
+              "33292800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "9507598846071",
+            "9773138432000"
+          ],
+          "Q32_utility_cap": [
+            "1451601559",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "95548961",
+              "99878400"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "256711047204917",
+            "263874737664000"
+          ],
+          "Q32_utility_cap": [
+            "2903298797",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "95548961",
+              "99878400"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "256711047204917",
+            "263874737664000"
+          ],
+          "Q32_utility_cap": [
+            "2903298797",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "17171584788661",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12835345205162081",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "1451615681",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "17171584788661",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12835345205162081",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "1451615681",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "1717159400647",
+              "1717934490000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "2567069218014349",
+            "2638747376640000"
+          ],
+          "Q32_utility_cap": [
+            "1451615825",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "1717159400647",
+              "1717934490000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "2567069218014349",
+            "2638747376640000"
+          ],
+          "Q32_utility_cap": [
+            "1451615825",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "191093009",
+              "199756800"
+            ],
+            [
+              "2747460805141",
+              "2748695184000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "513413981941409",
+            "527749475328000"
+          ],
+          "Q32_utility_cap": [
+            "362904097",
+            "536870912"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "38065487",
+              "39951360"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12802913563177771",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2892673865",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "38065487",
+              "39951360"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "12802913563177771",
+            "13193736883200000"
+          ],
+          "Q32_utility_cap": [
+            "2892673865",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "95167007",
+              "99878400"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6401592574204823",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1446381137",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "95167007",
+              "99878400"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6401592574204823",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "1446381137",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441956275367",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267693796504491",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892728497",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441956275367",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267693796504491",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892728497",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "17162898288847",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "83680247853529",
+            "86233574400000"
+          ],
+          "Q32_utility_cap": [
+            "361590921",
+            "536870912"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "17162898288847",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "83680247853529",
+            "86233574400000"
+          ],
+          "Q32_utility_cap": [
+            "361590921",
+            "536870912"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "63443851",
+              "66585600"
+            ],
+            [
+              "11441971325909",
+              "11452896600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "4267694518930507",
+            "4397912294400000"
+          ],
+          "Q32_utility_cap": [
+            "2892729203",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 8,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 9,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 17,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 18,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 26,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1036067",
+              "1109760"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1053832133576839",
+            "1099478073600000"
+          ],
+          "Q32_utility_cap": [
+            "2841588985",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 27,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1036067",
+              "1109760"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "1053832133576839",
+            "1099478073600000"
+          ],
+          "Q32_utility_cap": [
+            "2841588985",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 35,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7771001",
+              "8323200"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "263468322589991",
+            "274869518400000"
+          ],
+          "Q32_utility_cap": [
+            "2841749759",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 36,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "7771001",
+              "8323200"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "263468322589991",
+            "274869518400000"
+          ],
+          "Q32_utility_cap": [
+            "2841749759",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 44,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "17177485599691",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323109745834543",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2841665123",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 45,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "17177485599691",
+              "17179344900000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323109745834543",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2841665123",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 53,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68709948221753",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323109815710411",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2841665169",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 54,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68709948221753",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323109815710411",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "2841665169",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 62,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 63,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 71,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        },
+        {
+          "context": 7,
+          "leaf": 72,
+          "unchanged_nonvideo_qualities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "93248911",
+              "99878400"
+            ],
+            [
+              "68710107824357",
+              "68717379600000"
+            ]
+          ],
+          "perfect_video_joint_quality": [
+            "6323111730941659",
+            "6596868441600000"
+          ],
+          "Q32_utility_cap": [
+            "177604151",
+            "268435456"
+          ]
+        }
+      ],
+      "all64_frozen_child_STOP_exceed_every_video_perfect_second_refinement": true,
+      "minimum_child_gap": [
+        "13115629",
+        "268435456"
+      ],
+      "minimum_root_gap": [
+        "335457913",
+        "4294967296"
+      ],
+      "child_gaps": [
+        {
+          "context": 0,
+          "branch": 0,
+          "gap": [
+            "245835589",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 1,
+          "gap": [
+            "245835589",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 2,
+          "gap": [
+            "122931453",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 3,
+          "gap": [
+            "122913693",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 4,
+          "gap": [
+            "245835589",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 5,
+          "gap": [
+            "245835589",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 6,
+          "gap": [
+            "245823397",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 0,
+          "branch": 7,
+          "gap": [
+            "245807557",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 0,
+          "gap": [
+            "113934947",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 1,
+          "gap": [
+            "113934947",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 2,
+          "gap": [
+            "227972239",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 3,
+          "gap": [
+            "227837783",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 4,
+          "gap": [
+            "113934947",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 5,
+          "gap": [
+            "227869895",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 6,
+          "gap": [
+            "227901877",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 1,
+          "branch": 7,
+          "gap": [
+            "113918687",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 0,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 1,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 2,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 3,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 4,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 5,
+          "gap": [
+            "104925111",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 6,
+          "gap": [
+            "26231803",
+            "536870912"
+          ]
+        },
+        {
+          "context": 2,
+          "branch": 7,
+          "gap": [
+            "13115629",
+            "268435456"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 0,
+          "gap": [
+            "224376395",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 1,
+          "gap": [
+            "224376395",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 2,
+          "gap": [
+            "224398261",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 3,
+          "gap": [
+            "56074627",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 4,
+          "gap": [
+            "224376395",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 5,
+          "gap": [
+            "112188197",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 6,
+          "gap": [
+            "224340371",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "branch": 7,
+          "gap": [
+            "56083139",
+            "1073741824"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 0,
+          "gap": [
+            "111457919",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 1,
+          "gap": [
+            "111457919",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 2,
+          "gap": [
+            "111457919",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 3,
+          "gap": [
+            "111457919",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 4,
+          "gap": [
+            "222915837",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 5,
+          "gap": [
+            "111457919",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 6,
+          "gap": [
+            "222913615",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 4,
+          "branch": 7,
+          "gap": [
+            "222905403",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 0,
+          "gap": [
+            "233572471",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 1,
+          "gap": [
+            "233572471",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 2,
+          "gap": [
+            "116798099",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 3,
+          "gap": [
+            "233519655",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 4,
+          "gap": [
+            "233572471",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 5,
+          "gap": [
+            "29196559",
+            "536870912"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 6,
+          "gap": [
+            "233567855",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 5,
+          "branch": 7,
+          "gap": [
+            "233542753",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 0,
+          "gap": [
+            "14809505",
+            "268435456"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 1,
+          "gap": [
+            "14809505",
+            "268435456"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 2,
+          "gap": [
+            "236996351",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 3,
+          "gap": [
+            "29615703",
+            "536870912"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 4,
+          "gap": [
+            "236952081",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 5,
+          "gap": [
+            "236952081",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 6,
+          "gap": [
+            "118482079",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 6,
+          "branch": 7,
+          "gap": [
+            "236909431",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 0,
+          "gap": [
+            "114652469",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 1,
+          "gap": [
+            "114652469",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 2,
+          "gap": [
+            "114683441",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 3,
+          "gap": [
+            "229238263",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 4,
+          "gap": [
+            "114652469",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 5,
+          "gap": [
+            "114652469",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 6,
+          "gap": [
+            "229290875",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 7,
+          "branch": 7,
+          "gap": [
+            "28656459",
+            "536870912"
+          ]
+        }
+      ],
+      "root_gaps": [
+        {
+          "context": 0,
+          "gap": [
+            "167771135",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 1,
+          "gap": [
+            "335512337",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 2,
+          "gap": [
+            "335457913",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 3,
+          "gap": [
+            "20970303",
+            "268435456"
+          ]
+        },
+        {
+          "context": 4,
+          "gap": [
+            "5",
+            "64"
+          ]
+        },
+        {
+          "context": 5,
+          "gap": [
+            "335531115",
+            "4294967296"
+          ]
+        },
+        {
+          "context": 6,
+          "gap": [
+            "167766121",
+            "2147483648"
+          ]
+        },
+        {
+          "context": 7,
+          "gap": [
+            "83881913",
+            "1073741824"
+          ]
+        }
+      ],
+      "scope": "Only terminal video qualities may change; every earlier payload and nonvideo outcome is fixed. This ceiling permits perfect video at every terminal independently, a superset of what the shared generator or original sphere can realize."
+    },
+    "implications": [
+      "With the actual root STOP payloads frozen, original fees, quality ceiling and5-action coverage force every continuation mean below every root STOP utility, even if all future output qualities could be1.",
+      "At an independently controllable root allocation, a legal move of mass from continuation to STOP improves both original mean and original recursive NDU.",
+      "This explains strong common stopping pressure. It does not prove that a simultaneous maximum-STOP policy is realizable by the original shared115 parameters or is a global optimizer under all coupled constraints.",
+      "Within forced continuation tails, NDU and mean can still prefer different incomparable feasible improvements. The independently certified unequal utility-derivative ratios are not a generator reachability proof.",
+      "The video-only frozen-early family has the stronger child-level stopping ceiling above; unlimited video-head improvement cannot overcome these child cost gaps while the other actual outcomes stay fixed."
+    ],
+    "scope_exclusions": [
+      "No change to the completed benchmark, costs, quality floors, original sphere, coverage, public-state rules or old gates.",
+      "No claim about a global shared-weight family that changes the frozen root early payloads.",
+      "No nonlinear parameter-space, F32 kernel, native actual96 or portfolio-global-optimality certificate.",
+      "A separate preregistered raw-task benchmark may test nontrivial dynamic decisions; that is not a posthoc repair or relabeling of this experiment."
+    ],
+    "new_model_calls": 0,
+    "new_actual_target_optimizer_trajectories": 0,
+    "new_native_runs": 0,
+    "new_cloud_runs": 0
+  },
+  "scope": "ROOT exact rational arithmetic on original actual frozen inputs; no solver/model/native/cloud run, original target/fees/quality unchanged"
+}

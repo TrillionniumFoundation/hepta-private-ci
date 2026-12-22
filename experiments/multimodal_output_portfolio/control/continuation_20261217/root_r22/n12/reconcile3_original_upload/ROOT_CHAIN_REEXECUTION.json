@@ -1,0 +1,1416 @@
+{
+  "schema": "N12.root-original-phase-chain-reexecution.v1",
+  "reviewer": "/root",
+  "checks": 335,
+  "all_computed_fields_exactly_equal": true,
+  "original_nanosecond_tokens_preserved": true,
+  "source": {
+    "bytes": 7294,
+    "sha256": "773ff556dba5296b82b484fc28277762fb2ede7c46516cd02f0298ad53e7c880",
+    "git_blob": "1f2a920cc0f5cf138439f87f38ef7173ce8ea2d7"
+  },
+  "expected": {
+    "bytes": 29732,
+    "sha256": "c70f6c76d3c91c7f94d56bb38423e5a8f23f49f39039d6eb2d59ccea44a30f7b",
+    "git_blob": "119bd0bd10d17e0bb946efd34d2ac433f898a51b"
+  },
+  "result": {
+    "schema": "N12.independent-original-upload-failure-chain-check.v1",
+    "scope": "Pure JS functional byte/JSON/hash/phase verification; no provider, Python, H, replay, dispatch or ledger mutation",
+    "phase_pin": {
+      "bytes": 44594,
+      "sha256": "87f5d442283dd1740ce1036d176a2a700fa4a579a80d942273c005eb1a52cfa9",
+      "git_blob": "41396feac886ec8b70c0284d27f779100bb2746b"
+    },
+    "typed_error_pin": {
+      "bytes": 2160,
+      "sha256": "dfe48121e0b695f74b4fdc123446973fdb9b7e3d872e8bc8654067aaa6edee60",
+      "git_blob": "5139825006883db8b944baf8e15325f932e4f0a4"
+    },
+    "caller": {
+      "bytes": 10248,
+      "sha256": "c3f7be92be7ba2d4d0f1b6b4d5bc178bdda894aec561baa816deea1b3f087bcc",
+      "git_blob": "caf34ec61be4d0ae0ff163c69904305cf550e82a"
+    },
+    "checks": 335,
+    "all_passed": true,
+    "rows": 32,
+    "entered": 15,
+    "finished": 15,
+    "job_id": "58791d8a-55ca-4bbc-b6ae-93944afde691",
+    "code_sha256": "c3f7be92be7ba2d4d0f1b6b4d5bc178bdda894aec561baa816deea1b3f087bcc",
+    "payload_sha256": "4b3df47b0b5f01fe84d98cd431a1be83307dcd8d4ec734b4ebca1d05b64d0ecd",
+    "private_contract_sha256": "040ec29788881aba86676ade5aea4af995764bef36ff4a80318ded9c7ed18ac1",
+    "profile_sha256": "e35bafd7d17e69ad12f5e74b396f8cdc2a1e922d6e5a6a60363d82be54e9280b",
+    "last_record_sha256": "a3c5265cc7602d966180d5a6c5ac8bad521ec19b60b66082f66fb980b1b543f9",
+    "first_put_error": {
+      "class": "ConnectionError",
+      "module": "requests.exceptions"
+    },
+    "refresh_error": {
+      "class": "FileNotFoundError",
+      "module": "builtins"
+    },
+    "archive": {
+      "bytes": 1529792,
+      "sha256": "30dbfb0de8cfbd6ca15fb5d24003803f077f173e8e3f7990fee737338ace85dc"
+    },
+    "chunk": {
+      "bytes": 1048576,
+      "marker": 1,
+      "offset": 0
+    },
+    "first_row_wall_ns": "1797919398860521322",
+    "final_row_wall_ns": "1797919582033497376",
+    "complete_original_ledger_payload_reconstruction_performed": false,
+    "original_worker_proc_observed_by_reviewer": false,
+    "original_supported_failure_prefix_matches": true,
+    "remote_partial_upload_or_endpoint_absence_proven": false,
+    "continuation_or_release_authorized": false,
+    "rows_review": [
+      {
+        "name": "whole phase bound and LF",
+        "pass": true
+      },
+      {
+        "name": "32 original complete rows",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 1 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 1 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 1 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 1 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 1 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 1 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 1 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 2 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 2 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 2 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 2 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 2 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 2 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 2 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 3 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 3 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 3 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 3 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 3 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 3 explicit observation",
+        "pass": true
+      },
+      {
+        "name": "record 3 one original submit",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 4 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 4 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 4 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 4 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 4 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 4 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 4 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 5 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 5 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 5 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 5 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 5 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 5 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 5 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 6 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 6 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 6 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 6 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 6 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 6 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 6 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 7 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 7 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 7 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 7 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 7 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 7 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 7 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 8 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 8 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 8 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 8 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 8 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 8 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 8 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 9 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 9 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 9 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 9 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 9 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 9 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 9 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 10 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 10 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 10 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 10 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 10 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 10 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 10 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 11 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 11 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 11 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 11 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 11 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 11 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 11 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 12 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 12 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 12 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 12 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 12 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 12 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 12 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 13 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 13 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 13 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 13 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 13 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 13 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 13 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 14 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 14 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 14 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 14 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 14 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 14 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 14 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 15 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 15 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 15 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 15 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 15 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 15 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 15 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 16 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 16 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 16 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 16 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 16 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 16 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 16 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 17 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 17 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 17 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 17 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 17 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 17 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 17 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 18 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 18 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 18 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 18 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 18 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 18 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 18 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 19 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 19 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 19 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 19 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 19 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 19 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 19 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 20 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 20 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 20 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 20 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 20 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 20 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 20 typed error only",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 21 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 21 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 21 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 21 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 21 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 21 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 21 typed error only",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 22 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 22 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 22 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 22 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 22 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 22 explicit observation",
+        "pass": true
+      },
+      {
+        "name": "record 22 typed error only",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 23 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 23 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 23 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 23 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 23 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 23 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 23 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 24 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 24 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 24 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 24 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 24 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 24 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 24 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 25 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 25 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 25 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 25 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 25 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 25 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 25 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 26 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 26 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 26 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 26 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 26 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 26 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 26 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 27 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 27 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 27 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 27 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 27 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 27 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 27 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 28 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 28 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 28 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 28 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 28 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 28 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 28 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 29 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 29 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 29 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 29 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 29 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 29 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 29 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 30 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 30 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 30 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 30 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 30 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 30 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 30 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 31 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 31 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 31 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 31 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 31 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 31 fresh enter",
+        "pass": true
+      },
+      {
+        "name": "record 31 empty call details",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "record 32 exact fields",
+        "pass": true
+      },
+      {
+        "name": "record 32 source schema",
+        "pass": true
+      },
+      {
+        "name": "record 32 sequence and chain",
+        "pass": true
+      },
+      {
+        "name": "record 32 unchanged complete binding",
+        "pass": true
+      },
+      {
+        "name": "record 32 exact functional digest",
+        "pass": true
+      },
+      {
+        "name": "record 32 one matching finish",
+        "pass": true
+      },
+      {
+        "name": "record 32 empty call details",
+        "pass": true
+      },
+      {
+        "name": "all entered calls closed exactly once",
+        "pass": true
+      },
+      {
+        "name": "complete exact supported failure prefix and two observation-only tails",
+        "pass": true
+      },
+      {
+        "name": "nested upload same actual failure",
+        "pass": true
+      },
+      {
+        "name": "source-bound N12 caller",
+        "pass": true
+      },
+      {
+        "name": "supported whole diagnostics ABI",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_wall_ns",
+        "pass": true
+      },
+      {
+        "name": "one exact integer observed_monotonic_ns",
+        "pass": true
+      },
+      {
+        "name": "canonical whole record without Number-rounded timestamps",
+        "pass": true
+      },
+      {
+        "name": "typed upload diagnostic same whole binding",
+        "pass": true
+      },
+      {
+        "name": "typed original first1MiB PUT",
+        "pass": true
+      },
+      {
+        "name": "typed unconfirmed effect is not retry authority",
+        "pass": true
+      },
+      {
+        "name": "typed exact three exception nodes",
+        "pass": true
+      },
+      {
+        "name": "no actual science-wrapper event",
+        "pass": true
+      }
+    ]
+  },
+  "remote_original_task_still_unknown": true,
+  "partial_or_complete_upload_not_inferred": true,
+  "continuation_or_release_not_performed": true
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.CE01.v4.independent-native-acceptance-peer.v1",
+  "status": "PASS_FIXED_SOURCE_NATIVE_QUALIFICATION",
+  "reviewer": "native_review_r20",
+  "source_peer": "63be4db48f6ab5deda6c517aa2d556f5bdc050ef",
+  "source_delivery": "29f9cfef51b8d56581a40351fee4b868895dc3c3",
+  "native_job": "1a29c70079d-d253-84f5",
+  "launch": {
+    "bytes": 40372,
+    "sha256": "8b9bcfdddf3186017c950dae9270de70649ee619b97b8cb712f8f8a3b8be27bc",
+    "git_blob": "0530c056ce08c298976d0a0c008b3605cd380839"
+  },
+  "original_result": {
+    "bytes": 141799,
+    "sha256": "8f8362f5e397bcf278bf1c00aa851a0fc5433827f1a782b9a718e97b86c5c3e9",
+    "git_blob": "3454097111a091bbf881a2d7d21824c6026bdb4b"
+  },
+  "original_manifest": {
+    "bytes": 42512,
+    "sha256": "53c8490e58cfc65a4f58014b5a0fa72e56cd8da4b3ee2e37603cc43ff65fed10",
+    "git_blob": "448e79499f0a3e67f01aca926e159fd1ced30ab7"
+  },
+  "independent_checker": {
+    "bytes": 17755,
+    "sha256": "11f4dbcf5bb7f7a09849defa260e69045677c714bcebe83adfc7d8e74e866166",
+    "git_blob": "8cf337e6fe2c92f7fc8e9d0487747d012af3b74b",
+    "normal_fullfetch": true
+  },
+  "independent_result": {
+    "bytes": 80544,
+    "sha256": "764d22292e1b83c581f49608c5e8c319fcea8d5ae46e86c2e4c6a2e03390f309",
+    "git_blob": "46662f4f12e40b4ecf00e280d22983b97137489e",
+    "normal_fullfetch": true
+  },
+  "checks": 764,
+  "conclusion": "The exact previously reviewed CE01 four-site implementation and its actual original-module tests completed the admitted native qualification. No blocking source or actual evidence defect remains in this fixed batch. Canonical publication still requires ROOT's existing current-tree/before-image and nonforce-ref checks; this child did not modify refs.",
+  "whole_evidence": {
+    "manifest_entries": 179,
+    "manifest_bytes": 29027849,
+    "child_complete_text_entries": 175,
+    "child_complete_text_bytes": 1367065,
+    "distinct_text_blobs": 75,
+    "all_text_SHA256_and_Git_blob_matches": true,
+    "not_downloaded_binary_entries": 4,
+    "not_downloaded_binary_bytes": 27660784,
+    "binary_handling": "The four binaries remain complete at the native evidence root. Carrier records full-file pins before test collection and rechecks after tests/format; manifest and real compile/list/test logs agree with those pins. This child did not independently retrieve binary bodies and does not claim all29MB was transferred.",
+    "no_partial_log_acceptance": true
+  },
+  "actual_gates": [
+    {
+      "gate": "native parser fixtures",
+      "outcome": "35/35 actual Python cases:4 full positive summary dictionaries,31 ValueError rejections, including the missing-distinct-closing-quote case. Counted separately from CE methods. Parser/config evidence alone does not prove compiler fit."
+    },
+    {
+      "gate": "actual compiler allocator",
+      "outcome": "The existing rustc --version and all four actual compiles emit the entire identical682B five-source confirmation. Sources1/2/3 are empty, source4 is exactly abort_conf:true,confirm_conf:true,narenas:1,retain:false with all4 ordered setting records, source5 is explicitly empty. Each corresponding command also exits0."
+    },
+    {
+      "gate": "original compilation closure",
+      "outcome": "Two test entry crates times control/after produce four actual rustc --test exit0 and exact real --list inventories. The private direct_targets ce function is reached through its cfg(test) module in the full actual comparison closure. The original function body in the control is unchanged except for test-hook wiring."
+    },
+    {
+      "gate": "old ordinary controls",
+      "outcome": "Exactly4 methods pass:2Rust and2Python, showing actual normal-case entry and expected pre-existing behavior."
+    },
+    {
+      "gate": "old numerical failures",
+      "outcome": "Exactly6 methods fail at their predeclared CE semantics:3Rust panics with the designated witnesses and actual101,2Python AssertionErrors with the designated witnesses, and1saved-metric Python method with exactly4 ValueError subtest events saying saved CE mismatch. No unrelated Python error, skip, expected failure or unexpected success is admitted."
+    },
+    {
+      "gate": "fixed implementation",
+      "outcome": "Exactly10 methods pass:5Rust and5Python. The saved-metric method includes all4 successful shift subtests. Both raw test output and structured reports agree. No skip or expected failure."
+    },
+    {
+      "gate": "actual required formatting",
+      "outcome": "Actual /home/qian-qi/.cargo/bin/just fmt executes in the fixed after/codex-rs fixture and exits0. The unchanged repository selector covers the four modified Rust paths; tools Python is outside its configured formatter scope. All46 code-source snapshots and all8 formatted payloads remain byte-identical to the tested postimages. There is no retest after format."
+    },
+    {
+      "gate": "admitted resource and output limits",
+      "outcome": "Original1CPU/512MiB/nice15 request; 180s work,200s publication,210sH; child AS512MiB,CPU60/61,FSIZE16MiB,NOFILE256,CORE0 unchanged. All41 commands report no timeout, no capture issue and no output limit exceedance; full spools match manifest. This is not a strong sandbox or filesystem-quota claim."
+    },
+    {
+      "gate": "input and tool identities",
+      "outcome": "The exact raw stdin equals the admitted REQUEST stdin; actual carrier, worker, parser, fixtures, original19sources/5supports, and8postimages match. All original input shift integer tokens are verified losslessly with BigInt, while worker JSON shift fields are explicitly float64 tokens. Tools remain identical before/after. The unsafe numeric launch fingerprint is not reserialized or hashed."
+    }
+  ],
+  "timing": {
+    "work_wall_seconds": 1.9962749329861253,
+    "publication_wall_seconds": 2.029834503075108,
+    "parent_cpu_seconds": 0.292464124,
+    "reaped_children_cpu_seconds": 1.273855,
+    "peak_RSS_or_VmPeak_measured": false
+  },
+  "precision_notes": [
+    "Old Rust common-offset methods abort at their first failing shift; their log exhibits the first2^30 error, not every old Rust loop value. After methods pass the entire fixed shift loop. The Python vector assertion and four saved-metric subtests preserve their complete individual outcomes.",
+    "Stable CE changes max+logsum-label to logsum-(label-max) at the four known sites; gradients and softmax probabilities retain their original mathematical meaning. The actual finite examples establish the cancellation defect and these repairs, not historical training reachability of huge common offsets.",
+    "Allocator settings are effective in the observed five compiler startups and the complete fixed job now fits its original resource ceilings. No per-compiler peak-memory attribution, universal future fit or exclusive proof of the previous OOM cause is inferred.",
+    "The prior linker failure, OOM failure, superseded raw-JSON request and parser-source corrections remain original historical evidence. They are not counted as passing CE negative controls and are not erased."
+  ],
+  "fixed_payloads": [
+    {
+      "path": "tools/hcsn/reflected_network_20261221/data.rs",
+      "bytes": 3164,
+      "sha256": "0c20cda9be0d563f2a5cf8de59b1d4e4642028af136991769b17283faeeba83e",
+      "git_blob": "81150834be926bfe17cfaa454505ffa36d992a3f"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/audit_direct_common.py",
+      "bytes": 6881,
+      "sha256": "1b47ea98e96b3b8786737f92fa6eb8b64866a55a0cf89d9febfbbe1fbc6f2c35",
+      "git_blob": "6ef548a6be23649e8fda3b083a1987b84d0f428b"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "bytes": 15329,
+      "sha256": "7104bacbd12ce6cbeba4e480a01dff2e3b7390e1a948218ed8d837a996283a7d",
+      "git_blob": "a2c6e9aee12972ff7cac3530170960c71bd20db7"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "bytes": 20473,
+      "sha256": "a8ad3768ce6a87f8140c8f814df1313fc09aac5d650a84d25a918a90bf2e843c",
+      "git_blob": "b4b27750a12286e73c989161f8594a4f1e415233"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/test_data_ce.rs",
+      "bytes": 2025,
+      "sha256": "6c87549a4d8a7beaa4f2373bc0eb1fe0e38857cd678a9ecb19282d487d4ac367",
+      "git_blob": "4cb9d01ea8e09380ad3d2e0b82754544d11d0c2f"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py",
+      "bytes": 1438,
+      "sha256": "3927b5bf9bc47574432b32fcd4ec8db1cf2e57fb51562bc16abf15edd7e91743",
+      "git_blob": "815038a9467c6f4004b1fdfd676720d8a4e35c9d"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+      "bytes": 763,
+      "sha256": "c1e8d173ebee0c73179a680ca00e07917f3efcdeaf6ac150a6205acab5a3c55d",
+      "git_blob": "714ede097b4a40b26232a5275eee4d40f79f1755"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py",
+      "bytes": 1842,
+      "sha256": "17aad887840dd5eced04707fbb6fa4a45e9c4b216a637b99d724b441902ee57b",
+      "git_blob": "63a79c3be43f07737954c12d1fff89f3b1a8dbfc"
+    }
+  ],
+  "previous_failures": {
+    "linker_result": "6046f26065cde642ec24a9a95e12ac585975e61b",
+    "linker_manifest": "14e71d8c1710c64fb3df2cb9dc2f06bd7472e2e0",
+    "oom_result": "ad173efb93fb08600ae08ab1f73c7cd1c68bd646",
+    "oom_manifest": "4d5bc908e202b7bedf796507631442b5b320928e"
+  },
+  "reviewer_actions": {
+    "normal_Git_full_reads": true,
+    "JS_evidence_checks": 764,
+    "new_native_runs": 0,
+    "H_calls": 0,
+    "model_calls": 0,
+    "dependency_installs": 0,
+    "ref_mutations": 0
+  }
+}

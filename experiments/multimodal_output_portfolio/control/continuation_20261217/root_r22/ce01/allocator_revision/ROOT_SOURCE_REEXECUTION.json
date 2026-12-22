@@ -1,0 +1,743 @@
+{
+  "schema": "hepta-CE01-v4-root-source-reexecution-v1",
+  "reviewer": "/root",
+  "delivery": {
+    "bytes": 7141,
+    "sha256": "7c8ba2b23de28d4cdc402f2ec34e91f0de4466e08bd9d6287d33e6798cc3788e",
+    "git_blob": "29f9cfef51b8d56581a40351fee4b868895dc3c3"
+  },
+  "all_computed_fields_exactly_equal": true,
+  "complete_raw_stdin_bound_and_preserved": true,
+  "request": {
+    "bytes": 453672,
+    "sha256": "baf3f41281639b6c48a0b8476f6dd2ceabe1161addd72b6ea8813bcf733c42cf",
+    "git_blob": "ed6a09df6835c60edeb8245cc972d30e260a5d25",
+    "normal_fullfetch": true
+  },
+  "carrier": {
+    "bytes": 37021,
+    "sha256": "02a6433915e86464401064d6c04cafbff7169b6938eddab45926f308232d8d59",
+    "git_blob": "0911b15fe089b9e0c36d36ddee4c42233c391db8",
+    "normal_fullfetch": true
+  },
+  "input": {
+    "bytes": 389095,
+    "sha256": "4eab27acbf1b1bcd197bec3328a4d602e05edc0cf2f020396df99da2507cd552",
+    "git_blob": "1262880345dd7835e0713847c8d25149ecc3f10c",
+    "normal_fullfetch": true
+  },
+  "resources_unchanged_from_v3": true,
+  "results": [
+    {
+      "name": "package",
+      "checks": 233,
+      "computed_fields": [
+        "schema",
+        "checks",
+        "source_counts",
+        "rust_closures",
+        "changed_Rust_formatter_paths",
+        "old_positive_test_methods",
+        "old_negative_semantic_methods",
+        "after_test_methods",
+        "expected_old_feedback_subtest_errors",
+        "H_request_dispatched",
+        "Python_or_Rust_native_executions",
+        "scope"
+      ],
+      "metadata": [],
+      "result": {
+        "schema": "hepta.R21.CE01.native-static-check.v4",
+        "checks": 233,
+        "source_counts": {
+          "baseline": 19,
+          "support": 5,
+          "payloads": 8,
+          "control": 23,
+          "after": 23
+        },
+        "rust_closures": {
+          "control_data": [
+            "tools/hcsn/reflected_network_20261221/data.rs",
+            "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+          ],
+          "control_direct": [
+            "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+            "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+            "tools/hcsn/reflected_comparison_20261221/batch.rs",
+            "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+            "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+            "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+            "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+            "tools/hcsn/reflected_comparison_20261221/records.rs",
+            "tools/hcsn/reflected_comparison_20261221/training.rs",
+            "tools/hcsn/reflected_network_20261221/data.rs",
+            "tools/hcsn/reflected_network_20261221/network.rs",
+            "tools/hcsn/reflected_network_20261221/reverse.rs",
+            "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+            "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+          ],
+          "after_data": [
+            "tools/hcsn/reflected_network_20261221/data.rs",
+            "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+          ],
+          "after_direct": [
+            "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+            "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+            "tools/hcsn/reflected_comparison_20261221/batch.rs",
+            "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+            "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+            "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+            "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+            "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+            "tools/hcsn/reflected_comparison_20261221/records.rs",
+            "tools/hcsn/reflected_comparison_20261221/training.rs",
+            "tools/hcsn/reflected_network_20261221/data.rs",
+            "tools/hcsn/reflected_network_20261221/network.rs",
+            "tools/hcsn/reflected_network_20261221/reverse.rs",
+            "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+            "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+          ]
+        },
+        "changed_Rust_formatter_paths": [
+          "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+          "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+          "tools/hcsn/reflected_network_20261221/data.rs",
+          "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+        ],
+        "old_positive_test_methods": 4,
+        "old_negative_semantic_methods": 6,
+        "after_test_methods": 10,
+        "expected_old_feedback_subtest_errors": 4,
+        "H_request_dispatched": false,
+        "Python_or_Rust_native_executions": 0,
+        "scope": "Pure JS identity, graph, plan, and source-text consistency checks. Not Python syntax compilation or native execution."
+      }
+    },
+    {
+      "name": "delta",
+      "checks": 60,
+      "computed_fields": [
+        "schema",
+        "checks",
+        "whole_carrier_inverse_exact",
+        "whole_raw_input_inverse_exact",
+        "all_original_source_test_resource_fields_identical",
+        "final_parser_v3_bound",
+        "allocator_fixture_cases",
+        "allocator_fixture_positive",
+        "allocator_fixture_negative",
+        "actual_compiler_confirmations_required",
+        "old_positive_CE_methods",
+        "old_negative_CE_methods",
+        "after_CE_methods",
+        "H_request_dispatched",
+        "native_executions",
+        "Python_compile_executed",
+        "scope"
+      ],
+      "metadata": [],
+      "result": {
+        "schema": "hepta.R21.CE01.native-v4-delta-check.v1",
+        "checks": 60,
+        "whole_carrier_inverse_exact": true,
+        "whole_raw_input_inverse_exact": true,
+        "all_original_source_test_resource_fields_identical": true,
+        "final_parser_v3_bound": true,
+        "allocator_fixture_cases": 35,
+        "allocator_fixture_positive": 4,
+        "allocator_fixture_negative": 31,
+        "actual_compiler_confirmations_required": 5,
+        "old_positive_CE_methods": 4,
+        "old_negative_CE_methods": 6,
+        "after_CE_methods": 10,
+        "H_request_dispatched": false,
+        "native_executions": 0,
+        "Python_compile_executed": false,
+        "scope": "Source and byte-exact delta checks only."
+      }
+    },
+    {
+      "name": "parser",
+      "checks": 86,
+      "computed_fields": [
+        "schema",
+        "scope",
+        "python_source",
+        "fixture_payload",
+        "checks",
+        "all_passed",
+        "case_count",
+        "positive_cases",
+        "negative_cases",
+        "rows"
+      ],
+      "metadata": [],
+      "result": {
+        "schema": "CE01.jemalloc-independent-JS-grammar-fixture-check.v1",
+        "scope": "Pure JavaScript independently tokenized confirmation grammar; not Python execution, compiler admission, CE method result or native success",
+        "python_source": {
+          "bytes": 5253,
+          "sha256": "4cc43064f21be79be21363acb5d20f1af5338c064579e51aa161643f69e436c6",
+          "git_blob": "0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1"
+        },
+        "fixture_payload": {
+          "bytes": 37773,
+          "sha256": "bd22bc745f7037729b41b27403a8260dccd71c50d96e477ed22a35242bebe939",
+          "git_blob": "c74d1dee2189ed04891674e6187d4e0cc3263f49"
+        },
+        "checks": 86,
+        "all_passed": true,
+        "case_count": 35,
+        "positive_cases": 4,
+        "negative_cases": 31,
+        "rows": [
+          {
+            "name": "whole Python parser source pin",
+            "pass": true
+          },
+          {
+            "name": "literal environment string",
+            "pass": true
+          },
+          {
+            "name": "one_complete_fixed_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "one_complete_fixed_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": true,
+              "parsed": {
+                "blocks": 1,
+                "sources": 5,
+                "options": 4
+              },
+              "rejection": null
+            }
+          },
+          {
+            "name": "one_complete_fixed_block: exact block count",
+            "pass": true
+          },
+          {
+            "name": "one_complete_fixed_block: exact option count",
+            "pass": true
+          },
+          {
+            "name": "one_complete_fixed_block: all five sources each block",
+            "pass": true
+          },
+          {
+            "name": "compiler_diagnostics_outside_complete_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "compiler_diagnostics_outside_complete_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": true,
+              "parsed": {
+                "blocks": 1,
+                "sources": 5,
+                "options": 4
+              },
+              "rejection": null
+            }
+          },
+          {
+            "name": "compiler_diagnostics_outside_complete_block: exact block count",
+            "pass": true
+          },
+          {
+            "name": "compiler_diagnostics_outside_complete_block: exact option count",
+            "pass": true
+          },
+          {
+            "name": "compiler_diagnostics_outside_complete_block: all five sources each block",
+            "pass": true
+          },
+          {
+            "name": "two_complete_sequential_blocks: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "two_complete_sequential_blocks: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": true,
+              "parsed": {
+                "blocks": 2,
+                "sources": 10,
+                "options": 8
+              },
+              "rejection": null
+            }
+          },
+          {
+            "name": "two_complete_sequential_blocks: exact block count",
+            "pass": true
+          },
+          {
+            "name": "two_complete_sequential_blocks: exact option count",
+            "pass": true
+          },
+          {
+            "name": "two_complete_sequential_blocks: all five sources each block",
+            "pass": true
+          },
+          {
+            "name": "earlier_settings_are_explicitly_overridden: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "earlier_settings_are_explicitly_overridden: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": true,
+              "parsed": {
+                "blocks": 1,
+                "sources": 5,
+                "options": 7
+              },
+              "rejection": null
+            }
+          },
+          {
+            "name": "earlier_settings_are_explicitly_overridden: exact block count",
+            "pass": true
+          },
+          {
+            "name": "earlier_settings_are_explicitly_overridden: exact option count",
+            "pass": true
+          },
+          {
+            "name": "earlier_settings_are_explicitly_overridden: all five sources each block",
+            "pass": true
+          },
+          {
+            "name": "no_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "no_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "complete nonempty block set"
+            }
+          },
+          {
+            "name": "only_compiler_diagnostics: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "only_compiler_diagnostics: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "complete nonempty block set"
+            }
+          },
+          {
+            "name": "missing_source1: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "missing_source1: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "five sequential sources"
+            }
+          },
+          {
+            "name": "missing_source2: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "missing_source2: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "five sequential sources"
+            }
+          },
+          {
+            "name": "missing_later_source5: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "missing_later_source5: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "complete nonempty block set"
+            }
+          },
+          {
+            "name": "truncated_last_allocator_line: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "truncated_last_allocator_line: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "fixed printable complete diagnostic line"
+            }
+          },
+          {
+            "name": "source5_nonempty_retain_override: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "source5_nonempty_retain_override: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "empty final source and four settings"
+            }
+          },
+          {
+            "name": "source5_disables_logging_then_overrides: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "source5_disables_logging_then_overrides: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "empty final source and four settings"
+            }
+          },
+          {
+            "name": "source5_whitespace_is_not_empty: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "source5_whitespace_is_not_empty: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "empty final source and four settings"
+            }
+          },
+          {
+            "name": "different_environment_literal: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "different_environment_literal: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "whole environment literal"
+            }
+          },
+          {
+            "name": "wrong_environment_variable_label: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "wrong_environment_variable_label: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "source label"
+            }
+          },
+          {
+            "name": "missing_one_required_setting: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "missing_one_required_setting: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "wrong_required_setting: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "wrong_required_setting: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "reordered_environment_settings: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "reordered_environment_settings: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "duplicate_environment_setting: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "duplicate_environment_setting: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "extra_environment_setting: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "extra_environment_setting: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "reordered_source_headers: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "reordered_source_headers: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "five sequential sources"
+            }
+          },
+          {
+            "name": "duplicate_source1_before_completion: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "duplicate_source1_before_completion: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "five sequential sources"
+            }
+          },
+          {
+            "name": "interrupted_startup_with_warning: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "interrupted_startup_with_warning: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "interrupted startup"
+            }
+          },
+          {
+            "name": "unknown_allocator_warning: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "unknown_allocator_warning: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "known in-block option line"
+            }
+          },
+          {
+            "name": "option_after_closed_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "option_after_closed_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "known in-block option line"
+            }
+          },
+          {
+            "name": "option_before_any_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "option_before_any_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "known in-block option line"
+            }
+          },
+          {
+            "name": "complete_then_incomplete_second_block: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "complete_then_incomplete_second_block: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "complete nonempty block set"
+            }
+          },
+          {
+            "name": "second_block_mismatched_setting: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "second_block_mismatched_setting: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "ordered fixed environment settings"
+            }
+          },
+          {
+            "name": "misaligned_allocator_prefix: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "misaligned_allocator_prefix: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "fixed printable complete diagnostic line"
+            }
+          },
+          {
+            "name": "unknown_source6_after_completion: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "unknown_source6_after_completion: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "five sequential sources"
+            }
+          },
+          {
+            "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "CRLF_allocator_lines_are_not_the_fixed_print_grammar: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "fixed printable complete diagnostic line"
+            }
+          },
+          {
+            "name": "NUL_byte_in_whole_log: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "NUL_byte_in_whole_log: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "whole log bound/type"
+            }
+          },
+          {
+            "name": "nonbytes_input: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "whole log bound/type"
+            }
+          },
+          {
+            "name": "whole_log_over_1MiB: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "whole_log_over_1MiB: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "whole log bound/type"
+            }
+          },
+          {
+            "name": "source5_missing_distinct_closing_quote: whole fixture identity",
+            "pass": true
+          },
+          {
+            "name": "source5_missing_distinct_closing_quote: grammar decision",
+            "pass": true,
+            "observed": {
+              "accepted": false,
+              "parsed": null,
+              "rejection": "source label"
+            }
+          },
+          {
+            "name": "declared case count",
+            "pass": true
+          },
+          {
+            "name": "declared positive count",
+            "pass": true
+          },
+          {
+            "name": "declared negative count",
+            "pass": true
+          }
+        ]
+      }
+    }
+  ],
+  "actual_native_dispatched": false,
+  "scientific_qualification": false
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.CE01.canonical-preimage-delivery.v1",
+  "research_commit": "806589b4880efe4142c2e2c3dffea3f409c09282",
+  "research_tree": "e659515fcd2d88d559a00d9e2ab746a7ea55d2f9",
+  "input": {
+    "bytes": 35552,
+    "sha256": "1fb0071ac4e4b76a7eba3d5bd47433075e516041f5e48972cc43c6307ce59602",
+    "git_blob": "19db65870c44f6fd164370f2701599123911b12c",
+    "normal_fullfetch": true
+  },
+  "checker": {
+    "bytes": 2280,
+    "sha256": "c6b12a078307146b05c7e70c91aa6f79b5ac9bbe565e5d398117b144b84819e0",
+    "git_blob": "935d3a4a4389e878e86f7b5ef71cc37ad5806c3c",
+    "normal_fullfetch": true
+  },
+  "result": {
+    "bytes": 6876,
+    "sha256": "227a22519ca1e8191da6db4b359ccbc7f7cdb892b294579d950ae404eb113b80",
+    "git_blob": "faefbe808f6b332c50d46eef545bbe8c3c0f6138",
+    "normal_fullfetch": true
+  },
+  "checks": 144,
+  "decision": "All eight canonical payload paths are absent on the fixed research branch commit. The three whole parent trees prove missing reflected_network_20261221/reflected_comparison_20261221/feedback_edit_20261221 directories. Do not apply four modifications as eight standalone new files there.",
+  "source_delivery": "3e7c2c5ed0d39bc7a9a0cc11cb37cff15a7cb2d4",
+  "qualified_native_delivery": "29f9cfef51b8d56581a40351fee4b868895dc3c3",
+  "parent_reported_native_result": "3454097111a091bbf881a2d7d21824c6026bdb4b",
+  "paths": [
+    {
+      "path": "tools/hcsn/reflected_network_20261221/data.rs",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_network_20261221",
+      "expected_fixed22e9_preimage": "62d2d1cead87d4ac74412d9096ba42755c2daf64",
+      "qualified_after": "81150834be926bfe17cfaa454505ffa36d992a3f",
+      "source_preimage_requirement": "existing identical old blob required"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/audit_direct_common.py",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_comparison_20261221",
+      "expected_fixed22e9_preimage": "342e18c28ff8f2faae2867dce02587b7ab9abcb9",
+      "qualified_after": "6ef548a6be23649e8fda3b083a1987b84d0f428b",
+      "source_preimage_requirement": "existing identical old blob required"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_comparison_20261221",
+      "expected_fixed22e9_preimage": "abe185b5ad4bcf2e3cbdd3cf3887650ee399e54e",
+      "qualified_after": "a2c6e9aee12972ff7cac3530170960c71bd20db7",
+      "source_preimage_requirement": "existing identical old blob required"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/feedback_edit_20261221",
+      "expected_fixed22e9_preimage": "0c6592579be755503ec727a3df11d520ab8fd89d",
+      "qualified_after": "b4b27750a12286e73c989161f8594a4f1e415233",
+      "source_preimage_requirement": "existing identical old blob required"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/test_data_ce.rs",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_network_20261221",
+      "expected_fixed22e9_preimage": null,
+      "qualified_after": "4cb9d01ea8e09380ad3d2e0b82754544d11d0c2f",
+      "source_preimage_requirement": "new path must be absent"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_comparison_20261221",
+      "expected_fixed22e9_preimage": null,
+      "qualified_after": "815038a9467c6f4004b1fdfd676720d8a4e35c9d",
+      "source_preimage_requirement": "new path must be absent"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/reflected_comparison_20261221",
+      "expected_fixed22e9_preimage": null,
+      "qualified_after": "714ede097b4a40b26232a5275eee4d40f79f1755",
+      "source_preimage_requirement": "new path must be absent"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py",
+      "research_preimage": "absent",
+      "missing_ancestor": "tools/hcsn/feedback_edit_20261221",
+      "expected_fixed22e9_preimage": null,
+      "qualified_after": "63a79c3be43f07737954c12d1fff89f3b1a8dbfc",
+      "source_preimage_requirement": "new path must be absent"
+    }
+  ],
+  "integration_requirements": [
+    "Use canonical paths only on a branch/tree containing the actual baseline module closure. On fixed22e9 the four old source blobs are known; the four new files were absent.",
+    "Immediately before a ROOT-owned nonforce update, verify all four existing blobs equal the listed preimages and all four new paths remain absent; any concurrent change requires conflict review.",
+    "Research branch806589b lacks these actual modules. It can archive exact native-qualified payload/evidence as versioned artifacts; canonical runtime integration requires a separately reviewed full module closure or a compatible main ancestor, not blind creation of eight files.",
+    "Do not modify old PROTOCOL/EXECUTION/RESULTS or historical sealed source bundles to make digests match. New runtime use needs explicit current source pins."
+  ],
+  "H_calls": 0,
+  "ref_mutations": 0,
+  "new_native_runs": 0
+}

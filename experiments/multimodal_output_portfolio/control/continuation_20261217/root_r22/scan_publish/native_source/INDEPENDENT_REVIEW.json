@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.SCAN_PUBLISH_01.independent-source-peer.v1",
+  "status": "NO_BLOCKING_SOURCE_DEFECT_FOR_ONE_ROOT_OWNED_BOUNDED_FUNCTION_QUALIFICATION",
+  "reviewer": "native_review_r20",
+  "source_delivery": {
+    "bytes": 7076,
+    "sha256": "7dc81cb1c35e4f844ec596d1b094b79e8bb4880394013a2d6e3eae3fff9a26e4",
+    "git_blob": "9a4eabb6ef3aee6bc99c1cd8f95b1d9abbbbd175",
+    "normal_fullfetch": true
+  },
+  "native_delivery": {
+    "bytes": 12889,
+    "sha256": "d61db49b955a21448d2026d1042dd35799778f0316b48d46d5c276b8bfabad39",
+    "git_blob": "8f19577d7eec2938d37998a4aada61c26362de40"
+  },
+  "carrier": {
+    "bytes": 24807,
+    "sha256": "7ea791f6e776afdb9f7c3046f557e0dcb1867bdea875140bcca6358ae7fdf93a",
+    "git_blob": "8d03be7802581b1fc50ce3bc8fb347ec08689a3e",
+    "normal_fullfetch": true
+  },
+  "worker": {
+    "bytes": 7702,
+    "sha256": "691caf8d0d84c0f61f2b794fbfd2d1abcdfc2cd7c63a3122f5d8e42ebc52434d",
+    "git_blob": "5346b2536d9536a4b2ced59ca0bbbdeb1f107200",
+    "normal_fullfetch": true
+  },
+  "input": {
+    "bytes": 882845,
+    "sha256": "f490be5b358bf8d55c233acff474bfbbeceb1d5923f5159e012a92424e6791e4",
+    "git_blob": "a51c6c1df16acc23bbb75f10b2ca2842ec612e07",
+    "normal_fullfetch": true
+  },
+  "request": {
+    "bytes": 937880,
+    "sha256": "c863628aa49fadabdaf714e2cc97d6a7b744b5f9bfe53584093dee45e8ee5297",
+    "git_blob": "19d62ca2fafb1af7436b24356725984ffd103081",
+    "normal_fullfetch": true
+  },
+  "checks": {
+    "bytes": 8316,
+    "sha256": "6b5b52e61c8cd2a46fdef8007c0c5f8d6413174264a2c17dae166e57c9f33e05",
+    "git_blob": "74f7e4cbad6fd2fbb24e8e78bcc228f2dee68f05",
+    "normal_fullfetch": true
+  },
+  "conclusion": "The fixed package is ready for exactly its declared source-function native qualification. Actual execution, filesystem hard-link support, old-counterexample observations, after-subtest outcomes and required formatter result remain pending; no successful native claim is inferred from this peer.",
+  "reviewed_scope": {
+    "full_carrier_bytes": 24807,
+    "full_worker_bytes": 7702,
+    "full_test_bytes": 11030,
+    "whole_input_bytes": 882845,
+    "whole_request_bytes": 937880,
+    "source_entries": 7,
+    "payload_entries": 7,
+    "complete_original_and_after_blob_reads": 14,
+    "package_static_checks_reexecuted": 116,
+    "source_static_checks_reexecuted": 46,
+    "independent_product_patch_replays": 7,
+    "independent_carrier_worker_patch_replays": 2,
+    "product_patch_lines": {
+      "add": 257,
+      "del": 6
+    },
+    "carrier_derivation_lines": {
+      "add": 141,
+      "del": 151
+    }
+  },
+  "source_reasoning": [
+    {
+      "point": "One defect across six concrete sites",
+      "analysis": "The three original body files and their three generated entry files share the same save definition. Exact patch replay shows only that function changes in each old file; every generated prefix stays byte-identical and the corresponding revised body remains its full suffix. The unchanged reader and its actual four-statement wait/read/JSON prefix are pinned."
+    },
+    {
+      "point": "Old counterexample window is real",
+      "analysis": "Old save opens the final path with xb before evaluating json_bytes(value). The test replaces only that global call with a bounded event barrier that delegates to the original encoder after release. At writer_entered, the actual final file exists with zero bytes and the actual reader prefix observes is_file, reads those bytes and raises JSONDecodeError. This is a deterministic scheduling witness through the real function body, not a replacement writer/reader implementation."
+    },
+    {
+      "point": "New visibility ordering",
+      "analysis": "The candidate creates the same-directory hidden .publishing path exclusively, writes the actual JSON bytes, flushes and fsyncs, closes the file, then os.link publishes the final name. The final name therefore first points to a complete inode. os.link does not replace an existing final destination. The temporary name is unlinked only after successful publication. Existing-target failure may leave the hidden temporary for diagnosis, and a later same-name attempt can fail closed on that artifact; no automatic cleanup/retry is claimed."
+    },
+    {
+      "point": "Narrow AST execution",
+      "analysis": "writer_namespace selects exactly json_bytes, pin and save from each pinned source, in order and without decorators; these fixed definitions have no executing defaults or annotations. reader_function requires the original main/family prefix to match the explicit AST before appending a return. Its namespace uses actual pathlib paths, os/json/hashlib and real time. Complete model entrypoints and their top-level side effects are never executed."
+    },
+    {
+      "point": "Bounded scheduling and cleanup",
+      "analysis": "The test owns both daemon threads, observes writer entry before starting the reader, observes the reader before release, and releases the writer in finally. Both threads must join within their stated bounds. Writer/reader timeouts, thread failure, unexpected exception types, setup/teardown failures or unrelated filesystem errors cannot satisfy the old semantic sentinel. The actual reader's one-second wait is preserved."
+    },
+    {
+      "point": "Honest test denominators",
+      "analysis": "Old positives are2 methods with12 source subtests. The old counterexample is1 method with6 designated AssertionError subtests; the complete observation record must additionally prove zero-byte final content, empty SHA256, JSONDecodeError, no wait, and both threads joined. After is3 methods with18 successful subtests; its concurrent rows must show final name absent, actual wait, successful read after release, and joined threads. None may skip or rely on expected-failure annotations."
+    },
+    {
+      "point": "Carrier and worker acceptance",
+      "analysis": "The worker verifies exact source, test, phase-manifest and observation bytes, imports only the behavioral test module, records actual unittest events, and rejects imported torch/numpy/transformers packages. Carrier additionally checks all ordered source/method pairs and observed causal facts. Real exit codes are checked independently of semantic counters, so infrastructure failures cannot be promoted to negative controls."
+    },
+    {
+      "point": "Existing bounded process transport",
+      "analysis": "The Linux child-limits/capture region and unittest RecordingResult are byte-identical to the already reviewed CE v3 versions. Default SIGCHLD, exclusive child-wait ownership, WNOWAIT leader retention, group cleanup before reap, real returncode and separate timeout/output-limit fields remain. Total work/publication/H windows are tightened to80/95/100s, with1CPU512MiB/nice15 and all original per-child limits retained."
+    },
+    {
+      "point": "Complete private evidence",
+      "analysis": "The fresh fixed private root contains exact before/after/source/support files, all phase inputs/reports/observations, every actual fixture and full spooled logs. The manifest includes hidden .publishing fixtures via pathlib rglob. Successful reads have cap+1 boundaries; per-file spool cap and aggregate publication bounds remain explicit. Private Git objects are excluded from the publication manifest."
+    },
+    {
+      "point": "Formatting scope",
+      "analysis": "The actual required just fmt is invoked from after/codex-rs with the fixed original support files. All seven changes are research Python outside the original default Python formatter selector. The gate requires the exact original no-changed-files message, rc0, all16 source views and seven changed paths unchanged. This establishes execution of the required formatter workflow, not Python formatting of these files. No retest follows it."
+    }
+  ],
+  "limitations": [
+    "Atomicity is limited to successful hard-link name publication on the actual tested filesystem. Cross-filesystem/unsupported-hard-link cases fail; directory fsync and crash/power-loss durability are not claimed.",
+    "The fix addresses JSON final-name visibility, not all possible races in model datasets, NPZ writes, external readers, concurrent filesystem mutation or reused output roots.",
+    "The archived original research files, protocols, results and hashes remain unchanged. This source-only candidate/fixture package does not authorize mutation of historical archived paths or execution of full training scripts. Future model use requires the separately stated fresh protocol/source/root.",
+    "No claim that any historical observed training timeout or failed read was caused by this race; the upcoming native test establishes the specific function-level counterexample.",
+    "The total source and input sizes were checked as UTF-8 bytes. String character counts are smaller for some Chinese metadata and must not replace byte identities."
+  ],
+  "pending_actual_gates": {
+    "old_positive": {
+      "method_count": 2,
+      "source_subtests": 12,
+      "all_pass": true
+    },
+    "old_negative": {
+      "method_count": 1,
+      "source_subtests": 6,
+      "failures": 6,
+      "errors": 0,
+      "exception_type": "AssertionError",
+      "sentinel": "SCAN-PUBLISH-01 actual reader decoded empty final name before writer publication",
+      "observations": [
+        "early final filename exists",
+        "exact zero bytes with empty SHA256",
+        "actual JSONDecodeError",
+        "actual reader did not enter wait loop",
+        "both threads joined"
+      ]
+    },
+    "after": {
+      "method_count": 3,
+      "source_subtests": 18,
+      "all_pass": true,
+      "skips": 0,
+      "errors": 0,
+      "concurrent_observations": [
+        "early final filename absent",
+        "reader actually waited",
+        "actual reader succeeded after writer release",
+        "both threads joined"
+      ]
+    },
+    "actual_source_mode": "Only original three writer AST definitions and original four reader AST statements; original json_bytes call wrapped by a bounded scheduling barrier. Full training modules never imported/executed.",
+    "formatter": "Required actual fixed just fmt, exit0 and exact original no-changed-files stdout. Seven research Python paths select zero formatters; no Python formatting-success claim.",
+    "post_formatter": "Every old/after source byte and exact seven-change path set unchanged; no retest.",
+    "evidence": "All exact input/source/support/control/after/formatted files, complete logs/reports/phase manifests and actual fixtures retained. Actual infrastructure/timeout/limit errors are not old semantic failures."
+  },
+  "reviewer_actions": {
+    "Python_compile": 0,
+    "native_runs": 0,
+    "model_imports": 0,
+    "model_runs": 0,
+    "H_calls": 0,
+    "ref_mutations": 0,
+    "normal_Git_full_reads_and_blob_writes": true
+  }
+}

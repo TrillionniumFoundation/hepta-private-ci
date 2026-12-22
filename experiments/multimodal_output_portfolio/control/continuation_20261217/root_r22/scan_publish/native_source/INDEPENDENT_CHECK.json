@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.SCAN_PUBLISH_01.independent-source-review-checks.v1",
+  "status": "PASS_SOURCE_ONLY",
+  "source_delivery": {
+    "bytes": 7076,
+    "sha256": "7dc81cb1c35e4f844ec596d1b094b79e8bb4880394013a2d6e3eae3fff9a26e4",
+    "git_blob": "9a4eabb6ef3aee6bc99c1cd8f95b1d9abbbbd175"
+  },
+  "native_delivery": {
+    "bytes": 12889,
+    "sha256": "d61db49b955a21448d2026d1042dd35799778f0316b48d46d5c276b8bfabad39",
+    "git_blob": "8f19577d7eec2938d37998a4aada61c26362de40"
+  },
+  "package_static": {
+    "original_checker": {
+      "bytes": 8844,
+      "sha256": "634876fe013249679d67ba363d0cc3d942ccba2018ce40c23add48a5dc18f4f6",
+      "git_blob": "7c7a428d85362fd0bcb7841e69944846d958a67d",
+      "normal_fullfetch": true
+    },
+    "original_result": {
+      "bytes": 1130,
+      "sha256": "93e9bf135237f3b96763e86648eb14ff08c4de5024859d32579a959e446eb587",
+      "git_blob": "7ded49513bb6b0b71e607e162e5209e4696a92b1",
+      "normal_fullfetch": true
+    },
+    "reexecuted": {
+      "schema": "hepta.R22.SCAN_PUBLISH_01.native-package-static-check.v1",
+      "checks": 116,
+      "input": {
+        "bytes": 882845,
+        "sha256": "f490be5b358bf8d55c233acff474bfbbeceb1d5923f5159e012a92424e6791e4",
+        "git_blob": "a51c6c1df16acc23bbb75f10b2ca2842ec612e07"
+      },
+      "carrier": {
+        "bytes": 24807,
+        "sha256": "7ea791f6e776afdb9f7c3046f557e0dcb1867bdea875140bcca6358ae7fdf93a",
+        "git_blob": "8d03be7802581b1fc50ce3bc8fb347ec08689a3e"
+      },
+      "worker": {
+        "bytes": 7702,
+        "sha256": "691caf8d0d84c0f61f2b794fbfd2d1abcdfc2cd7c63a3122f5d8e42ebc52434d",
+        "git_blob": "5346b2536d9536a4b2ced59ca0bbbdeb1f107200"
+      },
+      "request": {
+        "bytes": 937880,
+        "sha256": "c863628aa49fadabdaf714e2cc97d6a7b744b5f9bfe53584093dee45e8ee5297",
+        "git_blob": "19d62ca2fafb1af7436b24356725984ffd103081"
+      },
+      "fixed_sources": 7,
+      "payloads": 7,
+      "source_views_per_arm": 8,
+      "old_positive_methods": 2,
+      "old_positive_subtests": 12,
+      "old_negative_methods": 1,
+      "old_negative_subtests": 6,
+      "after_methods": 3,
+      "after_subtests": 18,
+      "python_or_native_execution": false,
+      "source_byte_equality_checks_only": true
+    },
+    "all_fields_exact": true
+  },
+  "source_static": {
+    "original_checker": {
+      "bytes": 3115,
+      "sha256": "cbb907b60e371c0daf48493a56b0b5aad9b23929e76099f374264d4f6b87ccc5",
+      "git_blob": "58320b642cf50d5d4b17b63eaa7d39ffed13775d",
+      "normal_fullfetch": true
+    },
+    "original_result": {
+      "bytes": 510,
+      "sha256": "b7ef40cfbfa2a3fc1fcb58fe8c401ec44016c70d2cc45a83a025e32386db258f",
+      "git_blob": "43146956ff0dec0fd3ca5f912380b162844305c8",
+      "normal_fullfetch": true
+    },
+    "reexecuted": {
+      "schema": "hepta.R21.SCAN-PUBLISH-01.source-check.v1",
+      "checks": 46,
+      "changed_actual_sources": 6,
+      "unchanged_generated_prefixes": 3,
+      "behavior_test_methods": [
+        "test_serial_roundtrip",
+        "test_existing_target_is_never_replaced",
+        "test_reader_never_observes_unpublished_json"
+      ],
+      "native_tests": 0,
+      "Python_compile_executed": false,
+      "models_executed": 0,
+      "refs_changed": false,
+      "scope": "Source integrity and protocol ordering only; source tests await real native execution."
+    },
+    "all_fields_exact": true
+  },
+  "independent_product_patch_replay": {
+    "patch": {
+      "bytes": 16234,
+      "sha256": "daec956f9f948972f6ba2d8d6719cbfcb768f27460660c031ad4b96b26ef5020",
+      "git_blob": "585916511c6fef1b93392f7ca6c1efa2ed9c5aff",
+      "normal_fullfetch": true
+    },
+    "rows": [
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/cloud_body.py",
+        "exact": true,
+        "before": {
+          "bytes": 21364,
+          "sha256": "8961214bfb5e4ad2b988f3d37927fb2246a63253688eb37e2accfec386165522",
+          "git_blob": "51144107d861e9f915a226ddb2d943ab87afdf1b"
+        },
+        "after": {
+          "bytes": 21485,
+          "sha256": "bfc00dc20429680cb1004c581a47f08cf039ce06cafc8b358b839c72eae93fb4",
+          "git_blob": "e9d4f5534b9ef2398806e25b37403e02c3f8b700"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp.py",
+        "exact": true,
+        "before": {
+          "bytes": 105192,
+          "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7",
+          "git_blob": "f0ff6a716272b65b69496127e9291442961229d9"
+        },
+        "after": {
+          "bytes": 105313,
+          "sha256": "fc69be6f32843778881117d4247774d6f5177509693897b2d76cc8a1ff7b3f87",
+          "git_blob": "7cf9b4541e8dd979ef094a6cd7b55ead8e6b9827"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/cpu_body.py",
+        "exact": true,
+        "before": {
+          "bytes": 21087,
+          "sha256": "dde3a43258adb2f6734d7a21e38399c36783b1d1ac575a7ab28694e7b230291c",
+          "git_blob": "84956df001310f3e88718b7b41a3fa161624e3cd"
+        },
+        "after": {
+          "bytes": 21208,
+          "sha256": "8af7e02b054135bf0e49055f2f26fe6f542c1785dc772a956d57323300cec97c",
+          "git_blob": "08608ccf74083f850a2b9fd5b454f28bb0133562"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_public_scan_bp_cpu.py",
+        "exact": true,
+        "before": {
+          "bytes": 105687,
+          "sha256": "dcc0c60cc596aa65987a9305ffa5cacfeb862026cd047ac0420c07ae023f3dda",
+          "git_blob": "c24637c3f164d1d6ab9d58b2c49a06a441ffa0f8"
+        },
+        "after": {
+          "bytes": 105808,
+          "sha256": "d471420c44c1e8cbadfe0864b2725e6799963647b2c51b2e4b61b1a0dd4b7848",
+          "git_blob": "e3a3033d124679e391b9cfaf23a01150d218c187"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/reduced_cpu_body.py",
+        "exact": true,
+        "before": {
+          "bytes": 20838,
+          "sha256": "bb3c49945b99bb2e553febc0f8c54488dad7798ab739f039e829d5e24ed654e0",
+          "git_blob": "c4954354fcc63b1741dc6b88e1573189a078e64b"
+        },
+        "after": {
+          "bytes": 20959,
+          "sha256": "1445fb72a5a0df39e773a27c40fec8b575ffc3f3ef29d6bb31329e689863002e",
+          "git_blob": "28c9bd445ac3f9add416690be365f137196afc75"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/run_reduced_scan_bp_cpu.py",
+        "exact": true,
+        "before": {
+          "bytes": 107117,
+          "sha256": "52bb8c8742010faf9a93cfa6db7339a97abc019f7165b564384760deeaa7de7b",
+          "git_blob": "e7582e97b738672cb58b6570e1f0fcac1423f4b2"
+        },
+        "after": {
+          "bytes": 107238,
+          "sha256": "7276a78505df1f4a7c5296a2c725e15daa6d7d6ea9e75ee427dd3aed103bde66",
+          "git_blob": "45e430b51d34d236a7dc71de2fb71c17665bef76"
+        }
+      },
+      {
+        "path": "research/wsp_scan_backprop_comparison_20261221_a467/test_atomic_publication.py",
+        "exact": true,
+        "before": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "after": {
+          "bytes": 11030,
+          "sha256": "aa4fdc360971d0bbeed64664f1a868450fea7df813f398cdd7bb8e87caeae6c1",
+          "git_blob": "e4f3ee0cb4b950b08cf79e43ee713b144dfbe801"
+        }
+      }
+    ],
+    "add": 257,
+    "del": 6
+  },
+  "independent_carrier_worker_replay": {
+    "patch": {
+      "bytes": 30249,
+      "sha256": "6775b82f24c923cadc77420d4b012ec5124b5510cfdb3e62bb7b1b4c034dbf3b",
+      "git_blob": "b13eb3d3dccb0c5a5f858b474f2299ddbb3aab78",
+      "normal_fullfetch": true
+    },
+    "rows": [
+      {
+        "kind": "carrier",
+        "path": "CARRIER.py",
+        "exact": true,
+        "add": 98,
+        "del": 125
+      },
+      {
+        "kind": "worker",
+        "path": "WORKER.py",
+        "exact": true,
+        "add": 43,
+        "del": 26
+      }
+    ],
+    "add": 141,
+    "del": 151
+  },
+  "all_fourteen_original_postimage_full_blob_reads_match_embedded_input": true,
+  "native_execution": false,
+  "Python_compile": false,
+  "H_calls": 0,
+  "ref_changes": 0
+}

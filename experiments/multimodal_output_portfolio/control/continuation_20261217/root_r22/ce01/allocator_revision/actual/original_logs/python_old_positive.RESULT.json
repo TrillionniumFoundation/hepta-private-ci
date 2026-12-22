@@ -1,0 +1,83 @@
+{
+  "arm": "control",
+  "collected_ids": [
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_equal_distributions_do_not_pass_the_candidate_ce_gate",
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved",
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_uniform_loss_is_invariant_to_finite_common_offsets",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_saved_metric_is_invariant_to_finite_common_offsets"
+  ],
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved"
+    },
+    {
+      "event": "success",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved"
+    },
+    {
+      "event": "stop",
+      "id": "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved"
+    },
+    {
+      "event": "start",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved"
+    },
+    {
+      "event": "success",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved"
+    },
+    {
+      "event": "stop",
+      "id": "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 0,
+  "input_sha256": "4eab27acbf1b1bcd197bec3328a4d602e05edc0cf2f020396df99da2507cd552",
+  "module_origins": {
+    "audit_direct_common": {
+      "bytes": 6778,
+      "git_blob": "342e18c28ff8f2faae2867dce02587b7ab9abcb9",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/audit_direct_common.py",
+      "sha256": "5bdab4ecb5e466b47e078c45aa937bee5f7482c4420db31d7dc1a5e748c29adf"
+    },
+    "feedback_parent": {
+      "bytes": 20392,
+      "git_blob": "0c6592579be755503ec727a3df11d520ab8fd89d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "sha256": "4ea0886017372e3ab78385e1f9dc92b21fcbf4a8009413136ba16eb9ae722f23"
+    },
+    "test_audit_cross_entropy": {
+      "bytes": 1438,
+      "git_blob": "815038a9467c6f4004b1fdfd676720d8a4e35c9d",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/reflected_comparison_20261221/test_audit_cross_entropy.py",
+      "sha256": "3927b5bf9bc47574432b32fcd4ec8db1cf2e57fb51562bc16abf15edd7e91743"
+    },
+    "test_feedback_saved_metrics": {
+      "bytes": 1842,
+      "git_blob": "63a79c3be43f07737954c12d1fff89f3b1a8dbfc",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3/control/tools/hcsn/feedback_edit_20261221/test_feedback_saved_metrics.py",
+      "sha256": "17aad887840dd5eced04707fbb6fa4a45e9c4b216a637b99d724b441902ee57b"
+    }
+  },
+  "numpy_module": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+  "numpy_version": "2.3.5",
+  "phase": "old_positive",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "requested_ids": [
+    "test_audit_cross_entropy.CrossEntropyOffsetTests.test_ordinary_uniform_loss_is_preserved",
+    "test_feedback_saved_metrics.SavedMetricOffsetTests.test_ordinary_uniform_saved_metric_is_preserved"
+  ],
+  "schema": "hepta.R21.CE01.python-worker.v1",
+  "scope": "Unmodified real test calls; no function monkeypatch, archive, model, or data-set execution.",
+  "skips": 0,
+  "successes": 2,
+  "testsRun": 2,
+  "unexpected_successes": 0,
+  "wall_seconds": 0.07854338805191219,
+  "wasSuccessful": true,
+  "worker_exit_code": 0
+}

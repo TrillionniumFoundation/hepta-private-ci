@@ -1,0 +1,177 @@
+{
+  "schema": "N12.original-stage-failure-independent-peer.v1",
+  "status": "SOURCE_AND_EXACT_ORIGINAL_CHAIN_REVIEW_COMPLETE; NO_CURRENT_CONTINUATION_OR_RELEASE_ELIGIBILITY",
+  "sources": [
+    {
+      "name": "stage_continuation.py",
+      "bytes": 12265,
+      "sha256": "a0b1fcc278296b05a7ae1ec508b3109e9973ae27292107adee9d9efa79540084",
+      "git_blob": "5b14ff40a1691fcaaa8b0dab50efd85c38ee5a65"
+    },
+    {
+      "name": "stage_control.py",
+      "bytes": 4121,
+      "sha256": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955",
+      "git_blob": "bf77766b101c85dc5d6b17d8a0e1f1c236d050b7"
+    },
+    {
+      "name": "stage_observation.py",
+      "bytes": 10001,
+      "sha256": "80b74b7220da7dd75a63f033fd695d2eab8bd32787c40f516c009ca69cb44825",
+      "git_blob": "a4deadf34a79a23078bc3bb50eb320524f237bd4"
+    },
+    {
+      "name": "stage_registered_runner.py",
+      "bytes": 9887,
+      "sha256": "5d9a33d367e2eab7f7bc9f4b448e33c6a7ede04d6a4247f67eabd834f75b97db",
+      "git_blob": "537a5e0c1407a6b3af47b19c20f869beb6ec9e03"
+    },
+    {
+      "name": "manage_colab.py",
+      "bytes": 66542,
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1",
+      "git_blob": "77ea65c522ed4a9b36179a2dbebc1af022869415"
+    },
+    {
+      "name": "stage_failure_evidence.py",
+      "bytes": 7127,
+      "sha256": "4349dcfdfd687a01e26dfbd98662dedae06848d7ef25aea65fa2648e6727aa64",
+      "git_blob": "a4796b9a59446d0132142c3b02f716e394e3e21b"
+    },
+    {
+      "name": "stage_phase_receipts.py",
+      "bytes": 14626,
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "git_blob": "2545003507541ca645006696ca3b9d5aa5de812a"
+    }
+  ],
+  "read_scope": "Continuation/control/observation/resolver complete; manage entry, _record, _assignment, _observe_kernel, Journal and private read/write branches examined. No H/native/ref action.",
+  "findings": [
+    {
+      "id": "STAGE-S01",
+      "finding": "stage-inspect selects the normal fixed account/bootstrap, validates the original profile and registered original runner, reads the existing ledger without constructing mutable Ledger or reconciling it, and returns explicit observation-only flags. It is not authorization to dispatch or release."
+    },
+    {
+      "id": "STAGE-S02",
+      "finding": "Continuation requires bound original owned runtime/kernel with exactly one original allocation and kernel submission and no release submission; it holds the normal journal lock and a BEGIN IMMEDIATE transaction on the existing owned private ledger, rolling back without job-row writes."
+    },
+    {
+      "id": "STAGE-S03",
+      "finding": "The original registered runner is resolved via the retained registry, manifest/inventory/interpreter checks and a fixed supported ABI set. No alternate current release, new registry entry, changed source or enlarged limit is selected by this API."
+    },
+    {
+      "id": "STAGE-S04",
+      "finding": "The local original source inventory is read against pins_for(job), the complete local original archive is admitted, the original account/kernel/session identity is reobserved, then the complete remote claim/archive is compared to the original contract before wrapper construction."
+    },
+    {
+      "id": "STAGE-S05",
+      "finding": "create_intent uses exclusive creation and parent fsync before the only provider.execute call. An attempted continuation leaves the separate intent even if event-log creation, remote dispatch or completion publication subsequently fails. No automatic retry or fresh upload/submit is provided."
+    },
+    {
+      "id": "STAGE-S06",
+      "finding": "Remote reads are explicitly nonatomic. FileNotFoundError observations mean absent on that read through the current adapter, not proof of historical nonexecution; actual first-dispatch qualification must come from the pinned failure phase plus ended original worker and the exclusive original runner-root mechanism."
+    },
+    {
+      "id": "STAGE-S07",
+      "finding": "The source comment claiming _assignment(dict(record)) only changes a temporary copy is too broad. manage._assignment calls self.journal.save(record) if the observed runtime specification differs, even when passed a copied dict. This failure path may persist allocation_mismatch in provisioning; it still fails before continuation intent/remote execute and does not write the original scientific jobs ledger.",
+      "classification": "failure-path documentation/side-effect boundary; not a reason to bypass the manager or weaken the science gate"
+    },
+    {
+      "id": "STAGE-S08",
+      "finding": "The exact32-row chain matches the source contract's complete first-archive-PUT failure prefix and two provider-open/close tails. Every ENTER is closed once; no tail is repaired. The unchanged binding names the reviewed N12 caller and exact supported private-upload-diagnostics ABI."
+    },
+    {
+      "id": "STAGE-S09",
+      "finding": "The first1MiB PUT at offset0/marker1 has typed ConnectionError -> ProtocolError -> TimeoutError links, followed by identical archive_upload failure and later refresh FileNotFoundError. The original whole archive is1529792 bytes, SHA25630dbfb0de8cfbd6ca15fb5d24003803f077f173e8e3f7990fee737338ace85dc.",
+      "boundary": "Remote effect remains unknown: no zero-written-bytes, complete-upload, partial-upload absence, endpoint deletion or retry conclusion."
+    },
+    {
+      "id": "STAGE-S10",
+      "finding": "Against the unchanged installed source contract, this supports the narrow conclusion that the original invocation did not reach science_wrapper_execute. Stage prepare_execute did return, so some remote preparation code ran; it is incorrect to claim no remote code ever ran.",
+      "boundary": "No N12 numerical/model result. Any future normal action must still reconstruct binding from the retained unknown/submit_attempts1/no cancel/receipt/manifest job and verify the original worker ended."
+    }
+  ],
+  "pending": [
+    "This child did not reconstruct phases._binding from a separately supplied full original ledger request/body; normal API must reverify it.",
+    "Original worker /proc identity was not observed by this child.",
+    "Reported content absence is observational, not historical endpoint absence or release/continuation authority."
+  ],
+  "scientific_conditions": "The recovered task must remain the exact reviewed N12 caller caf34ec61be4d0ae0ff163c69904305cf550e82a, solver cccb9daf9dbc53cfff5662aab22bcf3d8d1991e5 and five original private inputs under the original private profile. The control API is generic and does not itself name N12; ROOT must cross-bind the retained job payload/archive to this scientific task. No new optimization/restart, new target, relaxed original ball or native gate is implied. The upload-error classification needs no new quality gate, but no actual N12 experiment result is obtained.",
+  "no_native_success_claim": true,
+  "no_execution_authorization_from_this_interim": true,
+  "original_evidence": {
+    "phases": {
+      "bytes": 44594,
+      "sha256": "87f5d442283dd1740ce1036d176a2a700fa4a579a80d942273c005eb1a52cfa9",
+      "git_blob": "41396feac886ec8b70c0284d27f779100bb2746b"
+    },
+    "typed_error": {
+      "bytes": 2160,
+      "sha256": "dfe48121e0b695f74b4fdc123446973fdb9b7e3d872e8bc8654067aaa6edee60",
+      "git_blob": "5139825006883db8b944baf8e15325f932e4f0a4"
+    },
+    "checker": {
+      "bytes": 7294,
+      "sha256": "773ff556dba5296b82b484fc28277762fb2ede7c46516cd02f0298ad53e7c880",
+      "git_blob": "1f2a920cc0f5cf138439f87f38ef7173ce8ea2d7",
+      "normal_fullfetch": true
+    },
+    "result": {
+      "bytes": 29732,
+      "sha256": "c70f6c76d3c91c7f94d56bb38423e5a8f23f49f39039d6eb2d59ccea44a30f7b",
+      "git_blob": "119bd0bd10d17e0bb946efd34d2ac433f898a51b",
+      "normal_fullfetch": true
+    },
+    "job_id": "58791d8a-55ca-4bbc-b6ae-93944afde691"
+  },
+  "verification": {
+    "checks": 335,
+    "all_passed": true,
+    "records": 32,
+    "entered_calls": 15,
+    "closed_calls": 15,
+    "prefix_records": 24,
+    "readonly_suffixes": 2,
+    "suffix_length": 4,
+    "exact_canonical_rows_and_all_functional_digests": true,
+    "nanosecond_lexemes_not_JS_Number_rounded": true,
+    "whole_ledger_binding_reconstruction": false,
+    "worker_proc_observation": false
+  },
+  "latest_remote_state": {
+    "source": "ROOT relayed normal stage-inspect; not independently fetched by this child",
+    "claim": "ABSENT_THIS_READ",
+    "archive": "ABSENT_THIS_READ",
+    "request": "ABSENT_THIS_READ",
+    "status": "ABSENT_THIS_READ",
+    "endpoint_absence_proven": false,
+    "atomic_snapshot": false
+  },
+  "normal_route_assessment": [
+    {
+      "route": "stage-continue-complete",
+      "eligible_now": false,
+      "reason": "Positive complete matching remote claim/archive are required and are absent on ROOT's latest observation. Worker/kernel/source/phase/runner-root/unique-intent guards would still be mandatory if a future eligible state exists."
+    },
+    {
+      "route": "stage-retire-absent",
+      "eligible_now": false,
+      "reason": "Existing STAGE_ABSENCE_SCOPED_GET_NOT_ABSENT is not superseded by absent content objects. They do not establish endpoint absence."
+    },
+    {
+      "route": "normal manage release",
+      "eligible_now": false,
+      "reason": "Reviewed _release rejects ACTIVE/unknown endpoint jobs with RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB before unassign."
+    },
+    {
+      "route": "close-unstarted",
+      "eligible_now": false,
+      "reason": "Requires no dispatched job or purely local cancelled submit_attempts0 rows, no dispatch/worker/receipt fields or dispatch event. Original submit_attempts1 upload failure does not qualify."
+    },
+    {
+      "route": "other installed control API",
+      "eligible_now": null,
+      "reason": "No immediate eligible alternative was established; not an exhaustive claim about all adapter APIs. No forced unassign, state rewrite, new guard/registry/source/limit, or fresh submission is proposed."
+    }
+  ]
+}

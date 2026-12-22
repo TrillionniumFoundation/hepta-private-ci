@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.R21.CE01.native-static-check.v4",
+  "checks": 233,
+  "source_counts": {
+    "baseline": 19,
+    "support": 5,
+    "payloads": 8,
+    "control": 23,
+    "after": 23
+  },
+  "rust_closures": {
+    "control_data": [
+      "tools/hcsn/reflected_network_20261221/data.rs",
+      "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+    ],
+    "control_direct": [
+      "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+      "tools/hcsn/reflected_comparison_20261221/batch.rs",
+      "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+      "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+      "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+      "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+      "tools/hcsn/reflected_comparison_20261221/records.rs",
+      "tools/hcsn/reflected_comparison_20261221/training.rs",
+      "tools/hcsn/reflected_network_20261221/data.rs",
+      "tools/hcsn/reflected_network_20261221/network.rs",
+      "tools/hcsn/reflected_network_20261221/reverse.rs",
+      "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+      "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+    ],
+    "after_data": [
+      "tools/hcsn/reflected_network_20261221/data.rs",
+      "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+    ],
+    "after_direct": [
+      "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+      "tools/hcsn/reflected_comparison_20261221/batch.rs",
+      "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+      "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+      "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+      "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+      "tools/hcsn/reflected_comparison_20261221/records.rs",
+      "tools/hcsn/reflected_comparison_20261221/training.rs",
+      "tools/hcsn/reflected_network_20261221/data.rs",
+      "tools/hcsn/reflected_network_20261221/network.rs",
+      "tools/hcsn/reflected_network_20261221/reverse.rs",
+      "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+      "tools/hcsn/reflected_network_20261221/reverse_phase.rs"
+    ]
+  },
+  "changed_Rust_formatter_paths": [
+    "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+    "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs",
+    "tools/hcsn/reflected_network_20261221/data.rs",
+    "tools/hcsn/reflected_network_20261221/test_data_ce.rs"
+  ],
+  "old_positive_test_methods": 4,
+  "old_negative_semantic_methods": 6,
+  "after_test_methods": 10,
+  "expected_old_feedback_subtest_errors": 4,
+  "H_request_dispatched": false,
+  "Python_or_Rust_native_executions": 0,
+  "scope": "Pure JS identity, graph, plan, and source-text consistency checks. Not Python syntax compilation or native execution."
+}

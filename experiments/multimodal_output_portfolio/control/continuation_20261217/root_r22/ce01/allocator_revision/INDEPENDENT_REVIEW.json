@@ -1,0 +1,123 @@
+{
+  "schema": "CE01.native-v4-independent-integration-source-peer.v1",
+  "reviewer": "/root/native_review_r20",
+  "decision": "NO_BLOCKING_SOURCE_DEFECT_FOUND_FOR_ONE_ROOT_CONTROLLED_V4_QUALIFICATION",
+  "delivery": {
+    "bytes": 7141,
+    "sha256": "7c8ba2b23de28d4cdc402f2ec34e91f0de4466e08bd9d6287d33e6798cc3788e",
+    "git_blob": "29f9cfef51b8d56581a40351fee4b868895dc3c3"
+  },
+  "carrier": {
+    "bytes": 37021,
+    "sha256": "02a6433915e86464401064d6c04cafbff7169b6938eddab45926f308232d8d59",
+    "git_blob": "0911b15fe089b9e0c36d36ddee4c42233c391db8",
+    "normal_fullfetch": true
+  },
+  "worker": {
+    "bytes": 6613,
+    "sha256": "f55ad791d918fd2664f3634fc218c9defd0a951bf5a08102c4e08e5c315f7512",
+    "git_blob": "31b4d68fe8c6946bcd9a72aa35d54e1dce7c6854",
+    "normal_fullfetch": true
+  },
+  "input": {
+    "bytes": 389095,
+    "sha256": "4eab27acbf1b1bcd197bec3328a4d602e05edc0cf2f020396df99da2507cd552",
+    "git_blob": "1262880345dd7835e0713847c8d25149ecc3f10c",
+    "normal_fullfetch": true
+  },
+  "request": {
+    "bytes": 453672,
+    "sha256": "baf3f41281639b6c48a0b8476f6dd2ceabe1161addd72b6ea8813bcf733c42cf",
+    "git_blob": "ed6a09df6835c60edeb8245cc972d30e260a5d25",
+    "normal_fullfetch": true
+  },
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-r21-ce01-native-v3",
+  "idempotency_key": "ndu-r21-ce01-native-v4-02a6433915e8-4eab27acbf1b",
+  "review_scope": {
+    "carrier_changes_full_source_read": true,
+    "worker_delta_full_read": true,
+    "complete_raw_input_request_received_and_pinned": true,
+    "new_allocator_helper_authored_by_this_reviewer": true,
+    "helper_independently_reviewed_by_controller": true,
+    "integration_carrier_authored_by_controller_and_reviewed_here": true,
+    "independent_exact_two_file_patch_replay": true,
+    "reviewed_60_check_delta_reexecuted_and_exact_full_result_reproduced": true,
+    "prior_product_and_native_source_peers_reused": true,
+    "Python_Rust_or_native_execution": false,
+    "H_calls": 0,
+    "ref_mutations": 0
+  },
+  "findings": [
+    {
+      "id": "CE4-01",
+      "finding": "The complete 202-add/8-delete two-file patch exactly reconstructs the final carrier/worker from v3. The reviewed inverse transformation reproduces the entire original carrier and raw INPUT bytes. All original source/test/resource fields remain equal; only fresh root/identity and the three allocator metadata fields are new."
+    },
+    {
+      "id": "CE4-02",
+      "finding": "The final parser 0a5fc28b1db8a9a2e6c138f3f0912f0710747dc1 occurs exactly once inline and is published and verified against its complete source pin. It includes bounded linear scanning, five exact source headers, an independent closing quote, exact source4 and four ordered settings, and an explicitly empty source5."
+    },
+    {
+      "id": "CE4-03",
+      "finding": "Actual carrier execution must first qualify all35 exact fixtures: four positive complete summary dictionaries and31 negative ValueError rejections. Unexpected exception types, incorrectly accepted negatives, incomplete positives or missing fixture identities abort. The separate fixture record sets CE_methods_counted0; these cases do not replace the original CE methods."
+    },
+    {
+      "id": "CE4-04",
+      "finding": "Only a copied environment for the existing direct rustc --version and four original rustc compile invocations receives MALLOC_CONF=abort_conf:true,confirm_conf:true,narenas:1,retain:false with _RJEM_MALLOC_CONF removed. The parent environment, actual Rust test binary calls, Python worker and formatter remain on their original environments."
+    },
+    {
+      "id": "CE4-05",
+      "finding": "Every compiler invocation retains the full capture path and raw actual return code. Complete stderr is parsed and bound by bytes/SHA/Git identity, then the original rc==0 gate remains mandatory. The final five-confirmation label/order/count gate precedes all CE method executions. An allocator confirmation is initialization evidence, not proof that compilation fits."
+    },
+    {
+      "id": "CE4-06",
+      "finding": "The original 17 Rust dependency modules plus real private-function sidecar, independent data crate, all eight product/test payloads, old4 positive methods, old6 exact semantic failures, after10 zero-skip methods and four feedback subtest errors are unchanged. No extracted replacement function, synthetic success or newly discovered CE05/SCAN patch has entered this carrier."
+    },
+    {
+      "id": "CE4-07",
+      "finding": "All original Rust flags are retained: edition2021 --test, debuginfo0, opt-level0, codegen-units1, fixed cc and lld --threads=1. The entire original process capture/owned-child cleanup/SIGCHLD/WNOWAIT logic, spool bounds and actual source before/after evidence remain byte-identical outside declared allocator integration."
+    },
+    {
+      "id": "CE4-08",
+      "finding": "The original CPU1/512MiB/nice15, work180/publication200/H210, child wall30, child CPU60/61, FSIZE16MiB and FD256 ceilings are unchanged. Required actual codex-rs/just fmt, its existing selector and four changed Rust paths, all tested-byte equality checks and no-post-fmt-retest rule are retained."
+    },
+    {
+      "id": "CE4-09",
+      "finding": "The REQUEST embeds the exact complete raw INPUT and exact carrier source/digest, with a fresh stable key and fresh fixed root. The exact raw +/-2^55 integer tokens are preserved by inverse-byte equality and BigInt lexical checks; ROOT must use the saved stdin string without parsing and reserializing it."
+    },
+    {
+      "id": "CE4-10",
+      "finding": "If allocator confirmation or a compile fails, the actual command/log prefix remains recorded and all original CE/product completion gates remain false. Three earlier successful compiles from v3 are preserved as historical evidence only; no method/fmt success is inferred from them."
+    }
+  ],
+  "validation": {
+    "independent_patch_and_delta_receipt": {
+      "bytes": 2250,
+      "sha256": "5438971e353c1196db2d54cbb100e8c8f069313f0f9425bf42e41a237474d2b2",
+      "git_blob": "eac91420cc6dab610c7bfa1c747945df5728f94a"
+    },
+    "parser_JS_qualification": "53af3369987741b8fe94bcd9e0f2f5ee5601e75e",
+    "parser_scope": "35 fixtures /86 independent pure-JS grammar/identity checks, including the old-v2 lone-quote false-accept control; no Python runtime result.",
+    "root_reported_package_and_parser_reexecution_receipt": "0a9dd4ff2090fe5c2eb4fb93e24f0d3116844291",
+    "root_receipt_independently_read_here": false
+  },
+  "required_actual_gate": [
+    "All35 parser fixtures under the actual pinned interpreter.",
+    "All five actual complete allocator confirmations and all four real Rust compile/list gates.",
+    "Old4 actual ordinary positives; old6 actual required semantic failures, including four expected feedback sub-errors.",
+    "After10 actual pass with no skips and complete true exit/log evidence.",
+    "Actual required just fmt and all eight tested source bytes equal afterward.",
+    "Complete original input/source/tool/output/manifest identities, runtime limits and actual terminal success without timeout or truncation."
+  ],
+  "limitations": {
+    "actual_installed_allocator_configuration_observed": false,
+    "actual_v4_compile_or_method_success_observed": false,
+    "memory_fit_or_VmPeak_reduction_guaranteed": false,
+    "all_CE_or_project_blockers_closed": false,
+    "authorization_scope": "One ROOT-owned qualification using this exact request; no unchanged replay or limit expansion."
+  },
+  "historical_failure_preserved": {
+    "v3_result": "ad173efb93fb08600ae08ab1f73c7cd1c68bd646",
+    "v3_manifest": "4d5bc908e202b7bedf796507631442b5b320928e",
+    "scope": "Original fourth compile LLVM allocation failure; no CE method or fmt ran."
+  }
+}

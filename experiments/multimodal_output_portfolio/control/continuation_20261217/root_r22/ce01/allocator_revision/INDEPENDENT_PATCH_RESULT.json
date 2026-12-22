@@ -1,0 +1,70 @@
+{
+  "schema": "CE01.native-v4-independent-patch-and-inverse-check.v1",
+  "carrier": {
+    "bytes": 37021,
+    "sha256": "02a6433915e86464401064d6c04cafbff7169b6938eddab45926f308232d8d59",
+    "git_blob": "0911b15fe089b9e0c36d36ddee4c42233c391db8"
+  },
+  "input": {
+    "bytes": 389095,
+    "sha256": "4eab27acbf1b1bcd197bec3328a4d602e05edc0cf2f020396df99da2507cd552",
+    "git_blob": "1262880345dd7835e0713847c8d25149ecc3f10c"
+  },
+  "request": {
+    "bytes": 453672,
+    "sha256": "baf3f41281639b6c48a0b8476f6dd2ceabe1161addd72b6ea8813bcf733c42cf",
+    "git_blob": "ed6a09df6835c60edeb8245cc972d30e260a5d25"
+  },
+  "reviewed_delta_checker": {
+    "bytes": 7121,
+    "sha256": "06ad239b3a78cbedc1057264fcc7744bad1a1e99d5f818fd413a5143b617e0be",
+    "git_blob": "04048d530d2c2461608d02f8def850aa8a15bf74"
+  },
+  "exact_patch_replays": [
+    {
+      "path": "NATIVE_CARRIER.py",
+      "add": 201,
+      "del": 7,
+      "exact": true,
+      "after": {
+        "bytes": 37021,
+        "sha256": "02a6433915e86464401064d6c04cafbff7169b6938eddab45926f308232d8d59",
+        "git_blob": "0911b15fe089b9e0c36d36ddee4c42233c391db8"
+      }
+    },
+    {
+      "path": "PYTHON_WORKER.py",
+      "add": 1,
+      "del": 1,
+      "exact": true,
+      "after": {
+        "bytes": 6613,
+        "sha256": "f55ad791d918fd2664f3634fc218c9defd0a951bf5a08102c4e08e5c315f7512",
+        "git_blob": "31b4d68fe8c6946bcd9a72aa35d54e1dce7c6854"
+      }
+    }
+  ],
+  "exact_author_delta_result_reproduced": true,
+  "delta": {
+    "schema": "hepta.R21.CE01.native-v4-delta-check.v1",
+    "checks": 60,
+    "whole_carrier_inverse_exact": true,
+    "whole_raw_input_inverse_exact": true,
+    "all_original_source_test_resource_fields_identical": true,
+    "final_parser_v3_bound": true,
+    "allocator_fixture_cases": 35,
+    "allocator_fixture_positive": 4,
+    "allocator_fixture_negative": 31,
+    "actual_compiler_confirmations_required": 5,
+    "old_positive_CE_methods": 4,
+    "old_negative_CE_methods": 6,
+    "after_CE_methods": 10,
+    "H_request_dispatched": false,
+    "native_executions": 0,
+    "Python_compile_executed": false,
+    "scope": "Source and byte-exact delta checks only."
+  },
+  "Python_or_Rust_execution": false,
+  "H_calls": 0,
+  "ref_mutations": 0
+}
