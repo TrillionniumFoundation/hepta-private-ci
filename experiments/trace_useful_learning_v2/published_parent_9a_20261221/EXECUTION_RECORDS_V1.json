@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.published-parent.execution-records.v1",
+  "events": [
+    {
+      "name": "normal-agentd-v1",
+      "host": "main",
+      "job_id": "1a29b916c19-d253-7494",
+      "command_file": "RUN_INITIAL_TEST_V1.sh",
+      "terminal_status": {
+        "at_unix_ms": 1797906599755,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b916c19-d253-7494",
+        "launch_nonce": "4cb7b50ea7710d1afd8685947b751bab",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 73678,
+            "stored": 73678
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "normal-ledger-v1",
+      "host": "main",
+      "job_id": "1a29b987496-d253-7521",
+      "command_file": "RUN_LEDGER_TEST_V1.sh",
+      "terminal_status": {
+        "at_unix_ms": 1797906842980,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b987496-d253-7521",
+        "launch_nonce": "582093684890b788a4d0d832455b8a66",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 22700,
+            "stored": 22700
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "scoped-fix-v1",
+      "host": "main",
+      "job_id": "1a29b9a611a-d253-754d",
+      "command_file": "RUN_SCOPED_FIX_V1.sh",
+      "terminal_status": {
+        "at_unix_ms": 1797907032099,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b9a611a-d253-754d",
+        "launch_nonce": "d6411bf1f7e8826d9dc625e3df796d33",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 75634,
+            "stored": 75634
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "scoped-fmt-v1",
+      "host": "main",
+      "job_id": "1a29b9dd05c-d253-759a",
+      "command_file": "RUN_SCOPED_FMT_V1.sh",
+      "terminal_status": {
+        "at_unix_ms": 1797907141691,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29b9dd05c-d253-759a",
+        "launch_nonce": "93604ac93f1c50d74619956176759eb7",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 960,
+            "stored": 960
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "scope": "macOS actual source-owner implementation gates only; no new scientific learning or installed-parent evaluation",
+  "test_source": "gate-initial-v1/START.json",
+  "final_source": "gate-fmt-v1/AFTER.json",
+  "tests_after_fix_or_fmt": false,
+  "raw_failures_preserved": "No test or fix/fmt failure occurred in these four sole events. Ordinary read transport failures are not test results."
+}

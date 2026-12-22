@@ -718,3 +718,6 @@ async fn shared_features_keep_action_contracts_and_replay_targets_distinct() {
         3
     );
 }
+
+#[path = "shared_ridge_parent.rs"]
+mod published_parent;

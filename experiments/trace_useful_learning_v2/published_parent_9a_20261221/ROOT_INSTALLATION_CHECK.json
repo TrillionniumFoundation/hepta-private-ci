@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.published-parent.root-independent-check.v1",
+  "parent": "430df8c02ac69f7f9c0118ec0aafc26bebabbade",
+  "source_only_tree": "622b9385c9dc00d905b76a20b989696696f97bb6",
+  "codex_tree": "c08390009d692f44e1f194abfd721649198aba5d",
+  "archive_sha256": "b0305246f6bc64bf737ded40856565fcc4258419794fbb24cb80ee716746c9ff",
+  "archive_members": 62,
+  "manifest_files_checked": 61,
+  "source_manifest_sha256": "bbbdbbeabb0d5278a63f22e1a2c1924aaa448779bddb663c862903a2ff3dfdb9",
+  "full_inventory_sha256": "228ed3829f223e6ba63c590d6cf69fb7e6385e97f19aea488caae00158d25201",
+  "full_inventory_paths": 13590,
+  "all_codex_entries_checked": 10461,
+  "auxiliary_entries_checked": [
+    "AGENTS.md",
+    "justfile",
+    "scripts/run-nextest.py",
+    "scripts/just-shell.py",
+    "scripts/format.py",
+    "scripts/test_hepta_cell_population.py"
+  ],
+  "code_map_mismatches": 0,
+  "changed_source_paths": [
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_parent.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_rows.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_source.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+    "codex-rs/hepta-learning-ledger/src/production.rs"
+  ],
+  "new_paths": 5,
+  "normal_gates": [
+    {
+      "gate": "initial-v1",
+      "command": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline"
+      ],
+      "pass": 37,
+      "skip": 2,
+      "raw_log_sha256": "449c7ac877034f3c8cb3c985d2d14fb534b5b96679c8276e0d914c039db5ec5c",
+      "wall_seconds": 270.68599537503906
+    },
+    {
+      "gate": "ledger-v1",
+      "command": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--locked",
+        "--offline"
+      ],
+      "pass": 129,
+      "skip": 1,
+      "raw_log_sha256": "499f3e44f3b59cbca19cc3a56c563a7fb9ee5be2b1728e69cbfd2a4504f04f29",
+      "wall_seconds": 52.99391575000482
+    }
+  ],
+  "new_test_names": [
+    "cold_published_payload_and_original_ancestry_are_required",
+    "overlapping_snapshot_and_renewed_wrapper_do_not_create_rows",
+    "equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical",
+    "conflicting_same_member_rejects_and_cannot_reuse_parent_consumer",
+    "old_memory_ledger_and_artifact_revocation_propagate_to_the_parent",
+    "ancestor_expiry_is_checked_even_when_child_manifest_remains_current",
+    "other_real_ledger_storage_binding_cannot_reuse_a_parent",
+    "exact_64_dependency_boundary_retains_every_old_source"
+  ],
+  "tested_files_match_gate_start": true,
+  "scoped_fix_requested_code_changes": 0,
+  "exact_rustfmt_replay": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_parent.rs",
+      "changed": false,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_rows.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_source.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs",
+      "changed": true,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+      "changed": false,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "changed": false,
+      "exit_code": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    }
+  ],
+  "rustfmt_sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+  "rustfmt_config_sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+  "functional_reruns": 0,
+  "publisher_index_or_ref_mutated": false,
+  "platform": "macOS arm64",
+  "installed_parent_claimed": false,
+  "descendant_fit_or_publication_enabled": false
+}

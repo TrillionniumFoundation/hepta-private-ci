@@ -235,6 +235,13 @@ impl LedgerWriter {
         Ok(digest)
     }
 
+    /// Stable storage identity already checked against the durable witness.
+    /// This identifier is not a permission or a substitute for current admission.
+    #[must_use]
+    pub fn binding_digest(&self) -> Digest32 {
+        self.backend.binding()
+    }
+
     #[must_use]
     pub fn verifier(&self) -> &LearningEvidenceVerifierV1 {
         self.trust.verifier()
