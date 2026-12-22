@@ -11196,6 +11196,1202 @@
         "centralSynchronousRpcAllowed": false,
         "authorityDelta": "none"
       }
+    },
+    {
+      "id": "HIA-DELIVERY-OWNERSHIP-REVIEW",
+      "module": "control.engineering",
+      "priority": 1,
+      "state": "planned",
+      "parallelClass": "serial_governance",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "DOC-3E-PRECODING-READINESS-CLOSED-WORLD"
+      ],
+      "activationAfter": [
+        "DOC-3E-PRECODING-READINESS-CLOSED-WORLD"
+      ],
+      "evidenceAfter": [],
+      "owner": "developer-productivity",
+      "deputy": "architecture",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "runtime.codex",
+        "ui.native"
+      ],
+      "consumesContracts": [
+        "DomainRead::qualification_evidenceV1",
+        "ModulePort::kernel.evidence::control.engineering",
+        "TopologyProposalV1"
+      ],
+      "producesContracts": [
+        "DomainRead::integration_decisionV1",
+        "DomainRead::work_assignment_projectionV1"
+      ],
+      "deliverables": [
+        "exact_workspace_member_identity",
+        "all_canonical_domains_retained",
+        "explicit_source_namespace_partitions",
+        "co_owner_semantic_review",
+        "unchanged_runtime_and_writer_authority"
+      ],
+      "acceptanceCriteria": [
+        "exact_workspace_member_identity",
+        "all_canonical_domains_retained",
+        "explicit_source_namespace_partitions",
+        "co_owner_semantic_review",
+        "unchanged_runtime_and_writer_authority",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 1,
+        "maxCiMinutes": 30,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "documentation",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "runtime_capability_issuance",
+          "self_merge"
+        ],
+        "authoritativeWriteDomains": [
+          "work_assignment_projection",
+          "integration_decision"
+        ],
+        "directDependencies": [
+          "kernel.evidence"
+        ],
+        "contractInputs": [
+          "DomainRead::qualification_evidenceV1",
+          "ModulePort::kernel.evidence::control.engineering",
+          "TopologyProposalV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::integration_decisionV1",
+          "DomainRead::work_assignment_projectionV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      }
+    },
+    {
+      "id": "HIA-DELIVERY-INSTALL-PROVENANCE",
+      "module": "control.engineering",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "developer-productivity",
+      "deputy": "architecture",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "runtime.codex",
+        "ui.native"
+      ],
+      "consumesContracts": [
+        "DomainRead::qualification_evidenceV1",
+        "ModulePort::kernel.evidence::control.engineering",
+        "TopologyProposalV1"
+      ],
+      "producesContracts": [
+        "DomainRead::integration_decisionV1",
+        "DomainRead::work_assignment_projectionV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "runtime_capability_issuance",
+          "self_merge"
+        ],
+        "authoritativeWriteDomains": [
+          "work_assignment_projection",
+          "integration_decision"
+        ],
+        "directDependencies": [
+          "kernel.evidence"
+        ],
+        "contractInputs": [
+          "DomainRead::qualification_evidenceV1",
+          "ModulePort::kernel.evidence::control.engineering",
+          "TopologyProposalV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::integration_decisionV1",
+          "DomainRead::work_assignment_projectionV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-install-provenance-existing-delivery-scope",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/install-context: maintenance registered to runtime.codex; Preserve host paths, OnceLock, environment overrides, optional failures and supported package/update compatibility; engineering and UI review do not transfer runtime authority.",
+            "codex-rs/utils/build-identity: ownership partition remains open; Proposed control.engineering maintenance requires a separately reviewed namespace/source-closure treatment preserving the old bounded V8 receipt; no namespace or write scope is inferred. Keep exact/clean admission and unbound local builds."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-SCHEMA-TOOLS",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-schema-tools-compile-time-schema-annotations",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/app-server-protocol-noop-macros: maintenance registered to runtime.codex; Retain separation from actual export-generation features; do not confuse empty derives with runtime experimental API gating."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-schema-tools-generated-backend-api-models",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/codex-backend-openapi-models: maintenance registered to runtime.codex; No endpoint writer or generic platform.wire authority is assigned. Original input specification, generator version and reproducible regeneration recipe remain open."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-QUALIFICATION-TOOLS",
+      "module": "control.engineering",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "developer-productivity",
+      "deputy": "architecture",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "runtime.codex",
+        "ui.native"
+      ],
+      "consumesContracts": [
+        "DomainRead::qualification_evidenceV1",
+        "ModulePort::kernel.evidence::control.engineering",
+        "TopologyProposalV1"
+      ],
+      "producesContracts": [
+        "DomainRead::integration_decisionV1",
+        "DomainRead::work_assignment_projectionV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "runtime_capability_issuance",
+          "self_merge"
+        ],
+        "authoritativeWriteDomains": [
+          "work_assignment_projection",
+          "integration_decision"
+        ],
+        "directDependencies": [
+          "kernel.evidence"
+        ],
+        "contractInputs": [
+          "DomainRead::qualification_evidenceV1",
+          "ModulePort::kernel.evidence::control.engineering",
+          "TopologyProposalV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::integration_decisionV1",
+          "DomainRead::work_assignment_projectionV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-qualification-tools-build-test-execution-resources",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/test-binary-support: ownership partition remains open; Proposed control.engineering test-tool maintenance requires a separately reviewed namespace/source-closure treatment that preserves old V8 evidence. Keep executable/resource identity, lifecycle and undeclared-runfile rejection; no ownership is inferred from test dependencies.",
+            "codex-rs/utils/cargo-bin: ownership partition remains open; Proposed control.engineering test-tool maintenance requires a separately reviewed namespace/source-closure treatment that preserves old V8 evidence. Keep executable/resource identity, lifecycle and undeclared-runfile rejection; no ownership is inferred from test dependencies."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-qualification-tools-debug-ui-simulation",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/cloud-tasks-mock-client: maintenance registered to ui.native; Mock apply returns simulated success and does not prove real file or backend effects. Retain the existing debug-only selection guard, mock semantics and caller environment boundaries."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-qualification-tools-owner-integration-fixtures",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/app-server/tests/common: maintenance registered to runtime.codex; Retain original mocks, process shutdown, caller identity, independent oracle and test configuration; no production runtime or evidence authority.",
+            "codex-rs/core/tests/common: maintenance registered to runtime.codex; Keep host-resource isolation and test lifecycle separate from production config or state owners; original assertions, inventory and budgets stay required.",
+            "codex-rs/exec-server/tests/support: maintenance registered to runtime.codex; This fixture cannot supply production environment authority or certify a real remote endpoint; keep its original explicit factory configuration.",
+            "codex-rs/mcp-server/tests/common: maintenance registered to runtime.codex; Preserve actual MCP compatibility controls and isolated process ownership; no production endpoint or authority is created by test support."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-HOST-UTILITIES",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering",
+        "ui.native",
+        "platform.types",
+        "runtime.agentd"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-host-utilities-async-process-state",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/async-utils: maintenance registered to runtime.codex; Retain tokio::select simultaneous-ready arbitration and cancellation/output semantics; not a stateless wire type or authority token.",
+            "codex-rs/file-watcher: maintenance registered to runtime.codex; Preserve actual OS notifications, delete/recreate behavior and caller-owned root authorization; notification is not a durable write acknowledgement.",
+            "codex-rs/utils/cache: maintenance registered to runtime.codex; Preserve behavior outside an async runtime, cache key and resource lifecycle; cached content is not durable domain authority.",
+            "codex-rs/utils/readiness: ownership partition remains open; No external Rust import was found in this fixed source. Identify an actual consumer or explicit shared synchronization steward before whole-crate ownership; preserve subscription, timeout and no-subscriber behavior, and do not delete it on this observation."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-host-utilities-external-tls-library-integration",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/utils/rustls-provider: maintenance registered to runtime.codex; Keep an embedding host-selected provider intact and retain the established external cryptographic library; source registration grants no secret or protocol authority."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-host-utilities-os-process-and-transport-effects",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/process-hardening: maintenance registered to runtime.codex; Preserve startup ordering, exit/error behavior and Linux/macOS/BSD effects. The Windows setup is currently an empty TODO; ownership does not certify equivalent Windows protection.",
+            "codex-rs/uds: maintenance registered to runtime.codex; Preserve private rendezvous directories, same-user checks and Windows/Unix differences. Agentd co-review does not transfer protocol or persistent facts.",
+            "codex-rs/utils/pty: maintenance registered to runtime.codex; Retain process groups, owner handles, resource release, bounded output and Windows ConPTY behavior. Registration does not broaden command execution authority.",
+            "codex-rs/utils/sleep-inhibitor: maintenance registered to ui.native; Runtime co-review preserves caller turn state and enablement; keep Linux helper process, macOS IOKit and Windows power-request behavior, and explicit unsupported-target no-op."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-host-utilities-value-and-api-representation",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/utils/path-uri: maintenance registered to runtime.codex; Keep lexical operations separate from filesystem resolution; retain non-UTF8/Windows round trips, equality, hash and serde. Platform type review does not redefine canonical Hepta types/wire or grant path access.",
+            "codex-rs/utils/string: maintenance registered to runtime.codex; Preserve original error/ordering/truncation and consumer semantics; optional HIA implementations do not establish whole-crate migration or canonical wire authority."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-NETWORK-UTILITIES",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-network-utilities-existing-delivery-scope",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/http-client: maintenance registered to runtime.codex; Preserve caller credentials/configuration, no-logging request paths, CA policy and established TLS libraries. Higher-level retries remain in codex-client; no new AuthBus or wire authority.",
+            "codex-rs/websocket-client: maintenance registered to runtime.codex; Keep the supplied HttpClientFactory and explicit target/proxy TLS mode; network and provider effects remain with their callers."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-OBSERVABILITY",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-observability-existing-delivery-scope",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/diagnostics: maintenance registered to runtime.codex; Mutable gauges and best-effort metrics are not immutable kernel.evidence facts; retain each supported OS observation behavior.",
+            "codex-rs/otel: maintenance registered to runtime.codex; Retain exporter network effects, configured content/trust boundaries and current provider cleanup. Telemetry does not acquire Evidence or AuthBus durable authority."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-TEXT-PRESENTATION",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering",
+        "ui.native"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-text-presentation-behavior-bearing-prompt-assets",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/collaboration-mode-templates: maintenance registered to runtime.codex; These are behavior-bearing prompt assets, not disposable UI resources; preserve original instruction priority, content and model consumer semantics."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-text-presentation-caller-trusted-template-interpolation",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/utils/template: maintenance registered to runtime.codex; Preserve exact parse/render errors and original HIA/native selection. Rendering does not escape content; HTML/prompt trust remains with each caller."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-text-presentation-permission-explanation",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/utils/sandbox-summary: maintenance registered to runtime.codex; Keep original policy-to-text conversion and caller-owned permission decisions; a summary never enforces or grants sandbox authority."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-text-presentation-runtime-terminal-effects",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/terminal-detection: maintenance registered to runtime.codex; UI co-review is required for presentation compatibility; retain environment/process effects and distinguish this from a stateless value library."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        },
+        {
+          "id": "hia-delivery-text-presentation-ui-presentation-values",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/ansi-escape: maintenance registered to ui.native; Maintain UI output compatibility with runtime co-review; no authority, execution or persistent owner is added.",
+            "codex-rs/utils/elapsed: maintenance registered to ui.native; Preserve display rounding and unit behavior; this is not a source of time, deadline or scheduling authority.",
+            "codex-rs/utils/fuzzy-match: maintenance registered to ui.native; Preserve exact ranking, tie ordering and real consumers; ownership does not certify the optional HIA path or alter learning/retrieval algorithms."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
+    },
+    {
+      "id": "HIA-DELIVERY-REPRESENTATION-UTILITIES",
+      "module": "runtime.codex",
+      "priority": 2,
+      "state": "planned",
+      "parallelClass": "contract_coordinated",
+      "authorityDelta": "none",
+      "developmentAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "activationAfter": [
+        "HIA-DELIVERY-OWNERSHIP-REVIEW"
+      ],
+      "evidenceAfter": [],
+      "owner": "codex-integration",
+      "deputy": "agent-runtime",
+      "sourceMutationAllowed": false,
+      "allowedWritePaths": [],
+      "coOwnerModules": [
+        "control.engineering"
+      ],
+      "consumesContracts": [
+        "CodexContextAttachmentV1",
+        "ContextCompilationReceiptV1",
+        "DomainRead::authority_leaseV1",
+        "DomainRead::capability_revocationV1",
+        "ModulePort::kernel.authority::runtime.codex",
+        "ModulePort::platform.wire::runtime.codex",
+        "VerifiedUseTokenWitnessV1"
+      ],
+      "producesContracts": [
+        "DomainRead::thread_sessionV1",
+        "ModulePort::runtime.codex::automation.taskflow",
+        "ModulePort::runtime.codex::runtime.agentd",
+        "PromptDeliveryObservationV1"
+      ],
+      "deliverables": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention"
+      ],
+      "acceptanceCriteria": [
+        "exact_source_identity",
+        "frozen_original_behavior_oracle",
+        "focused_tests",
+        "package_tests",
+        "actual_reverse_consumer_tests",
+        "supported_target_qualification",
+        "source_compiler_native_and_install_identity",
+        "unchanged_default_policy_and_authority",
+        "old_language_exit_or_explicit_oracle_retention",
+        "registration_is_not_implementation_or_qualification",
+        "separate_bounded_owner_reviewed_envelope_before_source_mutation"
+      ],
+      "resourceBudget": {
+        "maxChangedPaths": 16,
+        "maxCiMinutes": 60,
+        "maxParallelAgents": 2
+      },
+      "rollback": {
+        "required": true,
+        "predecessorIdentityRequired": true,
+        "uncertainExternalEffectTreatedAsAbsent": false
+      },
+      "stopConditions": [
+        "authority_violation",
+        "base_drift",
+        "claim_evidence_mismatch",
+        "cross_owner_write",
+        "unbounded_resource_or_retry"
+      ],
+      "qualificationProfile": "contracts",
+      "claimImpact": [],
+      "invariantChecklist": {
+        "forbiddenAuthorities": [
+          "hepta_domain_implementation_dependency"
+        ],
+        "authoritativeWriteDomains": [
+          "thread_session"
+        ],
+        "directDependencies": [
+          "platform.wire",
+          "kernel.authority"
+        ],
+        "contractInputs": [
+          "CodexContextAttachmentV1",
+          "ContextCompilationReceiptV1",
+          "DomainRead::authority_leaseV1",
+          "DomainRead::capability_revocationV1",
+          "ModulePort::kernel.authority::runtime.codex",
+          "ModulePort::platform.wire::runtime.codex",
+          "VerifiedUseTokenWitnessV1"
+        ],
+        "contractOutputs": [
+          "DomainRead::thread_sessionV1",
+          "ModulePort::runtime.codex::automation.taskflow",
+          "ModulePort::runtime.codex::runtime.agentd",
+          "PromptDeliveryObservationV1"
+        ],
+        "centralSynchronousRpcAllowed": false,
+        "authorityDelta": "none"
+      },
+      "designExtensions": [
+        {
+          "id": "hia-delivery-representation-utilities-existing-delivery-scope",
+          "state": "planned",
+          "architectureReference": "docs/modules/control.engineering/TECHNICAL.md#hia-migration-delivery-ledger",
+          "requirements": [
+            "Source-mutation is disabled and allowedWritePaths is empty. Canonical bindings identify maintenance only.",
+            "Retain all persistent fact writers, original algorithms/oracles, supported targets, test budgets and effect-owner boundaries.",
+            "codex-rs/utils/redacted-string: maintenance registered to runtime.codex; Serialization and into_inner still expose the string; this is not a secret store, encryption, zeroization guarantee or Heptabao authority.",
+            "codex-rs/utils/yaml: maintenance registered to runtime.codex; Preserve duplicate-key, tag, merge and scalar behavior. Parsed values do not grant plugin trust, canonical wire or secret authority."
+          ],
+          "existingPackageStateDoesNotCertifyExtension": true,
+          "authorityDelta": "none"
+        }
+      ]
     }
   ],
   "validStopOutcomes": [

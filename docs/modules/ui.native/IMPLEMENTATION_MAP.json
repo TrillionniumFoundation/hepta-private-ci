@@ -9,10 +9,20 @@
   "module": "ui.native",
   "sourceMaturity": "native_shell_boundary",
   "declaredRoots": [
-    "apps/hepta-native"
+    "apps/hepta-native",
+    "codex-rs/ansi-escape",
+    "codex-rs/cloud-tasks-mock-client",
+    "codex-rs/utils/elapsed",
+    "codex-rs/utils/fuzzy-match",
+    "codex-rs/utils/sleep-inhibitor"
   ],
   "resolvedRoots": [
-    "apps/hepta-native"
+    "apps/hepta-native",
+    "codex-rs/ansi-escape",
+    "codex-rs/cloud-tasks-mock-client",
+    "codex-rs/utils/elapsed",
+    "codex-rs/utils/fuzzy-match",
+    "codex-rs/utils/sleep-inhibitor"
   ],
   "stateOwnerDisposition": "Owns shell/window/session state and opaque platform references; domain facts and secrets remain with their owners.",
   "terminalObserverDisposition": "The backend, platform permission adapter, and updater each supply their own observations; the shell cannot self-issue success.",
@@ -110,17 +120,19 @@
       "sourcePathExists": true
     }
   ],
-  "repositoryControlledGaps": [],
+  "repositoryControlledGaps": [
+    "The additional HIA-DELIVERY source-maintenance roots retain existing behavior and independent consumers. Their operation/migration mapping, old-language duty exit, supported-target behavior and exact-candidate qualification remain pending; original operations and historical source/execution observations retain their original scope."
+  ],
   "externalEvidenceGates": [
     "selected native framework and supported platform matrix",
     "real code signing/notarization/keychain and updater trust roots",
     "packaged crash/restart/accessibility/update rollback qualification"
   ],
   "claimBoundary": {
-    "nativeSourceMappingComplete": true,
+    "nativeSourceMappingComplete": false,
     "repositoryControlledDocumentationGapsClosed": true,
-    "repositoryControlledMappingGapsClosed": true,
-    "repositoryControlledSourceBoundaryGapsClosed": true,
+    "repositoryControlledMappingGapsClosed": false,
+    "repositoryControlledSourceBoundaryGapsClosed": false,
     "productExecutionComplete": false,
     "deploymentQualificationComplete": false,
     "independentAcceptanceComplete": false,
@@ -140,6 +152,11 @@
   "deputy": "accessibility",
   "technicalGuide": "docs/modules/ui.native/TECHNICAL.md",
   "sourceRoot": [
-    "apps/hepta-native"
+    "apps/hepta-native",
+    "codex-rs/ansi-escape",
+    "codex-rs/cloud-tasks-mock-client",
+    "codex-rs/utils/elapsed",
+    "codex-rs/utils/fuzzy-match",
+    "codex-rs/utils/sleep-inhibitor"
   ]
 }

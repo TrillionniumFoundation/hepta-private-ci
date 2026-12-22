@@ -58,6 +58,25 @@ None.
 
 `existing_bound` is a source-location fact. The declared roots above are materialized in the bounded V8 source candidate and are covered by the dedicated closed-world inventory, focused tests, all-target compilation, strict lint and exact-head qualification. This status does not activate `control.engineering`, create a production caller, grant runtime or effect authority, issue independent acceptance, select or promote a candidate, or authorize release. Any later source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide in one candidate.
 
+### HIA migration delivery ledger
+
+The nine `HIA-DELIVERY-*` entries in `WORK_PACKAGES.json` comprise one ownership review and eight coordinated migration deliveries. All remain planned with `sourceMutationAllowed=false` and empty `allowedWritePaths`. Exact current maintenance assignments remain in the existing `MODULES.json`, `PATH_OWNERSHIP.json` and `CARGO_BINDINGS.json`; this prose is navigation, not a second ownership registry. Existing ECP/SELF write scopes, all forty canonical modules and every persistent fact writer remain unchanged.
+
+The bounded V8 engineering-control source and execution claims above apply only to `tools/hepta-engineering-control`. They do not qualify additional build, host, presentation, schema, transport or test-support packages. Each delivery must separately establish runtime behavior, build/generation tooling and retained external dependencies, with frozen original oracles, actual consumers, installation/recovery closure and measured supported targets before retiring an old-language duty.
+
+| Planned delivery | Exact member roots | Current boundary |
+|---|---|---|
+| `HIA-DELIVERY-INSTALL-PROVENANCE` | `codex-rs/install-context`; `codex-rs/utils/build-identity` | Ownership partitions remain open for `codex-rs/utils/build-identity`; other listed assignments are maintenance only. |
+| `HIA-DELIVERY-SCHEMA-TOOLS` | `codex-rs/app-server-protocol-noop-macros`; `codex-rs/codex-backend-openapi-models` | Maintenance is registered; language migration and execution qualification remain pending. |
+| `HIA-DELIVERY-QUALIFICATION-TOOLS` | `codex-rs/app-server/tests/common`; `codex-rs/cloud-tasks-mock-client`; `codex-rs/core/tests/common`; `codex-rs/exec-server/tests/support`; `codex-rs/mcp-server/tests/common`; `codex-rs/test-binary-support`; `codex-rs/utils/cargo-bin` | Ownership partitions remain open for `codex-rs/test-binary-support`, `codex-rs/utils/cargo-bin`; other listed assignments are maintenance only. |
+| `HIA-DELIVERY-HOST-UTILITIES` | `codex-rs/async-utils`; `codex-rs/file-watcher`; `codex-rs/process-hardening`; `codex-rs/uds`; `codex-rs/utils/cache`; `codex-rs/utils/path-uri`; `codex-rs/utils/pty`; `codex-rs/utils/readiness`; `codex-rs/utils/rustls-provider`; `codex-rs/utils/sleep-inhibitor`; `codex-rs/utils/string` | Ownership partitions remain open for `codex-rs/utils/readiness`; other listed assignments are maintenance only. |
+| `HIA-DELIVERY-NETWORK-UTILITIES` | `codex-rs/http-client`; `codex-rs/websocket-client` | Maintenance is registered; language migration and execution qualification remain pending. |
+| `HIA-DELIVERY-OBSERVABILITY` | `codex-rs/diagnostics`; `codex-rs/otel` | Maintenance is registered; language migration and execution qualification remain pending. |
+| `HIA-DELIVERY-TEXT-PRESENTATION` | `codex-rs/ansi-escape`; `codex-rs/collaboration-mode-templates`; `codex-rs/terminal-detection`; `codex-rs/utils/elapsed`; `codex-rs/utils/fuzzy-match`; `codex-rs/utils/sandbox-summary`; `codex-rs/utils/template` | Maintenance is registered; language migration and execution qualification remain pending. |
+| `HIA-DELIVERY-REPRESENTATION-UTILITIES` | `codex-rs/utils/redacted-string`; `codex-rs/utils/yaml` | Maintenance is registered; language migration and execution qualification remain pending. |
+
+The backend model generator input, version and reproducible recipe remain open. Any unassigned host or qualification partition requires an explicit maintenance decision; a package name, dependency, source alias or HIA link role is insufficient. Shared helpers preserve each caller's content, state and effect boundary. Original test inventory, parent/child custody, deadlines and frozen oracle provenance remain mandatory. The original engineering source-closure verifier still covers its bounded V8 root and is not widened by this ledger.
+
 ## 3. Boundary, responsibilities and non-goals
 
 Direct dependencies:
