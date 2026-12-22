@@ -14,6 +14,7 @@ use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_neuron::CellDefinitionV1;
 use codex_hepta_neuron::CellHeadOutputV1;
+use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::AgentdSharedReplayHostV1;
@@ -27,8 +28,9 @@ use crate::shared_ridge_source::SharedRidgeSourceV1;
 /// Retained expected metadata is untrusted at cold load. Current Memory bytes,
 /// exact frozen Ledger records, row production and the signed artifact owner
 /// must independently reproduce all of it. No cached grant is accepted here.
-/// This type has no durable codec; callers retain the expected metadata. Owner
-/// reopening and byte readback do not establish automatic process restoration.
+/// The bounded restore envelope persists these claims and original publication
+/// identity. Restoration still reconstructs and checks all actual owners; no
+/// current grant or permission is restored from serialized metadata.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedRidgeRestorePinV1 {
     pub policy_id: Sha256Digest,
@@ -57,6 +59,19 @@ impl SharedRidgeCandidateV1 {
 pub struct LoadedSharedRidgeModelV1 {
     source: SharedRidgeSourceV1,
     loaded: Option<LoadedCellRidgeArtifactV2>,
+    artifact_binding: Digest32,
+}
+
+impl LoadedSharedRidgeModelV1 {
+    pub(crate) fn into_circuit_parts(
+        self,
+    ) -> Result<(SharedRidgeSourceV1, LoadedCellRidgeArtifactV2, Digest32), SharedRidgeCellErrorV1>
+    {
+        let loaded = self
+            .loaded
+            .ok_or(SharedRidgeCellErrorV1::Binding("consumer closed"))?;
+        Ok((self.source, loaded, self.artifact_binding))
+    }
 }
 
 impl AgentdSharedReplayHostV1 {
@@ -156,6 +171,7 @@ impl AgentdSharedReplayHostV1 {
         Ok(LoadedSharedRidgeModelV1 {
             source: prepared.source,
             loaded: Some(loaded),
+            artifact_binding: pin.artifact.compatibility_digest(),
         })
     }
 

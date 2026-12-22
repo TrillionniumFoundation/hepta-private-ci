@@ -1,0 +1,110 @@
+{
+  "actual_test_mode": "Nextest --no-capture ignores --test-threads and runs serially, as recorded in raw logs",
+  "agentd": {
+    "aggregate_failure_reason": "Previous native command failed test-only assert_eq macro ambiguity; this Agentd command independently exited 0",
+    "aggregate_job_exit_code": 1,
+    "command_result": {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "log_path": "/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/test-joint-contract-v1-2.log",
+      "log_sha256": "21569c826d305c01b7203ae2cf54783ebe285399887203a91ec3ebd265bbeb8e",
+      "wall_seconds": 43.47224620899999
+    },
+    "ignored_helpers": 2,
+    "job_id": "1a29b58bb77-d253-6fef",
+    "nextest_summary": [
+      "Summary [  22.370s] 29 tests run: 29 passed, 2 skipped"
+    ],
+    "passed": 29,
+    "source_manifest_sha256": "ef09dc743e8f4773ec8edafb4ac04e9b0e00d47fabacaacb3471324a57ae8dfd"
+  },
+  "cargo_build_jobs": 2,
+  "final_manifest_sha256": "6eedadababe641fac92b01c7cbbed3a153d76a67c369dbad4c9f70b5606bdebd",
+  "finalization": {
+    "fix_exit_code": 0,
+    "fmt_changed_files": 22,
+    "fmt_exit_code": 0,
+    "formatter_reproduction_matches": true,
+    "post_fmt_functional_tests_run": false
+  },
+  "install_patch_sha256": "f7057010990f1ccd49780b8e4e637875403e8056bdffd6274cf5776a434b9091",
+  "linux": "Four managed R2 attempts were service-cancelled (-15), cause unknown; they are not qualification passes. Exact old capsule preserved.",
+  "native": {
+    "command_result": {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--test",
+        "cell_circuit_route",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "log_path": "/private/tmp/hepta-ridge-joint-test-d01ae8c518bc/test-native-contract-v2-reconciled-1.log",
+      "log_sha256": "6000b89604e46d290c4cb3511a73de09846b6728f4ef36e452a67c01e6c08359",
+      "wall_seconds": 3.606283125
+    },
+    "job_id": "1a29b64121c-d253-708d",
+    "nextest_summary": [
+      "Summary [   0.056s] 11 tests run: 11 passed, 0 skipped"
+    ],
+    "passed": 11,
+    "skipped": 0,
+    "source_delta_from_agentd": "Only explicit pretty_assertions::assert_eq import in new native test helper; production and Agentd source unchanged",
+    "source_manifest_sha256": "002dc7352116d48894d2469547d75993e905bf48d7757d349945f906fa3f1b0e"
+  },
+  "platform": "macOS aarch64-apple-darwin",
+  "requested_test_threads": 2,
+  "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+  "schema": "hepta.restore-circuit.qualification.v1",
+  "scope_limits": [
+    "bounded 4096-member restore codec is narrower than the numerical 65536-row capacity",
+    "caller-owned staged sidecar fsync/rename/parent-sync convention; not arbitrary-crash atomicity across every owner",
+    "new E2E saves sidecar after publication; older separate-process test separately exercises pre-publication durable sidecar ordering",
+    "does not grant effect authority, funding/reward settlement, general foundation-model convergence or full online multi-generation training"
+  ],
+  "subprocess_evidence": {
+    "ignored_helpers": "Both ignored harness entry points are explicitly invoked by these parent tests; default Nextest skip count remains 2",
+    "new_restore_circuit_b": "Restores saved signed trust/lease bootstrap; no signing, fitting or publishing; reopens real durable Ledger/witness/Memory/artifact owners and executes actual Circuit Decide and selected Exit",
+    "new_restore_circuit_children": 4,
+    "new_restore_circuit_scenarios": [
+      "live",
+      "revoke_after_decide"
+    ],
+    "older_restore_b_caveat": "Does not re-sign training Decision relations or fit/publish, but fixture trust/lease bootstrap is still reconstructed with test signing",
+    "older_restore_children": 10,
+    "older_restore_scenarios": [
+      "live",
+      "memory_revoked",
+      "ledger_corrected",
+      "ledger_unlearned",
+      "artifact_withdrawn"
+    ]
+  },
+  "unobserved_native_launch": {
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_id": "1a29b5e535f-d253-7042",
+    "not_counted_as_failure_or_pass": true,
+    "state": "retired_unobserved"
+  }
+}

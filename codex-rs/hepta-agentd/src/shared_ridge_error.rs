@@ -15,6 +15,8 @@ use crate::SharedTerminalCellError;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedRidgeCellErrorV1 {
+    #[error("restore claims: {0}")]
+    Restore(#[from] crate::SharedRidgeRestoreErrorV1),
     #[error("current Replay: {0}")]
     Replay(#[from] SharedTerminalCellError),
     #[error("learning Ledger: {0}")]

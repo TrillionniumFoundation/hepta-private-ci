@@ -77,6 +77,10 @@ impl NumericObservationRidgeProfileV1 {
         named_positions_digest(b"hepta.numeric-observation.features.v1", &self.feature_ids)
     }
 
+    pub(crate) fn action_schema_digest(&self) -> Digest32 {
+        named_positions_digest(b"hepta.numeric-observation.actions.v1", &self.action_ids)
+    }
+
     /// Cells with the same ordered input semantics share this identity encoder,
     /// even when their output action spaces differ. Actions bind the readout
     /// contract and Replay target below, not the shared feature computation.
@@ -103,8 +107,7 @@ impl NumericObservationRidgeProfileV1 {
             b"hepta.shared-ridge.action-weights-and-bias-target.v1",
             prior.head_digest().as_array(),
             self.feature_schema_digest().as_array(),
-            named_positions_digest(b"hepta.numeric-observation.actions.v1", &self.action_ids)
-                .as_array(),
+            self.action_schema_digest().as_array(),
             self.normalization_digest().as_array(),
             &self.regularization_q24.to_be_bytes(),
         ]);
@@ -176,20 +179,35 @@ impl NumericObservationRidgeProfileV1 {
         {
             return Err(SharedRidgeCellErrorV1::Binding("prediction schema"));
         }
-        let mut encoder = SharedEncoderOwnerV1::new(
-            self.encoder_digest(),
+        self.features_for_roster(
             head.generation(),
-            IdentityNumericEncoderV1,
-        )?;
+            request_id,
+            values,
+            std::slice::from_ref(&self.cell_id),
+        )
+    }
+
+    pub(crate) fn features_for_roster(
+        &self,
+        generation: Generation,
+        request_id: StableId,
+        values: &[i64],
+        cell_ids: &[StableId],
+    ) -> Result<SharedFeatureBatchV1, SharedRidgeCellErrorV1> {
+        if values.len() != self.feature_ids.len() || !cell_ids.contains(&self.cell_id) {
+            return Err(SharedRidgeCellErrorV1::Binding("prediction roster/schema"));
+        }
+        let mut encoder =
+            SharedEncoderOwnerV1::new(self.encoder_digest(), generation, IdentityNumericEncoderV1)?;
         Ok(encoder.encode_for_cells(
             &SharedEncoderRequestV1 {
                 request_id,
-                generation: head.generation(),
+                generation,
                 encoder_digest: self.encoder_digest(),
                 input_digest: canonical_shared_encoder_input_digest_v1(values),
                 input_features_q24: values.to_vec(),
             },
-            std::slice::from_ref(&self.cell_id),
+            cell_ids,
         )?)
     }
 }

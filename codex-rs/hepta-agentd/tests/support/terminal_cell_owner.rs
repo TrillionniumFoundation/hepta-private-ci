@@ -107,7 +107,7 @@ fn trust_root_key() -> SigningKey {
     SigningKey::from_bytes(&[99; 32])
 }
 
-fn activated_trust() -> ActivatedLearningTrustV1 {
+pub(super) fn signed_trust_fixture() -> (LearningTrustRootV1, SignedLearningTrustDistributionV1) {
     let root_key = trust_root_key();
     let root = LearningTrustRootV1 {
         root_id: id("learning-root"),
@@ -130,6 +130,10 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
+    (root, signed)
+}
+fn activated_trust() -> ActivatedLearningTrustV1 {
+    let (root, signed) = signed_trust_fixture();
     activate_learning_trust(&root, signed, None, 50).unwrap()
 }
 

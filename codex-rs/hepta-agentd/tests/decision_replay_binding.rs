@@ -148,14 +148,20 @@ impl Experiment {
         Self::new_with_candidates(source, actions, &[id("read"), id("abstain")])
     }
 
-    fn new_with_candidates(
+    fn new_with_candidates<const N: usize>(
         source: &SharedExperienceUseV1,
-        actions: [&str; 2],
+        actions: [&str; N],
         candidates: &[StableId],
     ) -> Self {
         let files = Fixture::new();
         let mut owner = files.writer();
-        for (label, action) in ["first", "second"].into_iter().zip(actions) {
+        for (index, action) in actions.into_iter().enumerate() {
+            let label = match index {
+                0 => "first".to_owned(),
+                1 => "second".to_owned(),
+                2 => "third".to_owned(),
+                _ => format!("additional-{index}"),
+            };
             let mut request = decision();
             request.record_id = id(&format!("{label}.decision"));
             request.episode_id = id(&format!("{label}.episode"));
@@ -535,3 +541,9 @@ mod training;
 
 #[path = "support/shared_ridge_replay.rs"]
 mod ridge_training;
+
+#[path = "support/shared_ridge_restore.rs"]
+mod shared_ridge_restore;
+
+#[path = "support/shared_ridge_circuit.rs"]
+mod ridge_circuit;

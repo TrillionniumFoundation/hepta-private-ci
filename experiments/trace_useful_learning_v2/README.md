@@ -204,3 +204,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [以实际父策略为基准的闭环改进条件](policy_alignment_20261221/PUBLISHED.md) 已给出完整推导、12个策略的精确核验与独立数学审阅；局部最优 gap 不增仍可能显著降低整体收益，逐状态改进约束也可能排除有益协同。
 
 [多代来源与实际安装审计](multigeneration_audit_20261221/README.md) 已固定27份生产/边界源码与3份RLS参考并复核。底层learner支持g→g+1，但当前published/selected不能代替installed；完整来源、跨代行去重和真实运行owner adapter仍需落实。
+
+[跨进程恢复与真实 Circuit 代码交付](restore_circuit_evidence_20261221/README.md) 已将26个最终Rust文件装入研究分支，保留 Agentd 29 PASS（2个helper跳过）与原生路由11 PASS、完整失败历史及机械格式化来源。它实现恢复后三头的真实Decide/Exit与learned-abstain，未宣称跨多代在线训练和公开奖励已闭合。
