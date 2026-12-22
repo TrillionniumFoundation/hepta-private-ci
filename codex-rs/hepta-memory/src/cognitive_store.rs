@@ -2,6 +2,7 @@ use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Read;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -56,6 +57,10 @@ pub(crate) use write_transaction::CognitiveWriteTransaction;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+
+#[cfg(windows)]
+#[path = "cognitive_store_windows.rs"]
+mod windows;
 
 #[path = "cognitive_schema_memo.rs"]
 mod schema_memo;
@@ -340,7 +345,7 @@ impl CognitiveStore {
             .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
         let sqlite_config = SqliteConfig::from_sqlite_home(sqlite_home);
         // Newly opened SQLite sidecars inherit the main database permissions.
-        #[cfg(unix)]
+        #[cfg(any(unix, windows))]
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
@@ -1575,7 +1580,16 @@ fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreEr
         file
     };
     #[cfg(not(unix))]
-    let pointer_file = match File::open(&pointer) {
+    let pointer_file = match {
+        #[cfg(windows)]
+        {
+            windows::open_private_file(&pointer, codex_utils_path::PrivateFileAccess::Read)
+        }
+        #[cfg(not(windows))]
+        {
+            File::open(&pointer)
+        }
+    } {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
             return Ok(root.join(COGNITIVE_DB_FILENAME));
@@ -1622,6 +1636,8 @@ fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreEr
             ));
         }
     }
+    #[cfg(windows)]
+    protect_database_file(&path)?;
     Ok(path)
 }
 
@@ -1654,34 +1670,40 @@ pub(crate) fn publish_active_database(
         &generation[..generation.len().min(16)]
     ));
 
-    #[cfg(unix)]
-    let mut file = {
-        use std::os::unix::fs::OpenOptionsExt;
-        OpenOptions::new()
+    #[cfg(windows)]
+    let result = windows::publish_pointer(root, &temporary, &pointer, file_name);
+    #[cfg(not(windows))]
+    let result = {
+        #[cfg(unix)]
+        let mut file = {
+            use std::os::unix::fs::OpenOptionsExt;
+            OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
+                .open(&temporary)
+                .map_err(unavailable)?
+        };
+        #[cfg(not(unix))]
+        let mut file = OpenOptions::new()
             .write(true)
             .create_new(true)
-            .mode(0o600)
-            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
             .open(&temporary)
-            .map_err(unavailable)?
-    };
-    #[cfg(not(unix))]
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&temporary)
-        .map_err(unavailable)?;
-
-    let result = (|| {
-        file.write_all(file_name.as_bytes()).map_err(unavailable)?;
-        file.write_all(b"\n").map_err(unavailable)?;
-        file.sync_all().map_err(unavailable)?;
-        fs::rename(&temporary, &pointer).map_err(unavailable)?;
-        File::open(root)
-            .and_then(|directory| directory.sync_all())
             .map_err(unavailable)?;
-        Ok(())
-    })();
+
+        (|| {
+            file.write_all(file_name.as_bytes()).map_err(unavailable)?;
+            file.write_all(b"\n").map_err(unavailable)?;
+            file.sync_all().map_err(unavailable)?;
+            fs::rename(&temporary, &pointer).map_err(unavailable)?;
+            File::open(root)
+                .and_then(|directory| directory.sync_all())
+                .map_err(unavailable)?;
+            Ok(())
+        })()
+    };
+    #[cfg(not(windows))]
     if result.is_err() {
         let _ = fs::remove_file(&temporary);
     }
@@ -1689,6 +1711,9 @@ pub(crate) fn publish_active_database(
 }
 
 fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    #[cfg(windows)]
+    windows::create_private_root(path)?;
+    #[cfg(not(windows))]
     fs::create_dir_all(path).map_err(unavailable)?;
     let canonical = canonical_path_without_redirection(path)
         .map_err(unavailable)?
@@ -1709,6 +1734,9 @@ fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError>
 }
 
 fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
+    #[cfg(windows)]
+    windows::open_private_file(_path, codex_utils_path::PrivateFileAccess::Read)
+        .map_err(unavailable)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
