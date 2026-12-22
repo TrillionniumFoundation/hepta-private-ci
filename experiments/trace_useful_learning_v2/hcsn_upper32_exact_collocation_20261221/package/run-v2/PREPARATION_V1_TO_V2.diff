@@ -1,0 +1,56 @@
+--- v1/PROTOCOL_20261221_ZH.md
++++ v2/PROTOCOL_20261221_ZH.md
+@@ -27,13 +27,13 @@
+ 
+ 构造方式预先固定如下。先用一次 `scipy.linalg.lstsq(..., lapack_driver='gelsd', cond=None)` 得到浮点 `θ0`，取浮点残差 `r = y-Xθ0`；再用一次对 `Xᵀ` 的列主元 QR 选择前八个行索引 `S`。把 `X,y,r,θ0` 全部逐数转成精确 Fraction。令 `A=X[S,:]ᵀ`，精确解 `Aδ=-Xᵀr`，并令 `u=r+E_Sδ`。因此 `Xᵀu=0`。程序仍独立重算全部八个内积验证这个等式。若所选 `A` 精确奇异，保留失败；本事件不换 pivot、样本或算法重试。
+ 
+-另外精确计算这组 dyadic 权重 `θ0` 的残差平方和作为可行上界 `U`。保存精确分数下界 `L` 和 `U` 并验证 `0≤L≤U`。`L/U` 仅衡量该固定设计上界与下界之间的间隔。若 `u=0`，程序报告下界 0，禁止将其称为不可实现性证据。若 `U=0`，报告已经精确实现该保存的线性目标。
++另外精确计算这组 dyadic 权重 `θ0` 的残差平方和作为无约束 `R^8` 固定设计问题的可行上界 `U`。保存精确分数下界 `L` 和 `U` 并验证 `0≤L≤U`。`L/U` 仅衡量无约束固定设计问题的上界与下界之间的间隔。这里没有验证 `θ0` 的两个 gain 满足原 Cell 的限制，因此 `U` 不能当作原受限 Cell 的可行上界；正下界 `L` 则仍对受限 Cell 成立。若 `u=0`，程序报告下界 0，禁止将其称为不可实现性证据。若 `U=0`，报告已经精确实现该保存的线性目标。
+ 
+ ## 固定执行与成本
+ 
+ 仅执行四个 Cell（4,5,6,7），每个全部 2,560 行；不挑选结果、种子、轮次或样本。预定四次浮点最小二乘、四次 pivoted QR、四次精确 8×8 线性求解。精确 `Xᵀr`、独立 `Xᵀu`、可行权重残差各使用 81,920 个乘积项，合计 245,760 项；见证内积、范数、残差平方和以及 8×8 消元的成本另计。浮点求解器成本不能记为零。
+ 
+-单 CPU，BLAS 单线程，地址空间上限 2 GiB，CPU 时间上限 180 秒，子进程墙钟上限 240 秒，单文件上限 16 MiB，全部输出上限 32 MiB。启动前要求输出盘至少 128 MiB 可用。完整记录 CPU/墙钟、Python/NumPy/SciPy 版本、输入/代码前后摘要、每个 Cell 的 float 诊断、完整有理数见证、精确上下界和检查计数。
++单 CPU，BLAS 单线程，地址空间上限 2 GiB，CPU 时间上限 180 秒，分析 try 阶段设置 240 秒 alarm，外层对子进程设置 265 秒总超时；imports、预检和末尾汇总不由内层 alarm 覆盖。单文件上限 16 MiB，每个 Cell 写完后检查当时执行目录不超过 32 MiB；该检查是事后预算检查，并非全部输出的硬配额。外层另记录最终执行目录和 stdout/stderr 的实际字节数。启动前要求输出盘至少 128 MiB 可用。完整记录 CPU/墙钟、Python/NumPy/SciPy 版本、输入/代码前后摘要、每个 Cell 的 float 诊断、完整有理数见证、精确上下界和检查计数。
+ 
+ 所有程序和输入先冻结并经独立静读，再进行唯一一次执行。失败、超时、部分输出均保留；修复需独立的新事件，不能覆盖本次记录。无周期任务、自动续跑或时长填充。
+ 
+--- v1/exact_collocation_v1.py
++++ v2/exact_collocation_v1.py
+@@ -21,7 +21,7 @@
+ 
+ ROOT = Path(__file__).resolve().parent
+ OUT = ROOT / 'execution-v1'
+-ID = 'upper32-exact-collocation-round0-d01ae8c518bc-v1'
++ID = 'upper32-exact-collocation-round0-d01ae8c518bc-v2'
+ N, P = 2560, 8
+ 
+ 
+@@ -184,7 +184,9 @@
+                 writer.writerow(['row', 'example_position', 'time', 'numerator', 'denominator'])
+                 for i, value in enumerate(witness):
+                     writer.writerow([i, i // 80, i % 80, value.numerator, value.denominator])
+-            record = dict(cell_id=cell_id, shape=[N, P], float_rank=int(rank),
++            record = dict(cell_id=cell_id, shape=[N, P],
++                upper_bound_scope="Unconstrained R8 fixed design; original gain constraints are not verified.",
++                float_rank=int(rank),
+                 singular_values=singular.tolist(), float_theta=theta.tolist(),
+                 float_sse_diagnostic=float(np.dot(residual, residual)),
+                 float_lapack_residuals=np.asarray(residuals).tolist(), pivot_rows=pivots,
+--- v1/run_once_v1.py
++++ v2/run_once_v1.py
+@@ -54,7 +54,12 @@
+               'child_user_seconds': after.ru_utime - before.ru_utime,
+               'child_system_seconds': after.ru_stime - before.ru_stime,
+               'stdout_sha256': digest(ROOT / 'STDOUT.txt'), 'stderr_sha256': digest(ROOT / 'STDERR.txt'),
+-              'retries': 0}
++              'retries': 0,
++              'final_execution_bytes': sum(p.stat().st_size for p in (ROOT / 'execution-v1').rglob('*') if p.is_file()),
++              'stdout_bytes': (ROOT / 'STDOUT.txt').stat().st_size,
++              'stderr_bytes': (ROOT / 'STDERR.txt').stat().st_size,
++              'timeout_scope': '265 seconds for subprocess; 240-second inner analysis alarm excludes import/preflight/final serialization',
++              'output_budget_scope': '16 MiB per-file OS limit; 32 MiB checked after each Cell, not a hard total cap'}
+     write(ROOT / 'LAUNCH_RESULT.json', result)
+     print(json.dumps(result))
+     return 124 if timed_out else code

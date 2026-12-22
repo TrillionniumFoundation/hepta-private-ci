@@ -1,0 +1,225 @@
+{
+  "path_conditioned": {
+    "mass_to_unit_column": {
+      "defined": {
+        "count": 81920,
+        "min": 3.50550701071889e-05,
+        "median": 0.028061885724435288,
+        "mean": 0.06846724492042244,
+        "p95": 0.2718595506831279,
+        "max": 1.0
+      },
+      "zero_denominator_count": 0,
+      "zero_denominator_nonzero_numerator_count": 0,
+      "undefined_representation": "null; not counted as zero or one"
+    },
+    "spatial_to_mass": {
+      "defined": {
+        "count": 81920,
+        "min": 0.18187325950460928,
+        "median": 0.4692331201591209,
+        "mean": 0.5030073178713328,
+        "p95": 0.8445772661376734,
+        "max": 0.9998001040999801
+      },
+      "zero_denominator_count": 0,
+      "zero_denominator_nonzero_numerator_count": 0,
+      "undefined_representation": "null; not counted as zero or one"
+    },
+    "signed_forcing_to_split": {
+      "defined": {
+        "count": 81920,
+        "min": 0.5867249995693467,
+        "median": 0.9564499111619216,
+        "mean": 0.9257721531216365,
+        "p95": 1.0,
+        "max": 1.0000000000000004
+      },
+      "zero_denominator_count": 0,
+      "zero_denominator_nonzero_numerator_count": 0,
+      "undefined_representation": "null; not counted as zero or one"
+    },
+    "final_signed_to_accumulated_forcing": {
+      "defined": {
+        "count": 1024,
+        "min": 0.03252523372531132,
+        "median": 0.10280190480266471,
+        "mean": 0.12196451127281965,
+        "p95": 0.27224387193547117,
+        "max": 0.31613171064101686
+      },
+      "zero_denominator_count": 0,
+      "zero_denominator_nonzero_numerator_count": 0,
+      "undefined_representation": "null; not counted as zero or one"
+    },
+    "final_signed_to_channels": {
+      "defined": {
+        "count": 1024,
+        "min": 0.2065069517173967,
+        "median": 0.5793183740309364,
+        "mean": 0.5886314738896175,
+        "p95": 0.9575877273226142,
+        "max": 1.0
+      },
+      "zero_denominator_count": 0,
+      "zero_denominator_nonzero_numerator_count": 0,
+      "undefined_representation": "null; not counted as zero or one"
+    },
+    "max_reconstruction_error_l1": 1.6339556034156465e-15,
+    "max_nu_l1": 2.271388298405556e-16,
+    "max_forcing_operator_error_l1": 2.1093407375589665e-16,
+    "max_forcing_mass_defect": 6.956681595799569e-18,
+    "final_actual_population_l1": {
+      "count": 1024,
+      "min": 0.00014944379418742345,
+      "median": 0.0033047264126388532,
+      "mean": 0.004005788535536654,
+      "p95": 0.010012195992849894,
+      "max": 0.017231351066267594
+    }
+  },
+  "reference": {
+    "active_mass": {
+      "count": 10240,
+      "min": 0.8363178872196185,
+      "median": 0.9286615340917563,
+      "mean": 0.9341284525142697,
+      "p95": 1.0,
+      "max": 1.0000000000000002
+    },
+    "age0": {
+      "count": 10240,
+      "min": 0.0,
+      "median": 0.00793203280123992,
+      "mean": 0.007661033347822514,
+      "p95": 0.018780130034280564,
+      "max": 0.02061775568307867
+    },
+    "gamma": {
+      "count": 10240,
+      "min": 0.04062618579440995,
+      "median": 0.060426534338348596,
+      "mean": 0.07313195595654469,
+      "p95": 0.15104250253473805,
+      "max": 0.2302502143523893
+    },
+    "max_native_mass_defect": 2.4424906541753444e-15,
+    "max_analytic_operator_discrepancy_l1": 4.163336342344337e-17
+  },
+  "majorants": {
+    "mass_linear": {
+      "batch_sufficient": 0,
+      "individual_sufficient": 0,
+      "individual_exceeds_additional_margin": 0,
+      "feature_bound_inf": {
+        "count": 256,
+        "min": 0.7462579356637106,
+        "median": 2.40533830648571,
+        "mean": 4.526482284721313,
+        "p95": 17.12974680851369,
+        "max": 18.298924945640454
+      },
+      "upper_U": {
+        "count": 256,
+        "min": 6.208323472148598,
+        "median": 31.73761003842769,
+        "mean": 46.177907338338514,
+        "p95": 143.7942824535213,
+        "max": 151.96168119893468
+      },
+      "gap": {
+        "count": 256,
+        "min": -151.92903949859553,
+        "median": -31.6759967876581,
+        "mean": -46.15033987424654,
+        "p95": -8.26654296885802,
+        "max": -6.20644483673312
+      }
+    },
+    "spatial_linear": {
+      "batch_sufficient": 0,
+      "individual_sufficient": 0,
+      "individual_exceeds_additional_margin": 0,
+      "feature_bound_inf": {
+        "count": 256,
+        "min": 0.1820875345719486,
+        "median": 0.5772454906788408,
+        "mean": 1.07734094817358,
+        "p95": 3.703685135054912,
+        "max": 4.0180455085668125
+      },
+      "upper_U": {
+        "count": 256,
+        "min": 1.3925270679788726,
+        "median": 8.999015503736867,
+        "mean": 12.076589877389367,
+        "p95": 34.69815297752238,
+        "max": 36.79624948895811
+      },
+      "gap": {
+        "count": 256,
+        "min": -36.76360778861895,
+        "median": -8.892549896409182,
+        "mean": -12.049022413297392,
+        "p95": -2.8376455427261176,
+        "max": -1.3906484325633954
+      }
+    },
+    "spatial_state_cap": {
+      "batch_sufficient": 0,
+      "individual_sufficient": 0,
+      "individual_exceeds_additional_margin": 0,
+      "feature_bound_inf": {
+        "count": 256,
+        "min": 0.1820875345719486,
+        "median": 0.5738818594570209,
+        "mean": 0.8610210406021832,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "upper_U": {
+        "count": 256,
+        "min": 1.3925270679788726,
+        "median": 8.979137218663896,
+        "mean": 10.594265116000432,
+        "p95": 22.566605537708323,
+        "max": 22.8315133336104
+      },
+      "gap": {
+        "count": 256,
+        "min": -22.80414484452691,
+        "median": -8.87267161133621,
+        "mean": -10.566697651908456,
+        "p95": -2.8376455427261176,
+        "max": -1.3906484325633954
+      }
+    }
+  },
+  "new_cap_vs_improved": {
+    "defined": {
+      "count": 256,
+      "min": 0.0910437672859743,
+      "median": 0.28694092972851043,
+      "mean": 0.4305105203010916,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "zero_denominator_count": 0,
+    "zero_denominator_nonzero_numerator_count": 0,
+    "undefined_representation": "null; not counted as zero or one"
+  },
+  "new_cap_vs_original": {
+    "defined": {
+      "count": 256,
+      "min": 0.0910437672859743,
+      "median": 0.28694092972851043,
+      "mean": 0.4305105203010916,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "zero_denominator_count": 0,
+    "zero_denominator_nonzero_numerator_count": 0,
+    "undefined_representation": "null; not counted as zero or one"
+  },
+  "candidate_mass_defect_max": 3.219646771412954e-15
+}

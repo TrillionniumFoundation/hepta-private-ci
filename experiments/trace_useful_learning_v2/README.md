@@ -138,3 +138,16 @@
 ## S50：实际 g3 → g4 后台拟合与来源复验
 
 [完整实现与证据](runtime_g4_detached_fit_c7_20261221/README.md) 安装经独立核对的 21 个源码文件。最终 codex tree 为 `586a6dcace5e36fe877adb8c8a649fb1c49b9364`。单次正常 Agentd 门槛完成 102 PASS，另有 4 个默认忽略的 helper；全部六项 C7B 和七项 C7.3 新案例在同一运行中完成。测试后的十项标准格式化变更逐文件重现，四条安装补丁均重建到同一最终源码树。235 个原始交付文件保留完整历史。该终点返回 fitted g4 candidate，实际运行模型仍为 g3；发布、采用与冷恢复分别在后续阶段验证。
+
+
+## 共享算子容量、因果信息与新增原始证据
+
+这一批保存了原生群体观测、传播界、精确参数容量下界、P15表示扩充及因果信息域诊断。原八维共享设计已有精确非零拟合下界；P15无约束拟合扩大容量，但对应增益非法。合法ridge结果与全部失败面保留。当前输入显著减少保存目标的信息冲突下界，仍需真正的合法模型和自由轨迹评价，不能当作任务成功率或BP加速。
+
+- [原生群体观测](hcsn_upper32_population_observation_20261221/README.md)与[群体加权传播](hcsn_upper32_population_weighted_20261221/README.md)。
+- [sample-0精确误差关系](hcsn_upper32_exact_law_20261221/README.md)与[零质量块传播](hcsn_upper32_zero_mass_block_20261221/README.md)。
+- [八维参数的精确下界](hcsn_upper32_exact_collocation_20261221/README.md)与[P15扩展、恢复轮和独立保存结果核验](hcsn_upper32_feature_p15_20261221/README.md)。
+- [目标冲突的原源码定位](hcsn_upper32_causal_observability_20261221/README.md)与[唯一S/C完整历史诊断](hcsn_upper32_causal_projection_20261221/README.md)。
+- [06cb主线增量审读](latest_main_06cb_increment_20261221/README.md)、[完整审计与后续问题](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)及[发布映射和原核验记录](scientific_delivery_s51_s59_20261221/README.md)。
+
+本批只发布研究证据与说明，codex树保持已发布C7.3的586a6dcace5e36fe877adb8c8a649fb1c49b9364；C74/C75另在新Linux组合执行资格，结果不会追溯改写旧取消事件。

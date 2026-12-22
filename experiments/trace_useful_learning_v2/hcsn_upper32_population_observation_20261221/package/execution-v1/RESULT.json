@@ -1,0 +1,236 @@
+{
+  "experiment_id": "upper32-native-population-round0-d01ae8c518bc-v1",
+  "status": "observed_and_parity_passed",
+  "error": null,
+  "stages": [
+    {
+      "name": "compiler-version",
+      "argv": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1",
+      "pid": 6,
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "termination": null,
+      "wall_seconds": 0.21918542799903662,
+      "cpu_user_seconds": 0.070071,
+      "cpu_system_seconds": 0.053475999999999996,
+      "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; no imputation of unreported work",
+      "requested_wall_seconds": 15,
+      "selected_cpu": 0,
+      "child_limits": [
+        {
+          "option": 9,
+          "applied_cap": 1073741824,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 0,
+          "applied_cap": 15,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 1,
+          "applied_cap": 16777216,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 7,
+          "applied_cap": 256,
+          "inherited": [
+            16384,
+            16384
+          ]
+        }
+      ],
+      "limit_scope": "per-process inherited caps, not a cgroup total; native /proc snapshots record actual Linux limits"
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "--edition=2024",
+        "-O",
+        "native_observer.rs",
+        "-o",
+        "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/build/native-observer"
+      ],
+      "cwd": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1",
+      "pid": 8,
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "termination": null,
+      "wall_seconds": 4.04127575000166,
+      "cpu_user_seconds": 3.297254,
+      "cpu_system_seconds": 0.467406,
+      "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; no imputation of unreported work",
+      "requested_wall_seconds": 180,
+      "selected_cpu": 0,
+      "child_limits": [
+        {
+          "option": 9,
+          "applied_cap": 1073741824,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 0,
+          "applied_cap": 180,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 1,
+          "applied_cap": 16777216,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 7,
+          "applied_cap": 256,
+          "inherited": [
+            16384,
+            16384
+          ]
+        }
+      ],
+      "limit_scope": "per-process inherited caps, not a cgroup total; native /proc snapshots record actual Linux limits"
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/build/native-observer",
+        "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1",
+        "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native"
+      ],
+      "cwd": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1",
+      "pid": 35,
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "termination": null,
+      "wall_seconds": 0.9857869850020506,
+      "cpu_user_seconds": 0.7264559999999998,
+      "cpu_system_seconds": 0.14400199999999996,
+      "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; no imputation of unreported work",
+      "requested_wall_seconds": 120,
+      "selected_cpu": 0,
+      "child_limits": [
+        {
+          "option": 9,
+          "applied_cap": 536870912,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 0,
+          "applied_cap": 120,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 1,
+          "applied_cap": 16777216,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 7,
+          "applied_cap": 256,
+          "inherited": [
+            16384,
+            16384
+          ]
+        }
+      ],
+      "limit_scope": "per-process inherited caps, not a cgroup total; native /proc snapshots record actual Linux limits"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "audit_observations_v1.py"
+      ],
+      "cwd": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1",
+      "pid": 36,
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "termination": null,
+      "wall_seconds": 0.5738784599998326,
+      "cpu_user_seconds": 0.36843800000000027,
+      "cpu_system_seconds": 0.1659480000000001,
+      "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; no imputation of unreported work",
+      "requested_wall_seconds": 60,
+      "selected_cpu": 0,
+      "child_limits": [
+        {
+          "option": 9,
+          "applied_cap": 1073741824,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 0,
+          "applied_cap": 60,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 1,
+          "applied_cap": 16777216,
+          "inherited": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "option": 7,
+          "applied_cap": 256,
+          "inherited": [
+            16384,
+            16384
+          ]
+        }
+      ],
+      "limit_scope": "per-process inherited caps, not a cgroup total; native /proc snapshots record actual Linux limits"
+    }
+  ],
+  "total_wall_seconds": 6.147373597999831,
+  "actual_output_manifest_sha256": "79eee51cee775782ec15f1f4f168ca185385f44c5127c5d6346214f6c2767884",
+  "native_process_started": true,
+  "scientific_execution_started": true,
+  "scientific_start_scope": "Explicit native final attempt counters; unknown if native process exited before saving counters",
+  "scientific_retries": 0,
+  "cloud_requests": 0,
+  "scope": "New bounded native round0 population observations; no training comparison, no new confirmation set, no strict floating-point proof"
+}

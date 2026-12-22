@@ -1,0 +1,41 @@
+--- v1/analyze_population_v1.py
++++ v2/analyze_population_v2.py
+@@ -18,11 +18,12 @@
+ import numpy as np
+ 
+ ROOT = Path(__file__).resolve().parent
+-OBS = ROOT.parent / 'upper32-population-observation-round0-v1'
+-OLD = ROOT.parent / 'upper32-residual-propagation-v1'
+-IMPROVED = ROOT.parent / 'upper32-improved-propagation-v1'
+-OUT = ROOT / 'execution-v1'
+-ID = 'upper32-population-weighted-readback-round0-d01ae8c518bc-v1'
++INPUT_ROOT = Path('/workspace/scratch/d01ae8c518bc')
++OBS = INPUT_ROOT / 'upper32-population-observation-round0-v1'
++OLD = INPUT_ROOT / 'upper32-residual-propagation-v1'
++IMPROVED = INPUT_ROOT / 'upper32-improved-propagation-v1'
++OUT = ROOT / 'execution-v2'
++ID = 'upper32-population-weighted-readback-round0-d01ae8c518bc-v2'
+ VARIANTS = ['mass_linear', 'spatial_linear', 'spatial_state_cap']
+ ATOL, RTOL = 1e-10, 2e-12
+ DT, H, DIFFUSION, MU = .0125, .05, .03125, -.5
+@@ -122,6 +123,10 @@
+         print('Prepared only. Use --run-frozen-once after protocol review.')
+         return 2
+     wall0,cpu0 = WALL_START,CPU_START
++    output_stat = os.statvfs(ROOT)
++    output_available_bytes = output_stat.f_bavail * output_stat.f_frsize
++    if output_available_bytes < 512 * 1024**2:
++        raise RuntimeError('output filesystem has less than 512 MiB available')
+     OUT.mkdir(exist_ok=False)
+     np.seterr(over='raise',invalid='raise',divide='raise')
+     affinity_before = sorted(os.sched_getaffinity(0))
+@@ -163,7 +168,8 @@
+               max_excess=float(np.max(left-right)),atol=ATOL,rtol=RTOL)
+ 
+     environment=dict(platform=platform.platform(),python=sys.version,numpy=np.__version__,
+-        affinity_before=affinity_before,affinity_actual=sorted(os.sched_getaffinity(0)),limits=limits)
++        affinity_before=affinity_before,affinity_actual=sorted(os.sched_getaffinity(0)),limits=limits,
++        output_available_bytes=output_available_bytes)
+     jwrite(OUT/'START.json',dict(experiment_id=ID,environment=environment,model_calls=0))
+     try:
+         def wall_timeout(_number,_frame):

@@ -1,0 +1,3416 @@
+{
+  "attempted": {
+    "alias.key_count": 10240,
+    "alias.key_bytes": 655360,
+    "alias.binary64_words_read": 81920,
+    "alias.sort_full_key_comparisons": 105769,
+    "alias.merge_layers": 48,
+    "alias.group_equality_comparisons": 10236,
+    "alias.target_float_to_exact": 10240,
+    "alias.target_accumulations": 10240,
+    "alias.target_squares": 10240,
+    "alias.target_square_accumulations": 10240,
+    "alias.group_mean_divisions": 10116,
+    "alias.group_sum_times_mean": 10116,
+    "alias.group_bound_subtractions": 10116,
+    "alias.group_bound_accumulations": 10116,
+    "alias.cell_mse_divisions": 4,
+    "feature.clip_inputs": 51200,
+    "feature.products": 153600,
+    "qr_x": 4,
+    "projection.qt_y_terms": 81920,
+    "projection.q_qty_terms": 81920,
+    "projection.qt_z_terms": 1228800,
+    "projection.q_qtz_terms": 1228800,
+    "projection.residual_subtractions": 10240,
+    "projection.z_perp_subtractions": 153600,
+    "svd_z_perp": 4,
+    "projection.svd_ut_r_terms": 153600,
+    "projection.singular_value_divisions": 60,
+    "projection.svd_v_gamma_terms": 900,
+    "svd_pseudoinverse_rhs": 4,
+    "projection.z_gamma_terms": 153600,
+    "projection.adjusted_y_subtractions": 10240,
+    "projection.qt_adjusted_y_terms": 81920,
+    "projection_r.sweeps": 4,
+    "projection_r.divisions": 32,
+    "projection_r.product_subtract_terms": 112,
+    "projection.innovation_terms": 153600,
+    "projection.final_prediction_terms": 235520,
+    "projection.final_residual_subtractions": 10240,
+    "projection.old_sse_terms": 10240,
+    "projection.old_sse_terms.accumulations": 10240,
+    "projection.new_sse_terms": 10240,
+    "projection.new_sse_terms.accumulations": 10240,
+    "projection.innovation_square_terms": 10240,
+    "projection.innovation_square_terms.accumulations": 10240,
+    "moments.old_gram_terms": 368640,
+    "moments.old_gram_terms.accumulations": 368640,
+    "moments.mean_divisions": 1200,
+    "moments.cross_gram_terms": 1228800,
+    "moments.cross_gram_terms.accumulations": 1228800,
+    "moments.new_gram_terms": 1228800,
+    "moments.new_gram_terms.accumulations": 1228800,
+    "moments.rhs_terms": 235520,
+    "moments.rhs_terms.accumulations": 235520,
+    "moments.target_square_terms": 10240,
+    "moments.target_square_terms.accumulations": 10240,
+    "ridge.fixed_scale_squares": 32,
+    "ridge.old_prior_diagonal_additions": 32,
+    "ridge.old_prior_rhs_products": 32,
+    "ridge.old_prior_rhs_additions": 32,
+    "ridge.new_prior_diagonal_additions": 60,
+    "ridge.old_active_rhs_terms": 104,
+    "ridge.new_active_rhs_terms": 240,
+    "ridge.active_rhs_subtractions": 352,
+    "cholesky_old": 16,
+    "cholesky_rhs": 272,
+    "cholesky.sweeps": 544,
+    "cholesky.divisions": 4064,
+    "cholesky.product_subtract_terms": 14240,
+    "ridge.kkt_matvec_terms": 9488,
+    "ridge.kkt_rhs_subtractions": 496,
+    "ridge.face_prediction_terms": 1269760,
+    "ridge.face_residual_subtractions": 81920,
+    "ridge.face_sse_terms": 81920,
+    "ridge.face_sse_terms.accumulations": 81920,
+    "ridge.face_mse_divisions": 32,
+    "ridge.prior_subtractions": 256,
+    "ridge.prior_scale_products": 256,
+    "ridge.prior_square_terms": 256,
+    "ridge.prior_square_terms.accumulations": 256,
+    "ridge.new_penalty_terms": 240,
+    "ridge.new_penalty_terms.accumulations": 240,
+    "ridge.objective_additions": 64,
+    "ridge.schur_matrix_terms": 25200,
+    "ridge.schur_rhs_terms": 1680,
+    "ridge.schur_subtractions": 3840,
+    "ridge.schur_asymmetry_subtractions": 3600,
+    "cholesky_schur": 16,
+    "ridge.old_backsubstitution_terms": 1680,
+    "ridge.old_backsubstitution_subtractions": 112,
+    "ridge.schur_gain_terms": 240,
+    "ridge.schur_gain_terms.accumulations": 240,
+    "active_set_records": 32,
+    "anchor.prediction_terms": 81920,
+    "anchor.residual_subtractions": 10240,
+    "exact.design_binary64_to_fraction": 235520,
+    "exact.anchor_scale_floor_conversions": 68,
+    "exact.coefficient_binary64_to_fraction": 248,
+    "exact.residual_product_terms": 634880,
+    "exact.prediction_accumulations": 634880,
+    "exact.residual_subtractions": 40960,
+    "exact.residual_square_terms": 40960,
+    "exact.sse_accumulations": 40960,
+    "exact.prior_subtractions": 128,
+    "exact.prior_scale_products": 128,
+    "exact.prior_squares": 128,
+    "exact.prior_accumulations": 128,
+    "exact.mse_divisions": 16,
+    "exact.objective_additions": 32,
+    "exact.new_penalty_squares": 120,
+    "exact.new_penalty_accumulations": 120,
+    "exact.new_l1_accumulations": 120,
+    "exact.selected_objective_subtractions": 4
+  },
+  "completed": {
+    "alias.key_count": 10240,
+    "alias.key_bytes": 655360,
+    "alias.binary64_words_read": 81920,
+    "alias.sort_full_key_comparisons": 105769,
+    "alias.merge_layers": 48,
+    "alias.group_equality_comparisons": 10236,
+    "alias.target_float_to_exact": 10240,
+    "alias.target_accumulations": 10240,
+    "alias.target_squares": 10240,
+    "alias.target_square_accumulations": 10240,
+    "alias.group_mean_divisions": 10116,
+    "alias.group_sum_times_mean": 10116,
+    "alias.group_bound_subtractions": 10116,
+    "alias.group_bound_accumulations": 10116,
+    "alias.cell_mse_divisions": 4,
+    "feature.clip_inputs": 51200,
+    "feature.products": 153600,
+    "qr_x": 4,
+    "projection.qt_y_terms": 81920,
+    "projection.q_qty_terms": 81920,
+    "projection.qt_z_terms": 1228800,
+    "projection.q_qtz_terms": 1228800,
+    "projection.residual_subtractions": 10240,
+    "projection.z_perp_subtractions": 153600,
+    "svd_z_perp": 4,
+    "projection.svd_ut_r_terms": 153600,
+    "projection.singular_value_divisions": 60,
+    "projection.svd_v_gamma_terms": 900,
+    "svd_pseudoinverse_rhs": 4,
+    "projection.z_gamma_terms": 153600,
+    "projection.adjusted_y_subtractions": 10240,
+    "projection.qt_adjusted_y_terms": 81920,
+    "projection_r.divisions": 32,
+    "projection_r.product_subtract_terms": 112,
+    "projection_r.sweeps": 4,
+    "projection.innovation_terms": 153600,
+    "projection.final_prediction_terms": 235520,
+    "projection.final_residual_subtractions": 10240,
+    "projection.old_sse_terms": 10240,
+    "projection.old_sse_terms.accumulations": 10240,
+    "projection.new_sse_terms": 10240,
+    "projection.new_sse_terms.accumulations": 10240,
+    "projection.innovation_square_terms": 10240,
+    "projection.innovation_square_terms.accumulations": 10240,
+    "moments.old_gram_terms": 368640,
+    "moments.old_gram_terms.accumulations": 368640,
+    "moments.mean_divisions": 1200,
+    "moments.cross_gram_terms": 1228800,
+    "moments.cross_gram_terms.accumulations": 1228800,
+    "moments.new_gram_terms": 1228800,
+    "moments.new_gram_terms.accumulations": 1228800,
+    "moments.rhs_terms": 235520,
+    "moments.rhs_terms.accumulations": 235520,
+    "moments.target_square_terms": 10240,
+    "moments.target_square_terms.accumulations": 10240,
+    "ridge.fixed_scale_squares": 32,
+    "ridge.old_prior_diagonal_additions": 32,
+    "ridge.old_prior_rhs_products": 32,
+    "ridge.old_prior_rhs_additions": 32,
+    "ridge.new_prior_diagonal_additions": 60,
+    "ridge.old_active_rhs_terms": 104,
+    "ridge.new_active_rhs_terms": 240,
+    "ridge.active_rhs_subtractions": 352,
+    "cholesky_old": 16,
+    "cholesky.divisions": 4064,
+    "cholesky.product_subtract_terms": 14240,
+    "cholesky.sweeps": 544,
+    "cholesky_rhs": 272,
+    "ridge.kkt_matvec_terms": 9488,
+    "ridge.kkt_rhs_subtractions": 496,
+    "ridge.face_prediction_terms": 1269760,
+    "ridge.face_residual_subtractions": 81920,
+    "ridge.face_sse_terms": 81920,
+    "ridge.face_sse_terms.accumulations": 81920,
+    "ridge.face_mse_divisions": 32,
+    "ridge.prior_subtractions": 256,
+    "ridge.prior_scale_products": 256,
+    "ridge.prior_square_terms": 256,
+    "ridge.prior_square_terms.accumulations": 256,
+    "ridge.new_penalty_terms": 240,
+    "ridge.new_penalty_terms.accumulations": 240,
+    "ridge.objective_additions": 64,
+    "ridge.schur_matrix_terms": 25200,
+    "ridge.schur_rhs_terms": 1680,
+    "ridge.schur_subtractions": 3840,
+    "ridge.schur_asymmetry_subtractions": 3600,
+    "cholesky_schur": 16,
+    "ridge.old_backsubstitution_terms": 1680,
+    "ridge.old_backsubstitution_subtractions": 112,
+    "ridge.schur_gain_terms": 240,
+    "ridge.schur_gain_terms.accumulations": 240,
+    "active_set_records": 32,
+    "anchor.prediction_terms": 81920,
+    "anchor.residual_subtractions": 10240,
+    "exact.design_binary64_to_fraction": 235520,
+    "exact.anchor_scale_floor_conversions": 68,
+    "exact.coefficient_binary64_to_fraction": 248,
+    "exact.residual_product_terms": 634880,
+    "exact.prediction_accumulations": 634880,
+    "exact.residual_subtractions": 40960,
+    "exact.residual_square_terms": 40960,
+    "exact.sse_accumulations": 40960,
+    "exact.prior_subtractions": 128,
+    "exact.prior_scale_products": 128,
+    "exact.prior_squares": 128,
+    "exact.prior_accumulations": 128,
+    "exact.mse_divisions": 16,
+    "exact.objective_additions": 32,
+    "exact.new_penalty_squares": 120,
+    "exact.new_penalty_accumulations": 120,
+    "exact.new_l1_accumulations": 120,
+    "exact.selected_objective_subtractions": 4
+  },
+  "expected_full_execution": {
+    "alias.key_count": 10240,
+    "alias.key_bytes": 655360,
+    "alias.binary64_words_read": 81920,
+    "alias.merge_layers": 48,
+    "alias.target_squares": 10240,
+    "alias.target_accumulations": 10240,
+    "feature.clip_inputs": 51200,
+    "feature.products": 153600,
+    "moments.old_gram_terms": 368640,
+    "moments.cross_gram_terms": 1228800,
+    "moments.new_gram_terms": 1228800,
+    "moments.rhs_terms": 235520,
+    "moments.target_square_terms": 10240,
+    "projection.qt_y_terms": 81920,
+    "projection.q_qty_terms": 81920,
+    "projection.qt_z_terms": 1228800,
+    "projection.q_qtz_terms": 1228800,
+    "qr_x": 4,
+    "svd_z_perp": 4,
+    "svd_pseudoinverse_rhs": 4,
+    "projection_r.sweeps": 4,
+    "cholesky_old": 16,
+    "cholesky_schur": 16,
+    "cholesky_rhs": 272,
+    "cholesky.sweeps": 544,
+    "cholesky.product_subtract_terms": 14240,
+    "cholesky.divisions": 4064,
+    "projection_r.product_subtract_terms": 112,
+    "projection_r.divisions": 32,
+    "ridge.schur_matrix_terms": 25200,
+    "ridge.schur_rhs_terms": 1680,
+    "ridge.old_backsubstitution_terms": 1680,
+    "ridge.old_active_rhs_terms": 104,
+    "ridge.new_active_rhs_terms": 240,
+    "ridge.kkt_matvec_terms": 9488,
+    "ridge.face_prediction_terms": 1269760,
+    "ridge.face_sse_terms": 81920,
+    "moments.mean_divisions": 1200,
+    "active_set_records": 32,
+    "exact.residual_product_terms": 634880,
+    "exact.residual_square_terms": 40960
+  },
+  "operations": [
+    {
+      "name": "qr_x",
+      "units": 1,
+      "shape": [
+        2560,
+        8
+      ],
+      "mode": "reduced",
+      "pivoting": false,
+      "status": "completed",
+      "wall_seconds": 0.0007496190009987913
+    },
+    {
+      "name": "projection.qt_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.3303000489249825e-05
+    },
+    {
+      "name": "projection.q_qty_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.733499811962247e-05
+    },
+    {
+      "name": "projection.qt_z_terms",
+      "units": 307200,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.7607002013828605e-05
+    },
+    {
+      "name": "projection.q_qtz_terms",
+      "units": 307200,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.515599670819938e-05
+    },
+    {
+      "name": "svd_z_perp",
+      "units": 1,
+      "shape": [
+        2560,
+        15
+      ],
+      "full_matrices": false,
+      "status": "completed",
+      "wall_seconds": 0.0009793230055947788
+    },
+    {
+      "name": "projection.svd_ut_r_terms",
+      "units": 38400,
+      "left_shape": [
+        15,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5513003745581955e-05
+    },
+    {
+      "name": "projection.svd_v_gamma_terms",
+      "units": 225,
+      "left_shape": [
+        15,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.6220004656352103e-06
+    },
+    {
+      "name": "projection.z_gamma_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.9957995391450822e-05
+    },
+    {
+      "name": "projection.qt_adjusted_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.1408999853301793e-05
+    },
+    {
+      "name": "projection.innovation_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.211995347868651e-06
+    },
+    {
+      "name": "projection.final_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.4647004718426615e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        8,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.4053999620955437e-05
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        15,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.4129989217035472e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 4,
+      "mask": 0,
+      "shape": [
+        8,
+        8
+      ],
+      "status": "completed",
+      "wall_seconds": 6.939000013517216e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.174996426329017e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0801002392545342e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1800,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.171999408863485e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 120,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.9559960239566863e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 4,
+      "mask": 0,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.4396998924203217e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 120,
+      "left_shape": [
+        8,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 8.522001735400409e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.0049995984882116e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.5738001568242908e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.2449984145350754e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.2080057533457875e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 4,
+      "mask": 1,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.788799611153081e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.476998921949416e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5880003047641367e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.1640024543739855e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.978005795739591e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 4,
+      "mask": 1,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.414399932604283e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.211004124954343e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.964996383525431e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0409002900123596e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.5390046327374876e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0000006770715117e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 4,
+      "mask": 2,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.3371001589111984e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.71300188312307e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.6961996152531356e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.752001015935093e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.902001142501831e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 4,
+      "mask": 2,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.395200135651976e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.901004336308688e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.8220019885338843e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.884100493043661e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 12,
+      "left_shape": [
+        6,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.208000847138464e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 30,
+      "left_shape": [
+        15,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0619991119019687e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 4,
+      "mask": 3,
+      "shape": [
+        6,
+        6
+      ],
+      "status": "completed",
+      "wall_seconds": 2.122599835274741e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.192996806930751e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.673200550721958e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1350,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.737005267292261e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 90,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.5940025807358325e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 4,
+      "mask": 3,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.4540000595152378e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 90,
+      "left_shape": [
+        6,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.7240021154284477e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0759980543516576e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5863995940890163e-05
+    },
+    {
+      "name": "anchor.prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.9102004191372544e-05
+    },
+    {
+      "name": "qr_x",
+      "units": 1,
+      "shape": [
+        2560,
+        8
+      ],
+      "mode": "reduced",
+      "pivoting": false,
+      "status": "completed",
+      "wall_seconds": 0.0011390700019546784
+    },
+    {
+      "name": "projection.qt_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.8129001546185464e-05
+    },
+    {
+      "name": "projection.q_qty_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.1434000043664128e-05
+    },
+    {
+      "name": "projection.qt_z_terms",
+      "units": 307200,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.237000055378303e-05
+    },
+    {
+      "name": "projection.q_qtz_terms",
+      "units": 307200,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.470799856586382e-05
+    },
+    {
+      "name": "svd_z_perp",
+      "units": 1,
+      "shape": [
+        2560,
+        15
+      ],
+      "full_matrices": false,
+      "status": "completed",
+      "wall_seconds": 0.0010769500004244037
+    },
+    {
+      "name": "projection.svd_ut_r_terms",
+      "units": 38400,
+      "left_shape": [
+        15,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.3757999113295227e-05
+    },
+    {
+      "name": "projection.svd_v_gamma_terms",
+      "units": 225,
+      "left_shape": [
+        15,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.7790010790340602e-06
+    },
+    {
+      "name": "projection.z_gamma_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.9794999388977885e-05
+    },
+    {
+      "name": "projection.qt_adjusted_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.3179997040424496e-05
+    },
+    {
+      "name": "projection.innovation_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.358998795505613e-06
+    },
+    {
+      "name": "projection.final_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.926800177898258e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        8,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.3652999768964946e-05
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        15,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.4000037228688598e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 5,
+      "mask": 0,
+      "shape": [
+        8,
+        8
+      ],
+      "status": "completed",
+      "wall_seconds": 6.59789948258549e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.686998964753002e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0242994651198387e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1800,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5396995877381414e-05
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 120,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.0619997889734805e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 5,
+      "mask": 0,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 3.4664997656363994e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 120,
+      "left_shape": [
+        8,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.031004548072815e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.531000063754618e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.4362001568078995e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.970003935042769e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.2479944163933396e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 5,
+      "mask": 1,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.6294001145288348e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.759996954817325e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.706100010778755e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.531998224090785e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.1370000215247273e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 5,
+      "mask": 1,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.2569998691324145e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.2759999157860875e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.230000973213464e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.817800512071699e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.073998520150781e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.04800016945228e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 5,
+      "mask": 2,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 3.1064002541825175e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.083996024448425e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.7974998627323657e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.427995347417891e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.7240021154284477e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 5,
+      "mask": 2,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.224000490969047e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.066001565661281e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.3610045900568366e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.9409999367780983e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 12,
+      "left_shape": [
+        6,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.542002665810287e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 30,
+      "left_shape": [
+        15,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.9270009943284094e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 5,
+      "mask": 3,
+      "shape": [
+        6,
+        6
+      ],
+      "status": "completed",
+      "wall_seconds": 2.0419000065885484e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.7139976737089455e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.3501005014404655e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1350,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 8.206996426451951e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 90,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.036002453882247e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 5,
+      "mask": 3,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.1851003111805767e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 90,
+      "left_shape": [
+        6,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.9049988370388746e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.196000423282385e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0342005882412195e-05
+    },
+    {
+      "name": "anchor.prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.097899752901867e-05
+    },
+    {
+      "name": "qr_x",
+      "units": 1,
+      "shape": [
+        2560,
+        8
+      ],
+      "mode": "reduced",
+      "pivoting": false,
+      "status": "completed",
+      "wall_seconds": 0.0006579300024895929
+    },
+    {
+      "name": "projection.qt_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.68370024766773e-05
+    },
+    {
+      "name": "projection.q_qty_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.1588999768719077e-05
+    },
+    {
+      "name": "projection.qt_z_terms",
+      "units": 307200,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.392699727555737e-05
+    },
+    {
+      "name": "projection.q_qtz_terms",
+      "units": 307200,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.167099541518837e-05
+    },
+    {
+      "name": "svd_z_perp",
+      "units": 1,
+      "shape": [
+        2560,
+        15
+      ],
+      "full_matrices": false,
+      "status": "completed",
+      "wall_seconds": 0.0010852670020540245
+    },
+    {
+      "name": "projection.svd_ut_r_terms",
+      "units": 38400,
+      "left_shape": [
+        15,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.6703997971490026e-05
+    },
+    {
+      "name": "projection.svd_v_gamma_terms",
+      "units": 225,
+      "left_shape": [
+        15,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.8900030883960426e-06
+    },
+    {
+      "name": "projection.z_gamma_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.251099795103073e-05
+    },
+    {
+      "name": "projection.qt_adjusted_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.375899591948837e-05
+    },
+    {
+      "name": "projection.innovation_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.868999768514186e-06
+    },
+    {
+      "name": "projection.final_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.4657001884188503e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        8,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.4901001122780144e-05
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        15,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0930019672960043e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 6,
+      "mask": 0,
+      "shape": [
+        8,
+        8
+      ],
+      "status": "completed",
+      "wall_seconds": 0.00012527799844974652
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.570998372510076e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0966996089555323e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1800,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 8.962000720202923e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 120,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.8550057322718203e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 6,
+      "mask": 0,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 3.024599573109299e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 120,
+      "left_shape": [
+        8,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.971996870357543e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.7650021365843713e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.2773005184717476e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.1101001291535795e-05
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.445995050948113e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 6,
+      "mask": 1,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.959700213978067e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.188004822935909e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.7499005480203778e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.798997780308127e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.287997969891876e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 6,
+      "mask": 1,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.6882000383920968e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.495996447280049e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.6659981813281775e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.284299989696592e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.813999112229794e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.6760022845119238e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 6,
+      "mask": 2,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.265100192744285e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.254004695918411e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.3523000234272331e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.6169959609396756e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.8329959604889154e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 6,
+      "mask": 2,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.154700632672757e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.049004590138793e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.034001227002591e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.820099714677781e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 12,
+      "left_shape": [
+        6,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.258001227863133e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 30,
+      "left_shape": [
+        15,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.711996785365045e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 6,
+      "mask": 3,
+      "shape": [
+        6,
+        6
+      ],
+      "status": "completed",
+      "wall_seconds": 2.4249005946330726e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.646004865411669e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 0.00016937899636104703
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1350,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.61700323689729e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 90,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.164997906424105e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 6,
+      "mask": 3,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.407099964329973e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 90,
+      "left_shape": [
+        6,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.8290014597587287e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.220003807451576e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.894899469334632e-05
+    },
+    {
+      "name": "anchor.prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.2739004634786397e-05
+    },
+    {
+      "name": "qr_x",
+      "units": 1,
+      "shape": [
+        2560,
+        8
+      ],
+      "mode": "reduced",
+      "pivoting": false,
+      "status": "completed",
+      "wall_seconds": 0.0004945330001646653
+    },
+    {
+      "name": "projection.qt_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.6816004063002765e-05
+    },
+    {
+      "name": "projection.q_qty_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.1249998351559043e-05
+    },
+    {
+      "name": "projection.qt_z_terms",
+      "units": 307200,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.299299714853987e-05
+    },
+    {
+      "name": "projection.q_qtz_terms",
+      "units": 307200,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.1114002922549844e-05
+    },
+    {
+      "name": "svd_z_perp",
+      "units": 1,
+      "shape": [
+        2560,
+        15
+      ],
+      "full_matrices": false,
+      "status": "completed",
+      "wall_seconds": 0.0009460770015721209
+    },
+    {
+      "name": "projection.svd_ut_r_terms",
+      "units": 38400,
+      "left_shape": [
+        15,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5330995665863156e-05
+    },
+    {
+      "name": "projection.svd_v_gamma_terms",
+      "units": 225,
+      "left_shape": [
+        15,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.5670015020295978e-06
+    },
+    {
+      "name": "projection.z_gamma_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.116500400006771e-05
+    },
+    {
+      "name": "projection.qt_adjusted_y_terms",
+      "units": 20480,
+      "left_shape": [
+        8,
+        2560
+      ],
+      "right_shape": [
+        2560
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.0866999218706042e-05
+    },
+    {
+      "name": "projection.innovation_terms",
+      "units": 38400,
+      "left_shape": [
+        2560,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.178002073895186e-06
+    },
+    {
+      "name": "projection.final_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.547499414300546e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        8,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.4591998478863388e-05
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 0,
+      "left_shape": [
+        15,
+        0
+      ],
+      "right_shape": [
+        0
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.1890009520575404e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 7,
+      "mask": 0,
+      "shape": [
+        8,
+        8
+      ],
+      "status": "completed",
+      "wall_seconds": 0.00028908099920954555
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.618997864890844e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.1469997591339052e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1800,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 8.946000889409333e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 120,
+      "left_shape": [
+        15,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.786997356452048e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 7,
+      "mask": 0,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.876999496947974e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 120,
+      "left_shape": [
+        8,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.9799994081258774e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.1569940145127475e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.769100344972685e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.969996320549399e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.0989973563700914e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 7,
+      "mask": 1,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 6.482599565060809e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 9.409006452187896e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 0.0007366589998127893
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.0939998901449144e-05
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.358000296633691e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 7,
+      "mask": 1,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 3.107700467808172e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 4.364002961665392e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.60199885815382e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.301399945281446e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 7,
+      "left_shape": [
+        7,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.956994522828609e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 15,
+      "left_shape": [
+        15,
+        1
+      ],
+      "right_shape": [
+        1
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.1520027075894177e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 7,
+      "mask": 2,
+      "shape": [
+        7,
+        7
+      ],
+      "status": "completed",
+      "wall_seconds": 2.4459004634991288e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.303002348635346e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.8282000382896513e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1575,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.17100192559883e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 105,
+      "left_shape": [
+        15,
+        7
+      ],
+      "right_shape": [
+        7
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.111999831162393e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 7,
+      "mask": 2,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 4.446100501809269e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 105,
+      "left_shape": [
+        7,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.244000254198909e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.3339998733717948e-05
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.2435000573750585e-05
+    },
+    {
+      "name": "ridge.old_active_rhs_terms",
+      "units": 12,
+      "left_shape": [
+        6,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 8.519004040863365e-06
+    },
+    {
+      "name": "ridge.new_active_rhs_terms",
+      "units": 30,
+      "left_shape": [
+        15,
+        2
+      ],
+      "right_shape": [
+        2
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.3669999791309237e-06
+    },
+    {
+      "name": "cholesky_old",
+      "units": 1,
+      "cell": 7,
+      "mask": 3,
+      "shape": [
+        6,
+        6
+      ],
+      "status": "completed",
+      "wall_seconds": 2.328399568796158e-05
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 64,
+      "left_shape": [
+        8,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 6.4300038502551615e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 1.5436999092344195e-05
+    },
+    {
+      "name": "ridge.schur_matrix_terms",
+      "units": 1350,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6,
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 7.2879993240348995e-06
+    },
+    {
+      "name": "ridge.schur_rhs_terms",
+      "units": 90,
+      "left_shape": [
+        15,
+        6
+      ],
+      "right_shape": [
+        6
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.1249946914613247e-06
+    },
+    {
+      "name": "cholesky_schur",
+      "units": 1,
+      "cell": 7,
+      "mask": 3,
+      "shape": [
+        15,
+        15
+      ],
+      "status": "completed",
+      "wall_seconds": 2.4988003133330494e-05
+    },
+    {
+      "name": "ridge.old_backsubstitution_terms",
+      "units": 90,
+      "left_shape": [
+        6,
+        15
+      ],
+      "right_shape": [
+        15
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 5.9110025176778436e-06
+    },
+    {
+      "name": "ridge.kkt_matvec_terms",
+      "units": 529,
+      "left_shape": [
+        23,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.553999365773052e-06
+    },
+    {
+      "name": "ridge.face_prediction_terms",
+      "units": 58880,
+      "left_shape": [
+        2560,
+        23
+      ],
+      "right_shape": [
+        23
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 2.12459999602288e-05
+    },
+    {
+      "name": "anchor.prediction_terms",
+      "units": 20480,
+      "left_shape": [
+        2560,
+        8
+      ],
+      "right_shape": [
+        8
+      ],
+      "count_unit": "scalar_product_terms",
+      "status": "completed",
+      "wall_seconds": 3.0577000870835036e-05
+    }
+  ],
+  "counter_scope": "declared semantic products/solves; LAPACK internal FLOPs not measured",
+  "scientific_native_forwards": 0,
+  "native_law_calls": 0,
+  "body_vjp_jvp": 0,
+  "exact_linear_solves": 0,
+  "scientific_cloud_requests": 0,
+  "new_targets_generated": 0,
+  "installed_models": 0,
+  "fresh_validation_examples": 0
+}

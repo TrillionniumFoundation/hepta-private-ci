@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.original-input-encoding.v1",
+  "normalization_source_commit": "7a7083b305e4a3d5cf2d31b98e7e90b82a065752",
+  "normalization_source_path": "research/wsp_causal_scope_hcsn_20261220/study/study.py",
+  "normalization_source_git_blob": "3a1f600c34f4d514629b0dde6050b1e2bcf82396",
+  "normalization_source_sha256": "00398958374dca631066d596e82b8d4ec112580b90ee9ccc3bb69a687898b085",
+  "original_input_sha256": {
+    "train.npz": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+    "split.npz": "ebfc06efe1a440a93699e851fe9a31801e87290337905a02ad7781ef06732e20"
+  },
+  "archive_restore_receipt_sha256": "9b49778b7bbd6abe39e5b3ac62c116d3836655cc3f6a95a6cbb34394cb6d1ea1",
+  "binary_schema": "HCSNI01\\0; big-endian u32 examples, unique_frames, repeats; little-endian f32 [examples,8,5]; u8 labels[examples]",
+  "feature_order": [
+    "x",
+    "y",
+    "delta_x",
+    "delta_y",
+    "position"
+  ],
+  "normalization": "Original normalize function AST: f32 coordinates/50-1; first delta zero; f32 diff; f32 linspace(-1,1,8); concatenate; repeat each frame 10 times only when loading; cast to f64 after f32 normalization",
+  "split_seed": 20261208851,
+  "split_original_index_order_preserved": true,
+  "split_original_algorithm_reproduced": true,
+  "validation_exact_byte_match": true,
+  "validation_fixture_git_blob": "27baaaf87cda2505631d42faf71584f9e1807346",
+  "validation_fixture_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+  "fit_inputs": {
+    "path": "fit_inputs.bin",
+    "rows": 5999,
+    "unique_frames": 8,
+    "repeats": 10,
+    "steps": 80,
+    "bytes": 965859,
+    "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "git_blob": "7df6e1bc8c680914497e94ce2d74d9b530d2a44c"
+  },
+  "validation_inputs": {
+    "path": "validation_inputs.bin",
+    "rows": 1495,
+    "bytes": 240715,
+    "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+  },
+  "official_test_downloaded_or_opened": false,
+  "model_inference_or_training_executed": false,
+  "development_is_independent": false,
+  "numpy_version": "2.3.5",
+  "wall_seconds": 0.06461571499994534
+}

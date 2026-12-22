@@ -1,0 +1,37 @@
+{
+  "comparison_archive": {
+    "path": "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_v1/RESULTS.zip",
+    "bytes": 21510946,
+    "sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f"
+  },
+  "source_commit_recorded_by_original_package": "9ea7e0641c721818e683bd2eaa4535f0f1f848e5",
+  "fit_inputs": {
+    "archive_member": "inputs/fit_inputs.bin",
+    "bytes": 965859,
+    "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "equal_to_saved_encoder_output": true
+  },
+  "normalization_source_git_blob": "3a1f600c34f4d514629b0dde6050b1e2bcf82396",
+  "normalize_lines": [
+    50,
+    54
+  ],
+  "normalize_source": "def normalize(rows):\n    xy=rows[:,:16].astype(np.float32).reshape(-1,8,2)/50.-1.\n    change=np.concatenate((np.zeros_like(xy[:,:1]),np.diff(xy,axis=1)),axis=1)\n    pos=np.broadcast_to(np.linspace(-1,1,8,dtype=np.float32)[None,:,None],(*xy.shape[:2],1))\n    return np.concatenate((xy,change,pos),axis=-1)",
+  "original_normalizer_executed_in_this_audit": false,
+  "field_order_from_saved_encoding_receipt": [
+    "x",
+    "y",
+    "delta_x",
+    "delta_y",
+    "position"
+  ],
+  "source_members_verified_against_original_manifest": [
+    "tools/hcsn/reflected_network_20261221/data.rs",
+    "tools/hcsn/reflected_network_20261221/network.rs",
+    "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+    "tools/hcsn/reflected_comparison_20261221/direct.rs",
+    "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+    "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+    "tools/hcsn/reflected_comparison_20261221/batch.rs"
+  ]
+}

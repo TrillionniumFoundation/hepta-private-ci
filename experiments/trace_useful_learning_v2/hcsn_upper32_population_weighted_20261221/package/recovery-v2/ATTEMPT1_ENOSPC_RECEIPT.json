@@ -1,0 +1,1397 @@
+{
+  "schema": "upper32-all32-frozen-analysis-attempt1-enospc-v1",
+  "experiment_id": "upper32-population-weighted-readback-round0-d01ae8c518bc-v1",
+  "command": "python3 analyze_population_v1.py --run-frozen-once",
+  "session_id": 4837,
+  "source_freeze_sha256": "9ff88ce4d280e65806d8de3026f090881af12d1c14bb5a8f6484a44d2b7d9cb7",
+  "start_tool_record": {
+    "chunk_id": "428479",
+    "wall_time_seconds": 1.000899981,
+    "session_id": 4837,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_tool_record": {
+    "chunk_id": "0ab83d",
+    "wall_time_seconds": 0.000030726,
+    "exit_code": 1,
+    "original_token_count": 171,
+    "output": "{\"candidate_complete\": 0}\n{\"candidate_complete\": 1}\n{\"candidate_complete\": 2}\n{\"candidate_complete\": 3}\n{\"candidate_complete\": 4}\n{\"candidate_complete\": 5}\nTraceback (most recent call last):\n  File \"/workspace/scratch/d01ae8c518bc/upper32-population-weighted-analysis-round0-v1/analyze_population_v1.py\", line 425, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/scratch/d01ae8c518bc/upper32-population-weighted-analysis-round0-v1/analyze_population_v1.py\", line 407, in main\n    for row in examples:f.write(json.dumps(row,allow_nan=False)+'\\n')\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n"
+  },
+  "first_read_only_inspection": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "b8d709",
+      "wall_time_seconds": 0.103254631,
+      "exit_code": 0,
+      "original_token_count": 1978,
+      "output": "{\"disk_total\": 20957446144, \"disk_available\": 4075520, \"disk_free\": 1094594560}\n{\"path\": \"execution-v1/PAIRED_EXAMPLES.jsonl\", \"bytes\": 225280, \"sha256\": \"0bc1601d12120d8b5718ebfb78c2587250187fc247d025d83132feb51df35067\"}\n{\"path\": \"execution-v1/REFERENCE_COEFFICIENTS.npz\", \"bytes\": 208068, \"sha256\": \"67f555dbbda3593d4a6bea6155caa12eab5b4558526b00d7545c926c2ed9769d\"}\n{\"path\": \"execution-v1/START.json\", \"bytes\": 938, \"sha256\": \"60e2312a1d743a71f390ccec4a354b3e0c8b86468109f0e1cdd845ba09c741e4\"}\n{\"path\": \"execution-v1/candidate_00.npz\", \"bytes\": 4863838, \"sha256\": \"d53cdcf30dcaa2aac817e7653b11350a5cabfde30e1fb8bfbef1b3aad8291c53\"}\n{\"path\": \"execution-v1/candidate_01.npz\", \"bytes\": 4863539, \"sha256\": \"1a64e2ab6848a280f53d76934f6b1bed4d4f0649b28217bd44d25f7d00f7cca3\"}\n{\"path\": \"execution-v1/candidate_02.npz\", \"bytes\": 4863300, \"sha256\": \"91f5796d8857f6b44889479d505da33deb30110307fb5138e0944e427a3c9b4a\"}\n{\"path\": \"execution-v1/candidate_03.npz\", \"bytes\": 4863201, \"sha256\": \"fe77e3781302aea3875628edd4577ba2f6952e968e696abcfed255ee1bdef289\"}\n{\"path\": \"execution-v1/candidate_04.npz\", \"bytes\": 4863144, \"sha256\": \"d62c556cd1c73513fd228a619adae27a92462ff05bd478cfa5196643b137f18f\"}\n{\"path\": \"execution-v1/candidate_05.npz\", \"bytes\": 4863317, \"sha256\": \"fbce2339a14ed6eb69981f8430e093b5cf5d4c28f97c6e75885ee1b07e912d3c\"}\n{\"path\": \"execution-v1/candidate_06.npz\", \"bytes\": 2110203, \"sha256\": \"e750478310853a5e7d151a75f972e21376c2e1499eb99344a897a8bc977c4b73\"}\n                    batch_exceeds_additional_margin=bool(gaps[candidate,variant].mean()>2e-10),\n                    individual_sufficient=int(np.count_nonzero(gaps[candidate,variant]>1e-10)))\n            m=metrics[candidate]\n            candidates.append(dict(candidate=candidate,majorants=summaries,\n                final_actual_population_l1=summarize(m[:,-1,:,8]),max_reconstruction_error_l1=float(m[...,12].max()),\n                max_nu_l1=float(m[...,13].max()),within_step_cancellation=ratio_summary(m[...,5],m[...,3]+m[...,4]),\n                final_history_cancellation=ratio_summary(m[:,-1,:,9],m[:,-1,:,15]),\n                final_channel_cancellation=ratio_summary(m[:,-1,:,9],m[:,-1,:,10]+m[:,-1,:,11]),\n                mass_to_coarse=ratio_summary(m[...,1],m[...,0]),spatial_to_mass=ratio_summary(m[...,2],m[...,1])))\n            for n in range(32):\n                examples.append(dict(candidate=candidate,position=n,sample=int(saved['samples'][n]),label=int(labels[n]),\n                    variants={name:dict(U=float(uppers[candidate,v,n]),gap=float(gaps[candidate,v,n]),\n                        feature_bound=features[candidate,v,n].tolist(),sufficient=bool(gaps[candidate,v,n]>1e-10)) for v,name in enumerate(VARIANTS)},\n                    final_population_l1=m[n,-1,:,8].tolist(),final_signed_l1=m[n,-1,:,9].tolist(),\n                    final_forcing_norm_sum=m[n,-1,:,15].tolist(),max_nu_l1=float(m[n,...,13].max())))\n            # Persist each complete candidate before advancing to the next one.\n            np.savez_compressed(OUT/f'candidate_{candidate:02}.npz',candidate_id=np.array(candidate),\n                samples=saved['samples'],labels=labels,metric_names=np.array(METRICS),metrics=m,\n                signed_reconstruction=signed[candidate],final_split_reconstruction=split_final[candidate],\n                majorants=traces[candidate],feature_bounds=features[candidate],upper_U=uppers[candidate],\n                gap=gaps[candidate],cap_flags=cap_flags[candidate],bound_coefficients=bound_coefficients[candidate])\n            counts['candidates_complete']+=1\n            print(json.dumps(dict(candidate_complete=candidate)),flush=True)\n        summary=dict(\n            path_conditioned=dict(mass_to_unit_column=ratio_summary(metrics[...,1],metrics[...,0]),\n                spatial_to_mass=ratio_summary(metrics[...,2],metrics[...,1]),\n                signed_forcing_to_split=ratio_summary(metrics[...,5],metrics[...,3]+metrics[...,4]),\n                final_signed_to_accumulated_forcing=ratio_summary(metrics[:,:,-1,:,9],metrics[:,:,-1,:,15]),\n                final_signed_to_channels=ratio_summary(metrics[:,:,-1,:,9],metrics[:,:,-1,:,10]+metrics[:,:,-1,:,11]),\n                max_reconstruction_error_l1=float(metrics[...,12].max()),max_nu_l1=float(metrics[...,13].max()),\n                max_forcing_operator_error_l1=float(metrics[...,7].max()),max_forcing_mass_defect=float(metrics[...,6].max()),\n                final_actual_population_l1=summarize(metrics[:,:,-1,:,8])),\n            reference=dict(active_mass=summarize(active_mass),age0=summarize(release),gamma=summarize(gamma),\n                max_native_mass_defect=float(np.max(np.abs(observed_reference_mass-1))),\n                max_analytic_operator_discrepancy_l1=float(reference_operator_error.max())),\n            majorants={name:dict(batch_sufficient=sum(c['majorants'][name]['batch_sufficient'] for c in candidates),\n                individual_sufficient=int(np.count_nonzero(gaps[:,v]>1e-10)),\n                individual_exceeds_additional_margin=int(np.count_nonzero(gaps[:,v]>2e-10)),\n                feature_bound_inf=summarize(features[:,v].max(axis=-1)),upper_U=summarize(uppers[:,v]),gap=summarize(gaps[:,v])) for v,name in enumerate(VARIANTS)},\n            new_cap_vs_improved=ratio_summary(features[:,2].max(axis=-1),improved['new_feature_bounds'][:,2].max(axis=-1)),\n            new_cap_vs_original=ratio_summary(features[:,2].max(axis=-1),saved['feature_bounds'][:,2].max(axis=-1)),\n            candidate_mass_defect_max=max(observed_candidate_mass_max))\n        jwrite(OUT/'SUMMARY.json',summary)\n        for item in freeze['files']+freeze['inputs']:\n            p=Path(item['path']) if item.get('absolute') else ROOT/item['path']\n            require('unchanged:'+item['path'],p.stat().st_size==item['bytes'] and digest(p)==item['sha256'])\n        require('fixed_scope_counts',counts['analytic_transition_vector_cell_updates']==419840 and\n                counts['reference_deposition_points']==10240 and counts['candidate_deposition_points']==81920 and\n                counts['majorant_cell_updates']==245760 and counts['candidates_complete']==8)\n        require('bounded_outputs',sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())<=128*1024**2)\n    except BaseException as exc:\n        errors.append(dict(type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))\n    finally:\n        signal.alarm(0)\n    # Persist completed-prefix summaries even if a later candidate fails.\n    with (OUT/'PAIRED_EXAMPLES.jsonl').open('x') as f:\n        for row in examples:f.write(json.dumps(row,allow_nan=False)+'\\n')\n    jwrite(OUT/'CANDIDATES.json',candidates)\n    jwrite(OUT/'CHECKS.json',checks)\n    jwrite(OUT/'ERRORS.json',errors)\n    report=dict(experiment_id=ID,complete=counts['candidates_complete']==8,\n        passed_consistency=not failures and not errors,check_count=len(checks),failed_checks=failures,errors=errors,\n        counts=counts,environment=environment,wall_seconds=time.perf_counter()-wall0,cpu_seconds=time.process_time()-cpu0,\n        scope='Fixed full round0 saved-population binary64 analysis. Conditional paths and ideal-domain residual-only majorants are separate. Not a native interval certificate or a new training comparison.')\n    jwrite(OUT/'REPORT.json',report)\n    files=[dict(path=str(p.relative_to(OUT)),bytes=p.stat().st_size,sha256=digest(p)) for p in sorted(OUT.rglob('*')) if p.is_file()]\n    jwrite(OUT/'OUTPUT_MANIFEST.json',dict(files=files,excludes=['OUTPUT_MANIFEST.json']))\n    print(json.dumps(dict(complete=report['complete'],passed_consistency=report['passed_consistency'],\n        checks=len(checks),failed=len(failures),errors=len(errors),counts=counts,\n        wall_seconds=report['wall_seconds'],cpu_seconds=report['cpu_seconds'])))\n    return 0 if report['complete'] and report['passed_consistency'] else 1\n\n\nif __name__=='__main__':\n    sys.exit(main())\n"
+    }
+  },
+  "post_failure_metadata": {
+    "schema": "upper32-analysis-attempt1-disk-failure-inspection-v1",
+    "observed_unix_ns": 1797929675593687000,
+    "source_root": "/workspace/scratch/d01ae8c518bc/upper32-population-weighted-analysis-round0-v1",
+    "disk_available": 13225984,
+    "disk_free": 1103745024,
+    "files": [
+      {
+        "path": "PAIRED_EXAMPLES.jsonl",
+        "bytes": 225280,
+        "sha256": "0bc1601d12120d8b5718ebfb78c2587250187fc247d025d83132feb51df35067"
+      },
+      {
+        "path": "REFERENCE_COEFFICIENTS.npz",
+        "bytes": 208068,
+        "sha256": "67f555dbbda3593d4a6bea6155caa12eab5b4558526b00d7545c926c2ed9769d",
+        "zip_member_count": 4,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "START.json",
+        "bytes": 938,
+        "sha256": "60e2312a1d743a71f390ccec4a354b3e0c8b86468109f0e1cdd845ba09c741e4"
+      },
+      {
+        "path": "candidate_00.npz",
+        "bytes": 4863838,
+        "sha256": "d53cdcf30dcaa2aac817e7653b11350a5cabfde30e1fb8bfbef1b3aad8291c53",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_01.npz",
+        "bytes": 4863539,
+        "sha256": "1a64e2ab6848a280f53d76934f6b1bed4d4f0649b28217bd44d25f7d00f7cca3",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_02.npz",
+        "bytes": 4863300,
+        "sha256": "91f5796d8857f6b44889479d505da33deb30110307fb5138e0944e427a3c9b4a",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_03.npz",
+        "bytes": 4863201,
+        "sha256": "fe77e3781302aea3875628edd4577ba2f6952e968e696abcfed255ee1bdef289",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_04.npz",
+        "bytes": 4863144,
+        "sha256": "d62c556cd1c73513fd228a619adae27a92462ff05bd478cfa5196643b137f18f",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_05.npz",
+        "bytes": 4863317,
+        "sha256": "fbce2339a14ed6eb69981f8430e093b5cf5d4c28f97c6e75885ee1b07e912d3c",
+        "zip_member_count": 13,
+        "zip_crc_first_bad_member": null,
+        "zip_valid": true
+      },
+      {
+        "path": "candidate_06.npz",
+        "bytes": 2110203,
+        "sha256": "e750478310853a5e7d151a75f972e21376c2e1499eb99344a897a8bc977c4b73",
+        "zip_member_count": 6,
+        "zip_crc_first_bad_member": "signed_reconstruction.npy",
+        "zip_valid": true
+      }
+    ],
+    "source_input_checks": [
+      {
+        "path": "README.md",
+        "matches": true
+      },
+      {
+        "path": "PROTOCOL.md",
+        "matches": true
+      },
+      {
+        "path": "analyze_population_v1.py",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/FREEZE.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/INPUT_MANIFEST.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/RESULT.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/OUTPUT_MANIFEST.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/OBSERVATION_PARITY.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/NATIVE_RESULT.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/effective.csv",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/inputs/original/direct_search/INITIAL.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/REFERENCE_POPULATION_FORCING_20261221_ZH.md",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/inputs/original/provenance/source/codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/inputs/original/provenance/source/tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/reference-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/reference-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-00-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-00-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-01-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-01-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-02-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-02-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-03-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-03-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-04-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-04-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-05-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-05-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-06-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-06-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-07-upper-state.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-population-observation-round0-v1/execution-v1/native/candidate-07-upper-step.f64le",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-residual-propagation-v1/PACKAGE_MANIFEST.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-residual-propagation-v1/execution-v1/CONSTANTS.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-residual-propagation-v1/execution-v1/trajectories/round_00.npz",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-improved-propagation-v1/PACKAGE_MANIFEST.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-improved-propagation-v1/execution-v1/CONSTANTS.json",
+        "matches": true
+      },
+      {
+        "path": "/workspace/scratch/d01ae8c518bc/upper32-improved-propagation-v1/execution-v1/trajectories/round_00.npz",
+        "matches": true
+      }
+    ],
+    "start": {
+      "experiment_id": "upper32-population-weighted-readback-round0-d01ae8c518bc-v1",
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "numpy": "2.3.5",
+        "affinity_before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "affinity_actual": [
+          0
+        ],
+        "limits": [
+          {
+            "key": 9,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              2147483648,
+              2147483648
+            ]
+          },
+          {
+            "key": 0,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              120,
+              120
+            ]
+          },
+          {
+            "key": 1,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              134217728,
+              134217728
+            ]
+          }
+        ]
+      },
+      "model_calls": 0
+    },
+    "report_exists": false,
+    "summary_exists": false
+  },
+  "per_member_read_only_integrity": {
+    "inspected_unix_ns": 1797929753761706800,
+    "start": {
+      "experiment_id": "upper32-population-weighted-readback-round0-d01ae8c518bc-v1",
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "numpy": "2.3.5",
+        "affinity_before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "affinity_actual": [
+          0
+        ],
+        "limits": [
+          {
+            "key": 9,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              2147483648,
+              2147483648
+            ]
+          },
+          {
+            "key": 0,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              120,
+              120
+            ]
+          },
+          {
+            "key": 1,
+            "previous": [
+              -1,
+              -1
+            ],
+            "actual": [
+              134217728,
+              134217728
+            ]
+          }
+        ]
+      },
+      "model_calls": 0
+    },
+    "candidate_files": [
+      {
+        "file": "candidate_00.npz",
+        "bytes": 4863838,
+        "mtime_ns": 1797929562864234000,
+        "sha256": "d53cdcf30dcaa2aac817e7653b11350a5cabfde30e1fb8bfbef1b3aad8291c53",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_01.npz",
+        "bytes": 4863539,
+        "mtime_ns": 1797929563300228900,
+        "sha256": "1a64e2ab6848a280f53d76934f6b1bed4d4f0649b28217bd44d25f7d00f7cca3",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_02.npz",
+        "bytes": 4863300,
+        "mtime_ns": 1797929563724223700,
+        "sha256": "91f5796d8857f6b44889479d505da33deb30110307fb5138e0944e427a3c9b4a",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_03.npz",
+        "bytes": 4863201,
+        "mtime_ns": 1797929564144218600,
+        "sha256": "fe77e3781302aea3875628edd4577ba2f6952e968e696abcfed255ee1bdef289",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_04.npz",
+        "bytes": 4863144,
+        "mtime_ns": 1797929564580213500,
+        "sha256": "d62c556cd1c73513fd228a619adae27a92462ff05bd478cfa5196643b137f18f",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_05.npz",
+        "bytes": 4863317,
+        "mtime_ns": 1797929565016208400,
+        "sha256": "fbce2339a14ed6eb69981f8430e093b5cf5d4c28f97c6e75885ee1b07e912d3c",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "shape": [
+              32,
+              81,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "final_split_reconstruction",
+            "shape": [
+              2,
+              32,
+              4,
+              48
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "majorants",
+            "shape": [
+              3,
+              32,
+              81,
+              4,
+              2
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "feature_bounds",
+            "shape": [
+              3,
+              32,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "upper_U",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "gap",
+            "shape": [
+              3,
+              32
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "cap_flags",
+            "shape": [
+              32,
+              80,
+              4,
+              2
+            ],
+            "dtype": "uint8",
+            "readable": true
+          },
+          {
+            "name": "bound_coefficients",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "float64",
+            "readable": true
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction",
+          "final_split_reconstruction",
+          "majorants",
+          "feature_bounds",
+          "upper_U",
+          "gap",
+          "cap_flags",
+          "bound_coefficients"
+        ],
+        "matches_expected_roster": true,
+        "all_expected_arrays_readable": true
+      },
+      {
+        "file": "candidate_06.npz",
+        "bytes": 2110203,
+        "mtime_ns": 1797929565436203300,
+        "sha256": "e750478310853a5e7d151a75f972e21376c2e1499eb99344a897a8bc977c4b73",
+        "arrays": [
+          {
+            "name": "candidate_id",
+            "shape": [],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "samples",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "labels",
+            "shape": [
+              32
+            ],
+            "dtype": "int64",
+            "readable": true
+          },
+          {
+            "name": "metric_names",
+            "shape": [
+              20
+            ],
+            "dtype": "<U29",
+            "readable": true
+          },
+          {
+            "name": "metrics",
+            "shape": [
+              32,
+              80,
+              4,
+              20
+            ],
+            "dtype": "float64",
+            "readable": true
+          },
+          {
+            "name": "signed_reconstruction",
+            "readable": false,
+            "error": "BadZipFile: Overlapped entries: 'signed_reconstruction.npy' (possible zip bomb)"
+          }
+        ],
+        "member_names": [
+          "candidate_id",
+          "samples",
+          "labels",
+          "metric_names",
+          "metrics",
+          "signed_reconstruction"
+        ],
+        "matches_expected_roster": false,
+        "all_expected_arrays_readable": false
+      }
+    ],
+    "paired_jsonl": {
+      "valid_lines": 175,
+      "candidate_counts": {
+        "0": 32,
+        "1": 32,
+        "2": 32,
+        "3": 32,
+        "4": 32,
+        "5": 15,
+        "6": 0,
+        "7": 0
+      },
+      "bad_lines": [
+        {
+          "line": 176,
+          "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 1164 (char 1163)",
+          "line_bytes": 1163
+        }
+      ],
+      "ends_with_newline": false
+    },
+    "missing_outputs": [
+      "SUMMARY.json",
+      "CANDIDATES.json",
+      "CHECKS.json",
+      "ERRORS.json",
+      "REPORT.json",
+      "OUTPUT_MANIFEST.json"
+    ]
+  },
+  "interpretation": {
+    "finished_exit_code": 1,
+    "printed_complete_candidates": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "candidate06": "Partial NPZ: six members; signed_reconstruction cannot be read; missing seven expected members. Not a completed candidate.",
+    "paired_jsonl": "175 complete JSON records plus a truncated 176th line; source file preserved byte-for-byte.",
+    "missing_final_outputs": [
+      "SUMMARY.json",
+      "CANDIDATES.json",
+      "CHECKS.json",
+      "ERRORS.json",
+      "REPORT.json",
+      "OUTPUT_MANIFEST.json"
+    ],
+    "runtime_and_cpu_cost": "Not durably recorded: execution failed before REPORT. Tool terminal wall_time_seconds is polling duration, not the computation duration.",
+    "checks": "In-memory checks and the originally caught error were not persisted; no complete-pass claim.",
+    "failure_scope": "Observed terminal ENOSPC at JSONL write. Candidate 06 output was already incomplete. Do not infer the exact first caught exception beyond these records.",
+    "recovery": "No retry, repair, continuation, or modification of execution-v1 has been performed. A later explicitly frozen recovery requires separate source/protocol/output and accounts for repeated work."
+  }
+}

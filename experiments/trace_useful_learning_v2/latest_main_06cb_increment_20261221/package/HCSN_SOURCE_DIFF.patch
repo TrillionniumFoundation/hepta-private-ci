@@ -1,0 +1,223 @@
+--- d636/tools/hcsn/feedback_edit_20261221/feedback_parent.py
++++ 7421-and-06cb/tools/hcsn/feedback_edit_20261221/feedback_parent.py
+@@ -65,8 +65,9 @@
+     losses = []
+     for row, label in zip(logits, labels[panel], strict=True):
+         maximum = float(max(row))
+-        losses.append(maximum + math.log(math.fsum(math.exp(float(x) - maximum) for x in row))
+-                      - float(row[int(label)]))
++        # Cancel the common logit offset before adding the small log-sum term.
++        losses.append(math.log(math.fsum(math.exp(float(x) - maximum) for x in row))
++                      - (float(row[int(label)]) - maximum))
+     mean_ce = math.fsum(losses) / len(losses)
+     correct = int(np.count_nonzero(np.argmax(logits, axis=1) == labels[panel]))
+     _require(reported["operation"] == "features" and reported["dataset"] == "fit_panel"
+--- d636/tools/hcsn/qvi_sensitivity_20261221/training_common.rs
++++ 7421-and-06cb/tools/hcsn/qvi_sensitivity_20261221/training_common.rs
+@@ -1,6 +1,11 @@
+ //! Shared original-fixture loading, CE and evaluation for the fixed pilot.
+-use crate::hcsn_qvi::{Model, TraceMode};
+-use crate::{BODY, Basis, EXAMPLES, K, Result};
++use crate::hcsn_qvi::Model;
++use crate::hcsn_qvi::TraceMode;
++use crate::Basis;
++use crate::Result;
++use crate::BODY;
++use crate::EXAMPLES;
++use crate::K;
+ use std::path::Path;
+ 
+ #[derive(Default)]
+@@ -95,7 +100,7 @@
+         *value /= total;
+     }
+     probabilities[label] -= 1.0;
+-    (maximum + total.ln() - logits[label], probabilities)
++    (total.ln() - (logits[label] - maximum), probabilities)
+ }
+ pub(super) fn scaled_error(a: f64, b: f64) -> f64 {
+     (a - b).abs() / (1.0 + a.abs() + b.abs())
+--- d636/tools/hcsn/reflected_comparison_20261221/audit_direct_common.py
++++ 7421-and-06cb/tools/hcsn/reflected_comparison_20261221/audit_direct_common.py
+@@ -116,7 +116,10 @@
+             raise ValueError("CE label/row mismatch")
+         self.operations["ce_rows"] += len(values)
+         maximum = values.max(axis=1)
+-        return maximum + np.log(np.exp(values-maximum[:, None]).sum(axis=1)) - values[np.arange(len(values)), labels]
++        # Cancel the common logit offset before adding the small log-sum term.
++        return np.log(np.exp(values-maximum[:, None]).sum(axis=1)) - (
++            values[np.arange(len(values)), labels] - maximum
++        )
+ 
+     def softmax(self, logits):
+         values = np.asarray(logits, dtype=float).reshape(-1, 10)
+--- d636/tools/hcsn/reflected_comparison_20261221/build_package.py
++++ 7421-and-06cb/tools/hcsn/reflected_comparison_20261221/build_package.py
+@@ -46,8 +46,31 @@
+     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+ 
+ 
++def require_compiler_ownership():
++    """Linux lifecycle: this caller must exclusively wait/reap the compiler PID."""
++    if (not all(hasattr(os, name) for name in ("waitid", "P_PID", "WEXITED", "WNOHANG", "WNOWAIT"))
++            or signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL):
++        raise RuntimeError("compiler cleanup requires default SIGCHLD and exclusive child ownership")
++
++
++def wait_compiler_leader(process, timeout):
++    """Observe the leader's exit without releasing its PID/process-group identity."""
++    deadline = time.monotonic() + timeout
++    while os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is None:
++        left = deadline - time.monotonic()
++        if left <= 0:
++            raise subprocess.TimeoutExpired(process.args, timeout)
++        time.sleep(min(0.05, left))
++
++
+ def stop_compiler(process):
+-    """Stop only the session/process group created for this compiler attempt."""
++    """Send every mutating group signal while the exclusively owned leader is unreaped."""
++    require_compiler_ownership()
++    if process.returncode is not None:
++        raise RuntimeError("compiler leader ownership already released")
++    # Fail closed if another waiter has already reaped this PID. No external
++    # waiter/reaper may act on this child during the entire lifecycle.
++    os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+     result = {"process_group_id": process.pid, "signals": [],
+               "termination_confirmed": False, "leader_exit_code": None}
+ 
+@@ -64,17 +87,18 @@
+             result["signals"].append(signal.Signals(signum).name)
+         except ProcessLookupError:
+             pass
+-        try:
+-            process.wait(timeout=3)
+-        except subprocess.TimeoutExpired:
+-            pass
+-        deadline = time.monotonic() + 3
+-        while group_exists() and time.monotonic() < deadline:
+-            time.sleep(0.05)
+-        if not group_exists():
+-            break
+-    result.update(leader_exit_code=process.poll(),
+-                  process_group_absent=not group_exists())
++        if signum == signal.SIGTERM:
++            try:
++                wait_compiler_leader(process, 3)
++            except subprocess.TimeoutExpired:
++                pass
++    # SIGKILL precedes the only reap, including when SIGTERM exited the leader.
++    # Subsequent signal 0 probes are read-only and never trigger another kill.
++    result["leader_exit_code"] = process.wait(timeout=3)
++    deadline = time.monotonic() + 3
++    while group_exists() and time.monotonic() < deadline:
++        time.sleep(0.05)
++    result["process_group_absent"] = not group_exists()
+     result["termination_confirmed"] = (result["leader_exit_code"] is not None
+                                         and result["process_group_absent"])
+     return result
+@@ -91,32 +115,35 @@
+     before, usage = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
+     process = None
+     try:
++        require_compiler_ownership()
+         with (out / "BUILD_STDOUT.log").open("wb") as stdout, (out / "BUILD_STDERR.log").open("wb") as stderr:
+             process = subprocess.Popen(command, cwd=source, stdout=stdout, stderr=stderr,
+                                        start_new_session=True)
+             attempt.update(status="running", started=True, pid=process.pid,
+                            process_group_id=process.pid)
+             save(out / "BUILD_RECEIPT.json", record)
+-            process.wait(timeout=180)
++            wait_compiler_leader(process, 180)
+             attempt["status"] = "returned"
+     except BaseException as error:
+         attempt.update(status=("timed_out" if isinstance(error, subprocess.TimeoutExpired)
+                                else "interrupted" if process is not None else "not_started"),
+                        error_type=type(error).__name__, error=str(error))
++        raise
++    finally:
+         if process is not None:
+             try:
+                 attempt["termination"] = stop_compiler(process)
+             except BaseException as stop_error:
+                 attempt["termination"] = {"termination_confirmed": False,
+                     "error_type": type(stop_error).__name__, "error": str(stop_error)}
+-        raise
+-    finally:
+-        exit_code = process.poll() if process is not None else None
++        exit_code = process.returncode if process is not None else None
+         after = resource.getrusage(resource.RUSAGE_CHILDREN)
+         attempt.update(exit_code=exit_code, exit_code_known=exit_code is not None,
+             wall_seconds=time.monotonic()-before,
+-            cpu_seconds=after.ru_utime+after.ru_stime-usage.ru_utime-usage.ru_stime)
++            cpu_seconds=(after.ru_utime-usage.ru_utime)+(after.ru_stime-usage.ru_stime))
+         save(out / "BUILD_RECEIPT.json", record)
++    if not attempt["termination"]["termination_confirmed"]:
++        raise RuntimeError("native compiler cleanup unconfirmed; logs and source retained")
+     if process.returncode != 0:
+         raise RuntimeError("native compilation failed; logs and source retained")
+ 
+--- d636/tools/hcsn/reflected_comparison_20261221/direct_targets.rs
++++ 7421-and-06cb/tools/hcsn/reflected_comparison_20261221/direct_targets.rs
+@@ -286,7 +286,8 @@
+ 
+ fn ce(logits: &[f64; 10], label: usize) -> f64 {
+     let maximum = logits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+-    maximum + logits.iter().map(|x| (x - maximum).exp()).sum::<f64>().ln() - logits[label]
++    // Cancel the common logit offset before adding the small log-sum term.
++    logits.iter().map(|x| (x - maximum).exp()).sum::<f64>().ln() - (logits[label] - maximum)
+ }
+ 
+ impl Head {
+@@ -404,3 +405,7 @@
+         )
+     }
+ }
++
++#[cfg(test)]
++#[path = "direct_targets_ce_tests.rs"]
++mod ce_tests;
+--- d636/tools/hcsn/reflected_network_20261221/audit_saved_results.py
++++ 7421-and-06cb/tools/hcsn/reflected_network_20261221/audit_saved_results.py
+@@ -70,7 +70,7 @@
+     high = max(logits)
+     weights = [math.exp(x-high) for x in logits]
+     total = sum(weights)
+-    return high + math.log(total) - logits[label], [x/total-(i == label) for i, x in enumerate(weights)]
++    return math.log(total) - (logits[label] - high), [x/total-(i == label) for i, x in enumerate(weights)]
+ 
+ 
+ class Audit:
+@@ -302,10 +302,16 @@
+     parser.add_argument("--output-dir", type=Path, required=True)
+     parser.add_argument("--repo-root", type=Path)
+     args = parser.parse_args()
+-    report = audit(args.bundle.resolve(), args.repo_root.resolve() if args.repo_root else None)
+-    args.output_dir.mkdir(parents=True, exist_ok=True)
+-    target = args.output_dir / "SAVED_RESULTS_AUDIT.json"
+-    target.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
++    bundle, output = args.bundle.resolve(), args.output_dir.resolve()
++    if output == bundle or bundle in output.parents:
++        raise ValueError("audit output must be outside immutable bundle")
++    target = output / "SAVED_RESULTS_AUDIT.json"
++    if target.exists() or target.is_symlink():
++        raise FileExistsError("audit report already exists")
++    report = audit(bundle, args.repo_root.resolve() if args.repo_root else None)
++    output.mkdir(parents=True, exist_ok=True)
++    with target.open("x", encoding="utf-8") as handle:
++        handle.write(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
+     print(json.dumps({"checks": report["checks"], "check_groups": report["check_groups"], "inconsistencies": report["unexpected_inconsistencies"], "evaluations": report["evaluations"], "sha256": sha(target)}, indent=2))
+     return 0 if report["consistency_passed"] else 1
+ 
+--- d636/tools/hcsn/reflected_network_20261221/data.rs
++++ 7421-and-06cb/tools/hcsn/reflected_network_20261221/data.rs
+@@ -77,7 +77,8 @@
+         *value /= sum;
+     }
+     probability[label] -= 1.0;
+-    (maximum + sum.ln() - logits[label], probability)
++    // Keep the loss in shifted coordinates so common offsets cancel first.
++    (sum.ln() - (logits[label] - maximum), probability)
+ }
+ 
+ pub fn argmax(logits: &[f64; 10]) -> usize {

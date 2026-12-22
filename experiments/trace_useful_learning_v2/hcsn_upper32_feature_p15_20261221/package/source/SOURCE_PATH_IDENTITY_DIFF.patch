@@ -1,0 +1,29 @@
+--- original-v1/p15_saved_collocation_v1.py
++++ recovery-v2/p15_saved_collocation_v1.py
+@@ -23,10 +23,10 @@
+ import numpy as np
+ 
+ 
+-EXPERIMENT_ID = "hepta-p15-saved-collocation-d01ae8c518bc-v1"
++EXPERIMENT_ID = "hepta-p15-saved-collocation-d01ae8c518bc-recovery-v2"
+ HERE = Path(__file__).resolve().parent
+-THEORY = Path("/tmp/hepta-feature-augmentation-theory-d01ae8c518bc-v1")
+-OUTPUT = HERE / "execution-v1"
++THEORY = Path("/workspace/scratch/d01ae8c518bc/p15-saved-collocation-recovery-v2/original-theory-v1")
++OUTPUT = HERE / "execution-v2"
+ N = 2560
+ OLD = 8
+ NEW = 15
+--- original-v1/run_once_v1.py
++++ recovery-v2/run_once_v1.py
+@@ -18,8 +18,8 @@
+ 
+ 
+ HERE = Path(__file__).resolve().parent
+-OUTPUT = HERE / "execution-v1"
+-EXPERIMENT_ID = "hepta-p15-saved-collocation-d01ae8c518bc-v1"
++OUTPUT = HERE / "execution-v2"
++EXPERIMENT_ID = "hepta-p15-saved-collocation-d01ae8c518bc-recovery-v2"
+ THREAD_KEYS = (
+     "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+     "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",

@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.p15.causal-projection.output-shapes.v1",
+  "scientific_execution_started": false,
+  "samples": 32,
+  "times": 80,
+  "cells": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "domains": [
+    "S",
+    "C"
+  ],
+  "files": {
+    "CONTEXT_FRAMES.f32le": {
+      "shape": [
+        32,
+        8,
+        5
+      ],
+      "bytes": 5120,
+      "encoding": "little-endian f32 copied from original fixture"
+    },
+    "ASSIGNMENT.i32le": {
+      "shape": [
+        2,
+        80,
+        32
+      ],
+      "bytes": 20480,
+      "encoding": "little-endian signed i32"
+    },
+    "PROJECTION_DISPLAY.f64le": {
+      "shape": [
+        2,
+        32,
+        80,
+        4
+      ],
+      "bytes": 163840,
+      "scope": "rounded display only"
+    },
+    "RESIDUAL_DISPLAY.f64le": {
+      "shape": [
+        2,
+        32,
+        80,
+        4
+      ],
+      "bytes": 163840,
+      "scope": "rounded display only"
+    },
+    "GROUPS.jsonl": {
+      "max_records": 5120,
+      "content": "all exact group moments, means, SSE, residual checks and members; compact prefix bytes with complete equivalence checks"
+    },
+    "TIME_DECOMPOSITION.json": {
+      "records": 640
+    },
+    "TIME_REFINEMENT.json": {
+      "records": 320
+    },
+    "CELL_SUMMARY.json": {
+      "records": 4
+    },
+    "GROUP_COUNTS.json": {
+      "shape": [
+        2,
+        80
+      ]
+    },
+    "COUNTS.json": {},
+    "CHECKS.json": {},
+    "REPORT.json": {},
+    "OUTPUT_MANIFEST.json": {}
+  },
+  "launcher_files": [
+    "START.json",
+    "stdout.log",
+    "stderr.log",
+    "LAUNCH_RESULT.json",
+    "FINAL_OUTPUT_MANIFEST.json"
+  ],
+  "aggregate_output_limit": 16777216,
+  "child_cpu_seconds": 60,
+  "child_wall_seconds": 90,
+  "address_space_bytes": 536870912,
+  "minimum_free_bytes": 134217728,
+  "fixed_operations": {
+    "target_dyadic_conversions": 10240,
+    "target_squares": 10240,
+    "prefix_insertions": 5120,
+    "prefix_key_bytes": 4096000,
+    "compact_verification_bytes": 4096000,
+    "moment_sum_additions_each": 20480,
+    "residual_member_checks": 20480
+  },
+  "no_native_solver_or_target_calls": true
+}

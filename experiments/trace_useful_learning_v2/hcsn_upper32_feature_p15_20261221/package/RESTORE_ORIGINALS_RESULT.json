@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.p15.restore-originals-and-runtime-pins.v2",
+  "restored": [
+    {
+      "root": "/workspace/scratch/d01ae8c518bc/p15-saved-collocation-recovery-v2/original-theory-v1",
+      "regular_files": 28,
+      "manifest_sha256": "47f3cfcd8b2753f834c08f36db86624f283af4c26e898817e977ce7528706903"
+    },
+    {
+      "root": "/workspace/scratch/d01ae8c518bc/p15-saved-collocation-recovery-v2/original-implementation-v1",
+      "regular_files": 12,
+      "manifest_sha256": "c3f3f9e521d4f65548d952a92f23b906050a27f8ba99cab693a4a2f19f71e2c3"
+    }
+  ],
+  "runtime_checks": [
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "expected_bytes": 13363368,
+      "expected_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "actual_bytes": 13363368,
+      "actual_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/__init__.py",
+      "expected_bytes": 25919,
+      "expected_sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+      "actual_bytes": 25919,
+      "actual_sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "expected_bytes": 10808937,
+      "expected_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+      "actual_bytes": 10808937,
+      "actual_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+      "expected_bytes": 231833,
+      "expected_sha256": "64bfb8bb8a1a09ca31f7a6e307a87b4c78a75f3489aaf3c61ed8aa4ffada9845",
+      "actual_bytes": 231833,
+      "actual_sha256": "64bfb8bb8a1a09ca31f7a6e307a87b4c78a75f3489aaf3c61ed8aa4ffada9845",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+      "expected_bytes": 2833617,
+      "expected_sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+      "actual_bytes": 2833617,
+      "actual_sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+      "expected_bytes": 250985,
+      "expected_sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+      "actual_bytes": 250985,
+      "actual_sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+      "match": true
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "expected_bytes": 25034001,
+      "expected_sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12",
+      "actual_bytes": 25034001,
+      "actual_sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12",
+      "match": true
+    }
+  ],
+  "all_runtime_pins_match": true,
+  "workspace_free_bytes": 577875968,
+  "archive_code_executed": false,
+  "scientific_runs": 0,
+  "wall_seconds": 0.4491353880002862,
+  "cpu_seconds": 0.447733762
+}

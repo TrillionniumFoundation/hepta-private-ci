@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.p15.recovery-native-tool-receipts.v2",
+  "receipts": {
+    "p15_recovery_preflight_tool_v2": {
+      "chunk_id": "c29895",
+      "wall_time_seconds": 0.232966965,
+      "exit_code": 0,
+      "original_token_count": 80,
+      "output": "{\"freeze_sha256\": \"9213ca13369ecc0f8dba7dbb3499a910a7f6beaeeabfe71a74a1b4142b70127e\", \"source_files\": 13, \"external_files\": 39, \"execution_v2_absent\": true, \"workspace_free_bytes\": 447918080, \"unix_time\": 1797938006.4425292, \"scope\": \"Explicit authorized run2 preflight; original run1 retained as separate incident.\"}\n"
+    },
+    "p15_recovery_science_start_v2": {
+      "chunk_id": "43353c",
+      "wall_time_seconds": 1.001704777,
+      "session_id": 27632,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "p15_recovery_science_terminal_v2": {
+      "chunk_id": "42977c",
+      "wall_time_seconds": 0.000029844,
+      "exit_code": 0,
+      "original_token_count": 207,
+      "output": "{\"experiment_id\": \"hepta-p15-saved-collocation-d01ae8c518bc-recovery-v2\", \"child_pid\": 6, \"child_exit_code\": 0, \"launch_or_timeout_error\": null, \"failure_traceback\": null, \"automatic_retry\": false, \"launcher_wall_seconds\": 5.812629575004394, \"launcher_own_cpu_seconds\": 0.17396263899999997, \"child_wall_seconds\": 5.6545148940058425, \"child_user_cpu_seconds\": 5.275491, \"child_system_cpu_seconds\": 0.36557999999999996, \"child_maxrss_kib_linux\": 67956, \"output_bytes_before_this_receipt\": 18291614, \"output_budget_bytes\": 33554432, \"report_saved\": true, \"complete\": true, \"limits_scope\": \"CPU/AS hard OS limits; wall termination has bounded shutdown grace; directory bytes checked after execution\", \"partial_outputs_retained\": true, \"completed_unix_time\": 1797938015.2841516, \"output_bytes_including_terminal_files\": 18299271}\n"
+    },
+    "p15_run2_readback_tool_v2": {
+      "chunk_id": "a7bb86",
+      "wall_time_seconds": 0.392779062,
+      "exit_code": 0,
+      "original_token_count": 554,
+      "output": "{\"scope\": \"Post-run byte/shape integrity only; no numerical science repeated.\", \"verified_files\": 44, \"manifest_members\": 43, \"source_runtime_pins_verified\": 52, \"npz_archives\": 12, \"arrays\": 344, \"array_raw_bytes\": 8237844, \"checks\": 88, \"run1_terminal\": {\"experiment_id\": \"hepta-p15-saved-collocation-d01ae8c518bc-v1\", \"child_pid\": 6, \"child_exit_code\": 0, \"launch_or_timeout_error\": null, \"failure_traceback\": null, \"automatic_retry\": false, \"launcher_wall_seconds\": 6.3010360920015955, \"launcher_own_cpu_seconds\": 0.46672291499999996, \"child_wall_seconds\": 5.854802192996431, \"child_user_cpu_seconds\": 5.428485, \"child_system_cpu_seconds\": 0.40234899999999996, \"child_maxrss_kib_linux\": 67932, \"output_bytes_before_this_receipt\": 18285825, \"output_budget_bytes\": 33554432, \"report_saved\": true, \"complete\": true, \"limits_scope\": \"CPU/AS hard OS limits; wall termination has bounded shutdown grace; directory bytes checked after execution\", \"partial_outputs_retained\": true, \"completed_unix_time\": 1797937270.5534692, \"output_bytes_including_terminal_files\": 18293471}, \"run2_terminal\": {\"experiment_id\": \"hepta-p15-saved-collocation-d01ae8c518bc-recovery-v2\", \"child_pid\": 6, \"child_exit_code\": 0, \"launch_or_timeout_error\": null, \"failure_traceback\": null, \"automatic_retry\": false, \"launcher_wall_seconds\": 5.812629575004394, \"launcher_own_cpu_seconds\": 0.17396263899999997, \"child_wall_seconds\": 5.6545148940058425, \"child_user_cpu_seconds\": 5.275491, \"child_system_cpu_seconds\": 0.36557999999999996, \"child_maxrss_kib_linux\": 67956, \"output_bytes_before_this_receipt\": 18291614, \"output_budget_bytes\": 33554432, \"report_saved\": true, \"complete\": true, \"limits_scope\": \"CPU/AS hard OS limits; wall termination has bounded shutdown grace; directory bytes checked after execution\", \"partial_outputs_retained\": true, \"completed_unix_time\": 1797938015.2841516, \"output_bytes_including_terminal_files\": 18299271}, \"science_executions\": 2, \"fresh_validation_datasets\": 0, \"run1_arrays_retained\": false, \"run1_vs_run2_array_equality_claim\": false, \"sum_child_cpu_seconds\": 11.471905, \"sum_launcher_wall_seconds\": 12.11366566700599, \"readback_wall_seconds\": 0.30487258799985284, \"readback_cpu_seconds\": 0.29867171}\n"
+    },
+    "p15_recovery_transport_local_receipts_v2": [
+      {
+        "name": "theory_000000000.bin",
+        "source": {
+          "chunk_sha256": "d0b537ce8a04a0de41a6675e8c682c148590f6bf474380011e24880f66583f0d",
+          "eof": false,
+          "next_offset": 65536,
+          "offset": 0,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "be7f64",
+          "wall_time_seconds": 0.026425943,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000000000.bin 65536\n"
+        }
+      },
+      {
+        "name": "implementation.bin",
+        "source": {
+          "chunk_sha256": "1b1d9bef9e6dae58aa43ddf2ee2cf895f6ca7ab592bfbb15a654cc2f5acfb058",
+          "eof": true,
+          "next_offset": 30285,
+          "offset": 0,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_P15_SAVED_COLLOCATION_IMPLEMENTATION_20261221_V1.tar.gz",
+          "size": 30285,
+          "version": "16777232:831562193:30285:1797936824037482684:1797936824038008694"
+        },
+        "local_tool_result": {
+          "chunk_id": "c347bc",
+          "wall_time_seconds": 0.029338102,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "implementation.bin 30285\n"
+        }
+      },
+      {
+        "name": "incident_run1.json",
+        "source": {
+          "chunk_sha256": "50fccc8934747c480fcf38c61736b4e757ee0c17c03dabe6c96ee19ef5a61b9a",
+          "eof": true,
+          "next_offset": 2854,
+          "offset": 0,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/P15_EXECUTION_AND_RETENTION_INCIDENT_V1.json",
+          "size": 2854,
+          "version": "16777232:831703703:2854:1797937609010877365:1797937609011310457"
+        },
+        "local_tool_result": {
+          "chunk_id": "65e1c8",
+          "wall_time_seconds": 0.253053428,
+          "exit_code": 0,
+          "original_token_count": 6,
+          "output": "incident_run1.json 2854\n"
+        }
+      },
+      {
+        "name": "theory_000065536.bin",
+        "source": {
+          "chunk_sha256": "6cdc0d71cc0c921c76a2ed8ededc70433dad6dffdccbaf8f94defbc5ffb02b7c",
+          "eof": false,
+          "next_offset": 131072,
+          "offset": 65536,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "705969",
+          "wall_time_seconds": 0.000042182,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000065536.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000131072.bin",
+        "source": {
+          "chunk_sha256": "767f097943af20a2672f7a9059f1ba6824b166368574b4df2118ebb148a3612d",
+          "eof": false,
+          "next_offset": 196608,
+          "offset": 131072,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "4a74c9",
+          "wall_time_seconds": 0.033259181,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000131072.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000196608.bin",
+        "source": {
+          "chunk_sha256": "a52bfb6c81333c005bcd47e2f251728cdf3c443ec837bba9223196c7d018e20a",
+          "eof": false,
+          "next_offset": 262144,
+          "offset": 196608,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "d63451",
+          "wall_time_seconds": 0.000028593,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000196608.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000262144.bin",
+        "source": {
+          "chunk_sha256": "c2002515050af628519071d5606f99474867815cf550ec40584cbc3e085503f3",
+          "eof": false,
+          "next_offset": 327680,
+          "offset": 262144,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "e24733",
+          "wall_time_seconds": 0.000053719,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000262144.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000327680.bin",
+        "source": {
+          "chunk_sha256": "f3883eef3d2fb871c032653ac4a836e1e091fdc6117914029b5f0fc193acf4f2",
+          "eof": false,
+          "next_offset": 393216,
+          "offset": 327680,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "1b3557",
+          "wall_time_seconds": 0.051966518,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000327680.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000393216.bin",
+        "source": {
+          "chunk_sha256": "760c1d70c52e425997327634d3398324fd2d7c9e7f0e81042f806f4c2ab3327c",
+          "eof": false,
+          "next_offset": 458752,
+          "offset": 393216,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "0b7dfa",
+          "wall_time_seconds": 0.000068191,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000393216.bin 65536\n"
+        }
+      },
+      {
+        "name": "theory_000458752.bin",
+        "source": {
+          "chunk_sha256": "a7d7b93d8276a93107b7cd065da620ff35e190f50dfb428f6a8965ae071303dd",
+          "eof": true,
+          "next_offset": 476830,
+          "offset": 458752,
+          "path": "/private/tmp/hepta-hcsn-upper32-comparison-d01ae8c518bc-v1/HEPTA_FEATURE_AUGMENTATION_THEORY_20261221_V1.tar.gz",
+          "size": 476830,
+          "version": "16777232:831392119:476830:1797935923515985223:1797935923519928563"
+        },
+        "local_tool_result": {
+          "chunk_id": "e45bbc",
+          "wall_time_seconds": 0.000079247,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "theory_000458752.bin 18078\n"
+        }
+      }
+    ]
+  }
+}
