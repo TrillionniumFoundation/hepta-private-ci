@@ -24,6 +24,7 @@ mod ffi;
 mod files;
 mod guard;
 mod observation;
+mod profile;
 mod retirement;
 mod session;
 
@@ -40,6 +41,9 @@ pub use observation::Effect;
 pub use observation::ErrorFrame;
 pub use observation::Outcome;
 pub use observation::Row;
+pub use profile::ProfileError;
+pub use profile::ProfileField;
+pub use profile::ProfileReadback;
 pub use retirement::FileReleaseFailure;
 pub use retirement::RetainedFiles;
 pub use retirement::RetirementStatus;
@@ -165,3 +169,7 @@ mod guarded_tests;
 #[cfg(test)]
 #[path = "bound_resource_tests.rs"]
 mod bound_tests;
+
+#[cfg(test)]
+#[path = "profile_tests.rs"]
+mod profile_tests;

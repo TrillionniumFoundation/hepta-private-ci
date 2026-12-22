@@ -25,7 +25,7 @@ enum hso7_status {
 enum hso7_operation {
     HSO7_OPEN = 1, HSO7_BEGIN = 2, HSO7_PREPARE = 3, HSO7_STEP = 4,
     HSO7_FINALIZE = 5, HSO7_FINISH = 6, HSO7_CLOSE = 7, HSO7_OBSERVE = 8,
-    HSO7_ACKNOWLEDGE = 9
+    HSO7_ACKNOWLEDGE = 9, HSO7_PROFILE = 10
 };
 enum hso7_error_slot {
     HSO7_PRIMARY = 0, HSO7_BIND = 1, HSO7_CLEANUP = 2,
@@ -151,6 +151,15 @@ void hso7_row_release(hso7_row *);
  * No SQLite calls, rollback, automatic retry, or authority recovery on destroy.
  */
 int hso7_destroy(hso7_session *);
+/* Additive profile interface revision 1. Field 1 reads journal_mode, field 2
+ * reads synchronous. Only idle, recipient-acknowledged owned connections are
+ * admitted. Returned rows/effects are detached and retain exact SQLite errors.
+ * This neither sets a PRAGMA nor begins/current-validates a lease transaction.
+ * The caller preserves verifier -> both profile reads -> profile decision ->
+ * original DEFERRED lease query/validation -> actual settlement ACK ordering. */
+int hso7_profile_query(hso7_session *, const hso7_expected *, unsigned field,
+                       hso7_effect **, hso7_row **);
+uint64_t hso7_profile_abi_probe(unsigned);
 uint64_t hso7_abi_probe(unsigned);
 uint64_t hso7_files_abi_probe(unsigned);
 const char *hso7_sqlite_version(void);

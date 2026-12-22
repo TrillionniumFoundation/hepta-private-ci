@@ -141,7 +141,7 @@ impl<G> Session<G> {
         unsafe { read_value(|out| ffi::hso7_expected_now(session, out)) }
     }
 
-    fn effect(
+    pub(super) fn effect(
         &mut self,
         call: impl FnOnce(*mut c_void, *const Expected, *mut *mut c_void, *mut *mut c_void) -> i32,
     ) -> Result<Outcome, BoundaryError> {

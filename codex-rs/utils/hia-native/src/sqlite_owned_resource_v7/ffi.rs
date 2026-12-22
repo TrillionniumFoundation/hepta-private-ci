@@ -219,6 +219,14 @@ unsafe extern "C" {
     pub fn hso7_row_cell(row: *const c_void, index: usize, result: *mut Cell) -> c_int;
     pub fn hso7_row_release(row: *mut c_void);
     pub fn hso7_destroy(session: *mut c_void) -> c_int;
+    pub fn hso7_profile_query(
+        session: *mut c_void,
+        expected: *const Expected,
+        field: c_uint,
+        output: *mut *mut c_void,
+        row: *mut *mut c_void,
+    ) -> c_int;
+    pub fn hso7_profile_abi_probe(index: c_uint) -> u64;
     pub fn hso7_abi_probe(index: c_uint) -> u64;
     pub fn hso7_sqlite_version() -> *const c_char;
 }

@@ -2,8 +2,8 @@
   "schema": "codex.hia.sqlite-owned-resource-sources.v7",
   "files": {
     "native/sqlite_owned_v7.h": {
-      "bytes": 7771,
-      "sha256": "bd2b925b1c9f6f60df152c9f87af76dd22acb37fe655754f5e0add727ab9e11e"
+      "bytes": 8440,
+      "sha256": "c09d9e2413dacc9c9c6d9d1d8f1ae217d877e4426b93a9a5f93e8592e171a6ea"
     },
     "native/sqlite_owned_v7_commit_gate.c": {
       "bytes": 1671,
@@ -36,6 +36,10 @@
     "native/sqlite_owned_v7_policy.c": {
       "bytes": 11284,
       "sha256": "71566762c53abb67bdca84976ad7b4782fbe31282a84912387dedd047569ce3e"
+    },
+    "native/sqlite_owned_v7_profile.c": {
+      "bytes": 3063,
+      "sha256": "9054150375be23ed269b4950253a67895fc7faa23f90d6901bc9586fc0ab3156"
     },
     "native/sqlite_owned_v7_queries.c": {
       "bytes": 5567,
@@ -74,6 +78,7 @@
     "native/sqlite_owned_v7_effects.c",
     "native/sqlite_owned_v7_file_session.c",
     "native/sqlite_owned_v7_policy.c",
+    "native/sqlite_owned_v7_profile.c",
     "native/sqlite_owned_v7_queries.c",
     "native/sqlite_owned_v7_rows.c",
     "native/sqlite_owned_v7_session.c",
@@ -111,6 +116,8 @@
     "hso7_observe",
     "hso7_open",
     "hso7_prepare",
+    "hso7_profile_abi_probe",
+    "hso7_profile_query",
     "hso7_row_cell",
     "hso7_row_columns",
     "hso7_row_release",

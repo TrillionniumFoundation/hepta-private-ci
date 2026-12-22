@@ -8,6 +8,7 @@ import re
 import target_provenance
 import consumer_qualification as qualification
 import qualification_transport as transport
+import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
 
 import app_server_test_support as app_support
@@ -57,6 +58,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
     require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
     modes = consumer_modes(mode)
     require(type(complete_consumers) is bool, "complete consumer selection must be explicit")
+    v6 = data.get("sqlite_durable_session_v6", False)
+    require(type(v6) is bool, "V6 source-provider selection must be explicit")
     v7 = data.get("sqlite_owned_resource_v7", False)
     require(type(v7) is bool, "V7 source-provider selection must be explicit")
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
@@ -70,6 +73,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
     if native_source_preparation:
         reports["native-source-preparation"] = "checks"
+    if v6:
+        reports.update({name: "checks" for name in sqlite_v6.STAGES})
+        reports["sqlite-v6-container-lifecycle-controls"] = "checks"
     if v7:
         reports.update({name: "checks" for name in sqlite_v7.STAGES})
     if native_archive:
@@ -196,6 +202,7 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "native_source_preparation": native_source_preparation,
             "native_elf_shared": native_elf_shared, "owner_packages": packages,
             "complete_consumer_gate_enabled": complete_consumers,
+            "sqlite_durable_session_v6": v6,
             "sqlite_owned_resource_v7": v7,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
@@ -383,6 +390,8 @@ def check_evidence(repo, root, summary):
         require(digest(report) == recorded["sha256"], "ABI report bytes changed: " + name)
         result = validate.positive_report(report, key)
         require(result[key] == recorded[key], "ABI report count differs: " + name)
+    if expected.get("sqlite_durable_session_v6", False):
+        sqlite_v6.replay(repo, root, summary)
     if expected.get("sqlite_owned_resource_v7", False):
         sqlite_v7.replay(repo, root, summary)
         if sqlite_v7.RUNTIME in expected["junit"]:

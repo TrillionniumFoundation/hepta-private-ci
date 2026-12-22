@@ -28,10 +28,18 @@ def sources(repo, bridge):
     paths = [repo / "Cargo.toml", repo / "Cargo.lock", bridge / "Cargo.toml",
              bridge / "build.rs", Path(__file__).resolve(),
              repo.parent / "hia/cargo_build.rs", repo.parent / "hia/cargo_fd_build.rs",
+             repo.parent / "hia/cargo_sqlite_durable_session_v6.rs",
+             repo.parent / "hia/sqlite_durable_session_v6_producer.py",
+             repo.parent / "hia/sqlite_durable_session_v6_package.py",
+             repo.parent / "hia/sqlite_durable_session_v6.package_contract.json",
+             repo.parent / "hia/sqlite_durable_session_v6_ci.py",
+             repo.parent / "hia/sqlite_durable_session_v6_toolchain.Dockerfile",
              repo.parent / "hia/cargo_sqlite_owned_resource_v7.rs",
              repo.parent / "hia/sqlite_owned_resource_v7_producer.py",
              repo.parent / "hia/sqlite_owned_resource_v7_package.py",
              repo.parent / "hia/sqlite_owned_resource_v7.package_contract.json"]
+    paths += sorted(path for path in (repo.parent / "hia/sqlite_durable_session_v6").rglob("*")
+                    if path.is_file() or path.is_symlink())
     paths += sorted(path for path in (repo.parent / "hia/sqlite_owned_resource_v7").rglob("*")
                     if path.is_file() or path.is_symlink())
     paths += [path for path in (repo / "rust-toolchain.toml", repo / ".cargo/config.toml",

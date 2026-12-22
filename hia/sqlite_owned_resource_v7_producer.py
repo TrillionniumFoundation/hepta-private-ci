@@ -352,6 +352,12 @@ def static_package(run, tools, objects, native, manifest, contract, source):
     extracted = run.command("cargo-archive-member-readback", [tools["ar"], "p", archive, settings["member"]])
     require(Path(extracted["stdout"]["path"]).read_bytes() == bound_read(localized, regular(localized)),
             "static archive member bytes differ")
+    extra = additional_probes(contract, manifest["public_exports"])
+    additional_code = "".join(
+        "  for (unsigned i = 0; i < " + str(len(values)) + "; ++i)\n"
+        + '    printf("%" PRIu64 "%s", ' + name + "(i), i + 1 == "
+        + str(len(values)) + ' ? "\\n" : " ");\n'
+        for name, values in extra.items())
     probe = native / "cargo-abi-probe.c"
     put(probe, ("#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n"
                 '#include "' + Path(manifest["header"]).name + '"\n'
@@ -359,7 +365,7 @@ def static_package(run, tools, objects, native, manifest, contract, source):
                 "  for (unsigned i = 0; i < " + str(len(contract["hia"]["abi_probe"])) + "; ++i)\n"
                 '    printf("%" PRIu64 "%s", hso7_abi_probe(i), i + 1 == '
                 + str(len(contract["hia"]["abi_probe"])) + ' ? "\\n" : " ");\n'
-                "  puts(hso7_sqlite_version());\n  return 0;\n}\n").encode())
+                "  puts(hso7_sqlite_version());\n" + additional_code + "  return 0;\n}\n").encode())
     executable = native / "cargo-abi-probe"
     run.command("compile-cargo-abi-probe", [tools["gcc"], "-std=c11", "-O2", "-g0",
                 "-I" + str((source / manifest["header"]).parent), probe, archive,
@@ -368,6 +374,27 @@ def static_package(run, tools, objects, native, manifest, contract, source):
             "private_symbol_count": len(private), "public_exports": actual,
             "system_libraries": settings["system_libraries"],
             "runtime_probe": run.remember(executable), "transaction_behavior_qualified": False}
+
+
+def additional_probes(contract, exports=None):
+    probes = contract["hia"].get("additional_abi_probes", {})
+    require(type(probes) is dict and all(
+        type(name) is str and re.fullmatch(r"hso7_[a-z_]+_abi_probe", name)
+        and type(values) is list and values and all(type(value) is int
+            and 0 <= value <= (1 << 64) - 1 for value in values)
+        and values[-1] == (1 << 64) - 1
+        for name, values in probes.items()), "invalid additional ABI probes")
+    require(exports is None or set(probes) <= set(exports), "ABI probe export is undeclared")
+    return dict(sorted(probes.items()))
+
+
+def expected_abi(contract):
+    result = {"values": contract["hia"]["abi_probe"],
+              "sqlite_version": contract["sqlite"]["runtime_version"]}
+    extra = additional_probes(contract)
+    if extra:
+        result["additional"] = extra
+    return result
 
 
 def build(args):
@@ -521,9 +548,14 @@ def build(args):
         run.check_inputs()
         observed = run.command("execute-cargo-abi-probe", [Path(static["runtime_probe"]["path"])], timeout=10)
         lines = Path(observed["stdout"]["path"]).read_text().splitlines()
-        require(len(lines) == 2 and [int(value) for value in lines[0].split()] == contract["hia"]["abi_probe"]
-                and lines[1] == contract["sqlite"]["runtime_version"], "actual static resource ABI differs")
+        extra = additional_probes(contract, manifest["public_exports"])
+        require(len(lines) == 2 + len(extra), "static resource ABI line count differs")
         static["actual_abi"] = {"values": [int(value) for value in lines[0].split()], "sqlite_version": lines[1]}
+        if extra:
+            static["actual_abi"]["additional"] = {
+                name: [int(value) for value in line.split()]
+                for name, line in zip(extra, lines[2:], strict=True)}
+        require(static["actual_abi"] == expected_abi(contract), "actual static resource ABI differs")
         actual = ctypes.CDLL(str(library))
         actual.hso7_abi_probe.argtypes = [ctypes.c_uint]
         actual.hso7_abi_probe.restype = ctypes.c_uint64
@@ -533,6 +565,15 @@ def build(args):
         require(abi == contract["hia"]["abi_probe"], "actual resource ABI differs")
         version = actual.hso7_sqlite_version().decode("ascii")
         require(version == contract["sqlite"]["runtime_version"], "actual SQLite version differs")
+        actual_abi = {"values": abi, "sqlite_version": version}
+        if extra:
+            actual_abi["additional"] = {}
+            for name, wanted in extra.items():
+                probe_function = getattr(actual, name)
+                probe_function.argtypes = [ctypes.c_uint]
+                probe_function.restype = ctypes.c_uint64
+                actual_abi["additional"][name] = [probe_function(index) for index in range(len(wanted))]
+        require(actual_abi == expected_abi(contract), "actual additional resource ABI differs")
         require(regular(library) == run.report["library"], "runtime opened a different library")
         require(preparation.replay(args.preparation, hepta, expected) == before_replay and
                 preparation.replay(retained, hepta, expected) == before_replay and
@@ -541,7 +582,7 @@ def build(args):
                 "source manifest roles or inventory changed after build")
         run.check_inputs()
         run.report["inputs_after"] = save(output / "inputs-after.json", run.inputs)
-        run.report.update(status="built", actual_abi={"values": abi, "sqlite_version": version},
+        run.report.update(status="built", actual_abi=actual_abi,
                           all_inputs_unchanged=True, input_count=len(run.inputs))
         save(output / "completed-build-observation.json", run.report)
         final_evidence = [path for path in output.rglob("*") if path.is_file() and path.suffix != ".zip"]

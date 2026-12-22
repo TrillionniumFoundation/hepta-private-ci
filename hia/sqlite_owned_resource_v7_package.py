@@ -152,8 +152,8 @@ def admit(package, repository, output, target):
     P.require(build["compiler_pin"]["revision"] == contract["compiler_revision"] == lock["revision"],
               "source compiler revision differs")
     P.require(build["sqlite"]["flags"] == contract["sqlite"]["compile_flags"]
-              and build["actual_abi"] == {"values": contract["hia"]["abi_probe"],
-                  "sqlite_version": contract["sqlite"]["runtime_version"]}, "shared reference ABI differs")
+              and build["actual_abi"] == P.expected_abi(contract), "shared reference ABI differs")
+    P.additional_probes(contract, current["public_exports"])
     static = build["cargo_static"]
     P.require(static["public_exports"] == current["public_exports"]
               and static["actual_abi"] == build["actual_abi"]
