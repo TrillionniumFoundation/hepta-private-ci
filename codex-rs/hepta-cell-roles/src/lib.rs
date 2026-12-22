@@ -13,6 +13,7 @@ mod memory_read;
 mod predictor;
 mod value;
 mod evaluator;
+mod role_mapping;
 mod decision;
 mod decision_validation;
 mod role_gates;
@@ -35,6 +36,8 @@ pub use value::ValueResultV1;
 pub use value::ValueAdapterV1;
 pub use evaluator::EvaluatorResultV1;
 pub use evaluator::EvaluatorAdapterV1;
+pub use role_mapping::default_owner_module;
+pub use role_mapping::role_schema_digest;
 pub use decision::DECISION_SCHEMA_V1;
 pub use decision::DECISION_OWNER_MODULE;
 pub use decision::DecisionPolicyBindingV1;
@@ -81,3 +84,7 @@ pub use proposal_planner::CellSplitProposalGovernanceV1;
 pub use proposal_planner::CellSplitProposalPlannerErrorV1;
 pub use proposal_planner::CellSplitProposalPlannerV1;
 pub use proposal_planner::CellSplitProposalSignalV1;
+
+#[cfg(test)]
+#[path = "adapter_tests.rs"]
+mod tests;
