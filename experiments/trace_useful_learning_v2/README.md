@@ -112,3 +112,7 @@
 [真实 g2→g3 readout 与固定锚后代训练](runtime_descendant_c345_20261221/README.md)：C3/C4/C5 的41条实际源码变化、429项库测试和79项Agentd测试、438成员证据；固定g1、真实g2、g3发布/采用/原文件冷恢复。
 
 [依赖维护与消费方验证](dependency_maintenance_20261221/README.md)：gix/semver 与 Cargo/Bazel/pnpm 锁文件，40 项 git-utils、6 项 YAML 正常测试及五路径独立安装核验。
+
+[d636 upper32 三臂完整原件](hcsn_upper32_comparison_d636_20261221/README.md)：原任务已完成，Direct没有质量或时间优势，原始证据与条件推导独立审阅。
+
+[d636 非HCSN研究增量](latest_main_d636_nonhcsn_20261221/README.md)：341条清点、明确细读范围，固定C305世界/1044η完成但门仍拒绝，ALTER/AgentMimic与真实执行边界。

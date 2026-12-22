@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.d636.saved-evidence-consistency.v1",
+  "scope": "read-only source identities and saved scalar/table consistency; no imports or execution of audited research; no LP/DP/Actor/fit/new worlds",
+  "downloaded_paths_in_delta": 215,
+  "prior_source_paths": 1,
+  "unique_blobs": 211,
+  "source_bytes": 1750698,
+  "fixed_c": {
+    "ordered_axis": 305,
+    "eta_sum": 1044,
+    "counts_equal_saved_summary": true,
+    "counts": {
+      "joint_root_gate": 232,
+      "fixed_family_own_joint_gate_impossible": 66,
+      "learned": {
+        "root_gate": 239,
+        "mean_failure_union": 66,
+        "risk_failure_union": 0,
+        "both_mean_and_risk_failure": 0,
+        "zero_own_positive_audit_mass_worlds": 0
+      },
+      "independent": {
+        "root_gate": 235,
+        "mean_failure_union": 63,
+        "risk_failure_union": 12,
+        "both_mean_and_risk_failure": 5,
+        "zero_own_positive_audit_mass_worlds": 0
+      }
+    },
+    "groups": {
+      "development177": 177,
+      "previous_validation64": 64,
+      "new_confirmation64": 64
+    },
+    "splits": {
+      "old": 1,
+      "train": 16,
+      "validation": 16,
+      "iid": 136,
+      "ood": 136
+    },
+    "own_impossible_saved_margin_identity_checked": 66,
+    "tail_failure_axis_checked": 12,
+    "batch_cost_rows": 20,
+    "no_full_candidate_or_LP_witness_recomputed": true
+  },
+  "upstream_pins": [
+    {
+      "source": "wsp_alter_replication_20261221_0b80",
+      "fixed_commit": "770e482888011db216801645a3971f4627831254",
+      "files_verified": 24,
+      "bytes": 328616
+    },
+    {
+      "source": "wsp_latest_control_source_audit_20261221_0b80/agentmimic",
+      "fixed_commit": "b2baf96a0524dbcc39cce464fffa33aabe3d5c28",
+      "files_verified": 33,
+      "bytes": 119458
+    }
+  ],
+  "classification_counts": {
+    "identity_or_integrity_metadata": 24,
+    "report_theory_or_review": 41,
+    "execution_or_authorization_record": 64,
+    "protocol_or_fixture": 24,
+    "saved_result_or_projection": 52,
+    "other_supporting_artifact": 27,
+    "research_implementation_source": 50,
+    "upstream_source_mirror": 57,
+    "new_test_source_without_execution_claim": 2
+  }
+}
+--- dc6/evaluate.py
++++ d636/evaluate.py
+@@ -18,7 +18,9 @@
+ def save(path,raw):
+     with path.open('xb') as f:f.write(raw)
+     return {'path':str(path),**pin(raw)}
+-def compare(v,base):
++def compare(v,base,expected_states=None):
++    n=len(v) if expected_states is None else expected_states
++    need(type(n) is int and n>0 and len(v)==len(base)==n,'comparison state vector length mismatch')
+     ds=[a-b for a,b in zip(v,base)]
+     return {'root_delta_exact':str(ds[0]),'root_delta_display':float(ds[0]),
+             'negative_states':sum(d<0 for d in ds),'positive_states':sum(d>0 for d in ds),
+@@ -45,6 +47,7 @@
+             for c in cases:
+                 n=c['states'];prefix=str(c['ordinal']).zfill(3)+'_'+c['case_id'];folder=out/prefix;folder.mkdir()
+                 raw=worlds.read(c['world_entry']);need(pin(raw)==c['world_pin'],'world pin');world=json.loads(gzip.decompress(raw))
++                need(type(n) is int and n>0 and len(world['states'])==n,'complete world state count')
+                 raw=parents.read(c['e6_forward_entry']);need(pin(raw)==c['e6_forward_pin'],'parent forward');forward=raw
+                 e6=parents.read(c['e6_actions_entry']);need(pin(e6)==c['e6_actions_pin'],'parent actions')
+                 path=Path(p['previous_bulk'])/prefix/'X85.f64le.gz';raw=path.read_bytes();need(pin(raw)==previous[str(path)],'X85 pin');xs=gzip.decompress(raw)
+@@ -71,7 +74,7 @@
+                     vr3=list(map(F,json.loads(gzip.decompress(raw))['values_exact']))
+                     for name,policy in policies.items():
+                         v,hit,calls,cont=core.evaluate_policy(law,policy,changed[name])
+-                        comp={key:compare(v,ref) for key,ref in (('e6',ve6),('r3',vr3))}
++                        comp={key:compare(v,ref,n) for key,ref in (('e6',ve6),('r3',vr3))}
+                         rr={'root_value_exact':str(v[0]),'root_value_display':float(v[0]),
+                             'first_hit_changed_exact':str(hit[0]),'first_hit_changed_display':float(hit[0]),
+                             'expected_calls_exact':str(calls[0]),'expected_calls_display':float(calls[0]),
+

@@ -1,0 +1,30 @@
+--- dc6/evaluate.py
++++ d636/evaluate.py
+@@ -18,7 +18,9 @@
+ def save(path,raw):
+     with path.open('xb') as f:f.write(raw)
+     return {'path':str(path),**pin(raw)}
+-def compare(v,base):
++def compare(v,base,expected_states=None):
++    n=len(v) if expected_states is None else expected_states
++    need(type(n) is int and n>0 and len(v)==len(base)==n,'comparison state vector length mismatch')
+     ds=[a-b for a,b in zip(v,base)]
+     return {'root_delta_exact':str(ds[0]),'root_delta_display':float(ds[0]),
+             'negative_states':sum(d<0 for d in ds),'positive_states':sum(d>0 for d in ds),
+@@ -45,6 +47,7 @@
+             for c in cases:
+                 n=c['states'];prefix=str(c['ordinal']).zfill(3)+'_'+c['case_id'];folder=out/prefix;folder.mkdir()
+                 raw=worlds.read(c['world_entry']);need(pin(raw)==c['world_pin'],'world pin');world=json.loads(gzip.decompress(raw))
++                need(type(n) is int and n>0 and len(world['states'])==n,'complete world state count')
+                 raw=parents.read(c['e6_forward_entry']);need(pin(raw)==c['e6_forward_pin'],'parent forward');forward=raw
+                 e6=parents.read(c['e6_actions_entry']);need(pin(e6)==c['e6_actions_pin'],'parent actions')
+                 path=Path(p['previous_bulk'])/prefix/'X85.f64le.gz';raw=path.read_bytes();need(pin(raw)==previous[str(path)],'X85 pin');xs=gzip.decompress(raw)
+@@ -71,7 +74,7 @@
+                     vr3=list(map(F,json.loads(gzip.decompress(raw))['values_exact']))
+                     for name,policy in policies.items():
+                         v,hit,calls,cont=core.evaluate_policy(law,policy,changed[name])
+-                        comp={key:compare(v,ref) for key,ref in (('e6',ve6),('r3',vr3))}
++                        comp={key:compare(v,ref,n) for key,ref in (('e6',ve6),('r3',vr3))}
+                         rr={'root_value_exact':str(v[0]),'root_value_display':float(v[0]),
+                             'first_hit_changed_exact':str(hit[0]),'first_hit_changed_display':float(hit[0]),
+                             'expected_calls_exact':str(calls[0]),'expected_calls_display':float(calls[0]),
