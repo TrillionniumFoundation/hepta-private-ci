@@ -1113,3 +1113,6 @@ mod intuition_distribution_tests;
 
 #[path = "intelligence_memory_owner_tests.rs"]
 mod memory_owner;
+
+#[path = "intelligence_invocation_budget_tests.rs"]
+mod invocation_budget_tests;

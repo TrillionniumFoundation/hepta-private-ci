@@ -651,6 +651,10 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 #[path = "intelligence_product_runner.rs"]
 mod runner;
 
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
+
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
 ) -> Result<Vec<u8>, serde_json::Error> {

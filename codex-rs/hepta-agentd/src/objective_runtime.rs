@@ -53,6 +53,7 @@ pub use input::ObjectiveInputCapacityV1;
 #[path = "objective_canonical_input.rs"]
 mod canonical_input;
 pub use canonical_input::AgentdPublishedObjectiveInputV1;
+pub(crate) use canonical_input::AgentdPublishedObjectiveWorkV1;
 
 #[path = "objective_publication.rs"]
 mod publication;

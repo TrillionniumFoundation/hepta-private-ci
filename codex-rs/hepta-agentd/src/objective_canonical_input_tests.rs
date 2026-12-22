@@ -286,3 +286,6 @@ async fn invalid_signed_objective_never_reaches_published_input_provider() {
 
 #[path = "objective_compiled_action_tests.rs"]
 mod compiled_actions;
+
+#[path = "objective_provider_budget_tests.rs"]
+mod provider_budget;

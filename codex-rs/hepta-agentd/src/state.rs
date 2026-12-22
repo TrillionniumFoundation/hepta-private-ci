@@ -695,7 +695,10 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         let record = objective.record();
         self.require_current_run_start(record)?;
-        let invocation = provider.build_with_owner_sources(&self.identity, objective)?;
+        let (invocation, budget) = runner
+            .build_invocation_from_published(&self.identity, objective, Arc::clone(provider))
+            .await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let (request, inputs, intuition_product) = invocation.into_parts();
         let episode_id = request.run_id.clone();
@@ -704,16 +707,9 @@ impl AgentdState {
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = match inputs {
-            crate::intelligence_product::AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => {
-                runner.prepare_for_run_start(record, request, *inputs).await
-            }
-            crate::intelligence_product::AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
-                runner
-                    .prepare_memory_for_run_start(record, request, *inputs)
-                    .await
-            }
-        }
+        let outcome = runner
+            .prepare_published_for_run_start(record, request, inputs, budget)
+            .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
                     "canonical intelligence preparation failed: {error}"
