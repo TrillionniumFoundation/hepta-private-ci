@@ -412,10 +412,12 @@ fn apply_replay_transition(
         TaskFlowTransition::RequeueProvenAbsent { proof_digest } => {
             if !matches!(
                 state.state,
-                TaskFlowRunState::Queued | TaskFlowRunState::Running
+                TaskFlowRunState::Queued
+                    | TaskFlowRunState::Running
+                    | TaskFlowRunState::Indeterminate
             ) {
                 return Err(invalid_transition(
-                    "provider-absence requeue requires queued or running state",
+                    "provider-absence requeue requires queued, running, or indeterminate state",
                 ));
             }
             validate_digest(proof_digest.as_str(), "provider absence proof digest")?;
@@ -427,10 +429,12 @@ fn apply_replay_transition(
         TaskFlowTransition::CancelProvenAbsent { proof_digest } => {
             if !matches!(
                 state.state,
-                TaskFlowRunState::Queued | TaskFlowRunState::Running
+                TaskFlowRunState::Queued
+                    | TaskFlowRunState::Running
+                    | TaskFlowRunState::Indeterminate
             ) {
                 return Err(invalid_transition(
-                    "provider-absence cancellation requires queued or running state",
+                    "provider-absence cancellation requires queued, running, or indeterminate state",
                 ));
             }
             validate_digest(proof_digest.as_str(), "provider absence proof digest")?;
@@ -623,3 +627,7 @@ fn invalid_transition(message: impl Into<String>) -> TaskFlowError {
 fn corrupt(message: impl Into<String>) -> TaskFlowError {
     TaskFlowError::Corrupt(message.into())
 }
+
+#[cfg(test)]
+#[path = "taskflow_kernel_tests.rs"]
+mod tests;
