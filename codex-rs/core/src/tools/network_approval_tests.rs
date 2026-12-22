@@ -284,6 +284,7 @@ async fn dropping_pending_owner_denies_waiters_and_preserves_replacement() {
         cancellation_token: execution_cancellation.clone(),
         finish_outcome: Arc::new(OnceCell::new()),
         _execution_proxy: None,
+        _registration: None,
     };
     let key = pending_key(
         HostApprovalKey {
@@ -683,6 +684,7 @@ async fn deferred_finish_reuses_denial_result_after_first_consumer() {
         cancellation_token,
         finish_outcome: Arc::new(OnceCell::new()),
         _execution_proxy: None,
+        _registration: None,
     };
     service.record_call_outcome("registration-1", "network denied".to_string());
 
@@ -748,4 +750,249 @@ async fn attributed_blocked_request_targets_one_of_multiple_active_calls() {
             "Network access to \"example.com\" was blocked: domain is not on the allowlist for the current sandbox mode.".to_string()
         )
     );
+}
+
+struct RegistrationFixtureReloader;
+
+impl codex_network_proxy::ConfigReloader for RegistrationFixtureReloader {
+    fn source_label(&self) -> String {
+        "registration lifetime test".to_string()
+    }
+
+    fn maybe_reload(
+        &self,
+    ) -> codex_network_proxy::ConfigReloaderFuture<'_, Option<codex_network_proxy::ConfigState>> {
+        Box::pin(async { Ok(None) })
+    }
+
+    fn reload_now(
+        &self,
+    ) -> codex_network_proxy::ConfigReloaderFuture<'_, codex_network_proxy::ConfigState> {
+        Box::pin(async { Err(anyhow::anyhow!("fixture does not reload")) })
+    }
+}
+
+async fn begin_registration_for_lifetime_test(
+    session: &Arc<Session>,
+    turn: &TurnContext,
+) -> ActiveNetworkApproval {
+    let state = codex_network_proxy::build_config_state(
+        codex_network_proxy::NetworkProxyConfig::default(),
+        codex_network_proxy::NetworkProxyConstraints::default(),
+    )
+    .expect("build inert proxy configuration");
+    // With managed_by_codex(false), build constructs a carrier without binding
+    // listeners. This fixture never calls NetworkProxy::run or sends a request.
+    let network = NetworkProxy::builder()
+        .state(Arc::new(codex_network_proxy::NetworkProxyState::with_reloader(
+            state,
+            Arc::new(RegistrationFixtureReloader),
+        )))
+        .managed_by_codex(/*managed_by_codex*/ false)
+        .http_addr("127.0.0.1:43128".parse().expect("fixture HTTP address"))
+        .socks_addr("127.0.0.1:48081".parse().expect("fixture SOCKS address"))
+        .build()
+        .await
+        .expect("build inert proxy carrier");
+    begin_network_approval(
+        session,
+        turn,
+        /*managed_network_active*/ true,
+        Some(NetworkApprovalSpec {
+            network: Some(network),
+            trigger: GuardianNetworkAccessTrigger {
+                call_id: "registration-lifetime".to_string(),
+                tool_name: "exec_command".to_string(),
+                command: vec!["fixture-no-execution".to_string()],
+                cwd: PathUri::from_abs_path(&test_path_buf("/tmp").abs()),
+                sandbox_permissions: SandboxPermissions::UseDefault,
+                additional_permissions: None,
+                justification: None,
+                tty: None,
+            },
+            tool_name: ToolName::plain("exec_command"),
+            command: "fixture-no-execution".to_string(),
+            environment_id: "local".to_string(),
+            permission_profile: PermissionProfile::workspace_write(),
+            network_policy: None,
+        }),
+    )
+    .await
+    .expect("begin actual network registration")
+    .expect("active registration")
+}
+
+#[tokio::test]
+async fn active_network_registration_is_released_on_drop() {
+    let (session, turn) = crate::session::tests::make_session_and_context().await;
+    let session = Arc::new(session);
+    let active = begin_registration_for_lifetime_test(&session, &turn).await;
+    let registration_id = active.registration_id.clone().expect("registration ID");
+    let cancellation = active.cancellation_token();
+    let service = &session.services.network_approval;
+    assert!(
+        service
+            .resolve_active_call_by_execution_id(&registration_id)
+            .await
+            .is_some()
+    );
+
+    drop(active);
+
+    assert!(
+        service
+            .resolve_active_call_by_execution_id(&registration_id)
+            .await
+            .is_none(),
+        "ABANDONED_ACTIVE_REGISTRATION_RETAINED"
+    );
+    assert!(cancellation.is_cancelled());
+}
+
+#[tokio::test]
+async fn deferred_registration_survives_one_clone_and_releases_last() {
+    let (session, turn) = crate::session::tests::make_session_and_context().await;
+    let session = Arc::new(session);
+    let deferred = begin_registration_for_lifetime_test(&session, &turn)
+        .await
+        .into_deferred()
+        .expect("deferred registration");
+    let registration_id = deferred.registration_id().to_string();
+    let cancellation = deferred.cancellation_token();
+    let last = deferred.clone();
+    let service = &session.services.network_approval;
+    drop(deferred);
+    assert!(
+        service
+            .resolve_active_call_by_execution_id(&registration_id)
+            .await
+            .is_some()
+    );
+    assert!(!cancellation.is_cancelled());
+
+    drop(last);
+
+    assert!(
+        service
+            .resolve_active_call_by_execution_id(&registration_id)
+            .await
+            .is_none(),
+        "ABANDONED_DEFERRED_REGISTRATION_RETAINED"
+    );
+    assert!(cancellation.is_cancelled());
+}
+
+#[tokio::test]
+async fn owned_network_finish_reuses_outcome_and_preserves_success() {
+    let (session, turn) = crate::session::tests::make_session_and_context().await;
+    let session = Arc::new(session);
+    let service = &session.services.network_approval;
+    for denied in [false, true] {
+        let deferred = begin_registration_for_lifetime_test(&session, &turn)
+            .await
+            .into_deferred()
+            .expect("deferred registration");
+        let other = deferred.clone();
+        let registration_id = deferred.registration_id().to_string();
+        let cancellation = deferred.cancellation_token();
+        if denied {
+            service.record_call_outcome(&registration_id, "fixture denial".to_string());
+        }
+        for owner in [&deferred, &other] {
+            let outcome = owner.finish(service).await;
+            if denied {
+                assert!(matches!(
+                    outcome,
+                    Err(ToolError::Rejected(message)) if message == "fixture denial"
+                ));
+            } else {
+                assert!(outcome.is_ok());
+            }
+        }
+        drop(deferred);
+        drop(other);
+        assert_eq!(cancellation.is_cancelled(), denied);
+        assert!(
+            service
+                .resolve_active_call_by_execution_id(&registration_id)
+                .await
+                .is_none()
+        );
+        assert!(service.take_call_outcome(&registration_id).await.is_none());
+    }
+}
+
+#[tokio::test]
+async fn stale_network_registration_drop_preserves_replacement() {
+    let (session, turn) = crate::session::tests::make_session_and_context().await;
+    let session = Arc::new(session);
+    let active = begin_registration_for_lifetime_test(&session, &turn).await;
+    let registration_id = active.registration_id.clone().expect("registration ID");
+    let service = &session.services.network_approval;
+    let replacement_cancellation =
+        register_call_with_default_shell_trigger(service, &registration_id).await;
+    let replacement = service
+        .resolve_active_call_by_execution_id(&registration_id)
+        .await
+        .expect("replacement is present");
+    // A same-ID replacement is a deliberate generation-safety fixture.
+    service
+        .calls
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .call_outcomes
+        .insert(registration_id.clone(), "replacement outcome".to_string());
+
+    drop(active);
+
+    let current = service
+        .resolve_active_call_by_execution_id(&registration_id)
+        .await
+        .expect("old owner must not remove replacement");
+    assert!(Arc::ptr_eq(&current, &replacement));
+    assert!(!replacement_cancellation.is_cancelled());
+    assert_eq!(
+        service.take_call_outcome(&registration_id).await,
+        Some("replacement outcome".to_string())
+    );
+    service.unregister_call(&registration_id).await;
+}
+
+#[tokio::test]
+async fn aborting_registered_attempt_removes_its_active_registration() {
+    let (session, turn) = crate::session::tests::make_session_and_context().await;
+    let session = Arc::new(session);
+    let task_session = Arc::clone(&session);
+    let (ready_tx, ready_rx) = tokio::sync::oneshot::channel();
+    let task = tokio::spawn(async move {
+        let active = begin_registration_for_lifetime_test(&task_session, &turn).await;
+        let registration_id = active.registration_id.clone().expect("registration ID");
+        ready_tx
+            .send((registration_id, active.cancellation_token()))
+            .expect("registration receiver");
+        // The active object remains owned across this deterministic pending
+        // await, exactly the pre-transfer lifetime at issue. No process runs.
+        std::future::pending::<()>().await;
+        drop(active);
+    });
+    let (registration_id, cancellation) = timeout(Duration::from_secs(5), ready_rx)
+        .await
+        .expect("registration should be reached")
+        .expect("registration should be reported");
+    task.abort();
+    let error = timeout(Duration::from_secs(5), task)
+        .await
+        .expect("aborted task should join")
+        .expect_err("task must be cancelled");
+    assert!(error.is_cancelled());
+    assert!(
+        session
+            .services
+            .network_approval
+            .resolve_active_call_by_execution_id(&registration_id)
+            .await
+            .is_none(),
+        "CANCELLED_ATTEMPT_REGISTRATION_RETAINED"
+    );
+    assert!(cancellation.is_cancelled());
 }
