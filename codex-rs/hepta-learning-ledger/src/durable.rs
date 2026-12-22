@@ -28,9 +28,9 @@ use crate::durable_lock::LockedFile;
 
 #[cfg(not(feature = "hia-native"))]
 const MAGIC: &[u8; 8] = b"HEPTLR01";
-const HEADER: usize = 72;
-const MAX_RECORDS: usize = 8192;
-const MAX_BYTES: u64 = 8 * 1024 * 1024;
+pub(crate) const HEADER: usize = 72;
+pub(crate) const MAX_RECORDS: usize = 8192;
+pub(crate) const MAX_BYTES: u64 = 8 * 1024 * 1024;
 
 /// A separately retained, authenticated minimum acknowledged history witness.
 /// The host binds it to this store, scope and purpose; never derive it from the
