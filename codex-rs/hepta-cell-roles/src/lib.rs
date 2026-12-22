@@ -109,6 +109,11 @@ pub use learned_runtime::LearnedRoleRuntimeInputV1;
 pub use learned_runtime::LearnedRoleRuntimeOutputV1;
 pub use plasticity_receipt::PlasticityCandidateQualificationReceiptV1;
 
+mod plasticity_receipt_verification;
+
+pub use plasticity_receipt_verification::PlasticityCandidateQualificationVerificationErrorV1;
+pub use plasticity_receipt_verification::verify_plasticity_candidate_qualification_v1;
+
 #[cfg(test)]
 #[path = "adapter_tests.rs"]
 mod tests;
