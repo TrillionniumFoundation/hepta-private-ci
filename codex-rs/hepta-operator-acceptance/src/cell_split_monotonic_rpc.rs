@@ -404,6 +404,15 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
             challenge_nonce: request.challenge_nonce,
             signature_bytes: Vec::new(),
         };
+        // Require the third current-state read before creating a positive
+        // signature, preserving the original source-sequence fence.
+        if self.read_verified_domain(&first.journal_domain_id)? != first {
+            return Err(CellSplitMonotonicRpcErrorV1::Invalid);
+        }
+        // This singleton signed owner must never go backwards while running,
+        // even if an uncooperative registry process restores older otherwise
+        // valid bytes after the previous signed request.
+        self.verify_retained_frontier(&first)?;
         proof.signature_bytes = self
             .signer
             .sign(
@@ -412,15 +421,6 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
             )
             .to_bytes()
             .to_vec();
-        // Signing is not a commit. A fresh third read must prove the same
-        // durable source before writing this positive evidence to the socket.
-        if self.read_verified_domain(&first.journal_domain_id)? != first {
-            return Err(CellSplitMonotonicRpcErrorV1::Invalid);
-        }
-        // This singleton signed owner must never go backwards while running,
-        // even if an uncooperative registry process restores older otherwise
-        // valid bytes after the previous signed request.
-        self.verify_retained_frontier(&first)?;
         // Read/write socket deadlines do not cover time spent querying the
         // separate custody and durable registry. Do not acknowledge a signed
         // high-water if that independent verification outlived the request

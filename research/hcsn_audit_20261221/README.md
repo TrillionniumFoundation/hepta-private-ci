@@ -5,9 +5,15 @@
 ## 阅读入口
 
 - [RESEARCH_REPORT_ZH.md](RESEARCH_REPORT_ZH.md)：完整研究判断、金融模型映射、原生导数与实际训练、v2/v3/v4内部编辑、反射profile与166参数pilot、历史多模态比较、权重编辑文献和HIA作用。
+- [BASELINE_DELTA_REVIEW.md](BASELINE_DELTA_REVIEW.md)：基准后151个主线提交与完整截止树复核，27份冻结依赖身份、Twig真实参数重放、CoreTab fixture及其他并发研究的明确范围。
+- [Colab匹配对照结果](../../tools/hcsn/reflected_comparison_20261221/RESULTS_REVIEW_ZH.md)：相同32个有效参数、数据次序及搜索规则下的BP/Direct真实比较、全部成本与60,540项独立保存数据检查；[原始包](../../tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip)。
+- [HCSN_REFLECTED_COMPARISON_20261221.pdf](reflected_comparison_figures/HCSN_REFLECTED_COMPARISON_20261221.pdf)：实际质量、成本、查询数与逐例改变的四面板比较图；对应[PNG](reflected_comparison_figures/HCSN_REFLECTED_COMPARISON_20261221.png)。
+- [DIRECT_REALIZATION_BOUND.md](../../tools/hcsn/reflected_comparison_20261221/DIRECT_REALIZATION_BOUND.md)：从下降目标到自由网络CE下降的误差充分半径与实际保存分解。
+- [DRIVE_RESIDUAL_PROPAGATION.md](../../tools/hcsn/reflected_comparison_20261221/DRIVE_RESIDUAL_PROPAGATION.md)：驱动拟合残差经边界、人口律和重置传播到最终特征误差的有限时域证明。
 - [REFLECTING_UPPER_PROFILE.md](REFLECTING_UPPER_PROFILE.md)：反射上壁、首达与延迟重置的双解析场、长期事件率及连续概率模型；对应[独立数值资格](../../tools/hcsn/reflected_boundary_20261221/RESULT_REPORT.md)。
 - [STATIONARY_VERIFICATION.md](../../tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md)：固定环境下带不应期干预的完整QVI验证，包含全策略可积性、local time与达到最优值的证明。
 - [BOUNDARY_COST_SENSITIVITY.md](../../tools/hcsn/reflected_network_20261221/BOUNDARY_COST_SENSITIVITY.md)：固定物理上壁时成本到最优边界的唯一可微反函数、非退化导数及折现干预次数解释。
+- [GLOBAL_COST_RANGE.md](../../tools/hcsn/reflected_network_20261221/GLOBAL_COST_RANGE.md)：整个阈值半轴的成本范围、全局唯一性及高成本渐近关系。
 - [反射网络结果](../../tools/hcsn/reflected_network_20261221/RESULT_REPORT.md)：750整网与134局部导数检查、24步166参数真实微调、完整原始记录和独立保存数据审计。
 - [HCSN_REFLECTED_EVIDENCE_20261221.pdf](HCSN_REFLECTED_EVIDENCE_20261221.pdf)：反射解析场、网格细化、整网梯度与固定pilot的四面板科学图；对应[PNG](HCSN_REFLECTED_EVIDENCE_20261221.png)、[绘图源](plot_reflected_evidence.py)及[身份清单](REFLECTED_PLOT_MANIFEST.json)。
 - [BOUNDARY_PHASE_TRANSITIONS.md](BOUNDARY_PHASE_TRANSITIONS.md)：固定其他驱动后的平滑边界分岔、折叠和临界敏感度推导。
