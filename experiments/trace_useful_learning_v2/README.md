@@ -202,3 +202,5 @@ The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README
 [保存策略的精确 regret 分解](ownc196_saved_regret_20261221/PUBLISHED.md) 对原305世界的2135候选根值与305个E6根值进行精确自洽核验，保留每策略自身占用、分层差异、原始失败及未执行v2修正。完整结果和原始来源依赖均可重查。
 
 [以实际父策略为基准的闭环改进条件](policy_alignment_20261221/PUBLISHED.md) 已给出完整推导、12个策略的精确核验与独立数学审阅；局部最优 gap 不增仍可能显著降低整体收益，逐状态改进约束也可能排除有益协同。
+
+[多代来源与实际安装审计](multigeneration_audit_20261221/README.md) 已固定27份生产/边界源码与3份RLS参考并复核。底层learner支持g→g+1，但当前published/selected不能代替installed；完整来源、跨代行去重和真实运行owner adapter仍需落实。
