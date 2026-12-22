@@ -5,6 +5,7 @@ use std::thread::ThreadId;
 use std::time::Duration;
 
 use super::*;
+use pretty_assertions::assert_eq;
 
 struct BlockedProvider {
     entered: Mutex<Option<tokio::sync::oneshot::Sender<ThreadId>>>,
