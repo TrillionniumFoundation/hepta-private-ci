@@ -1,0 +1,113 @@
+{
+  "schema": "hcsn.feedback-edit.static-review.v1",
+  "scope": "code review plus saved-parent arithmetic only; no v4 scientific execution",
+  "sources": {
+    "PROTOCOL.json": {
+      "bytes": 8515,
+      "sha256": "cca9b1638d145d24ce8662fb6303526a1f61a60967dc3de1b40c3d64b04b53bd",
+      "lines": 158
+    },
+    "run_feedback_edit.py": {
+      "bytes": 14107,
+      "sha256": "cfc51e4868a2346fbb2b00f597bbf9742fc8ac96810b10adc43bf1d2796b197b",
+      "lines": 237
+    },
+    "feedback_parent.py": {
+      "bytes": 20392,
+      "sha256": "4ea0886017372e3ab78385e1f9dc92b21fcbf4a8009413136ba16eb9ae722f23",
+      "lines": 304
+    },
+    "README.md": {
+      "bytes": 7146,
+      "sha256": "a6f9d4c5e4c6f3f53d1642dc2222149582d484e32054cb185ac00a5b20ee55d4",
+      "lines": 71
+    },
+    "HISTORY.md": {
+      "bytes": 1083,
+      "sha256": "d9d74aae881f2a51acdfea7b25027fbf09a8c4fa5c1d8577dab06cb33b1828eb",
+      "lines": 9
+    },
+    "METHOD.md": {
+      "bytes": 12629,
+      "sha256": "f5d7baaf533a0bebb319b469318bea7c54c806878c71ca834d097b5608060627",
+      "lines": 269
+    }
+  },
+  "owner_worker_call_sites": [
+    {
+      "operation": "patch",
+      "line": 127
+    },
+    {
+      "operation": "features",
+      "line": 131
+    },
+    {
+      "operation": "inspect",
+      "line": 152
+    },
+    {
+      "operation": "evaluate",
+      "line": 164
+    }
+  ],
+  "owner_forbidden_computation_call_sites": [],
+  "reviewed_contracts": [
+    {
+      "contract": "source identity",
+      "finding": "owner checks seven sealed source hashes before importing reviewed Worker/coordinate conversion; executor must bind newly compiled/reused worker binary"
+    },
+    {
+      "contract": "parent identity",
+      "finding": "full parent ZIP plus twelve members individually pinned; five additional allowlisted evidence members bound by full ZIP; duplicate/traversal/symlink archive entries rejected; no extractall or source import from ZIP"
+    },
+    {
+      "contract": "saved raw fit / positive one",
+      "finding": "both256-row indices and labels match current5999 input; saved166 raw parameter bits match checkpoint; saved affine-head logits and CE/correct recomputed; no new raw or positive-one forward"
+    },
+    {
+      "contract": "inherited direction",
+      "finding": "candidate3 index and scale .125 checked; candidate effective coefficients match candidate checkpoint; exactly32 changed and134 frozen bitwise; direction computed candidate_effective minus raw_effective"
+    },
+    {
+      "contract": "fixed path and selection",
+      "finding": "factors [-1,-.5,-.25,-.125] literal checked; all start raw; gain/nonfinite reject without clipping; smallest fit CE among threshold-passing points, stable declared-order ties"
+    },
+    {
+      "contract": "frozen coordinates",
+      "finding": "sealed native patch checks134 frozen coordinates with to_bits for each model; final owner independently checks same mask using uint64 views"
+    },
+    {
+      "contract": "no repeated regression",
+      "finding": "owner invokes no targets/reachability/solve/BP/JVP/VJP; imported functions beyond effective conversion are not called"
+    },
+    {
+      "contract": "sole development",
+      "finding": "one evaluate callsite after selection/final freezing; no development metric used to choose candidate; official test unopened"
+    },
+    {
+      "contract": "failure accounting",
+      "finding": "reviewed Worker writes started and returned-unparsed receipt before decoding; unexpected execution failure leaves incomplete probe and unknown counters; no automatic retry"
+    },
+    {
+      "contract": "new work counters",
+      "finding": "owner requires omitted forwards256*evaluated_probes+1495 and all seven other counters zero; valid four points imply2519"
+    },
+    {
+      "contract": "parent costs",
+      "finding": "all three v3 attempts have phasewall/CPU verified; v2 references retained separately; no overlap addition or zero assignment for truncated second full elapsed"
+    },
+    {
+      "contract": "interpretation",
+      "finding": "protocol explicitly adaptive after v3; inherited direction used analytic output CE information; no independent generalization, global derivative-free training, matched-wall, or large-model advantage claim"
+    }
+  ],
+  "known_execution_blockers_found": [],
+  "limitations": [
+    "source/static qualification does not establish successful process execution or positive training quality",
+    "compiled binary/source linkage remains executor responsibility",
+    "helper validation loads pinned saved numerical data only; v4 model queries not run",
+    "v2 inherited timing references retained without reopening original v2 archive",
+    "second v3 attempt complete recovery/archive elapsed unknown; full cumulative elapsed remains null"
+  ]
+}
