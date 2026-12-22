@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn crashed_last_attempt_is_parked_after_reclaim_without_another_network_request() -> TestResult
