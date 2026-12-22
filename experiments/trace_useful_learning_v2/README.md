@@ -102,3 +102,5 @@
 [HCSN 目标实现误差的保存行诊断](hcsn_target_error_20261221/README.md)：复用上游 KL/范围界，1,024 行中 915 行界更紧；四候选仍拒绝，零新完整模型/动力学调用，附逐行算术和独立审阅。
 
 [Linux 实际资格与源码交付](linux_qualification_20261221/README.md)：真实 CLI 构建、ROG 49 PASS/1 TERM/7 未启动、完整取消记录和 §9A/§9B 源码组装/传输；完整 Linux 门槛仍未通过。
+
+[dc6主线完整增量与专项审计](latest_main_dc6deeb_20261221/README.md)：88提交、597个变化blob的完整树；160份固定来源。涵盖反射166参数训练、第二64负结果、CoreTab/Twig/SCAN实际范围与HIA未通过项。
