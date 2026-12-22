@@ -66,6 +66,7 @@ pub(crate) struct DeferredNetworkApproval {
     cancellation_token: CancellationToken,
     finish_outcome: Arc<OnceCell<Option<String>>>,
     _execution_proxy: Option<NetworkProxy>,
+    _registration: Option<Arc<NetworkApprovalRegistration>>,
 }
 
 impl DeferredNetworkApproval {
@@ -98,6 +99,7 @@ pub(crate) struct ActiveNetworkApproval {
     registration_id: Option<String>,
     cancellation_token: CancellationToken,
     execution_proxy: NetworkProxy,
+    _registration: Arc<NetworkApprovalRegistration>,
 }
 
 impl ActiveNetworkApproval {
@@ -114,12 +116,14 @@ impl ActiveNetworkApproval {
             registration_id,
             cancellation_token,
             execution_proxy,
+            _registration,
         } = self;
         registration_id.map(|registration_id| DeferredNetworkApproval {
             registration_id,
             cancellation_token,
             finish_outcome: Arc::new(OnceCell::new()),
             _execution_proxy: Some(execution_proxy),
+            _registration: Some(_registration),
         })
     }
 }
@@ -270,6 +274,49 @@ pub(crate) struct NetworkApprovalService {
     session_denied_hosts: Mutex<HashSet<HostApprovalKey>>,
 }
 
+/// Owns one execution registration independently of the service's call map.
+///
+/// Active and deferred handles share this owner. The last unfinished handle
+/// removes only its own generation and cancels it after releasing the map lock.
+struct NetworkApprovalRegistration {
+    service: Arc<NetworkApprovalService>,
+    call: Arc<ActiveNetworkApprovalCall>,
+}
+
+impl std::fmt::Debug for NetworkApprovalRegistration {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("NetworkApprovalRegistration")
+            .field("registration_id", &self.call.registration_id)
+            .finish_non_exhaustive()
+    }
+}
+
+impl Drop for NetworkApprovalRegistration {
+    fn drop(&mut self) {
+        let removed = {
+            let mut calls = self
+                .service
+                .calls
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if calls
+                .active_calls
+                .get(&self.call.registration_id)
+                .is_some_and(|current| Arc::ptr_eq(current, &self.call))
+            {
+                calls.active_calls.shift_remove(&self.call.registration_id);
+                calls.call_outcomes.remove(&self.call.registration_id);
+                true
+            } else {
+                false
+            }
+        };
+        if removed {
+            self.call.cancellation_token.cancel();
+        }
+    }
+}
+
 /// Removes and resolves the exact pending generation created by one request.
 ///
 /// Dropping an unfinished owner fails its existing waiters closed without
@@ -387,6 +434,26 @@ impl NetworkApprovalService {
         other_approved_hosts.extend(approved_hosts.iter().cloned());
     }
 
+    fn register_owned_call(
+        self: &Arc<Self>,
+        call: ActiveNetworkApprovalCall,
+    ) -> Arc<NetworkApprovalRegistration> {
+        let call = Arc::new(call);
+        let registration = Arc::new(NetworkApprovalRegistration {
+            service: Arc::clone(self),
+            call: Arc::clone(&call),
+        });
+        let mut calls = self
+            .calls
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        calls
+            .active_calls
+            .insert(call.registration_id.clone(), call);
+        registration
+    }
+
+    #[cfg(test)]
     async fn register_call(&self, call: ActiveNetworkApprovalCall) {
         let mut calls = self
             .calls
@@ -1131,10 +1198,10 @@ pub(crate) async fn begin_network_approval(
             )))
         })?;
     let cancellation_token = CancellationToken::new();
-    session
+    let registration = session
         .services
         .network_approval
-        .register_call(ActiveNetworkApprovalCall {
+        .register_owned_call(ActiveNetworkApprovalCall {
             registration_id: registration_id.clone(),
             turn_id: turn.sub_id.clone(),
             trigger,
@@ -1143,13 +1210,13 @@ pub(crate) async fn begin_network_approval(
             environment_id,
             permission_profile,
             cancellation_token: cancellation_token.clone(),
-        })
-        .await;
+        });
 
     Ok(Some(ActiveNetworkApproval {
         registration_id: Some(registration_id),
         cancellation_token,
         execution_proxy,
+        _registration: registration,
     }))
 }
 
