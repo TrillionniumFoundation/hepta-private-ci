@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.j2.first-route-delivery.v1",
+  "status": "SOURCE_AND_COMPLETE_FIRST_NATIVE_REQUEST_READY_ACTUAL_EXECUTION_PENDING",
+  "study": "J2_selected_restore_snapshot_v1",
+  "scientific_scope": "Separate frozen-theta7 TRAIN8 restoration forward comparison. Original J1 24-slot source/registration/acceptance are unchanged.",
+  "source": {
+    "core": {
+      "bytes": 19131,
+      "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683",
+      "git_blob": "2be8759629d71968068dab975ae034ed01e9678c"
+    },
+    "caller": {
+      "bytes": 18703,
+      "sha256": "56f8e908b4196643909c617cb5e076f84e6c877d8bfa5dc0c1a7cf64fdb9aaf0",
+      "git_blob": "b84f782af6667c5a352fd30288e1f5057972b38b"
+    },
+    "outer": {
+      "bytes": 37963,
+      "sha256": "89b97cbad664f03dd12a8c935c2baf5de77f70177d5340e59f42569a81ab3453",
+      "git_blob": "549c027c658ea7c0b947ec5f4174fa52e3a7c6f2"
+    },
+    "registration": {
+      "bytes": 3954,
+      "sha256": "7c0cf51db6aeff0541be38cd4311a6b4d157aa2a8970ebbeca320bb1546fb905",
+      "git_blob": "7f6c06fb22a9cdd59512bfd9ca1bdd982059109e"
+    },
+    "content_template": {
+      "bytes": 260761,
+      "sha256": "27ae633bd85f3085d06220fb69c22a8399e930d82d76e9e52e94fecfb68e42a9",
+      "git_blob": "65c3598c2380be424028cbec18f11edefd40779b"
+    }
+  },
+  "first_route": {
+    "route": "identity",
+    "native_request": {
+      "bytes": 345816,
+      "sha256": "7fb4802f8511d80cf9b8bf8930532ca8fa3fc3d5d392b8e1fcd016b6f71000cc",
+      "git_blob": "89be1ea1628cac4b4c4a0c82abfdea1d0a424ca6"
+    },
+    "envelope": {
+      "bytes": 276793,
+      "sha256": "9faaa62c7b18a0d923b7e49939f098a290c557c6d9813ece8ff26813f2fcf3c6",
+      "git_blob": "dff68a496904f3b17465ed48ddb8f1a99e7a34e0"
+    },
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j2-restoration-snapshot-v1-00",
+    "idempotency_key": "ndu-j2-rog-forward-v1-9faaa62c7b18a0d923b7e499",
+    "private_input_files": 14,
+    "private_input_bytes": 8057479,
+    "expected_completed_model_methods": 944
+  },
+  "finite_family": {
+    "route_order": [
+      "identity",
+      "selected_overwrite",
+      "selected_residual_quarter",
+      "numeric_identity_text_head"
+    ],
+    "route_methods": [
+      944,
+      1520,
+      1520,
+      1088
+    ],
+    "total_methods": 5072,
+    "contexts_per_route": 8,
+    "leaves_per_context": 73,
+    "physical_branches_per_context": 8,
+    "prices": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "reference_fees": [
+      [
+        "5",
+        "32"
+      ],
+      [
+        "25",
+        "64"
+      ],
+      [
+        "39",
+        "64"
+      ]
+    ],
+    "original_reference_model_calls": 0,
+    "new_encoder_calls": 0,
+    "new_encoder_VJP_calls": 0,
+    "new_gradients": 0,
+    "new_parameter_updates": 0
+  },
+  "transport": {
+    "actual_provider": "local_heptaruntime",
+    "host": "rog",
+    "cloud_unavailability_previously_observed_by_ROOT": true,
+    "normal_cloud_priority_preserved": true,
+    "actual_backend_receipt": {
+      "git_blob": "6bafb11743d2216576a93b53a6736a0044066cc8"
+    },
+    "python": {
+      "requested": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+      "resolved": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/bin/python",
+      "bytes": 8020928,
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "torch": "2.14.1+cpu",
+      "device": "cpu"
+    },
+    "child_cpu_soft_hard": [
+      45,
+      46
+    ],
+    "child_wall_seconds": 60,
+    "child_AS_bytes": 1073741824,
+    "child_FSIZE_bytes": 4194304,
+    "child_FD": 64,
+    "child_CORE": 0,
+    "affinity_cpu": 0,
+    "nice": 15,
+    "science_cpu_wall": [
+      33,
+      43
+    ],
+    "publication_cpu_wall": [
+      38,
+      48
+    ],
+    "additional_H_memory_bytes": 536870912,
+    "H_cpu_percent": 100,
+    "H_wall_seconds": 120,
+    "accepted_baseline_capture_library": "325747ee4d317d7b2fd40ad59a2bbff11bb65027",
+    "unchanged_bootstrap": "da0e2908d7eb169a90022e96bd016ae8df29fb3a",
+    "source_review_only_no_H_by_author": true
+  },
+  "verification": {
+    "source_checker": "daf79873cec11a3f69d1568e8aef525fb26867fd",
+    "source_result": "72e21e8cb0f714153ae2c556395dc5a1f3299857",
+    "source_binding_checks": 46,
+    "exact_quarter_numerators": 262140,
+    "all_RGB_pairs": 65536,
+    "all_signed_PCM_coordinates": 65536,
+    "native_package_checker": {
+      "bytes": 7467,
+      "sha256": "35fac56eca7e6bb583ab033a384ab2e8c4eaea98c55909e2badde8df6274cd60",
+      "git_blob": "5101bc6e58c73f117ef67e110203d394071cd0f6"
+    },
+    "native_package_result": {
+      "bytes": 5686,
+      "sha256": "06c0af5a5d85e24fa08a672c289bd86ce9f106b1565efb8ae7869a9982cb9cd4",
+      "git_blob": "6a139eefdadc0a1a203d3fac6c19a5b1a2515572"
+    },
+    "native_package_checks": 73,
+    "core_peer": "9afc06c2797a32ae7d763b7bdd123d6f8bd65f03",
+    "caller_peer": "83983d825a228df7e1e5172b8a81e004f6e2e6b9",
+    "whole_packet_peer": "PENDING_INDEPENDENT_REVIEW",
+    "author_native_or_model_runs": 0
+  },
+  "result_admission": {
+    "operational": [
+      "Actual unique native request terminal exit0/durable/full; no timeout/cancel; sole owned child reaped.",
+      "Exactly one complete outer final JSON, schema hepta-j2-rog-route-run-v1/status J2_ROUTE_COMPLETE/science_completed true/transport_complete true/whole_output_readback true.",
+      "Complete original ROG_RESULT.json/ROG_MANIFEST.json and all seven manifest outputs received and full bytes/SHA/Git/JSON/gzip verified by ROOT.",
+      "Exact same runtime/inputs/source/interpreter postimages, same 827123 F32 words, original ball, exact route counters, all73 physical leaves and public-history grouping.",
+      "Inner ROUTE_COMPLETE is delivery completion; logical_eligible is independently evaluated and may be false without discarding the actual negative result."
+    ],
+    "scientific": [
+      "All three fixed prices are fully reported, including all96 exact raw-restoration floors and actual domain/control gates.",
+      "Outer independently replays physical F32/Hamilton laws, exact quality/fees/Q32/domain, selected-only commits and alias consistency; full original NDU engine bodies are hash-bound, not an independent outer NDU implementation.",
+      "Comparison uses complete actual original all-four baseline 26ac4dad3c31a5800ac2729d33006f8036ced692 and full ROOT reception21a9d09d1f2aaba69d69ff245a34545504996bae, with zero new reference model calls.",
+      "Full raw output media are not retained by this finite warm study; independent cold/full-media claims remain pending."
+    ]
+  },
+  "limitations": [
+    "This entry requires all four structurally complete original output artifacts. Missing outputs and first generation are rejected before model calls.",
+    "Alpha0 reuses exact original bytes and skips selected head/emit/decode. PCM -32768 and container bytes remain exact.",
+    "Positive numeric quarter residual is RNE((3*current_integer + quantized_head_endpoint)/4), with full signed PCM/RGB coordinate serializer; it is not interpolation toward an unquantized head.",
+    "Text uses exact copy or original legal UTF8 head. No continuous text interpolation is claimed.",
+    "Selected-only positive output may still worsen quality; fixed positive action floors can therefore remain infeasible. All four routes are reported regardless of result.",
+    "Alpha0 numeric heads are not called and have zero parameter gradient through this route. This is a restoration feasibility anchor, not evidence of numerical modality training. Codec quantization introduces flat regions for future training.",
+    "Both actual public outcomes remain as physical branches; grouping is rebuilt from full actual committed output history. No private innovation is forwarded directly into next latent.",
+    "All16 raw/cache bytes are physically present and hash verified; only TRAIN8 is scored. Historical evaluation-set use is unknown and one exact text overlap is already known.",
+    "No free-STOP global optimum, first-generation generalization, encoder training, or completed cold verification is claimed."
+  ],
+  "follow_on": "Other three routes use the identical outer/core/caller/scientific registration and fixed route-specific request bodies from the content template; freeze only operational envelope/root and keep same science. Next learnable-gate study awaits all four actual results.",
+  "request_permission": "ROOT already owns authorization for the finite study; author only supplies source and requests, performs no H/ref/dispatch."
+}

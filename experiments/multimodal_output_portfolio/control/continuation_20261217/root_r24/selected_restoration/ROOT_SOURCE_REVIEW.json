@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.j2.root-source-and-packet-review.v1",
+  "passed": true,
+  "source_reads": {
+    "outer": {
+      "bytes": 37963,
+      "sha256": "89b97cbad664f03dd12a8c935c2baf5de77f70177d5340e59f42569a81ab3453",
+      "git_blob": "549c027c658ea7c0b947ec5f4174fa52e3a7c6f2"
+    },
+    "core": {
+      "bytes": 19131,
+      "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683",
+      "git_blob": "2be8759629d71968068dab975ae034ed01e9678c"
+    },
+    "caller": {
+      "bytes": 18703,
+      "sha256": "56f8e908b4196643909c617cb5e076f84e6c877d8bfa5dc0c1a7cf64fdb9aaf0",
+      "git_blob": "b84f782af6667c5a352fd30288e1f5057972b38b"
+    }
+  },
+  "whole_packet_replay": {
+    "bytes": 5686,
+    "sha256": "06c0af5a5d85e24fa08a672c289bd86ce9f106b1565efb8ae7869a9982cb9cd4",
+    "git_blob": "6a139eefdadc0a1a203d3fac6c19a5b1a2515572"
+  },
+  "checks": 73,
+  "route": "identity",
+  "input_count": 14,
+  "input_bytes": 8057479,
+  "independent_source_peer": {
+    "bytes": 5501,
+    "sha256": "eff9c584ad77fedb8cfb5903477717950cb98c6cfb5869571d6b940e1979bd68",
+    "git_blob": "e14ee3fbc1d758d7c0078e45e69befe80770586c"
+  },
+  "findings": [
+    "Four fixed routes retain original J1 registration and parameters; original loader/model/codec/NDU sources are bound and unchanged.",
+    "Forward whitelist includes inputs/embedding/mask only; target quality evaluation follows whole physical-tree construction.",
+    "Selected-only commits retain three unselected payload references; alpha0 skips the head and preserves original selected bytes.",
+    "Identity aliases retain every physical branch mass and use equal actor inputs; full mathematical NDU independent replay remains required after actual output reception.",
+    "Numeric serializers preserve complete RGB/PCM integer range including PCM -32768; restoration only, no missing-output generation or encoder/gradient training claimed.",
+    "Carrier reuses actual accepted bounded child capture/resource/postimage helpers; fresh route root, unique original key, single CPU0 and original limits."
+  ],
+  "actual_model_executions_by_this_review": 0,
+  "actual_route_execution_still_required": true
+}

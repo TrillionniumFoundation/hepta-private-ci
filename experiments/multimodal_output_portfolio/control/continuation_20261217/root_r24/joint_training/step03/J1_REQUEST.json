@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.j1.request.v1",
+  "phase": "step_train",
+  "scale": [
+    "1",
+    "1"
+  ],
+  "price_grid": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "arm": "mean",
+  "step": 3,
+  "current_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+  "baseline": {
+    "bytes": 21861,
+    "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed",
+    "actual_receipt_sha256": "7e1d9c8e044b46c0981c4b40dc733b6e561780321c8730b2de6a755410a3eb34"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "device": "cpu"
+  },
+  "registration_sha256": "85f69bc32c341bae0bcc040a82c37c9a2ad219eb94306016c41c1437d86e1e1b",
+  "family_id": "J1_joint_positive_coverage_price_family_v1",
+  "evaluation_lock": null,
+  "context_index": null,
+  "split": "train",
+  "prior_steps": [
+    {
+      "arm": "mean",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "step": 0,
+      "input_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "next_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "actual_receipt_sha256": "71aa481e81b7c6972a41a176a72e9577c35f2e60de6be41397f836f779115a36",
+      "report_sha256": "ffac9d6effb74e09cd1e82161cbe5b5f086929bd7110091878bf1131bf89bfd4",
+      "slot_closed": true
+    },
+    {
+      "arm": "mean",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "step": 1,
+      "input_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "next_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "actual_receipt_sha256": "f8fef3ea8a08dd264f420f3cb4c2df467089b63f9667ff51efe6d0e545854ad3",
+      "report_sha256": "d91b5a7c687a3d864f2100a6d069d4667721614b09624cbcea7816fef6fa63c7",
+      "slot_closed": true
+    },
+    {
+      "arm": "mean",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "step": 2,
+      "input_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "next_checkpoint_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+      "actual_receipt_sha256": "e2a7a49cd01a53d3e57fd748a464f1db8beb7c9a2eecb464f91ed622d5fae5d1",
+      "report_sha256": "9d4d95e928b2323ef164d48a2ef1bab200f2b92378aa9375a7973df822e9302a",
+      "slot_closed": true
+    }
+  ]
+}

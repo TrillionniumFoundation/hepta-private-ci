@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.j2.restoration-registration.v1",
+  "family_id": "J2_selected_restore_snapshot_v1",
+  "task_kind": "restoration_completed4",
+  "route_order": [
+    "identity",
+    "selected_overwrite",
+    "selected_residual_quarter",
+    "numeric_identity_text_head"
+  ],
+  "route_parameters": {
+    "identity": {
+      "kind": "residual",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "text": "copy"
+    },
+    "selected_overwrite": {
+      "kind": "overwrite",
+      "alpha": [
+        "1",
+        "1"
+      ],
+      "text": "head"
+    },
+    "selected_residual_quarter": {
+      "kind": "residual",
+      "alpha": [
+        "1",
+        "4"
+      ],
+      "text": "head"
+    },
+    "numeric_identity_text_head": {
+      "kind": "residual",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "text": "head"
+    }
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "device": "cpu"
+  },
+  "price_grid": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "reference_fees": [
+    [
+      "5",
+      "32"
+    ],
+    [
+      "25",
+      "64"
+    ],
+    [
+      "39",
+      "64"
+    ]
+  ],
+  "current_sha256": "730850021879811924ad26260bb719ae7b97718552f28761ea8cfd4055cd46c2",
+  "origin_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "sources": {
+    "caller": {
+      "bytes": 18703,
+      "sha256": "56f8e908b4196643909c617cb5e076f84e6c877d8bfa5dc0c1a7cf64fdb9aaf0",
+      "git_blob": "b84f782af6667c5a352fd30288e1f5057972b38b"
+    },
+    "selected_core": {
+      "bytes": 19131,
+      "sha256": "3a372620891c78637a861819c1c4656b91fdaa6679fc99e9be7054842fc2d683",
+      "git_blob": "2be8759629d71968068dab975ae034ed01e9678c"
+    },
+    "original_loader": {
+      "bytes": 29784,
+      "sha256": "0c9d83017c12894289754ffbadb31c95f39b51f3428e4a6fec7d2ab7ad506548",
+      "git_blob": "ca73850f68c5376e256ae06c2db56c0aa76d4ce4"
+    },
+    "original_science": {
+      "neural_media_codecs.py": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+      },
+      "neural_media_model.py": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+      },
+      "actual_ndu_assessment.py": {
+        "bytes": 21617,
+        "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"
+      },
+      "joint_core.py": {
+        "bytes": 34123,
+        "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b"
+      }
+    }
+  },
+  "reference": {
+    "bundle": {
+      "bytes": 21861,
+      "sha256": "8ea527223054f45f4a84cd5a4400a2900d0782fd89bc812d26558479d821f3ed"
+    },
+    "root_reception": {
+      "bytes": 5797,
+      "sha256": "4b421a5123402ea72703523db86ecf795957b2b8a18f936f4a616664d33dca2c"
+    },
+    "actual_baseline_H_job": "1a29d004ebe-d253-9157"
+  },
+  "train_ids": [
+    "P06_02",
+    "P09_01",
+    "P14_03",
+    "P08_25",
+    "P15_11",
+    "P16_02",
+    "P12_05",
+    "P22_105"
+  ],
+  "scientific_budget": {
+    "route_evaluations": 4,
+    "cohorts_per_route": 1,
+    "price_replays_per_route": 3,
+    "science_cpu_wall_seconds": [
+      33,
+      43
+    ],
+    "publication_cpu_wall_seconds": [
+      38,
+      48
+    ],
+    "new_encoder_calls": 0,
+    "new_encoder_VJP_calls": 0,
+    "new_gradients": 0,
+    "new_optimization_proposals": 0,
+    "complete_model_methods_per_route": {
+      "identity": 944,
+      "selected_overwrite": 1520,
+      "selected_residual_quarter": 1520,
+      "numeric_identity_text_head": 1088
+    }
+  },
+  "claims": {
+    "restoration_only": true,
+    "new_first_generation_supported": false,
+    "encoder_trained": false,
+    "free_STOP_global_optimum_claimed": false,
+    "CPU_price_calibrated": false,
+    "all_routes_reported": true,
+    "EVAL_used_for_selection": false,
+    "full_media_cold_verification_pending": true
+  }
+}
