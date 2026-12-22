@@ -119,7 +119,12 @@ def build_original(work, rustc, report):
     require(not target.exists() and not target.is_relative_to(ROOT), "fresh original dependency target")
     target.mkdir()
     env["CARGO_TARGET_DIR"] = str(target)
-    metadata = execute("original-metadata", [str(cargo), "metadata", "--format-version=1"],
+    # Metadata must select the same Types package and optional dependency graph
+    # as the original build whose emitted units are frozen below.
+    metadata = execute("original-metadata",
+                       [str(cargo), "metadata", "--format-version=1",
+                        "--manifest-path", str(original_root / "codex-rs/hepta-types/Cargo.toml"),
+                        "--no-default-features", "--features", "sha2/asm"],
                        work, report, env, cwd=original_root / "codex-rs", timeout=180)
     frozen_dependencies.seal_lock(dependency_state)
     proofs.append(record(original_root / "codex-rs/Cargo.lock"))
