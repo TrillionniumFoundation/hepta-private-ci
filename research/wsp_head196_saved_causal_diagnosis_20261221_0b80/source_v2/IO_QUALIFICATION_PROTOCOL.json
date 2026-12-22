@@ -1,0 +1,39 @@
+{
+  "schema": "head196-io-only-qualification-v2",
+  "source": {
+    "bytes": 3423,
+    "sha256": "d16ef91aaa0066679c7ac361ba170868a3e6d345f8c52ed4a9f034518dd46e9f"
+  },
+  "diagnosis_protocol": {
+    "bytes": 4972,
+    "sha256": "c2f5f5b1e03d6a451493ed56d2505bf09f66e036de3c93574df9d0ee1baaadbc"
+  },
+  "fixture": "own-io-qualification\\n, tiny ZIP fixture.txt",
+  "scientific_payloads": 0,
+  "worlds": 0,
+  "Actor": 0,
+  "head": 0,
+  "fit": 0,
+  "DP": 0,
+  "PMF": 0,
+  "positive_checks": [
+    "preloaded pinned cp437",
+    "actual Reader archive/asset hash and bytes",
+    "nested Writer write/fsync",
+    "Writer.finish directory fsync",
+    "terminal inclusive length",
+    "full literal readback"
+  ],
+  "negative_checks": [
+    "unlisted private path",
+    "cp437 read after audit remains forbidden",
+    "output root without O_DIRECTORY"
+  ],
+  "resources": {
+    "cpu_soft": 10,
+    "cpu_hard": 12,
+    "alarm_wall": 20,
+    "H_wall": 30,
+    "MemoryMax": 268435456
+  }
+}

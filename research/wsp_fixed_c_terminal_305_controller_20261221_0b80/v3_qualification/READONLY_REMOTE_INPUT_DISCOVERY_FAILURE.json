@@ -1,0 +1,47 @@
+{
+  "schema": "fixedc305-readonly-remote-input-discovery-unresolved-v1",
+  "scope": "rg filename discovery only; no numerical/data decode or provider calls",
+  "job_id": "1a29b3cc0d2-d253-6d1b",
+  "job": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"rg --files /tmp/wsp0b80-six-arm-rog-v1 -g '*.zip' -g DATA_INTERFACE_PLAN.json\"\n    ],\n    \"created_unix_ms\": 1797900779730,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29b3cc0d2-d253-6d1b\",\n    \"idempotency_key\": \"wsp0b80-fixedc305-opaque-input-path-discovery-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29b3cc0d2-d253-6d1b\",\n    \"request_digest\": \"06c39db18983badb30a5e76827d725d35c333a45ae1516c00c812403af8fd15a\",\n    \"request_fingerprint\": 487406570528029403,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29b3cc0d2-d253-6d1b\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a29b3cc0d2-d253-6d1b\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "automatic_retry": false
+}
+

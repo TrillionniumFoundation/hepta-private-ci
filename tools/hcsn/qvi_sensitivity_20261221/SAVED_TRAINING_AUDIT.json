@@ -1,0 +1,468 @@
+{
+  "schema": "hcsn.qvi.saved-training-independent-audit.v1",
+  "client_date": "2026-12-21",
+  "audit_method": "independent Python saved-artifact arithmetic and byte audit; no model execution, forward, VJP, JVP, FD or retraining",
+  "auditor": "repository_audit agent",
+  "audit_passed": true,
+  "arithmetic_and_identity_checks": 77342,
+  "failures": [],
+  "model_executions_during_audit": 0,
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+      "bytes": 18313,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq",
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+      "bytes": 1526,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+      "bytes": 240715,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+      "sha256": "daa342cf10e57e2763bef366355a8ea4dacefc046cdef2967c624c5e4a798896",
+      "bytes": 12199,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+      "sha256": "edf41821178b2425b1274ed06962a0c07a273e04dc5b996da56ab8246d7bbcfb",
+      "bytes": 9345,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+      "sha256": "cb388c914a051e4eec95fe239ab23548ccf31006e3e881ad44a82de5cc87b6af",
+      "bytes": 18982,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "sha256": "b23015a2ba27fd0059d65ed01a9ca943a4d3e277eb6eb9b41d0eaa0241225c97",
+      "bytes": 4953,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_preflight.rs",
+      "sha256": "36b31a9b4f3a9e1b97beda7dc60b2afc9f307e48a128c64194115e047c977f90",
+      "bytes": 3856,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/PROTOCOL_TRAINING.json",
+      "sha256": "7e1951ed914ef0fb3e8be17fcef87a4d7c2e864d9f3974deb9a6de26a462bde0",
+      "bytes": 7495,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/PROTOCOL_TRAINING_HISTORY.md",
+      "sha256": "79f56482002f6882dd07b22dcda0b173680ec14bbd9ff9f0ccb40843172123c5",
+      "bytes": 1883,
+      "execution_manifest_match": true,
+      "current_repo_match": true
+    },
+    {
+      "path": "data/fit_inputs.bin",
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+      "bytes": 965859,
+      "execution_manifest_match": true,
+      "current_repo_match": null
+    },
+    {
+      "path": "data/ENCODING_RECEIPT.json",
+      "sha256": "648bd163de34fd89d28622c311d667d7ce2c5d81f6859f601b723e5040cb031f",
+      "bytes": 2178,
+      "execution_manifest_match": true,
+      "current_repo_match": null
+    },
+    {
+      "path": "data/RESTORE_RECEIPT.json",
+      "sha256": "9b49778b7bbd6abe39e5b3ac62c116d3836655cc3f6a95a6cbb34394cb6d1ea1",
+      "bytes": 1091,
+      "execution_manifest_match": true,
+      "current_repo_match": null
+    }
+  ],
+  "original_checkpoint_sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+  "development_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+  "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+  "preflight": {
+    "sample_source": "original fit",
+    "sample_index": 17,
+    "label": 2,
+    "rows_checked": 332,
+    "coordinates_checked": 166,
+    "body_coordinates": 76,
+    "head_coordinates": 90,
+    "fd_steps": [
+      1e-05,
+      1e-06
+    ],
+    "failed": 0,
+    "maximum_absolute_error_recomputed": 4.501995966993411e-09,
+    "maximum_scaled_error_recomputed": 4.311203900466541e-09,
+    "saved_absolute_arithmetic_max_difference": 0.0,
+    "saved_scaled_arithmetic_max_difference": 0.0,
+    "gate": 5e-06,
+    "passed": true,
+    "limit": "Audits saved analytic/FD values and acceptance arithmetic. Perturbed losses/logits are not saved, so finite-difference quotients are not independently re-derived from model runs."
+  },
+  "optimizer": {
+    "basis": "DCT-II first4 columns on76 body coordinates",
+    "independent_gram_max_absolute_error": 2.220446049250313e-16,
+    "head_frozen_coordinates": 90,
+    "eligible_training_examples": 1000,
+    "fit_source_examples": 5999,
+    "distinct_training_examples_used": 800,
+    "training_index_u32le_sha256": "99b56a2444b2a8b4893174e1dcc1136e930848a55417b2749d99247c7e8f4561",
+    "step_order": "(37*(step*32+position)+17)%1000",
+    "rule": "z_after=z_before-.01*mean_batch_projected_gradient",
+    "all_saved_scalar_updates_checked": 300,
+    "limit": "Saved batch objectives and gradient values are checked for finite values, cross-route agreement and update consistency, not independently rerun from inputs."
+  },
+  "routes": [
+    {
+      "route": "reverse",
+      "steps_checked": 25,
+      "sgd_scalar_updates_checked": 100,
+      "sgd_max_absolute_error": 0.0,
+      "z_continuity_max_absolute_error": 0.0,
+      "head_parameters_bitwise_changed": 0,
+      "body_parameters_bitwise_changed": 76,
+      "body_reconstruction_max_absolute_error": 0.0,
+      "predictions_checked": 1495,
+      "logits_checked": 14950,
+      "final_metrics_recomputed": {
+        "examples": 1495,
+        "mean_ce": 0.8830365916704414,
+        "correct": 1134,
+        "accuracy": 0.7585284280936455
+      },
+      "saved_row_ce_max_absolute_difference": 1.7763568394002505e-15,
+      "mean_ce_vs_summary_absolute_difference": 0.0,
+      "counters_verified": {
+        "updates": 25,
+        "training_examples": 800,
+        "evaluation_examples": 2990,
+        "retained_forward_examples": 800,
+        "omitted_forward_examples": 2990,
+        "vjp_examples": 800,
+        "jvp_directions": 0,
+        "fd_forward_examples": 0
+      },
+      "seconds": {
+        "setup": 0.024769531,
+        "initial_evaluation": 1.089217851,
+        "training": 1.257203984,
+        "final_evaluation": 1.075112405,
+        "route_total": 3.450078111,
+        "sum_step_seconds": 1.256969863,
+        "training_minus_step_sum": 0.00023412100000008707,
+        "route_total_minus_named_phases": 0.003774340000000098
+      }
+    },
+    {
+      "route": "jvp",
+      "steps_checked": 25,
+      "sgd_scalar_updates_checked": 100,
+      "sgd_max_absolute_error": 0.0,
+      "z_continuity_max_absolute_error": 0.0,
+      "head_parameters_bitwise_changed": 0,
+      "body_parameters_bitwise_changed": 76,
+      "body_reconstruction_max_absolute_error": 0.0,
+      "predictions_checked": 1495,
+      "logits_checked": 14950,
+      "final_metrics_recomputed": {
+        "examples": 1495,
+        "mean_ce": 0.8830365916704414,
+        "correct": 1134,
+        "accuracy": 0.7585284280936455
+      },
+      "saved_row_ce_max_absolute_difference": 1.7763568394002505e-15,
+      "mean_ce_vs_summary_absolute_difference": 0.0,
+      "counters_verified": {
+        "updates": 25,
+        "training_examples": 800,
+        "evaluation_examples": 2990,
+        "retained_forward_examples": 800,
+        "omitted_forward_examples": 2990,
+        "vjp_examples": 0,
+        "jvp_directions": 3200,
+        "fd_forward_examples": 0
+      },
+      "seconds": {
+        "setup": 0.011838406,
+        "initial_evaluation": 1.073341175,
+        "training": 2.751608548,
+        "final_evaluation": 1.117877681,
+        "route_total": 4.958473737,
+        "sum_step_seconds": 2.751380328,
+        "training_minus_step_sum": 0.00022821999999989018,
+        "route_total_minus_named_phases": 0.003807927000000433
+      }
+    },
+    {
+      "route": "central_fd",
+      "steps_checked": 25,
+      "sgd_scalar_updates_checked": 100,
+      "sgd_max_absolute_error": 0.0,
+      "z_continuity_max_absolute_error": 0.0,
+      "head_parameters_bitwise_changed": 0,
+      "body_parameters_bitwise_changed": 76,
+      "body_reconstruction_max_absolute_error": 0.0,
+      "predictions_checked": 1495,
+      "logits_checked": 14950,
+      "final_metrics_recomputed": {
+        "examples": 1495,
+        "mean_ce": 0.8830365916703683,
+        "correct": 1134,
+        "accuracy": 0.7585284280936455
+      },
+      "saved_row_ce_max_absolute_difference": 1.7763568394002505e-15,
+      "mean_ce_vs_summary_absolute_difference": 3.3306690738754696e-16,
+      "counters_verified": {
+        "updates": 25,
+        "training_examples": 800,
+        "evaluation_examples": 2990,
+        "retained_forward_examples": 0,
+        "omitted_forward_examples": 10190,
+        "vjp_examples": 0,
+        "jvp_directions": 0,
+        "fd_forward_examples": 6400
+      },
+      "seconds": {
+        "setup": 0.010927585,
+        "initial_evaluation": 1.0691943799999999,
+        "training": 5.229031688,
+        "final_evaluation": 1.082256868,
+        "route_total": 7.395399533,
+        "sum_step_seconds": 5.228735121,
+        "training_minus_step_sum": 0.0002965670000003584,
+        "route_total_minus_named_phases": 0.003989011999999903
+      }
+    }
+  ],
+  "trajectory": {
+    "rows_checked": 200,
+    "all_saved_fields_matched_to_step_csvs": true,
+    "original_gate": 1e-06,
+    "pairs": {
+      "jvp": {
+        "rows_checked": 100,
+        "failed": 0,
+        "max_path_gradient_absolute_error": 4.718447854656915e-16,
+        "max_path_gradient_scaled_error": 3.6208291486302345e-16,
+        "max_preupdate_z_absolute_error": 8.890457814381136e-18,
+        "max_preupdate_z_scaled_error": 8.877453751568634e-18,
+        "max_postupdate_z_scaled_error": 8.877453751568634e-18,
+        "first_step_gradient_max_scaled_error": 1.6132698203076567e-16,
+        "final_z_max_absolute_error": 6.071532165918825e-18,
+        "final_body_max_absolute_error": 2.7755575615628914e-17,
+        "final_body_max_scaled_error": 2.1474279187306957e-17,
+        "final_logits_max_absolute_error": 0.0,
+        "final_prediction_disagreements": 0,
+        "max_batch_ce_absolute_difference": 1.1102230246251565e-16,
+        "batch_correct_count_disagreements": 0
+      },
+      "central_fd": {
+        "rows_checked": 100,
+        "failed": 0,
+        "max_path_gradient_absolute_error": 1.0362563584997986e-10,
+        "max_path_gradient_scaled_error": 8.103087726878013e-11,
+        "max_preupdate_z_absolute_error": 3.2823054170461052e-12,
+        "max_preupdate_z_scaled_error": 3.25881435759342e-12,
+        "max_postupdate_z_scaled_error": 3.25881435759342e-12,
+        "first_step_gradient_max_scaled_error": 4.5925665887001444e-11,
+        "final_z_max_absolute_error": 2.7963204668468578e-12,
+        "final_body_max_absolute_error": 1.0200729150255938e-12,
+        "final_body_max_scaled_error": 7.971834006683849e-13,
+        "final_logits_max_absolute_error": 8.816281038548368e-12,
+        "final_prediction_disagreements": 0,
+        "max_batch_ce_absolute_difference": 7.567280135845067e-13,
+        "batch_correct_count_disagreements": 0
+      }
+    }
+  },
+  "initial_evaluation": {
+    "native_initial_summary": {
+      "examples": 1495,
+      "mean_ce": 0.88319864183285,
+      "correct": 1135,
+      "accuracy": 0.7591973244147158
+    },
+    "native_initial_logits_saved": false,
+    "independently_recomputed_native_initial_ce": false,
+    "historical_torch_logits_sha256": "fd39bbf532769494bf90e38c403e59051c1e5b54415d508e361f314def079505",
+    "historical_torch_logits_dtype": "float32",
+    "historical_torch_metrics_recomputed": {
+      "examples": 1495,
+      "mean_ce": 0.8831986290895822,
+      "correct": 1135,
+      "accuracy": 0.7591973244147158
+    },
+    "historical_torch_mean_ce_minus_native_summary": -1.2743267774339984e-08,
+    "historical_torch_vs_final_native_changes": {
+      "wrong_to_right": 2,
+      "right_to_wrong": 3,
+      "prediction_changes": 6,
+      "comparison_source": "historical FP32 Torch predictions, not freshly saved native initial logits"
+    }
+  },
+  "quality": {
+    "numerical_consistency_gate_passed": true,
+    "preregistered_performance_success_threshold": null,
+    "quality_success_established": false,
+    "development_ce_change_final_minus_initial_summary": -0.00016205016240866676,
+    "development_correct_change": -1,
+    "development_accuracy_change_percentage_points": -0.06688963210702559,
+    "joint_ce_and_accuracy_nonworsening_observed": false,
+    "joint_check_is_descriptive_not_a_retroactive_registered_gate": true,
+    "scope": "pretrained model rank-four body adaptation; previously exposed1495 development, not independent test or training from scratch",
+    "production_adoption": false
+  },
+  "operation_totals": {
+    "retained_forward_examples_including_preflight": 1601,
+    "omitted_forward_examples_including_preflight": 16834,
+    "all_primal_forward_examples_including_preflight": 18435,
+    "vjp_examples_including_preflight": 801,
+    "jvp_directions": 3200,
+    "fd_forward_examples_including_preflight": 7064,
+    "training_example_visits_all_routes": 2400,
+    "distinct_training_examples_shared_by_routes": 800,
+    "evaluation_example_visits_all_routes": 8970,
+    "optimizer_updates_all_routes": 75
+  },
+  "operation_accounting_note": "fd_forward_examples is a subset of omitted_forward_examples; derivative directions are not additional primal forward evaluations.",
+  "wall_time_accounting": {
+    "sum_route_total_seconds": 15.803951381000001,
+    "preflight_total_seconds": 0.539727869,
+    "preflight_internal_before_serialization_seconds": 0.537195264,
+    "internal_whole_process_before_summary_serialization_seconds": 16.347915565,
+    "internal_whole_minus_routes_and_preflight_seconds": 0.0042363149999999905,
+    "outer_pilot_wall_seconds": 16.353789931163192,
+    "outer_minus_internal_seconds": 0.005874366163190814,
+    "outer_pilot_cpu_seconds": 16.350601,
+    "build_wall_seconds": 3.1456614742055535,
+    "build_cpu_seconds": 3.9758539999999996,
+    "reported_children_max_rss_kib": 183188,
+    "rss_caveat": "Retained executor child high-water mark also equals build phase; not established as isolated training peak.",
+    "training_ratio_jvp_over_reverse": 2.1886731055729776,
+    "training_ratio_fd_over_reverse": 4.159254786453174,
+    "route_total_ratio_jvp_over_reverse": 1.4372062247491533,
+    "route_total_ratio_fd_over_reverse": 2.1435455358013487,
+    "limits": "Single deterministic serial order reverse,jvp,central_fd; no randomized timing repeats. Route totals exclude compilation, transfer/orchestration and cross-route aggregation."
+  },
+  "execution_identity": {
+    "completed_training_job_id": "1a29b4a8f2d-d253-6e33",
+    "evidence_archive_sha256": "504a0d139bd93e9ec818eea8c1370e5929a50ed94d9f74d5a430c99dfdbe9ba9",
+    "input_archive_sha256": "fbfa8a6709cc713174c96eb3ea336727dcba48a03d2f31fa77d743146a58d76a",
+    "retained_build_exit_code": 0,
+    "retained_pilot_exit_code": 0,
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "separate_old_4sin_full_vjp_job": {
+      "job_id": "1a29b3eaaf8-d253-6d3b",
+      "request_key": "hcsn-qvi-adjoint-da8d4b2d-r2",
+      "status": "unknown",
+      "passed_claimed": false,
+      "diagnostic_job_id": "1a29b4094c3-d253-6d5b",
+      "diagnostic_reported_completed": true,
+      "diagnostic_parent_report": "r2 directory and systemd unit not found",
+      "cancellation_state": "cancel_unknown",
+      "termination_confirmed": false,
+      "relation": "Different workload/job. This real-fit17 CE preflight does not close or relabel its execution status.",
+      "status_basis": "Parent supplied job IDs and diagnostic status; no independent completed workload receipt for the old job is included in this saved-training evidence."
+    }
+  },
+  "supplied_artifacts": [
+    {
+      "file": "PREFLIGHT_RESULTS.json",
+      "bytes": 483,
+      "sha256": "ca7e219393e4d02ec2442a0eec082f38c5dfbb2fcc314dcd8525632aabe8a15f"
+    },
+    {
+      "file": "PROTOCOL_TRAINING.json",
+      "bytes": 7495,
+      "sha256": "7e1951ed914ef0fb3e8be17fcef87a4d7c2e864d9f3974deb9a6de26a462bde0"
+    },
+    {
+      "file": "TRAINING_RESULTS.json",
+      "bytes": 5352,
+      "sha256": "41780ea1313ae5155b818d30db00535b1a49ced05e801521c8c9bafa041afd2c"
+    },
+    {
+      "file": "central_fd_final.hcsnq",
+      "bytes": 1526,
+      "sha256": "4b3b1c4cfa4d676354ccf220ed72661a6f5000e8f64b06adc135eb5cfd6c445d"
+    },
+    {
+      "file": "central_fd_final_predictions.csv",
+      "bytes": 351184,
+      "sha256": "b1b9b1d45b29269ce21691d7fdc80640a3882f4a1d1932453d7150f4c2569e7d"
+    },
+    {
+      "file": "central_fd_steps.csv",
+      "bytes": 7938,
+      "sha256": "16fdd450ff77175319d25d516bb29e5b0ae37198c9e322a867d6013e8b8f8a16"
+    },
+    {
+      "file": "jvp_final.hcsnq",
+      "bytes": 1526,
+      "sha256": "3e6bbe04862ff95402f750fc437f3e338a18088e477c4297e2b27746839439e2"
+    },
+    {
+      "file": "jvp_final_predictions.csv",
+      "bytes": 351257,
+      "sha256": "2351abbf58ee61eb75fdc6048e5ffcff6157884156f19dc08bb0915a18c0de30"
+    },
+    {
+      "file": "jvp_steps.csv",
+      "bytes": 7774,
+      "sha256": "7d5721306e4c08669460265748d666cdc4efff9a68480c01c0a7fe730e8339f0"
+    },
+    {
+      "file": "rawchecks.csv",
+      "bytes": 38231,
+      "sha256": "091fc76cdac73b94edac25a5731dc9d3c7d841f3d4d699e0bbd7513d5748d082"
+    },
+    {
+      "file": "reverse_final.hcsnq",
+      "bytes": 1526,
+      "sha256": "ba903d75984f30a28c1817e4eda9a362f399eb94115b4ec571358a3b4414c7c7"
+    },
+    {
+      "file": "reverse_final_predictions.csv",
+      "bytes": 351257,
+      "sha256": "2351abbf58ee61eb75fdc6048e5ffcff6157884156f19dc08bb0915a18c0de30"
+    },
+    {
+      "file": "reverse_steps.csv",
+      "bytes": 7887,
+      "sha256": "94a95719bdd374aadcfa7e331d7ca49e7c91a284c2f9d005dda6d12ed6b1deb3"
+    },
+    {
+      "file": "trajectory_comparisons.csv",
+      "bytes": 70371,
+      "sha256": "7e9c23442f51b1f6b64a08c99a52723e4093a45b8cea30456fdc2ccd7088b6da"
+    }
+  ],
+  "supplied_result_artifacts_unchanged": true,
+  "audit_elapsed_seconds": 1.2169235110000045
+}

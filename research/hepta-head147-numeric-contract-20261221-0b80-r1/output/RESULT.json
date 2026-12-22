@@ -1,0 +1,261 @@
+{
+  "actual_checkpoint_or_producer_qualification": false,
+  "actual_profile": {
+    "byteorder": "little",
+    "float_mant_dig": 53,
+    "float_max_exp": 1024,
+    "float_min_exp": -1021,
+    "float_radix": 2,
+    "float_rounds": 1,
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python_binary_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+    "python_executable": "/usr/bin/python3",
+    "python_realpath": "/usr/bin/python3.13",
+    "python_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+  },
+  "continuous_surrogate_optimality_only": true,
+  "counts": {
+    "DP": 0,
+    "check_cases_completed": 12,
+    "encoder": 0,
+    "float_additions_attempted": 5,
+    "float_additions_completed": 5,
+    "fraction_to_float_attempted": 2,
+    "fraction_to_float_completed": 2,
+    "model_forward": 0,
+    "native_hia_calls": 0,
+    "new_worlds": 0,
+    "optimizer_iterations": 0,
+    "qp_point_checks_attempted": 7,
+    "qp_point_checks_completed": 7,
+    "random_draws": 0
+  },
+  "cpu_seconds_before_outputs": 0.852814,
+  "event_id": "wsp0b80-head147-numeric-contract-toy-v1",
+  "failure": null,
+  "guarded_wall_seconds_before_outputs": 0.6594795239998348,
+  "maxrss_kib_before_outputs": 20096,
+  "one_cpu_affinity": [
+    0
+  ],
+  "protocol_sha256": "dead8b90d5797bbe2b377f1547914638a799bf4a279d9276890ca991c9c699d3",
+  "rows": [
+    {
+      "actual_checkpoint_claim": false,
+      "actual_parent_argmax": 1,
+      "actual_words": {
+        "action1": "3c90000000000000",
+        "candidate_action0": "3ca0000000000000",
+        "parent_action0": "0000000000000000",
+        "rounded_half_min_subnormal": "0000000000000000",
+        "rounded_radius_candidate": "3ff0000000000001"
+      },
+      "check_passed": true,
+      "exact_action0": "1/9007199254740992",
+      "id": "binary64_sequential_sum_parent_argmax",
+      "ideal_parent_argmax": 0
+    },
+    {
+      "actual_candidate_gap_exact": "-1/18014398509481984",
+      "candidate_argmax": 0,
+      "check_passed": true,
+      "delta": "0",
+      "error_difference": "-1/9007199254740992",
+      "id": "observed_gap_error_identity",
+      "observed_parent_gap_exact": "1/18014398509481984",
+      "same_producer_claim": false
+    },
+    {
+      "check_passed": true,
+      "exact_observed_gap": "9007199254740993/9007199254740992",
+      "id": "rounded_observed_gap_extra_term",
+      "missing_term": "1/9007199254740992",
+      "rounded_gap_word": "3ff0000000000000"
+    },
+    {
+      "check_passed": true,
+      "exact_margin": "1/404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568",
+      "exact_strict_guard_accepts_zero_gap": false,
+      "id": "strict_tie_half_min_subnormal",
+      "parent_anchor_index": 1,
+      "rounded_margin_word": "0000000000000000",
+      "rounded_nonstrict_guard_accepts_zero_gap": true,
+      "unsafe_smaller_index": 0,
+      "zero_gap_first_legal_winner": 0
+    },
+    {
+      "check_passed": true,
+      "continuous_point_in_ball": true,
+      "id": "stored_f64_radius_is_independent",
+      "parent_word": "3ff0000000000000",
+      "planned_delta": "3/18014398509481984",
+      "radius_squared": "9/324518553658426726783156020576256",
+      "stored_delta": "1/4503599627370496",
+      "stored_delta_squared": "1/20282409603651670423947251286016",
+      "stored_point_in_ball": false
+    },
+    {
+      "D": "1/2",
+      "P": "1/2",
+      "algebra_gap": "0",
+      "check_passed": true,
+      "distance_squared_upper": "0",
+      "dual_feasible": true,
+      "id": "qp_exact_optimum_2d",
+      "known_optimum_distance_squared": "0",
+      "known_optimum_objective": "1/2",
+      "optimality_gap_upper": "0",
+      "primal_feasible": true,
+      "qualifies_primal_dual_bound": true,
+      "residual_gap": "0",
+      "slack": [
+        "0",
+        "2",
+        "0"
+      ],
+      "stationarity_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "D": "1/2",
+      "P": "13/16",
+      "algebra_gap": "5/16",
+      "check_passed": true,
+      "distance_squared_upper": "5/8",
+      "dual_feasible": true,
+      "id": "qp_feasible_positive_gap_2d",
+      "known_optimum_distance_squared": "1/8",
+      "known_optimum_objective": "1/2",
+      "optimality_gap_upper": "5/16",
+      "primal_feasible": true,
+      "qualifies_primal_dual_bound": true,
+      "residual_gap": "5/16",
+      "slack": [
+        "1/4",
+        "7/4",
+        "0"
+      ],
+      "stationarity_residual": [
+        "1/4",
+        "-1/4"
+      ]
+    },
+    {
+      "D": "1/2",
+      "P": "5/16",
+      "algebra_gap": "-3/16",
+      "check_passed": true,
+      "distance_squared_upper": null,
+      "dual_feasible": true,
+      "id": "qp_infeasible_primal_must_reject",
+      "known_optimum_distance_squared": null,
+      "known_optimum_objective": null,
+      "optimality_gap_upper": null,
+      "primal_feasible": false,
+      "qualifies_primal_dual_bound": false,
+      "residual_gap": "-3/16",
+      "slack": [
+        "-1/4",
+        "7/4",
+        "1/2"
+      ],
+      "stationarity_residual": [
+        "-1/4",
+        "-1/4"
+      ]
+    },
+    {
+      "D": "-3/2",
+      "P": "1/2",
+      "algebra_gap": "2",
+      "check_passed": true,
+      "distance_squared_upper": null,
+      "dual_feasible": false,
+      "id": "qp_negative_dual_must_reject",
+      "known_optimum_distance_squared": null,
+      "known_optimum_objective": null,
+      "optimality_gap_upper": null,
+      "primal_feasible": true,
+      "qualifies_primal_dual_bound": false,
+      "residual_gap": "2",
+      "slack": [
+        "0",
+        "2",
+        "0"
+      ],
+      "stationarity_residual": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "D": "1/2",
+      "P": "1/2",
+      "algebra_gap": "0",
+      "check_passed": true,
+      "distance_squared_upper": "0",
+      "dual_feasible": true,
+      "id": "qp_negative_A_sign_1d",
+      "known_optimum_distance_squared": "0",
+      "known_optimum_objective": "1/2",
+      "optimality_gap_upper": "0",
+      "primal_feasible": true,
+      "qualifies_primal_dual_bound": true,
+      "residual_gap": "0",
+      "slack": [
+        "0"
+      ],
+      "stationarity_residual": [
+        "0"
+      ]
+    },
+    {
+      "D": "0",
+      "P": "0",
+      "algebra_gap": "0",
+      "check_passed": true,
+      "distance_squared_upper": "0",
+      "dual_feasible": true,
+      "id": "qp_zero_row_feasible",
+      "known_optimum_distance_squared": "0",
+      "known_optimum_objective": "0",
+      "optimality_gap_upper": "0",
+      "primal_feasible": true,
+      "qualifies_primal_dual_bound": true,
+      "residual_gap": "0",
+      "slack": [
+        "0"
+      ],
+      "stationarity_residual": [
+        "0"
+      ]
+    },
+    {
+      "D": "0",
+      "P": "0",
+      "algebra_gap": "0",
+      "check_passed": true,
+      "distance_squared_upper": null,
+      "dual_feasible": true,
+      "id": "qp_empty_set_zero_gap_must_reject",
+      "known_optimum_distance_squared": null,
+      "known_optimum_objective": null,
+      "optimality_gap_upper": null,
+      "primal_feasible": false,
+      "qualifies_primal_dual_bound": false,
+      "residual_gap": "0",
+      "slack": [
+        "-1"
+      ],
+      "stationarity_residual": [
+        "0"
+      ]
+    }
+  ],
+  "schema": "wsp.head147.numeric-contract.toy-result.v1",
+  "source_sha256": "04b37a357a5c693c9a47c269f1e5d60b924389fb3631c83752032907bf3bf3af",
+  "status": "QUALIFIED_SYNTHETIC_ONLY"
+}
