@@ -10,6 +10,7 @@ use codex_hepta_learning_ledger::RunStartAppendReceipt;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
+use codex_hepta_objective::ObjectiveCompileReceipt;
 use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
 
 /// Exact owner-selected Objective material for the canonical provider call.
@@ -20,6 +21,7 @@ pub struct AgentdPublishedObjectiveInputV1<'a> {
     pub(super) profile: &'a ObjectiveAdmissionProfileV1,
     pub(super) context: &'a ObjectiveAdmissionContextV1,
     pub(super) publication: &'a RunStartAppendReceipt,
+    pub(super) compiled: &'a ObjectiveCompileReceipt,
 }
 
 impl AgentdPublishedObjectiveInputV1<'_> {
@@ -41,5 +43,13 @@ impl AgentdPublishedObjectiveInputV1<'_> {
 
     pub fn publication(&self) -> &RunStartAppendReceipt {
         self.publication
+    }
+
+    /// The actual compiler result retained by the signed publication owner.
+    /// Action classes include the compiler's intrinsic abstain and each original
+    /// confirmation policy. This is an advisory legality input, not execution
+    /// permission, candidate support, task utility or a current model profile.
+    pub fn compiled_objective(&self) -> &ObjectiveCompileReceipt {
+        self.compiled
     }
 }

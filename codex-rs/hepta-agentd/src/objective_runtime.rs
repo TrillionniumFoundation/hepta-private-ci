@@ -178,6 +178,7 @@ impl ObjectiveRuntimeHost {
                         profile: &self.profile,
                         context: &publication.context,
                         publication: &publication.published.publication,
+                        compiled: &publication.published.objective,
                     })
                     .await?
                 {

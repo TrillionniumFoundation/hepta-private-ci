@@ -283,3 +283,6 @@ async fn invalid_signed_objective_never_reaches_published_input_provider() {
     );
     test.stop().await;
 }
+
+#[path = "objective_compiled_action_tests.rs"]
+mod compiled_actions;
