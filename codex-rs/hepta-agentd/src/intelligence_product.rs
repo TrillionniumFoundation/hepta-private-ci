@@ -99,6 +99,19 @@ use serde::Deserialize;
 use serde::Serialize;
 use tokio::time::timeout;
 
+#[path = "intelligence_memory_neuron.rs"]
+mod memory_neuron;
+pub use memory_neuron::AgentdCurrentMemoryNeuronV1;
+pub use memory_neuron::AgentdMemoryNeuronErrorV1;
+pub use memory_neuron::AgentdMemoryNeuronOwnerV1;
+use memory_neuron::MemoryNeuronObservation;
+
+#[path = "intelligence_memory_inputs.rs"]
+mod memory_inputs;
+pub use memory_inputs::AgentdIntelligenceMemoryInputsV1;
+pub(crate) use memory_inputs::AgentdIntelligenceOwnerInputsV2;
+use memory_inputs::CurrentMemoryStage;
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct IntelligenceAuthorityOwnerFileV1 {
@@ -241,6 +254,8 @@ struct AgentdOwnerPortsV1 {
     neural_config: Option<SparseConfig>,
     neural_tick: Option<SparseTick>,
     neural_previous: Option<Option<SparseCheckpoint>>,
+    current_memory: Option<CurrentMemoryStage>,
+    memory_observation: Option<MemoryNeuronObservation>,
     prompt_request: Option<OptimizationRequest>,
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
@@ -265,6 +280,8 @@ impl AgentdOwnerPortsV1 {
             neural_config: Some(value.neural_config),
             neural_tick: Some(value.neural_tick),
             neural_previous: Some(value.neural_previous),
+            current_memory: None,
+            memory_observation: None,
             prompt_request: Some(value.prompt_request),
             intuition_request: Some(value.intuition_request),
             context_request: Some(value.context_request),
@@ -414,6 +431,9 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some(source) = self.current_memory.take() {
+            return self.collect_current_memory(input, source);
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;
@@ -608,6 +628,7 @@ pub enum AgentdIntelligenceProductError {
     CandidateSetMismatch,
     Clock,
     InvalidAuthorityVerifier,
+    CurrentNeuron(AgentdMemoryNeuronErrorV1),
     Run(crate::AgentRunError),
 }
 
