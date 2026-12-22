@@ -1,0 +1,313 @@
+use pretty_assertions::assert_eq;
+use codex_hepta_types::CellRoleV1;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use crate::RoleQualificationOwnerErrorV1;
+use crate::RoleQualificationEvidenceOriginV1;
+use crate::RoleIndependentEvaluatorDispositionV1;
+
+use super::*;
+use crate::role_gates::CellRoleMetricKindV1;
+use codex_hepta_types::CellCapabilityProfileV1;
+use codex_hepta_types::CellPersistenceClassV1;
+use codex_hepta_types::CellStepStatusV1;
+use codex_hepta_types::CellUpdateModeV1;
+
+fn id(value: &str) -> StableId {
+    StableId::new(value).expect("stable id")
+}
+
+fn digest(seed: u8) -> Digest32 {
+    Digest32::of_bytes(&[seed])
+}
+
+fn definition() -> CellDefinitionV2 {
+    let role = CellRoleV1::MemoryRead;
+    let capability = CellCapabilityProfileV1 {
+        role,
+        observation_schema_digest: digest(1),
+        output_schema_digest: digest(2),
+        state_schema_digest: digest(3),
+        input_port_digest: digest(4),
+        output_port_digest: digest(5),
+        termination_port_digest: digest(6),
+        owner_module: id("hepta.memory.read.owner"),
+        persistence_class: CellPersistenceClassV1::Checkpointed,
+        update_mode: CellUpdateModeV1::InferenceOnly,
+        fallback_role: None,
+        objective_digest: digest(7),
+        resource_budget_digest: digest(8),
+        evaluation_profile_digest: digest(9),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    CellDefinitionV2 {
+        cell_id: id("cell.memory-read.1"),
+        generation: Generation::new(1).expect("generation"),
+        scope_digest: digest(10),
+        lineage_digest: digest(11),
+        role,
+        capability_profile: capability,
+        parameter_bundle_digest: digest(12),
+        state_schema_digest: digest(3),
+        port_abi_digest: digest(13),
+        owner_module: id("hepta.memory.read.owner"),
+        objective_digest: digest(7),
+        fallback_role: None,
+        evidence_owner: id("learning.eval.memory-read"),
+        authority: AuthorityPosture::DENY_ALL,
+    }
+}
+
+fn profile() -> CellRoleMetricProfileV1 {
+    CellRoleMetricProfileV1::standard_for_role(
+        CellRoleV1::MemoryRead,
+        digest(20),
+        digest(21),
+        digest(22),
+        digest(23),
+    )
+}
+
+fn metric_receipt(definition: &CellDefinitionV2) -> CellRoleMetricReceiptV1 {
+    let profile = profile();
+    let metrics = CellRoleMetricKindV1::standard_for_role(CellRoleV1::MemoryRead)
+        .iter()
+        .map(|kind| crate::role_gates::CellRoleMetricV1 {
+            kind: *kind,
+            unit: kind.unit(),
+            value: 1,
+            sample_count: 1,
+            observation_digest: digest(kind.tag()),
+        })
+        .collect();
+    CellRoleMetricReceiptV1 {
+        cell_id: definition.cell_id.clone(),
+        generation: definition.generation,
+        role: definition.role,
+        proposer_id: id("memory-read.proposer"),
+        evaluator_id: id("learning.eval.memory-read"),
+        profile_digest: profile.content_digest().expect("profile digest"),
+        baseline_digest: digest(21),
+        evaluation_window_digest: digest(23),
+        metrics,
+        evidence_digest: digest(24),
+        authority: AuthorityPosture::DENY_ALL,
+    }
+}
+
+struct FixtureOwner {
+    definition: CellDefinitionV2,
+}
+
+impl RoleQualificationOwnerV1 for FixtureOwner {
+    fn definition(&self) -> &CellDefinitionV2 {
+        &self.definition
+    }
+
+    fn reload_artifact(
+        &mut self,
+    ) -> Result<RoleQualificationArtifactReceiptV1, RoleQualificationOwnerErrorV1> {
+        Ok(RoleQualificationArtifactReceiptV1 {
+            cell_id: self.definition.cell_id.clone(),
+            generation: self.definition.generation,
+            role: self.definition.role,
+            definition_digest: self.definition.content_digest().expect("definition"),
+            artifact_digest: digest(30),
+            cas_receipt_digest: digest(31),
+            registry_receipt_digest: digest(32),
+            state_checkpoint_digest: digest(33),
+            reload_receipt_digest: digest(34),
+            origin: RoleQualificationEvidenceOriginV1::RepositoryQualification,
+            authority: AuthorityPosture::DENY_ALL,
+        })
+    }
+
+    fn step(
+        &mut self,
+        input_frontier_digest: Digest32,
+    ) -> Result<CellStepReceiptV1, RoleQualificationOwnerErrorV1> {
+        Ok(CellStepReceiptV1 {
+            cell_id: self.definition.cell_id.clone(),
+            generation: self.definition.generation,
+            scope_digest: self.definition.scope_digest,
+            role: self.definition.role,
+            capability_digest: self.definition.capability_digest().expect("capability"),
+            input_frontier_digest,
+            state_predecessor_digest: digest(35),
+            state_successor_digest: digest(36),
+            output_digest: digest(37),
+            uncertainty_ppm: 1,
+            ood_ppm: 2,
+            resource_receipt_digest: digest(38),
+            evidence_digest: digest(39),
+            status: CellStepStatusV1::Accepted,
+            authority: AuthorityPosture::DENY_ALL,
+        })
+    }
+
+    fn exercise_fault(
+        &mut self,
+        kind: RoleQualificationFaultKindV1,
+    ) -> Result<RoleQualificationFaultReceiptV1, RoleQualificationOwnerErrorV1> {
+        Ok(RoleQualificationFaultReceiptV1 {
+            cell_id: self.definition.cell_id.clone(),
+            generation: self.definition.generation,
+            role: self.definition.role,
+            kind,
+            recovery_receipt_digest: digest(40),
+            rollback_receipt_digest: digest(41),
+            tombstone_receipt_digest: digest(42),
+            no_resurrection_witness_digest: digest(43),
+            recovered: true,
+            rollback_verified: true,
+            no_resurrection_verified: true,
+            origin: RoleQualificationEvidenceOriginV1::RepositoryQualification,
+            authority: AuthorityPosture::DENY_ALL,
+        })
+    }
+}
+
+#[test]
+fn harness_joins_owner_artifact_step_metrics_fault_and_evaluator() {
+    let definition = definition();
+    let harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut owner = FixtureOwner { definition };
+    let receipt = harness
+        .qualify(
+            &mut owner,
+            digest(50),
+            &metric_receipt(&harness.definition),
+            RoleQualificationFaultKindV1::CheckpointRestart,
+            digest(51),
+        )
+        .expect("qualification receipt");
+    assert_eq!(receipt.role, CellRoleV1::MemoryRead);
+    assert_eq!(
+        receipt.origin,
+        RoleQualificationEvidenceOriginV1::RepositoryQualification
+    );
+    assert!(receipt.validate().is_ok());
+    assert!(!receipt.content_digest().is_zero());
+}
+
+#[test]
+fn harness_rejects_owner_definition_mismatch() {
+    let definition = definition();
+    let harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut owner = FixtureOwner {
+        definition: {
+            let mut value = definition;
+            value.generation = Generation::new(2).expect("generation");
+            value
+        },
+    };
+    let result = harness.qualify(
+        &mut owner,
+        digest(50),
+        &metric_receipt(&harness.definition),
+        RoleQualificationFaultKindV1::ArtifactReload,
+        digest(51),
+    );
+    assert_eq!(
+        result,
+        Err(RoleQualificationErrorV1::Binding("owner definition"))
+    );
+}
+
+#[test]
+fn target_host_origin_does_not_create_acceptance_flag() {
+    let definition = definition();
+    let mut owner = FixtureOwner { definition };
+    let artifact = owner.reload_artifact().expect("artifact");
+    assert_eq!(
+        artifact.origin,
+        RoleQualificationEvidenceOriginV1::RepositoryQualification
+    );
+    assert!(!artifact.content_digest().is_zero());
+    // The receipt shape intentionally has no production/retention bit.
+    let fields = format!("{artifact:?}");
+    assert!(!fields.contains("production_qualified"));
+}
+
+#[test]
+fn typed_independent_evaluator_path_binds_pre_evaluator_evidence() {
+    let definition = definition();
+    let harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut evidence_owner = FixtureOwner {
+        definition: definition.clone(),
+    };
+    let input = digest(50);
+    let artifact = evidence_owner.reload_artifact().expect("artifact");
+    let step = evidence_owner.step(input).expect("step");
+    let metric = metric_receipt(&definition);
+    let fault = evidence_owner
+        .exercise_fault(RoleQualificationFaultKindV1::Rollback)
+        .expect("fault");
+    let evaluated_receipt_digest = harness
+        .evidence_bundle_digest(&artifact, &step, &metric, &fault)
+        .expect("evidence digest");
+    let evaluator = RoleIndependentEvaluatorReceiptV1 {
+        cell_id: definition.cell_id.clone(),
+        generation: definition.generation,
+        role: definition.role,
+        evaluator_id: id("independent.observer"),
+        proposer_id: id("memory-read.proposer"),
+        evaluated_receipt_digest,
+        disposition: RoleIndependentEvaluatorDispositionV1::InsufficientEvidence,
+        evidence_digest: digest(52),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    let mut owner = FixtureOwner { definition };
+    let receipt = harness
+        .qualify_with_independent_evaluator(
+            &mut owner,
+            input,
+            &metric,
+            RoleQualificationFaultKindV1::Rollback,
+            &evaluator,
+        )
+        .expect("typed evaluation");
+    assert_eq!(receipt.evaluator_receipt_digest, evaluator.content_digest());
+}
+
+#[test]
+fn typed_independent_evaluator_rejects_self_evaluation() {
+    let definition = definition();
+    let harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut evidence_owner = FixtureOwner {
+        definition: definition.clone(),
+    };
+    let input = digest(50);
+    let artifact = evidence_owner.reload_artifact().expect("artifact");
+    let step = evidence_owner.step(input).expect("step");
+    let metric = metric_receipt(&definition);
+    let fault = evidence_owner
+        .exercise_fault(RoleQualificationFaultKindV1::Rollback)
+        .expect("fault");
+    let evaluator = RoleIndependentEvaluatorReceiptV1 {
+        cell_id: definition.cell_id.clone(),
+        generation: definition.generation,
+        role: definition.role,
+        evaluator_id: id("memory-read.proposer"),
+        proposer_id: id("memory-read.proposer"),
+        evaluated_receipt_digest: harness
+            .evidence_bundle_digest(&artifact, &step, &metric, &fault)
+            .expect("evidence digest"),
+        disposition: RoleIndependentEvaluatorDispositionV1::Retain,
+        evidence_digest: digest(53),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    let mut owner = FixtureOwner { definition };
+    let result = harness.qualify_with_independent_evaluator(
+        &mut owner,
+        input,
+        &metric,
+        RoleQualificationFaultKindV1::Rollback,
+        &evaluator,
+    );
+    assert_eq!(result, Err(RoleQualificationErrorV1::EvaluatorIsProposer));
+}
