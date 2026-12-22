@@ -1,28 +1,30 @@
 # Hepta Weight-Space Programming：实际检查点、权重编辑与全局价值研究
 
-## 当前结论：V89
+## 当前结论：V90
 
-**直接编辑已产生明确的局部能力变化，但 fresh GPT E3 仍未通过完整质量门。Hepta Neuron 最新的七个显式安全过滤器都改善了已曝光开发世界的混合收益与尾风险；把这些动作实现为实际共享权重、并证明独立端到端收益，仍是核心缺口。** 本轮新增真实 Pocket4 保存目标的最小秩证明，完成零新增列约束诊断，并继续处理 HIA 真实执行中暴露的版本契约差异。
+**Hepta Neuron已出现实际共享147权重的开发集改善：主分支11个直接编辑候选通过完整Actor，选中候选在177开发世界、两种法则上同时提高均值、降低总体尾损与调用。本分支精确定位了固定Q／八槽修复的状态冲突，完成实际F64 checkpoint正逆核验，并跑通同一HIA owner的一字修改和完整逆工件。fresh GPT E3仍未通过综合质量门；独立端到端优势与完整原生系统继续推进。**
 
 本版用户日历采用2026-12-20 America/New_York。设备回执与已有仓库中的12月21／22日时间原样保存，不把它们改成已在用户日历度过的时长。本研究持续推进推导、源码、实验和结果审查，没有建立每小时续研任务，也不以一个长时间计算作业代替研究；本版不声称已满足20小时持续运行或所有blocker闭合。
 
 | 主线 | 已得到的实际结果 | 当前结论 |
 |---|---|---|
-| Pocket4 HeptaTrader | 最近只读快照114完成、2失败、0运行；9,988 B adapter不变；指定实数层响应目标最小秩4 | 原rank2不能精确满足该层目标，未证明其近似能力不足 |
+| Pocket4 HeptaTrader | 新只读快照114完成、2失败、0运行；9,988 B adapter不变；可用内存低于8 GiB | 训练仍暂停；指定实数层响应目标最小秩4，端到端质量另验 |
 | 新GPT编辑E3 | 已知MLP支持上，一个新程序、一个候选、一次真实验证 | 原模板3→102/114，Arrow4→2/114；综合门失败 |
 | 同接受域Adam32 | 同父模型、支持、数据和评价；32步固定端点 | 原模板93/114，Arrow30/114；综合门通过 |
-| Neuron保留F64、八槽增广 | 原一次LP无候选；新18,251行审计中3,517个零新增列无单行障碍 | 下一步固定组合对偶，尚无全族不可行证明 |
+| Neuron保留F64、八槽增广 | 两条实际原行构成精确矛盾，对任意八槽实数幅度成立 | 此固定族已排除；原Q必要变化定位至96坐标，推进Q与语义槽联合修复 |
+| 主分支实际147编辑 | 11个V3候选通过原Actor，target_012开发均值约+0.00617/+0.00613 | 复用真实成功；不同父、目标和F64合同不替代本分支原约束 |
+| 实际checkpoint | 1138件归档全原字节；147项完整正逆一致 | 整网F32转换会改变保护表示，不能直接继承原F64质量 |
 | 主分支1024世界确认 | 512 IID＋512 OOD、两规律、预冻结直接与Adam端点 | 平均收益优势未排除零，尾部损失点估计增加 |
-| 全局NDU | 主分支12组任务约束图参考解完成；七过滤器混合均值及CVaR改善 | 控制容量、共享权重、费用及未见世界分别验证 |
-| HIA执行 | V4 18项、V5 15项构建测试通过；V5已过Core身份，停在proof报告契约 | 原worker缺现代selection字段，版本适配推进中，尚未patch |
+| 全局NDU | 四硬约束12组有限策略问题达到事前容差 | 全局风险上限已进入求解；共享权重、跨法则与真实费用继续验证 |
+| HIA执行 | V6构建13/13；同owner原评价接合后1inspect/1patch/2status/1restore成功 | 一字与完整逆工件闭合；完整3072写集和同候选实际质量继续验证 |
 
-上一轮完整V88已发布于[516e6562](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/516e6562fe0a9d36b5eb071d26a165d1a7fc25a6)。
+上一轮V89已发布于[38f3190a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/38f3190adaedca7dfee6f082d68e1430ff1bf055)。
 
 历史V87及全部早期结果保留于[固定6e17f2f版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6e17f2f1196207b942a70eac6adeda693497acac/qualification/wsp_current_checkpoint_study_20261218_6016/Hepta_Weight_Space_Programming_Research_20261218_ZH.md)。本版重组当前结论，避免继续叠加过时的“尚未执行”段落；历史失败、源码与工件没有被删除。
 
 ## 一、Pocket4：先确认当前训练到底在做什么
 
-本轮通过正常HeptaRuntime分别读取control、evaluation两个完整文件，并对当前adapter做完整file_info。当前控制状态仍为`HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE`，队列114完成、2失败、0运行、0准入。可用内存12,821,000,192 B已经超过8 GiB门槛；新的暂停原因是`HOST_FULL_MEMORY_PSI_PRESSURE`，full-memory PSI avg10=0.22、avg60=0.25。文件未建立具体工作负载与压力的因果关系，不能据进程排名认定其他任务是原因。[本轮实际复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/pocket4_readonly_v88/READONLY_FINDINGS_ZH.md)
+本轮通过正常HeptaRuntime分别读取control、evaluation完整文件，并对当前adapter做完整file_info。控制状态仍为 `HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE`，队列114完成、2失败、0运行、0准入。可用内存7,189,209,088 B，低于8 GiB门槛；当前阻塞为 `HOST_AVAILABLE_MEMORY_BELOW_8GIB`，full-memory PSI avg10／avg60均为0.06。上一轮12,821,000,192 B及PSI压力原因已不是本次状态。文件未证明资源压力来自哪个具体工作负载。[本轮原只读摘要](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/pocket4_readonly_v90/READONLY_FINDINGS_ZH.md)
 
 adapter大小9,988 B，完整SHA256为`94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`，与历史冻结对象一致。当前候选的controller登记仍为NO_FORWARD_TRIAL、future_observations=0；该旧字段不覆盖主分支另行封存的WATCH226 evaluation-only cohort。本轮没有重新读WATCH226逐行原件，因此也没有将其计入新的训练／选模数据。[主分支当前性范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a464d36b5caf5d6e3ac2f9697a2e714301f60ac4/research/wsp_pocket4_currentness_20261222_0b80/CURRENTNESS_RESULT_ZH.md)
 
@@ -58,6 +60,12 @@ OpenWSP将手工设计、一次基于激活的编辑与反馈搜索分开，其�
 Toolkit的保护门可以被反向、损害目标的补丁通过，说明几何可行性不能代替能力改善。GRPO研究则要求将输出格式与内容分开。在本项目中，对应的错误归因是把局部解析算子正确、读出MSE变小或全状态动作一致率变高，直接叫作根分布NDU提升。[主分支研究整合与来源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/main_a464/INTEGRATION_FINDINGS_ZH.md)
 
 新增原文核对继续区分方法：WISP在rollout之间由VLM写小控制器，其开发成本未包含全部最终评价；Theta的refinement使用梯度，权重重构不自动保能力；ALTER的闭式编辑接在梯度LoRA之后，整条方法不能称无训练。当前未新运行这些作者模型；WISP代码仍标Coming soon。[新增主要来源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/literature/NEW_PRIMARY_DEVELOPMENTS_ZH.md)
+
+V90进一步核对了[post-cutoff表格任务](https://arxiv.org/abs/2612.26234v1)、[HAR权重构造](https://arxiv.org/abs/2612.29121v1)、[Response Oracles](https://arxiv.org/abs/2612.26840v1)和[Physics-Guided天气编辑](https://arxiv.org/abs/2612.11187v1)。它们分别提示输入信息、表示等价和架构容量的混杂：表格论文的32例随机训练划分与每次50个无标签测试输入，不构成按时间外推的交易验证；HAR作者的传统训练仍优于三种LLM构造，能耗是估计量；Response Oracles讨论读取编码与功能等价，不是本项目已完成的对抗性实验。Tool Use的14模型与重复会话也不能当成相互独立的14次因果验证。[新增原论文与机制审查](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/literature/NEW_PRIMARY_AND_MECHANISTIC_FINDINGS_ZH.md)
+
+天气项目三个固定官方脚本已完整读取，两个提交返回空的原权重修改并新增残差模块，因此其质量不能直接归给固定参数支持内的编辑。SFNO脚本包含61次forward、两次ridge拟合；“无新增LLM”的组合器仍复用三个旧Agent候选及16个主成分，再作响应拟合。本文没有新跑天气模型，也不将后续组合器称作从零无LLM发现。[固定源码与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/literature/weather_source/PRIMARY_PROVENANCE.json)
+
+对表格项目固定原记录的独立离线复核，197项已发表舍入数值全部匹配；14个配对比较经Holm校正后均未小于0.05。九个真实任务上，WSP命名输入相对匿名输入平均AUC增量0.046454，未校正p=0.0078125、校正p=0.0859375；同评价行上直接LLM相对WSP增量0.043302，校正p=0.0546875。未显著不等于等效，任务均值也不是1,918条记录相互独立。保留和被替换的付费调用均计入：WSP合计作者API等价成本38.643238美元、直接LLM16.889796美元，均非本项目账单或硬件实测。此次只重算保存数据，0模型／训练／LLM调用，CPU约0.0372秒。[14项完整检验与成本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/tabular_saved_record_reanalysis/RESULT_REPORT_ZH.md)
 
 此前ALTER、AgentMimic等来源和各自复现范围继续见[V87原始来源表](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6e17f2f1196207b942a70eac6adeda693497acac/qualification/wsp_research_continuation_20261220_v87_6016/LATEST_CONTROL_PRIMARY_SOURCES_ZH.md)。所有尚为预印本、摘要级阅读、作者计划或待公开代码的项目保持其原状态，未转写为已同行评议或本项目已复现。
 
@@ -96,7 +104,9 @@ A+B已知worker wall合计238.4870秒，另有GPT编辑、两次交付失败、D
 
 E3的18个观测约束对896维方向最多秩18，至少留下878维零空间；正则与裁剪给出选定解，不赋予全局最优性或全部语义电路可识别性。平均背景保护也不等于逐点保护。[局部可观测性推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/math/E3_OBSERVABILITY_AND_SURROGATE_SCOPE_ZH.md)
 
-新E3的gate/up/down八子集已冻结：每片只取父字或原候选字，不再拟合、新GPT或挑最好，全部八臂报告四格式、PPL、恢复和交互。有限资格12/12通过；正式Colab返回AUTH_KEYRING_LOCKED，Kaggle评估三个配置候选均HTTP_ERROR，均未形成plan。D8当前完成0臂，正在独立准备RTX4060私有环境与精确版本缓存，保留T4设备差异。[正式资源结果与源码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/E3_eight_subsets/public_readiness/ACTUAL_READINESS_AND_SAVED_B_COUNTS_ZH.md)
+新E3的gate/up/down八子集已冻结：每片只取父字或原候选字，不再拟合、新GPT或挑最好，全部八臂报告四格式、PPL、恢复和交互。有限资格12/12通过；正式Colab返回AUTH_KEYRING_LOCKED，Kaggle评估三个配置候选均HTTP_ERROR，均未形成plan。D8当前仍完成0臂。后继RTX4060方案保留同一科学输入、评分、顺序及600秒／最多1248次forward，另立设备与依赖身份；同次000和最终恢复行为检验用于同设备配对，不把T4与4060的差异当作编辑效果。[正式资源结果与源码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/E3_eight_subsets/public_readiness/ACTUAL_READINESS_AND_SAVED_B_COUNTS_ZH.md)
+
+4060的私有环境尚未完成。v1在cuDNN公开wheel的单对象180秒边界停止；保留19个完整wheel和93,323,264 B前缀后，v2按已实测强ETag与Range只续缺失后缀。v2实际在213.0466秒以exit 2结束：首个故障是nvidia-curand的30秒socket读取超时，其余三条活动传输按原停止合同保留partial；不是600秒科学任务失败，也没有安装包、导入框架或加载模型。现在保留20个完整wheel及四个活动对象前缀，后继只做有界同对象续传。v1＋一次Range探针＋v2的已记录阶段wall合计601.0951秒、CPU21.4109秒、新网络payload836,095,702 B；较早元数据发现176.2771秒及控制／编辑器费用另记，均不能冒充GPU实验时长。[两次真实失败、可复用字节与费用范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/D8_environment_recovery/ACTUAL_SETUP_FAILURES_ZH.md)
 
 另一次只读原B的后验描述已完成：至少一种格式作者分正确106/114，四格式同时正确1/114，严格首行四格式同时正确0/114。全部1,026条保存生成纳入，7,767项检查通过，0新模型调用。这项after-only交集未替换原门，不能代替八组因果干预。
 
@@ -104,7 +114,21 @@ E3的18个观测约束对896维方向最多秩18，至少留下878维零空间�
 
 上一轮核对主分支a464d36b及其58提交、500变更路径，逐字绑定14件重点结果。1,024世界确认已经完成，旧版“仍在准备”不再适用。预冻结直接端点相对E6均值点增量为0.001909／0.001964，两规律主比较区间仍跨0；相对E6 pooled损失CVaR增加0.002837／0.002958，41／42个根发生退化。最坏世界根动作相同，后续一个Continuation分岔却造成约0.55收益损失。[更新审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/main_a464/INTEGRATION_FINDINGS_ZH.md)
 
-最新固定主分支2ffcf440比a464新增32提交、292路径，本轮完整绑定11件重点原文与结果。七个旧方向经预冻结联合门过滤后，177开发根均无期望支付负回归，混合均值和损失CVaR均严格改善；direct_q147均值增量约0.01707、CVaR变化约−0.00692。它们是显式动作表与父回退控制器，没有修复共享权重，也未证明加入生产费用后的NDU或未见世界收益。另一路把旧方向缩到约3.168×10^-11，真实producer153,968次缓存头调用发现全部动作不变。[最新完整整合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/main_2ff/INTEGRATION_FINDINGS_ZH.md)
+上一阶段固定主分支2ffcf440比a464新增32提交、292路径，已完整绑定11件重点原文与结果。七个旧方向经预冻结联合门过滤后，177开发根均无期望支付负回归，混合均值和损失CVaR均严格改善；direct_q147均值增量约0.01707、CVaR变化约−0.00692。它们是显式动作表与父回退控制器，没有修复共享权重，也未证明加入生产费用后的NDU或未见世界收益。另一路把旧方向缩到约3.168×10^-11，真实producer153,968次缓存头调用发现全部动作不变。[最新完整整合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/main_2ff/INTEGRATION_FINDINGS_ZH.md)
+
+### 最新主分支已获得实际共享147权重改善
+
+固定主分支`781e41f8f1dcfaf425004649ea9c114b1a8fdeca`相对2ff新增18提交。其QP V2有11个求解器成功候选，但真实F64 Actor各出现6至39个BAD，失败保留。V3只对同11个目标加入固定2^-30安全量，11个都通过76,984状态的Actor／缓存动作核对，并在177开发世界、两种法则下完成真实DP／PMF。它们修改Continuation三行及偏置共147个参数，已超出此前仅动作表过滤器的结果。[固定主分支原结果与合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/INTEGRATION_FINDINGS_ZH.md)
+
+原开发规则选中的target_012相对E6，在learned／independent两种法则上，均值分别增加0.0061705361／0.0061282784，总体损失CVaR分别下降0.0029381270／0.0028829059，调用分别减少0.0493245293／0.0493003008；11根均值提高、166根不变、无负均值根。但每种法则仍各有2根CVaR上升，最大约0.03，且均值仍比旧Adam低0.0014615464／0.0013415469。因此这是实际共享权重的开发改善，不是逐根尾部无退化或胜过Adam的结论。对原冻结的均值−γ总体损失−c调用目标，三个分量的方向可推出所有γ,c≥0下相对E6改善；加入未知生产费用则须重新计账。[全部指标与选择限制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/INTEGRATION_FINDINGS_ZH.md)
+
+V3实际消耗104次SLSQP、1,154,760次Actor forward和2430次唯一DP／PMF，CPU62.6930秒、wall64.3351秒；先前失败V2的CPU25.2640秒、wall26.5705秒另留。它使用额外的精确两法则信息，不能与Adam宣称同发现成本，也不能把此次E6父模型、F64、约0.629半径与本支R3／P196／八槽合同互换。
+
+### 对真实checkpoint做原字正逆核验
+
+本轮从固定原归档恢复1138件共12,315,092 B，全部原SHA一致，194个gzip记录在内存解析。147项原值／新值、完整模型正文及受保护字段都通过正逆重建；原改动平方范数约0.154283645257，低于该研究半径平方约0.395650899746。这里147个父Q值都可精确存为F32，147个新值均不能；与本分支原R3 Q没有一个精确F32是两份不同checkpoint的事实。另4177个受保护值只有48个精确F32，不能整网降精度后仍声称表示原字保持。[完整存储审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/qp_archive/STORAGE_AUDIT_FINDINGS_ZH.md)
+
+仅对Q头作F32舍入的保守动作差误差界，约为1.75×10^-7至2.04×10^-7，已超过V3的2^-30 guard约188至219倍，虽仍小于本支原2^-20阈值。这只说明当前通用上界不能认证该舍入，不是已经观测到F32 Actor失败；本轮没有构造F32候选或重跑模型。审计CPU2.3318秒、wall2.3495秒，0forward、梯度、QP及新选择。
 
 这解释了为什么解析算子正确并不充分：局部算子值要经过表示、动作解码、路径访问、终端支付和尾部聚合。原状态集合上平均误差小，不能保证候选实际访问的关键分岔正确。
 
@@ -114,7 +138,7 @@ E3的18个观测约束对896维方向最多秩18，至少留下878维零空间�
 | First-Passage / Reset | 转移与访问次数改变会放大局部误差；只看父访问不足 | 重新验证候选诱导转移、吸收／横截条件、费用与截断余量 |
 | Call / Put | 终端决策与Continuation三动作不是同一读出语义 | 保存真实动作映射和两通道支付，检查符号、排序及停止条件 |
 | Belief | 冻结终端排序造成可量化的不可消除缺口 | 分别测终端排序、概率校准、两规律收益及外部一致性 |
-| Continuation Q | 逐状态oracle不必能由共享147参数实现；少量后续分岔可主导根损失 | 可实现性先检、真实argmax再验、根占用和完整PMF共同评价 |
+| Continuation Q | 主分支已获147共享权重开发改善；本支固定原目标仍有精确可实现性障碍 | 保持父／目标／数值合同，联合Q与必要语义槽，真实argmax和完整PMF再验 |
 | NDU价值控制 | 均值改善可能损害pooled尾部；某些价格本就偏好立即STOP | 固定全局η、费用只计一次，显式声明完成要求和计算价格 |
 
 ### 保持F64父权重的八槽尝试已经实际运行
@@ -123,7 +147,13 @@ E3的18个观测约束对896维方向最多秩18，至少留下878维零空间�
 
 实际核心CPU4.3075秒、wall4.7518秒，包含915,173个固定Q精确乘积和2,682,897个原系数字扫描。32件原输出10,314,424 B及441帧已在原主机完成原字闭合，原归档身份单独保留；本地文件和远端归档不混称同一存储副本。两次正常Colab CPU评估遇到认证锁，Kaggle正常评估未就绪后，使用HeptaRuntime配置主机上的有界CPU执行，未伪称Colab产物。
 
-求解器infeasible是本次数值结果，**没有证明整个F32编辑族严格不可行**。后续保存行审计已实际完成：286页18,251行中3,517行新增列全零，全部无原单行障碍，九类障碍计数均0；其余14,734行非零。CPU约0.3053秒、wall约0.3180秒，0新点积、模型、求解器和候选。这排除了单个零新增列直接矛盾的解释，不能证明全部非零行联合可行。下一步只用保存行作一次固定对偶组合，以精确盒支持函数分别检查原约束与stored guard。[零列原结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/neuron_fkeep_zero_C_v90/RESULT_REPORT_ZH.md)、[对偶推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/math/BOX_SUPPORT_COMBINATION_DIAGNOSIS_ZH.md)。原数值失败、源码及原归档身份仍保留在V88交付。
+数值infeasible本身没有给出精确证明。随后保存行审计发现286页18,251行中3,517行新增列全零，全部无原单行障碍；其余14,734行非零。这个0新点积、模型、求解器和候选的结果保留，排除的是单个零新增列直接矛盾的解释。[原零列诊断的后续接合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/neuron_dual_v91/RESULT_REPORT_ZH.md)
+
+V91已从两个实际原行得到λ=(1/2,1/2)，新增列精确相消λᵀC=0，而原RHS加权和0.037878576237390195>0；两行都没有strict标记。因此，在固定原R3 Q和这八个语义槽的合同下，**任意实数幅度的z都不可能同时满足原目标**，不是只排除h=1或F32网格，也不是guard／tie造成的伪矛盾。一次数值寻找后以保存有理数核验，CPU约0.6384秒、wall0.8436秒；没有新模型或候选。这项限定族不可行结论不能推广成所有状态表示、Reset或全部网络架构都不可修复。[精确两行见证与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/neuron_dual_v91/RESULT_REPORT_ZH.md)
+
+V92将相同两行绑定回原147维Q，d=A₁+A₂的96个非零项只落在WAIT和READ各48个权重，两个偏置及REPAIR块均为零。它们是任务动作，不是交易Call／Put；两状态五个tap相同不意味着完整原表示相同。仅改这些偏置或REPAIR不能解除这一见证，局部最小Q变化下界也不是完整可行解。[原行、支持与原中心边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/neuron_two_row_v92/RESULT_REPORT_ZH.md)
+
+V93进一步把旧99行见证与当前335输入、99原行和λ逐字绑定：旧见证消去A，z=0时任意q均不可能完成同一完整目标；新见证消去C，固定原q时任意z也不可能。后继必须联合修改Q与八槽，不能再派一个已知无法通过全部原目标的q-only实验。按真实P196中心、固定B49和共享平方预算16计算，两个见证给出的合并必要成本0.0011546722397541148<16；原Q盒在d方向的支持5.200935006586885高于2^-20。它们仅没有排除联合域，**不是联合可行点、实际候选成本或可花掉的余量**。其他原行、盒、F32可存值和Actor仍待验证。唯一预算运算CPU约0.0964秒，0模型／求解器／候选，失败的首版字节binder也完整保留。[联合必要界与两份见证](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/neuron_joint_v93/RESULT_REPORT_ZH.md)
 
 ### Belief与Continuation贡献应按上界分解
 
@@ -168,9 +198,17 @@ F_\eta(\pi)=\mathbb E_\pi\left[R-\frac{\kappa}{1-\alpha}(-R-\eta)_+\right]-\kapp
 
 一次冻结的纯Fraction资格覆盖324组合，216可行、108预算不可行，672个顶点hinge等式与253个网格点全部通过；0模型、0梯度、0外部求解器，CPU约0.298秒。这验证有限数学实例，没有改变真实模型的负结果。[完整推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/math/COVERAGE_CONSTRAINED_POOLED_NDU_ZH.md)、[实际资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016/math/COVERAGE_QUALIFICATION_RESULT_ZH.md)
 
-主分支12个任务约束设置已在两个固定开发世界完成，最大有理上下界差4.484×10^-17。它同时约束收益、完成率及调用；高风险系数下完成任务而非STOP，低系数的某些最优混合仍使CVaR高于父。生产风险上限必须单独声明，共享权重可实现性尚未建立。[实际图参考解](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/main_2ff/INTEGRATION_FINDINGS_ZH.md)
+此前主分支12个三约束设置同时限制收益、完成率及调用，最大有理上下界差4.484×10^-17，但低风险系数的某些混合仍使CVaR高于父；这暴露了风险上限必须单列的具体缺口。[实际图参考解](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/main_2ff/INTEGRATION_FINDINGS_ZH.md)
+
+固定781e41已将总体CVaR上限加入第四个硬约束。两个开发世界、两种法则、κ∈{0,0.25,1}与c∈{0,0.01}的12个问题全部达到预先1e−9容差，最大上下界差约1.96646×10^-17。低风险learned实例均值从0.162340338升至0.223679826，调用从5.5降至1.497905024，完成率1，总体CVaR保持1.05；κ=1时可通过一次Call／Put终端完成，并非立即STOP。[四硬约束实际参考解](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/INTEGRATION_FINDINGS_ZH.md)
+
+该算法含Phase I和完整定价，实际18,366次DP、151,390个精确基本方程，CPU188.6036秒、并行wall95.5327秒。它允许在有限策略轨迹层混合，基本解至多五个确定策略；平均网络权重不等于这种策略混合，两种法则分别求最优也不等于一组共享权重已通过两种法则。它闭合的是这组有限问题的风险上限，实际权重承载、不可观测法则身份与生产成本仍开放。
 
 对过滤器压缩为权重，本轮进一步推导候选访问加权下界：父收益优势减候选运行费用残差，再减κ/尾质量乘共同阈值hinge残差。它计量近似承载误差，不以全状态动作准确率代替根价值。Reset、表示或法则改变须重新绑定核与值函数。[完整推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/math/SAFE_POLICY_TO_WEIGHT_OBJECTIVE_ZH.md)
+
+### 用反例决定结构增量，保留真实预算中心
+
+对原线性比较Aq+Cz≥b，若λᵀC=0，所有候选必须满足dᵀδq≥ρ，d=Aᵀλ；固定对称正定度量H且d≠0时，单见证最小平方成本为max(0,ρ)²/(dᵀH⁻¹d)。受保护子空间还要把H⁻¹投影到允许方向，投影后分母为零且ρ>0时，该支持无法修复。这个计算用于排除无效支持和给出必要成本，不能替代全部约束求解。旧99行与新两行分别要求两个不相交块变化，预算必须统一记作‖q−p_Q‖²+‖B_R3−p_B‖²+‖z‖²，不能重新以R3为免费中心。联合点还需原有向盒、F32存储和真实Actor检验。[完整容量修复推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/math/WITNESS_GUIDED_CAPACITY_REPAIR_ZH.md)
 
 ## 六、HeptaRuntime原生子系统：复用已有页核，闭合来源与质量链
 
@@ -192,8 +230,8 @@ flowchart TD
 | 层次 | 已有实质能力 | 仍需闭合 |
 |---|---|---|
 | 原字与页核 | 固定F32 scalar、v9页核，精确旧字／finite／全页检查 | 对应正式worker ABI与具体执行来源 |
-| 整写集owner | raw F32对象的整体reservation、候选与head CAS、完整逆恢复 | safetensors全容器、未编辑tensor及完整checkpoint身份 |
-| Rust来源接合 | V4 18项与V5 15项独立构建测试通过；canonical Core已实际通过 | 明确旧worker与新proof契约，完成正常生命周期 |
+| 整写集owner | raw F32整体reservation与head CAS；16364 B safetensors一字正逆全文件一致 | 同一事务的完整3072字写集与整体费用、未知边界 |
+| Rust来源接合 | V6 13项构建测试通过；V8同owner原评价与proof、measurements、receipt、cost接合成功 | 已闭合一字路径；完整3072事务仍需独立资格 |
 | 科学质量 | 已有冻结E3／Adam、Neuron原结果、解析预算与两规律价值工具 | 相同实际写回候选的模型及NDU验收 |
 | 自动采用／恢复 | 不可变产物及逆工件已有分层资格 | live指针、未知状态和生产质量的完整联合资格 |
 
@@ -205,6 +243,12 @@ V4真实构建产物为123,485,424 B，18项测试通过，build wall464.068秒�
 
 后继V5只修正canonical身份并完成构建，15/15针对性测试通过，build wall474.554秒。真实一字生命周期越过Core身份，在第一次hia_verify返回时被provider拒绝，wall34.8099秒、exit2；0emit、evaluate、patch和模型。原worker exit0、Core admission proved，完整4,481 B报告已取回。固定旧producer从不发native_selection_sha256，而新provider要求包括明确absence在内的精确摘要。后续准备以来源、完整profile和版本闭集限定旧协议适配；不删除现代校验、不填默认值、不改已装producer。[V5构建](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/HIA_build_v5/README_ZH.md)、[V5实际失败](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/HIA_failures/v5/FAILURE_REPORT_ZH.md)
 
+V6沿固定来源限定旧proof适配，13/13测试通过。真实生命周期已经执行原HIA评价，但客户端未创建evidence父目录，写回失败，参数调用仍0；V7只续接同一owner，原measurements读取异步accepted，而客户端错误要求同步返回，再以exit 2停止，没有重评或patch。两个失败及其实际成本都保留。[V6构建与V7/V8沿革](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/native_hia/owner_join_v7_v8/README_HIA_OWNER_JOIN_ZH.md)
+
+V8只观察原read job并续接相同owner，正常返回完整measurement、原receipt和费用证据，完成1次inspect、1次patch、2次status和1次restore。父safetensors与候选／逆工件均16364 B，逐字核对只在936、937、938三个字节发生预期变化，完整逆文件等于原父。V8 wall9.637261秒，三段驱动活跃wall合计66.943965秒；这不是包含所有等待、研发和先前构建的总费用。整个链0模型调用，未进行新的evaluate或生产权重发布。[同owner一字与完整逆工件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/native_hia/owner_join_v7_v8/README_HIA_OWNER_JOIN_ZH.md)
+
+该成功绑定的是legacy_evaluation_entry_v1，并非selected-release lease；对应catalog、worker、backend与完整请求身份均核对，不能迁移别的catalog的owner。单一F32存储字的机械变更通过，不代表effective BA或行为质量通过。现阶段明确保留UNQUALIFIED_PARTIAL_EDIT、NO_SCIENTIFIC_EVALUATION，完整3072资格及生产采用均为false。
+
 ### HIA原生化的准确边界
 
 a467的页核与原字核为HIA；全对象owner仍有Python宿主，Rust支线提供容器和来源事务。`scalar_batch`在原实现中明确是prototype host extension，不能假装现成注册MCP。不同安装catalog、worker和backend之间不能复制旧lease或owner记录。
@@ -215,28 +259,30 @@ a467的页核与原字核为HIA；全对象owner仍有Python宿主，Rust支线�
 
 ## 七、当前剩余blocker与正在推进的闭合路径
 
-| Blocker | 已有证据／为何仍开着 | 当前具体推进 |
+| Blocker／已闭合子项 | 实际证据与边界 | 当前具体推进 |
 |---|---|---|
-| E3跨格式质量 | Arrow退化；后验四格式共同正确仅1/114 | 八子集冻结不变；云评估失败保留，独立准备4060运行 |
-| Neuron八槽可实现性 | 数值infeasible；3,517零列行均无单行障碍 | 组合对偶提案，区分原合同、子空间与guard |
-| 真实根策略质量 | 1024确认均值优势未排除0，存在大幅路径退化 | 保留最坏分岔，联合可实现性、候选占用与完整尾部；下一候选不能重用该集合充当盲测 |
-| 状态／Belief与Q耦合 | 冻结Belief仍留约6%上界缺口，Q共享表达有额外限制 | 利用动作门、终端排序与别名反例确定最小必要结构增量 |
-| NDU目标与完成要求 | 完成约束推导及12组实际参考解完成；七过滤器有收益 | 权重承载、独立法则和真实费用仍待验证 |
-| 正常HIA来源接合 | canonical Core已修复；V5实际停于旧proof报告缺字段 | 显式版本兼容、真实报告贯穿验证与新生命周期 |
-| 完整容器与整写集 | raw F32多页owner可复用，完整safetensors与正式authority未联合完成 | 复用页核与状态机，接完整容器envelope和真实来源 |
-| 云资源可用性 | D8正式Colab认证锁、Kaggle HTTP_ERROR，0plan | 正常operator主机私有4060环境；无GPU独占lease |
-| 生产能力收益 | 现有字节／数学／公开模型资格不能代替Pocket前瞻表现 | 在完整候选、数值与来源门后，使用明确独立质量合同评价 |
+| E3跨格式质量 | Arrow退化；后验四格式共同正确仅1/114 | 八子集全部保留；4060准备两次失败，0臂；有界同对象续传后正常执行 |
+| Neuron固定八槽族 | 精确两行排除固定Q下任意幅度八槽；旧99行另排除q-only | 此族可实现性问题已判定，改为同原目标的Q＋八槽联合求解；当前无可行点 |
+| 真实共享根策略质量 | 主分支147权重开发改善；旧1024确认优势未排除0，存在大幅路径退化 | 复用11个V3成功，不混用父／半径／guard；逐根尾部和独立确认仍需完整验证 |
+| 状态／Belief与Q耦合 | 冻结Belief仍留约6%上界缺口；新反例定位96个Q坐标 | 利用终端排序、互补见证和真实原中心预算确定最小结构增量 |
+| NDU目标与完成要求 | 四硬约束12组参考解通过，含总体CVaR上限 | 共享权重、跨法则共同控制、真实费用和实际任务接口仍开放 |
+| 正常HIA来源接合 | V6/V7失败后，V8同owner一字与完整逆工件已通过 | 一字来源接合已闭合；不扩写为全部写集或科学质量通过 |
+| 完整3072写集 | 16364 B safetensors单字正逆全文件一致 | 同一来源／成本／原子边界下完成全部3072字；随后验证同一写回候选质量 |
+| 云与本机资源 | Colab认证锁、Kaggle HTTP_ERROR；私有4060安装尚未完成 | 保留全部费用和partial，正常有界恢复；没有GPU独占lease |
+| 生产能力收益 | 现有字节／数学／公开模型资格不能代替Pocket前瞻表现 | 在完整候选、数值与来源门后，按明确独立质量合同评价 |
 
-这里的“闭合”以实际可核验结果为准：合格候选、严格范围内的不可行证明、已定位并修复的实现缺陷，或者明确的外部资源阻塞。没有把“写了计划”“提交了长作业”“跑通小夹具”算成全部目标完成。
+“闭合”以可核验的合格候选、限定范围内不可行证明或已修复实现缺陷为准。记录外部资源阻塞只是如实定位障碍，不能算目标完成；写计划、提交长作业或跑通小夹具也不替代完整科学与系统验收。
 
 ## 八、交付与复核入口
 
-本次[V89增量](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016)包含真实保存响应最小秩结果、语义atlas、零列诊断、原B后验跨格式描述、D8未执行状态及固定源、最新主分支11件原件、两项新推导、新论文主要来源、V4/V5真实失败、V5构建及最终数学独审。它没有新增成功模型或生产采用声明。
+本次V90增量包含Pocket4最新只读摘要、主分支781e41的147共享权重／四约束NDU／新训练对照整合、1138件实际checkpoint存储审计、V91至V93的精确见证和联合必要界、容量修复推导、新主要来源和表格197项重算、HIA V6/V7失败与V8同owner成功，以及D8私有环境两次真实失败的最小公开投影。来源保留固定提交及原字节身份；没有新增D8完成臂或生产采用声明。[本版最新主分支证据](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/INTEGRATION_FINDINGS_ZH.md)
+
+上一轮[V89增量](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016)包含真实保存响应最小秩结果、语义atlas、零列诊断、原B后验跨格式描述、D8未执行状态及固定源、最新主分支11件原件、两项新推导、新论文主要来源、V4/V5真实失败、V5构建及最终数学独审。它没有新增成功模型或生产采用声明。
 
 主要原件集中在[V88交付目录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v88_6016)：新GPT B的32件科学原输出与审计、直接对照的全部评分和成本、固定作者记录重算、Pocket4本轮公共摘要、联合Reset与完成约束推导、有限精确结果、主分支来源索引、HIA V3/V4最小构建复现包及失败沿革。C82完整原归档继续引用既有Git版本，不重复制造另一份“原始实验”；比较所需9件原输入另有精确字节投影。
 
 临时环境重建造成的丢失已显式区分：B原科学工件由同一原ZIP逐字恢复；新离线审计标为v2；根比较恢复旧两项已观测耗时字段后匹配原完整SHA，新的重算计时另存；新生成SVG保留新身份。没有重新运行模型来冒充旧记录恢复，也没有删去失败或负结果。
 
-公开SCAN更强训练对照已完成3,000次更新、40个checkpoint；官方开发选择仍选回父模型，既有257坐标WSP重放保留组合修复。原WSP测试输入曝光、发现成本和监督差异均保留，不能以公开实例替代fresh GPT或Pocket4实测。[强训练与限制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v89_6016/main_2ff/INTEGRATION_FINDINGS_ZH.md)
+公开SCAN历史五个强训练臂累计3000次更新、40个checkpoint选回父模型的结果保留。固定781e41新增2000条语法监督，两次各300步Adam、八次开发查询后选中学习率0.001的step300，组合集达到2556/2568，旧任务952/1000；原父分别0/2568和996/1000，旧257字WSP重放为2563/2568及996/1000。训练不再完全失败，但存在旧任务回退，且757,862个F32字改变；新数据、支持容量与已有测试曝光使它不构成同信息／同参数支持／同发现成本比较。684条训练／测试交集都正确，剩余1884条中1872条正确也已曝光，不能重命名为新盲测。新增训练CPU5875.2987秒、并行wall2948.0609秒；只用257支持训练的后继消融在该固定版本仍未完成。[新语法训练原结果及限制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/research/wsp-checkpoint-audit-20261217-77ebb/qualification/wsp_research_continuation_20261220_v90_6016/latest_main_781e41/INTEGRATION_FINDINGS_ZH.md)
 
 本研究当前支持的工程方向是：用解析结构和精确可实现性预检减少无效训练，让GPT生成可审查的局部编辑程序，并以真实行为、候选路径和全局价值来裁决。进一步的普遍能力提升、自主定位全部电路、最优共享权重及端到端成本优势，仍需要后续实际结果支持。
