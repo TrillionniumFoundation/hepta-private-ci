@@ -471,3 +471,6 @@ async fn registered_g2_training_returns_full_no_change_input_without_adopting() 
     assert_eq!(registered.version().unwrap(), version);
     assert_eq!(r.owner.registry().records().len(), 2);
 }
+
+#[path = "shared_ridge_detached_fit.rs"]
+mod detached_fit;

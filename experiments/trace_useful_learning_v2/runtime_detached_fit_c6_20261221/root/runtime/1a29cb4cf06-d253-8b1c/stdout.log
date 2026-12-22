@@ -1,0 +1,1479 @@
+{"command": ["/usr/bin/nice", "-n", "15", "/opt/homebrew/bin/just", "fix", "-p", "codex-hepta-agentd", "--locked", "--offline", "--allow-staged"], "cwd": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs", "env": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/target-c6-rust196-main", "TMPDIR": "/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/tmp", "GIT_NO_LAZY_FETCH": "1"}, "source_candidate_v2_manifest_sha256": "8bb907c5aac6847d5c89fa4c2278f030d726168ff25b6b68a42e62b6d4685305", "allow_staged_reason": "only the isolated validation Git index contains the frozen candidate; publisher is untouched", "start_unix_ns": 1797925425651877000}
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking getrandom v0.2.17 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/getrandom-0.2.17)
+    Checking gix-error v0.5.3
+    Checking rand_core v0.6.4
+    Checking ring v0.17.14
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking sha1 v0.10.6
+    Checking rustls-webpki v0.103.16
+    Checking rama-crypto v0.3.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+    Checking rustls v0.23.46
+    Checking tokio-rustls v0.26.4
+    Checking hyper-rustls v0.27.7
+    Checking codex-utils-absolute-path v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/absolute-path)
+    Checking reqwest v0.12.28
+    Checking codex-utils-rustls-provider v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/rustls-provider)
+    Checking rama-tls v0.3.0
+    Checking pagable v0.4.2 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/pagable-0.4.2-postcard-std)
+    Checking rama-http-types v0.3.0
+    Checking prodash v31.0.1
+    Checking gix-utils v0.5.3
+    Checking codex-http-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/http-client)
+    Checking rama-http-headers v0.3.0
+    Checking starlark_map v0.14.2
+    Checking starlark_syntax v0.14.2
+    Checking rama-http v0.3.0
+    Checking codex-utils-home-dir v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/home-dir)
+    Checking starlark v0.14.2 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+    Checking rama-http-core v0.3.0
+    Checking rama-http-backend v0.3.0
+    Checking codex-utils-cache v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/cache)
+    Checking rama-tls-rustls v0.3.0
+    Checking codex-utils-time v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/time)
+    Checking codex-network-proxy v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/network-proxy)
+    Checking codex-utils-image v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/image)
+    Checking codex-utils-path-uri v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/path-uri)
+    Checking codex-extension-items v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/items)
+    Checking codex-utils-redacted-string v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/redacted-string)
+    Checking gix-validate v0.13.2
+    Checking codex-utils-string v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/string)
+    Checking codex-async-utils v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/async-utils)
+    Checking gix-trace v0.3.2
+    Checking sha1dc v0.1.5
+    Checking gix-hash v0.28.1
+    Checking codex-execpolicy v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/execpolicy)
+    Checking gix-path v0.14.2
+    Checking gix-date v0.18.1
+    Checking gix-actor v0.44.1
+    Checking codex-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/protocol)
+    Checking gix-hashtable v0.18.1
+    Checking gix-parallel v0.50.1
+    Checking gix-object v0.66.1
+    Checking gix-fs v0.24.1
+    Checking gix-tempfile v26.0.1
+    Checking gix-chunk v0.10.2
+    Checking gix-lock v26.0.1
+    Checking gix-quote v0.10.2
+    Checking gix-sec v0.16.1
+    Checking gix-ref v0.69.1
+    Checking gix-commitgraph v0.42.0
+    Checking faster-hex v2.1.0
+    Checking gix-packetline v0.24.2
+    Checking gix-zlib v0.4.1
+    Checking gix-revwalk v0.38.0
+    Checking gix-command v0.12.2
+    Checking gix-url v0.40.1
+    Checking gix-pack v0.77.0
+    Checking gix-transport v0.62.0
+    Checking codex-utils-pty v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/pty)
+    Checking gix-shallow v0.15.1
+    Checking gix-glob v0.29.1
+    Checking gix-config-value v0.21.2
+    Checking gix-config v0.62.2
+    Checking gix-protocol v0.68.0
+    Checking gix-odb v0.87.0
+    Checking gix-traverse v0.64.0
+    Checking gix-revision v0.52.0
+    Checking gix-discover v0.57.1
+    Checking gix-diff v0.70.0
+    Checking gix-refspec v0.47.1
+    Checking gix v0.90.0
+    Checking headers v0.4.1
+    Checking tungstenite v0.27.0 (https://github.com/openai-oss-forks/tungstenite-rs?rev=4fffad30fe373adbdcffab9545e9e9bf4f2fc19f#4fffad30)
+    Checking cipher v0.4.4
+    Checking tonic v0.14.6
+    Checking tokio-tungstenite v0.28.0 (https://github.com/openai-oss-forks/tokio-tungstenite?rev=0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186#0e5b2d73)
+    Checking universal-hash v0.5.1
+    Checking codex-websocket-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/websocket-client)
+    Checking tonic-prost v0.14.3
+    Checking codex-file-system v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/file-system)
+    Checking codex-git-utils v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/git-utils)
+    Checking rustls-platform-verifier v0.7.0
+    Checking codex-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-client)
+    Checking reqwest v0.13.5
+    Checking aead v0.5.2
+    Checking codex-api v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-api)
+    Checking rand_chacha v0.3.1
+    Checking opentelemetry-proto v0.32.0
+    Checking rand v0.8.6
+    Checking tonic-types v0.14.6
+    Checking opentelemetry-http v0.32.0
+    Checking x25519-dalek v2.0.1 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/x25519-dalek-2.0.1-curve5)
+warning: unexpected `cfg` condition value: `bench`
+  --> third_party/x25519-dalek-2.0.1-curve5/src/lib.rs:18:13
+   |
+18 | #![cfg_attr(feature = "bench", feature(test))]
+   |             ^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `alloc`, `default`, `getrandom`, `precomputed-tables`, `reusable_secrets`, `serde`, `static_secrets`, and `zeroize`
+   = help: consider adding `bench` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `x25519-dalek` (lib) generated 1 warning
+    Checking codex-hepta-contracts v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-contracts)
+    Checking opentelemetry-otlp v0.32.0
+    Checking codex-otel v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/otel)
+    Checking codex-utils-path v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/path-utils)
+    Checking poly1305 v0.8.0
+   Compiling i18n-config v0.4.8 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/i18n-config-0.4.8)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p i18n-config -- --no-deps` to apply 2 suggestions)
+    Checking codex-shell-command v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/shell-command)
+    Checking codex-features v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/features)
+    Checking codex-model-provider-info v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/model-provider-info)
+    Checking salsa20 v0.10.2
+    Checking hmac v0.12.1
+    Checking codex-config v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/config)
+   Compiling i18n-embed-impl v0.8.4
+    Checking chacha20 v0.9.1
+    Checking rust-embed-utils v8.11.0
+   Compiling sqlx-core v0.9.0
+    Checking chacha20poly1305 v0.10.1
+   Compiling i18n-embed v0.16.0
+    Checking rust-embed v8.11.0
+    Checking pbkdf2 v0.12.2
+    Checking hkdf v0.12.4
+    Checking polyval v0.6.2
+   Compiling codex-windows-sandbox v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/windows-sandbox-rs)
+    Checking age-core v0.11.0
+   Compiling i18n-embed-fl v0.10.1
+    Checking sha3 v0.10.9
+    Checking ghash v0.5.1
+   Compiling sqlx-sqlite v0.9.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/sqlx-sqlite-0.9.0)
+    Checking scrypt v0.11.0
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+    Checking ctr v0.9.2
+    Checking aes v0.8.4
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+    Checking kem v0.3.0-pre.0
+    Checking age v0.11.5 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/age-0.11.5-i18n)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+   Compiling sqlx-macros-core v0.9.0
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+    Checking ml-kem v0.2.3
+    Checking aes-gcm v0.10.3
+    Checking codex-keyring-store v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/keyring-store)
+   Compiling codex-exec-server v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/exec-server)
+    Checking axum v0.8.8
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+    Checking codex-secrets v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/secrets)
+    Checking clatter v2.2.0
+   Compiling sqlx-macros v0.9.0
+    Checking codex-sandboxing v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/sandboxing)
+    Checking codex-exec-server-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/exec-server-protocol)
+    Checking aws-smithy-http-client v1.5.1
+    Checking aws-smithy-runtime v1.16.1
+    Checking sqlx v0.9.0
+    Checking crypto_secretbox v0.1.1
+    Checking codex-history v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/history)
+    Checking blake2 v0.10.6
+    Checking crypto_box v0.9.1 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/crypto_box-0.9.1-curve5)
+    Checking aws-runtime v1.10.0
+    Checking codex-state v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/state)
+    Checking codex-utils-template v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/template)
+    Checking codex-agent-identity v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/agent-identity)
+    Checking codex-workload-identity v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/workload-identity)
+    Checking codex-terminal-detection v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/terminal-detection)
+    Checking codex-login v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/login)
+    Checking oauth2 v5.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/oauth2-5.0.0-time)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo clippy --fix --lib -p oauth2 -- --no-deps` to apply 10 suggestions)
+    Checking codex-utils-output-truncation v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/output-truncation)
+    Checking codex-hepta-types v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-types)
+    Checking rmcp v3.9.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/rmcp-3.9.0-time)
+    Checking aws-sdk-sts v1.119.0
+    Checking aws-sdk-ssooidc v1.116.0
+    Checking aws-sdk-signin v1.27.0
+    Checking aws-sdk-sso v1.114.0
+    Checking codex-utils-plugins v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/plugins)
+    Checking codex-install-context v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/install-context)
+    Checking codex-plugin v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/plugin)
+    Checking aws-config v1.12.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/aws-config-1.12.0)
+    Checking sentry v0.46.1
+   Compiling codex-code-mode-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/code-mode-protocol)
+    Checking codex-collaboration-mode-templates v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/collaboration-mode-templates)
+    Checking codex-models-manager v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/models-manager)
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: `rmcp` (lib) generated 8 warnings
+    Checking codex-feedback v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/feedback)
+    Checking codex-aws-auth v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/aws-auth)
+    Checking codex-response-debug-context v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/response-debug-context)
+    Checking codex-model-provider v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/model-provider)
+    Checking codex-connectors v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/connectors)
+    Checking codex-code-mode v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/code-mode)
+    Checking codex-rmcp-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/rmcp-client)
+    Checking codex-exec-server-test-support v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/exec-server/tests/support)
+    Checking codex-diagnostics v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/diagnostics)
+    Checking codex-tools v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/tools)
+    Checking codex-context-fragments v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/context-fragments)
+    Checking codex-mcp v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-mcp)
+    Checking codex-file-search v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/file-search)
+    Checking codex-utils-cargo-bin v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/cargo-bin)
+    Checking codex-rollout v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/rollout)
+    Checking codex-extension-api v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/extension-api)
+   Compiling codex-experimental-api-macros v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-experimental-api-macros)
+   Compiling codex-app-server-protocol-noop-macros v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server-protocol-noop-macros)
+    Checking serde-saphyr v2.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/serde-saphyr-2.0.0)
+    Checking codex-app-server-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server-protocol)
+   Compiling codex-skills v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/skills)
+    Checking codex-utils-yaml v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/yaml)
+    Checking zip v9.1.3 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/third_party/zip-9.1.3)
+    Checking codex-hooks v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hooks)
+    Checking codex-apply-patch v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/apply-patch)
+    Checking codex-shell-escalation v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/shell-escalation)
+    Checking codex-utils-audio v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/audio)
+    Checking codex-prompts v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/prompts)
+    Checking codex-rollout-trace v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/rollout-trace)
+    Checking codex-agent-graph-store v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/agent-graph-store)
+    Checking codex-memories-read v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/memories/read)
+    Checking codex-utils-stream-parser v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/stream-parser)
+    Checking codex-hepta-cognitive-types v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-cognitive-types)
+    Checking codex-hepta-memory-retrieval v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-memory-retrieval)
+    Checking codex-hepta-prompt-registry v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-prompt-registry)
+    Checking codex-hepta-paths v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-paths)
+    Checking codex-hepta-kg v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-kg)
+    Checking codex-hepta-operations v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-operations)
+    Checking codex-hepta-cognitive-read v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-cognitive-read)
+    Checking codex-backend-openapi-models v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-backend-openapi-models)
+   Compiling codex-linux-sandbox v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/linux-sandbox)
+    Checking codex-backend-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/backend-client)
+    Checking codex-hepta-memory-federation v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-memory-federation)
+    Checking codex-hepta-memory v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-memory)
+    Checking codex-analytics v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/analytics)
+    Checking codex-core-plugins v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/core-plugins)
+    Checking codex-skills-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/skills)
+    Checking codex-thread-store v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/thread-store)
+    Checking codex-hepta-intuition v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-intuition)
+    Checking codex-arg0 v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/arg0)
+    Checking codex-hepta-learning-ledger v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-learning-ledger)
+    Checking codex-home v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/codex-home)
+    Checking codex-hepta-authbus v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-authbus)
+    Checking codex-core v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/core)
+    Checking codex-uds v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/uds)
+    Checking codex-hepta-evidence v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-evidence)
+    Checking codex-connectors-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/connectors)
+    Checking codex-utils-cli v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/cli)
+    Checking codex-hepta-governance v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/hepta-governance)
+    Checking codex-hepta-memory-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/hepta-memory)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+    Checking codex-file-watcher v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/file-watcher)
+    Checking codex-git-attribution v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/git-attribution)
+    Checking codex-hepta-prompt-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/hepta-prompt)
+    Checking codex-hepta-ndu v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-ndu)
+    Checking codex-hepta-wire v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-wire)
+    Checking codex-utils-json-to-toml v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/utils/json-to-toml)
+    Checking codex-hepta-intelligence-eval v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-intelligence-eval)
+    Checking codex-hepta-automation v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-automation)
+    Checking codex-hepta-fleet v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-fleet)
+    Checking codex-hepta-infer-core v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-infer-core)
+    Checking codex-hepta-neuron v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-neuron)
+    Checking codex-hepta-agent-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-agent-protocol)
+    Checking codex-hepta-context-compiler v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-context-compiler)
+    Checking codex-hepta-control-plane v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-control-plane)
+    Checking codex-hepta-prompt-optimizer v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-prompt-optimizer)
+    Checking codex-hepta-learning-artifacts v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-learning-artifacts)
+    Checking codex-hepta-objective v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-objective)
+    Checking codex-hepta-plasticity v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-plasticity)
+    Checking codex-hepta-intelligence v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-intelligence)
+    Checking codex-hepta-bellman-operator v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-bellman-operator)
+    Checking codex-hepta-cognitive-store v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-cognitive-store)
+    Checking codex-hepta-compact-engine v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-compact-engine)
+    Checking codex-memories-write v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/memories/write)
+    Checking codex-agent-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/agent)
+    Checking codex-queue-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/queue)
+    Checking codex-external-agent-migration v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/external-agent-migration)
+    Checking codex-app-server-transport v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server-transport)
+    Checking codex-history-notes-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/history-notes)
+    Checking codex-web-search-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/web-search)
+    Checking codex-cloud-config v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/cloud-config)
+    Checking codex-image-generation-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/image-generation)
+    Checking codex-memories-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/memories)
+    Checking codex-chatgpt v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/chatgpt)
+    Checking codex-goal-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/goal)
+    Checking codex-guardian-v2 v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/guardian-v2)
+    Checking codex-mcp-extension v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/ext/mcp)
+    Checking core_test_support v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/core/tests/common)
+    Checking codex-app-server v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server)
+    Checking codex-hepta-matrix-protocol v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-matrix-protocol)
+    Checking codex-hepta-supervisor v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-supervisor)
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:395:15
+    |
+395 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:438:15
+    |
+438 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:160:9
+    |
+147 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+160 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+161 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+162 |     pub restart_retry_at: Option<Instant>,
+163 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+164 |     pub restart_after_exit: bool,
+165 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+    Checking app_test_support v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server/tests/common)
+    Checking codex-app-server-client v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/app-server-client)
+    Checking codex-hepta-codex-adapter v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-codex-adapter)
+    Checking codex-hepta-agentd v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-agentd)
+       Fixed hepta-agentd/src/shared_ridge_readout_publication.rs (2 fixes)
+       Fixed hepta-agentd/src/compaction_checkpoint_host.rs (2 fixes)
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: this function has too many arguments (9/7)
+   --> hepta-agentd/src/cognitive_context_core.rs:107:1
+    |
+107 | / pub(super) async fn read_with_retrieval_context_and_learning(
+108 | |     store: &CognitiveStore,
+109 | |     owner: &AgentId,
+110 | |     body_generation: u64,
+...   |
+116 | |     request_id: Option<u64>,
+117 | | ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
+    | |________________________________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+    = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: this function has too many arguments (10/7)
+   --> hepta-agentd/src/cognitive_context_core.rs:506:1
+    |
+506 | / pub(crate) async fn revalidate_with_retrieval_context(
+507 | |     store: &CognitiveStore,
+508 | |     owner: &AgentId,
+509 | |     snapshot_digest: &str,
+...   |
+516 | |     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+517 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    | |________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+
+warning: this function has too many arguments (9/7)
+  --> hepta-agentd/src/cross_owner_terminal_validation.rs:25:1
+   |
+25 | / pub(super) fn validate(
+26 | |     request: &CrossOwnerTerminalReuseRequestV1,
+27 | |     recipient: &SharedExperienceUseV1,
+28 | |     recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
+...  |
+37 | |     CrossOwnerTerminalReuseErrorV1,
+38 | | > {
+   | |_^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+
+warning: large size difference between variants
+   --> hepta-agentd/src/intelligence_product.rs:584:1
+    |
+584 | / pub enum AgentdIntelligenceProductOutcomeV1 {
+585 | |     Ready(PreparedAgentdIntelligenceRunV1),
+    | |     -------------------------------------- the largest variant contains at least 1136 bytes
+586 | |     Abstained,
+    | |     --------- the second-largest variant carries no data at all
+587 | |     SlowPath,
+588 | | }
+    | |_^ the entire enum is at least 1136 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+    = note: `#[warn(clippy::large_enum_variant)]` on by default
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+585 -     Ready(PreparedAgentdIntelligenceRunV1),
+585 +     Ready(Box<PreparedAgentdIntelligenceRunV1>),
+    |
+
+warning: large size difference between variants
+   --> hepta-agentd/src/intelligence_product.rs:593:1
+    |
+593 | /  pub enum AgentdIntelligenceAdmittedOutcomeV1 {
+594 | |/     Ready {
+595 | ||         prepared: PreparedAgentdIntelligenceRunV1,
+596 | ||         run_receipt: crate::RunReceipt,
+597 | ||     },
+    | ||_____- the largest variant contains at least 1312 bytes
+598 | |      Abstained,
+    | |      --------- the second-largest variant carries no data at all
+599 | |      SlowPath,
+600 | |  }
+    | |__^ the entire enum is at least 1312 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+595 -         prepared: PreparedAgentdIntelligenceRunV1,
+595 +         prepared: Box<PreparedAgentdIntelligenceRunV1>,
+    |
+
+warning: large size difference between variants
+   --> hepta-agentd/src/intelligence_product.rs:722:1
+    |
+722 | / pub enum AgentdIntelligenceLedgerError {
+723 | |     Currentness(CanonicalIntelligenceError),
+    | |     --------------------------------------- the second-largest variant contains at least 40 bytes
+724 | |     Ledger(DurableLedgerError),
+725 | |     Indeterminate(PendingIntelligenceLedgerAppendV1),
+    | |     ------------------------------------------------ the largest variant contains at least 664 bytes
+726 | |     NotSelected,
+727 | |     InvalidOutcome,
+728 | | }
+    | |_^ the entire enum is at least 664 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+725 -     Indeterminate(PendingIntelligenceLedgerAppendV1),
+725 +     Indeterminate(Box<PendingIntelligenceLedgerAppendV1>),
+    |
+
+warning: the `Err`-variant returned from this function is very large
+   --> hepta-agentd/src/intuition_policy_service.rs:129:10
+    |
+ 37 | /     GenerationChangedAfterCommit {
+ 38 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+ 39 | |     },
+    | |_____- the variant `GenerationChangedAfterCommit` contains at least 616 bytes
+...
+ 42 | /     AdmissionFailedAfterPolicy {
+ 43 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+ 44 | |         source: Box<AgentdError>,
+ 45 | |     },
+    | |_____- the largest variant contains at least 624 bytes
+...
+129 |       ) -> Result<PreparedAgentdIntuitionDecisionV3, AgentdIntuitionServiceErrorV1> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: try reducing the size of `intuition_policy_service::AgentdIntuitionServiceErrorV1`, for example by boxing large elements or replacing it with `Box<intuition_policy_service::AgentdIntuitionServiceErrorV1>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+    = note: `#[warn(clippy::result_large_err)]` on by default
+
+warning: the `Err`-variant returned from this function is very large
+   --> hepta-agentd/src/intuition_policy_service.rs:158:10
+    |
+ 37 | /     GenerationChangedAfterCommit {
+ 38 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+ 39 | |     },
+    | |_____- the variant `GenerationChangedAfterCommit` contains at least 616 bytes
+...
+ 42 | /     AdmissionFailedAfterPolicy {
+ 43 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+ 44 | |         source: Box<AgentdError>,
+ 45 | |     },
+    | |_____- the largest variant contains at least 624 bytes
+...
+158 |       ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionServiceErrorV1> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: try reducing the size of `intuition_policy_service::AgentdIntuitionServiceErrorV1`, for example by boxing large elements or replacing it with `Box<intuition_policy_service::AgentdIntuitionServiceErrorV1>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+
+warning: this function has too many arguments (9/7)
+   --> hepta-agentd/src/plasticity_host.rs:725:1
+    |
+725 | / pub fn propose_agentd_plasticity_v1(
+726 | |     mut request: ParameterPlasticityProductRequestV1,
+727 | |     artifacts: &ArtifactRegistry,
+728 | |     ledger: &DurableLedger,
+...   |
+734 | |     now: u64,
+735 | | ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    | |_____________________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+
+warning: large size difference between variants
+  --> hepta-agentd/src/shared_ridge_readout_publication.rs:47:1
+   |
+47 | / pub enum SharedRidgeReadoutBuildOutcomeV3 {
+48 | |     /// Retain exact prepared rows even though no artifact is generated.
+49 | |     NoParameterChange(RidgeReadoutFittedCandidateV1),
+   | |     ------------------------------------------------ the second-largest variant contains at least 3120 bytes
+50 | |     Candidate(SharedRidgeReadoutCandidateV3),
+   | |     ---------------------------------------- the largest variant contains at least 4824 bytes
+51 | | }
+   | |_^ the entire enum is at least 4824 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+50 -     Candidate(SharedRidgeReadoutCandidateV3),
+50 +     Candidate(Box<SharedRidgeReadoutCandidateV3>),
+   |
+
+warning: large size difference between variants
+   --> hepta-agentd/src/shared_ridge_readout_state.rs:142:1
+    |
+142 | / pub(super) enum Event {
+143 | |     Bootstrap,
+144 | |     EpochAdvance,
+145 | |     Begin(Query),
+146 | |     Complete(StableId, Output),
+    | |     -------------------------- the second-largest variant contains at least 160 bytes
+...   |
+149 | |     AdoptG3(G3AdoptionRecordV1),
+    | |     --------------------------- the largest variant contains at least 688 bytes
+150 | | }
+    | |_^ the entire enum is at least 688 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+149 -     AdoptG3(G3AdoptionRecordV1),
+149 +     AdoptG3(Box<G3AdoptionRecordV1>),
+    |
+
+warning: `codex-hepta-agentd` (lib) generated 14 warnings
+    Checking codex-hepta-infer-worker-host v0.0.0 (/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1/source/codex-rs/hepta-infer-worker-host)
+warning: constant `MAX_EXECUTABLE_BYTES` is never used
+  --> hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs:14:7
+   |
+14 | const MAX_EXECUTABLE_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+   |       ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-infer-worker-host` (lib) generated 1 warning
+warning: method `learning` is never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:298:12
+    |
+ 47 | impl DriverHost {
+    | --------------- method in this implementation
+...
+298 |     pub fn learning(
+    |            ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `NeverReturns` is never constructed
+  --> hepta-agentd/tests/support/native_capture_observer.rs:24:5
+   |
+22 | pub(super) enum ObserverMode {
+   |                 ------------ variant in this enum
+23 |     Censored,
+24 |     NeverReturns,
+   |     ^^^^^^^^^^^^
+
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_driver") generated 3 warnings
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/shared_ridge_fixture.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+  = note: `#[warn(clippy::duplicate_mod)]` on by default
+
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/shared_ridge_restore_circuit_trust.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/terminal_publication_owner.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+
+warning: use of a disallowed method `sqlx::Connection::connect_with`
+   --> hepta-agentd/tests/support/shared_ridge_descendant.rs:349:26
+    |
+349 |     let mut connection = sqlx::SqliteConnection::connect_with(&options)
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Create SQLite connections through codex-state's sqlite shim.
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#disallowed_methods
+    = note: requested on the command line with `-D clippy::disallowed-methods`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:166:21
+    |
+166 |           let error = host
+    |  _____________________^
+167 | |             .load_readout_from_restore_v3(files, &changed_identity, &ledger, &owner, 50)
+168 | |             .await
+169 | |             .err()
+170 | |             .expect("invalid saved signature must be rejected by actual owners");
+    | |________________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:187:21
+    |
+187 |           let error = host
+    |  _____________________^
+188 | |             .load_readout_from_restore_v3(files, &identity, &ledger, &owner, 50)
+189 | |             .await
+190 | |             .err()
+191 | |             .expect("a real older registry snapshot cannot replace the current snapshot");
+    | |_________________________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:202:21
+    |
+202 |           let error = host
+    |  _____________________^
+203 | |             .load_readout_from_restore_v3(files, &identity, &ledger, &owner, 50)
+204 | |             .await
+205 | |             .err()
+206 | |             .expect("actual g2 payload cannot replace the original g3 payload");
+    | |_______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:215:21
+    |
+215 |           let error = result
+    |  _____________________^
+216 | |             .err()
+217 | |             .expect("revoked original or descendant grant must deny cold load");
+    | |_______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:414:9
+    |
+414 | /         stdout
+415 | |             .lines()
+416 | |             .find_map(|line| {
+417 | |                 line.split_once("READOUT_ARTIFACT_PROCESS_EVIDENCE ")
+418 | |                     .map(|(_, value)| value)
+419 | |             })
+420 | |             .expect("the actual child must emit its own result"),
+    | |________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_registered_consumer.rs:288:21
+    |
+288 |           let error = result
+    |  _____________________^
+289 | |             .err()
+290 | |             .expect("current old/new source withdrawal must deny actual g3 recovery");
+    | |_____________________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+  --> hepta-agentd/tests/support/shared_ridge_registered_process.rs:30:9
+   |
+30 | /         stdout
+31 | |             .lines()
+32 | |             .find_map(|line| {
+33 | |                 line.split_once("REGISTERED_READOUT_PROCESS_EVIDENCE ")
+34 | |                     .map(|(_, value)| value)
+35 | |             })
+36 | |             .expect("the actual process must emit its own result"),
+   | |__________________________________________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore.rs:205:25
+    |
+205 |             let error = result.err().expect("changed or revoked claims must fail");
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: use of a disallowed method `sqlx::Connection::connect_with`
+   --> hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs:406:26
+    |
+406 |     let mut connection = sqlx::SqliteConnection::connect_with(
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Create SQLite connections through codex-state's sqlite shim.
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#disallowed_methods
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore_circuit_consumer.rs:362:25
+    |
+362 |               let error = result
+    |  _________________________^
+363 | |                 .err()
+364 | |                 .expect("current source withdrawal must discard the advisory");
+    | |______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore_circuit.rs:168:18
+    |
+168 |       let report = stdout
+    |  __________________^
+169 | |         .lines()
+170 | |         .find_map(|line| {
+171 | |             line.split_once("CIRCUIT_RESTORE_PROCESS_EVIDENCE ")
+172 | |                 .map(|(_, value)| value)
+173 | |         })
+174 | |         .expect("the actual child process must report its own outcome");
+    | |_______________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-agentd` (test "decision_replay_binding") generated 15 warnings
+warning: fields `identity` and `registry` are never read
+  --> hepta-agentd/tests/support/native_capture_driver_host.rs:35:9
+   |
+33 | pub(super) struct DriverHost {
+   |                   ---------- fields in this struct
+34 |     pub root: tempfile::TempDir,
+35 |     pub identity: AgentdIdentity,
+   |         ^^^^^^^^
+...
+42 |     registry: FleetRegistry,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `admit_next` and `learning` are never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:272:18
+    |
+ 47 | impl DriverHost {
+    | --------------- methods in this implementation
+...
+272 |     pub async fn admit_next(&mut self) -> TestResult<()> {
+    |                  ^^^^^^^^^^
+...
+298 |     pub fn learning(
+    |            ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_history") generated 4 warnings (2 duplicates)
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:157:9
+    |
+157 | /         control
+158 | |             .native_record(&request_id)
+159 | |             .expect("durable record")
+    | |_____________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on a `Result` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:278:9
+    |
+278 |         observed.intent.lock().expect("fixture intent").as_ref(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:299:9
+    |
+299 | /         control
+300 | |             .native_record(&request_id)
+301 | |             .expect("durable physical record")
+    | |______________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_driver") generated 4 warnings
+warning: avoid using `collect()` when not needed
+   --> hepta-agentd/tests/terminal_cell_owner.rs:328:17
+    |
+328 |             })).collect::<Vec<_>>();
+    |                 ^^^^^^^
+329 |             jobs.into_iter()
+    |             ---------------- the iterator could be used here instead
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_collect
+    = note: requested on the command line with `-W clippy::needless-collect`
+help: use the original Iterator instead of collecting it and then producing a new one
+    |
+305 ~             
+306 ~             (0..agents).map(|agent| scope.spawn(move || {
+307 +                 let fixture=Fixture::new();let mut writer=fixture.writer_with_limit(4096);
+308 +                 let mut append_latencies=Vec::new();
+309 +                 for index in 0..pairs {
+310 +                     let t=Instant::now();
+311 +                     collect(&mut writer,&format!("profile-{agent}-{index}"),if index%2==0 { "read" } else { "abstain" },if index%2==0 { FixedQ32::ONE.raw() } else { 0 });
+312 +                     append_latencies.push(t.elapsed().as_micros());
+313 +                 }
+314 +                 let t=Instant::now();
+315 +                 let data=freeze(&writer,&format!("profile.dataset.{agent}"));
+316 +                 let frozen=freeze_terminal_cell_from_owner_v1(&writer,&data,profile(1),50).unwrap();
+317 +                 let trained=fit_terminal_cell_from_owner_v1(&writer,frozen,50).unwrap();
+318 +                 let mut registry=artifacts::ArtifactRegistry::new();
+319 +                 let loaded=persist_reload(&fixture.root,&mut registry,&trained,None);
+320 +                 assert!(loaded.predict(&id("single-approved-state"),&id("read")).is_ok());
+321 +                 let fit_and_reload_us=t.elapsed().as_micros();
+322 +                 let cut=writer.witness_frontier().unwrap();drop(writer);
+323 +                 let bytes=std::fs::metadata(fixture.root.join("ledger")).unwrap().len();
+324 +                 let t=Instant::now();let recovered=fixture.recover_writer(4096,cut);let recovery_us=t.elapsed().as_micros();
+325 +                 assert_eq!(recovered.witness_frontier().unwrap().anchor.sequence, (pairs*2) as u64);
+326 +                 let t=Instant::now();assert_eq!(recovered.read_dataset_records(&data,50).unwrap().len(),pairs*2);let page_us=t.elapsed().as_micros();
+327 +                 append_latencies.sort_unstable();
+328 +                 format!("OWNER_HISTORY_PROFILE agents={agents} agent={agent} records={} ledger_bytes={bytes} decision_outcome_p50_us={} p95_us={} p99_us={} fit_registry_reload_us={fit_and_reload_us} full_recovery_us={recovery_us} indexed_dataset_read_us={page_us} recovery_profile=complete_authenticated_history not_cold_compaction=true",pairs*2,append_latencies[pairs/2],append_latencies[(pairs*95/100).min(pairs-1)],append_latencies[(pairs*99/100).min(pairs-1)])
+329 +             }))
+    |
+
+warning: `codex-hepta-agentd` (test "terminal_cell_owner") generated 1 warning
+warning: type `intuition_policy::shared_terminal_runtime_tests::support::Signing` is more private than the item `intuition_policy::shared_terminal_runtime_tests::support::Fixture::signing`
+  --> hepta-agentd/src/shared_terminal_runtime_test_support.rs:99:5
+   |
+99 |     pub signing: Signing,
+   |     ^^^^^^^^^^^^^^^^^^^^ field `intuition_policy::shared_terminal_runtime_tests::support::Fixture::signing` is reachable at visibility `pub(crate)`
+   |
+note: but type `intuition_policy::shared_terminal_runtime_tests::support::Signing` is only usable at visibility `pub(in crate::intuition_policy::shared_terminal_runtime_tests)`
+  --> hepta-agentd/src/shared_terminal_runtime_test_support.rs:35:1
+   |
+35 | pub(super) struct Signing(owners::Signing);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: function `revalidate` is never used
+   --> hepta-agentd/src/cognitive_context.rs:232:21
+    |
+232 | pub(crate) async fn revalidate(
+    |                     ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_with_retrieval_context` is never used
+  --> hepta-agentd/src/cognitive_context_core.rs:83:21
+   |
+83 | pub(crate) async fn read_with_retrieval_context(
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `now_ms` is never used
+  --> hepta-agentd/src/native_terminal_owners_test_support.rs:18:15
+   |
+18 | pub(crate) fn now_ms() -> TestResult<u64> {
+   |               ^^^^^^
+
+warning: this function has too many arguments (8/7)
+   --> hepta-agentd/src/cognitive_context_core.rs:481:1
+    |
+481 | / pub(crate) async fn revalidate(
+482 | |     store: &CognitiveStore,
+483 | |     owner: &AgentId,
+484 | |     snapshot_digest: &str,
+...   |
+489 | |     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
+490 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    | |________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+
+warning: this function has too many arguments (8/7)
+   --> hepta-agentd/src/cognitive_context.rs:232:1
+    |
+232 | / pub(crate) async fn revalidate(
+233 | |     store: &CognitiveStore,
+234 | |     owner: &AgentId,
+235 | |     snapshot_digest: &str,
+...   |
+240 | |     ranker: Option<&Arc<PinnedCognitiveRanker>>,
+241 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    | |________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+
+warning: `codex-hepta-agentd` (lib test) generated 17 warnings (11 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 50s
+{"exit_code": 0, "elapsed_seconds": 112.17837949999999, "changes_from_tested_v2": [{"path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs", "before_sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576", "after_sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df", "bytes": 13425}, {"path": "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs", "before_sha256": "775a6d416f719debc3a04a215c2b30b858a0395856a789d25f17cf098387258b", "after_sha256": "92c0ab7bc0735f2f640a682dcf5db30ae13f414265365c7c8ff476742c63ce9c", "bytes": 10445}, {"path": "codex-rs/hepta-agentd/tests/support/shared_ridge_detached_fit.rs", "before_sha256": "079b2f04e9ec9fdd55156565fe35dad0cc044fcf34e87033d815ce5dc288710f", "after_sha256": "6d3f4518ef4167e06a8e975e86c9da74ff7d456de86fa69cb9eeb2730f109ebe", "bytes": 19773}], "log_sha256": "113506c11a4e72b51ee1054e48de18b3a92d686f6379c190e403bd5adf4f0f91", "end_unix_ns": 1797925537831489000}

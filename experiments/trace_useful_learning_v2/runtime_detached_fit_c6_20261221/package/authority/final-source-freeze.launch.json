@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "/usr/bin/python3 -u <<'PY'\nimport pathlib,json,hashlib,subprocess,os,stat,difflib\nroot=pathlib.Path('/private/tmp/hepta-detached-readout-fit-d01ae8c518bc-v1');src=root/'source';out=root/'final-source-v1';out.mkdir()\nbase='ce0e30833cc27785fefb6b71adf2fd1c54a55541'\nenv=os.environ.copy();env['GIT_NO_LAZY_FETCH']='1'\ndef git(*args):return subprocess.check_output(['git',*args],cwd=src,env=env)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef write(p,b):\n p.parent.mkdir(parents=True,exist_ok=True)\n with p.open('xb') as f:f.write(b)\ndef js(p,o):write(p,(json.dumps(o,indent=2)+'\\n').encode())\ncandidate=json.loads((root/'candidate-v2/MANIFEST.json').read_bytes())\npaths=[r['path'] for r in candidate['files']]\nbaseline=json.loads((root/'BASELINE_FULL_SOURCE_MANIFEST.json').read_bytes())\nbase_map={r['path']:r for r in baseline['files']}\nif git('rev-parse',base+'^{tree}').decode().strip()!='7d77e41ff7fd861d9ab8ba02d2ab8183b3fcf5c0':raise RuntimeError('baseline tree')\ngit('add','--',*paths)\nchanged=git('diff','--name-only',base,'--').decode().splitlines()\nif set(changed)!=set(paths):raise RuntimeError('unexpected changed paths '+repr(changed))\ncheck=subprocess.run(['git','diff','--check',base,'--'],cwd=src,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\nwrite(out/'DIFF_CHECK.txt',check.stdout)\nif check.returncode:raise RuntimeError('diff --check failed')\ntree=git('write-tree').decode().strip();codex=git('rev-parse',tree+':codex-rs').decode().strip()\nrecords=[]\nfor raw in git('ls-tree','-rz','--full-tree',tree).split(b'\\0'):\n if not raw:continue\n meta,pb=raw.split(b'\\t',1);mode,kind,blob=meta.decode().split();path=pb.decode()\n p=src/path;s=p.lstat()\n if mode=='120000':\n  if not stat.S_ISLNK(s.st_mode):raise RuntimeError('symlink type mismatch '+path)\n  data=os.readlink(p).encode()\n else:\n  if not stat.S_ISREG(s.st_mode):raise RuntimeError('not regular '+path)\n  actual='100755' if s.st_mode&0o111 else '100644'\n  if actual!=mode:raise RuntimeError('mode mismatch '+path)\n  data=p.read_bytes()\n git_blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()\n if git_blob!=blob:raise RuntimeError('index/worktree mismatch '+path)\n records.append({'path':path,'mode':mode,'type':kind,'blob':blob,'bytes':len(data),'sha256':sha(data)})\nif len(records)!=13632:raise RuntimeError('unexpected source count')\nrecord_map={r['path']:r for r in records}\nwhole={'schema':'hepta.source-manifest.v1','tree':tree,'codex_tree':codex,'files':records,'count':len(records),'bytes':sum(r['bytes'] for r in records)}\njs(out/'FULL_SOURCE_MANIFEST.json',whole)\nmissing=[];files=[]\nfor path in paths:\n after=(src/path).read_bytes();write(out/'after'/path,after)\n if path in base_map:\n  old=git('show',base+':'+path)\n  if sha(old)!=base_map[path]['sha256']:raise RuntimeError('baseline bytes mismatch')\n  write(out/'before'/path,old)\n else:missing.append(path)\n files.append(record_map[path])\njs(out/'BASELINE_ABSENT_PATHS.json',missing)\npatch=git('diff','--binary',base,'--',*paths);write(out/'INSTALL.patch',patch)\nprod=[p for p in paths if '/src/' in p];tests=[p for p in paths if '/tests/' in p]\nfor name,part in [('stage1-production.patch',prod),('stage2-tests.patch',tests)]:\n write(out/name,git('diff','--binary',base,'--',*part))\nwrite(out/'DIFF_NUMSTAT.txt',git('diff','--numstat',base,'--',*paths))\nwrite(out/'DIFF_STAT.txt',git('diff','--stat',base,'--',*paths))\nmechanical=[]\nfor path in paths:\n old=(root/'candidate-v2/source'/path).read_text();new=(src/path).read_text()\n mechanical.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='tested-v2/'+path,tofile='final/'+path))\nwrite(out/'TESTED_V2_TO_FINAL.patch',''.join(mechanical).encode())\ndeps=['MODULE.bazel.lock','codex-rs/Cargo.toml','codex-rs/Cargo.lock','package.json','pnpm-lock.yaml','codex-rs/hepta-agentd/Cargo.toml']\nfor p in deps:\n if record_map[p]['sha256']!=base_map[p]['sha256']:raise RuntimeError('dependency pin changed '+p)\njs(out/'DEPENDENCY_PINS_UNCHANGED.json',[record_map[p] for p in deps])\nfor path in paths:\n if '/src/' in path:\n  print(json.dumps({'path':path,'lines':len((src/path).read_text().splitlines()),'sha256':record_map[path]['sha256']}),flush=True)\nsummary={'schema':'hepta.c6.final-source.v1','validation_baseline_commit':base,'validation_baseline_tree':'7d77e41ff7fd861d9ab8ba02d2ab8183b3fcf5c0','baseline_codex_tree':'8006f2bae3ad16ccbaa6396b8f65db856a09c2d4','validation_commits_are_upstream_ancestry':False,'tree':tree,'codex_tree':codex,'full_source_count':len(records),'full_source_bytes':whole['bytes'],'full_source_manifest_sha256':sha((out/'FULL_SOURCE_MANIFEST.json').read_bytes()),'install_patch_sha256':sha(patch),'install_patch_bytes':len(patch),'changed_files':files,'diff_check_exit':check.returncode,'mechanical_after_test':'scoped Clippy identity conversion cleanup, argument comments, rustfmt; no functional rerun after mechanical fix/fmt per AGENTS'}\njs(out/'FREEZE.json',summary)\nprint(json.dumps(summary),flush=True)\nPY"
+    ],
+    "created_unix_ms": 1797925928943,
+    "cwd": "/private/tmp",
+    "env_keys": [],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "main",
+    "id": "1a29cbc7fef-d253-8bc9",
+    "idempotency_key": "c6-final-source-freeze-d01ae8c518bc-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29cbc7fef-d253-8bc9",
+    "request_digest": "140e674c51c5f60853084d1e67637bc24ddf25ee237693404c0d12ea03f8c7aa",
+    "request_fingerprint": 1445206107919611400,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29cbc7fef-d253-8bc9"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 19617,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a29cbc7fef-d253-8bc9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,361 @@
+--- tested/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ after-fix/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+--- tested/codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs
++++ after-fix/codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs
+@@ -91,7 +91,7 @@
+         fitted: &RidgeReadoutFitBindingV1,
+     ) -> Result<(), RidgeReadoutErrorV1> {
+         if self.journal.state.pending.is_some() {
+-            return Err(RidgeReadoutErrorV1::Pending.into());
++            return Err(RidgeReadoutErrorV1::Pending);
+         }
+         let captured = &fitted.expected_version;
+         if self.journal.binding != fitted.deployed
+@@ -106,7 +106,7 @@
+                     && receipt.epoch == captured.epoch
+             })
+         {
+-            return Err(RidgeReadoutErrorV1::Conflict.into());
++            return Err(RidgeReadoutErrorV1::Conflict);
+         }
+         self.journal.reserve(0)?;
+         Ok(())
+--- tested/codex-rs/hepta-agentd/tests/support/shared_ridge_detached_fit.rs
++++ after-fix/codex-rs/hepta-agentd/tests/support/shared_ridge_detached_fit.rs
+@@ -51,7 +51,7 @@
+ }
+ async fn slot(r: &Ready, files: &Files, parent: CurrentPublishedRidgeParent) -> RidgeReadoutSlotV1 {
+     r.host.open_ridge_readout_slot_v1(
+-        id("g3-publication-slot"), parent, files.handles(), &r.experiment.owner, &r.owner, 50,
++        id("g3-publication-slot"), parent, files.handles(), &r.experiment.owner, &r.owner, /*now*/ 50,
+     ).await.unwrap()
+ }
+ async fn three_rows(
+@@ -63,37 +63,37 @@
+     let dataset = freeze(&r.experiment.owner, "detached-three-dataset");
+     let mut parent = r.parent().await;
+     let state = r.host.prepare_fixed_anchor_ridge_state_v1(
+-        &mut parent, &r.experiment.owner, &r.owner, &[r.batch(&original, dataset.clone())], 50,
++        &mut parent, &r.experiment.owner, &r.owner, &[r.batch(&original, dataset.clone())], /*now*/ 50,
+     ).await.unwrap();
+     let descendant = r.host.ridge_descendant_target_v2(
+-        &mut parent, &r.experiment.owner, &r.owner, 50,
++        &mut parent, &r.experiment.owner, &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let source = grant(r, &original, &descendant).await;
+     let prepared = descendant.prepare_descendant_ridge_sources_v2(
+-        state, &mut parent, &r.experiment.owner, &r.owner, &[r.batch(&source, dataset)], 50,
++        state, &mut parent, &r.experiment.owner, &r.owner, &[r.batch(&source, dataset)], /*now*/ 50,
+     ).await.unwrap();
+     (parent, descendant, prepared)
+ }
+ 
+ #[tokio::test]
+ async fn entered_detached_worker_allows_actual_execute_then_publish_and_adopt_g3() {
+-    let mut r = Ready::new(500).await;
++    let mut r = Ready::new(/*parent_expires_at*/ 500).await;
+     let files = Files::new();
+     let (parent, descendant, prepared) = three_rows(&mut r).await;
+     let raw = slot(&r, &files, parent).await;
+     let mut registered = r.host.register_ridge_readout_owner_v1(
+         raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-        &r.owner, 50,
++        &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let version = registered.version().unwrap();
+     let original_history = registered.history();
+     let work = registered.prepare_detached_descendant_readout_fit_v1(
+-        &version, id("detached-real-g3"), &descendant, prepared, &r.owner, budget(), 50,
++        &version, id("detached-real-g3"), &descendant, prepared, &r.owner, budget(), /*now*/ 50,
+     ).await.unwrap();
+     let (future, release, observer) = running(work).await;
+     let during = registered.execute_v1(
+         &version, id("detached-overlap-call"), id("detached-overlap-query"),
+-        &[-fixture::Q, 0, 0], &r.owner, 50,
++        &[-fixture::Q, 0, 0], &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     assert_eq!(registered.version().unwrap(), version);
+     assert_ne!(registered.history(), original_history);
+@@ -101,13 +101,13 @@
+     let computed = future.await.unwrap();
+     observer.phase.assert_observed();
+     let fitted = registered.complete_detached_descendant_readout_fit_v1(
+-        &version, computed, &descendant, &r.owner, 50,
++        &version, computed, &descendant, &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     assert!(fitted.has_action_change());
+     assert_eq!(fitted.binding().input.member_count, 3);
+     assert!(fitted.cost().numeric_elapsed_micros <= fitted.cost().validated_operation_elapsed_micros);
+     let SharedRidgeReadoutBuildOutcomeV3::Candidate(mut candidate) = registered
+-        .build_descendant_readout_artifact_v3(&version, fitted, &descendant, &r.owner, 50)
++        .build_descendant_readout_artifact_v3(&version, fitted, &descendant, &r.owner, /*now*/ 50)
+         .await.unwrap() else { panic!("actual added row changes the head"); };
+     saved::staged(&files.root.path().join("g2.restore"), |file| {
+         write_shared_ridge_restore_v1(file, &r.pin, &r.request).unwrap()
+@@ -123,12 +123,12 @@
+     assert_eq!(registered.version().unwrap(), version, "publication is not adoption");
+     registered.adopt_g3_v1(
+         &version, id("detached-real-adoption"), cold(&r, &files, &identity, &publish).await,
+-        native::selection(&r, &publish), &r.owner, 50,
++        native::selection(&r, &publish), &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let g3 = registered.version().unwrap();
+     let after = registered.execute_v1(
+         &g3, id("detached-after-adopt"), id("detached-after-query"),
+-        &[-fixture::Q, 0, 0], &r.owner, 50,
++        &[-fixture::Q, 0, 0], &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     assert_ne!(after.output.action_logits_q24, during.output.action_logits_q24);
+     assert_eq!(after.output.head_digest, g3.head_digest());
+@@ -136,18 +136,18 @@
+ 
+ #[tokio::test]
+ async fn cancelled_started_worker_keeps_quota_until_exit_and_no_change_keeps_members() {
+-    let r = Ready::new(500).await;
++    let r = Ready::new(/*parent_expires_at*/ 500).await;
+     let files = Files::new();
+     let (parent, descendant, prepared, _) = authorized(&r).await;
+     let snapshot = prepared.snapshot().unwrap().clone();
+     let raw = slot(&r, &files, parent).await;
+     let mut registered = r.host.register_ridge_readout_owner_v1(
+         raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-        &r.owner, 50,
++        &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let version = registered.version().unwrap();
+     let work = registered.prepare_detached_descendant_readout_fit_v1(
+-        &version, id("detached-cancelled"), &descendant, prepared, &r.owner, budget(), 50,
++        &version, id("detached-cancelled"), &descendant, prepared, &r.owner, budget(), /*now*/ 50,
+     ).await.unwrap();
+     let (future, release, observer) = running(work).await;
+     drop(future); // The actual worker already entered, rather than only queued.
+@@ -155,32 +155,32 @@
+         let (_, same, prepared, _) = authorized(&r).await;
+         let result = if legacy {
+             registered.fit_descendant_readout_v1(
+-                &version, id("busy-legacy"), &same, prepared, &r.owner, budget(), 50,
++                &version, id("busy-legacy"), &same, prepared, &r.owner, budget(), /*now*/ 50,
+             ).await.map(|_| ())
+         } else {
+             registered.prepare_detached_descendant_readout_fit_v1(
+-                &version, id("busy-detached"), &same, prepared, &r.owner, budget(), 50,
++                &version, id("busy-detached"), &same, prepared, &r.owner, budget(), /*now*/ 50,
+             ).await.map(|_| ())
+         };
+         assert!(matches!(result, Err(RegisteredRidgeReadoutErrorV1::Fit(RidgeReadoutFitErrorV1::Busy))));
+     }
+     registered.execute_v1(
+         &version, id("cancelled-fit-live-call"), id("cancelled-fit-live-query"),
+-        &[0, 0, 0], &r.owner, 50,
++        &[0, 0, 0], &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     assert_eq!(r.owner.registry().records().len(), 2);
+     drop(release);
+-    tokio::time::timeout(Duration::from_secs(5), observer.exited.notified()).await.unwrap();
++    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), observer.exited.notified()).await.unwrap();
+     observer.phase.assert_observed();
+     let (_, same, prepared, _) = authorized(&r).await;
+     let work = registered.prepare_detached_descendant_readout_fit_v1(
+-        &version, id("after-cancel-no-change"), &same, prepared, &r.owner, budget(), 50,
++        &version, id("after-cancel-no-change"), &same, prepared, &r.owner, budget(), /*now*/ 50,
+     ).await.unwrap();
+     let fitted = registered.complete_detached_descendant_readout_fit_v1(
+-        &version, work.compute().await.unwrap(), &same, &r.owner, 50,
++        &version, work.compute().await.unwrap(), &same, &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let SharedRidgeReadoutBuildOutcomeV3::NoParameterChange(retained) = registered
+-        .build_descendant_readout_artifact_v3(&version, fitted, &same, &r.owner, 50)
++        .build_descendant_readout_artifact_v3(&version, fitted, &same, &r.owner, /*now*/ 50)
+         .await.unwrap() else { panic!("same rows have the same action optimum"); };
+     assert_eq!(retained.into_fixed_anchor_state().unwrap().snapshot().unwrap(), &snapshot);
+     assert_eq!(registered.version().unwrap(), version);
+@@ -189,14 +189,14 @@
+ #[tokio::test]
+ async fn detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner() {
+     for scenario in ["old", "new", "epoch", "reopen", "foreign_owner", "foreign_slot"] {
+-        let r = Ready::new(500).await;
++        let r = Ready::new(/*parent_expires_at*/ 500).await;
+         let files = Files::new();
+         let other_files = Files::new();
+         let (parent, descendant, prepared, new_source) = authorized(&r).await;
+         let raw = slot(&r, &files, parent).await;
+         let mut registered = r.host.register_ridge_readout_owner_v1(
+             raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-            &r.owner, 50,
++            &r.owner, /*now*/ 50,
+         ).await.unwrap();
+         // A different directory with the same trusted storage identity is
+         // not a foreign owner. Publish the same models under an actual,
+@@ -226,7 +226,7 @@
+         let original = registered.registration_identity().clone();
+         let version = registered.version().unwrap();
+         let work = registered.prepare_detached_descendant_readout_fit_v1(
+-            &version, id("detached-stale"), &descendant, prepared, &r.owner, budget(), 50,
++            &version, id("detached-stale"), &descendant, prepared, &r.owner, budget(), /*now*/ 50,
+         ).await.unwrap();
+         let (future, release, observer) = running(work).await;
+         match scenario {
+@@ -235,19 +235,19 @@
+                     &r.memory_owner, if scenario == "old" { &r.current } else { &new_source },
+                 ).await.unwrap();
+             }
+-            "epoch" => { registered.advance_epoch(&version, &r.owner, 50).await.unwrap(); }
++            "epoch" => { registered.advance_epoch(&version, &r.owner, /*now*/ 50).await.unwrap(); }
+             "reopen" => {
+                 drop(registered);
+                 registered = r.host.reopen_registered_ridge_readout_g2_v1(
+                     &original, r.parent().await, files.handles(), &r.experiment.owner,
+-                    native::selector(&r.publication.config.trust, native::selector_key()), &r.owner, 50,
++                    native::selector(&r.publication.config.trust, native::selector_key()), &r.owner, /*now*/ 50,
+                 ).await.unwrap();
+             }
+             "foreign_slot" => {
+                 let raw = slot(&r, &other_files, r.parent().await).await;
+                 registered = r.host.register_ridge_readout_owner_v1(
+                     raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-                    &r.owner, 50,
++                    &r.owner, /*now*/ 50,
+                 ).await.unwrap();
+             }
+             "foreign_owner" => {}
+@@ -260,7 +260,7 @@
+         let current = registered.version().unwrap();
+         let result = registered.complete_detached_descendant_readout_fit_v1(
+             &current, computed, &descendant,
+-            foreign.as_ref().map_or(&r.owner, |(_, owner)| owner), 50,
++            foreign.as_ref().map_or(&r.owner, |(_, owner)| owner), /*now*/ 50,
+         ).await;
+         assert!(result.is_err(), "{scenario}");
+         assert_eq!(registered.history(), history);
+@@ -273,22 +273,22 @@
+ 
+ #[tokio::test]
+ async fn actual_g3_adoption_while_worker_pending_invalidates_old_completion() {
+-    let mut r = Ready::new(500).await;
++    let mut r = Ready::new(/*parent_expires_at*/ 500).await;
+     let files = Files::new();
+     let (raw, identity, publish, _) = published(&mut r, &files).await;
+     let (_, descendant, prepared, _) = authorized(&r).await;
+     let mut registered = r.host.register_ridge_readout_owner_v1(
+         raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-        &r.owner, 50,
++        &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let version = registered.version().unwrap();
+     let work = registered.prepare_detached_descendant_readout_fit_v1(
+-        &version, id("detached-before-other-adopt"), &descendant, prepared, &r.owner, budget(), 50,
++        &version, id("detached-before-other-adopt"), &descendant, prepared, &r.owner, budget(), /*now*/ 50,
+     ).await.unwrap();
+     let (future, release, observer) = running(work).await;
+     registered.adopt_g3_v1(
+         &version, id("other-real-adoption"), cold(&r, &files, &identity, &publish).await,
+-        native::selection(&r, &publish), &r.owner, 50,
++        native::selection(&r, &publish), &r.owner, /*now*/ 50,
+     ).await.unwrap();
+     let current = registered.version().unwrap();
+     let history = registered.history();
+@@ -297,7 +297,7 @@
+     observer.phase.assert_observed();
+     assert!(matches!(
+         registered.complete_detached_descendant_readout_fit_v1(
+-            &current, computed, &descendant, &r.owner, 50,
++            &current, computed, &descendant, &r.owner, /*now*/ 50,
+         ).await,
+         Err(RegisteredRidgeReadoutErrorV1::RetiredG2)
+     ));
+@@ -308,20 +308,20 @@
+ #[tokio::test]
+ async fn detached_prepare_and_complete_cancellation_close_without_new_history() {
+     for complete in [false, true] {
+-        let r = Ready::new(500).await;
++        let r = Ready::new(/*parent_expires_at*/ 500).await;
+         let files = Files::new();
+         let (parent, descendant, prepared, _) = authorized(&r).await;
+         let raw = slot(&r, &files, parent).await;
+         let mut registered = r.host.register_ridge_readout_owner_v1(
+             raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-            &r.owner, 50,
++            &r.owner, /*now*/ 50,
+         ).await.unwrap();
+         let version = registered.version().unwrap();
+         let mut prepared = Some(prepared);
+         let mut computed = if complete {
+             Some(registered.prepare_detached_descendant_readout_fit_v1(
+                 &version, id("cancel-complete"), &descendant, prepared.take().unwrap(),
+-                &r.owner, budget(), 50,
++                &r.owner, budget(), /*now*/ 50,
+             ).await.unwrap().compute().await.unwrap())
+         } else { None };
+         let history = registered.history();
+@@ -331,12 +331,12 @@
+             let future = async {
+                 if complete {
+                     registered.complete_detached_descendant_readout_fit_v1(
+-                        &version, computed.take().unwrap(), &descendant, &r.owner, 50,
++                        &version, computed.take().unwrap(), &descendant, &r.owner, /*now*/ 50,
+                     ).await.map(|_| ())
+                 } else {
+                     registered.prepare_detached_descendant_readout_fit_v1(
+                         &version, id("cancel-prepare"), &descendant, prepared.take().unwrap(),
+-                        &r.owner, budget(), 50,
++                        &r.owner, budget(), /*now*/ 50,
+                     ).await.map(|_| ())
+                 }
+             }.with_subscriber(observer.subscriber());
+@@ -358,32 +358,32 @@
+ #[tokio::test]
+ async fn detached_elapsed_budget_is_not_reset_by_worker_or_completion_time() {
+     for hold_result in [false, true] {
+-        let r = Ready::new(500).await;
++        let r = Ready::new(/*parent_expires_at*/ 500).await;
+         let files = Files::new();
+         let (parent, descendant, prepared, _) = authorized(&r).await;
+         let raw = slot(&r, &files, parent).await;
+         let mut registered = r.host.register_ridge_readout_owner_v1(
+             raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+-            &r.owner, 50,
++            &r.owner, /*now*/ 50,
+         ).await.unwrap();
+         let version = registered.version().unwrap();
+         let mut limit = budget();
+         limit.maximum_elapsed_micros = 1_000_000;
+         let work = registered.prepare_detached_descendant_readout_fit_v1(
+-            &version, id("elapsed-detached"), &descendant, prepared, &r.owner, limit, 50,
++            &version, id("elapsed-detached"), &descendant, prepared, &r.owner, limit, /*now*/ 50,
+         ).await.unwrap();
+         if hold_result {
+             let computed = work.compute().await.unwrap();
+-            tokio::time::sleep(Duration::from_millis(1_100)).await;
++            tokio::time::sleep(Duration::from_millis(/*millis*/ 1_100)).await;
+             assert!(matches!(
+                 registered.complete_detached_descendant_readout_fit_v1(
+-                    &version, computed, &descendant, &r.owner, 51,
++                    &version, computed, &descendant, &r.owner, /*now*/ 51,
+                 ).await,
+                 Err(RegisteredRidgeReadoutErrorV1::Fit(RidgeReadoutFitErrorV1::Deadline))
+             ));
+         } else {
+             let (future, release, observer) = running(work).await;
+-            tokio::time::sleep(Duration::from_millis(1_100)).await;
++            tokio::time::sleep(Duration::from_millis(/*millis*/ 1_100)).await;
+             drop(release);
+             assert!(matches!(future.await, Err(RidgeReadoutFitErrorV1::Deadline)));
+             observer.phase.assert_observed();

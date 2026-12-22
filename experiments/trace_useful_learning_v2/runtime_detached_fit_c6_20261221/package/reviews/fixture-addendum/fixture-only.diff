@@ -1,0 +1,51 @@
+--- candidate-v1/test
++++ candidate-v2/test
+@@ -190,7 +190,6 @@
+ async fn detached_completion_rejects_changed_sources_epoch_reopen_and_real_owner() {
+     for scenario in ["old", "new", "epoch", "reopen", "foreign_owner", "foreign_slot"] {
+         let r = Ready::new(500).await;
+-        let other = Ready::new(500).await;
+         let files = Files::new();
+         let other_files = Files::new();
+         let (parent, descendant, prepared, new_source) = authorized(&r).await;
+@@ -199,6 +198,31 @@
+             raw, &r.experiment.owner, native::selector(&r.publication.config.trust, native::selector_key()),
+             &r.owner, 50,
+         ).await.unwrap();
++        // A different directory with the same trusted storage identity is
++        // not a foreign owner. Publish the same models under an actual,
++        // independently configured and verified different storage binding.
++        let foreign = if scenario == "foreign_owner" {
++            let mut publisher = publication::PublicationFixture::new(id("ridge-trainer"));
++            publisher.config.storage_binding = digest("detached-foreign-artifact-storage");
++            let mut owner = LearningArtifactOwnerService::open(publisher.config.clone()).unwrap();
++            let genesis = publisher.parameter_request(
++                &owner, r.pin.artifact.numerical.parent_manifest.manifest.clone(),
++                codex_hepta_neuron::encode_cell_head_payload_v1(&fixture::profile().prior_head().unwrap()),
++                /*sequence*/ 1,
++            );
++            owner.publish(genesis).unwrap();
++            let parent = publisher.parameter_request(
++                &owner, r.request.admission.validated_manifest.manifest.clone(),
++                r.request.payload.clone(), /*sequence*/ 2,
++            );
++            owner.publish(parent).unwrap();
++            let view = owner.current_registry_view(/*now*/ 50).unwrap();
++            owner.revalidate_current_registry_view(&view, /*now*/ 50).unwrap();
++            assert_eq!(view.receipt().binding, publisher.config.storage_binding);
++            assert_ne!(view.receipt().binding, registered.registration_identity().artifact_storage_binding);
++            assert_eq!(owner.registry().manifest(&r.request.operation_id), r.owner.registry().manifest(&r.request.operation_id));
++            Some((publisher, owner))
++        } else { None };
+         let original = registered.registration_identity().clone();
+         let version = registered.version().unwrap();
+         let work = registered.prepare_detached_descendant_readout_fit_v1(
+@@ -236,7 +260,7 @@
+         let current = registered.version().unwrap();
+         let result = registered.complete_detached_descendant_readout_fit_v1(
+             &current, computed, &descendant,
+-            if scenario == "foreign_owner" { &other.owner } else { &r.owner }, 50,
++            foreign.as_ref().map_or(&r.owner, |(_, owner)| owner), 50,
+         ).await;
+         assert!(result.is_err(), "{scenario}");
+         assert_eq!(registered.history(), history);
