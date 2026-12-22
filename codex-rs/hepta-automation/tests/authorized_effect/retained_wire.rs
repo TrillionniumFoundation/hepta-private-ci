@@ -326,6 +326,10 @@ async fn migration_does_not_relabel_an_unknown_owner_schema() -> TestResult {
     .bind(AGENT_ID)
     .execute(&pool)
     .await?;
+    let prior_migrations: Vec<(i64, Vec<u8>, bool)> =
+        sqlx::query_as("SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await?;
     pool.close().await;
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(/*mode*/ 0o600))?;
     assert!(matches!(
@@ -338,6 +342,18 @@ async fn migration_does_not_relabel_an_unknown_owner_schema() -> TestResult {
             .fetch_one(&pool)
             .await?;
     assert_eq!(observed, unknown);
+    let observed_migrations: Vec<(i64, Vec<u8>, bool)> =
+        sqlx::query_as("SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await?;
+    assert_eq!(observed_migrations, prior_migrations);
+    let payload_tables: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM sqlite_master
+         WHERE type = 'table' AND name = 'taskflow_effect_dispatch_payloads'",
+    )
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(payload_tables, 0);
     pool.close().await;
     Ok(())
 }

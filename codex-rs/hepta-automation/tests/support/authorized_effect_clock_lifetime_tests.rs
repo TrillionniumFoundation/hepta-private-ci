@@ -72,8 +72,13 @@ async fn effect_clock_spawned_fixture_retains_original_authority_directory_until
             1
         );
         assert!(
+            state_directory.join("authority.claims").is_file(),
+            "terminal nonce observation retains the same original journal after task completion"
+        );
+        drop(running.retained_directory);
+        assert!(
             !state_directory.exists(),
-            "fixture directory is released only after its task completes"
+            "fixture directory is released after dispatch and terminal observation owners finish"
         );
     }
 }

@@ -1379,6 +1379,27 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
+    // Some preserved legacy SQL assigns its historical schema unconditionally.
+    // Reject unknown owner metadata before any history remap or migration can
+    // relabel it; the original migration SQL and checksums remain unchanged.
+    let has_metadata: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'automation_meta'",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    if has_metadata != 0 {
+        let schema: Option<i64> =
+            sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+                .fetch_optional(&mut *transaction)
+                .await
+                .map_err(unavailable)?;
+        if schema
+            .is_some_and(|version| version <= 0 || version > i64::from(AUTOMATION_SCHEMA_VERSION))
+        {
+            return Err(AutomationError::Corrupt);
+        }
+    }
     let exists: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
     )

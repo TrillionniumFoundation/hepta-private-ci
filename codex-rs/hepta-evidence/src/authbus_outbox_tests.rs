@@ -254,7 +254,8 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
     replacement.claims.message_id = message.claims.message_id;
     replacement.signature = SigningKey::from_bytes(&[37; 32])
         .sign(&replacement.claims.signing_bytes())
-        .to_bytes();
+        .to_bytes()
+        .into();
     assert!(matches!(
         store
             .enqueue_authbus_message(

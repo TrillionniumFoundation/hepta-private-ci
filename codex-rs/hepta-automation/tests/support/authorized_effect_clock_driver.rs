@@ -183,6 +183,8 @@ pub(super) struct RunningDispatch {
     pub(super) ready: oneshot::Receiver<()>,
     pub(super) start: oneshot::Sender<()>,
     pub(super) task: tokio::task::JoinHandle<Result<TaskFlowStepReceipt, AuthorizedEffectError>>,
+    // Terminal assertions read the same durable nonce journal after the task exits.
+    pub(super) retained_directory: Arc<tempfile::TempDir>,
 }
 
 pub(super) fn spawn_dispatch(
@@ -195,6 +197,7 @@ pub(super) fn spawn_dispatch(
 ) -> RunningDispatch {
     let (ready_sender, ready) = oneshot::channel();
     let (start, start_receiver) = oneshot::channel();
+    let retained_directory = security.retain_state_directory();
     let task = tokio::spawn(async move {
         // Capture the entire fixture. Disjoint field capture would otherwise
         // drop its uncaptured TempDir when spawn_dispatch returns, removing the
@@ -249,5 +252,10 @@ pub(super) fn spawn_dispatch(
         }
         result
     });
-    RunningDispatch { ready, start, task }
+    RunningDispatch {
+        ready,
+        start,
+        task,
+        retained_directory,
+    }
 }

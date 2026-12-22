@@ -25,6 +25,7 @@ use tempfile::TempDir;
 
 use super::*;
 use crate::AuthBusAdmissionError;
+use crate::store::now_millis;
 
 fn config(temp: &TempDir) -> SqliteConfig {
     SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap())

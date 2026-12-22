@@ -111,12 +111,16 @@ pub(super) struct Security {
     pub(super) authority: FinalUseAuthority,
     pub(super) signed: SignedFinalUseGrant,
     pub(super) clock: Arc<Clock>,
-    _directory: tempfile::TempDir,
+    _directory: Arc<tempfile::TempDir>,
 }
 
 impl Security {
     pub(super) fn state_directory(&self) -> &std::path::Path {
         self._directory.path()
+    }
+
+    pub(super) fn retain_state_directory(&self) -> Arc<tempfile::TempDir> {
+        Arc::clone(&self._directory)
     }
 
     pub(super) fn new(
@@ -150,7 +154,7 @@ impl Security {
             authority,
             signed,
             clock,
-            _directory: directory,
+            _directory: Arc::new(directory),
         }
     }
 }
