@@ -96,3 +96,100 @@ def scientific_run(protocol, inputs, source_root, writer, ledger, label_reader):
     candidates = {a: read_json_file(inputs, protocol, protocol['arms'][a]['manifest_file'], 256 << 10)
                   for a in ('parent', 'child')}
     from laya_cell.integrity import digest
+    for arm in ('parent', 'child'):
+        c = candidates[arm]; expected = protocol['arms'][arm]
+        cs.need(c['candidate_id'] == expected['candidate_id'] ==
+                digest({k:v for k,v in c.items() if k != 'candidate_id'})
+                and c['base_id'] == protocol['base_id'] and c['pretrained_base_unchanged'] is True
+                and c['adapter_sha256'] == protocol['private_files'][expected['adapter_file']]['sha256']
+                == plan['arms'][arm]['adapter_sha256'], 'EXACT_ARM_LINEAGE_AND_MANIFEST')
+    parent, child = candidates['parent'], candidates['child']
+    cs.need(parent['action_head_trained'] is False and child['action_head_trained'] is True
+            and child['parent_id'] == parent['candidate_id']
+            and child['base_revision'] == parent['base_revision'] == base_manifest['revision']
+            and child['action_adapter_validation']['parent_manifest_sha256'] ==
+                protocol['private_files']['parent_candidate.json']['sha256']
+            and child['action_adapter_validation']['parent_adapter_sha256'] == parent['adapter_sha256']
+            and child['price_input_profile'] == child['parent_price_input_profile'] == 'LEGACY_RAW_CAUSAL_QUOTES_V1',
+            'TRUE_PARENT_AND_SAVED_LEGACY_INPUT_LINEAGE')
+    cs.need(shutil.disk_usage(Path.cwd()).free >= 2 << 30, 'OWN_STORAGE_RESERVE')
+    cache = Path.cwd() / 'owned-caches'; cache.mkdir(mode=0o700, exist_ok=False)
+    os.environ.update(CUDA_CACHE_PATH=str(cache / 'cuda'), TRITON_CACHE_DIR=str(cache / 'triton'),
+        TORCHINDUCTOR_CACHE_DIR=str(cache / 'inductor'), XDG_CACHE_HOME=str(cache / 'xdg'))
+    snapshot = Path(protocol['public_snapshot_path'])
+    headers = {'base': profile.safetensors_header(snapshot / 'model.safetensors', 643835514)}
+    for arm in ('parent', 'child'):
+        name = protocol['arms'][arm]['adapter_file']; pin = protocol['private_files'][name]
+        cs.read_bound(inputs / name, pin, 16384)
+        headers[arm] = profile.safetensors_header(inputs / name, pin['bytes'])
+        cs.need(headers[arm]['stored_dtype_counts'] == {'F32': 4 if arm == 'parent' else 6},
+                'ACTUAL_ARM_FILE_F32_FACTOR_COUNT')
+    writer.json('STORED_DTYPE_HEADERS.json', headers)
+    ledger['torch_import_started'] += 1
+    import torch
+    ledger['torch_import_returned'] += 1
+    cs.need(str(torch.__version__) == '2.15.0+cpu' and torch.version.hip is None
+            and torch.version.cuda is None and torch.get_default_dtype() == torch.float32
+            and not torch.is_autocast_enabled('cpu'), 'EXACT_F32_CPU_BUILD')
+    torch.set_num_threads(2); torch.set_num_interop_threads(1); torch.manual_seed(20261007)
+    ledger['interop_thread_set_calls'] += 1
+    torch.backends.fp32_precision = 'ieee'; torch.backends.mkldnn.matmul.fp32_precision = 'ieee'
+    torch.backends.mkldnn.conv.fp32_precision = 'ieee'; torch.backends.mkldnn.rnn.fp32_precision = 'ieee'
+    cs.need(torch.set_flush_denormal(False), 'CPU_DENORMAL_CONTROL_SUPPORTED')
+    fixed_input_root = Path.cwd() / 'saved-tensors'
+    cs.need(len(protocol['input_pack_inventory']) == 360
+            and sum(v['bytes'] for v in protocol['input_pack_inventory']) == 952664, 'EXACT_360_INPUT_BYTES')
+    cs.unpack_exact(inputs / 'INPUT_PACK.zip', fixed_input_root, protocol['input_pack_inventory'], total_cap=1 << 20)
+    arms = {}
+    for arm in ('parent', 'child'):
+        arms[arm], refs = one_arm(torch, arm, plan, protocol, inputs, snapshot, base_manifest,
+                                 reference, fixed_input_root, writer, ledger)
+        collected = gc.collect()
+        released = all(r() is None for r in refs)
+        ledger['released_model_arms'] += int(released)
+        writer.json(arm + '_RELEASE.json', {'arm': arm, 'weak_model_references_dead': released,
+                    'gc_collected_objects': collected, 'native_allocator_release_claimed': False})
+        cs.need(released, 'FRESH_NEXT_ARM_REQUIRES_RELEASED_PREVIOUS_MODEL')
+    seal, seal_pin = quality.seal_raw_outputs(writer, arms, protocol['event'])
+    ledger['raw_outputs_sealed'] = True
+    cs.need(seal['all_finite'], 'NONFINITE_SAVED_OUTPUTS_PRESERVED')
+    label_raw = label_reader(seal_pin)
+    ledger['label_reads_after_full_raw_seal'] += 1
+    evaluated = quality.evaluate(writer, arms, label_raw, protocol['label_source_binding'])
+    for row in protocol['source_pack_inventory']:
+        cs.read_bound(source_root / row['name'], row, 128 << 10)
+    return {'arms': arms, 'raw_seal': seal, 'raw_seal_pin': seal_pin, 'quality': evaluated,
+            'numeric_qualification_passed': evaluated['common_upstream_all_byte_identical'],
+            'actual_true_parent_and_current_child': True, 'calibrated_deployed_stack_comparison': False}
+
+def main(protocol, inputs, source_root, label_reader):
+    started = time.monotonic(); cpu = time.process_time()
+    ledger = {'arms': {a: dict.fromkeys(ARM_KEYS, 0) for a in ('parent', 'child')},
+              'torch_import_started': 0, 'torch_import_returned': 0, 'interop_thread_set_calls': 0,
+              'released_model_arms': 0, 'label_reads_after_full_raw_seal': 0,
+              'raw_outputs_sealed': False, 'warmup_calls': 0, 'optimizer_steps': 0,
+              'experimental_parameter_edits': 0}
+    writer = cs.Writer(Path.cwd() / 'scientific-output')
+    writer.json('START.json', {'event': protocol['event'], 'ledger': ledger})
+    result = None; failure = None
+    try:
+        result = scientific_run(protocol, inputs, source_root, writer, ledger, label_reader)
+    except Exception as exc:
+        failure = {'class': type(exc).__name__, 'message': str(exc)[:2048],
+                   'traceback': traceback.format_exc()[-8192:], 'ledger': ledger}
+        writer.json('FAILURE.json', failure, emergency=True)
+    report = {'schema': 'parent-child72-CPU-report-v1', 'event': protocol['event'],
+              'science_completed': failure is None,
+              'numeric_qualification_passed': failure is None and result['numeric_qualification_passed'],
+              'result': result, 'failure': failure, 'ledger': ledger,
+              'production_adoption': False, 'WATCH226_used': False, 'new_fit_or_edit': False,
+              'heldout_generalization_claimed': False, 'original552_and_all_previous_failures_preserved': True,
+              'raw_PRICE_and_ACT_are_not_V3_or_runtime_gate_or_financial_utility': True,
+              'cpu_seconds_before_report': time.process_time() - cpu,
+              'wall_seconds_before_report': time.monotonic() - started,
+              'maxRSS_KiB_before_report': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    writer.json('RESULT.json', report, emergency=True)
+    writer.seal(Path.cwd() / 'SCIENCE_RESULT_BUNDLE.zip')
+    print(cs.jb({'event': protocol['event'], 'science_completed': report['science_completed'],
+                 'numeric_qualification_passed': report['numeric_qualification_passed'], 'ledger': ledger}).decode(),
+          flush=True)
