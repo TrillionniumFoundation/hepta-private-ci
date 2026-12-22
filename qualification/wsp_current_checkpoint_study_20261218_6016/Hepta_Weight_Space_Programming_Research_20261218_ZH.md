@@ -1,6 +1,6 @@
 # Hepta 权重空间编程研究：当前结果、可编辑性与六模块问题地图
 
-**V71 研究报告。** 本稿整合已经保存的最新论文审读、实际 checkpoint、精确证明与实验，并增加分组状态展开后的权重编辑可行性定理。原始任务名、时间、失败及成本均保持原身份。报告对应研究结果，尚未获得 Pocket4 新模型的生产采用结论。[BASE68]
+**V73 研究报告。** 用户日历基准为 2026-12-20，America/New_York；远端设备时间按原件保留。本版加入最新 WSP 标准库源码与两例有限合同复现、风险一致策略改进和随机 NDU 保序推导、412 例 HIA 依赖闭包实际资格、正式资源接口发布，以及 Pocket4 行情连接失败的只读证据。主线最新 196 参数实测对照、原失败和成本保持原身份。报告尚未获得 Pocket4 新模型的生产采用结论。[BASE68]
 
 ## 一、目前可以下的结论
 
@@ -14,6 +14,8 @@
 4. **有限世界存在有价值的抽象策略，不代表它可写入共享权重。** 六个可达恢复点的策略定理在两个固定 law 下成立；现在的 99 行证明进一步定位了把指定动作、旧保护和共同读出同时实现时的冲突。[SIX] [IPM]
 5. **原生组件已有多项完整实际资格，完整自主规划器尚未闭合。** 行构造、逆像、投影、区间聚合、参数修改/恢复和研究事务已经有实际证据；从真实模型缺陷出发，自主选择可行编辑并通过完整 NDU、生产 owner 事务的端到端系统仍需继续完成。[H319] [HREAL] [HMTC]
 6. **公开 ICL 补丁回放本次在依赖阶段失败，已完整收取并释放。** public T4单次submit后，pip在47.7MB的pyarrow22 wheel处报OSError27（File too large）；模型/数据下载记录、forward、generation均为0。31件artifact及2logs均已收取、missing=0、release确认。它不是补丁质量失败；公开大文件合同与继承限制由单独的运行时审计判断。[ICLFAIL]
+
+最新 Pocket4 只读证据还定位了模型之前的输入阻塞：观察到的一个约30分钟完成分段为0条QUOTE、362次SOCKET_CONNECT_FAILED；与此同时resident因HOST_FULL_MEMORY_PSI_PRESSURE停在资源预检，本轮training_data_refresh_performed=false。输入文件持续增长不代表有新行情，权重训练也不能替代真实观察。详见第6.1节与完整诊断。[P4SOURCE72]
 
 这六项中既有正结果、负结果，也有未决结果。没有证据支持“所有模块已经闭合”“20 小时已完成”或“无需传统训练”。
 
@@ -45,9 +47,9 @@
 固定同一 hidden row 并共享参数时，各世界的动作要求不是独立标签。合法 mask、first-legal 次序、终止竞争分数和 margin 都参与约束；相同输入在相同这些条件下不能要求互相矛盾的赢家。保护锚点的零空间可以限制编辑，但同一零空间在训练样本外不保证保护。实际 F32/F64、不同 BLAS 和顺序原生读出之间也必须保留机器语义边界。[old] [IPM] [ROWSPACE]
 
 
-### 固定最新 main58f88 的端到端研究证据
+### 固定 main58f88 的端到端研究证据
 
-下面是hepta-private-ci固定提交58f88e255e0531691a97c257dce6d74c1e0d5484的实际来源，不是本稿重跑，也不与本线程Q147或Pocket4候选混为同一实验。[MAIN68]
+以下增量审查固定到 6d52a895bec13a449d6c7e9248b688779bf1ffdc，其 196 参数比较见第 4.4 节。后续 GitHub 主线已推进至 6134c56f77601ed72253dc75ff39f902f8b0bf6d，新增内容需按自身提交审查。下面继续保留固定提交58f88e255e0531691a97c257dce6d74c1e0d5484的实际来源，不是本稿重跑，也不与本线程Q147或Pocket4候选混为同一实验。[MAIN68]
 
 | 已完成的研究 | 具体保存结果 | 仍不能推出什么 |
 | --- | --- | --- |
@@ -60,6 +62,15 @@
 
 X85原审计额外核了395534个合法Q和114134条continuation项，新增DP为0，但并非零算术成本。上界原程序明确采用共同理想父图，不能将当前capture点误差直接当未来统一FP界。新64的robust_A虽然对E6无负根/负状态，32个IID根却全零增益，两law各10根低于R3、11根CVaR95比R3坏。上述结论分别保留其固定law、奖励语义、父中心预算与信息边界。[X85MAIN] [BOUNDSMAIN] [FRESH64MAIN] [H17MAIN]
 
+### main6d52 对下一轮编辑的直接约束
+
+31个提交的比较已分六段覆盖625条唯一路径，相关31份源码/报告固定读取，完整增量审查另附。[MAIN72] 新发现不能全部归因于权重没训练好：
+
+- 原196参数结构为`Q=(0,q1,q2,q3,1−2p,2p−1)`，所以两个终止通道的最大值始终不低于STOP。保持这套结构无法产生严格正margin的STOP；风险终点修订须同时重写一致的Continuation语义，单改终点偏移不够。费用已在X[3]中，缺口是实际float、规范Fraction与规划重建的绑定。
+- 原生终点阈值核已核1258输入，共2516次native与2516次VM。阈值来自精确支付效用并向F64边界取整，原生部分作字比较；它不是完整风险Bellman控制器。固定C实际305世界控制器在该head仍属源码准备。
+- Pocket4单纯形校准的直接法与梯度法得到相同grid，train32由9提高到13，但已曝光480由193降至115。class0的7参数整行在F64和F32均为0，导致8个真class0样本理想NLL无限。统一正概率底可以消除理想零支持，却保持排序，不能改善这些样本的理想准确率。ACT读取raw PRICE，不能把V3后校准改动直接当作ACT改变。
+- HCSN边界通道的新实现有11项资格、108值例与19组十维Jacobian，但输出中仍没有独立vanilla Put合同或Reset动力学。R19依赖补齐后的实际回放依旧156条中12失败、gate=false。解析局部资格和整体回放门分别保留。
+
 
 ## 三、最新方法：程序复播、重新生成与训练必须分开
 
@@ -71,6 +82,9 @@ X85原审计额外核了395534个合法Q和114134条continuation项，新增DP�
 | Self-Upgrading Embodied Agents，2611.31117v2 | 四次夜间运行，一次保留；报告 7.7 小时，包括前向及保留任务验证 | 无 BP 不等于适应免费；尚未在本项目执行具身环境 |
 | Theta，2612.25075 | 权重条件 VAE；固定示例通过冻结 decoder 对潜变量运行 Adam | 预训练、解码及潜变量梯度费用都要计入，不能称为完全无梯度 |
 | ALTER，2612.16706v1 | 功能空间与矩统计约束可用于低秩编辑 | 实际父 B 已变化，必须采用真实父锚点，不能照搬零父近似 |
+| Weight-Space Programming Doesn’t Need Transformers，2611.22055v1 | 已读固定作者源码 c3324efa…；覆盖关联表构建、架构与评分规则 | 稳定编号、非加性汇合、归一化依赖必须纳入语义编辑闭包；本轮为源审读，不是新回放 |
+| Weight-Space Programming Needs a Standard Library，2612.22773v1 | 2026-12-14预印本；固定作者代码ca2afba7…；四核心模块与MIT已读，两个有效输入合同已实际复现 | 默认低方差保护不等于严格零空间，最终FP32必须重新验收；工具静态检查不能代替NDU |
+| Tool Use and Reasoning are Key…，2612.27474v1 | 2026-12-16预印本；14个开放权重模型，任务工具/forward预算不同，部分128K重试 | 推理、定位、接口与总搜索成本分别比较；论文成绩不是本线程模型实测 |
 
 WeightCode 已审作者代码固定到 Gen-Verse/Weight-Intelligence 的 297c24db4b63c09a78d3552ac5f90865eaf95c9a；代码版本早于论文 v2，数据比例与默认配置差异不能隐藏。论文转移结果不等于本项目独立复现，也不能把聚合 retention 当逐例无退化。Post-Cutoff 的具名/盲名汇总、未经校正 p 值和多重比较校正也必须分开；公开论文中的“post-cutoff”不自动成为我们反复开发后的新留出集。[WCA] [POST]
 
@@ -82,6 +96,12 @@ WeightCode 已审作者代码固定到 Gen-Verse/Weight-Intelligence 的 297c24d
 
 这些结构提示应进入 planner 的执行前判断：先确认编辑族能表达需求，再付出 forward、求解和验证费用。它们不替代实际 checkpoint 上的质量门。
 
+### 语义条目、参数字和行为变化的范围
+
+最新关联表源码审读发现，词表/概念编号、max/min 汇合、行归一化和目标布局会扩大一条语义编辑的影响。因而本研究将源条目差分、实际参数字差分和逐输入行为变化分别记录。新增 HIA 依赖闭包组件已实际完成412个独立BFS预期用例：同镜像两角色共824次native与824次VM，四路输出全部一致，完整测量与成本原件已保存。它解决给定依赖图上的验证失效传播；图完整性、独立机器级循环证明和全模型质量不由这次功能资格自动推出。[COMPILER72] [DEPENDENCY72]
+
+最新标准库的两例有效输入复现进一步区分软保护和硬保护：二维满秩背景下返回非零更新，最终FP32背景平均漂移约0.49751243；真实零方向例保持背景，但ridge残差仍约0.00497514。两例不是模型质量实验。四模块源审还发现部分工具使用显式梯度/Newton，以及F64诊断与返回FP32之间的语义边界；详细代码身份、原结果与接入要求见专文。[STDLIB72]
+
 ### 公开 ICL 回放的当前状态
 
 本次固定 capital_fable_s2、Qwen2.5-0.5B，层14/unit4234，修改三条长度896的向量；作者提交、模型 commit、MIT 许可及原 16/30/114 切分均已冻结。未直接 import 顶层会加载 SST-2 的 tasks.py。协议包含四种格式、base0/base16shot/edited0、固定编辑 train/dev、WikiText 24×512 窗、恢复原三片和完整参数身份再验；全部真实 forward 与生成 token 必须保存。[ICLPREP]
@@ -92,7 +112,11 @@ WeightCode 已审作者代码固定到 Gen-Verse/Weight-Intelligence 的 297c24d
 
 完整原件50成员、展开460283B；私有归档Hepta_ICL_Capital_Replay_V1_Failure_Complete_20261220.private.zip为132830B，SHA256 d3595ad9db8359220ddbadbf36e1771a10f19de8d6fdaf50c605900b04a988c1，位于根节点已保全的ROG同任务complete_failure_v71目录。此状态来自根节点完整工具/产物收取通知；准备包只绑定源码协议，不能代替失败原件。
 
-后续只读审计已绑定本次实际 profile：公开 runner 把 max_artifact_bytes=32MiB 同时用作子进程 RLIMIT_FSIZE 的软硬上限，worker 和 pip 继承该限制。这一源码机制与原 wheel 失败吻合；本次没有保存子进程 getrlimit 的直接测量。现有另一正规 profile 为128MiB，仍小于冻结模型988097824B；统一 router 尚未暴露大工作文件与回传产物分别限额的合同。现已开始准备独立版本的正常资源接口修复，尚未更改已安装 release、旧请求或硬限制。Kaggle同次正常观察三个已配置账号均HTTP_ERROR/ready=false，不能推断永久不可用。[RUNTIMEFILE]即使后继在新明确合同下完成回放，也只测量作者公开补丁；新的GPT生成、搜索总预算与新holdout仍是独立剩余工作。
+只读审计绑定了原实际profile：公开runner把32MiB回传产物上限同时作为子进程RLIMIT_FSIZE，worker和pip继承。这一源码机制与原wheel失败吻合；原事件没有保存getrlimit直接测量。[RUNTIMEFILE]
+
+后继V72正式版本已实际stage/activate，新增`public-ml-600s-work1g-art32m-v1`：工作单文件1GiB、回传产物32MiB、日志8MiB与600秒云预算分别表达，保留旧profile和旧请求。它不是总磁盘配额，也不承诺每个日志写入瞬间被8MiB限制。源码与资格已推hepta-runtime@761a219…；V73又正式发布来源绑定的旧私有staging预留核销接口，45件新源和两个入口完整读回、176件旧源不变，已推05186267…。核销保留科学行unknown与旧费用，不制造科学成功。新ICL请求仍须实际plan/资源合同核验和独立执行，准备包不算模型复现结果。[RESOURCE72] [RETIRE73]
+
+Kaggle最后一次三个账号HTTP_ERROR/ready=false是具体观察，不等于永久不可用。即使后继公开补丁回放成功，也只测量作者已发布补丁；新的GPT生成、搜索总预算与新holdout仍须分别完成。
 
 ## 四、实际方法比较：求解正确、存储正确、质量改善是三件事
 
@@ -161,6 +185,21 @@ F(\delta)-F(\delta_*)=\tfrac12(\delta-\delta_*)^\top H(\delta-\delta_*).
 Ridge 两次控制器调用在 pre-effect 账户检查超时，inspect 当时均为 PLANNED、空 effects/receipts。正常账户检查后，第三次控制器调用推进同一未启动请求，实际科学 submit 仅1次；最终 COLLECTED 并 release。控制器失败和科学实际成本分别保留。[RIDGE] [RIDGECTRL]
 
 传统训练仍是实质基线。既有161/128世界以及固定177的比较已出现直接编辑和训练在根值、非根退化、分布外表现上的不同权衡；Credit-g 等异构任务也有配对结果。这些历史证据不能被新的小读出结果抹去，也不能合并成同目标、同预算、同未见支持的一次总排名。[D161] [D128] [RANKACT] [RA3] [old]
+
+### 4.4 新主线：196 参数直接编辑与同目标 PGD
+
+本轮重新读取固定 main6d52a895 中完整比较报告：保持 E6 解析核心和 W1 不变，对 196 个 F64 读出参数作同一二次目标、同一联合球的直接解与 PGD20/100/500/2000 对照。所有 305 世界均已曝光，七候选全部拒绝，没有生产采用。[HEAD196]
+
+| 对照结果 | 已保存的实际观测 |
+| --- | --- |
+| direct_joint196 / PGD500 / PGD2000 | 在 134,211 个状态上动作逐字一致，参数和目标值并非逐字相同 |
+| 联合编辑，相对 E6 | learned 均值 −0.04396126096，166 负根、210 根 CVaR95 变坏；independent 均值 −0.03477167246，161 负根、209 根风险变坏 |
+| belief49 单独编辑 | learned 均值 +0.006822274809，仍有 31 负根、21 根风险变坏 |
+| 精确二次目标后验 | 直接解和 PGD2000 均已近最优，PGD2000 的保存目标略低；不能宣称直接解严格更优 |
+
+由动作完全一致可判断：继续把这个固定代理目标优化得更准，不能改变这三个已观测策略的价值排序。这个结果加强了“代理拟合误差不是当前唯一 blocker”的判断；它仍未确定全部损失的因果来源。下一步须检查终止/continuation 的竞争 margin、已保存首次分歧与占用加权损失，以及 NDU 目标本身。[HEAD196]
+
+这是主线保存实验的源审读整合，未在本线程重新执行。PGD 是缓存 Gram 上的末层训练，不是全网 BP；新旧失败、重复应用和未知模型执行价格保持原报告范围。[HEAD196]
 
 ## 五、从可取的策略到可实现的共同权重
 
@@ -233,6 +272,8 @@ g=\lambda^\top b>0.
 
 若要把精确线性障碍推广到某个实际 FP 实现，需要覆盖整个候选域的误差界 ε，并证明 \(g_O>\sum_i\lambda_i\epsilon_i\)。当前不能从有限末点后验直接取得这项全域资格。保存 H 的 new-feature 梯度、实际 body 修改以及多世界共享特征也须重新绑定，不能把旧 A 当作不变。
 
+进一步固定正定度量 H 后，新增特征可行方向的最小幅度可写为 g/d，其中 d 是分组响应 Minkowski 集 K 到原点的 H⁻¹ 距离；严格比较需要幅度严格大于该下确界。如果全部新列在同一组内均匀分配下的加权均值为零，则 0∈K，联合使用这些列也保留原正 gap 障碍。完整推导与舍入误差界已保存；本轮尚未计算实际 K、d 或新参数。[RADIUS72]
+
 ### 5.4 DS/IPM 的完整成本没有被证明结果抹去
 
 两臂数值数组逐字同题。DS 为 status1/nit1000/x=null，仍是未决；IPM 为 status0/nit42/crossover_nit29。公开 crossover_nit 是 primal/dual pushes，不是29次完整 simplex 迭代，也不能把42+29当作与71次 DS 同成本。[IPM]
@@ -243,7 +284,13 @@ IPM一次数值调用 CPU3.239643067秒，精确恢复7.915385011秒，独立原
 
 ### 6.1 当前报告采用的真实来源
 
-V71 新只读快照仍记录114 completed、2 failed、0 running/admitted，控制状态变为 WAITING_FOR_NEW_MATURE_LABELS，new_mature_rows与已选训练锚点均为0。此前V67的HOLD_NEW_TRAINING_FORWARD_WINDOW保留为历史状态。这些是分开读取的控制、评估与权重快照；设备时钟按原件保留，没有另作新数据源健康扫描。[P4V71] [P4]
+V71快照的114 completed、2 failed、0 running/admitted及WAITING_FOR_NEW_MATURE_LABELS、新成熟行0继续作为历史证据保留。[P4V71] V72后续只读状态已变为HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE，资源阶段NEW_TRAINING_RESOURCE_PREFLIGHT、唯一拒绝理由HOST_FULL_MEMORY_PSI_PRESSURE，training_data_refresh_performed=false。因此不能称最新状态刚刚重算后仍是零成熟标签。[P4SOURCE72]
+
+source health实际评估为HOLD_NEW_FUSION_WINDOW、0 usable/24 unusable；后续STALE_HOLD_HEARTBEAT只更新发布心跳，不代表新报价。一个有界观察到的已完成分段（不是全目录全局最新证明）持续1,800,006ms，完整回执QUOTE=0、FAILURE=362，全部SOCKET_CONNECT_FAILED。尾部88条失败与END交叉核验，未重放未读取前缀。实际输入的最新权威quote距该设备快照约47.8天；这不是以客户端日期重写的时间差。[P4SOURCE72]
+
+实际trainer、source-health和feed使用不同部署release，必须逐一绑定。reader源码证明失败事件不生成标签、最大anchor age为24小时、旧行不能填缺口；InputWait最多5分钟且输入版本变更失效。固定repo把SOCKET_CONNECT_FAILED定位在原生Unix连接阶段，不能仅凭该码区分不存在、拒绝、权限或超时。后续只读已完整绑定实际launcher、producer与gateway：两端socket路径相同、挂载及网络命名空间相同，但路径不存在、gateway自身Unix表也没有对应监听项。两次检查间gateway PID变化；Type=simple的active状态不代表ready。具体启动至bind/listen的根因及修复仍待完成。没有调用quote、刷新guard、训练或修改权重。[P4SOURCE72]
+
+完整私有证据含118个清单文件及一个manifest，ZIP为343917B、SHA256 `5644e55fecd5bcad4a925121c50136b7eb6165cd46522874596612dc558bd8f7`，已保存至[Library原件](https://chatgpt.com/library?file_id=libfile_fde3_f-6719f8f8057c819195748f646eb1a6b4_8da960a3c0b48191a74898256d846263&account_id=personal)。公开摘要保留可验证结论；设备内部路径、原请求和未决控制器的完整记录在私包中。
 
 当前适配器仍为9988B/SHA 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0；候选清单219353B/SHA 4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9也与冻结输入一致。六个F32因子共2379参数，BA有效支持3968元素；因子等价缩放会改变坐标范数，不能直接当功能距离。评估累计observed=1005、censored=3431、REJECTED=71，active_prediction_workers=0；最后候选登记为NO_FORWARD_TRIAL、future_observations=0，历史REJECTED不是这一个候选的性能判决。[P4V71] [P4G]
 
@@ -307,10 +354,13 @@ F=D_cC_n+sD_pC_g+\mu R.
 | 中点/聚合资格 | 24 cut+16 aggregate，23成功/17预定拒绝均符合 | 功能范围与真实输入范围分别保留 |
 | 真实cut与95聚合 | 8901 product+192 bias；30305局部与95全局区间一致 | 没有选取新模型候选 |
 | M/T/C整数独审 | 9093组保存中间整数关系通过 | 独立原字检验，非新native运行或新subnormal全域覆盖 |
+| 依赖闭包 | 412例，824 native+824 VM，独立BFS预期全部相同 | 同镜像功能验证；不自动抽取完整模型依赖图，也无独立循环机器证明 |
 
 real319的前两次前置错误、40例前的导入失败、真实聚合首版的geometry身份混淆均保留。real319三次合计5.527524750 CPU秒；40例资格两次合计3.401802687秒；真实cut/aggregate两次合计6.221654978秒，后置字节审查1.698218366秒另计。M/T/C独审本身1.364135846秒，不能把这些重叠范围相加当作同一程序的速度。[H319] [H40] [HREAL] [HMTC]
 
 旧研究入口还包括完整参数读出、整数筛查、F32 patch、恢复、KKT、有限DAG价值门，以及实际 stdio MCP 的同key对账/拒绝/恢复。它们绑定特定来源和 owner/generation 合同；HIA程序的 adopt/rollback 不自动等于模型生产 incumbent 切换。[old]
+
+新增依赖核实际evaluate wall为6.919537487秒，评估前该context四工具合计0.676896768秒；原生和VM子进程成本另列。全局无context账本前缀无法归因本任务，外部模型/发现成本未知，不作为零成本；同镜像单次重复不能声称稳定加速比。完整原生镜像、Core、测量与成本账本已入Library。[DEPENDENCY72] [DEPENDENCYRAW72]
 
 ### 7.3 完整 planner 还需要做什么
 
@@ -348,6 +398,24 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 
 根导向实际比较已出现“根收益零但额外调用为正”的世界：若要求每个根都不退化，统一正额外单价可能没有容许空间。另有修改能提高均值但不能保护所有R3父floor、全部非根或CVaR。下一轮目标应按共同表示、实际访问和硬风险门定义，不能仅把若干局部标签中看似高收益的动作堆成共享训练目标。[RA3] [NDUTHEORY]
 
+### 8.4 直接从根风险目标导出编辑条件
+
+新推导把固定根分布上的均值–CVaR写为固定阈值η的终态hinge效用。基线最优η保持整个轨迹不变时，候选相对基线的效用差等于候选占用分布下的基线优势之和；全候选可达状态优势非负便给出根目标不降低的充分条件。η仅ε最优时损失界为λε；均值与CVaR分别有硬门时，分别控制收益优势和hinge损失优势，不能只优化加权和。[RISKPOLICY72]
+
+证明明确要求所有候选前缀—基线后缀混合策略绝对可积，并用闭包归纳保证覆盖。固定动作分配、合法mask、顺序、特征和仿射竞争差后，可编译为权重比较；正严格裕量、闭凸参数域与正定度量给连续最小编辑，F32仍是另一个离散验收问题。未冻结正裕量时最小值可能不取得，多个可接受动作对应多面体并集也不能直接叫一个凸QP。独立审阅的反例和修正一并保留。[RISKREVIEW72]
+
+### 8.5 随机NDU还要检查Z反馈与时间离散
+
+一般递归NDU可以用保序Bellman算子得到候选优势充分条件；有Reset的无限时域另需相应收缩等条件。研究规格中的随机Euler值更新若用continuation值回归Z，完整导数必须包含Z反馈。标量有限分支下，充分步长条件可写为Δt(Lu+Lz max||Σ⁻¹m||)≤1，且必须绑定坐标、协方差、参数域和单调投影。[NDUMON72]
+
+等概率增量±1、Σ=1、f(u,z)=z、Δt=2给出精确反例：把负增量分支的continuation从0提高到1，根Euler值却从0降到−1/2。它定位了新的数学检查义务，不是对实际checkpoint的失效判决。实际generator/Jacobian、协方差同坐标界及全可达验证尚未齐备，不能据此宣称完整NDU已修复。
+
+### 8.6 实际Q32与Reset固定点的区别
+
+固定6d52源码中的recursive utility是标量、零噪声、有限时域Q32递推。非负折扣、最近偶数舍入与区间裁剪共同保持序关系；其合法折扣范围也使中间i128与最终i64转换不溢出。这个结论可以支撑对应HIA原语移植，不能替代随机Z通道条件。[NDUQ32]
+
+实数收缩不会自动保留为机器收缩：γ=3/4、即时效用0时，Q32 raw值0、1、2都是最近偶数舍入后的固定点，实数映射却仅有0一个固定点。有限路径每步舍入最多q/2，q=2^-32；同系数实数参照的β收缩下，机器残差r给出误差界(r+q/2)/(1−β)。这为未来Reset验收提供明确误差预算，不把现有有限时域原语误报成循环错误。[NDUQ32]
+
 
 ## 九、失败、未决与资源记录继续有效
 
@@ -365,9 +433,9 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 | HIA各组件前置失败 | 覆盖/计数/导入/geometry身份误判保留 | 后续正确版本仅补充自己的资格与总费用 |
 | Pocket4 rank4 | 证据容量门，已保存34独立列下界 | 不从资源停止推兼容/不兼容或完整rank |
 | Ridge控制路径 | 两次pre-effect auth超时；正常恢复后实际科学submit1 | 两次控制器失败不伪装成功，也不当成三次科学实验 |
-| ICL当前请求 | 单次submit，依赖pip OSError27；模型/数据下载、forward/generation为0；已COLLECTED/released | 原失败与费用保留；公开大文件合同待核，不当模型质量失败 |
+| ICL原V1请求 | 单次submit，依赖pip OSError27；模型/数据下载、forward/generation为0；已COLLECTED/released | 原失败与费用保留；新公开大文件合同已正式发布，新模型回放结果独立验收 |
 
-科学阶段与after-only费用分别记录；ZIP中的重复原件副本不是重复执行。源码准备中的 SOURCE_ONLY 是当时状态，实际结果由独立终态更新，不回写历史。本稿没有借环境恢复重跑已完成工作，也没有发起任何新科学调用。独立新合同不得被用来重投历史效果未知的请求。
+科学阶段与after-only费用分别记录；ZIP中的重复原件副本不是重复执行。源码准备中的 SOURCE_ONLY 是当时状态，实际结果由独立终态更新，不回写历史。本版新增功能资格和两例数学原语检查单独记账，没有借环境恢复重跑已完成的模型实验。独立新合同不得被用来重投历史效果未知的科学请求。
 
 正常 Colab 已成功完成行空间与Ridge任务并 collect/release，因此“没有可用云场地”不再是这两项的未闭合原因。Kaggle最后一次HTTP_ERROR是具体时间观察，不等于永久不可用或凭据失效。本次ICL属于public T4合同，不能套用private CPU60/1GiB来解释其状态；具体基础设施错误由原收据决定。
 
@@ -397,7 +465,7 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 | rank4未决报告 | 5383B，SHA256 d7b8a9d92cc4dc51bbde638462328873a3f0bd3035931ec352816ecb61ab79b5 |
 | ICL冻结程序 | SHA256 9f5ba328ef3d210b3031f655a84c43bdd092fa018939e62a362ad1dc7d5090ee；本次依赖失败已完整收取；模型质量未知 |
 
-本版只是对已保存事实和已审定理的整理；没有重新生成小数指标、重算rank/gap/价值、补候选或重放实验。ICL后继公开大文件合同与新的rank4充分判据若有实质结果，应另附来源更新，不预写成功。
+本版对已有模型rank/gap/质量结果未重跑；新增412例HIA功能资格、两例标准库有限合同验证、只读现场诊断与正式控制接口发布，各自保留实际原件。新模型候选、ICL后继质量和新rank4判据仍以各自科学终态为准，不预写成功。
 
 
 [old]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_current_checkpoint_study_20261218_6016/Hepta_Weight_Space_Programming_Research_20261218_ZH.md
@@ -469,3 +537,23 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 [MINEDIT]: ../wsp_research_continuation_20261220_v71_6016/Conditional_Minimum_Weight_Edit_ZH.md
 
 [MODSTATUS]: ../wsp_research_continuation_20261220_v71_6016/MODULAR_NORMAL_SUBMISSION_STATUS.public.json
+
+
+[COMPILER72]: ../wsp_research_continuation_20261220_v72_6016/Latest_WSP_Compiler_Dependencies_And_REA_ZH.md
+
+[RADIUS72]: ../wsp_research_continuation_20261220_v72_6016/Grouped_Feature_Minimum_Edit_Radius_ZH.md
+
+[HEAD196]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d52a895bec13a449d6c7e9248b688779bf1ffdc/research/wsp_ownc_head196_comparison_20261221_0b80/README.zh.md
+
+[STDLIB72]: ../wsp_research_continuation_20261220_v72_6016/Latest_WSP_Standard_Library_Code_And_Contracts_ZH.md
+[DEPENDENCY72]: ../wsp_research_continuation_20261220_v72_6016/native_dependency/public_actual/Native_Dependency_Closure_Actual_ZH.md
+[DEPENDENCYRAW72]: https://chatgpt.com/library?file_id=libfile_fde3_f-a17cae8572d48191b6e9a74903269f93_8da960a3c0b48191a74898256d846263&account_id=personal
+[RESOURCE72]: https://github.com/TrillionniumFoundation/hepta-runtime/tree/761a219347f2be01f068a245e633f12b8f0ed479/research/wsp_public_ml_resource_contract_20261220_v72_6016
+[RETIRE73]: https://github.com/TrillionniumFoundation/hepta-runtime/tree/051862670f437969b2ed974f091d9f24f62b7c3e/research/wsp_private_stage_absence_20261220_v73_6016
+[P4SOURCE72]: ../wsp_research_continuation_20261220_v72_6016/pocket4_source/PUBLIC_SOURCE_BLOCKER_SUMMARY_ZH.md
+[RISKPOLICY72]: ../wsp_research_continuation_20261220_v72_6016/Risk_Consistent_Policy_Improvement_To_Weight_Constraints_ZH.md
+[RISKREVIEW72]: ../wsp_research_continuation_20261220_v72_6016/Risk_Improvement_Independent_Review_ZH.md
+[NDUMON72]: ../wsp_research_continuation_20261220_v72_6016/NDU_Bellman_Monotonicity_And_Weight_Edit_Gates_ZH.md
+[NDUQ32]: ../wsp_research_continuation_20261220_v72_6016/NDU_Q32_Order_Reset_And_Source_Binding_ZH.md
+
+[MAIN72]: ../wsp_research_continuation_20261220_v72_6016/main_delta_audit/MAIN_DELTA_AUDIT_ZH.md
