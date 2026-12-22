@@ -1039,6 +1039,8 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
     const SEED: u64 = 0x4845_5054_415f_5250;
     const JOURNAL_ID: &str = "journal:seeded-1000-reopen-replay";
 
+    let probe_started = Instant::now();
+    eprintln!("MEMORY_COMPACT_PHASE phase=initial_open_begin elapsed_ns=0");
     let temp = TempDir::new().expect("temp dir");
     let owner = agent_id(96);
     let current_fence = fence(77, "fence:seeded-1000");
@@ -1048,10 +1050,18 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
     let mut store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("stress store");
+    eprintln!(
+        "MEMORY_COMPACT_PHASE phase=initial_store_open_end elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let mut executor = store
         .open_local_compact_executor(JOURNAL_ID, current_fence.clone())
         .await
         .expect("stress executor");
+    eprintln!(
+        "MEMORY_COMPACT_PHASE phase=initial_executor_open_end elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let mut choices = SeededChoices(SEED);
     let mut expected_events = 0_usize;
     let mut intent_sequences = Vec::with_capacity(OPERATIONS);
@@ -1061,6 +1071,13 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
     let mut operation_reopens = 0_usize;
 
     for operation_index in 0..OPERATIONS {
+        let operation_started = Instant::now();
+        if (operation_index + 1).is_power_of_two() || operation_index + 1 == OPERATIONS {
+            eprintln!(
+                "MEMORY_COMPACT_PHASE phase=operation_begin index={operation_index} elapsed_ns={}",
+                probe_started.elapsed().as_nanos(),
+            );
+        }
         let choice = choices.next();
         let reopen_stage = choice & 0b11;
         let becomes_indeterminate = choice & 0b100 != 0;
@@ -1251,6 +1268,14 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
         let after_replay = executor.snapshot().await.expect("after replay snapshot");
         assert_eq!(after_replay.entries.len(), expected_events);
         assert_eq!(after_replay.head_sha256, before_replay.head_sha256);
+        if (operation_index + 1).is_power_of_two() || operation_index + 1 == OPERATIONS {
+            eprintln!(
+                "MEMORY_COMPACT_PHASE phase=operation_complete completed={} reopens={operation_reopens} events={expected_events} last_operation_ns={} elapsed_ns={}",
+                operation_index + 1,
+                operation_started.elapsed().as_nanos(),
+                probe_started.elapsed().as_nanos(),
+            );
+        }
     }
 
     assert_eq!(operation_reopens, OPERATIONS);
@@ -1261,6 +1286,10 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
     // schedule leaves at least 96 rows of margin below that production guard.
     assert!(expected_events <= 4_000);
 
+    eprintln!(
+        "MEMORY_COMPACT_PHASE phase=final_audit_begin elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let before_final_reopen = executor.snapshot().await.expect("final stress snapshot");
     assert_eq!(before_final_reopen.entries.len(), expected_events);
     (store, executor) =
@@ -1303,6 +1332,10 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
             .expect("final compact event row count");
     assert_eq!(row_count, expected_events as i64);
     store.pool.close().await;
+    eprintln!(
+        "MEMORY_COMPACT_PHASE phase=complete operations={OPERATIONS} elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
 }
 
 /// Child entrypoint for [`host_restart_reopen_replay_process_soak`].
@@ -1530,6 +1563,8 @@ async fn host_restart_replay_process_helper() {
 #[test]
 #[ignore = "qualification stress: 1000 real child-process kill/reopen/replay operations"]
 fn host_restart_reopen_replay_process_soak() {
+    let probe_started = Instant::now();
+    eprintln!("MEMORY_PROCESS_SOAK_PHASE phase=setup_begin elapsed_ns=0");
     let operations = process_soak_operations_from_env();
     assert!(
         (1..=PROCESS_SOAK_DEFAULT_OPERATIONS).contains(&operations),
@@ -1546,6 +1581,13 @@ fn host_restart_reopen_replay_process_soak() {
     let mut stage_counts = [0_usize; 4];
 
     for operation_index in 0..operations {
+        let operation_started = Instant::now();
+        if (operation_index + 1).is_power_of_two() || operation_index + 1 == operations {
+            eprintln!(
+                "MEMORY_PROCESS_SOAK_PHASE phase=worker_begin index={operation_index} elapsed_ns={}",
+                probe_started.elapsed().as_nanos(),
+            );
+        }
         let choice = choices.next();
         let stage = if operation_index < 4 {
             operation_index as u8
@@ -1573,6 +1615,14 @@ fn host_restart_reopen_replay_process_soak() {
                 process_soak_marker_path(&marker_dir, operation_index, "done").is_file(),
                 "clean process soak worker omitted done marker at operation {operation_index}"
             );
+            if (operation_index + 1).is_power_of_two() || operation_index + 1 == operations {
+                eprintln!(
+                    "MEMORY_PROCESS_SOAK_PHASE phase=operation_complete completed={} stage={stage} last_operation_ns={} elapsed_ns={}",
+                    operation_index + 1,
+                    operation_started.elapsed().as_nanos(),
+                    probe_started.elapsed().as_nanos(),
+                );
+            }
             continue;
         }
 
@@ -1595,6 +1645,12 @@ fn host_restart_reopen_replay_process_soak() {
         );
 
         let expected_state = if stage == 1 { "pending" } else { "committed" };
+        if (operation_index + 1).is_power_of_two() || operation_index + 1 == operations {
+            eprintln!(
+                "MEMORY_PROCESS_SOAK_PHASE phase=recovery_begin index={operation_index} stage={stage} elapsed_ns={}",
+                probe_started.elapsed().as_nanos(),
+            );
+        }
         let mut recovery = ProcessSoakChild::spawn(process_soak_child_command(
             &executable,
             "recover",
@@ -1614,11 +1670,23 @@ fn host_restart_reopen_replay_process_soak() {
             process_soak_marker_path(&marker_dir, operation_index, "recovered").is_file(),
             "process soak recovery omitted marker at operation {operation_index}"
         );
+        if (operation_index + 1).is_power_of_two() || operation_index + 1 == operations {
+            eprintln!(
+                "MEMORY_PROCESS_SOAK_PHASE phase=operation_complete completed={} stage={stage} last_operation_ns={} elapsed_ns={}",
+                operation_index + 1,
+                operation_started.elapsed().as_nanos(),
+                probe_started.elapsed().as_nanos(),
+            );
+        }
     }
 
     if operations >= 4 {
         assert!(stage_counts.iter().all(|count| *count > 0));
     }
+    eprintln!(
+        "MEMORY_PROCESS_SOAK_PHASE phase=audit_begin operations={operations} elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let mut audit = ProcessSoakChild::spawn(process_soak_child_command(
         &executable,
         "audit",
@@ -1633,6 +1701,10 @@ fn host_restart_reopen_replay_process_soak() {
     assert!(
         audit_status.success(),
         "process soak audit failed: {audit_status}"
+    );
+    eprintln!(
+        "MEMORY_PROCESS_SOAK_PHASE phase=audit_end operations={operations} elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
     );
     let audit_receipt =
         fs::read_to_string(marker_dir.join("audit")).expect("read process soak audit marker");
