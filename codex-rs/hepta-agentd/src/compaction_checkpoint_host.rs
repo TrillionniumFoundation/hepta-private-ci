@@ -130,6 +130,12 @@ impl AgentdCompactionCheckpointHostV1 {
         &self.owner_id
     }
 
+    /// The generation already authenticated by the existing production host.
+    #[must_use]
+    pub fn spawn_generation(&self) -> u64 {
+        self.production_writer.spawn_generation()
+    }
+
     /// A bounded process-local sample of checkpoint publications and recoveries.
     /// These observations are neither a durable receipt nor a service guarantee.
     pub async fn metrics_snapshot(&self) -> CompactEngineHostMetricsV1 {
@@ -222,6 +228,36 @@ impl AgentdCompactionCheckpointHostV1 {
                 )
                 .await
                 .map_err(AgentdError::from)
+        }
+        .await;
+        self.record_timing(started, queue_wait, result.is_ok());
+        result
+    }
+
+    /// Read CURRENT under the existing serialized owner and authority checks.
+    /// This does not reconcile claims or finalize pending admissions.
+    pub async fn read_current_checkpoint(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        now_unix_seconds: u64,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, AgentdError> {
+        let started = Instant::now();
+        let mut queue_wait = None;
+        let result = async {
+            let (_operation, coordinator) = self
+                .checked_coordinator(Some((started, &mut queue_wait)))
+                .await?;
+            let selection = coordinator
+                .read_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+                .await
+                .map_err(AgentdError::from)?;
+            // A historical signature does not outlive current writer authority.
+            self.production_writer
+                .writer()
+                .verify_current_authority()
+                .await?;
+            Ok(selection)
         }
         .await;
         self.record_timing(started, queue_wait, result.is_ok());

@@ -915,6 +915,48 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-compact-engine",
+          "path": "codex-rs/hepta-compact-engine",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-native-gateway",
+          "path": "codex-rs/hepta-native-gateway",
+          "via": [
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-hepta-native-gateway",
+              "path": "codex-rs/hepta-native-gateway"
+            },
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_identity_abi.py",
@@ -932,11 +974,53 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance",
+      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance; Hepta --serve-ui reaches NativeGateway -> HeptaRuntime::status_wire_v2 -> EnvelopeV2::new without enabling mutation authority",
       "consumer_packages": [
         {
           "package": "codex-hepta-wire",
           "path": "codex-rs/hepta-wire"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-native-gateway",
+          "path": "codex-rs/hepta-native-gateway",
+          "via": [
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-hepta-native-gateway",
+              "path": "codex-rs/hepta-native-gateway"
+            },
+            {
+              "package": "codex-hepta-runtime",
+              "path": "codex-rs/hepta-runtime"
+            },
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_wire_digest_abi.py",
@@ -3473,6 +3557,42 @@
       "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
       "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
       "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
+    },
+    {
+      "module": "inference_journal_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inference_journal_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "DurableInferenceControl begin_native_capture preflight, append_with_reserved_bytes admission and final replay budget validation. The existing Rust owner retains response-reserve counters, append byte accounting, write/flush/sync, poisoning and file ownership. No second writer or Rust semantic fallback when the HIA feature is enabled.",
+      "raw_abi_gate": "test_inference_journal_budget_abi.py",
+      "source_revision": null,
+      "source_git_blob": "4a6f5c10970a56c1a13b02c69d2677bf99bdaaa2",
+      "source_sha256": "4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956",
+      "authored_from_revision": "fa398d463920751aa34b047ad62700586f7c3b95",
+      "abi_contract": "hia/inference_journal_budget.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "inference-journal-budget"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
+          "link_feature": "inference-journal-budget"
+        }
+      ]
     }
   ],
   "platform_components": [
@@ -3486,11 +3606,27 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes; DurableInferenceControl encoded capture-journal append uses the same strict transfer bridge after existing reservation, serialization and capacity admission; Rust retains file ownership, locking, flush/sync, replay validation and poisoning",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
           "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
           "link_feature": "fd-transfer"
         }
       ],

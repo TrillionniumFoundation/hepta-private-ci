@@ -3417,6 +3417,7 @@ dependencies = [
  "codex-hepta-automation",
  "codex-hepta-contracts",
  "codex-hepta-fleet",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3482,6 +3483,7 @@ dependencies = [
  "ed25519-dalek",
  "http 1.5.0",
  "pretty_assertions",
+ "rand 0.9.3",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3754,8 +3756,10 @@ dependencies = [
 name = "codex-hepta-infer-core"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
  "codex-hepta-types",
  "codex-utils-hia-native",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3768,8 +3772,12 @@ dependencies = [
  "codex-app-server-protocol",
  "codex-hepta-agentd",
  "codex-hepta-codex-adapter",
+ "codex-hepta-cognitive-types",
  "codex-hepta-contracts",
  "codex-hepta-infer-core",
+ "codex-hepta-learning-ledger",
+ "codex-hepta-memory",
+ "codex-hepta-memory-retrieval",
  "codex-hepta-neuron",
  "codex-hepta-types",
  "codex-utils-absolute-path",
@@ -3786,6 +3794,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "tokio-util",
+ "wiremock",
 ]
 
 [[package]]

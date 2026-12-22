@@ -7,6 +7,8 @@ from pathlib import Path
 
 from .archive import write_archive
 from .cargo import build_source_binaries
+from .hia import select_qualified_cli
+from .hia import write_package_record
 from .layout import build_package_dir
 from .layout import prepare_package_dir
 from .layout import validate_package_dir
@@ -105,12 +107,21 @@ def parse_args() -> argparse.Namespace:
             "Cargo profile for source-built package artifacts. Use release for release packages."
         ),
     )
-    parser.add_argument(
+    entrypoint_source = parser.add_mutually_exclusive_group()
+    entrypoint_source.add_argument(
         "--entrypoint-bin",
         type=Path,
         help=(
             "Optional prebuilt entrypoint executable for the selected package "
             "variant. If omitted, the entrypoint is built with Cargo."
+        ),
+    )
+    entrypoint_source.add_argument(
+        "--hia-qualification",
+        type=Path,
+        help=(
+            "Use the exact CLI from a successful current hia/validate.py summary.json "
+            "instead of rebuilding it. Supports default/native GNU Linux x86-64 Codex and Hepta packages."
         ),
     )
     parser.add_argument(
@@ -184,6 +195,11 @@ def main() -> int:
     args = parse_args()
     spec = TARGET_SPECS[getattr(args, "target", None) or default_target()]
     variant = PACKAGE_VARIANTS[args.variant]
+    qualified_cli = (
+        select_qualified_cli(args.hia_qualification, spec, variant)
+        if args.hia_qualification is not None
+        else None
+    )
     package_dir_arg = getattr(args, "package_dir", None)
     package_dir = (
         package_dir_arg.resolve()
@@ -196,7 +212,9 @@ def main() -> int:
         variant,
         cargo=args.cargo,
         profile=args.cargo_profile,
-        entrypoint_bin=resolve_optional_input_path(
+        entrypoint_bin=qualified_cli.binary
+        if qualified_cli is not None
+        else resolve_optional_input_path(
             args.entrypoint_bin,
             "prebuilt entrypoint executable",
             "--entrypoint-bin",
@@ -242,6 +260,8 @@ def main() -> int:
     validate_package_dir(
         package_dir, variant, spec, include_zsh=inputs.zsh_bin is not None
     )
+    if qualified_cli is not None:
+        write_package_record(package_dir, qualified_cli)
 
     for archive_output in args.archive_output:
         archive_path = archive_output.resolve()

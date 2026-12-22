@@ -1,17 +1,19 @@
 //! Final-use integrity wrapper for the canonical Agentd cognitive-context path.
 //!
-//! `cognitive_context_core.rs` retains the established store, ranking and
-//! learning-ledger behavior.  This layer derives an authenticated control plan
-//! from exact records, binds request/retrieval/ranker identity, and keeps a
-//! bounded process-generation lease so a substituted plan receipt or expired
-//! response fails closed before final use.
+//! `cognitive_context_core.rs` prepares the established store and ranking read.
+//! This layer authenticates the control plan and binds the exact response to a
+//! bounded process-generation lease. A configured learning owner records
+//! exposure only after the product consumer echoes that published response
+//! through final-use revalidation; constructing or cancelling a read is not
+//! evidence that its response reached a consumer.
 
+#[cfg(test)]
 use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::sync::Mutex;
 #[cfg(test)]
-use std::sync::OnceLock;
 use std::time::Duration;
+#[cfg(test)]
 use std::time::Instant;
 
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
@@ -26,51 +28,38 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 use crate::CognitiveContextPlan;
+#[cfg(test)]
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
 
+#[path = "cognitive_context_clock.rs"]
+mod clock;
+
 #[path = "cognitive_context_core.rs"]
 mod core;
 #[cfg(feature = "hia-native")]
 #[path = "cognitive_context_lease_native.rs"]
 mod lease_native;
+#[path = "cognitive_context_source.rs"]
+mod source;
 
 pub(crate) use core::CognitiveContextError;
 
-const CONTEXT_PLAN_LEASE_CAPACITY: usize = 1024;
-const CONTEXT_PLAN_LEASE_DURATION: Duration = Duration::from_secs(1);
-const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v2\0";
-const PLAN_LEASE_KEY_DOMAIN: &[u8] = b"hepta.agentd.context-plan-lease-key.v1\0";
+#[path = "cognitive_context_publication.rs"]
+mod publication;
 
-#[derive(Clone, Debug)]
-struct ContextPlanLeaseV1 {
-    wire_receipt_digest: String,
-    authenticated_receipt_digest: Digest32,
-    request_binding_digest: Digest32,
-    retrieval_context_digest: Option<Digest32>,
-    ranker_policy_digest: Option<Digest32>,
-    expires_at: Instant,
-}
+#[path = "cognitive_context_identity.rs"]
+mod identity;
 
-/// Owned by the serving Agentd instance. Nothing in this registry survives a
-/// process restart or grants a capability to perform effects.
-#[derive(Debug)]
-pub(crate) struct ContextPlanningHostV1 {
-    leases: Mutex<BTreeMap<String, ContextPlanLeaseV1>>,
-    started: Instant,
-}
-
-impl Default for ContextPlanningHostV1 {
-    fn default() -> Self {
-        Self {
-            leases: Mutex::default(),
-            started: Instant::now(),
-        }
-    }
-}
+#[cfg(any(test, feature = "hia-native"))]
+use publication::CONTEXT_PLAN_LEASE_CAPACITY;
+use publication::CONTEXT_PLAN_LEASE_DURATION;
+use publication::ContextLearningPublication;
+use publication::ContextPlanLeaseV1;
+pub(crate) use publication::ContextPlanningHostV1;
 
 #[cfg(all(test, feature = "hia-native"))]
 impl ContextPlanningHostV1 {
@@ -83,10 +72,19 @@ impl ContextPlanningHostV1 {
 }
 
 #[cfg(test)]
-pub(crate) fn test_context_plans() -> &'static ContextPlanningHostV1 {
-    static TEST_PLANS: OnceLock<ContextPlanningHostV1> = OnceLock::new();
-    TEST_PLANS.get_or_init(ContextPlanningHostV1::default)
-}
+use publication::ContextPublication;
+use publication::LearningAcknowledgmentState;
+pub(crate) use publication::PreparedCognitiveContextAcknowledgment;
+pub(crate) use publication::PreparedCognitiveContextPublication;
+#[cfg(test)]
+use publication::plan_lease_key;
+use publication::register_plan_lease;
+use publication::require_current_registration;
+#[cfg(test)]
+pub(crate) use publication::test_context_plans;
+use publication::validate_plan_lease;
+
+const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v3\0";
 
 #[cfg(test)]
 pub(crate) async fn read(
@@ -137,6 +135,7 @@ pub(crate) async fn read_with_retrieval_context(
     .await
 }
 
+#[cfg(test)]
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn read_with_retrieval_context_and_learning(
     context_plans: &ContextPlanningHostV1,
@@ -150,7 +149,8 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    let (response, cut) = core::read_with_retrieval_context_and_learning(
+    prepare_with_retrieval_context_and_learning(
+        context_plans,
         store,
         owner,
         body_generation,
@@ -161,17 +161,64 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         learning_sink,
         request_id,
     )
+    .await
+    .map(PreparedCognitiveContextPublication::publish)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
+    context_plans: &'host ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+) -> Result<PreparedCognitiveContextPublication<'host>, CognitiveContextError> {
+    if learning_sink.is_some() && request_id.is_none() {
+        return Err(CognitiveContextError::RetrievalLearningUnavailable);
+    }
+    let core::PreparedContextRead {
+        mut response,
+        cut,
+        retrieval_context_digest: prepared_retrieval_digest,
+        owner_engram_binding,
+        learning,
+    } = core::prepare_read(
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        current_retrieval,
+        learning_sink.is_some(),
+    )
     .await?;
 
-    let retrieval_context_digest =
-        current_retrieval_digest(current_retrieval, owner, body_generation).await?;
+    let current_retrieval_binding =
+        source::current_binding(current_retrieval, store, owner, body_generation).await?;
+    current_retrieval_binding.revalidate(source::RetrievalBinding {
+        digest: prepared_retrieval_digest,
+        owner_engram: owner_engram_binding,
+    })?;
+    let retrieval_context_digest = current_retrieval_binding.digest;
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    // Request numbers restart in every AgentdClient. Only the serving owner
+    // allocates the distinct observation identity shared by this read and ACK.
+    let publication_id = context_plans
+        .publication_ids
+        .issue(owner, body_generation, request_id)?;
     let request_binding_digest = request_binding_digest(
         owner,
         body_generation,
         query,
         limit,
         request_id,
+        publication_id,
         &response.snapshot_digest,
         &response.read_digest,
         retrieval_context_digest,
@@ -186,8 +233,14 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     pre_plan.plan = None;
     let encoded_context = serde_json::to_vec(&pre_plan)
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
-    let observed_at_micros = u64::try_from(context_plans.started.elapsed().as_micros())
-        .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?;
+    let observed_at_micros = u64::try_from(
+        context_plans
+            .clock
+            .now()
+            .duration_since(context_plans.started)
+            .as_micros(),
+    )
+    .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?;
     let expires_at_micros = observed_at_micros
         .checked_add(1_000_000)
         .ok_or_else(|| conflict("context plan monotonic expiry overflow"))?;
@@ -222,23 +275,70 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     // The wrapper awaits live authorities after the core read. Retain and
     // recheck the original owner cut before registering a publication lease.
     core::revalidate_owner_cut(store, owner, &cut).await?;
-    register_plan_lease(
+    let authenticated_receipt_digest = authenticated.evaluation.plan.receipt_digest();
+    // Publish the actual authenticated plan receipt. Its request binding now
+    // includes the owner-issued publication identity and original wire ID.
+    // The core compatibility plan above still proves the same read decision.
+    response
+        .plan
+        .as_mut()
+        .ok_or_else(|| conflict("context plan disappeared"))?
+        .plan_receipt_digest = authenticated_receipt_digest.to_string();
+    let published_context_digest = if learning.is_none() || response.items.is_empty() {
+        None
+    } else {
+        Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
+            |error| CognitiveStoreError::Invalid(error.to_string()),
+        )?))
+    };
+    // Retain only the canonical compact Ledger fact, never a second writer or
+    // raw candidate text, while awaiting a consumer's exact-response ACK.
+    let learning = match (learning_sink, learning) {
+        (Some(sink), Some(prepared)) => Some(ContextLearningPublication {
+            sink: Arc::clone(sink),
+            assignment: CognitiveRetrievalLearningSink::prepare_assignment(
+                owner,
+                body_generation,
+                request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?,
+                publication_id,
+                &prepared.observation,
+                &prepared.delivered_candidates,
+                prepared.context_exposed,
+                published_context_digest,
+                prepared.downstream_policy_digest,
+                prepared.delivery_propensity,
+            )
+            .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
+            acknowledgment: Mutex::new(LearningAcknowledgmentState::Pending),
+        }),
+        (None, None) => None,
+        _ => return Err(CognitiveContextError::RetrievalLearningUnavailable),
+    };
+    let registration = register_plan_lease(
         context_plans,
         owner,
         body_generation,
         &response,
         ContextPlanLeaseV1 {
-            wire_receipt_digest: plan.plan_receipt_digest.clone(),
-            authenticated_receipt_digest: authenticated.evaluation.plan.receipt_digest(),
+            publication_id,
+            wire_receipt_digest: authenticated_receipt_digest.to_string(),
+            authenticated_receipt_digest,
             request_binding_digest,
             retrieval_context_digest,
+            owner_engram_binding,
             ranker_policy_digest,
-            expires_at: Instant::now()
+            expires_at: context_plans
+                .clock
+                .now()
                 .checked_add(CONTEXT_PLAN_LEASE_DURATION)
                 .ok_or_else(|| conflict("context plan lease expiry overflow"))?,
         },
+        learning,
     )?;
-    Ok(response)
+    Ok(PreparedCognitiveContextPublication {
+        response,
+        registration,
+    })
 }
 
 #[cfg(test)]
@@ -268,6 +368,7 @@ pub(crate) async fn revalidate(
     .await
 }
 
+#[cfg(test)]
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn revalidate_with_retrieval_context(
     context_plans: &ContextPlanningHostV1,
@@ -282,11 +383,44 @@ pub(crate) async fn revalidate_with_retrieval_context(
     body_generation: u64,
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    prepare_revalidation_with_retrieval_context(
+        context_plans,
+        store,
+        owner,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        ranker,
+        body_generation,
+        current_retrieval,
+    )
+    .await?
+    .acknowledge()
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
+    context_plans: &'host ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    snapshot_digest: &str,
+    read_digest: &str,
+    omitted_records: u64,
+    items: &[CognitiveContextItem],
+    plan: Option<&CognitiveContextPlan>,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    body_generation: u64,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+) -> Result<PreparedCognitiveContextAcknowledgment<'host>, CognitiveContextError> {
     let plan = plan.ok_or_else(|| conflict("cognitive context final use requires a plan"))?;
-    let retrieval_context_digest =
-        current_retrieval_digest(current_retrieval, owner, body_generation).await?;
+    let current_retrieval_binding =
+        source::current_binding(current_retrieval, store, owner, body_generation).await?;
+    let retrieval_context_digest = current_retrieval_binding.digest;
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
-    validate_plan_lease(
+    let registration = validate_plan_lease(
         context_plans,
         owner,
         body_generation,
@@ -298,7 +432,11 @@ pub(crate) async fn revalidate_with_retrieval_context(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
-    core::revalidate_with_retrieval_context(
+    source::revalidate_owner_binding(
+        registration.owner_engram_binding,
+        current_retrieval_binding.owner_engram,
+    )?;
+    let response = core::revalidate_with_retrieval_context(
         store,
         owner,
         snapshot_digest,
@@ -309,8 +447,27 @@ pub(crate) async fn revalidate_with_retrieval_context(
         ranker,
         body_generation,
         current_retrieval,
+        registration.owner_engram_binding,
     )
-    .await
+    .await?;
+    require_current_registration(context_plans, &registration)?;
+    Ok(PreparedCognitiveContextAcknowledgment {
+        response,
+        registration,
+        context_plans,
+        store: store.clone(),
+        owner: owner.clone(),
+        body_generation,
+        echoed: CognitiveContextSnapshot {
+            snapshot_digest: snapshot_digest.to_string(),
+            read_digest: read_digest.to_string(),
+            omitted_records,
+            items: items.to_vec(),
+            plan: Some(plan.clone()),
+        },
+        ranker: ranker.cloned(),
+        current_retrieval: current_retrieval.cloned(),
+    })
 }
 
 fn authenticated_records(
@@ -340,6 +497,7 @@ fn request_binding_digest(
     query: &str,
     limit: u16,
     request_id: Option<u64>,
+    publication_id: Digest32,
     snapshot_digest: &str,
     read_digest: &str,
     retrieval_context_digest: Option<Digest32>,
@@ -348,6 +506,7 @@ fn request_binding_digest(
     let mut bytes = REQUEST_BINDING_DOMAIN.to_vec();
     push_bytes(&mut bytes, owner.as_str().as_bytes());
     bytes.extend_from_slice(&body_generation.to_be_bytes());
+    bytes.extend_from_slice(publication_id.as_array());
     push_bytes(&mut bytes, query.as_bytes());
     bytes.extend_from_slice(&limit.to_be_bytes());
     match request_id {
@@ -364,166 +523,6 @@ fn request_binding_digest(
     Digest32::of_bytes(&bytes)
 }
 
-fn plan_lease_key(
-    owner: &AgentId,
-    body_generation: u64,
-    snapshot_digest: &str,
-    read_digest: &str,
-    omitted_records: u64,
-    items: &[CognitiveContextItem],
-    plan: &CognitiveContextPlan,
-) -> String {
-    let mut bytes = PLAN_LEASE_KEY_DOMAIN.to_vec();
-    push_bytes(&mut bytes, owner.as_str().as_bytes());
-    bytes.extend_from_slice(&body_generation.to_be_bytes());
-    push_bytes(&mut bytes, snapshot_digest.as_bytes());
-    push_bytes(&mut bytes, read_digest.as_bytes());
-    bytes.extend_from_slice(&omitted_records.to_be_bytes());
-    push_bytes(&mut bytes, plan.evaluated_context_digest.as_bytes());
-    bytes.push(u8::from(plan.read_allowed));
-    bytes.extend_from_slice(&(items.len() as u64).to_be_bytes());
-    for item in items {
-        push_bytes(&mut bytes, item.memory_id.as_bytes());
-        bytes.extend_from_slice(&item.revision.to_be_bytes());
-        push_bytes(&mut bytes, item.content_sha256.as_bytes());
-    }
-    Digest32::of_bytes(&bytes).to_string()
-}
-
-fn register_plan_lease(
-    context_plans: &ContextPlanningHostV1,
-    owner: &AgentId,
-    body_generation: u64,
-    response: &CognitiveContextSnapshot,
-    lease: ContextPlanLeaseV1,
-) -> Result<(), CognitiveContextError> {
-    if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
-        return Err(conflict(
-            "authenticated context plan lease contains an empty digest",
-        ));
-    }
-    let plan = response.plan.as_ref().ok_or_else(|| {
-        conflict("canonical cognitive context response is missing its control plan")
-    })?;
-    let key = plan_lease_key(
-        owner,
-        body_generation,
-        &response.snapshot_digest,
-        &response.read_digest,
-        response.omitted_records,
-        &response.items,
-        plan,
-    );
-    let now = Instant::now();
-    let mut leases = context_plans
-        .leases
-        .lock()
-        .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
-    #[cfg(feature = "hia-native")]
-    lease_native::cleanup(&mut leases, context_plans.started, now)?;
-    #[cfg(not(feature = "hia-native"))]
-    {
-        leases.retain(|_, value| value.expires_at > now);
-        if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
-            && let Some(oldest) = leases
-                .iter()
-                .min_by_key(|(_, value)| value.expires_at)
-                .map(|(key, _)| key.clone())
-        {
-            leases.remove(&oldest);
-        }
-    }
-    leases.insert(key, lease);
-    Ok(())
-}
-
-#[allow(clippy::too_many_arguments)]
-fn validate_plan_lease(
-    context_plans: &ContextPlanningHostV1,
-    owner: &AgentId,
-    body_generation: u64,
-    snapshot_digest: &str,
-    read_digest: &str,
-    omitted_records: u64,
-    items: &[CognitiveContextItem],
-    plan: &CognitiveContextPlan,
-    retrieval_context_digest: Option<Digest32>,
-    ranker_policy_digest: Option<Digest32>,
-) -> Result<(), CognitiveContextError> {
-    let key = plan_lease_key(
-        owner,
-        body_generation,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        plan,
-    );
-    let now = Instant::now();
-    let leases = context_plans
-        .leases
-        .lock()
-        .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
-    #[cfg(feature = "hia-native")]
-    {
-        lease_native::validate(
-            &leases,
-            context_plans.started,
-            now,
-            &key,
-            plan,
-            retrieval_context_digest,
-            ranker_policy_digest,
-        )
-    }
-    #[cfg(not(feature = "hia-native"))]
-    {
-        let lease = leases
-            .get(&key)
-            .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
-        if lease.expires_at <= now {
-            return Err(conflict("context plan monotonic lease expired"));
-        }
-        if lease.wire_receipt_digest != plan.plan_receipt_digest {
-            return Err(conflict("context plan receipt changed before final use"));
-        }
-        if lease.retrieval_context_digest != retrieval_context_digest {
-            return Err(conflict(
-                "context retrieval profile changed before final use",
-            ));
-        }
-        if lease.ranker_policy_digest != ranker_policy_digest {
-            return Err(conflict("context ranker policy changed before final use"));
-        }
-        if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
-            return Err(conflict(
-                "context plan lease lost its authenticated binding",
-            ));
-        }
-        Ok(())
-    }
-}
-
-async fn current_retrieval_digest(
-    current: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
-    owner: &AgentId,
-    body_generation: u64,
-) -> Result<Option<Digest32>, CognitiveContextError> {
-    let Some(current) = current else {
-        return Ok(None);
-    };
-    let current = Arc::clone(current);
-    let owner = owner.clone();
-    let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    context
-        .validate()
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    Ok(Some(context.binding_digest()))
-}
-
 async fn current_ranker_policy_digest(
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
     owner: &AgentId,
@@ -534,19 +533,12 @@ async fn current_ranker_policy_digest(
     };
     let ranker = Arc::clone(ranker);
     let owner = owner.clone();
-    let observation = tokio::task::spawn_blocking(move || {
-        let mut no_items = Vec::new();
-        ranker.rank(
-            &owner,
-            body_generation,
-            "control-runtime-policy-revalidation",
-            &mut no_items,
-        )
-    })
-    .await
-    .map_err(|_| CognitiveContextError::RankerUnavailable)?
-    .map_err(|_| CognitiveContextError::RankerUnavailable)?;
-    Ok(Some(observation.policy_digest))
+    let digest =
+        tokio::task::spawn_blocking(move || ranker.current_policy_digest(&owner, body_generation))
+            .await
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+    Ok(Some(digest))
 }
 
 fn push_bytes(bytes: &mut Vec<u8>, value: &[u8]) {
@@ -602,15 +594,19 @@ mod integrity_tests {
             1,
             &response,
             ContextPlanLeaseV1 {
+                publication_id: Digest32::of_bytes(b"publication"),
                 wire_receipt_digest: original.plan_receipt_digest.clone(),
-                authenticated_receipt_digest: Digest32::of_bytes(b"authenticated"),
+                authenticated_receipt_digest: original.plan_receipt_digest.parse().unwrap(),
                 request_binding_digest: Digest32::of_bytes(b"request"),
                 retrieval_context_digest: None,
+                owner_engram_binding: None,
                 ranker_policy_digest: None,
                 expires_at: Instant::now() + Duration::from_secs(1),
             },
+            None,
         )
-        .unwrap();
+        .unwrap()
+        .publish();
         assert!(
             validate_plan_lease(
                 &issuer,
@@ -664,3 +660,7 @@ mod integrity_tests {
 #[cfg(test)]
 #[path = "cognitive_context_lease_tests.rs"]
 mod lease_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_context_compact_tests.rs"]
+mod compact_current_tests;

@@ -299,6 +299,65 @@ impl AgentdConfig {
         self.authbus_checkpoint_file.as_deref()
     }
 
+    /// Load an independently selected model for this already-admitted Fleet
+    /// incarnation. The original owner lock remains held by this configuration;
+    /// neither the caller nor the model supplies a host identity or generation.
+    /// Model generation remains bound to the signed selection and payload.
+    ///
+    /// This does not advance Fleet, select a model, grant a writer, or attach the
+    /// result. Call `with_cognitive_ranker` on this configuration to attach it.
+    /// Selection expiry and registry currentness are checked again on each use.
+    #[allow(clippy::too_many_arguments)]
+    pub fn load_evaluated_cognitive_ranker(
+        &self,
+        snapshot: File,
+        payload: File,
+        selected: codex_hepta_learning_artifacts::PinnedCandidateSpec,
+        model_pin: codex_hepta_bellman_operator::TabularPayloadPinV1,
+        current: std::sync::Arc<dyn crate::CurrentCognitiveRegistry>,
+        selection: codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1,
+        selection_trust: std::sync::Arc<dyn crate::CurrentCognitiveSelectionTrust>,
+    ) -> Result<std::sync::Arc<crate::PinnedCognitiveRanker>, AgentdError> {
+        if self.cognitive_ranker.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive ranker already configured".to_string(),
+            ));
+        }
+        self.require_current_ranker_host()?;
+        let ranker = crate::PinnedCognitiveRanker::load_evaluated_for_config(
+            self,
+            snapshot,
+            payload,
+            selected,
+            model_pin,
+            current,
+            selection,
+            selection_trust,
+        )
+        .map_err(AgentdError::Invalid)?;
+        // Holding the writer lock prevents a second Agentd owner, but does not
+        // freeze the Fleet lifecycle. Re-read after the actual artifact load.
+        self.require_current_ranker_host()?;
+        Ok(std::sync::Arc::new(ranker))
+    }
+
+    fn require_current_ranker_host(&self) -> Result<(), AgentdError> {
+        let record = self.registry.load_agent(&self.identity.agent_id)?;
+        if record.lifecycle.lifecycle != AgentLifecycle::Starting
+            || record.lifecycle.generation != self.identity.spawn_generation
+            || record.manifest.agent_id != self.identity.agent_id
+            || record.layout != self.identity.layout
+            || record.manifest.workspace.as_path() != self.identity.workspace.as_path()
+            || record.manifest.resources != self.identity.resources
+        {
+            return Err(AgentdError::GenerationFenced(
+                "evaluated ranker host no longer matches its admitted Starting incarnation"
+                    .to_string(),
+            ));
+        }
+        Ok(())
+    }
+
     /// Attach an explicitly selected, read-only learned consumer. The host must
     /// authenticate the selection and current revocation witness independently.
     /// No CLI/environment default manufactures an evaluator or selection.
@@ -404,6 +463,16 @@ impl AgentdConfig {
                 "cognitive retrieval context already configured".to_string(),
             ));
         }
+        if let Some(authority) = current.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
         let context = current
             .current(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(AgentdError::Invalid)?;
@@ -411,6 +480,42 @@ impl AgentdConfig {
             .validate()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         self.cognitive_retrieval_context = Some(current);
+        Ok(self)
+    }
+
+    /// Attach an explicit async composition of the supplied authenticated
+    /// external provider and an already-open Compact host. The old synchronous
+    /// configuration method and the ordinary CLI remain unchanged.
+    pub async fn with_compact_cognitive_retrieval_context(
+        mut self,
+        external: std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        compact: std::sync::Arc<
+            crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1,
+        >,
+    ) -> Result<Self, AgentdError> {
+        if self.cognitive_retrieval_context.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive retrieval context already configured".to_string(),
+            ));
+        }
+        if let Some(authority) = external.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
+        let current = crate::OwnerCompactRetrievalContext::new(
+            external,
+            compact,
+            &self.identity.agent_id,
+            self.identity.spawn_generation,
+        )
+        .await?;
+        self.cognitive_retrieval_context = Some(std::sync::Arc::new(current));
         Ok(self)
     }
 
