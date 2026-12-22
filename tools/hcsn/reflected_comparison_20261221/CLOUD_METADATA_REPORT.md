@@ -43,19 +43,27 @@ reported `REMOTE_TERMINAL`, `compute_succeeded=true`,
 `cloud_execution_stopped=true`, and retained verified outputs.
 
 The task was not submitted again. No account lock, launcher, runtime binding,
-ownership rule or release registry was modified. The release effect remains
-`unknown`; a fully completed `COLLECTED` lifecycle has not been confirmed.
-The available bytes establish successful metadata execution and retrieval,
-without establishing successful resource release.
+ownership rule or release registry was manually modified. After the installed
+router's minimum-age condition was satisfied, an official inspection of the
+same request observed zero account assignments and the original runtime absent.
+At 2026-12-22 04:21:34 UTC it retired the reservation as
+`RETIRED_REMOTE_ABSENT`, with `remote_mutation_performed=false` and the successful
+outputs retained. This closes the outstanding reservation through verified
+absence. It does not change the original release call's `unknown` effect into
+a confirmed deletion or relabel the lifecycle `COLLECTED`.
 
 ## Evidence
 
 - [Original metadata artifact](CLOUD_METADATA.json): 998 bytes,
   SHA-256 `62612fd6e4d43533eb79a0a53dd0342dd44fb85844d1902e16b743eb18b8a33d`.
 - [Public execution and collection receipt](CLOUD_METADATA_RECEIPT.json).
+- [Final absence reconciliation](CLOUD_METADATA_LIFECYCLE_FINAL.json); the earlier
+  receipt remains the historical snapshot before retirement.
 - [Frozen metadata source](cloud_metadata_probe.py).
 
 Original operator and router responses, including host/account identifiers, are
-retained in the private execution workspace. The next comparison uses a
-separately frozen scientific protocol; no comparison result is inferred from
-this probe.
+retained in the private execution workspace. The subsequent comparison used a
+separately frozen scientific protocol and completed its own actual Colab run,
+artifact verification and confirmed resource release. Its independent
+[execution receipt](CLOUD_EXECUTION_RECEIPT.json) records that lifecycle;
+no scientific result is inferred from this metadata probe.
